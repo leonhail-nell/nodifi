@@ -15,7 +15,7 @@ const GlassGuide = (): ReactElement => {
   const { isNodifiCRM } = useCurrentUser();
 
   return (
-    <PageContainer size="md">
+    <PageContainer size="md" disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title="Glass's Guide" />

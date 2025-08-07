@@ -9,10 +9,9 @@ import {
   applicationRoutes,
   BankStatementErrorBoundary,
   BrokerHubProvider,
-  equifaxRoutes,
   ErrorBoundary,
   PageLoader,
-  quotesRoutes,
+  ReferralHubAgreementCreateErrorBoundary,
 } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
@@ -217,8 +216,12 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
           {
             path: paths.systemManagement.path,
-            lazy: async () => await import('@/pages/SystemManagement/SystemManagementTools.page').then(convertModule()),
             children: [
+              {
+                index: true,
+                lazy: async () =>
+                  await import('@/pages/SystemManagement/SystemManagementTools.page').then(convertModule()),
+              },
               {
                 path: paths.systemManagement.integrations.path,
                 lazy: async () =>
@@ -231,9 +234,17 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             ],
           },
           {
+            path: paths.reportIncident.path,
+            lazy: async () =>
+              await import('@/pages/SystemManagement/SecurityIncidentReport.page').then(convertModule()),
+          },
+          {
             path: paths.tools.path,
-            lazy: async () => await import('@/pages/Tools/MyCRMTools.page').then(convertModule()),
             children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/Tools/MyCRMTools.page').then(convertModule()),
+              },
               {
                 path: paths.tools.glassGuide.path,
                 lazy: async () => await import('@/pages/Tools/GlassGuide.page').then(convertModule()),
@@ -267,11 +278,311 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                 path: paths.tools.basCalculator.path,
                 lazy: async () => await import('@/pages/Tools/BASCalculator.page').then(convertModule()),
               },
-              ...equifaxRoutes(),
+              {
+                path: paths.tools.equifax.path,
+                errorElement: <ErrorBoundary />,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@/pages/Tools/Equifax/Equifax.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.tools.equifax.scoreSeeker.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Tools/Equifax/EquifaxNewScoreSeeker.page').then(convertModule()),
+                      },
+                      {
+                        path: paths.tools.equifax.scoreSeeker.report.path,
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxScoreSeekerReport.page').then(convertModule()),
+                          },
+                          {
+                            path: paths.tools.equifax.scoreSeeker.edit.path,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxNewScoreSeeker.page').then(convertModule()),
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.tools.equifax.apply.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Tools/Equifax/EquifaxNewApplyReport.page').then(convertModule()),
+                      },
+                      {
+                        path: paths.tools.equifax.apply.report.path,
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxApplyReport.page').then(convertModule()),
+                          },
+                          {
+                            path: paths.tools.equifax.apply.edit.path,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxNewApplyReport.page').then(convertModule()),
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.tools.equifax.commercialApply.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Tools/Equifax/EquifaxNewCommercialApplyReport.page').then(
+                            convertModule()
+                          ),
+                      },
+                      {
+                        path: paths.tools.equifax.commercialApply.report.path,
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxCommercialApplyReport.page').then(
+                                convertModule()
+                              ),
+                          },
+                          {
+                            path: paths.tools.equifax.commercialApply.edit.path,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxNewCommercialApplyReport.page').then(
+                                convertModule()
+                              ),
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.tools.equifax.ppsr.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Tools/Equifax/EquifaxNewPPSRReport.page').then(convertModule()),
+                      },
+                      {
+                        path: paths.tools.equifax.ppsr.report.path,
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxPPSRDetails.page').then(convertModule()),
+                          },
+                          {
+                            path: paths.tools.equifax.ppsr.edit.path,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxNewPPSRReport.page').then(convertModule()),
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.tools.equifax.beneficialOwner.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Tools/Equifax/EquifaxCompanyBeneficialOwnership.page').then(
+                            convertModule()
+                          ),
+                      },
+                      {
+                        path: paths.tools.equifax.beneficialOwner.report.path,
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxCompanyBeneficialOwnershipReport.page').then(
+                                convertModule()
+                              ),
+                          },
+                          {
+                            path: paths.tools.equifax.beneficialOwner.edit.path,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxCompanyBeneficialOwnership.page').then(
+                                convertModule()
+                              ),
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.tools.equifax.companyFileCurrent.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Tools/Equifax/EquifaxCompanyFileCurrent.page').then(convertModule()),
+                      },
+                      {
+                        path: paths.tools.equifax.companyFileCurrent.report.path,
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxCompanyFileCurrentReport.page').then(
+                                convertModule()
+                              ),
+                          },
+                          {
+                            path: paths.tools.equifax.companyFileCurrent.edit.path,
+                            lazy: async () =>
+                              await import('@/pages/Tools/Equifax/EquifaxCompanyFileCurrent.page').then(
+                                convertModule()
+                              ),
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: paths.quotes.path,
+            errorElement: <ErrorBoundary />,
+            element: <BrokerHubProvider />,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/Quotes/QuotesIndex.page').then(convertModule()),
+              },
+              {
+                path: paths.quotes.create.path,
+                lazy: async () => await import('@/pages/Quotes/CreateQuote.page').then(convertModule()),
+              },
+              {
+                path: paths.quotes.addQuote.path,
+                lazy: async () => await import('@/pages/Quotes/AddQuote.page').then(convertModule()),
+              },
+              {
+                path: paths.quotes.wizard.path,
+                lazy: async () => await import('@/pages/Quotes/QuoteWizard.page').then(convertModule()),
+              },
+              {
+                path: paths.quotes.createTemplate.path,
+                lazy: async () => await import('@/pages/Quotes/EditQuoteTemplate.page').then(convertModule()),
+              },
+              {
+                path: paths.quotes.loanCalculators.path,
+                lazy: async () => await import('@/pages/Quotes/EditQuoteLoanCalculator.page').then(convertModule()),
+                children: [
+                  {
+                    path: paths.quotes.loanCalculators.calculator.path,
+                    lazy: async () => await import('@/pages/Quotes/EditQuoteLoanCalculator.page').then(convertModule()),
+                  },
+                ],
+              },
+              {
+                path: paths.quotes.quote.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@/pages/Quotes/QuoteResults.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.quotes.quote.edit.path,
+                    lazy: async () => await import('@/pages/Quotes/EditQuoteTemplate.page').then(convertModule()),
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: paths.marketplace.path,
+            errorElement: <ErrorBoundary />,
+            children: [
+              {
+                index: true,
+                lazy: async () =>
+                  await import('@/pages/ReferralHubs/ReferralHubsMarketplace.page').then(convertModule()),
+              },
+              {
+                path: paths.marketplace.referralHub.path,
+                children: [
+                  {
+                    index: true,
+                    element: <Navigate to={'./agreement'} />,
+                  },
+                  {
+                    path: paths.marketplace.referralHub.agreement.path,
+                    errorElement: <ReferralHubAgreementCreateErrorBoundary />,
+                    lazy: async () =>
+                      await import('@/pages/ReferralHubs/ReferralHubAgreementCreate.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.referralHub.executed.path,
+                    lazy: async () =>
+                      await import('@/pages/ReferralHubs/ReferralHubAgreementExecuted.page').then(convertModule()),
+                  },
+                ],
+              },
+              {
+                path: paths.marketplace.owned.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@/pages/ReferralHubs/ReferralHubsOwnedAgreements.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.agreement.path,
+                    lazy: async () =>
+                      await import('@/pages/ReferralHubs/ReferralHubAgreementDetails.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.agreementUpdate.path,
+                    lazy: async () =>
+                      await import('@/pages/ReferralHubs/ReferralHubAgreementUpdate.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.settings.path,
+                    lazy: async () =>
+                      await import('@/pages/AfxReferrals/Referrals/MarketplaceSettings.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.editProfile.path,
+                    lazy: async () =>
+                      await import('@/pages/AfxReferrals/Referrals/MarketplaceEditProfile.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.createReferral.path,
+                    lazy: async () =>
+                      await import('@/pages/AfxReferrals/Referrals/CreateReferral.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.referrals.referral.path,
+                    lazy: async () =>
+                      await import('@/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.marketplace.owned.availability.path,
+                    lazy: async () =>
+                      await import('@/pages/ReferralHubs/ReferralHubAvailability.page').then(convertModule()),
+                  },
+                ],
+              },
             ],
           },
           ...applicationRoutes(),
-          ...quotesRoutes(),
         ],
       },
     ],

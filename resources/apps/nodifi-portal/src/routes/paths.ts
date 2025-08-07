@@ -38,6 +38,54 @@ export const paths = {
   marketplace: {
     path: 'marketplace',
     href: () => '/marketplace' as const,
+    referralHub: {
+      path: ':id',
+      href: (id: string) => `/marketplace/${id}` as const,
+      agreement: {
+        path: 'agreement',
+        href: (id: string) => `/marketplace/${id}/agreement` as const,
+      },
+      executed: {
+        path: 'executed',
+        href: (id: string) => `/marketplace/${id}/executed` as const,
+      },
+    },
+    owned: {
+      path: 'owned',
+      href: () => '/marketplace/owned' as const,
+      agreement: {
+        path: ':id',
+        href: (id: string) => `/marketplace/owned/${id}` as const,
+      },
+      agreementUpdate: {
+        path: ':id/agreement-update',
+        href: (id: string) => `/marketplace/owned/${id}/agreement-update` as const,
+      },
+      settings: {
+        path: 'settings',
+        href: () => '/marketplace/owned/settings' as const,
+      },
+      editProfile: {
+        path: 'profile',
+        href: () => '/marketplace/owned/profile' as const,
+      },
+      createReferral: {
+        path: 'create-referral',
+        href: () => '/marketplace/owned/create-referral' as const,
+      },
+      referrals: {
+        path: 'referrals',
+        href: () => '/marketplace/owned/referrals' as const,
+        referral: {
+          path: ':referralId',
+          href: (referralId: string) => `/marketplace/owned/referrals/${referralId}` as const,
+        },
+      },
+      availability: {
+        path: 'availability',
+        href: () => '/marketplace/owned/availability' as const,
+      },
+    },
   },
   accountSettings: {
     path: 'account-settings',
@@ -156,291 +204,296 @@ export const paths = {
         },
         policy: {
           path: 'policy',
-          href: (application: string) => `/v2/applications/${application}/purchases/policy`,
+          href: (application: string) => `/v2/applications/${application}/purchases/policy` as const,
 
           create: {
             path: 'create',
-            href: (application: string) => `/v2/applications/${application}/purchases/policy/create`,
+            href: (application: string) => `/v2/applications/${application}/purchases/policy/create` as const,
           },
           policy: {
             path: ':policy',
-            href: (application: string, policy: string) => `/v2/applications/${application}/purchases/policy/${policy}`,
+            href: (application: string, policy: string) =>
+              `/v2/applications/${application}/purchases/policy/${policy}` as const,
           },
         },
       },
       quotes: {
         path: 'quotes',
-        href: (application: string) => `/v2/applications/${application}/quotes`,
+        href: (application: string) => `/v2/applications/${application}/quotes` as const,
 
         new: {
           path: 'new',
-          href: (application: string) => `/v2/applications/${application}/quotes/new`,
+          href: (application: string) => `/v2/applications/${application}/quotes/new` as const,
         },
         quote: {
           path: ':quote',
-          href: (application: string, quote: string) => `/v2/applications/${application}/quotes/${quote}`,
+          href: (application: string, quote: string) => `/v2/applications/${application}/quotes/${quote}` as const,
         },
       },
       submitToLender: {
         path: 'submit-to-lender',
-        href: (application: string) => `/v2/applications/${application}/submit-to-lender`,
+        href: (application: string) => `/v2/applications/${application}/submit-to-lender` as const,
       },
       submissionAcknowledgements: {
         path: 'submission-acknowledgements',
-        href: (application: string) => `/v2/applications/${application}/submission-acknowledgements`,
+        href: (application: string) => `/v2/applications/${application}/submission-acknowledgements` as const,
       },
       submitViaApi: {
         path: 'submit-via-api',
-        href: (application: string) => `/v2/applications/${application}/submit-via-api`,
+        href: (application: string) => `/v2/applications/${application}/submit-via-api` as const,
 
         submission: {
           path: ':submission',
           href: (application: string, submission: string) =>
-            `/v2/applications/${application}/submit-via-api/${submission}`,
+            `/v2/applications/${application}/submit-via-api/${submission}` as const,
         },
       },
     },
   },
   creditPaper: {
     path: 'credit-paper',
-    href: (application: string) => `/v2/applications/${application}/credit-paper`,
+    href: (application: string) => `/v2/applications/${application}/credit-paper` as const,
 
     create: {
       path: 'create',
-      href: (application: string) => `/v2/applications/${application}/credit-paper/create`,
+      href: (application: string) => `/v2/applications/${application}/credit-paper/create` as const,
     },
   },
   afxReferrals: {
     path: 'afx-referrals',
-    href: () => '/afx-referrals',
+    href: () => '/afx-referrals' as const,
 
     referrals: {
       path: 'referrals',
-      href: () => '/referrals',
+      href: () => '/referrals' as const,
 
       referral: {
         path: 'referrals/:referralId',
-        href: (referralId: string) => `/afx-referrals/referrals/${referralId}`,
+        href: (referralId: string) => `/afx-referrals/referrals/${referralId}` as const,
       },
     },
   },
   newReferral: {
     path: 'new-referral',
-    href: () => '/new-referral',
+    href: () => '/new-referral' as const,
   },
   quotes: {
     path: 'quotes',
-    href: () => '/quotes',
+    href: () => '/quotes' as const,
 
     create: {
       path: 'create',
-      href: () => '/quotes/create',
+      href: () => '/quotes/create' as const,
     },
     addQuote: {
       path: 'add-quote',
-      href: () => '/quotes/add-quote',
+      href: () => '/quotes/add-quote' as const,
     },
     wizard: {
       path: 'wizard',
-      href: () => '/quotes/wizard',
+      href: () => '/quotes/wizard' as const,
     },
     createTemplate: {
       path: 'create/template',
-      href: () => '/quotes/create/template',
+      href: () => '/quotes/create/template' as const,
     },
     loanCalculators: {
       path: 'loan-calculators',
-      href: () => '/quotes/loan-calculators',
+      href: () => '/quotes/loan-calculators' as const,
 
       calculator: {
         path: ':id',
-        href: (id: string) => `/quotes/loan-calculators/${id}`,
+        href: (id: string) => `/quotes/loan-calculators/${id}` as const,
       },
     },
 
     quote: {
       path: ':id',
-      href: (id: string) => `/quotes/${id}`,
+      href: (id: string) => `/quotes/${id}` as const,
 
       edit: {
         path: 'edit',
-        href: (id: string) => `/quotes/${id}/edit`,
+        href: (id: string) => `/quotes/${id}/edit` as const,
       },
     },
   },
   brokerHub: {
     path: 'broker-hub',
-    href: () => '/broker-hub',
+    href: () => '/broker-hub' as const,
 
     lmgAssetFinanceKnowledge: {
       path: 'lmg-asset-finance-knowledge',
-      href: () => '/broker-hub/lmg-asset-finance-knowledge',
+      href: () => '/broker-hub/lmg-asset-finance-knowledge' as const,
     },
     lmgCommercialFinanceKnowledge: {
       path: 'lmg-commercial-finance-knowledge',
-      href: () => '/broker-hub/lmg-commercial-finance-knowledge',
+      href: () => '/broker-hub/lmg-commercial-finance-knowledge' as const,
 
       lmgAssetFinanceKnowledgeIndustry: {
         path: 'lmg-commercial-finance-industry',
-        href: () => '/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry',
+        href: () => '/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry' as const,
 
         industry: {
           path: ':industry',
-          href: (industry: string) => `/broker-hub/lmg-commercial-finance-knowledge/${industry}`,
+          href: (industry: string) => `/broker-hub/lmg-commercial-finance-knowledge/${industry}` as const,
         },
       },
     },
     lenderResources: {
       path: 'lender-resources',
-      href: () => '/broker-hub/lender-resources',
+      href: () => '/broker-hub/lender-resources' as const,
 
       lender: {
         path: ':lender',
-        href: (lender: string) => `/broker-hub/lender-resources/${lender}`,
+        href: (lender: string) => `/broker-hub/lender-resources/${lender}` as const,
       },
     },
     brokerResources: {
       path: 'broker-resources',
-      href: () => '/broker-hub/broker-resources',
+      href: () => '/broker-hub/broker-resources' as const,
     },
   },
   tools: {
     path: 'tools',
-    href: () => '/tools',
+    href: () => '/tools' as const,
 
     glassGuide: {
       path: 'glass-guide',
-      href: () => '/tools/glass-guide',
+      href: () => '/tools/glass-guide' as const,
     },
     abnLookup: {
       path: 'abr/search/abn',
-      href: () => '/tools/abr/search/abn',
+      href: () => '/tools/abr/search/abn' as const,
     },
     servicingCalculator: {
       path: 'servicing-calculator',
-      href: () => '/tools/servicing-calculator',
+      href: () => '/tools/servicing-calculator' as const,
     },
     ytdPayCalculator: {
       path: 'ytd-calculator',
-      href: () => '/tools/ytd-calculator',
+      href: () => '/tools/ytd-calculator' as const,
     },
     propertyDevelopmentFundingWorksheet: {
       path: 'property-development-funding-worksheet',
-      href: () => '/tools/property-development-funding-worksheet',
+      href: () => '/tools/property-development-funding-worksheet' as const,
     },
     weightedAverageLeaseExpiry: {
       path: 'weighted-average-lease-expiry',
-      href: () => '/tools/weighted-average-lease-expiry',
+      href: () => '/tools/weighted-average-lease-expiry' as const,
     },
     statementOfPosition: {
       path: 'statement-of-position',
-      href: () => '/tools/statement-of-position',
+      href: () => '/tools/statement-of-position' as const,
     },
     basCalculator: {
       path: 'bas-calculator',
-      href: () => '/tools/bas-calculator',
+      href: () => '/tools/bas-calculator' as const,
     },
     equifax: {
       path: 'equifax',
-      href: () => '/tools/equifax',
+      href: () => '/tools/equifax' as const,
 
       scoreSeeker: {
         path: 'score-seeker',
-        href: () => '/tools/equifax/score-seeker',
+        href: () => '/tools/equifax/score-seeker' as const,
         report: {
           path: ':id',
-          href: (id: string) => `/tools/equifax/score-seeker/${id}`,
+          href: (id: string) => `/tools/equifax/score-seeker/${id}` as const,
         },
         edit: {
           path: 'edit',
-          href: '/tools/equifax/score-seeker/edit',
+          href: '/tools/equifax/score-seeker/edit' as const,
         },
       },
       apply: {
         path: 'apply',
-        href: () => '/tools/equifax/apply',
+        href: () => '/tools/equifax/apply' as const,
         report: {
           path: ':id',
-          href: (id: string) => `/tools/equifax/apply/${id}`,
+          href: (id: string) => `/tools/equifax/apply/${id}` as const,
         },
         edit: {
           path: 'edit',
-          href: '/tools/equifax/apply/edit',
+          href: '/tools/equifax/apply/edit' as const,
         },
       },
       commercialApply: {
         path: 'commercial-apply',
-        href: () => '/tools/equifax/commercial-apply',
+        href: () => '/tools/equifax/commercial-apply' as const,
         report: {
           path: ':id',
-          href: (id: string) => `/tools/equifax/commercial-apply/${id}`,
+          href: (id: string) => `/tools/equifax/commercial-apply/${id}` as const,
         },
         edit: {
           path: 'edit',
-          href: '/tools/equifax/commercial-apply/edit',
+          href: '/tools/equifax/commercial-apply/edit' as const,
         },
       },
       ppsr: {
         path: 'ppsr',
-        href: () => '/tools/equifax/ppsr',
+        href: () => '/tools/equifax/ppsr' as const,
         report: {
           path: ':id',
-          href: (id: string) => `/tools/equifax/ppsr/${id}`,
+          href: (id: string) => `/tools/equifax/ppsr/${id}` as const,
         },
         edit: {
           path: 'edit',
-          href: '/tools/equifax/ppsr/edit',
+          href: '/tools/equifax/ppsr/edit' as const,
         },
       },
       beneficialOwner: {
         path: 'beneficial-owner',
-        href: () => '/tools/equifax/beneficial-owner',
+        href: () => '/tools/equifax/beneficial-owner' as const,
         report: {
           path: ':id',
-          href: (id: string) => `/tools/equifax/beneficial-owner/${id}`,
+          href: (id: string) => `/tools/equifax/beneficial-owner/${id}` as const,
         },
         edit: {
           path: 'edit',
-          href: '/tools/equifax/beneficial-owner/edit',
+          href: '/tools/equifax/beneficial-owner/edit' as const,
         },
       },
       companyFileCurrent: {
         path: 'company-file-current',
-        href: () => '/tools/equifax/company-file-current',
+        href: () => '/tools/equifax/company-file-current' as const,
         report: {
           path: ':id',
-          href: (id: string) => `/tools/equifax/company-file-current/${id}`,
+          href: (id: string) => `/tools/equifax/company-file-current/${id}` as const,
         },
         edit: {
           path: 'edit',
-          href: '/tools/equifax/company-file-current/edit',
+          href: '/tools/equifax/company-file-current/edit' as const,
         },
       },
     },
   },
   systemManagement: {
     path: 'system-management',
-    href: () => '/system-management',
+    href: () => '/system-management' as const,
     integrations: {
       path: 'integrations',
-      href: () => '/system-management/integrations',
+      href: () => '/system-management/integrations' as const,
     },
     groupSettings: {
       path: 'group-settings',
-      href: () => '/system-management/group-settings',
+      href: () => '/system-management/group-settings' as const,
     },
+  },
+  reportIncident: {
+    path: 'report-incident',
+    href: () => '/system-management/report-incident' as const,
   },
   documentCollection: {
     path: 'document-collection',
 
     request: {
       path: ':hashId',
-      href: (hashId: string) => `/document-collection/${hashId}`,
+      href: (hashId: string) => `/document-collection/${hashId}` as const,
 
       subjects: {
         path: 'subjects/:subject/:documentType',
         href: (hashId: string, subject: string, documentType: string) =>
-          `/document-collection/${hashId}/subjects/${subject}/${documentType}`,
+          `/document-collection/${hashId}/subjects/${subject}/${documentType} ` as const,
       },
     },
   },

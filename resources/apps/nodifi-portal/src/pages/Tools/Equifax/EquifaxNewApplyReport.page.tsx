@@ -1,0 +1,182 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  EquifaxEnumsAddressType,
+  EquifaxEnumsConsumerAccountTypeCode,
+  EquifaxEnumsFormRequestPermissionType,
+  EquifaxEnumsInterfaceScoreCard,
+} from '@nodifi/types';
+import {
+  EquifaxReportError,
+  EquifaxReportMethodEnum,
+  EquifaxReportRequestDetails,
+  EquifaxReportRequestDetailsSchema,
+  EquifaxReportRunning,
+  EquifaxReportsApplyOptions,
+  EquifaxReportsApplyOptionsSchema,
+  EquifaxRequestErrorType,
+  filterReportRequestDetailsFields,
+  getEquifaxDefaultAddressValues,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useEquifaxApplyReport,
+  useEquifaxGetApplyReport,
+} from '@nodifi/ui';
+import { useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+import { z } from 'zod';
+
+const newScoreSeekerReportSchema = z.object({
+  reportsApplyOptions: EquifaxReportsApplyOptionsSchema,
+  reportRequestDetails: EquifaxReportRequestDetailsSchema,
+});
+
+const EquifaxNewApplyReport = () => {
+  const [loading, setLoading] = useState(false);
+  const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
+  const navigate = useNavigate();
+  const params = useParams();
+  const { data: reportData, isSuccess } = useEquifaxGetApplyReport(params?.id);
+
+  const methods = useForm<EquifaxReportsApplyOptions & EquifaxReportRequestDetails>({
+    resolver: zodResolver(newScoreSeekerReportSchema),
+    defaultValues: {
+      reportsApplyOptions: {
+        accountTypeCode: EquifaxEnumsConsumerAccountTypeCode.AutoLoan,
+        consentAndReport: [],
+        permissionType: EquifaxEnumsFormRequestPermissionType.Consumer,
+        scorecardId: [
+          EquifaxEnumsInterfaceScoreCard.OneScore,
+          EquifaxEnumsInterfaceScoreCard.Comprehensive,
+          EquifaxEnumsInterfaceScoreCard.Negative,
+        ],
+      },
+      reportRequestDetails: {
+        reportMethod: EquifaxReportMethodEnum.PersonalDetails,
+        currentAddress: getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current),
+        previousAddress: getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Previous),
+      },
+    },
+    mode: 'onSubmit',
+    ...(isSuccess && {
+      values: {
+        reportsApplyOptions: {
+          accountTypeCode: reportData?.formRequest.accountTypeCode ?? EquifaxEnumsConsumerAccountTypeCode.AutoLoan,
+          enquiryAmount: reportData?.formRequest.enquiryAmount ?? '',
+          scorecardId: reportData?.formRequest.scorecardId ?? [],
+          consentAndReport: reportData?.formRequest.consentAndReport ?? [],
+          permissionType: reportData?.formRequest.permissionType ?? EquifaxEnumsFormRequestPermissionType.Consumer,
+        },
+        reportRequestDetails: {
+          reportMethod: reportData?.formRequest.reportMethod ?? EquifaxReportMethodEnum.PersonalDetails,
+          fileNumber: reportData?.formRequest.fileNumber,
+          firstGivenName: reportData?.formRequest.firstGivenName,
+          familyName: reportData?.formRequest.familyName,
+          otherGivenName: reportData?.formRequest.otherGivenName,
+          gender: reportData?.formRequest.gender,
+          driversLicenceNumber: reportData?.formRequest.driversLicenceNumber,
+          dateOfBirth: new Date(reportData?.formRequest.dateOfBirth ?? ''),
+          employerName: reportData?.formRequest.employerName,
+          currentAddress: {
+            placeId: '',
+            ...(reportData?.formRequest.currentAddress ??
+              getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current)),
+          },
+          previousAddress: {
+            placeId: '',
+            ...(reportData?.formRequest.previousAddress ??
+              getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current)),
+          },
+        },
+      },
+    }),
+  });
+
+  const { handleSubmit, getValues, watch } = methods;
+
+  const applyEquifaxReport = useEquifaxApplyReport();
+
+  const reportMethodValue = watch('reportRequestDetails.reportMethod');
+
+  const handleRunReport = async (values: EquifaxReportsApplyOptions & EquifaxReportRequestDetails) => {
+    const { previousAddress } = values.reportRequestDetails;
+
+    setLoading(true);
+
+    const isPreviousAddressComplete =
+      !!previousAddress?.countryCode &&
+      !!previousAddress?.postcode &&
+      !!previousAddress?.state &&
+      !!previousAddress?.streetName &&
+      !!previousAddress?.streetNumber &&
+      !!previousAddress?.streetType &&
+      !!previousAddress?.suburb &&
+      !!previousAddress?.unitNumber;
+
+    const reportRequestDetails = filterReportRequestDetailsFields(reportMethodValue, values.reportRequestDetails);
+
+    await applyEquifaxReport
+      .mutateAsync({
+        ...values.reportsApplyOptions,
+        ...reportRequestDetails,
+        previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
+      })
+      .then((response) => {
+        navigate(`../apply/${response.id}`);
+      })
+      .catch((error) => {
+        setRequestError(error.response);
+      });
+  };
+
+  return (
+    <PageContainer size={'xl'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <PageTitle title={`${loading ? '' : 'New '}Equifax Apply Report`} />
+      </PageHeader>
+      {loading ? (
+        requestError ? (
+          <EquifaxReportError
+            title={requestError.statusText}
+            message={requestError?.data?.message.toString() ?? ''}
+            code={requestError.status}
+            buttonProps={{
+              onClick: () => {
+                setLoading(false);
+                setRequestError(null);
+              },
+            }}
+          />
+        ) : (
+          <EquifaxReportRunning
+            title={`Retrieving Equifax Apply Report for ${getValues('reportRequestDetails.firstGivenName')} ${getValues(
+              'reportRequestDetails.familyName'
+            )}`}
+          />
+        )
+      ) : (
+        <>
+          <PageContent spacing={4}>
+            <FormProvider {...methods}>
+              <EquifaxReportsApplyOptions />
+              <EquifaxReportRequestDetails />
+            </FormProvider>
+          </PageContent>
+          <PageActions
+            primaryAction={{
+              text: 'Run Report',
+              onClick: () => handleSubmit(handleRunReport, (errors) => console.error('Form errors: ', errors))(),
+            }}
+          />
+        </>
+      )}
+    </PageContainer>
+  );
+};
+
+export default EquifaxNewApplyReport;
