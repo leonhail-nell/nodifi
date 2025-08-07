@@ -1,5 +1,5 @@
 import { LinearProgress, Stack, Typography } from '@mui/material';
-import { DocumentCollectionEnumsDocumentType, TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { useUploadDocumentCollectionDocument } from '../../hooks/DocumentCollection/useUploadDocumentCollectionDocument';
 import { formatBytes, getServerError } from '../../utils';
@@ -8,22 +8,12 @@ import { DocumentCollectionFile } from './UploadDocument.component';
 interface UploadDocumentFileProps {
   hashId: string;
   type: TypeOfDocumentCollectionEnumsDocumentType;
-  name: string;
   file: DocumentCollectionFile;
   icon: ReactNode;
-  subjectId: string;
-  isForBusiness: boolean;
+  extraUploadData: Record<string, string>;
 }
 
-export const UploadDocumentFile = ({
-  hashId,
-  type,
-  name,
-  file,
-  icon,
-  subjectId,
-  isForBusiness,
-}: UploadDocumentFileProps) => {
+export const UploadDocumentFile = ({ hashId, type, file, icon, extraUploadData }: UploadDocumentFileProps) => {
   const [uploadInitiated, setUploadInitiated] = useState(false);
 
   const { mutate, error, progress } = useUploadDocumentCollectionDocument();
@@ -55,13 +45,12 @@ export const UploadDocumentFile = ({
       data: {
         type,
         file: file.file,
-        ...(type === DocumentCollectionEnumsDocumentType.Custom ? { name } : {}),
-        ...(isForBusiness ? { businessId: subjectId } : { personId: subjectId }),
+        ...extraUploadData,
       },
     });
 
     setUploadInitiated(true);
-  }, [hashId, file.file, type, name, isForBusiness, subjectId, mutate, uploadInitiated, setUploadInitiated]);
+  }, [hashId, file.file, type, mutate, uploadInitiated, setUploadInitiated, extraUploadData]);
 
   return (
     <Stack direction="row" alignItems="center" spacing={2} key={file.id}>

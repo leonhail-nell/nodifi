@@ -45,6 +45,14 @@ export const DocumentCollectionUploadTableRow = ({
     return t(`individual.${document.type}`, { ns: 'documentCollection' });
   }, [document.type, document.description, isForBusiness]);
 
+  const extraUploadData = useMemo(
+    () => ({
+      ...(document.type === DocumentCollectionEnumsDocumentType.Custom ? { name: document.name } : {}),
+      ...(isForBusiness ? { businessId: subjectId } : { personId: subjectId }),
+    }),
+    [document.type, document.name, subjectId, isForBusiness]
+  );
+
   return (
     <TableBody>
       <StyledTableRow
@@ -77,13 +85,11 @@ export const DocumentCollectionUploadTableRow = ({
               </Typography>
               <UploadDocument
                 id={document.id}
-                subjectId={subjectId}
-                isForBusiness={isForBusiness}
                 hashId={hashId}
                 type={document.type}
-                name={document.name}
                 previouslyUploaded={document.files}
                 onChange={(files) => setFileCount(files.length)}
+                extraUploadData={extraUploadData}
               />
             </LayoutGrid>
           </Collapse>
