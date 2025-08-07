@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\BankStatements\Data\Responses;
 
 use App\BankStatements\Data\ExistingRequestData;
+use App\BankStatements\Enums\StatementPeriod;
 use App\Data\Data;
 use App\Documents\Concerns\RendersImages;
 use App\Models\Application\BankStatementRequest;
@@ -17,6 +18,8 @@ class ClientExperienceData extends Data
     use RendersImages;
 
     public function __construct(
+        public string $multibankIframeUrl,
+        public string $centrelinkIframeUrl,
         public string $brandColour,
         public string $brandLogo,
         public string $brokerName,
@@ -32,7 +35,25 @@ class ClientExperienceData extends Data
 
         $group = $request->application?->group;
 
+        $multibankIframeUrl = vsprintf('%s%s-%s', [
+            config('services.bank_statements.multibank.iframe_url'),
+            match ($request->statement_period) {
+                StatementPeriod::NinetyDays => config('services.bank_statements.multibank.referral_code_90_days'),
+                StatementPeriod::OneHundredAndEightyDays => config('services.bank_statements.multibank.referral_code_180_days'),
+                StatementPeriod::ThreeHundredAndSixtyFiveDays => config('services.bank_statements.multibank.referral_code_365_days'),
+            },
+            $request->external_reference,
+        ]);
+
+        $centrelinkIframeUrl = vsprintf('%s%s-%s', [
+            config('services.bank_statements.centrelink.iframe_url'),
+            config('services.bank_statements.centrelink.referral_code'),
+            $request->external_reference,
+        ]);
+
         return new self(
+            multibankIframeUrl: $multibankIframeUrl,
+            centrelinkIframeUrl: $centrelinkIframeUrl,
             brandColour: $group->settings->theme->primaryColour ?? config('platforms.nodifi.tertiary_colour'),
             brandLogo: self::groupPortalLogoUrl($group),
             brokerName: $broker->name ?? '',

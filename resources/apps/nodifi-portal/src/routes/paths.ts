@@ -444,4 +444,12 @@ export const paths = {
       },
     },
   },
+  bankStatements: {
+    path: 'bank-statement-requests',
+
+    request: {
+      path: ':hashId',
+      href: (hashId: string) => `/bank-statement-requests/${hashId}`,
+    },
+  },
 } as const;

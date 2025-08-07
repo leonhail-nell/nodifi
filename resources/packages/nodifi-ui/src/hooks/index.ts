@@ -94,6 +94,7 @@ export { useUpdateReferralSettings } from './AssetFinanceExchange/useUpdateRefer
 
 // Bank Statements
 export { useAutoApplyBankStatement } from './BankStatements/useAutoApplyBankStatement';
+export { useBankStatementClientExperienceDetails } from './BankStatements/useBankStatementClientExperienceDetails';
 export { useBankStatementsIframeResizer } from './BankStatements/useBankStatementsIframeResizer';
 export { useEditBankStatementMonthlyLivingExpenses } from './BankStatements/useEditBankStatementMonthlyLivingExpenses';
 export { useGetBankStatement } from './BankStatements/useGetBankStatement';

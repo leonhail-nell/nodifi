@@ -1,12 +1,13 @@
 import { DocumentCollectionErrorBoundary } from '@/components/DocumentCollectionErrorBoundary.component';
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
+import { ClientExperienceLayout } from '@/components/Layout/ClientExperienceLayout.component';
 import { DefaultLayout } from '@/components/Layout/Default.component';
-import { DocumentCollectionLayout } from '@/components/Layout/DocumentCollectionLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import {
   applicationRoutes,
+  BankStatementErrorBoundary,
   BrokerHubProvider,
   equifaxRoutes,
   ErrorBoundary,
@@ -17,7 +18,6 @@ import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { authenticationRoutes } from './authentication.routes';
-import { documentCollectionRoutes } from './documentCollection.routes';
 import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
@@ -26,9 +26,53 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
     children: [...authenticationRoutes()],
   },
   {
-    element: <DocumentCollectionLayout />,
-    errorElement: <DocumentCollectionErrorBoundary />,
-    children: [...documentCollectionRoutes({ queryClient })],
+    path: paths.documentCollection.path,
+    children: [
+      {
+        path: paths.documentCollection.request.path,
+        element: <ClientExperienceLayout />,
+        errorElement: <DocumentCollectionErrorBoundary />,
+        loader: async ({ params }) =>
+          queryClient.fetchQuery({
+            queryKey: ['document-collection', params.hashId, 'details'],
+            queryFn: () => clientApi.get(`document-collection/${params.hashId}/details`),
+          }),
+        children: [
+          {
+            index: true,
+            lazy: async () =>
+              await import('@/pages/DocumentCollection/ViewDocumentCollectionRequest.page').then(convertModule()),
+          },
+          {
+            path: paths.documentCollection.request.subjects.path,
+            lazy: async () =>
+              await import('@/pages/DocumentCollection/ViewDocumentCollectionUpload.page').then(convertModule()),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: paths.bankStatements.path,
+    children: [
+      {
+        path: paths.bankStatements.request.path,
+        element: <ClientExperienceLayout />,
+        errorElement: <BankStatementErrorBoundary />,
+        loader: async ({ params }) =>
+          queryClient.fetchQuery({
+            queryKey: ['bank-statements', params.hashId, 'details'],
+            queryFn: () => clientApi.get(`bank-statements/${params.hashId}/details`),
+          }),
+        children: [
+          {
+            index: true,
+            lazy: async () =>
+              await import('@/pages/BankStatementRequests/ViewBankStatementRequest.page').then(convertModule()),
+          },
+        ],
+      },
+    ],
   },
   {
     element: (

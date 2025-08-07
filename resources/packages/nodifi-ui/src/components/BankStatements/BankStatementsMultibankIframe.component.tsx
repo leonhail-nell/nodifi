@@ -49,7 +49,13 @@ export const BankStatementsMultibankIframe = ({
         </Stack>
       </Stack>
 
-      <iframe width="100%" height="100%" src={url} onLoad={handleIframeLoaded} style={{ overflow: 'hidden' }}></iframe>
+      <iframe
+        width="100%"
+        height="100%"
+        src={url}
+        onLoad={handleIframeLoaded}
+        style={{ overflow: 'hidden', border: 'none' }}
+      ></iframe>
 
       <BankStatementsSecurityInformation />
     </Stack>

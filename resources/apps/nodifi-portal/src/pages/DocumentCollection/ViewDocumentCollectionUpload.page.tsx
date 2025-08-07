@@ -1,5 +1,5 @@
 import { paths } from '@/routes/paths';
-import { Button, Stack } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
   DocumentCollectionEntityIdentificationItems,
@@ -15,7 +15,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageTitle,
+  PageTitleMeta,
   useDocumentCollectionClientExperienceDetails,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
@@ -90,8 +90,12 @@ const ViewDocumentCollectionUpload = () => {
   }
 
   return (
-    <PageContainer size={subject ? 'md' : 'sm'} sx={{ px: 3 }}>
+    <PageContainer size={'md'} sx={{ px: 3 }}>
       <PageHeader mt={{ xs: 0, md: 3 }}>
+        <PageTitleMeta showAppName={false}>
+          <title>{`Document Collection | ${clientExperienceDetails?.groupName}`}</title>
+        </PageTitleMeta>
+
         <NavigationBack
           sx={{
             display: { xs: 'none', md: 'flex' },
@@ -103,7 +107,23 @@ const ViewDocumentCollectionUpload = () => {
             },
           }}
         />
-        <PageTitle title={selectedSubject.name} subtitle={currentDocumentType.label} />
+
+        <Stack>
+          <Typography mb={0} variant="h2">
+            {selectedSubject.name}
+          </Typography>
+          <Typography
+            mt={{
+              xs: 2,
+              md: 0,
+            }}
+            variant="h3"
+            alignSelf={'start'}
+            sx={{ color: (theme) => theme.palette.text.secondary }}
+          >
+            {currentDocumentType.label}
+          </Typography>
+        </Stack>
       </PageHeader>
       <PageContent>
         <Stack spacing={2}>

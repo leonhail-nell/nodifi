@@ -6,6 +6,8 @@ namespace App\Models\Application;
 
 use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
+use App\Enums\Platform;
+use App\Features\BankStatementsInReact;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
+use RuntimeException;
 use Vinkla\Hashids\Facades\Hashids;
 
 /**
@@ -179,7 +182,17 @@ class BankStatementRequest extends Model
      */
     protected function link(): Attribute
     {
-        return Attribute::get(fn () => route('bank-statements', ['hashId' => Hashids::encode($this->id)]));
+        return Attribute::get(function () {
+            if ($this->application?->owner?->features()->active(BankStatementsInReact::class)) {
+                return vsprintf('https://%s/bank-statement-requests/%s', [
+                    PlatformDomain::firstWhere('platform_id', Platform::Nodifi->id())?->domain
+                        ?: throw new RuntimeException('Unable to resolve domain for nodifi portal!'),
+                    Hashids::encode($this->id),
+                ]);
+            }
+
+            return route('bank-statements', ['hashId' => Hashids::encode($this->id)]);
+        });
     }
 
     /**
