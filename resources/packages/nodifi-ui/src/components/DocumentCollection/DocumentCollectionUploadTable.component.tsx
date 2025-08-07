@@ -25,12 +25,10 @@ export const DocumentCollectionUploadTable = ({
   const documentTypes = useMemo(() => {
     if (documentType === DocumentCollectionType.identification) {
       return subject.isForBusiness
-        ? DocumentCollectionEntityIdentificationOptions.map((doc) => doc.value)
-        : DocumentCollectionIndividualIdentificationOptions.map((doc) => doc.value);
+        ? DocumentCollectionEntityIdentificationOptions
+        : DocumentCollectionIndividualIdentificationOptions;
     } else if (documentType === DocumentCollectionType.income) {
-      return subject.isForBusiness
-        ? DocumentCollectionEntityIncomeOptions.map((doc) => doc.value)
-        : DocumentCollectionIndividualIncomeOptions.map((doc) => doc.value);
+      return subject.isForBusiness ? DocumentCollectionEntityIncomeOptions : DocumentCollectionIndividualIncomeOptions;
     } else {
       return [DocumentCollectionEnumsDocumentType.Custom];
     }

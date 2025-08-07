@@ -2,13 +2,13 @@ import { Autocomplete, createFilterOptions, FilterOptionsState, List, TextField,
 import { Children, cloneElement, isValidElement, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
-import { ClientDocumentRequestSendToOptionsType } from '../../../types';
+import { DocumentCollectionSendToOptionsType } from '../../../types';
 import { isValidAustralianMobileNumber } from '../../../utils';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DocumentCollectionRequestsRecipientListItem } from './DocumentCollectionRequestsRecipientListItem.component';
 
 export interface DocumentCollectionRequestsRecipientFieldProps {
-  options: ClientDocumentRequestSendToOptionsType[];
+  options: DocumentCollectionSendToOptionsType[];
   onChange: () => void;
 }
 
@@ -28,10 +28,10 @@ export const DocumentCollectionRequestsRecipientField = ({
   });
 
   const sendToFilterOptions = useMemo(() => {
-    const defaultFilter = createFilterOptions<ClientDocumentRequestSendToOptionsType>();
+    const defaultFilter = createFilterOptions<DocumentCollectionSendToOptionsType>();
     return (
-      options: ClientDocumentRequestSendToOptionsType[],
-      params: FilterOptionsState<ClientDocumentRequestSendToOptionsType>
+      options: DocumentCollectionSendToOptionsType[],
+      params: FilterOptionsState<DocumentCollectionSendToOptionsType>
     ) => {
       const filtered = defaultFilter(options, params);
 

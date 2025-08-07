@@ -1,10 +1,10 @@
 import { List, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
-  DocumentCollectionEntityIdentificationItems,
-  DocumentCollectionEntityIncomeItems,
-  DocumentCollectionIndividualIdentificationItems,
-  DocumentCollectionIndividualIncomeItems,
+  DocumentCollectionEntityIdentificationOptions,
+  DocumentCollectionEntityIncomeOptions,
+  DocumentCollectionIndividualIdentificationOptions,
+  DocumentCollectionIndividualIncomeOptions,
   DocumentCollectionSubjectsListItem,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
@@ -24,15 +24,15 @@ export const DocumentCollectionSubjectsList = ({ subjects, onClick }: DocumentCo
           if (type.value === DocumentCollectionType.identification) {
             return [
               ...(subject.isForBusiness
-                ? DocumentCollectionEntityIdentificationItems
-                : DocumentCollectionIndividualIdentificationItems),
+                ? DocumentCollectionEntityIdentificationOptions
+                : DocumentCollectionIndividualIdentificationOptions),
             ].find((option) => option === doc.type);
           }
           if (type.value === DocumentCollectionType.income) {
             return [
               ...(subject.isForBusiness
-                ? DocumentCollectionEntityIncomeItems
-                : DocumentCollectionIndividualIncomeItems),
+                ? DocumentCollectionEntityIncomeOptions
+                : DocumentCollectionIndividualIncomeOptions),
             ].find((option) => option === doc.type);
           }
           return DocumentCollectionEnumsDocumentType.Custom === doc.type;

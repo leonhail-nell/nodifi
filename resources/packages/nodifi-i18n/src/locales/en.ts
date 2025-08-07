@@ -492,6 +492,16 @@ export default {
         "Two most recent personal tax returns, prepared by an accountant.",
       [DocumentCollectionEnumsDocumentType.VisaDocumentation]:
         "Visa Grant / VEVO documentation downloaded from the Department of Home Affairs (ImmiAccount).\n• VISA Approval Date\n• VISA Expiry Date\n• VISA Conditions",
+      [DocumentCollectionEnumsDocumentType.CouncilRatesNotice]:
+        "Most recent council rates notice for your properties.",
+      [DocumentCollectionEnumsDocumentType.Centrelink]:
+        "Most recent Centrelink statement noting the most recent payment and the next expected payment",
+      [DocumentCollectionEnumsDocumentType.BankStatements3Months]:
+        "Latest 3 months of bank statements for all accounts.",
+      [DocumentCollectionEnumsDocumentType.BankStatements6Months]:
+        "Latest 6 months of bank statements for all accounts.",
+      [DocumentCollectionEnumsDocumentType.BankStatements12Months]:
+        "Latest 12 months of bank statements for all accounts.",
     },
     entity: {
       [DocumentCollectionEnumsDocumentType.TaxReturn]:

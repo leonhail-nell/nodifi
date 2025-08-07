@@ -35,4 +35,14 @@ enum DocumentType: string
     case TaxReturn = 'Tax Return';
 
     case VisaDocumentation = 'Visa Documentation';
+
+    case CouncilRatesNotice = 'Council Rates Notice';
+
+    case Centrelink = 'Centrelink';
+
+    case BankStatements3Months = 'Bank Statements, 3 Months';
+
+    case BankStatements6Months = 'Bank Statements, 6 Months';
+
+    case BankStatements12Months = 'Bank Statements, 12 Months';
 }

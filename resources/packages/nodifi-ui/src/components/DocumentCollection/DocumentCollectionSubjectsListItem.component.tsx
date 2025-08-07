@@ -2,10 +2,10 @@ import { ChevronRightOutlined } from '@mui/icons-material';
 import { ListItem, ListItemButton, ListItemText, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
-  DocumentCollectionEntityIdentificationItems,
-  DocumentCollectionEntityIncomeItems,
-  DocumentCollectionIndividualIdentificationItems,
-  DocumentCollectionIndividualIncomeItems,
+  DocumentCollectionEntityIdentificationOptions,
+  DocumentCollectionEntityIncomeOptions,
+  DocumentCollectionIndividualIdentificationOptions,
+  DocumentCollectionIndividualIncomeOptions,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
   TypeOfDocumentCollectionType,
@@ -33,11 +33,11 @@ export const DocumentCollectionSubjectsListItem = ({
   const documentOptions = useMemo(() => {
     if (documentType === DocumentCollectionType.identification) {
       return subject.isForBusiness
-        ? DocumentCollectionEntityIdentificationItems
-        : DocumentCollectionIndividualIdentificationItems;
+        ? DocumentCollectionEntityIdentificationOptions
+        : DocumentCollectionIndividualIdentificationOptions;
     }
     if (documentType === DocumentCollectionType.income) {
-      return subject.isForBusiness ? DocumentCollectionEntityIncomeItems : DocumentCollectionIndividualIncomeItems;
+      return subject.isForBusiness ? DocumentCollectionEntityIncomeOptions : DocumentCollectionIndividualIncomeOptions;
     }
 
     return [DocumentCollectionEnumsDocumentType.Custom];

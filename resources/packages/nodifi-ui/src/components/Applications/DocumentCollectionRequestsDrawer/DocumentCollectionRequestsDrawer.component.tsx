@@ -17,7 +17,7 @@ import {
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { documentCollectionRequestsFormSchema, DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
-import { ClientDocumentRequestSendToOptionsType } from '../../../types';
+import { DocumentCollectionSendToOptionsType } from '../../../types';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
 import { DocumentCollectionRequestsExistingRequests } from './DocumentCollectionRequestsExistingRequests.component';
 import { DocumentCollectionRequestsRecipientField } from './DocumentCollectionRequestsRecipientField.component';
@@ -99,7 +99,7 @@ export const DocumentCollectionRequestsDrawer = () => {
 
   const sendToOptions = useMemo(
     () =>
-      recipientData?.reduce<ClientDocumentRequestSendToOptionsType[]>((acc, person) => {
+      recipientData?.reduce<DocumentCollectionSendToOptionsType[]>((acc, person) => {
         if (!person.phone && !person.email) {
           acc.push(person);
           return acc;

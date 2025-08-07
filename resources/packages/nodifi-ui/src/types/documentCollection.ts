@@ -1,4 +1,4 @@
-export interface ClientDocumentRequestSendToOptionsType {
+export interface DocumentCollectionSendToOptionsType {
   id: string;
   name: string;
   phone?: string;

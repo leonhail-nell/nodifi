@@ -2,10 +2,10 @@ import { paths } from '@/routes/paths';
 import { Button, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
-  DocumentCollectionEntityIdentificationItems,
-  DocumentCollectionEntityIncomeItems,
-  DocumentCollectionIndividualIdentificationItems,
-  DocumentCollectionIndividualIncomeItems,
+  DocumentCollectionEntityIdentificationOptions,
+  DocumentCollectionEntityIncomeOptions,
+  DocumentCollectionIndividualIdentificationOptions,
+  DocumentCollectionIndividualIncomeOptions,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
   DocumentCollectionUploadTable,
@@ -52,15 +52,15 @@ const ViewDocumentCollectionUpload = () => {
       [DocumentCollectionType.identification]: selectedSubject.requestedDocuments.some((doc) =>
         [
           ...(selectedSubject.isForBusiness
-            ? DocumentCollectionEntityIdentificationItems
-            : DocumentCollectionIndividualIdentificationItems),
+            ? DocumentCollectionEntityIdentificationOptions
+            : DocumentCollectionIndividualIdentificationOptions),
         ].find((option) => option === doc.type)
       ),
       [DocumentCollectionType.income]: selectedSubject.requestedDocuments.some((doc) =>
         [
           ...(selectedSubject.isForBusiness
-            ? DocumentCollectionEntityIncomeItems
-            : DocumentCollectionIndividualIncomeItems),
+            ? DocumentCollectionEntityIncomeOptions
+            : DocumentCollectionIndividualIncomeOptions),
         ].find((option) => option === doc.type)
       ),
       [DocumentCollectionType.custom]: selectedSubject.requestedDocuments.some(
