@@ -6,7 +6,9 @@ namespace App\Insights\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\InsightsInteractionPrompt;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class InteractionPromptData extends Data
 {
     public function __construct(

@@ -10,7 +10,9 @@ use App\Models\Application\InsightsInteractionMessage;
 use Carbon\CarbonImmutable;
 use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class InteractionMessageData extends Data
 {
     public function __construct(

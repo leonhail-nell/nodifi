@@ -7,6 +7,8 @@ namespace Database\Factories\Application;
 use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
+use App\Models\Application\InsightsInteraction;
+use App\Models\Application\InsightsInteractionMessage;
 use App\Models\Application\InsightsInteractionPrompt;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -37,5 +39,31 @@ class InsightsInteractionFactory extends Factory
             ->state([
                 'user_id' => $user?->id ?: User::factory()->create(),
             ]);
+    }
+
+    public function withUserMessage(?InsightsInteractionMessage $message = null, ?string $content = null): self
+    {
+        return $this
+            ->afterCreating(function (InsightsInteraction $interaction) use ($content, $message) {
+                $interaction->messages()->save(
+                    $message ?: InsightsInteractionMessage::factory()
+                        ->forUser()
+                        ->withContent($content)
+                        ->make()
+                );
+            });
+    }
+
+    public function withAssistantMessage(?InsightsInteractionMessage $message = null, ?string $content = null): self
+    {
+        return $this
+            ->afterCreating(function (InsightsInteraction $interaction) use ($content, $message) {
+                $interaction->messages()->save(
+                    $message ?: InsightsInteractionMessage::factory()
+                        ->forAssistant()
+                        ->withContent($content)
+                        ->make()
+                );
+            });
     }
 }

@@ -810,6 +810,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
             Route::get('/prompts', Insights\GetInteractionPromptsController::class)->name('prompts');
+            Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
             Route::post('/{interaction}/messages', Insights\CreateInteractionMessageController::class)->name('messages.store');
         });
     });
