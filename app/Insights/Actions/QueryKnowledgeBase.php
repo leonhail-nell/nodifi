@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Insights\Actions;
 
-use App\Insights\Enums\Role;
 use App\Models\Application\InsightsInteractionMessage;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
+use Generator;
 
 final readonly class QueryKnowledgeBase
 {
     public function __construct(private BedrockAgentRuntimeClient $bedrockAgentRuntimeClient) {}
 
-    public function __invoke(InsightsInteractionMessage $userMessage): InsightsInteractionMessage
+    public function __invoke(InsightsInteractionMessage $userMessage): Generator
     {
         $interaction = $userMessage->interaction;
 
@@ -22,19 +22,15 @@ final readonly class QueryKnowledgeBase
             'request' => $request,
         ]);
 
-        $response = $this->bedrockAgentRuntimeClient->retrieveAndGenerate($request);
+        $response = $this->bedrockAgentRuntimeClient->retrieveAndGenerateStream($request);
+
+        yield from $response->get('stream');
 
         if (is_null($interaction->session_id)) {
             $interaction->update([
                 'session_id' => $response->search('sessionId'),
             ]);
         }
-
-        return $interaction->messages()->create([
-            'role' => Role::Assistant,
-            'content' => $response->search('output.text'),
-            'response' => $response->toArray(),
-        ]);
     }
 
     private function buildRequest(InsightsInteractionMessage $interactionMessage): array

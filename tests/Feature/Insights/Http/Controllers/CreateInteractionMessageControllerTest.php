@@ -3,16 +3,12 @@
 declare(strict_types=1);
 
 use App\Features\NodifiInsights;
-use App\Insights\Enums\Insight;
-use App\Insights\Enums\KnowledgeBase;
-use App\Insights\Enums\LlmModel;
-use App\Insights\Enums\Role;
 use App\Insights\Http\Controllers\CreateInteractionMessageController;
 use App\Models\Application\InsightsInteraction;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
-use Illuminate\Testing\Fluent\AssertableJson;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -44,6 +40,12 @@ describe(CreateInteractionMessageController::class, function () {
 
         mockBedrockRetrieveAndGenerateResponse('Sure, I can help you with that. Here are some lenders that offer motorcycle loans:');
 
+        Str::createRandomStringsUsingSequence([
+            '',
+            'some_message_id',
+            'some_text_part_id',
+        ]);
+
         postJson(
             uri: route('api.v2.insights.interactions.messages.store', [
                 'interaction' => $interaction->id,
@@ -53,23 +55,7 @@ describe(CreateInteractionMessageController::class, function () {
             ]
         )
             ->assertCreated()
-            ->assertJson(fn (AssertableJson $json) => $json
-                ->has('id')
-                ->where('insight', Insight::KnowledgeBase->value)
-                ->where('llmModel', LlmModel::default())
-                ->where('knowledgeBase', KnowledgeBase::default())
-                ->has('messages.0', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('role', Role::User)
-                    ->where('content', 'I want a loan for a motorcycle, please suggest some lenders.')
-                    ->has('createdAt')
-                )
-                ->has('messages.1', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('role', Role::Assistant)
-                    ->where('content', 'Sure, I can help you with that. Here are some lenders that offer motorcycle loans:')
-                    ->has('createdAt')
-                ));
+            ->assertStreamedContent(createStreamedLlmResponseContent('Sure, I can help you with that. Here are some lenders that offer motorcycle loans:'));
     });
     it('saves the request and response to and from the llm', function () {
         Passport::actingAs($this->resolveActor('user'));
@@ -80,6 +66,12 @@ describe(CreateInteractionMessageController::class, function () {
 
         mockBedrockRetrieveAndGenerateResponse('Sure, I can help you with that. Here are some lenders that offer motorcycle loans:');
 
+        Str::createRandomStringsUsingSequence([
+            '',
+            'some_message_id',
+            'some_text_part_id',
+        ]);
+
         postJson(
             uri: route('api.v2.insights.interactions.messages.store', [
                 'interaction' => $interaction->id,
@@ -87,7 +79,9 @@ describe(CreateInteractionMessageController::class, function () {
             data: [
                 'content' => 'I want a loan for a motorcycle, please suggest some lenders.',
             ]
-        );
+        )
+            ->assertCreated()
+            ->assertStreamedContent(createStreamedLlmResponseContent('Sure, I can help you with that. Here are some lenders that offer motorcycle loans:'));
 
         expect($interaction->refresh())
             ->messages->get(0)->request->not->toBeNull()
@@ -97,11 +91,17 @@ describe(CreateInteractionMessageController::class, function () {
 
 function mockBedrockRetrieveAndGenerateResponse(string $output): void
 {
-    $result = new Result([
-        'output' => [
-            'text' => $output,
+    $chunks = [
+        [
+            'output' => [
+                'text' => $output,
+            ],
+            'citations' => [],
         ],
-        'citations' => [],
+    ];
+
+    $result = new Result([
+        'stream' => $chunks,
         'retrievalResults' => [],
         'sessionId' => '01983aa6-acc2-7c12-92ac-984ca28a9dd5',
         'ResponseMetadata' => [
@@ -123,4 +123,23 @@ function mockBedrockRetrieveAndGenerateResponse(string $output): void
     ]);
 
     app()->instance(BedrockAgentRuntimeClient::class, $bedrockAgentClient);
+}
+
+function createStreamedLlmResponseContent(string $response): string
+{
+    return <<<STREAMED
+data: {"type":"start","messageId":"message_some_message_id"}
+
+data: {"type":"text-start","id":"id_some_text_part_id"}
+
+data: {"type":"text-delta","id":"id_some_text_part_id","delta":"{$response}"}
+
+data: {"type":"text-end","id":"id_some_text_part_id"}
+
+data: {"type":"finish"}
+
+data: [DONE]
+
+
+STREAMED;
 }
