@@ -219,8 +219,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             children: [
               {
                 index: true,
-                lazy: async () =>
-                  await import('@/pages/SystemManagement/SystemManagementTools.page').then(convertModule()),
+                lazy: async () => await import('@/pages/SystemManagementTools.page').then(convertModule()),
               },
               {
                 path: paths.systemManagement.integrations.path,
@@ -243,7 +242,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             children: [
               {
                 index: true,
-                lazy: async () => await import('@/pages/Tools/MyCRMTools.page').then(convertModule()),
+                lazy: async () => await import('@/pages/MyCRMTools.page').then(convertModule()),
               },
               {
                 path: paths.tools.glassGuide.path,

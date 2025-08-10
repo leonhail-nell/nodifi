@@ -32,4 +32,10 @@ return [
     'new_submit_via_api' => [
         'enabled' => env('FEATURE_NEW_SUBMIT_VIA_API_ENABLED'),
     ],
+
+    'nodifi_portal' => [
+        'enabled' => env('FEATURE_NODIFI_PORTAL_ENABLED', true),
+        'chances' => env('FEATURE_NODIFI_PORTAL_LOTTERY_CHANCES', 1),
+        'out_of' => env('FEATURE_NODIFI_PORTAL_LOTTERY_OUT_OF', 10),
+    ],
 ];

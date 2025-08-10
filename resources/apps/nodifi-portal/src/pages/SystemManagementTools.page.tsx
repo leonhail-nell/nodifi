@@ -1,7 +1,7 @@
 import { EnumsCrm } from '@nodifi/types';
 import { useCurrentUser } from '@nodifi/ui';
-import { MyCRMEmbeddedToolsPage } from './MyCRMEmbeddedTools.page';
-import { NodifiCRMEmbeddedToolsPage } from './NodifiCRMEmbeddedTools.page';
+import { MyCRMEmbeddedToolsPage } from './SystemManagement/MyCRMEmbeddedTools.page';
+import { NodifiCRMEmbeddedToolsPage } from './SystemManagement/NodifiCRMEmbeddedTools.page';
 
 const SystemManagementToolsPage = () => {
   const { data: currentUser } = useCurrentUser();

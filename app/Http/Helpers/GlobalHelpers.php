@@ -244,9 +244,9 @@ if (! function_exists('isNodifi')) {
 }
 
 if (! function_exists('isNodifiPortal')) {
-    function isNodifiPortal()
+    function isNodifiPortal(bool $nodifiEnabled = false)
     {
-        return Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
+        return $nodifiEnabled && Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
     }
 }
 
@@ -265,8 +265,8 @@ if (! function_exists('isCustomerPortal')) {
 }
 
 if (! function_exists('isInertia')) {
-    function isInertia()
+    function isInertia(bool $nodifiEnabled)
     {
-        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal() && ! isCustomerPortal();
+        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal($nodifiEnabled) && ! isCustomerPortal();
     }
 }
