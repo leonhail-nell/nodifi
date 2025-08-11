@@ -43,23 +43,6 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             new RuntimeException('NodifiCRM ID is not set on the application or lead.'),
         );
 
-        $noteResponse = $salesforce->sobjects('ContentNote', [
-            'method' => 'POST',
-            'body' => [
-                'Title' => $this->brokerNote->subject ?: 'Broker Note',
-                'Content' => base64_encode(
-                    $this->brokerNote->content ?: ''
-                ),
-            ]]);
-
-        $salesforce->sobjects('ContentDocumentLink', [
-            'method' => 'POST',
-            'body' => [
-                'ShareType' => 'V',
-                'LinkedEntityId' => $opportunityId ?: $leadId,
-                'ContentDocumentId' => data_get($noteResponse, 'id'),
-            ]]);
-
         $salesforce->sobjects('File_Note__c', [
             'method' => 'POST',
             'body' => array_filter([

@@ -77,28 +77,6 @@ it('syncs note with various subject/content', function (string $subject, string 
             ],
         ])->once();
 
-        $mock->shouldReceive('sobjects')->with('ContentNote', [
-            'method' => 'POST',
-            'body' => [
-                'Title' => $subject ?: 'Broker Note',
-                'Content' => base64_encode($content ?: ''),
-            ],
-        ])->once()->andReturn([
-            'id' => 'abc123DE4',
-            'success' => true,
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('ContentDocumentLink', [
-            'method' => 'POST',
-            'body' => [
-                'ShareType' => 'V',
-                'LinkedEntityId' => 'abc123DEf',
-                'ContentDocumentId' => 'abc123DE4',
-            ],
-        ])->once()->andReturn([
-            'success' => true,
-        ]);
-
         $mock->shouldReceive('sobjects')->with('File_Note__c', [
             'method' => 'POST',
             'body' => [
