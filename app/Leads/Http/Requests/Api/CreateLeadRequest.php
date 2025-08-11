@@ -189,10 +189,6 @@ class CreateLeadRequest extends FormRequest
             ],
             /**
              * Lead Source
-             *
-             * @var string
-             *
-             * @example Referral - Private Introducer
              */
             'lead_source' => [
                 Rule::enum(LeadSource::class),

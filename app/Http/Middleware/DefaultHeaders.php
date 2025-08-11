@@ -13,11 +13,11 @@ class DefaultHeaders
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->hasHeader('Accept')) {
-            $request->header('Accept', 'application/json');
+            $request->headers->set('Accept', 'application/json');
         }
 
         if (! $request->hasHeader('Content-Type')) {
-            $request->header('Content-Type', 'application/json');
+            $request->headers->set('Content-Type', 'application/json');
         }
 
         return $next($request);
