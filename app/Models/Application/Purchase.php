@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Concerns\InteractsWithKinds;
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
@@ -26,7 +27,7 @@ use Illuminate\Support\Str;
  * @property bool $is_financed
  */
 #[ObservedBy(PurchaseObserver::class)]
-class Purchase extends Model
+class Purchase extends Model implements FamResource
 {
     use CastsEnums;
     use ExternallyIdentifiable;
@@ -386,7 +387,7 @@ class Purchase extends Model
     protected function isFinanced(): Attribute
     {
         return Attribute::get(
-            fn (bool $isFinanced): bool => $this->isAsset() || $isFinanced,
+            fn ($isFinanced): bool => ($this->isAsset() || $isFinanced),
         );
     }
 }

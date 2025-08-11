@@ -167,6 +167,12 @@ class Application extends NodifiApplication
         return parent::financialLogs();
     }
 
+    #[LodataRelationship(name: 'Purchases')]
+    public function purchases(): HasMany
+    {
+        return parent::purchases();
+    }
+
     #[LodataRelationship(name: 'Parts')]
     public function parts(): HasMany
     {
