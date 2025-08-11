@@ -41,6 +41,11 @@ export const initializeRum = async (): Promise<boolean> => {
   try {
     const config = getDatadogConfig();
 
+    if (config.env === 'local') {
+      console.warn('DataDog RUM: Initialization skipped in non-production environment');
+      return false;
+    }
+
     if (!config.applicationId || !config.clientToken) {
       console.warn('DataDog RUM: Missing required configuration');
       return false;
@@ -99,6 +104,11 @@ export const initializeLogs = async (): Promise<boolean> => {
   try {
     const config = getDatadogConfig();
 
+    if (config.env === 'local') {
+      console.warn('DataDog Logs: Initialization skipped in non-production environment');
+      return false;
+    }
+
     if (!config.clientToken) {
       console.warn('DataDog Logs: Missing client token');
       return false;
@@ -115,7 +125,7 @@ export const initializeLogs = async (): Promise<boolean> => {
       service: config.service,
       env: config.env,
       forwardErrorsToLogs: true,
-      forwardConsoleLogs: config.env === 'dev' ? 'all' : ['warn', 'error'],
+      forwardConsoleLogs: 'all',
       sessionSampleRate: config.sessionSampleRate,
     });
 
