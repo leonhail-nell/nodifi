@@ -25,15 +25,17 @@ export const AuthContainer = ({ backToLoginPath, children, brandLogo }: AuthCont
               justifyContent: 'flex-start',
             }}
           >
-            <Box
-              component={'img'}
-              sx={{
-                maxWidth: '100%',
-                maxHeight: '100%',
-              }}
-              src={brandLogo}
-              alt="brand logo"
-            />
+            {brandLogo && (
+              <Box
+                component={'img'}
+                sx={{
+                  maxWidth: '100%',
+                  maxHeight: '100%',
+                }}
+                src={brandLogo}
+                alt="brand logo"
+              />
+            )}
           </Box>
 
           {backToLoginPath && (
