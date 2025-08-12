@@ -2,6 +2,7 @@
 
 use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Money\Money;
+use App\Services\NodifiPortalLotteryService;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -229,6 +230,13 @@ if (! function_exists('getCurrentTenantDomain')) {
     }
 }
 
+if (! function_exists('nodifiPortalLottery')) {
+    function nodifiPortalLottery(): bool
+    {
+        return NodifiPortalLotteryService::getNodifiPortalResult();
+    }
+}
+
 if (! function_exists('isAfx')) {
     function isAfx(): bool
     {
@@ -244,9 +252,9 @@ if (! function_exists('isNodifi')) {
 }
 
 if (! function_exists('isNodifiPortal')) {
-    function isNodifiPortal(bool $nodifiEnabled = false)
+    function isNodifiPortal()
     {
-        return $nodifiEnabled && Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
+        return nodifiPortalLottery() && Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
     }
 }
 
@@ -265,8 +273,8 @@ if (! function_exists('isCustomerPortal')) {
 }
 
 if (! function_exists('isInertia')) {
-    function isInertia(bool $nodifiEnabled)
+    function isInertia()
     {
-        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal($nodifiEnabled) && ! isCustomerPortal();
+        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal() && ! isCustomerPortal();
     }
 }

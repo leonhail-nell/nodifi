@@ -9,7 +9,6 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Lottery;
 use Spatie\Csp\AddCspHeaders;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
@@ -43,15 +42,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 'wildcard.include',
             ])->group(__DIR__.'/../routes/json-api.php');
 
-            $nodifiEnabled = config('features.nodifi_portal.enabled');
-
-            if (! app()->runningUnitTests() && $nodifiEnabled) {
-                $nodifiEnabled = Lottery::odds(config('features.nodifi_portal.chances'), config('features.nodifi_portal.out_of'))->choose();
-            }
+            $nodifiEnabled = nodifiPortalLottery();
 
             foreach (
                 [
-                    ...$nodifiEnabled ? array_filter(config('app.nodifi_domains')) : [],
+                    ...$nodifiEnabled || app()->runningUnitTests() ? array_filter(config('app.nodifi_domains')) : [],
                     ...array_filter(config('app.afx_domains')),
                     ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
                     ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.customer_portal_domains') ?: [])),
