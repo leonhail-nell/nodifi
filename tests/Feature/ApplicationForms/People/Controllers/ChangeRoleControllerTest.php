@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds;
 use Laravel\Passport\Passport;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -24,6 +26,10 @@ it('changes the role to a non-borrowing spouse', function () {
 
     $person = $application->primaryApplicant();
 
+    $person->privacyDisclosures()->save(
+        $privacyDisclosure = PrivacyDisclosure::factory()->current()->sent()->for($application)->create()
+    );
+
     patchJson(
         uri: route('api.v2.applications.forms.people.change-role', [
             'application' => $application->guid,
@@ -38,6 +44,8 @@ it('changes the role to a non-borrowing spouse', function () {
     expect($person->refresh()->parentParts)
         ->toHaveCount(1)
         ->first()->kind_type->toBe(Kinds\Part::nonBorrowingSpouse());
+
+    expect($privacyDisclosure->fresh()->isVoid())->toBeFalse();
 });
 
 it('changes the role to an applicant', function () {
@@ -46,6 +54,10 @@ it('changes the role to an applicant', function () {
     ]);
 
     $person = $application->people->first->isNonBorrower();
+
+    $person->privacyDisclosures()->save(
+        $privacyDisclosure = PrivacyDisclosure::factory()->current()->sent()->for($application)->create()
+    );
 
     patchJson(
         uri: route('api.v2.applications.forms.people.change-role', [
@@ -61,6 +73,8 @@ it('changes the role to an applicant', function () {
     expect($person->refresh()->parentParts)
         ->toHaveCount(1)
         ->first()->kind_type->toBe(Kinds\Part::applicant());
+
+    expect($privacyDisclosure->fresh()->isVoid())->toBeTrue();
 });
 
 it('validates the payload', function () {

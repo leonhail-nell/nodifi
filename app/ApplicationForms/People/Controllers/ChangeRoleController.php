@@ -40,6 +40,10 @@ class ChangeRoleController
             ])
         );
 
+        if ($person->isNonBorrower() && $kind->isApplicant()) {
+            $person->privacyDisclosure?->void();
+        }
+
         return PersonData::fromPerson($reattachPerson($person, $kind));
     }
 }
