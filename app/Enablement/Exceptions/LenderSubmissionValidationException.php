@@ -12,7 +12,7 @@ class LenderSubmissionValidationException extends RuntimeException
     public static function unableToPrepareSubmission(Throwable $previous): self
     {
         return new self(
-            message: 'Application unable to be submitted, please submit a bug report and contact your broker success manager for assistance.',
+            message: 'Application unable to be submitted, please submit a bug report for assistance.',
             previous: $previous
         );
     }

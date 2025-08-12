@@ -181,10 +181,7 @@ export const EditCpdDocumentContent = () => {
 
             {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && downloadErrors.length > 0 ? (
               <Typography variant={'body2'} fontWeight={400}>
-                The following data is missing, please contact your broker success manager for assistance or submit a{' '}
-                <Link href={bugReportUrl} target={'_blank'} rel={'noreferrer'} color={'inherit'}>
-                  bug report.
-                </Link>
+                The following data is missing.
               </Typography>
             ) : (
               <Typography variant={'body2'} fontWeight={400}>

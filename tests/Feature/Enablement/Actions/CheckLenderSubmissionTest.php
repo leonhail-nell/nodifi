@@ -41,7 +41,7 @@ it('gets submission error when the application is not yet ready for submission',
     expect(fn () => app(CheckLenderSubmission::class)($application))
         ->toThrow(LenderSubmissionValidationException::class)
         ->and(fn ($e) => expect($e->errors())->toMatchArray([
-            'message' => 'Application unable to be submitted, please submit a bug report and contact your broker success manager for assistance.',
+            'message' => 'Application unable to be submitted, please submit a bug report for assistance.',
         ]));
 });
 
@@ -57,6 +57,6 @@ it('can merge all submission errors in an application', function () {
     expect(fn () => app(CheckLenderSubmission::class)($application))
         ->toThrow(LenderSubmissionValidationException::class)
         ->and(fn ($e) => expect($e->errors())->toMatchArray([
-            'message' => 'Application unable to be submitted, please submit a bug report and contact your broker success manager for assistance.',
+            'message' => 'Application unable to be submitted, please submit a bug report for assistance.',
         ]));
 });

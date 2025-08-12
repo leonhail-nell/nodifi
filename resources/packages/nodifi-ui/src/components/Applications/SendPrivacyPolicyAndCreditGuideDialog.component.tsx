@@ -245,7 +245,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
               {validatePrivacyAndCreditGuideErrorData.status === HTTP_STATUS.UNPROCESSABLE_ENTITY &&
               errors.length > 0 ? (
                 <Typography variant={'body2'} fontWeight={400}>
-                  The following data is missing, please contact your broker success manager for assistance.
+                  The following data is missing.
                 </Typography>
               ) : (
                 <Typography variant={'body2'} fontWeight={400}>
