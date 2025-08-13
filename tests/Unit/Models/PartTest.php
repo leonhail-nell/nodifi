@@ -50,4 +50,16 @@ describe(Part::class, function () {
             ->purpose->toBe('')
             ->consolidatedGroupName->toBe('');
     });
+
+    it('identifies a guarantor part', function () {
+      $part = Part::factory()->guarantor()->create();
+
+      expect($part->isGuarantor())->toBe(true);
+    });
+
+    it('identifies a non guarantor part', function () {
+      $part = Part::factory()->director()->create();
+
+      expect($part->isNotGuarantor())->toBe(true);
+    });
 });

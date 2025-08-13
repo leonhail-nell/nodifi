@@ -31,10 +31,12 @@ readonly class Content
         $partKindName = match (true) {
             $nodeData->kind->name === Kinds\Part::applicant()->label => 'Primary Entity',
             $nodeData->kind->name === Kinds\Part::specialPurposeVehicle()->label => 'Entity',
+            $nodeData->kind->name === Kinds\Part::guarantor()->label => 'Guarantor',
             default => $nodeData->kind->name,
         };
         $purpose = match (true) {
             $nodeData->kind->name === Kinds\Part::applicant()->label => 'Primary Entity',
+            $nodeData->kind->name === Kinds\Part::guarantor()->label => 'Guarantor',
             default => $nodeData->meta->purpose ?: 'Entity',
         };
 

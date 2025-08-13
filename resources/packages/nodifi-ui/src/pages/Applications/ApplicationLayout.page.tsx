@@ -16,8 +16,8 @@ import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from 
 export const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();
   const { data: applicationData, isLoading } = useApplication(application);
-  const { data: roleTreeData } = useRoleTree(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
+  const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
 
   const addPrimaryEntityPath = useMemo(
     () =>

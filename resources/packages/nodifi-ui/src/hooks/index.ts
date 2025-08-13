@@ -262,6 +262,12 @@ export { useEditMonthlyLivingExpensesOld } from './ConsumerAsset/Expenses/useEdi
 export { useMonthlyLivingExpenses } from './ConsumerAsset/Expenses/useMonthlyLivingExpenses';
 export { useMonthlyLivingExpensesOld } from './ConsumerAsset/Expenses/useMonthlyLivingExpensesOld';
 
+// Consumer Asset - Guarantors
+export { useAddGuarantor } from './ConsumerAsset/Guarantors/useAddGuarantor';
+export { useAddIndividualGuarantor } from './ConsumerAsset/Guarantors/useAddIndividualGuarantor';
+export { useGuarantorRoleTree } from './ConsumerAsset/Guarantors/useGuarantorRoleTree';
+export { useUpdateGuarantor } from './ConsumerAsset/Guarantors/useUpdateGuarantor';
+
 // Consumer Asset - Income
 export { useApplicant } from './ConsumerAsset/Income/useApplicant';
 export { useCreateIncome } from './ConsumerAsset/Income/useCreateIncome';

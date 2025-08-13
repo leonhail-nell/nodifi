@@ -564,6 +564,24 @@ it('identifies if the application is commercial individual', function (
     $this->assertSame($expected, $application->isCommercialIndividual());
 })->with('commercialIndividualProvider');
 
+it('identifies if the application is not commercial individual', function (
+    Kinds\Loan $kind,
+    string $financeForBusinessPurposes,
+    bool $expected,
+) {
+     /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+
+    $application->loan()->save(
+        Loan::factory()->create([
+            'kind_id' => (string) $kind,
+            'finance_for_business_purposes' => $financeForBusinessPurposes,
+        ])
+    );
+
+    $this->assertSame($expected, $application->isNotCommercialIndividual());
+})->with('notCommercialIndividualProvider');
+
 it('determines user can access application', function () {
     /** @var \App\Models\Application\Application */
     $application = Application::factory()->owned()->create();
@@ -1641,6 +1659,31 @@ dataset('commercialIndividualProvider', function () {
             fn () => Kinds\Loan::individual(),
             'No',
             false,
+        ],
+    ];
+});
+
+dataset('notCommercialIndividualProvider', function () {
+    return [
+        'Commercial - Sole Trader' => [
+            fn () => Kinds\Loan::soleTrader(),
+            'Yes',
+            false,
+        ],
+        'Commercial - PAYG Chattel Mortgage' => [
+            fn () => Kinds\Loan::individual(),
+            'Yes',
+            false,
+        ],
+        'Commercial - Partnership' => [
+            fn () => Kinds\Loan::partnership(),
+            'Yes',
+            true,
+        ],
+        'Consumer - Individual' => [
+            fn () => Kinds\Loan::individual(),
+            'No',
+            true,
         ],
     ];
 });

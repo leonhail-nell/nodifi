@@ -79,4 +79,6 @@ export const Modal = {
   ChangeToApplicantDialog: 'change-to-applicant-dialog',
   EditConsolidatedGroupNameDialog: 'edit-consolidated-group-name-dialog',
   NodeDeleteDialog: 'node-delete-dialog',
+  GuarantorDeleteDialog: 'guarantor-delete-dialog',
+  GuarantorUpdateDialog: 'guarantor-update-dialog',
 } as const;

@@ -6,6 +6,7 @@ namespace App\View\Components\Applications;
 
 use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
+use App\Models\Application\Part;
 use App\Nodifi\Money\Money;
 use App\Values\Abn;
 use App\Values\Acn;
@@ -21,6 +22,16 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
         $primaryApplicant = $this->application->primaryBusiness();
         $applicantName = ($this->application->primaryBusiness()?->name() ?? $this->application->primaryApplicant()?->name()) ?: 'Unknown Applicant';
         $loan = $this->application->loan;
+        $keyPeople = $this->application
+            ->loan
+            ?->childParts
+            ->filter->isPeople()
+            ->values() ?: collect();
+        $businessGuarantors = $this->application
+            ->loan?->childParts
+            ->filter->isBusiness()
+            ->values() ?: collect();
+        $isCommercialIndividual = $this->application->isCommercialIndividual();
 
         return view('components.applications.application-for-business-summary', [
             'applicantName' => $applicantName,
@@ -30,6 +41,20 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
             'applicantAcn' => filled($primaryApplicant?->acn_number)
                 ? Acn::make($primaryApplicant->acn_number)->formatted
                 : '',
+
+            'displayKeyPeople' => $keyPeople->isNotEmpty() && $isCommercialIndividual,
+            'keyPeople' => $keyPeople->map(fn (Part $part) => (object) [
+                'role' => $part->kind->name ?? '-',
+                'name' => $part->child->display_name ?? '-',
+                'phone' => $part->child->mobile_phone
+                    ?? $part->child->other_phone
+                    ?? '-',
+                'email' => $part->child->email ?? '-',
+            ]),
+            'displayBusinessGuarantors' => $businessGuarantors->isNotEmpty() && $isCommercialIndividual,
+            'businessGuarantors' => $businessGuarantors->map(fn (Part $part) => (object) [
+                'name' => $part->child->display_name ?? '-',
+            ]),
 
             'loanSpecificDetails' => $loan?->product_type ? $this->loanSpecificDetails($loan->product_type) : collect(),
 

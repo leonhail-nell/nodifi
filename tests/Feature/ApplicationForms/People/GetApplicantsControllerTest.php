@@ -7,6 +7,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
+use App\Nodifi\Enum\Kinds\Part;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -39,5 +40,37 @@ it('only returns people who are attached directly to the loan', function () {
                 ->toHaveCount(2)
                 ->{0}->entity->id->toBe($application->primaryApplicant()->id)
                 ->{1}->entity->id->toBe($application->getNonBorrower()->id);
+        });
+});
+
+it('only returns the primary applicant for commercial individual application', function () {
+    $actor = $this->resolveActor('user');
+
+    Passport::actingAs($actor);
+
+    $application = Application::factory()->commercialIndividual()->create([
+        'owner_user_id' => $actor->id,
+    ]);
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Part::guarantor())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Part::guarantor())
+        ->save();
+
+    getJson(route('api.v2.applications.forms.people.applicants', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(function ($response) use ($application) {
+            expect($response->json())
+                ->toHaveCount(1)
+                ->{0}->entity->id->toBe($application->primaryApplicant()->id);
         });
 });

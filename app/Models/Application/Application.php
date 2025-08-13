@@ -1403,6 +1403,11 @@ class Application extends Model
         ]);
     }
 
+    public function isNotCommercialIndividual(): bool
+    {
+        return ! $this->isCommercialIndividual();
+    }
+
     public function isCoPilotReferredBy(User $user): bool
     {
         return $this->isReferredBy($user)

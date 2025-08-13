@@ -130,6 +130,16 @@ class Part extends Model implements FamResource
         return $this->kind_type === PartKind::specialPurposeVehicle();
     }
 
+    public function isGuarantor(): bool
+    {
+        return $this->kind_type === PartKind::guarantor();
+    }
+
+    public function isNotGuarantor(): bool
+    {
+        return ! $this->isGuarantor();
+    }
+
     public function isApplicant(): bool
     {
         return $this->kind_type === PartKind::applicant();

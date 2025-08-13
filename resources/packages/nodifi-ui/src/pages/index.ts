@@ -178,6 +178,12 @@ export { ReferencesConsumerEdit } from './ConsumerAsset/References/ReferencesCon
 export { ReferencesConsumerIndex } from './ConsumerAsset/References/ReferencesConsumerIndex.page';
 export { ReferencesConsumerWizard } from './ConsumerAsset/References/ReferencesConsumerWizard.page';
 
+// Consumer Asset > Guarantor
+export { GuarantorRoleTreeAddBusiness } from './ConsumerAsset/Guarantor/GuarantorRoleTreeAddBusiness.page';
+export { GuarantorRoleTreeAddPerson } from './ConsumerAsset/Guarantor/GuarantorRoleTreeAddPerson.page';
+export { GuarantorRoleTreeLayout } from './ConsumerAsset/Guarantor/GuarantorRoleTreeLayout.page';
+export { NoGuarantor } from './ConsumerAsset/Guarantor/NoGuarantor.page';
+
 // Equifax
 export { EquifaxPage } from './Equifax/Equifax.page';
 export { EquifaxApplyReportPage } from './Equifax/EquifaxApplyReport.page';

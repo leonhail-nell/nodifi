@@ -80,6 +80,20 @@ final readonly class PartTree
     }
 
     /**
+     * Get the Guarantors structures attached to this part tree.
+     *
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
+     */
+    public function guarantors(): ?Collection
+    {
+        return $this->application
+            ->loan
+            ?->childParts
+            ->filter->isGuarantor()
+            ->values();
+    }
+
+    /**
      * Get the key contacts attached to this part tree.
      *
      * @return \Illuminate\Support\Collection<\App\Models\Application\Person>

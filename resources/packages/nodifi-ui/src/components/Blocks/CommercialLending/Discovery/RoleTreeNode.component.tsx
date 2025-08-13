@@ -1,6 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams, useRevalidator } from 'react-router-dom';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';
 import { useDeleteNode } from '../../../../hooks';
@@ -29,6 +29,12 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
 
   const isPrimaryBorrower = props.data.partKindId === NodifiEnumKindsPart.Applicant;
   const isSpv = props.data.partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle;
+  const isGuarantor = props.data.partKindId === NodifiEnumKindsPart.Guarantor;
+
+  const hideDeleteAction = useMemo(
+    () => isPrimaryBorrower || isSpv || isGuarantor,
+    [isPrimaryBorrower, isSpv, isGuarantor]
+  );
 
   return (
     <>
@@ -72,7 +78,7 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
           setOpen(true);
         }}
         primary={isPrimaryBorrower}
-        hideDeleteAction={isPrimaryBorrower || isSpv}
+        hideDeleteAction={hideDeleteAction}
         renderTopHandle={<Handle {...handleProps('target', Position.Top)} />}
         renderBottomHandle={<Handle {...handleProps('source', Position.Bottom)} />}
         renderControl={

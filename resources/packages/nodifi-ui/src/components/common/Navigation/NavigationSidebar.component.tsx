@@ -62,7 +62,7 @@ const ApplicationList = () => {
     }
 
     if (isIndividualNotForBusiness) {
-      return IndividualNavigationItems;
+      return IndividualNavigationItems.filter((item) => !['individual/guarantor'].includes(item.route));
     }
 
     if (isIndividualForBusiness) {
@@ -98,17 +98,21 @@ const ApplicationList = () => {
 
 const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) => {
   const { application } = useNavigationContext();
-  const { isCommercial, isBusiness } = useApplicationType();
+  const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
 
   const createPath = useCallback(
     (route: string) => {
+      if (isIndividualForBusiness) {
+        return `individual/guarantor/role-tree/${structureId}/${nodeId}/${route}`;
+      }
+
       if (isCommercial) {
         return `commercial/discovery/role-tree/${structureId}/${nodeId}/${route}`;
       }
 
       return `business/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;
     },
-    [nodeId, structureId, isCommercial]
+    [nodeId, structureId, isCommercial, isIndividualForBusiness]
   );
 
   const nodeNavigationItems = useMemo(() => {
@@ -118,14 +122,14 @@ const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) =>
         : CommercialLendingNodePeopleNavigationItems;
     }
 
-    if (isBusiness) {
+    if (isBusiness || isIndividualForBusiness) {
       return ensurePersonOrBusinessKindId(entityParentKindId) === NodifiEnumKindsBusiness.Business
         ? BusinessEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
         : BusinessEntityNavigationItems;
     }
 
     return [];
-  }, [isCommercial, isBusiness, entityParentKindId]);
+  }, [isCommercial, isBusiness, entityParentKindId, isIndividualForBusiness]);
 
   if (!application?.applicationType) {
     throw new Error('Application type is required');

@@ -39,6 +39,20 @@ class RoleTreeData extends Data
         );
     }
 
+    public static function fromApplicationForCommercialIndividual(Application $application): self
+    {
+        $partTree = PartTree::make($application);
+
+        $structures = collect($partTree->guarantors());
+
+        return new self(
+            hasConsolidatedGroup: false,
+            consolidatedGroupName: '',
+            financialScorecardId: '',
+            structures: NodeData::collection($structures)
+        );
+    }
+
     private static function getFinancialScorecardId(PartTree $partTree, Application $application): string
     {
         if (! $partTree->hasConsolidatedGroup()) {

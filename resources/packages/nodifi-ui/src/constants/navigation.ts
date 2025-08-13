@@ -9,6 +9,7 @@ import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
 import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
 import PeopleOutline from '@mui/icons-material/PeopleOutline';
+import PriceCheckOutlinedIcon from '@mui/icons-material/PriceCheckOutlined';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 
 export const IndividualNavigationItems = [
@@ -41,6 +42,11 @@ export const IndividualNavigationItems = [
     route: 'individual/references',
     title: 'References',
     icon: FactCheckOutlined,
+  },
+  {
+    route: 'individual/guarantor',
+    title: 'Guarantor',
+    icon: PriceCheckOutlinedIcon,
   },
 ];
 

@@ -193,6 +193,7 @@ export { BusinessNameAndDescription } from './BASCalculator/BusinessNameAndDescr
 export { AddBusiness } from './Blocks/AddBusiness.component';
 export { AddIndividualPerson } from './Blocks/AddIndividualPerson.component';
 export { ConsumerNoEntries } from './Blocks/ConsumerNoEntries.component';
+export { EditGuarantorDialog } from './Blocks/EditGuarantorDialog.component';
 
 // Blocks > AccountSettings components
 export { AccountDefaultGroupEdit } from './Blocks/AccountSettings/AccountDefaultGroupEdit.component';

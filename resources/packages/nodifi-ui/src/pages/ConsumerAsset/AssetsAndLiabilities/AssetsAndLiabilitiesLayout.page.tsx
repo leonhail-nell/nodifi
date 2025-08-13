@@ -2,6 +2,7 @@ import Add from '@mui/icons-material/Add';
 import PeopleOutlined from '@mui/icons-material/PeopleOutlined';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
+import { startCase } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -13,11 +14,11 @@ import {
   PageTitle,
   PageTitleProps,
 } from '../../../components';
-import { usePeople } from '../../../hooks';
+import { useApplicants } from '../../../hooks';
 
 export const AssetsAndLiabilitiesLayout = () => {
   const { person, application } = useParams();
-  const { data: people, isFetching, isSuccess } = usePeople(application, { useErrorBoundary: true });
+  const { data: applicants, isFetching, isSuccess } = useApplicants(application, { useErrorBoundary: true });
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
 
   const navigate = useNavigate();
@@ -40,14 +41,14 @@ export const AssetsAndLiabilitiesLayout = () => {
   }, [currentTab, navigate]);
 
   useEffect(() => {
-    if (isSuccess && !person && people.length > 1) {
+    if (isSuccess && !person && applicants.length > 1) {
       return setCurrentTab('household');
     }
 
     if (person) {
       setCurrentTab(person);
     }
-  }, [isSuccess, people?.length, person]);
+  }, [isSuccess, applicants?.length, person]);
 
   if (isFetching) {
     <PageLoader isLoading />;
@@ -70,7 +71,7 @@ export const AssetsAndLiabilitiesLayout = () => {
           }}
         >
           <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
-            {isSuccess && people && people?.length > 1 && (
+            {isSuccess && applicants && applicants?.length > 1 && (
               <Tab
                 key={'household'}
                 label={
@@ -89,28 +90,28 @@ export const AssetsAndLiabilitiesLayout = () => {
                 value={'household'}
               />
             )}
-            {people?.map((person) => (
+            {applicants?.map((applicant) => (
               <Tab
-                key={person.id}
+                key={applicant.id}
                 label={
                   <Stack direction={'row'} alignItems={'center'} spacing={1}>
                     <PersonOutlined />
 
                     <Stack alignItems={'self-start'} width={'100%'}>
                       <Typography align={'left'} variant={'body2'} width={'100%'} noWrap textTransform={'capitalize'}>
-                        {person.name}
+                        {startCase(applicant.entity.name)}
                       </Typography>
-                      {person.kind && (
+                      {applicant.kind && (
                         <Typography align={'left'} variant={'caption'} width={'100%'} noWrap>
-                          {person.kind.name}
+                          {applicant.kind.name}
                         </Typography>
                       )}
                     </Stack>
                   </Stack>
                 }
                 component={Link}
-                to={`./${person.id}`}
-                value={person.id}
+                to={`./${applicant.entity.id}`}
+                value={applicant.entity.id}
               />
             ))}
           </Tabs>

@@ -39,6 +39,10 @@ export const QueryKeys = {
           [...QueryKeys.applications.forms.roleTree.all(application), 'businesses', 'attached'] as const,
         people: (application: string) =>
           [...QueryKeys.applications.forms.roleTree.all(application), 'people', 'attached'] as const,
+        guarantors: {
+          all: (application: string) =>
+            [...QueryKeys.applications.show(application), 'forms', 'role-tree', 'guarantors'] as const,
+        },
       },
     },
     enablement: {

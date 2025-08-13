@@ -10,6 +10,7 @@ export { EntitiesLoader } from './EntitiesLoader.loader';
 export { EntityStructureLoader } from './EntityStructureLoader.loader';
 export { FeasibilityLoader } from './FeasibilityLoader.loader';
 export { FeasibilityToolLoader } from './FeasibilityToolLoader.loader';
+export { GuarantorLoader } from './GuarantorLoader.loader';
 export { IncomeLoader } from './IncomeLoader.loader';
 export { IndividualApplicationLoader } from './IndividualApplicationLoader.loader';
 export { IndividualNodeLoader } from './IndividualNodeLoader.loader';

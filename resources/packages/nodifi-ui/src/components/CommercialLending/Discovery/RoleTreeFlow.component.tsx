@@ -6,7 +6,13 @@ import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
-import { DeleteDialog, EditSpvDialog, EntitySearchDrawer, RoleTree as RoleTreeBlock } from '../../../components';
+import {
+  DeleteDialog,
+  EditGuarantorDialog,
+  EditSpvDialog,
+  EntitySearchDrawer,
+  RoleTree as RoleTreeBlock,
+} from '../../../components';
 import { Modal } from '../../../constants';
 import { useDeleteNode, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers';
@@ -23,6 +29,9 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
   const deleteNode = useDeleteNode();
   const navigate = useNavigate();
   const [open] = useModal(Modal.ExistingEntitiesDrawer);
+  const [openGuarantorUpdateDialog, closeGuarantorUpdateDialog, isGuarantorDialogOpen] = useModal(
+    Modal.GuarantorUpdateDialog
+  );
 
   const [openEditSpvDialog, setOpenEditSpvDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
@@ -30,6 +39,11 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
   const title = useMemo(() => (data ? getNodeTitle(data) : ''), [data]);
 
   const isSpv = data?.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle;
+  const isGuarantor = data?.kind.id === NodifiEnumKindsPart.Guarantor;
+
+  const isEditablePurpose = useMemo(() => {
+    return isSpv || isGuarantor;
+  }, [isSpv, isGuarantor]);
 
   const handleDelete = useCallback(() => {
     deleteNode.mutate(
@@ -44,6 +58,15 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
     );
   }, [deleteNode, notifications, application, data, setOpenDeleteDialog, navigate]);
 
+  const handleEditPurpose = useCallback(() => {
+    if (isSpv) {
+      setOpenEditSpvDialog(true);
+    } else if (isGuarantor) {
+      openGuarantorUpdateDialog();
+    }
+  }, [isSpv, isGuarantor, openGuarantorUpdateDialog]);
+
+  // Note: ReactFlowProvider needs to be a parent of RoleTree as per: https://reactflow.dev/learn/troubleshooting#001
   return (
     <ReactFlowProvider>
       <EditSpvDialog
@@ -51,6 +74,13 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
         purpose={data?.meta.purpose}
         open={openEditSpvDialog}
         onClose={() => setOpenEditSpvDialog(false)}
+        onDelete={allowDeleteNode ? () => setOpenDeleteDialog(true) : undefined}
+      />
+      <EditGuarantorDialog
+        title={'Edit Purpose'}
+        purpose={data?.meta.purpose}
+        open={isGuarantorDialogOpen}
+        onClose={closeGuarantorUpdateDialog}
         onDelete={allowDeleteNode ? () => setOpenDeleteDialog(true) : undefined}
       />
       <DeleteDialog
@@ -65,15 +95,11 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
       <EntitySearchDrawer onSuccess={() => navigate('../../')} />
 
       <Stack direction={'row'} spacing={1} justifyContent={'center'} alignItems={'center'} mt={5}>
-        <Typography
-          variant="h6"
-          onClick={() => (isSpv ? setOpenEditSpvDialog(true) : undefined)}
-          sx={{ cursor: isSpv ? 'pointer' : 'inherit' }}
-        >
+        <Typography variant="h6" onClick={handleEditPurpose} sx={{ cursor: isEditablePurpose ? 'pointer' : 'inherit' }}>
           {title}
         </Typography>
-        {isSpv && (
-          <IconButton data-testid={'editSPVPurposeIcon'} color={'info'} onClick={() => setOpenEditSpvDialog(true)}>
+        {isEditablePurpose && (
+          <IconButton data-testid={'editSPVPurposeIcon'} color={'info'} onClick={handleEditPurpose}>
             <EditOutlined fontSize={'small'} />
           </IconButton>
         )}

@@ -11,20 +11,18 @@ import {
   ReferencesTable,
 } from '../../../components';
 import { Modal } from '../../../constants';
-import { useDeleteReference, useModal, useReferences } from '../../../hooks';
+import { useApplicationType, useDeleteReference, useModal, useReferences } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-
-type ButtonProps = {
-  label?: string;
-  to: string;
-};
+import { ApplicationFormNavigationButtonProps } from '../../../types';
 
 type ReferencesBrokerIndexProps = {
-  backButtonProps: ButtonProps;
+  backButtonProps: ApplicationFormNavigationButtonProps;
+  nextButtonProps?: ApplicationFormNavigationButtonProps;
 };
 
-export const ReferencesBrokerIndex = ({ backButtonProps }: ReferencesBrokerIndexProps) => {
+export const ReferencesBrokerIndex = ({ backButtonProps, nextButtonProps }: ReferencesBrokerIndexProps) => {
   const { application } = useParams();
+  const { isIndividualForBusiness } = useApplicationType();
   const { data: references, isLoading: isReferencesLoading } = useReferences(application);
   const { mutate: deleteReference } = useDeleteReference();
   const { addNotification } = useNotifications();
@@ -94,6 +92,13 @@ export const ReferencesBrokerIndex = ({ backButtonProps }: ReferencesBrokerIndex
       />
 
       <PageActions
+        {...(isIndividualForBusiness &&
+          nextButtonProps && {
+            primaryAction: {
+              text: nextButtonProps.label ?? 'Next',
+              onClick: () => navigate(nextButtonProps.to),
+            },
+          })}
         tertiaryAction={{
           text: backButtonProps.label ?? 'Back',
           onClick: () => navigate(backButtonProps.to),

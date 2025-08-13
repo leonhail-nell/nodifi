@@ -85,6 +85,20 @@ beforeEach(function () {
         ->as(Kinds\Part::trustee())
         ->save();
 
+    // Guarantor 1.
+    $guarantor1Part = AddApplicationPart::make($this->application)
+        ->add($this->guarantor1 = Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+    
+    // Guarantor 1.
+    $guarantor2Part = AddApplicationPart::make($this->application)
+        ->add($this->guarantor2 = Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
     // Special purpose vehicle 2.
     $spv2Part = AddApplicationPart::make($this->application)
         ->add($spv2 = Business::factory()->trust()->create())
@@ -108,8 +122,8 @@ beforeEach(function () {
 
 describe(PartTree::class, function () {
     it('returns attached entities without duplicates', function () {
-        expect(PartTree::make($this->application)->entities())->toHaveCount(11);
-        expect(PartTree::make($this->application)->parts())->toHaveCount(13);
+        expect(PartTree::make($this->application)->entities())->toHaveCount(13);
+        expect(PartTree::make($this->application)->parts())->toHaveCount(15);
     });
 
     it('can tell if a model is in the part tree', function () {
@@ -204,21 +218,29 @@ describe(PartTree::class, function () {
             ->first()->child->id->toBe($this->spv1->id);
     });
 
+    it('lists guarantors', function () {
+        expect(PartTree::make($this->application)->guarantors())
+            ->toHaveCount(2)
+            ->first()->toBeInstanceOf(Part::class)
+            ->first()->child->id->toBe($this->guarantor1->id)
+            ->last()->child->id->toBe($this->guarantor2->id);
+    });
+
     it('lists people', function () {
         expect(PartTree::make($this->application)->people())
-            ->toHaveCount(5)
+            ->toHaveCount(6)
             ->toContainOnlyInstancesOf(Person::class);
     });
 
     it('lists parts', function () {
         expect(PartTree::make($this->application)->parts())
-            ->toHaveCount(13)
+            ->toHaveCount(15)
             ->toContainOnlyInstancesOf(Part::class);
     });
 
     it('lists businesses', function () {
         expect(PartTree::make($this->application)->businesses())
-            ->toHaveCount(6)
+            ->toHaveCount(7)
             ->toContainOnlyInstancesOf(Business::class);
     });
 

@@ -139,5 +139,9 @@ export function getNodeTitle(structure: App.ApplicationForms.RoleTree.Data.Respo
     );
   }
 
+  if (structure.kind.id === NodifiEnumKindsPart.Guarantor) {
+    return structure.meta.purpose || 'Guarantor';
+  }
+
   return 'Primary Entity';
 }

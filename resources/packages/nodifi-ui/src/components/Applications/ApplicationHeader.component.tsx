@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { LendersWithoutFlow, Modal } from '../../constants';
 import {
   useApplication,
+  useBusinessOrCommercialLayoutRoute,
   useCurrentUser,
   useFeatureAccess,
   useGetLenderFlow,
@@ -29,7 +30,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { data: user } = useCurrentUser();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { data: applicationData } = useApplication(application);
-  const { data: roleTreeData } = useRoleTree(application);
+  const { isRoute } = useBusinessOrCommercialLayoutRoute();
+  const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
   const { isLoading: isSubmittingCoPilot } = useSubmitCoPilotApplication();
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(

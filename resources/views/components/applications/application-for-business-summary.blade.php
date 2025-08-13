@@ -19,6 +19,38 @@
             @endif
         </div>
 
+        @if($displayKeyPeople)
+          <h2 class="mt-4">Key People</h2>
+
+          <table class="table mb-0 mt-2">
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($keyPeople as $keyPerson)
+                    <tr>
+                        <td>{{ $keyPerson->role }}</td>
+                        <td>{{ $keyPerson->name }}</td>
+                        <td>{{ $keyPerson->phone }}</td>
+                        <td>{{ $keyPerson->email }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+        @endif
+        
+        @if($displayBusinessGuarantors)
+            <h2 class="mt-4">Guarantors</h2>
+            @foreach($businessGuarantors as $business)
+                <div class="ml-2 mt-1">{{$business->name}}</div>
+            @endforeach
+        @endif
+
         <h2 class="mt-4 mb-0">Loan Specific Details</h2>
     </div>
 </div>

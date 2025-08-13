@@ -9,6 +9,7 @@ use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\Values\Abn;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
@@ -45,14 +46,16 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
 
     public function data(): array
     {
+        $tree = PartTree::make($this->application);
+
         $group = $this->application->group;
 
-        $people = $this->application
-            ->loan
-            ?->childParts
-            ->filter->isPeople()
-            ->map->child
-            ->values() ?: collect();
+        $people = $tree->people()->values();
+
+        $guarantorBusinesses = $tree->businesses()
+            ->filter->guarantors()
+            ->values();
+        $showGuarantorBusinesses = $guarantorBusinesses->isNotEmpty() && $this->application->isCommercialIndividual();
 
         $applicant = $people->first->isPrimaryApplicant();
 
@@ -65,6 +68,15 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
             ->flatMap->liabilities
             ->unique->id
             ->values();
+
+        $structures = $tree->guarantors() ?
+            collect($tree->guarantors()) :
+                collect();
+        $displayStructures = $structures->isNotEmpty() && $this->application->isCommercialIndividual();
+        $guarantorAndRelatedPeople = $tree->people()
+            ->slice(1)
+            ->values();
+        $showGuarantorAndRelatedPeople = $guarantorAndRelatedPeople->isNotEmpty() && $this->application->isCommercialIndividual();
 
         return [
             'logoPath' => $this->applicationLogoUrl($this->application),
@@ -79,11 +91,20 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
             'displayExpenses' => $applicant?->expenses->isNotEmpty(),
             'displayReferences' => $this->application->references->isNotEmpty(),
 
+            'isCommercialIndividual' => $this->application->isCommercialIndividual(),
+            'displayStructures' => $displayStructures,
+            'structures' => $structures,
+            'showGuarantorBusinesses' => $showGuarantorBusinesses,
+            'guarantorBusinesses' => $guarantorBusinesses,
+
             'application' => $this->application,
             'applicant' => $applicant,
             'people' => $people,
             'assets' => $assets,
             'liabilities' => $liabilities,
+
+            'guarantorAndRelatedPeople' => $guarantorAndRelatedPeople,
+            'showGuarantorAndRelatedPeople' => $showGuarantorAndRelatedPeople,
         ];
     }
 

@@ -452,6 +452,13 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::patch('/spv/{part:id}', RoleTree\UpdateSpvController::class)->name('spvs.update');
                     Route::post('/individual-spv', RoleTree\AddIndividualEntityToRoleTreeController::class)->name('individual-spv.store');
 
+                    Route::prefix('guarantor')->name('guarantor.')->group(function () {
+                      Route::get('/', RoleTree\GetGuarantorRoleTreeController::class)->name('index');
+                      Route::patch('/{part:id}', RoleTree\UpdateGuarantorController::class)->name('update');
+                      Route::post('/business', RoleTree\AddGuarantorToRoleTreeController::class)->name('business.store');
+                      Route::post('/individual', RoleTree\AddIndividualGuarantorToRoleTreeController::class)->name('individual.store');
+                    });
+
                     Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
                     Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
                     Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');

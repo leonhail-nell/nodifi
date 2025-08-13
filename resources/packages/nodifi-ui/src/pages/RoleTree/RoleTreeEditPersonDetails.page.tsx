@@ -1,8 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
+  DeleteDialog,
   EditPersonDetails,
   EquifaxEnableIntegrationDrawer,
   EquifaxPersonReportDrawer,
@@ -17,7 +21,9 @@ import {
 import { IdInformationDefaultValues, Modal } from '../../constants';
 import {
   useDeleteAddress,
+  useDeleteNode,
   useEquifaxIntegration,
+  useModal,
   useNode,
   usePerson,
   usePersonAddresses,
@@ -40,15 +46,17 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save person details' }),
   });
+  const { mutate: deleteNode, isPending: deleteNodeIsPending } = useDeleteNode();
   const { application, node: nodeId } = useParams();
-  const node = useNode(application, nodeId);
-  const { data: personOccupancyHistory } = usePersonAddresses(application, node.data?.entity.id);
+  const { data: node } = useNode(application, nodeId);
+  const { data: personOccupancyHistory } = usePersonAddresses(application, node?.entity.id);
   const deleteAddress = useDeleteAddress();
-  const { data: person, isSuccess, isFetching } = usePerson(application, node.data?.entity.id);
+  const { data: person, isSuccess, isFetching } = usePerson(application, node?.entity.id);
   const { hasEquifaxAccess, handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(
     Modal.EquifaxPersonReportDrawer
   );
   const addresses = useMemo(() => personOccupancyHistory?.addresses, [personOccupancyHistory]);
+  const [setOpen, setClose, isOpen] = useModal(Modal.GuarantorDeleteDialog);
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -98,8 +106,10 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     formState: { isValid, isDirty },
   } = methods;
 
+  const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
+
   const handleDeleteAddress = (occupancy?: string) => {
-    if (!application || !node.data?.entity.id || !occupancy) {
+    if (!application || !node?.entity.id || !occupancy) {
       return addNotification({
         title: 'Application, person ID or address ID is missing',
         severity: 'error',
@@ -109,7 +119,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     deleteAddress.mutate(
       {
         application,
-        person: node.data?.entity.id,
+        person: node?.entity.id,
         occupancy: occupancy,
       },
       {
@@ -187,9 +197,9 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
         gender,
         driversLicenceNumber,
         addresses,
-        node.data?.entity.id
+        node?.entity.id
       ),
-    [addresses, dateOfBirth, driversLicenceNumber, firstName, middleName, lastName, gender, node.data?.entity.id]
+    [addresses, dateOfBirth, driversLicenceNumber, firstName, middleName, lastName, gender, node?.entity.id]
   );
 
   const handleUpdate = () => {
@@ -197,7 +207,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       return;
     }
 
-    if (!application || !node.data?.entity.id) {
+    if (!application || !node?.entity.id) {
       return addNotification({
         title: 'Application or person ID is missing',
         severity: 'error',
@@ -208,7 +218,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       (data) => {
         updatePerson({
           application,
-          person: node.data?.entity.id,
+          person: node?.entity.id,
           data: {
             ...data,
             idInformation: getIdInformation(data),
@@ -218,6 +228,19 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       (errors) => console.error('Form errors: ', errors)
     )();
   };
+
+  const handleDelete = useCallback(() => {
+    deleteNode(
+      { application, node: node?.id },
+      {
+        onSuccess: () => {
+          setClose();
+          navigate(`../../../../`);
+        },
+        onError: () => addNotification({ title: 'Error deleting guarantor', severity: 'error' }),
+      }
+    );
+  }, [deleteNode, addNotification, application, node, setClose, navigate]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -251,7 +274,33 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
           text: nextButtonProps.label ?? 'Next',
           onClick: () => navigate(nextButtonProps.to),
         }}
+        tertiaryAction={
+          isGuarantor
+            ? {
+                text: 'Delete',
+                onClick: setOpen,
+                buttonProps: {
+                  variant: 'text',
+                  color: 'error',
+                  startIcon: <DeleteOutlined />,
+                },
+              }
+            : undefined
+        }
       />
+
+      <DeleteDialog
+        title={'Delete Guarantor'}
+        onCancel={setClose}
+        onClose={setClose}
+        onDelete={handleDelete}
+        isLoading={deleteNodeIsPending}
+        open={isOpen}
+      >
+        <Stack spacing={2}>
+          <Typography>Are you sure you want to delete this guarantor from the application?</Typography>
+        </Stack>
+      </DeleteDialog>
     </PageContainer>
   );
 };

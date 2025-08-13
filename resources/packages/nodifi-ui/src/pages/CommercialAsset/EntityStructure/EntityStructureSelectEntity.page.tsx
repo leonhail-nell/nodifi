@@ -12,18 +12,22 @@ import {
 } from '../../../components';
 
 type EntityStructureSelectEntityProps = {
+  title?: string;
   backButtonProps: {
     label: string;
     to?: string;
   };
 };
 
-export const EntityStructureSelectEntity = ({ backButtonProps }: EntityStructureSelectEntityProps) => {
+export const EntityStructureSelectEntity = ({
+  title = 'Add Entity',
+  backButtonProps,
+}: EntityStructureSelectEntityProps) => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
         <NavigationBack label={backButtonProps?.label ?? 'Back'} to={backButtonProps?.to ?? `../`} />
-        <PageTitle title={'Add Entity'} />
+        <PageTitle title={title} />
       </PageHeader>
       <PageContent paddingX={2}>
         <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 4 }} spacing={3}>
