@@ -148,8 +148,7 @@ export const mainRoutes: RouteObject[] = [
                       },
                       {
                         path: paths.applications.application.individual.expenses.path,
-                        lazy: async () =>
-                          await import('@/pages/Application/MonthlyExpenses.page').then(convertModule()),
+                        lazy: async () => await import('@/pages/Application/Expenses.page').then(convertModule()),
                       },
                     ],
                   },

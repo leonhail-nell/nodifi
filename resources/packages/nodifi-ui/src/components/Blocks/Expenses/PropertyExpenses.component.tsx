@@ -58,7 +58,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
 
       <ExpenseItem
         control={control}
-        title={'Corporate Strata and Land Tax'}
+        title={'Body Corporate, Strata, Land Tax'}
         name={'propertyExpenses.bodyCorporateStrataLandTax'}
         value={getValues('propertyExpenses.bodyCorporateStrataLandTax')}
         {...rest}

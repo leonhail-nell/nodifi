@@ -22,21 +22,23 @@ export const ExpenseItem = <T extends FieldValues>({
 }: ExpenseItemProps<T>) => {
   return (
     <Stack
-      direction={{ xs: 'column', sm: 'row' }}
-      spacing={{ xs: 1, sm: 0 }}
+      direction={'row'}
+      spacing={3}
       justifyContent={'space-between'}
-      alignItems={{ xs: 'left', sm: 'center' }}
+      alignItems={'center'}
       paddingY={1.5}
       paddingLeft={indent ? 6 : 2}
       paddingRight={2}
     >
-      <Typography variant="body1">{title}</Typography>
+      <Typography variant={'body1'}>{title}</Typography>
 
-      {readonly ? (
-        <Typography variant="body1">{formatCurrency(value)}</Typography>
-      ) : (
-        <CurrencyField control={control} name={name} sx={{ width: { xs: '100%', sm: 'auto' } }} placeholder={'0'} />
-      )}
+      <Stack maxWidth={144}>
+        {readonly ? (
+          <Typography variant={'body1'}>{formatCurrency(value)}</Typography>
+        ) : (
+          <CurrencyField control={control} name={name} sx={{ width: '100%' }} placeholder={'0'} />
+        )}
+      </Stack>
     </Stack>
   );
 };

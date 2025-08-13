@@ -58,7 +58,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
 
       <ExpenseItem
         control={control}
-        title={'Sickness Accident Income Life Insurance'}
+        title={'Sickness, Accident, Income, Life Insurance'}
         name={'insurances.sicknessAccidentIncomeLifeInsurance'}
         value={getValues('insurances.sicknessAccidentIncomeLifeInsurance')}
         {...rest}
