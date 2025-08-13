@@ -11,7 +11,7 @@ import {
   useCurrentUser,
 } from '@nodifi/ui';
 
-export const ReferralHubsMarketplace = () => {
+export const Marketplace = () => {
   const { isMyCRM } = useCurrentUser();
 
   return (
@@ -49,4 +49,4 @@ export const ReferralHubsMarketplace = () => {
   );
 };
 
-export default ReferralHubsMarketplace;
+export default Marketplace;

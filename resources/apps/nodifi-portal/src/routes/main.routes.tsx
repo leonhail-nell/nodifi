@@ -6,13 +6,24 @@ import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6'
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import {
-  applicationRoutes,
+  ApplicationErrorBoundary,
   BankStatementErrorBoundary,
   BrokerHubProvider,
+  businessApplicationRoutes,
+  commercialLendingRoutes,
   ErrorBoundary,
+  individualApplicationRoutes,
+  NavigationProvider,
   PageLoader,
   ReferralHubAgreementCreateErrorBoundary,
 } from '@nodifi/ui';
+import {
+  ApplicationLoader,
+  ApplicationQuoteLoader,
+  EntitiesLoader,
+  IndividualNodeLoader,
+  SubmissionAcknowledgementsLoader,
+} from '@nodifi/ui/src/routes/loaders';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
@@ -127,7 +138,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.applications.create.path,
-                lazy: async () => await import('@/pages/Applications/Create.page').then(convertModule()),
+                lazy: async () => await import('@/pages/Applications/Application/Create.page').then(convertModule()),
               },
             ],
           },
@@ -511,8 +522,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             children: [
               {
                 index: true,
-                lazy: async () =>
-                  await import('@/pages/ReferralHubs/ReferralHubsMarketplace.page').then(convertModule()),
+                lazy: async () => await import('@/pages/Marketplace/Marketplace.page').then(convertModule()),
               },
               {
                 path: paths.marketplace.referralHub.path,
@@ -525,12 +535,16 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                     path: paths.marketplace.referralHub.agreement.path,
                     errorElement: <ReferralHubAgreementCreateErrorBoundary />,
                     lazy: async () =>
-                      await import('@/pages/ReferralHubs/ReferralHubAgreementCreate.page').then(convertModule()),
+                      await import('@/pages/Marketplace/ReferralHub/ReferralHubAgreementCreate.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.marketplace.referralHub.executed.path,
                     lazy: async () =>
-                      await import('@/pages/ReferralHubs/ReferralHubAgreementExecuted.page').then(convertModule()),
+                      await import('@/pages/Marketplace/ReferralHub/ReferralHubAgreementExecuted.page').then(
+                        convertModule()
+                      ),
                   },
                 ],
               },
@@ -540,48 +554,296 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                   {
                     index: true,
                     lazy: async () =>
-                      await import('@/pages/ReferralHubs/ReferralHubsOwnedAgreements.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/ReferralHubsOwnedAgreements.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.agreement.path,
                     lazy: async () =>
-                      await import('@/pages/ReferralHubs/ReferralHubAgreementDetails.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/ReferralHubAgreementDetails.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.agreementUpdate.path,
                     lazy: async () =>
-                      await import('@/pages/ReferralHubs/ReferralHubAgreementUpdate.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/ReferralHubAgreementUpdate.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.settings.path,
                     lazy: async () =>
-                      await import('@/pages/AfxReferrals/Referrals/MarketplaceSettings.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/MarketplaceSettings.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.editProfile.path,
                     lazy: async () =>
-                      await import('@/pages/AfxReferrals/Referrals/MarketplaceEditProfile.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/MarketplaceEditProfile.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.createReferral.path,
                     lazy: async () =>
-                      await import('@/pages/AfxReferrals/Referrals/CreateReferral.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/CreateReferral.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.referrals.referral.path,
-                    lazy: async () =>
-                      await import('@/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
+                    lazy: async () => await import('@/pages/Marketplace/Owned/ViewReferral.page').then(convertModule()),
                   },
                   {
                     path: paths.marketplace.owned.availability.path,
                     lazy: async () =>
-                      await import('@/pages/ReferralHubs/ReferralHubAvailability.page').then(convertModule()),
+                      await import('@/pages/Marketplace/Owned/ReferralHubAvailability.page').then(convertModule()),
                   },
                 ],
               },
             ],
           },
-          ...applicationRoutes(),
+          {
+            path: `v2/applications/:application`,
+            errorElement: <ApplicationErrorBoundary />,
+            children: [
+              {
+                index: true,
+                element: <ApplicationLoader />,
+              },
+              {
+                element: <NavigationProvider />,
+                children: [
+                  ...commercialLendingRoutes(),
+                  ...individualApplicationRoutes(),
+                  ...businessApplicationRoutes(),
+                ],
+              },
+              {
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),
+                children: [
+                  {
+                    path: paths.applications.application.loanDetails.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/LoanDetails.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.purchases.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/SecuritiesIndex.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.servicing.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Servicing.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.applicationDetails.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/ApplicationDetails.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.documents.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Documents.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.quotes.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Quotes.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.amortisation.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Amortisation.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.apiSubmissions.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/ApiSubmissions.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.entities.path,
+                    element: <EntitiesLoader />,
+                    children: [
+                      {
+                        path: paths.applications.application.entities.structure.path,
+                        lazy: async () =>
+                          await import('@/pages/Applications/Application/Entities/EntitiesLayout.page').then(
+                            convertModule()
+                          ),
+                        children: [
+                          {
+                            index: true,
+                            lazy: async () =>
+                              await import('@/pages/Applications/Application/Entities/Entities.page').then(
+                                convertModule()
+                              ),
+                          },
+                          {
+                            path: paths.applications.application.entities.structure.node.path,
+                            children: [
+                              {
+                                path: 'details',
+                                element: <IndividualNodeLoader />,
+                              },
+                            ],
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.applications.application.feasibility.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Feasibility.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.creditPapers.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/CreditPapers.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.primaryScenarioDetails.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/PrimaryScenarioDetails.page').then(
+                        convertModule()
+                      ),
+                  },
+                ],
+              },
+              {
+                path: paths.applications.application.ClientPortalConfiguration.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/ClientPortalConfiguration.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.loanCalculator.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/AmortisationCalculator.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.cpdd.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/GenerateDocuments/EditCpdDocument.page').then(
+                    convertModule()
+                  ),
+              },
+              {
+                path: paths.applications.application.bid.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/GenerateDocuments/EditBidDocument.page').then(
+                    convertModule()
+                  ),
+              },
+              {
+                path: paths.applications.application.generateDocuments.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/GenerateDocuments/GenerateDocument.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.generateDocuments.taxInvoiceRequest.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/GenerateDocuments/TaxInvoiceRequest.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.generateDocuments.brokerageOriginationFeeInvoice.path,
+                    lazy: async () =>
+                      await import(
+                        '@/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page'
+                      ).then(convertModule()),
+                  },
+                ],
+              },
+              {
+                path: paths.applications.application.purchases.path,
+                children: [
+                  {
+                    path: paths.applications.application.purchases.create.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Purchases/AddSecurity.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.purchases.security.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Purchases/EditSecurity.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.purchases.policy.path,
+                    children: [
+                      {
+                        path: paths.applications.application.purchases.policy.create.path,
+                        lazy: async () =>
+                          await import('@/pages/Applications/Application/Purchases/AddPolicy.page').then(
+                            convertModule()
+                          ),
+                      },
+                      {
+                        path: paths.applications.application.purchases.policy.policy.path,
+                        lazy: async () =>
+                          await import('@/pages/Applications/Application/Purchases/EditPolicy.page').then(
+                            convertModule()
+                          ),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: paths.applications.application.quotes.path,
+                element: <BrokerHubProvider />,
+                children: [
+                  {
+                    path: paths.applications.application.quotes.new.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/NewApplicationQuote.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.quotes.quote.path,
+                    element: <ApplicationQuoteLoader />,
+                  },
+                ],
+              },
+              {
+                path: paths.applications.application.submitToLender.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/SubmitToLender.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.submissionAcknowledgements.path,
+                element: <SubmissionAcknowledgementsLoader />,
+              },
+              {
+                path: paths.applications.application.submitViaApi.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/SubmitViaApi.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.application.submitViaApi.submission.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/SubmitViaApiResult.page').then(convertModule()),
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: paths.commercialLendingCreditPaper.path,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/CommercialLendingIndex.page').then(convertModule()),
+              },
+              {
+                path: paths.commercialLendingCreditPaper.create.path,
+                lazy: async () => await import('@/pages/CreateCreditPaper.page').then(convertModule()),
+              },
+            ],
+          },
         ],
       },
     ],

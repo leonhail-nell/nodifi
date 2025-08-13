@@ -161,6 +161,18 @@ export const paths = {
       creditPapers: {
         path: 'credit-papers',
         href: (application: string) => `/v2/applications/${application}/credit-papers` as const,
+        create: {
+          path: 'create',
+          href: (application: string) => `/v2/applications/${application}/credit-papers/create` as const,
+        },
+      },
+      primaryScenarioDetails: {
+        path: 'primary-scenario-details',
+        href: (application: string) => `/v2/applications/${application}/primary-scenario-details` as const,
+      },
+      ClientPortalConfiguration: {
+        path: 'client-portal-configuration',
+        href: (application: string) => `/v2/applications/${application}/client-portal-configuration` as const,
       },
       loanCalculator: {
         path: 'loan-calculator',
@@ -257,6 +269,14 @@ export const paths = {
     create: {
       path: 'create',
       href: (application: string) => `/v2/applications/${application}/credit-paper/create` as const,
+    },
+  },
+  commercialLendingCreditPaper: {
+    path: 'credit-paper',
+    href: () => '/credit-paper' as const,
+    create: {
+      path: 'create',
+      href: () => 'credit-paper/create' as const,
     },
   },
   afxReferrals: {
