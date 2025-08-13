@@ -55,7 +55,7 @@ final readonly class ApplyFormInput implements Arrayable
             middleName: $request->input('middleName'),
             lastName: $request->input('lastName'),
             dateOfBirth: $request->input('dateOfBirth'),
-            driversLicenceNumber: $request->input('driversLicenceNumber'),
+            driversLicenceNumber: $request->string('driversLicenceNumber')->replaceMatches('/\s+/', '')->toString() ?: null,
             employerName: null,
             gender: Gender::fromNodifiGender(
                 NodifiGender::whenFilled($request->input('gender'))
@@ -89,7 +89,7 @@ final readonly class ApplyFormInput implements Arrayable
             reportMethod: $request->enum('reportMethod', ReportMethod::class) ?: ReportMethod::PersonalDetails,
             fileNumber: $request->input('fileNumber'),
             enquiryAmount: $request->integer('enquiryAmount'),
-            driversLicenceNumber: $request->input('driversLicenceNumber'),
+            driversLicenceNumber: $request->string('driversLicenceNumber')->replaceMatches('/\s+/', '')->toString() ?: null,
             employerName: $request->input('employerName'),
             firstName: $request->input('firstGivenName'),
             middleName: $request->input('otherGivenName'),

@@ -177,3 +177,38 @@ it('adds previous address to the input structure', function () {
         ->previousAddress->countryCode->toBe(CountryCodeType::Australia)
         ->previousAddress->addressType->toBe(AddressType::Previous);
 });
+
+it("sanitizes applicant's drivers license", function (
+    ?string $driversLicenceNumber,
+    ?string $expected,
+) {
+    $application = Application::factory()
+        ->withLoan([
+            'actual_required_loan_amount' => 1500,
+        ])->create();
+
+    $input = ApplyFormInput::fromApplicationApplyRequestAndAddresses(
+        application: $application,
+        request: new ApplicationApplyRequest([
+            'firstName' => 'John',
+            'middleName' => 'A',
+            'lastName' => 'Smith',
+            'dateOfBirth' => '1990-01-01',
+            'driversLicenceNumber' => $driversLicenceNumber,
+            'gender' => 'male',
+            'permissionType' => PermissionType::Consumer->value,
+            'scorecardId' => [InterfaceScoreCard::Comprehensive->value],
+            'creditFileConsent' => true,
+            'consumerCommercialConsent' => false,
+            'reportMethod' => ReportMethod::PersonalDetails->value,
+        ]),
+        currentAddress: null,
+        previousAddress: null
+    );
+    expect($input->driversLicenceNumber)->toBe($expected);
+})->with([
+    'Valid input' => ['123456', '123456'],
+    'Contains extra spaces' => [' 1 2 3456', '123456'],
+    'Null' => [null, null],
+    'Empty String' => ['', null],
+]);
