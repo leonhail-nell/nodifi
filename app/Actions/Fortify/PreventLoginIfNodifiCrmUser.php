@@ -18,6 +18,10 @@ class PreventLoginIfNodifiCrmUser extends RedirectIfTwoFactorAuthenticatable
         /** @var \App\User $user */
         $user = $this->validateCredentials($request);
 
+        if ($user->isCustomerPortalUser()) {
+            return $next($request);
+        }
+
         throw_if(
             $this->shouldLogInWithNodifiCrm($user),
             ValidationException::withMessages([

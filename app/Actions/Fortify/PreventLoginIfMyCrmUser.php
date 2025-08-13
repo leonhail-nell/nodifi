@@ -15,7 +15,12 @@ class PreventLoginIfMyCrmUser extends RedirectIfTwoFactorAuthenticatable
 
     public function handle($request, $next)
     {
+        /** @var \App\User $user */
         $user = $this->validateCredentials($request);
+
+        if ($user->isCustomerPortalUser()) {
+            return $next($request);
+        }
 
         throw_if(
             $this->shouldLogInWithMyCrm($user),
