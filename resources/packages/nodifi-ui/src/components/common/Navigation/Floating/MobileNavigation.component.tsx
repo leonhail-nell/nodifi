@@ -77,7 +77,11 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
           <Menu fontSize={'medium'} color={'primary'} />
         </IconButton>
 
-        <Box component="img" src={logos.large.dark} alt={'sidebar-logo'} maxHeight={'32px'} />
+        <Stack height={'32px'}>
+          {logos.large.dark && (
+            <Box component="img" src={logos.large.dark} alt={'sidebar-logo'} height={'auto'} maxHeight={'100%'} />
+          )}
+        </Stack>
       </Stack>
 
       <Motion
@@ -107,15 +111,18 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
               />
             </IconButton>
 
-            <Stack width={'100%'} alignItems={'center'} marginLeft={'-36px'}>
-              <Box
-                component={'img'}
-                justifySelf={'center'}
-                src={logos.large.light}
-                alt={'sidebar-logo'}
-                maxHeight={'40px'}
-                maxWidth={'125px'}
-              />
+            <Stack width={'100%'} alignItems={'center'} justifyContent={'center'} marginLeft={'-36px'} height={'64px'}>
+              {logos.large.light && (
+                <Box
+                  component={'img'}
+                  justifySelf={'center'}
+                  src={logos.large.light}
+                  alt={'sidebar-logo'}
+                  height={'auto'}
+                  maxHeight={'100%'}
+                  maxWidth={'125px'}
+                />
+              )}
             </Stack>
           </Stack>
 

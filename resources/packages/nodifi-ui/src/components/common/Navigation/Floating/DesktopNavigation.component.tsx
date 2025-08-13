@@ -111,6 +111,12 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
   const navigationBuffer = useMemo(() => (isLargeOrLarger ? '-440px' : '-425px'), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? 380 : 43), [isLargeOrLarger]);
   const sidebarAppIcon = useMemo(() => (isLargeOrLarger ? 46 : 32), [isLargeOrLarger]);
+  const hasLargeLogo = useMemo(
+    () =>
+      (theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light && logos.large.light) ||
+      (theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Dark && logos.large.dark),
+    [theme.palette.sidebar.logoPreference, logos.large.light, logos.large.dark]
+  );
 
   return (
     <>
@@ -152,14 +158,14 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
             })}
             spacing={isLargeOrLarger ? 4 : 2}
           >
-            <Stack width={'100%'}>
+            <Stack width={'100%'} height={sidebarAppIcon} justifyContent={'center'}>
               {logos.small.light ? (
                 <Box
                   borderRadius={2}
                   component="img"
                   src={logos.small.light}
                   alt={'sidebar-logo'}
-                  height={'100%'}
+                  height={'auto'}
                   width={'100%'}
                   sx={{
                     opacity: isOpen ? 0 : 1,
@@ -208,20 +214,22 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                 pattern={pattern}
               >
                 <Stack height={isLargeOrLarger ? '64px' : '42px'} alignItems={'center'} justifyContent={'center'}>
-                  <Box
-                    component="img"
-                    src={
-                      theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
-                        ? logos.large.light
-                        : logos.large.dark
-                    }
-                    alt={'sidebar-logo'}
-                    height={'auto'}
-                    maxHeight={'100%'}
-                    maxWidth={'80%'}
-                    alignSelf={'flex-start'}
-                    ml={2}
-                  />
+                  {hasLargeLogo && (
+                    <Box
+                      component="img"
+                      src={
+                        theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
+                          ? logos.large.light
+                          : logos.large.dark
+                      }
+                      alt={'sidebar-logo'}
+                      height={'auto'}
+                      maxHeight={'100%'}
+                      maxWidth={'80%'}
+                      alignSelf={'flex-start'}
+                      ml={2}
+                    />
+                  )}
                 </Stack>
 
                 <Stack spacing={1.5} flexGrow={1} sx={{ overflowY: 'auto' }}>
