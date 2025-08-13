@@ -81,7 +81,7 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && \
-    apt-get install git unzip bc libzip-dev libpng-dev libxml2-dev libxslt1-dev nodejs mariadb-client --yes --no-install-recommends && \
+    apt-get install git unzip bc libzip-dev libpng-dev libxml2-dev libxslt1-dev nodejs mariadb-client libicu-dev --yes --no-install-recommends && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl xsl && \
     curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.10.0/datadog-setup.php && \
