@@ -16,7 +16,7 @@ const Documents = () => {
   const { isCommercial } = useApplicationType();
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageContent spacing={2} paddingY={2} isLoading={isLoading}>
         {!isCommercial && (
           <PageContentActions>

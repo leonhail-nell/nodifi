@@ -10,7 +10,7 @@ const ApplicationDetails = () => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 4, pb: 0 }}>
         <ApplicationDetailsContent applicationDetailsData={applicationDetailsData} />
       </PageContent>

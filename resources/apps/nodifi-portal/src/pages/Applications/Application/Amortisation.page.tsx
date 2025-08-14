@@ -63,7 +63,7 @@ const Amortisation = () => {
   );
 
   return (
-    <PageContainer sx={{ my: 2 }} size={'xl'} disableGutters={false}>
+    <PageContainer sx={{ my: 2 }} size={'xl'}>
       <PageContent>
         {!isLoading && !data?.isAmortisationSuccessful && (
           <Alert severity="error">

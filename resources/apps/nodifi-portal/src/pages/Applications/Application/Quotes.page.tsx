@@ -7,7 +7,7 @@ const Quotes = () => {
   const navigate = useNavigate();
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageContent spacing={2} marginY={2}>
         <PageContentActions>
           <Button

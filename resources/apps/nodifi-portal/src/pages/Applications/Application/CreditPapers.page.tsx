@@ -39,7 +39,7 @@ const CreditPapers = () => {
   );
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageContent spacing={2} marginY={2}>
         <PageContentActions>
           <Button variant="contained" color="primary" startIcon={<Add />} onClick={handleCreateCreditPaper}>

@@ -31,7 +31,7 @@ const PrimaryScenarioDetails = () => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageContent spacing={2} marginY={2} isLoading={primaryScenarioIsLoading}>
         <ReadOnlyBorrowingEntities
           borrowingEntities={scenario?.entities}

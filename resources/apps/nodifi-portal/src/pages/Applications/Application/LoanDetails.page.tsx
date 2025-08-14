@@ -10,7 +10,7 @@ const LoanDetails = () => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageContent>
         <LoanDetailsContent />
       </PageContent>
