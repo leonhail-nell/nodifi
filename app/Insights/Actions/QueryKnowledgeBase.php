@@ -52,22 +52,6 @@ final readonly class QueryKnowledgeBase
                     'retrievalConfiguration' => [
                         'vectorSearchConfiguration' => [
                             'numberOfResults' => 50,
-                            'filter' => [
-                                'andAll' => [
-                                    [
-                                        'equals' => [
-                                            'key' => 'LenderIsActive',
-                                            'value' => true,
-                                        ],
-                                    ],
-                                    [
-                                        'equals' => [
-                                            'key' => 'ApplicantType',
-                                            'value' => 'Consumer',
-                                        ],
-                                    ],
-                                ],
-                            ],
                         ],
                     ],
                 ],
