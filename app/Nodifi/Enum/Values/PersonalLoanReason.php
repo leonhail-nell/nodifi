@@ -44,4 +44,33 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 class PersonalLoanReason extends Value
 {
     use TriesFromNull;
+
+    public static function fromLixi(?string $loanPurpose): ?PersonalLoanReason
+    {
+        if (blank($loanPurpose)) {
+            return null;
+        }
+
+        if ($reason = static::fromLoanOptions($loanPurpose)) {
+            return $reason;
+        }
+
+        return self::other();
+    }
+
+    public static function fromLoanOptions(string $loanPurpose): ?PersonalLoanReason
+    {
+        return match ($loanPurpose) {
+            'Debt Consolidation' => self::debtConsolidation(),
+            'Wedding Expenses' => self::wedding(),
+            'Education Expenses' => self::education(),
+            'Medical Expenses' => self::medicalExpenses(),
+            'Purchase Vehicle' => self::motorOrLeisureVehicle(),
+            'Holiday Expenses' => self::travel(),
+            'Home Improvements' => self::homeImprovements(),
+            'Consumer Goods' => self::furnitureandAppliances(),
+            'Other' => self::other(),
+            default => null,
+        };
+    }
 }

@@ -11,6 +11,7 @@ use App\Models\Application\Loan as ApplicationLoan;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Lixi\Enum\ReferralType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
@@ -27,16 +28,24 @@ class AssociateLoan extends LixiAction
 
         $loanDetails = $this->getPackage()->loanDetails();
 
+        $productType = ProductType::fromLixiLoanType($this->getPackage()->loanDetails()->loanType, $this->isFinanceForBusinessPurposes());
+        $description = $this->getPackage()->loanDetails()?->lendingPurpose[0]->description ?? null;
+        $personalLoanReason = $productType->isSecured() ? null : PersonalLoanReason::fromLixi($description);
+        $personalLoanOther = $personalLoanReason?->isOther() ? $description : null;
+
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->getLoanKind(),
             'loan_type' => $this->getLoanType()->value,
-            'product_type' => $productType = ProductType::fromLixiLoanType($this->getPackage()->loanDetails()->loanType, $this->isFinanceForBusinessPurposes()),
+            'product_type' => $productType,
             'lead_purpose' => $this->request->input('loans.product'),
+            'personal_loan_reason' => $personalLoanReason,
+            'personal_loan_reason_other' => $personalLoanOther,
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
             'actual_required_loan_amount' => ($productType->isSecured() === false && $this->isFinanceForBusinessPurposes()) ? $loanDetails->amountRequested : null,
             'requested_balloon' => $loanDetails->balloonRepaymentAmount,
             'requested_required_loan_amount' => $this->isFinanceForBusinessPurposes() === false ? $loanDetails->amountRequested : null,
-            'requested_term_months' => $loanDetails->term?->toMonths(),
+            'requested_term_months' => $this->isFinanceForBusinessPurposes() ? null : $loanDetails->term?->toMonths(),
+            'actual_term_months' => $this->isFinanceForBusinessPurposes() ? $loanDetails->term?->toMonths() : null,
         ]));
     }
 

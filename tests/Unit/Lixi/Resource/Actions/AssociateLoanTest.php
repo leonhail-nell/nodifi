@@ -6,6 +6,7 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Lixi\Actions\AssociateLoan;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -272,5 +273,39 @@ describe(AssociateLoan::class, function () {
 
         expect($traveler->getApplication()->loan)
             ->requested_balloon->toBe(2_500.0);
+    });
+
+    it('associates personal loan reason when present', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-app-el0alvx306')));
+
+        $this->invokeAction(AssociateLoan::class, $traveler);
+
+        expect($traveler->getApplication()->loan)
+            ->personal_loan_reason->toEqual(PersonalLoanReason::medicalExpenses())
+            ->personal_loan_reason_other->toBeNull();
+    });
+
+    it('associates other personal loan reason when we cannot match', function () {
+        $fixture = $this->fixture('lixi/package/loan-options-app-el0alvx306');
+
+        Arr::set($fixture, 'Package.Content.Application.LoanDetails.0.LendingPurpose', [
+            [
+                '@SequenceNumber' => 1,
+                '@Description' => 'Spaghetti',
+                '@PurposeAmount' => 30_000,
+            ],
+        ]);
+
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($fixture));
+
+        $this->invokeAction(AssociateLoan::class, $traveler);
+
+        expect($traveler->getApplication()->loan)
+            ->personal_loan_reason->toBe('Other')
+            ->personal_loan_reason_other->toBe('Spaghetti');
     });
 });

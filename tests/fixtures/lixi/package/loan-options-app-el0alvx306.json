@@ -1,0 +1,355 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-1vq9t8gmult",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-07-28T02:30:16.281Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.86"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-el0alvx306",
+        "Address": [
+          {
+            "@UniqueID": "addr-pers-142wsihndn2",
+            "@SequenceNumber": 1,
+            "@Type": "Standard",
+            "@Country": "AU",
+            "@AustralianState": "SA",
+            "@Suburb": "Wayville",
+            "@AustralianPostCode": "5034",
+            "Standard": {
+              "@Unit": "Unit 23",
+              "@StreetNumber": "8",
+              "@StreetName": "Greenhill"
+            }
+          }
+        ],
+        "PersonApplicant": [
+          {
+            "@UniqueID": "person-7rbpj315ri3",
+            "@SequenceNumber": 1,
+            "@ApplicantType": "Borrower",
+            "@PrimaryApplicant": "Yes",
+            "PersonName": {
+              "@FirstName": "Jennifer",
+              "@MiddleNames": "Dorian",
+              "@Surname": "Dillan"
+            },
+            "@DateOfBirth": "1994-03-29",
+            "@Gender": "Female",
+            "@MaritalStatus": "Married",
+            "@Citizenship": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@UniqueID": "email-m5863l3gho",
+                  "@SequenceNumber": 1,
+                  "@Email": "steve.sadauskas+pl1@lmg.broker",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@Number": "0403550463",
+                "@CountryCode": "61"
+              },
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "addr-pers-142wsihndn2",
+                "@HousingStatus": "Own Home Mortgage",
+                "Duration": {
+                  "@Length": 36,
+                  "@Units": "Months"
+                },
+                "@StartDate": "2022-07-28",
+                "@EndDate": "2025-07-28"
+              }
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@UniqueID": "payg-l1veefnk2r",
+                  "@SequenceNumber": 1,
+                  "@Status": "Primary",
+                  "@Occupation": "Designer",
+                  "@x_Employer": "employer-p7u93lmwkqs",
+                  "Duration": {
+                    "@Length": 48,
+                    "@Units": "Months"
+                  },
+                  "@StartDate": "2021-07-28",
+                  "@EndDate": "2025-07-28",
+                  "@Basis": "Full Time",
+                  "@PositionTitle": "Designer",
+                  "Income": {
+                    "@NetSalaryAmount": 800,
+                    "@NetSalaryFrequency": "Fortnightly"
+                  }
+                }
+              }
+            ],
+            "ProofOfIdentity": [
+              {
+                "@UniqueID": "poi-dl-ykmoibcu8ic",
+                "@SequenceNumber": 1,
+                "@DocumentType": "Australian Drivers Licence",
+                "@DocumentNumber": "716253",
+                "@AustralianStateOfIssue": "NSW",
+                "@ExpiryDate": "2028-06-25"
+              }
+            ],
+            "Privacy": {
+              "@AllowCreditCheck": "Yes",
+              "@CreditAuthoritySigned": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "CreditHistory": [
+              {
+                "@UniqueID": "credHist-d2lc4jcp4ak",
+                "@SequenceNumber": 1,
+                "@Issue": "Default",
+                "@Details": "Paid Defaults",
+                "@IsCurrent": "No"
+              }
+            ],
+            "@x_Household": "household-xqv1kmtqixp"
+          }
+        ],
+        "Household": [
+          {
+            "@UniqueID": "household-xqv1kmtqixp",
+            "@SequenceNumber": 1,
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 1,
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@UniqueID": "exp-nlgfaal0bn",
+                  "@SequenceNumber": 1,
+                  "@Category": "Groceries",
+                  "@Amount": 220,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-7rbpj315ri3"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-hx1ol45b48p",
+                  "@SequenceNumber": 2,
+                  "@Category": "Transport",
+                  "@Amount": 320,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-7rbpj315ri3"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-b7yr07je5v5",
+                  "@SequenceNumber": 3,
+                  "@Category": "Private Schooling and Tuition",
+                  "@Amount": 420,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-7rbpj315ri3"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-5m989fow7xq",
+                  "@SequenceNumber": 4,
+                  "@Category": "Other",
+                  "@Amount": 520,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-7rbpj315ri3"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-odixnpweca",
+            "@SequenceNumber": 1,
+            "@LoanType": "Personal Loan",
+            "@AmountRequested": 30000,
+            "Term": {
+              "@TotalTermDuration": 2,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Personal",
+              "@NCCPStatus": "Regulated"
+            },
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Medical Expenses",
+                "@PurposeAmount": 30000
+              }
+            ],
+            "Security": []
+          }
+        ],
+        "Liability": [],
+        "RealEstateAsset": [],
+        "NonRealEstateAsset": [],
+        "OtherIncome": [
+          {
+            "@UniqueID": "otherIncome-egvunhahg9k",
+            "@SequenceNumber": 1,
+            "@Type": "Other Income",
+            "@Frequency": "Fortnightly",
+            "@NetAmount": 200,
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-7rbpj315ri3"
+                }
+              ]
+            }
+          }
+        ],
+        "ContributionFunds": [],
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "LoanWriter": {
+            "@FirstName": "John",
+            "@Surname": "Ultimo",
+            "Company": {
+              "@CompanyName": "Ultimo Finance"
+            }
+          }
+        },
+        "RelatedCompany": [
+          {
+            "@UniqueID": "employer-p7u93lmwkqs",
+            "@SequenceNumber": 1,
+            "Contact": {
+              "ContactPerson": {
+                "@x_ContactPerson": "relatedPerson-aqhvzi8iaf9"
+              }
+            }
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "relatedPerson-aqhvzi8iaf9",
+            "@SequenceNumber": 1,
+            "Contact": {
+              "Mobile": {
+                "@Number": "0403876352",
+                "@CountryCode": "AU",
+                "@AustralianDialingCode": "04"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Loan",
+              "@Surname": "Unknown"
+            }
+          }
+        ],
+        "DetailedComment": []
+      },
+      "CreditReport": [],
+      "NeedsAnalysis": {
+        "Preferences": {
+          "@PrioritiesAndReasons": "FAST_APPROVAL LOWEST_REPAYMENT BEST_RATE FLEXIBILITY"
+        }
+      }
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-em39l4y96be",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-1a36df37-9797-484d-a99f-ac2e9c2e4091-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/doc-1a36df37-9797-484d-a99f-ac2e9c2e4091-privacy_form_signaturepng.png?AWSAccessKeyId=ASIA3XA2U7ZFF6ZDK6S2&Expires=1753673416&Signature=LNIZqMhAF89K3Dz6%2BIuNGTebk7c%3D&X-Amzn-Trace-Id=Root%3D1-6886e0b6-d7fbc6a8a84d5b5c10997c64%3BParent%3D0eadb4cd45905f4f%3BSampled%3D0%3BLineage%3D1%3A1ccc5acc%3A0&x-amz-security-token=IQoJb3JpZ2luX2VjEFsaDmFwLXNvdXRoZWFzdC0yIkgwRgIhAL%2BW2066%2FKP4ox7AE54aNvwFrMoJNa0ph4XJ9j0RKiHbAiEA5eSKf8aWP1dIwt9%2BMZz%2B6xUSIJlXFdIy6nGPifu2FA8q4QMIhP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgw4MDUzNjIyNjk3NzAiDC2%2B%2Bzsdi6LoCUJMxiq1A3ANi%2BwEaS%2Btjrz9BLqA7vUePcoMExYHZLpu8dM7NIEwjzy7kaoCPKw1RXFRK7AEtp4K5ZD57uQkxUiN0EfKz43Lpoej152fFCpA7%2Bo6lP3%2BhujLbP4VAYCeteGkZ8p9wtsiyKb1GUsW35Jl2RnMUEZAF84s8MIJIJxv9TXB2VZsVc%2B02%2FjO3T%2FrvwBKsUukzCHSMnyp%2BXsRjvu%2B6u5MazW9M7d5X88E0qPR2LXabl0PQC05NRYPzCWEvKiDgFf%2Bu7gLQaMZgpQWaSj2G%2FYy2xT4dJ40L3IBJGZ69ECSObJYqh01w6bYKYEYVgHBCqHrLzcqnta9jXWKdy0xl%2FOW4aUtep7BSUViaxVgka2RW%2FtVgR8sMAWBlH2afHodhq9Czbau7q87ZB%2BovSR7BMs8YBRdpCCLE5HPJGleMSzlq0AcdQA1bsghKMQfUBSRPc7CkstPm1QmXtBQy%2Bcl4PcniK2FaUS07nZ0KRc%2FEBoIqmMrdsnRtdaRaLk7BcyjYIwbknpeB32OPm%2FSFj%2FVL4B1k3Ad%2BJDPnjxEonBL35LYcBxF415IjtRSSrQ6%2FUncj20eSOHbEfvIMLbBm8QGOp0BVgPaQtR8kJNFFiQHH%2BNEAIT8%2FGD%2FUFasy0hy5pqpgZ0HZQq3kiu304KpQCUhMg02Bzsxuckx82F90adNbsev3YksJRjs0TUeFeGd3xnPEIUDvz1%2FXLd%2Boc6m4JkbzZuj4n4TdD9kifj8O%2Fl23Uf%2FUd0K0dVX6vnQNgCZBSbUv%2FGUbqHoTNOeJefhxg3h1RGYAyKMfy6EMymPxfWm1Q%3D%3D",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-qvshxupdhie",
+        "@SequenceNumber": 2,
+        "@Filename": "creditGuide-doc-6886de5e4fd12451508c8cf9-1753669218046.pdf",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/creditGuide-doc-6886de5e4fd12451508c8cf9-1753669218046.pdf?AWSAccessKeyId=ASIA3XA2U7ZFF6ZDK6S2&Expires=1753673416&Signature=5A8J%2B%2FGIl1vuy%2FA7gf8%2B8qeaA7M%3D&X-Amzn-Trace-Id=Root%3D1-6886e0b6-d7fbc6a8a84d5b5c10997c64%3BParent%3D0eadb4cd45905f4f%3BSampled%3D0%3BLineage%3D1%3A1ccc5acc%3A0&x-amz-security-token=IQoJb3JpZ2luX2VjEFsaDmFwLXNvdXRoZWFzdC0yIkgwRgIhAL%2BW2066%2FKP4ox7AE54aNvwFrMoJNa0ph4XJ9j0RKiHbAiEA5eSKf8aWP1dIwt9%2BMZz%2B6xUSIJlXFdIy6nGPifu2FA8q4QMIhP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgw4MDUzNjIyNjk3NzAiDC2%2B%2Bzsdi6LoCUJMxiq1A3ANi%2BwEaS%2Btjrz9BLqA7vUePcoMExYHZLpu8dM7NIEwjzy7kaoCPKw1RXFRK7AEtp4K5ZD57uQkxUiN0EfKz43Lpoej152fFCpA7%2Bo6lP3%2BhujLbP4VAYCeteGkZ8p9wtsiyKb1GUsW35Jl2RnMUEZAF84s8MIJIJxv9TXB2VZsVc%2B02%2FjO3T%2FrvwBKsUukzCHSMnyp%2BXsRjvu%2B6u5MazW9M7d5X88E0qPR2LXabl0PQC05NRYPzCWEvKiDgFf%2Bu7gLQaMZgpQWaSj2G%2FYy2xT4dJ40L3IBJGZ69ECSObJYqh01w6bYKYEYVgHBCqHrLzcqnta9jXWKdy0xl%2FOW4aUtep7BSUViaxVgka2RW%2FtVgR8sMAWBlH2afHodhq9Czbau7q87ZB%2BovSR7BMs8YBRdpCCLE5HPJGleMSzlq0AcdQA1bsghKMQfUBSRPc7CkstPm1QmXtBQy%2Bcl4PcniK2FaUS07nZ0KRc%2FEBoIqmMrdsnRtdaRaLk7BcyjYIwbknpeB32OPm%2FSFj%2FVL4B1k3Ad%2BJDPnjxEonBL35LYcBxF415IjtRSSrQ6%2FUncj20eSOHbEfvIMLbBm8QGOp0BVgPaQtR8kJNFFiQHH%2BNEAIT8%2FGD%2FUFasy0hy5pqpgZ0HZQq3kiu304KpQCUhMg02Bzsxuckx82F90adNbsev3YksJRjs0TUeFeGd3xnPEIUDvz1%2FXLd%2Boc6m4JkbzZuj4n4TdD9kifj8O%2Fl23Uf%2FUd0K0dVX6vnQNgCZBSbUv%2FGUbqHoTNOeJefhxg3h1RGYAyKMfy6EMymPxfWm1Q%3D%3D",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "Privacy and Credit Guide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-uqcml3ljavr",
+        "@SequenceNumber": 3,
+        "@Filename": "brokerPrivacyDisclosure-doc-6886de5e4fd12451508c8cf9-1753669218213.pdf",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/brokerPrivacyDisclosure-doc-6886de5e4fd12451508c8cf9-1753669218213.pdf?AWSAccessKeyId=ASIA3XA2U7ZFF6ZDK6S2&Expires=1753673416&Signature=oxwMgywKQ8ToeIzrNTlA15FqI00%3D&X-Amzn-Trace-Id=Root%3D1-6886e0b6-d7fbc6a8a84d5b5c10997c64%3BParent%3D0eadb4cd45905f4f%3BSampled%3D0%3BLineage%3D1%3A1ccc5acc%3A0&x-amz-security-token=IQoJb3JpZ2luX2VjEFsaDmFwLXNvdXRoZWFzdC0yIkgwRgIhAL%2BW2066%2FKP4ox7AE54aNvwFrMoJNa0ph4XJ9j0RKiHbAiEA5eSKf8aWP1dIwt9%2BMZz%2B6xUSIJlXFdIy6nGPifu2FA8q4QMIhP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARABGgw4MDUzNjIyNjk3NzAiDC2%2B%2Bzsdi6LoCUJMxiq1A3ANi%2BwEaS%2Btjrz9BLqA7vUePcoMExYHZLpu8dM7NIEwjzy7kaoCPKw1RXFRK7AEtp4K5ZD57uQkxUiN0EfKz43Lpoej152fFCpA7%2Bo6lP3%2BhujLbP4VAYCeteGkZ8p9wtsiyKb1GUsW35Jl2RnMUEZAF84s8MIJIJxv9TXB2VZsVc%2B02%2FjO3T%2FrvwBKsUukzCHSMnyp%2BXsRjvu%2B6u5MazW9M7d5X88E0qPR2LXabl0PQC05NRYPzCWEvKiDgFf%2Bu7gLQaMZgpQWaSj2G%2FYy2xT4dJ40L3IBJGZ69ECSObJYqh01w6bYKYEYVgHBCqHrLzcqnta9jXWKdy0xl%2FOW4aUtep7BSUViaxVgka2RW%2FtVgR8sMAWBlH2afHodhq9Czbau7q87ZB%2BovSR7BMs8YBRdpCCLE5HPJGleMSzlq0AcdQA1bsghKMQfUBSRPc7CkstPm1QmXtBQy%2Bcl4PcniK2FaUS07nZ0KRc%2FEBoIqmMrdsnRtdaRaLk7BcyjYIwbknpeB32OPm%2FSFj%2FVL4B1k3Ad%2BJDPnjxEonBL35LYcBxF415IjtRSSrQ6%2FUncj20eSOHbEfvIMLbBm8QGOp0BVgPaQtR8kJNFFiQHH%2BNEAIT8%2FGD%2FUFasy0hy5pqpgZ0HZQq3kiu304KpQCUhMg02Bzsxuckx82F90adNbsev3YksJRjs0TUeFeGd3xnPEIUDvz1%2FXLd%2Boc6m4JkbzZuj4n4TdD9kifj8O%2Fl23Uf%2FUd0K0dVX6vnQNgCZBSbUv%2FGUbqHoTNOeJefhxg3h1RGYAyKMfy6EMymPxfWm1Q%3D%3D",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "Privacy and Credit Guide",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

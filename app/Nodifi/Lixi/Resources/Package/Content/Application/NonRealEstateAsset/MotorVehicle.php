@@ -143,7 +143,19 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 
     public function purchaseKind(): Purchase
     {
-        return Purchase::motorVehicle();
+        return match (true) {
+            $this->type?->isTrailer() => Purchase::lightTrailer(),
+            $this->type?->isTruck() && in_array($this->subtype, [
+                VehicleSubtype::beaverTailTruck(),
+                VehicleSubtype::cabChassisTruck(),
+                VehicleSubtype::tipperTruck(),
+                VehicleSubtype::traybackTruck(),
+                VehicleSubtype::vacuumTruck(),
+                VehicleSubtype::waterTruck(),
+            ]) => Purchase::rigidTruck45t(),
+            $this->subtype?->isPrimeMover() => Purchase::primeMover(),
+            default => Purchase::motorVehicle()
+        };
     }
 
     public function references(): array
