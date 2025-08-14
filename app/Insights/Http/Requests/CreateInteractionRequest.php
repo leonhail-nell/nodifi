@@ -21,6 +21,7 @@ final class CreateInteractionRequest extends FormRequest
                 Rule::enum(Insight::class),
             ],
             'promptId' => [
+                'nullable',
                 'string',
                 Rule::exists('insights_interaction_prompts', 'id')->where(fn (Builder $query) => $query
                     ->where('insight', $this->input('insight'))

@@ -499,6 +499,12 @@ export const paths = {
       href: () => '/system-management/group-settings' as const,
     },
   },
+  insights: {
+    chat: {
+      path: 'chat',
+      href: () => '/insights/chat' as const,
+    },
+  },
   reportIncident: {
     path: 'report-incident',
     href: () => '/system-management/report-incident' as const,

@@ -14,6 +14,7 @@ use App\Models\Application\Connector;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\EventLog;
 use App\Models\Application\Group;
+use App\Models\Application\InsightsInteraction;
 use App\Models\Application\KycLookup;
 use App\Models\Application\PlatformDomain;
 use App\Models\Application\QuoteSetting;
@@ -318,6 +319,11 @@ class User extends Authenticatable implements LodataReadonly
     public function calculators(): HasMany
     {
         return $this->hasMany(Calculator::class);
+    }
+
+    public function insightsInteractions(): HasMany
+    {
+        return $this->hasMany(InsightsInteraction::class);
     }
 
     public function forgotPasswordEvent()

@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
+    "@fontsource/rubik": "^5.2.6",
     "@hookform/resolvers": "^3.10.0",
     "@mui/icons-material": "^6.4.7",
     "@mui/lab": "^6.0.0-dev.240424162023-9968b4889d",

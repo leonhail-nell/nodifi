@@ -6,7 +6,7 @@ import { Outlet } from 'react-router-dom';
 import { actionItems, navigationItems, nodifiLogos } from '../../constants';
 
 export const DefaultLayout = () => {
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const [open, setOpen] = useState(true);
 
   // TODO - Can we get the data from a loader instead of the url param?
@@ -19,7 +19,7 @@ export const DefaultLayout = () => {
           <Stack sx={{ zIndex: 5 }}>
             <BlockNavigation
               logos={nodifiLogos}
-              items={navigationItems}
+              items={navigationItems(user)}
               footer={
                 <Box
                   component="img"

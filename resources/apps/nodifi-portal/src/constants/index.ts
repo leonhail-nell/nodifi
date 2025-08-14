@@ -11,7 +11,7 @@ export const defaults = {
   pageOptions: [10, 25, 50, 100],
 } as const;
 
-export const navigationItems = [
+export const navigationItems = (user?: App.Data.UserData) => [
   { route: paths.applications.path, label: 'Applications', icon: FolderOutlinedIcon },
   { route: paths.afxReferrals.path, label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
   {
@@ -34,6 +34,15 @@ export const navigationItems = [
     label: 'System Management',
     icon: SettingsOutlinedIcon,
   },
+  ...(user?.features.nodifiInsights
+    ? [
+        {
+          route: paths.insights.chat.href(),
+          label: 'AI Chat',
+          icon: SchoolOutlinedIcon,
+        },
+      ]
+    : []),
 ];
 
 export const actionItems = [

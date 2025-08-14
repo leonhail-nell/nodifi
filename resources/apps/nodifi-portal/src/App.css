@@ -7,18 +7,25 @@
 @import url('@fontsource/inter/700.css');
 @import url('@fontsource/inter/800.css');
 @import url('@fontsource/inter/900.css');
+@import url('@fontsource/rubik/300.css');
+@import url('@fontsource/rubik/400.css');
+@import url('@fontsource/rubik/500.css');
+@import url('@fontsource/rubik/600.css');
+@import url('@fontsource/rubik/700.css');
+@import url('@fontsource/rubik/800.css');
+@import url('@fontsource/rubik/900.css');
 
 html,
 body,
 #root {
-    height: 100%;
+  height: 100%;
 }
 
 html {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+  text-decoration: none;
+  color: inherit;
 }

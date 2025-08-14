@@ -453,10 +453,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::post('/individual-spv', RoleTree\AddIndividualEntityToRoleTreeController::class)->name('individual-spv.store');
 
                     Route::prefix('guarantor')->name('guarantor.')->group(function () {
-                      Route::get('/', RoleTree\GetGuarantorRoleTreeController::class)->name('index');
-                      Route::patch('/{part:id}', RoleTree\UpdateGuarantorController::class)->name('update');
-                      Route::post('/business', RoleTree\AddGuarantorToRoleTreeController::class)->name('business.store');
-                      Route::post('/individual', RoleTree\AddIndividualGuarantorToRoleTreeController::class)->name('individual.store');
+                        Route::get('/', RoleTree\GetGuarantorRoleTreeController::class)->name('index');
+                        Route::patch('/{part:id}', RoleTree\UpdateGuarantorController::class)->name('update');
+                        Route::post('/business', RoleTree\AddGuarantorToRoleTreeController::class)->name('business.store');
+                        Route::post('/individual', RoleTree\AddIndividualGuarantorToRoleTreeController::class)->name('individual.store');
                     });
 
                     Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
@@ -815,6 +815,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::middleware(EnsureFeaturesAreActive::using(NodifiInsights::class))->prefix('insights')->name('insights.')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {
+            Route::get('/', Insights\GetInteractionsController::class)->name('index');
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
             Route::get('/prompts', Insights\GetInteractionPromptsController::class)->name('prompts');
             Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
