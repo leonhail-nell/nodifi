@@ -1,7 +1,7 @@
 FROM composer:2 AS composer
 
 # This stage installs everything necessary to run the TypeScript transformer files
-FROM php:8.4-cli AS php_types_build
+FROM php:8.4-cli-bookworm AS php_types_build
 
 ARG NOVA_USERNAME
 ARG NOVA_LICENSE_KEY
@@ -63,7 +63,7 @@ RUN bun pdf && \
 
 # This stage installs everything to run nodifi-data in production
 # including PHP extensions.
-FROM php:8.4-apache AS production
+FROM php:8.4-apache-bookworm AS production
 
 ARG APP_ENV=production
 ARG NOVA_USERNAME
