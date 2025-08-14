@@ -478,6 +478,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 });
 
                 Route::middleware(EnsureFeaturesAreActive::using(ClientPortalFeature::class))->prefix('client-portal')->name('client-portal.')->group(function () {
+                    Route::patch('toggle-fact-find-access', Enablement\ToggleFactFindAccessController::class)->name('toggle-fact-find-access');
                     Route::get('people', ClientPortal\GetClientPortalPeopleController::class)->name('people');
                     Route::get('configuration/{person:id}', ClientPortal\GetClientPortalConfigurationController::class)->name('configuration');
                     Route::post('send-invite', ClientPortal\SendClientPortalInviteController::class)->name('send-invite');

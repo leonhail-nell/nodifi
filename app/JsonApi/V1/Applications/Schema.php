@@ -15,6 +15,7 @@ class Schema extends BaseSchema
             'type',
             'referred-to-id',
             'actual-early-payout-date',
+            'fact-find-locked',
         ]);
     }
 

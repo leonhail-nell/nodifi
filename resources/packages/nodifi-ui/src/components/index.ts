@@ -785,6 +785,10 @@ export { StyledListItem } from './common/StyledListItem.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
 
+// common > icons components
+
+export { CoPilotIcon } from './common/Icons/CoPilotIcon.component';
+
 // ConsumerAsset > Income components
 export { AddIncomeContent } from './ConsumerAsset/Income/AddIncomeContent.component';
 export { EditIncomeContent } from './ConsumerAsset/Income/EditIncomeContent.component';

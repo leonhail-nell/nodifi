@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\Data\Applications\ApplicationData;
+use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\AppLoanType;
+use App\User;
+use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -72,4 +75,52 @@ it('excludes previous income from the total monthly income', function () {
     expect(
         ApplicationData::from($application)->totalMonthlyIncome
     )->toDollars()->toBe('$2,500.00');
+});
+
+it('shows fact find as false when no users are attached to application', function () {
+    Feature::define(ClientPortal::class, true);
+
+    $application = Application::factory()
+        ->consumerJoint()
+        ->create();
+
+    $data = ApplicationData::from($application);
+
+    expect($data->showFactFind)->toBeFalse();
+});
+
+it('shows fact find as true when user is attached with fact find enabled', function () {
+    Feature::define(ClientPortal::class, true);
+    $application = Application::factory()
+        ->consumerJoint()
+        ->create();
+
+    $user = User::factory()->customer()->active()->create();
+
+    $application->users()->attach($user, [
+        'person_id' => $application->peopleOnPartTree()->first()->id,
+        'fact_find_enabled' => true,
+    ]);
+
+    $data = ApplicationData::from($application);
+
+    expect($data->showFactFind)->toBeTrue();
+});
+
+it('shows fact find as false when user is attached with fact find disabled', function () {
+    Feature::define(ClientPortal::class, true);
+    $application = Application::factory()
+        ->consumerJoint()
+        ->create();
+
+    $user = User::factory()->customer()->active()->create();
+
+    $application->users()->attach($user, [
+        'person_id' => $application->peopleOnPartTree()->first()->id,
+        'fact_find_enabled' => false,
+    ]);
+
+    $data = ApplicationData::from($application);
+
+    expect($data->showFactFind)->toBeFalse();
 });

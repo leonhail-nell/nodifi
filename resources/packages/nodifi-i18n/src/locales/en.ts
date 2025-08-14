@@ -329,6 +329,8 @@ export default {
   },
   enablementCoPilot: {
     headerDescription: "Co-Pilot Referral",
+    toggleButton_true: "Locked",
+    toggleButton_false: "Unlocked",
   },
   enablementApplicationType: {
     [NodifiEnumValuesApplicationType.ConsumerIndividual]: {
@@ -468,6 +470,10 @@ export default {
   },
   state: {
     adjectives: state.stateAdjectives,
+  },
+  clientPortal: {
+    toggleButton_true: "Locked",
+    toggleButton_false: "Unlocked",
   },
   documentCollection: {
     individual: {

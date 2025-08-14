@@ -10,6 +10,7 @@ use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
+use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -22,6 +23,7 @@ use App\Nodifi\Support\SumOfExpenses;
 use App\User;
 use Carbon\CarbonInterface;
 use DateTimeImmutable;
+use Laravel\Pennant\Feature;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -42,6 +44,8 @@ class ApplicationData extends Data
         public ?ProductType $productType,
         public bool $isCommercial,
         public bool $isCoPilot,
+        public bool $factFindLocked,
+        public bool $showFactFind,
         public ?ApplicationTarget $target,
         public string $referralType,
         public string $referralNumber,
@@ -94,6 +98,9 @@ class ApplicationData extends Data
             $application->loan?->product_type ?: ProductType::defaultForApplication($application),
             $application->isCommercial(),
             $application->isCoPilot(),
+            $application->fact_find_locked,
+            Feature::active(ClientPortal::class) &&
+               $application->users()->wherePivot('fact_find_enabled', true)->exists(),
             $application->target,
             $application->getSalesforceReferralTypeAttribute(),
             $application->getActiveAssisterSubmission()?->external_reference ?: '',
@@ -147,6 +154,8 @@ class ApplicationData extends Data
             productType: $this->productType,
             isCommercial: $this->isCommercial,
             isCoPilot: $this->isCoPilot,
+            factFindLocked: $this->factFindLocked,
+            showFactFind: $this->showFactFind,
             target: $this->target,
             referralType: $this->referralType,
             referralNumber: $this->referralNumber,

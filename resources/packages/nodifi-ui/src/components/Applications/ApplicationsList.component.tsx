@@ -1,5 +1,4 @@
 import {
-  Box,
   Button,
   Chip,
   CircularProgress,
@@ -27,6 +26,7 @@ import { ApplicationFilter, DefaultApplicationFilters, SortableFields } from '..
 import { useNotifications } from '../../providers';
 import { Order } from '../../types';
 import { ActionsMenu } from '../common/ActionsMenu.component';
+import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { SortableHeadCell, SortableTableHead } from '../common/SortableTableHead.component';
 import { SearchField } from '../Forms/SearchField.component';
@@ -59,12 +59,7 @@ const ApplicationRow = memo(
           <Stack direction={'row'} spacing={1} alignItems={'center'}>
             {application.isCoPilot && (
               <Tooltip title={'Co-Pilot Application'} placement={'top'}>
-                <Box
-                  component={'img'}
-                  maxWidth={16}
-                  maxHeight={16}
-                  src={`${import.meta.env.VITE_S3_URL}/img/copilot-icon.svg`}
-                />
+                <CoPilotIcon />
               </Tooltip>
             )}
             <Typography noWrap>{application.name}</Typography>

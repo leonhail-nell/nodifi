@@ -73,6 +73,7 @@ class ApplicationFactory extends Factory
             'status' => $this->faker->randomElement(config('values.application_statuses')),
             'stage' => $this->faker->randomElement(config('values.application_stages')),
             'archived_at' => null,
+            'fact_find_locked' => false,
         ];
     }
 

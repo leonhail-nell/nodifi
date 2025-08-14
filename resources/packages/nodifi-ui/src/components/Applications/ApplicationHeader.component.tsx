@@ -65,6 +65,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     setAnchorEl(null);
   }, []);
 
+  const showFactFindToggle = useMemo(() => applicationData?.showFactFind ?? false, [applicationData]);
+
   const showSubmitToLenderButton = useMemo(() => {
     return (
       isAccessible('canSelectIntegrations') &&
@@ -285,6 +287,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
                 application={applicationData}
                 onClick={handleEditStatus}
                 onClickOwner={handleEditOwner}
+                showFactFindToggle={showFactFindToggle}
               />
             )
           }

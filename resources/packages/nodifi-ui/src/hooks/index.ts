@@ -72,6 +72,7 @@ export { useSubmitApiStatus } from './Applications/useSubmitApiStatus';
 export { useSubmitCoPilotApplication } from './Applications/useSubmitCoPilotApplication';
 export { useSubmitToLender } from './Applications/useSubmitToLender';
 export { useToggleApplicationLocked } from './Applications/useToggleApplicationLocked';
+export { useToggleFactFindAccess } from './Applications/useToggleFactFindAccess';
 export { useUpdateBidDetails } from './Applications/useUpdateBidDetails';
 export { useUpdateBidSecondaryLender } from './Applications/useUpdateBidSecondaryLender';
 export { useUpdateCpddDetails } from './Applications/useUpdateCpddDetails';

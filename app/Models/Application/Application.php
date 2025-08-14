@@ -130,6 +130,7 @@ class Application extends Model
         'notes',
         'actual_early_payout_date',
         'engagement_external_reference',
+        'fact_find_locked',
     ];
 
     /**
@@ -172,6 +173,7 @@ class Application extends Model
         'referred_to_id' => 'string',
         'actual_early_payout_date' => 'date:Y-m-d',
         'engagement_external_reference' => 'string',
+        'fact_find_locked' => 'boolean',
     ];
 
     public static function foreignKeyName()
@@ -1522,6 +1524,15 @@ class Application extends Model
     {
         $this->update([
             'locked' => ! $this->isLocked(),
+        ]);
+
+        return $this;
+    }
+
+    public function toggleFactFindAccess(): self
+    {
+        $this->update([
+            'fact_find_locked' => ! $this->fact_find_locked,
         ]);
 
         return $this;
