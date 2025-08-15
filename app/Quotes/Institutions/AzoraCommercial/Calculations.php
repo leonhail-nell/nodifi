@@ -524,7 +524,7 @@ class Calculations implements Definitions
         $customerRate = floor((CommonHelper::rate(
             $actualTerm,
             $payment,
-            ($naf-$unclaimableGst),
+            ($naf - $unclaimableGst),
             $residualAmount,
             $paymentTerms
         ) * 12) * 100) / 100;

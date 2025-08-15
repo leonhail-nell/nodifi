@@ -26,7 +26,7 @@ class LibertyCommercial extends Institution implements Definitions
         $knockouts->assessNafNonGST($calc->getNaf(), $this->input['gst_registered_term']);
         $knockouts->assessLtvBRenters($calc->getRetailGlassesValue(), $calc->getDeposit(), $calc->getTier());
         $knockouts->assessLtvCRenters($calc->getRetailGlassesValue(), $calc->getDeposit(), $calc->getTier());
-        $knockouts->assessLowDocNonHomeowners($calc->isSelfDec(), $this->input['residential_status'], $this->input['property_owner'], $calc->getDeposit());
+        $knockouts->assessLowDocNonHomeowners($calc->isSelfDec(), $this->input->isPropertyOwner(), $calc->getDeposit());
         $knockouts->assessNoDocRules($this->input['business_income_verification_method'], $calc->getTier());
         $knockouts->assessVendorType($this->input['vendor_type']);
 

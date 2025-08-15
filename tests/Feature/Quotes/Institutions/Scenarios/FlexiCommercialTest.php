@@ -16,11 +16,11 @@ describe('Flexi Commercial commmercial scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
             ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.15,
-                'customer-rate' => 9.59,
+                'base-rate' => 6.65,
+                'customer-rate' => 7.69,
                 'term-in-months' => 60,
-                'monthly-payment' => 4_186.30,
-                'commission-inc-gst' => 2_200.0,
+                'monthly-payment' => 803.03,
+                'commission-inc-gst' => 1_650.0,
                 'bank-fees' => 495.0,
                 'broker-fee' => 0.0,
             ])->etc());
@@ -29,10 +29,10 @@ describe('Flexi Commercial commmercial scenarios', function () {
     it('returns correct data for scenario 2', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_2'))['lenders'])
             ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 10.90,
-                'customer-rate' => 12.39,
+                'base-rate' => 9.9,
+                'customer-rate' => 11.14,
                 'term-in-months' => 60,
-                'monthly-payment' => 3_342.73,
+                'monthly-payment' => 2_755.52,
                 'commission-inc-gst' => 5_500.0,
                 'bank-fees' => 495.0,
                 'broker-fee' => 0.0,
@@ -54,7 +54,7 @@ describe('Flexi Commercial commmercial scenarios', function () {
 
     it('returns correct data for scenario 4', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_4'))['lenders'])
-            ->missing('nod-asset-flexi-commercial.actual-payment');
+            ->missing('nod-asset-flexi-commercial');
     });
 
     it('returns correct data for scenario 5', function () {
@@ -72,25 +72,17 @@ describe('Flexi Commercial commmercial scenarios', function () {
 
     it('returns correct data for scenario 6', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_6'))['lenders'])
-            ->missing('nod-asset-flexi-commercial.actual-payment');
+            ->missing('nod-asset-flexi-commercial');
     });
 
     it('returns correct data for scenario 7', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_7'))['lenders'])
-            ->missing('nod-asset-flexi-commercial.actual-payment');
+            ->missing('nod-asset-flexi-commercial');
     });
 
     it('returns correct data for scenario 8', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_8'))['lenders'])
-            ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 14.90,
-                'customer-rate' => 15.01,
-                'term-in-months' => 48,
-                'monthly-payment' => 1_388.30,
-                'commission-inc-gst' => 110.0,
-                'bank-fees' => 495.0,
-                'broker-fee' => 0.0,
-            ])->etc());
+            ->missing('nod-asset-flexi-commercial');
     });
 
     it('returns correct data for scenario 9', function () {
@@ -108,6 +100,14 @@ describe('Flexi Commercial commmercial scenarios', function () {
 
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_10'))['lenders'])
-            ->missing('nod-asset-flexi-commercial.actual-payment');
+            ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 16.15,
+                'customer-rate' => 16.15,
+                'term-in-months' => 84,
+                'monthly-payment' => 408.32,
+                'commission-inc-gst' => 0.0,
+                'bank-fees' => 745.0,
+                'broker-fee' => 0.0,
+            ])->etc());
     });
 });

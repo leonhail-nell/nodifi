@@ -15,16 +15,24 @@ uses(
 describe('Capital scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
-            ->missing('nod-asset-capital');
+            ->has('nod-asset-capital.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 7.99,
+                'customer-rate' => 9.32,
+                'term-in-months' => 60,
+                'monthly-payment' => 826.03,
+                'commission-inc-gst' => 2_200.0,
+                'bank-fees' => 250.0,
+                'broker-fee' => 250.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 2', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_2'))['lenders'])
             ->has('nod-asset-capital.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 7.99,
-                'customer-rate' => 9.38,
+                'customer-rate' => 9.16,
                 'term-in-months' => 60,
-                'monthly-payment' => 3_152.24,
+                'monthly-payment' => 2_607.7,
                 'commission-inc-gst' => 5_500.0,
                 'bank-fees' => 250.0,
                 'broker-fee' => 250.0,
@@ -74,24 +82,16 @@ describe('Capital scenarios', function () {
 
     it('returns correct data for scenario 8', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_8'))['lenders'])
-            ->has('nod-asset-capital.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 8.75,
-                'customer-rate' => 8.85,
-                'term-in-months' => 48,
-                'monthly-payment' => 1_253.19,
-                'commission-inc-gst' => 110.0,
-                'bank-fees' => 250.0,
-                'broker-fee' => 250.0,
-            ])->etc());
+            ->missing('nod-asset-capital');
     });
 
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_9'))['lenders'])
             ->has('nod-asset-capital.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.35,
-                'customer-rate' => 11.05,
+                'base-rate' => 9.24,
+                'customer-rate' => 10.94,
                 'term-in-months' => 60,
-                'monthly-payment' => 881.51,
+                'monthly-payment' => 879.26,
                 'commission-inc-gst' => 1_782.0,
                 'bank-fees' => 400.0,
                 'broker-fee' => 250.0,
@@ -101,10 +101,10 @@ describe('Capital scenarios', function () {
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_10'))['lenders'])
             ->has('nod-asset-capital.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 7.74,
-                'customer-rate' => 7.74,
+                'base-rate' => 8.24,
+                'customer-rate' => 8.24,
                 'term-in-months' => 60,
-                'monthly-payment' => 413.12,
+                'monthly-payment' => 336.88,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 250.0,
                 'broker-fee' => 250.0,

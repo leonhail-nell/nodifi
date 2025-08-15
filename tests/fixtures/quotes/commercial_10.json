@@ -1,9 +1,9 @@
 {
   "asset_broker": "Yes",
   "loan_product": "Commercial Asset",
-  "asset_type": "Other Equipment",
-  "sub_asset_type": "Medical Equipment",
-  "vendor_type": "Dealer",
+  "asset_type": "Motor Vehicle",
+  "sub_asset_type": "",
+  "vendor_type": "Private Sale",
   "vehicle_condition": "Used",
   "vehicle_year": "2020",
   "vehicle_purchase_price": "20000",

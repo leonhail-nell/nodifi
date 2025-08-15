@@ -1,8 +1,8 @@
 {
   "asset_broker": "Yes",
   "loan_product": "Commercial Asset",
-  "asset_type": "Other Equipment",
-  "sub_asset_type": "Material Handling - Fork Lifts, Scissor Lifts, etc",
+  "asset_type": "Motor Vehicle",
+  "sub_asset_type": "",
   "vendor_type": "Private Sale",
   "vehicle_condition": "Used",
   "vehicle_year": "2015",

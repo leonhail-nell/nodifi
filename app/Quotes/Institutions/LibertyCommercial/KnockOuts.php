@@ -125,9 +125,9 @@ class KnockOuts
         }
     }
 
-    public function assessLowDocNonHomeowners($isSelfDec, $residentialStatus, $propertyOwner, $deposit)
+    public function assessLowDocNonHomeowners(bool $isSelfDec, bool $isPropertyOwner, float $deposit)
     {
-        if ($isSelfDec && ($residentialStatus != 'Mortgage' && $residentialStatus != 'Own Outright' && $propertyOwner != 'Yes') && $deposit < 10) {
+        if ($isSelfDec && ! $isPropertyOwner && $deposit < 10) {
             $this->lowDocNonHomeowners = false;
         } else {
             $this->lowDocNonHomeowners = true;

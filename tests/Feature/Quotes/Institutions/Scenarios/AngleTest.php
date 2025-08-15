@@ -15,7 +15,15 @@ uses(
 describe('Capital scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
-            ->missing('nod-asset-angle');
+            ->has('nod-asset-angle.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 7.49,
+                'customer-rate' => 8.81,
+                'term-in-months' => 60,
+                'monthly-payment' => 880.85,
+                'commission-inc-gst' => 2_000.0,
+                'bank-fees' => 649.0,
+                'broker-fee' => 1_400.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 2', function () {
@@ -61,7 +69,15 @@ describe('Capital scenarios', function () {
 
     it('returns correct data for scenario 7', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_7'))['lenders'])
-            ->missing('nod-asset-angle');
+            ->has('nod-asset-angle.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 7.99,
+                'customer-rate' => 11.07,
+                'term-in-months' => 60,
+                'monthly-payment' => 1_066.02,
+                'commission-inc-gst' => 4_000.0,
+                'bank-fees' => 649.0,
+                'broker-fee' => 1_400.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 8', function () {
@@ -85,10 +101,10 @@ describe('Capital scenarios', function () {
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_10'))['lenders'])
             ->has('nod-asset-angle.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 10.45,
-                'customer-rate' => 10.45,
-                'term-in-months' => 60,
-                'monthly-payment' => 382.33,
+                'base-rate' => 9.95,
+                'customer-rate' => 9.95,
+                'term-in-months' => 84,
+                'monthly-payment' => 355.42,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 649.0,
                 'broker-fee' => 495.0,

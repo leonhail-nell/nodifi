@@ -384,7 +384,7 @@ class Westpac extends Institution implements Definitions
                 }
             }
 
-            $U32 = (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') ? 'Pass' : 'Fail';
+            $U32 = $this->input->isPropertyOwner() ? 'Pass' : 'Fail';
 
             if ($this->input['vendor_type'] === 'Private Sale') {
                 if ($this->applicable_xpress_category === 2) {

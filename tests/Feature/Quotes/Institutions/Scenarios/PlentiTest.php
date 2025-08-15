@@ -15,7 +15,15 @@ uses(
 describe('Plenti Auto commercial scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
-            ->missing('nod-asset-plenti');
+            ->has('nod-asset-plenti.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 7.74,
+                'customer-rate' => 9.14,
+                'term-in-months' => 60,
+                'monthly-payment' => 882.49,
+                'commission-inc-gst' => 2_200.0,
+                'bank-fees' => 499.0,
+                'broker-fee' => 2_500.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 2', function () {
@@ -71,11 +79,27 @@ describe('Plenti Auto commercial scenarios', function () {
 
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_9'))['lenders'])
-            ->missing('nod-asset-plenti');
+            ->has('nod-asset-plenti.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 9.74,
+                'customer-rate' => 11.83,
+                'term-in-months' => 60,
+                'monthly-payment' => 911.67,
+                'commission-inc-gst' => 2_000.0,
+                'bank-fees' => 599.0,
+                'broker-fee' => 100.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_10'))['lenders'])
-            ->missing('nod-asset-plenti');
+            ->has('nod-asset-plenti.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 9.74,
+                'customer-rate' => 9.74,
+                'term-in-months' => 84,
+                'monthly-payment' => 357.26,
+                'commission-inc-gst' => 0.0,
+                'bank-fees' => 599.0,
+                'broker-fee' => 495.0,
+            ])->etc());
     });
 });

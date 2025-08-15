@@ -780,8 +780,7 @@ class Plenti extends Institution implements Definitions
     {
         if ($this->getRetailValue() < 1000) {
             if ($this->input['loan_product'] == 'Commercial Asset'
-                && ! in_array($this->input['residential_status'], ['Own Outright', 'Mortgage'])
-                && $this->input['property_owner'] != 'Yes'
+                && ! $this->input->isPropertyOwner()
             ) {
                 $deposit_percentage = $this->getDepositPercentageTier();
 

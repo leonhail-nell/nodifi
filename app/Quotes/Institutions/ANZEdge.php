@@ -163,7 +163,11 @@ class ANZEdge extends Institution implements Definitions
 
     public function getLiteDocKnockOutStatus(): string
     {
-        return $this->streamlineCheck() ? 'Pass' : 'Fail';
+        if ($this->isLiteDoc()) {
+            return $this->streamlineCheck() ? 'Pass' : 'Fail';
+        }
+
+        return 'Pass';
     }
 
     public function streamlineCheck(): bool
