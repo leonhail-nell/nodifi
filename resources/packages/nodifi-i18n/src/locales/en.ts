@@ -474,6 +474,18 @@ export default {
   clientPortal: {
     toggleButton_true: "Locked",
     toggleButton_false: "Unlocked",
+    applications: {
+      status: {
+        [EnumsApplicationsListStatus.Draft]: "Draft",
+        [EnumsApplicationsListStatus.Archived]: "Archived",
+        [EnumsApplicationsListStatus.Submitted]: "Submitted",
+        [EnumsApplicationsListStatus.Approved]: "Approved",
+        [EnumsApplicationsListStatus.Review]: "Review",
+        [EnumsApplicationsListStatus.Committed]: "Committed",
+        [EnumsApplicationsListStatus.ClosedLost]: "Closed",
+        [EnumsApplicationsListStatus.ClosedWon]: "Closed",
+      },
+    },
   },
   documentCollection: {
     individual: {

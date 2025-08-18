@@ -2,9 +2,11 @@ import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHo
 import { paths } from '@/routes';
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import Portrait from '@mui/icons-material/Portrait';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
-import { alpha, Button, ButtonBase, Divider, Stack, Typography } from '@mui/material';
+import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import {
   LayoutGrid,
   NavigationBack,
@@ -16,12 +18,24 @@ import {
   useApplicants,
   useApplication,
 } from '@nodifi/ui';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 export const IndividualApplicationHome = () => {
   const { applicationId } = useParams();
   const { data: application } = useApplication(applicationId);
   const { data: applicants } = useApplicants(applicationId);
+
+  const formattedCreatedDate = useMemo(
+    () =>
+      application?.createdAt
+        ? new Date(application.createdAt).toLocaleDateString('en-US', {
+            month: 'long',
+            year: 'numeric',
+          })
+        : null,
+    [application?.createdAt]
+  );
 
   if (!application || !applicationId) {
     return null;
@@ -33,16 +47,36 @@ export const IndividualApplicationHome = () => {
         <NavigationBack to={paths.applications.href()} />
 
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-          <PageTitle title={'Application'} />
+          <PageTitle title={'Application'} subtitle={formattedCreatedDate} />
 
-          <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
-            {application.guid}
-          </Typography>
+          <Stack direction={'row'} spacing={3} alignItems={'center'}>
+            <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
+              {application.guid}
+            </Typography>
+
+            <Chip label={t(`clientPortal.application.status`, application.status)} color={'info'} />
+          </Stack>
         </Stack>
       </PageHeader>
 
       <PageContent>
         <Stack spacing={2}>
+          {application.factFindLocked && (
+            <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
+              <Stack>
+                Application Locked
+                <Typography color={'inherit'}>
+                  This application is locked and can not be edited at this time. Please contact your broker if you need
+                  to make edits.
+                </Typography>
+              </Stack>
+            </Alert>
+          )}
+
+          <Typography color={'textSecondary'}>
+            Once you&apos;ve entered all your information, please be sure to finalise your application by submitting it
+            to your broker below.
+          </Typography>
           <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={3} justifyItems={'stretch'}>
             {applicants?.map((applicant, index) => (
               <StyledCard key={index}>
@@ -66,6 +100,7 @@ export const IndividualApplicationHome = () => {
                       applicationId,
                       applicant.entity.id
                     )}
+                    disabled={application.factFindLocked}
                   />
 
                   <ApplicationHomeNavButton
@@ -75,6 +110,7 @@ export const IndividualApplicationHome = () => {
                       applicationId,
                       applicant.entity.id
                     )}
+                    disabled={application.factFindLocked}
                   />
                 </Stack>
               </StyledCard>
@@ -84,6 +120,7 @@ export const IndividualApplicationHome = () => {
               <ButtonBase
                 to={paths.applications.application.individual.people.create.href(applicationId)}
                 component={Link}
+                disabled={application.factFindLocked}
                 sx={(theme) => ({
                   width: '100%',
                   height: '100%',
@@ -108,17 +145,19 @@ export const IndividualApplicationHome = () => {
 
           <Typography variant={'h4'}>Household Details</Typography>
 
-          <Stack direction={'row'} spacing={2} width={'100%'} justifyContent={'stretch'}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} width={'100%'} justifyContent={'stretch'}>
             <ApplicationHomeNavButton
               icon={<HouseOutlined />}
               label={'Assets & Liabilities'}
               to={paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)}
+              disabled={application.factFindLocked}
             />
 
             <ApplicationHomeNavButton
               icon={<ReceiptOutlined />}
               label={'Monthly Expenses'}
               to={paths.applications.application.individual.expenses.href(applicationId)}
+              disabled={application.factFindLocked}
             />
           </Stack>
 
@@ -142,11 +181,13 @@ export const IndividualApplicationHome = () => {
             </Stack>
           </Stack>
 
-          <Stack alignItems={'center'}>
-            <Button variant={'contained'} sx={{ width: '50%' }}>
-              Submit Application
-            </Button>
-          </Stack>
+          {!application.factFindLocked && (
+            <Stack alignItems={'center'}>
+              <Button variant={'contained'} sx={{ width: '50%' }}>
+                Submit Application
+              </Button>
+            </Stack>
+          )}
         </Stack>
       </PageContent>
     </PageContainer>

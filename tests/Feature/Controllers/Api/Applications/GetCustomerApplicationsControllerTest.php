@@ -172,4 +172,45 @@ describe(GetCustomerApplicationsController::class, function () {
             ->{0}->createdAt->toBe($applicationTwo->created_at->format('Y-m-d'))
             ->{1}->createdAt->toBe((string) $applicationOne->created_at->format('Y-m-d'));
     });
+
+    it('returns data in correct format when fact find submitted', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->withLoan([
+            'product_type' => ProductType::ConsumerLoan,
+        ])->withPurchases([
+            'kind_id' => Kinds\Purchase::insurance()->value,
+            'description' => 'Policy Insurance Purchase',
+            'purchase_price' => 3000.00,
+            'is_financed' => true,
+        ])->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+
+        $application->purchases()->save(
+            $this->purchase = Purchase::factory()->motorVehicle()->create()
+        );
+
+        $this->actor->applications()->attach($application);
+
+        $response = getJson(
+            uri: route('api.v2.applications.customer.index'),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk();
+
+        expect($response->json())
+            ->{0}->id->toBe($application->id)
+            ->{0}->guid->toBe($application->guid)
+            ->{0}->loanDescription->toBe(
+                $application->purchases->first()->formatted_description,
+            )
+            ->{0}->requiredLoanAmount->value->toBe('3000.00')
+            ->{0}->productType->toBe($application->loan?->product_type?->value)
+            ->{0}->locked->toBeTrue()
+            ->{0}->status->toBe($application->status?->value)
+            ->{0}->createdAt->toBeString()
+            ->{0}->updatedAt->toBeString();
+    });
 });

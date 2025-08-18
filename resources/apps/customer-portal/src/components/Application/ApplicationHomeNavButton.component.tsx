@@ -7,13 +7,15 @@ type ApplicationHomeNavButtonProps = {
   icon: ReactNode;
   label: string;
   to: string;
+  disabled?: boolean;
 };
 
-export const ApplicationHomeNavButton = ({ icon, label, to }: ApplicationHomeNavButtonProps) => {
+export const ApplicationHomeNavButton = ({ icon, label, to, disabled = false }: ApplicationHomeNavButtonProps) => {
   return (
     <ButtonBase
       component={Link}
       to={to}
+      disabled={disabled}
       sx={{
         py: 2,
         width: '100%',
@@ -26,7 +28,7 @@ export const ApplicationHomeNavButton = ({ icon, label, to }: ApplicationHomeNav
           {label}
         </Typography>
 
-        <ChevronRight />
+        {!disabled && <ChevronRight />}
       </Stack>
     </ButtonBase>
   );

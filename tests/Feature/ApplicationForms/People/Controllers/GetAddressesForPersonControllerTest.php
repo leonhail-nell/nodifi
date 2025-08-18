@@ -10,6 +10,7 @@ use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
@@ -20,6 +21,8 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
+    Carbon::setTestNow('2025-08-05');
+
     $this->actor = $this->resolveActor('admin');
 
     Occupancy::factory()->times(3)->create();
@@ -28,7 +31,7 @@ beforeEach(function () {
         'owner_user_id' => $this->actor->id,
     ]);
 
-    $occupancy = Occupancy::factory()
+    Occupancy::factory()
         ->withInvestmentPropertyFinancials()
         ->create();
 
@@ -45,7 +48,7 @@ beforeEach(function () {
         ]),
         Occupancy::factory()->create([
             'start_date' => Date::parse('2020-01-02'),
-            'end_date' => Date::parse('2025-07-25'),
+            'end_date' => Date::parse('2025-07-01'),
         ]),
     ]);
     $this->application->people->first()->assets()->saveMany(Asset::all());

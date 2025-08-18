@@ -35,7 +35,7 @@ class CustomerApplicationData extends Data
             loanDescription: $application->loan?->description ?? '',
             requiredLoanAmount: Money::make($application->loan?->actual_required_loan_amount),
             productType: $application->loan?->product_type ?: ProductType::defaultForApplication($application),
-            locked: $application->isLocked(),
+            locked: $application->fact_find_locked,
             status: $application->status ?: ApplicationStatus::draft(),
             createdAt: $application->created_at,
             updatedAt: $application->updated_at,

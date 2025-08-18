@@ -27,6 +27,7 @@ const ApplicationsIndex = () => {
                 loanDescription={application.loanDescription.split(',')}
                 loanAmount={application.requiredLoanAmount.currency}
                 status={application.status}
+                locked={application.locked}
               />
             </Link>
           ))}
