@@ -90,6 +90,8 @@ describe('the get addresses for person controller endpoint', function () {
     });
 
     it('returns people data in the correct format', function () {
+        test()->travelTo('2025-08-15');
+
         getJson(
             route('api.v2.applications.forms.people.addresses.index', [
                 'application' => $this->application->guid,
@@ -108,6 +110,8 @@ describe('the get addresses for person controller endpoint', function () {
     });
 
     it('sorts addresses by start date descending', function () {
+        test()->travelTo('2025-08-15');
+
         getJson(
             route('api.v2.applications.forms.people.addresses.index', [
                 'application' => $this->application->guid,
