@@ -211,6 +211,11 @@ class Liberty extends Institution implements Definitions
         return $this->input['amount_required'] * $rate / 100;
     }
 
+    public function getApplicableColumn()
+    {
+        return $this->getConsumerRiskTable()['risk_grade'];
+    }
+
     private function calculateVariables()  // calculate and save these variables instead of calling the function everytime on the fly
     {
         $this->residual_amount = $this->getResidualAmount();
@@ -1069,40 +1074,6 @@ class Liberty extends Institution implements Definitions
         $risk['risk_grade'] = $lookup[$risk['risk_grade_lookup']];
 
         return $risk;
-    }
-
-    private function getApplicableColumn()
-    {
-        $risk = $this->getConsumerRiskTable();
-
-        $risk_grade = $risk['score_after_residence_type'] + 2;
-
-        switch ($risk_grade) {
-            case 3:
-                return 'AAA';
-
-            case 4:
-                return 'AA';
-
-            case 5:
-                return 'A+';
-
-            case 6:
-                return 'A';
-
-            case 7:
-                return 'B+';
-
-            case 8:
-                return 'B';
-
-            case 9:
-                return 'C';
-
-            default:
-                // code...
-                break;
-        }
     }
 
     private function getApplicableRowAge()

@@ -83,4 +83,16 @@ describe(Liberty::class, function () {
             0.0,
         ],
     ]);
+
+    it('correctly identifies consumer risk grade', function () {
+        $liberty = new Liberty(Input::fromArray([
+            'amount_required' => 20000,
+            'employment_type' => 'Full Time',
+            'credit_score_range' => 450,
+            'credit_history' => 'Unpaid Infringements',
+            'residential_status' => 'Living with Parents',
+        ]));
+
+        expect($liberty->getApplicableColumn())->toBe('C');
+    });
 });
