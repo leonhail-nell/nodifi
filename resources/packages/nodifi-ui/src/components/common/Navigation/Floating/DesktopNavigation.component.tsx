@@ -1,21 +1,22 @@
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import { Box, IconButton, Stack, styled, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { EnumsBrandLogoPreference } from '@nodifi/types';
+import {
+  NavigationProps,
+  StyledSidebarNavigationIconButtonProps,
+  StyledSidebarNavigationItemProps,
+  StyledSidebarNavigationProps,
+} from '@nodifi/types';
+import { getThemeLogo } from '@nodifi/utils';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EasingValue } from '../../../../constants';
 import { useRouteMatch } from '../../../../hooks/useRouteMatch';
-import { NavigationProps } from '../../../../types/navigation';
 import { Motion } from '../../Motion';
-
-interface StyledIconButtonProps {
-  isLargeOrLarger?: boolean;
-}
 
 const StyledIconButton = styled(IconButton, {
   shouldForwardProp: (prop) => prop !== 'isLargeOrLarger',
-})<StyledIconButtonProps>(({ theme, isLargeOrLarger }) => ({
+})<StyledSidebarNavigationIconButtonProps>(({ theme, isLargeOrLarger }) => ({
   p: 0,
   minWidth: '0',
   width: isLargeOrLarger ? '46px' : '34px',
@@ -30,18 +31,10 @@ const StyledIconButton = styled(IconButton, {
     backgroundColor: theme.palette.grey[50],
   },
 }));
-interface StyledFloatingNavigationProps {
-  pattern?: string;
-  width?: number;
-  gradient?: {
-    from: string;
-    to: string;
-  };
-}
 
 const StyledFloatingNavigation = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'width' && prop !== 'gradient',
-})<StyledFloatingNavigationProps>(({ theme, pattern, width, gradient }) => ({
+})<StyledSidebarNavigationProps>(({ theme, pattern, width, gradient }) => ({
   background: `url(${pattern})`,
   ...(!gradient && {
     backgroundColor: theme.palette.sidebar.main,
@@ -66,14 +59,9 @@ const StyledFloatingNavigation = styled(Stack, {
   },
 }));
 
-interface StyledFloatingNavigationItem {
-  currentPage?: string;
-  route?: string;
-}
-
 const StyledFloatingNavigationItem = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
-})<StyledFloatingNavigationItem>(({ theme, currentPage, route }) => ({
+})<StyledSidebarNavigationItemProps>(({ theme, currentPage, route }) => ({
   backgroundColor: currentPage && currentPage === route ? theme.palette.sidebar.contrast : 'transparent',
   color: currentPage && currentPage === route ? theme.palette.sidebar.main : theme.palette.sidebar.contrastText,
   alignItems: 'center',
@@ -111,11 +99,13 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
   const navigationBuffer = useMemo(() => (isLargeOrLarger ? '-440px' : '-425px'), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? 380 : 43), [isLargeOrLarger]);
   const sidebarAppIcon = useMemo(() => (isLargeOrLarger ? 46 : 32), [isLargeOrLarger]);
-  const hasLargeLogo = useMemo(
-    () =>
-      (theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light && logos.large.light) ||
-      (theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Dark && logos.large.dark),
-    [theme.palette.sidebar.logoPreference, logos.large.light, logos.large.dark]
+  const smallLogo = useMemo(
+    () => getThemeLogo({ logos, size: 'small', preference: theme.palette.sidebar.logoPreference }),
+    [logos, theme.palette.sidebar.logoPreference]
+  );
+  const largeLogo = useMemo(
+    () => getThemeLogo({ logos, size: 'large', preference: theme.palette.sidebar.logoPreference }),
+    [logos, theme.palette.sidebar.logoPreference]
   );
 
   return (
@@ -159,11 +149,11 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
             spacing={isLargeOrLarger ? 4 : 2}
           >
             <Stack width={'100%'} height={sidebarAppIcon} justifyContent={'center'}>
-              {logos.small.light ? (
+              {smallLogo ? (
                 <Box
                   borderRadius={2}
                   component="img"
-                  src={logos.small.light}
+                  src={smallLogo}
                   alt={'sidebar-logo'}
                   height={'auto'}
                   width={'100%'}
@@ -214,14 +204,10 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                 pattern={pattern}
               >
                 <Stack height={isLargeOrLarger ? '64px' : '42px'} alignItems={'center'} justifyContent={'center'}>
-                  {hasLargeLogo && (
+                  {largeLogo && (
                     <Box
                       component="img"
-                      src={
-                        theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
-                          ? logos.large.light
-                          : logos.large.dark
-                      }
+                      src={largeLogo}
                       alt={'sidebar-logo'}
                       height={'auto'}
                       maxHeight={'100%'}

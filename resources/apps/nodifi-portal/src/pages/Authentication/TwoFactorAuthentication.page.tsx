@@ -8,31 +8,29 @@ import { useNavigate } from 'react-router-dom';
 const TwoFactorAuthenticationPage = () => {
   const { twoFactorChallenge } = useAuth();
   const navigate = useNavigate();
-  const { mutateAsync, isError, isLoading } = useMutation({
+  const { mutate, isError } = useMutation({
     mutationFn: (codes: { code?: string; recoveryCode?: string }) => twoFactorChallenge(codes),
   });
 
   const handleVerifyCode = async (code: string) => {
-    const response = await mutateAsync({
-      code,
-    });
-
-    if (typeof response === 'object') {
-      navigate(paths.home.href());
-    }
+    mutate(
+      {
+        code,
+      },
+      {
+        onSuccess: () => navigate(paths.home.href()),
+      }
+    );
   };
 
   return (
-    <>
-      <TwoFactorAuthenticationForm
-        onVerify={handleVerifyCode}
-        backToLoginPath={paths.login.href()}
-        recoveryCodePath={paths.twoFactorRecovery.href()}
-        error={isError}
-        brandLogo={nodifiLogos.large.dark}
-        isLoading={isLoading}
-      />
-    </>
+    <TwoFactorAuthenticationForm
+      onVerify={handleVerifyCode}
+      backToLoginPath={paths.login.href()}
+      recoveryCodePath={paths.twoFactorRecovery.href()}
+      error={isError}
+      brandLogo={nodifiLogos.large.dark}
+    />
   );
 };
 

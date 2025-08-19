@@ -1,8 +1,7 @@
-import { getColorSwatches } from '../../utils/getColorSwatches';
+import { getColorSwatches } from '@nodifi/utils';
 
 // IMPORTANT: Colours must always be defined and not empty string. MUI requires this at runtime
 // https://github.com/mui/material-ui/blob/37d70201d4cb05ac9a982e0594a95cbffc99d043/packages/mui-system/src/colorManipulator/colorManipulator.js#L65
-
 const PRIMARY = getColorSwatches('#52BC77');
 const SECONDARY = getColorSwatches('#072221');
 const TERTIARY = getColorSwatches('#52BC77');

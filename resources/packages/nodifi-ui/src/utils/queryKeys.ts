@@ -1,4 +1,8 @@
 export const QueryKeys = {
+  users: {
+    index: ['users'] as const,
+    current: ['users', 'current-user'] as const,
+  },
   applications: {
     index: ['applications'] as const,
     show: (application: string) => ['applications', application] as const,
@@ -57,6 +61,14 @@ export const QueryKeys = {
       documentCollection: (application: string) =>
         [...QueryKeys.applications.enablement.all(application), 'document-collection'] as const,
     },
+  },
+  documentCollection: {
+    index: ['document-collection'] as const,
+    details: (document?: string) => [...QueryKeys.documentCollection.index, document, 'details'] as const,
+  },
+  bankStatements: {
+    index: ['bank-statements'] as const,
+    details: (bankStatement?: string) => [...QueryKeys.bankStatements.index, bankStatement, 'details'] as const,
   },
   accountSettings: {
     group: {

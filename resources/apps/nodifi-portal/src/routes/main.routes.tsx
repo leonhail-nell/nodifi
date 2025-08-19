@@ -11,10 +11,10 @@ import {
   BrokerHubProvider,
   businessApplicationRoutes,
   commercialLendingRoutes,
-  ErrorBoundary,
   individualApplicationRoutes,
   NavigationProvider,
   PageLoader,
+  QueryKeys,
   ReferralHubAgreementCreateErrorBoundary,
 } from '@nodifi/ui';
 import {
@@ -32,6 +32,10 @@ import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
+    path: '/',
+    element: <Navigate to={paths.applications.path} />,
+  },
+  {
     element: <AuthenticationLayout />,
     children: [...authenticationRoutes()],
   },
@@ -44,7 +48,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
         errorElement: <DocumentCollectionErrorBoundary />,
         loader: async ({ params }) =>
           queryClient.fetchQuery({
-            queryKey: ['document-collection', params.hashId, 'details'],
+            queryKey: QueryKeys.documentCollection.details(params.hashId),
             queryFn: () => clientApi.get(`document-collection/${params.hashId}/details`),
           }),
         children: [
@@ -71,7 +75,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
         errorElement: <BankStatementErrorBoundary />,
         loader: async ({ params }) =>
           queryClient.fetchQuery({
-            queryKey: ['bank-statements', params.hashId, 'details'],
+            queryKey: QueryKeys.bankStatements.details(params.hashId),
             queryFn: () => clientApi.get(`bank-statements/${params.hashId}/details`),
           }),
         children: [
@@ -92,29 +96,17 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
         onAuthenticated={<DefaultLayout />}
       />
     ),
+    loader: async () => {
+      queryClient.invalidateQueries({ predicate: (query) => query.queryKey === QueryKeys.accountSettings.group.theme });
+      return null;
+    },
     children: [
       {
-        errorElement: <ErrorBoundary />,
+        errorElement: <ApplicationErrorBoundary />,
         children: [
           {
-            path: '/',
-            loader: async () => {
-              try {
-                const userData = await queryClient.fetchQuery<{
-                  user: App.Data.UserData;
-                  tenant: App.Data.TenantData;
-                }>({
-                  queryKey: ['users', 'current-user'],
-                  queryFn: () => clientApi.get('users/current-user'),
-                });
-
-                if (userData) {
-                  return redirect(paths.applications.href());
-                }
-              } catch {
-                return null;
-              }
-            },
+            path: paths.equifax.path,
+            loader: async () => redirect(paths.tools.equifax.href()),
           },
           {
             path: paths.accountSettings.path,
@@ -158,11 +150,37 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
           {
             path: paths.newReferral.path,
-            lazy: async () => await import('@/pages/NewReferralWizard.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                loader: async () => {
+                  const userData = await queryClient.fetchQuery<{
+                    user: App.Data.UserData;
+                    tenant: App.Data.TenantData;
+                  }>({
+                    queryKey: QueryKeys.users.current,
+                    queryFn: () => clientApi.get('users/current-user'),
+                  });
+
+                  if (userData && userData.user?.defaultGroup?.isHubOwner) {
+                    return redirect(paths.newReferral.create.href());
+                  } else {
+                    return redirect(paths.newReferral.wizard.href());
+                  }
+                },
+              },
+              {
+                path: paths.newReferral.create.path,
+                lazy: async () => await import('@/pages/NewReferral.page').then(convertModule()),
+              },
+              {
+                path: paths.newReferral.wizard.path,
+                lazy: async () => await import('@/pages/NewReferralWizard.page').then(convertModule()),
+              },
+            ],
           },
           {
             path: paths.brokerHub.path,
-            errorElement: <ErrorBoundary />,
             element: <BrokerHubProvider />,
             children: [
               {
@@ -294,7 +312,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.tools.equifax.path,
-                errorElement: <ErrorBoundary />,
                 children: [
                   {
                     index: true,
@@ -472,7 +489,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
           {
             path: paths.quotes.path,
-            errorElement: <ErrorBoundary />,
             element: <BrokerHubProvider />,
             children: [
               {
@@ -522,7 +538,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
           {
             path: paths.marketplace.path,
-            errorElement: <ErrorBoundary />,
             children: [
               {
                 index: true,
@@ -600,7 +615,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
           {
             path: `v2/applications/:application`,
-            errorElement: <ApplicationErrorBoundary />,
             children: [
               {
                 index: true,

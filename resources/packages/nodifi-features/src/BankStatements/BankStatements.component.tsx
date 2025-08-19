@@ -4,9 +4,9 @@ import {
   ClientExperienceBrandedMessage,
   ClientExperienceHeroLayout,
   ClientExperiencePageLayout,
-  getColorSwatches,
   ThemeProvider,
 } from '@nodifi/ui';
+import { getColorSwatches } from '@nodifi/utils';
 
 interface BankStatementsProps {
   multibankIframeUrl: string;

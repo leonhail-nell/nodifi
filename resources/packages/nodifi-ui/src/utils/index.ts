@@ -24,7 +24,6 @@ export { generatePersonData } from './generateEquifaxReportData';
 export { generateQuarters } from './generateQuarters';
 export { calculateYearsToAdd, generateYearOptions } from './generateYearsOptions';
 export { getApplicationType } from './getApplicationType';
-export { getColorSwatches } from './getColorSwatches';
 export { getEquifaxDefaultAddressValues } from './getEquifaxDefaultAddressValues';
 export { getFileDetails } from './getFileDetails';
 export { getFinancialYearEnd } from './getFinancialYearEnd';
@@ -91,10 +90,3 @@ export {
 export { transformPeriodResponseData } from './transformPeriodResponseData';
 export { updateDocumentTitle } from './updateDocumentTitle';
 export { validProductTypes } from './validProductTypes';
-
-// Color utilities
-export * from './color/constants';
-export * from './color/createSwatches';
-export * from './color/helpers';
-export * from './color/scales';
-export * from './color/types';

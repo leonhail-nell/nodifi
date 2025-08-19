@@ -1,5 +1,6 @@
-import { ThemeProvider as MUIThemeProvider, SimplePaletteColorOptions, ThemeOptions, createTheme } from '@mui/material';
+import { ThemeProvider as MUIThemeProvider, ThemeOptions, createTheme } from '@mui/material';
 import CssBaseline from '@mui/material/CssBaseline';
+import { PaletteOverride } from '@nodifi/types';
 import { ReactNode, useMemo } from 'react';
 import '../globals.css?url';
 import { breakpoints } from './breakpoints';
@@ -12,28 +13,7 @@ export type ThemeMode = 'light' | 'dark';
 
 interface ThemeProviderProps {
   children: ReactNode;
-  paletteOverride?: {
-    primary: SimplePaletteColorOptions;
-    secondary: SimplePaletteColorOptions;
-    tertiary: SimplePaletteColorOptions;
-    sidebar?: {
-      main: string;
-      contrast: string;
-      contrastText: string;
-    };
-    branding?: {
-      logos: {
-        small: {
-          light: string;
-          dark: string;
-        };
-        large: {
-          light: string;
-          dark: string;
-        };
-      };
-    };
-  };
+  paletteOverride?: PaletteOverride;
 }
 
 export const ThemeProvider = ({ children, paletteOverride }: ThemeProviderProps) => {

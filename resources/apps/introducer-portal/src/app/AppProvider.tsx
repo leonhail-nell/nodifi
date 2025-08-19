@@ -38,7 +38,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
         <ReactQueryDevtools position={'bottom-right'} />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
-            <BrandThemeProvider>
+            <BrandThemeProvider resolveFromPortal>
               <NotificationsProvider>
                 <LayoutProvider>{children}</LayoutProvider>
               </NotificationsProvider>

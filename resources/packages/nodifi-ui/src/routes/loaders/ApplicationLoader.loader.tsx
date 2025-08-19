@@ -4,7 +4,7 @@ import { useApplication, useApplicationType, usePrimaryScenario } from '../../ho
 
 export const ApplicationLoader = () => {
   const { application: applicationGuid } = useParams();
-  const { isLoading } = useApplication(applicationGuid);
+  const { isLoading } = useApplication(applicationGuid, { useErrorBoundary: true });
   const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(applicationGuid);
   const { isCommercial } = useApplicationType();
 

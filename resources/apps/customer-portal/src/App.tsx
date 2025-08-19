@@ -37,7 +37,7 @@ export const App = () => {
         <ReactQueryDevtools position={'bottom-right'} />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
-            <BrandThemeProvider>
+            <BrandThemeProvider resolveFromPortal>
               <NotificationsProvider>
                 <LayoutProvider>
                   <AppRouter />

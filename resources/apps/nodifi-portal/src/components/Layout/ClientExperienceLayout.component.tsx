@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
-import { getColorSwatches, Logo, ThemeProvider } from '@nodifi/ui';
+import { Logo, ThemeProvider } from '@nodifi/ui';
+import { getColorSwatches } from '@nodifi/utils';
 import { Outlet, useLoaderData } from 'react-router-dom';
 import z from 'zod';
 

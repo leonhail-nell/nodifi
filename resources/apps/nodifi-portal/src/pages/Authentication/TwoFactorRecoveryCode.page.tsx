@@ -8,18 +8,19 @@ import { useNavigate } from 'react-router-dom';
 const TwoFactorRecoveryCodePage = () => {
   const { twoFactorChallenge } = useAuth();
   const navigate = useNavigate();
-  const { mutateAsync, isError, isLoading } = useMutation({
+  const { mutate, isError, isPending } = useMutation({
     mutationFn: (codes: { code?: string; recoveryCode?: string }) => twoFactorChallenge(codes),
   });
 
   const handleVerifyRecoveryCode = async (recoveryCode: string) => {
-    const response = await mutateAsync({
-      recoveryCode,
-    });
-
-    if (typeof response === 'object') {
-      navigate(paths.home.href());
-    }
+    mutate(
+      {
+        recoveryCode,
+      },
+      {
+        onSuccess: () => navigate(paths.home.href()),
+      }
+    );
   };
 
   return (
@@ -29,7 +30,7 @@ const TwoFactorRecoveryCodePage = () => {
       appAuthenticationPath={paths.twoFactorAuthentication.href()}
       error={isError}
       brandLogo={nodifiLogos.large.dark}
-      isLoading={isLoading}
+      isLoading={isPending}
     />
   );
 };

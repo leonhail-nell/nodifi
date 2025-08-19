@@ -1,4 +1,4 @@
-import { getColorSwatches } from '../../utils/getColorSwatches';
+import { getColorSwatches } from '@nodifi/utils';
 
 const PRIMARY = getColorSwatches('#1128B3');
 const SECONDARY = getColorSwatches('#D0D4F1');

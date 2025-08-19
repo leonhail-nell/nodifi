@@ -1,22 +1,12 @@
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import { Box, Stack, styled, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { EnumsBrandLogoPreference } from '@nodifi/types';
+import { NavigationProps, StyledSidebarNavigationItemProps, StyledSidebarNavigationProps } from '@nodifi/types';
+import { getThemeLogo } from '@nodifi/utils';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EasingValue } from '../../../../constants';
 import { useRouteMatch } from '../../../../hooks/useRouteMatch';
-import { NavigationProps } from '../../../../types/navigation';
 import { Motion } from '../../Motion';
-
-interface StyledSidebarNavigationProps {
-  pattern?: string;
-  width: number;
-}
-
-interface StyledSidebarNavigationItemProps {
-  currentPage?: string;
-  route?: string;
-}
 
 const StyledSidebarNavigation = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'width',
@@ -52,7 +42,7 @@ const StyledSidebarNavigationItem = styled(Stack, {
   borderRadius: '4px',
   color: theme.palette.text.primary,
   alignItems: 'center',
-  height: '40px',
+  height: '44px',
   justifyContent: 'start',
   transition: 'all 0.1s ease-in-out',
   '&:hover': {
@@ -69,16 +59,22 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
 
   const LARGE_WIDTH = 256;
   const LARGE_PADDING = 2;
-  const LARGE_FONT_SIZE = 16;
+  const LARGE_FONT_SIZE = 14;
+
   const SMALL_WIDTH = 230;
   const SMALL_PADDING = 2;
-  const SMALL_FONT_SIZE = 14;
-  const SIDEBAR_WIDTH = 0;
+  const SMALL_FONT_SIZE = 12;
 
+  const SIDEBAR_WIDTH = 0;
+  const defaultFontSize = useMemo(() => (isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE), [isLargeOrLarger]);
   const navigationWidth = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
   const navigationSlideAnimation = useMemo(() => (open || isOpen ? LARGE_WIDTH : 0), [open, isOpen]);
   const navigationPadding = useMemo(() => (isLargeOrLarger ? LARGE_PADDING : SMALL_PADDING), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
+  const largeLogo = useMemo(
+    () => getThemeLogo({ logos, size: 'large', preference: theme.palette.sidebar.logoPreference }),
+    [logos, theme.palette.sidebar.logoPreference]
+  );
 
   return (
     <Motion
@@ -103,20 +99,24 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
           initial={{ x: `${SIDEBAR_WIDTH}px` }}
         >
           <StyledSidebarNavigation pattern={pattern} width={navigationWidth} px={navigationPadding}>
-            <Stack p={1.5} maxHeight={'58px'} alignItems={'center'} justifyContent={'flex-start'} width={'100%'}>
-              <Box
-                component="img"
-                src={
-                  theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
-                    ? logos.large.light
-                    : logos.large.dark
-                }
-                alt={'sidebar-logo'}
-                height={'auto'}
-                maxHeight={'100%'}
-                maxWidth={'80%'}
-                alignSelf={'flex-start'}
-              />
+            <Stack
+              p={1.5}
+              maxHeight={'64px'}
+              height={isLargeOrLarger ? '64px' : '42px'}
+              justifyContent={'flex-start'}
+              width={'100%'}
+            >
+              {largeLogo && (
+                <Box
+                  component="img"
+                  src={largeLogo}
+                  alt={'sidebar-logo'}
+                  height={'auto'}
+                  maxHeight={'100%'}
+                  maxWidth={'80%'}
+                  alignSelf={'flex-start'}
+                />
+              )}
             </Stack>
 
             <Stack spacing={0} flexGrow={1} sx={{ overflowY: 'auto' }}>
@@ -126,11 +126,12 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
                     direction={'row'}
                     spacing={1.5}
                     p={1.5}
+                    my={0.25}
                     currentPage={currentPage}
                     route={item.route}
                   >
                     <item.icon sx={{ height: '20px', color: theme.palette.grey[600] }} />
-                    <Typography variant={'h6'} sx={{ fontSize: SMALL_FONT_SIZE, lineHeight: 0 }}>
+                    <Typography variant={'h6'} sx={{ fontSize: defaultFontSize, lineHeight: 0 }}>
                       {item.label}
                     </Typography>
                   </StyledSidebarNavigationItem>
@@ -139,28 +140,12 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
 
               {onLogout && (
                 <Link to={''} onClick={onLogout} style={{ marginTop: 'auto' }}>
-                  <Stack
-                    component={'div'}
-                    direction={'row'}
-                    onClick={onLogout}
-                    spacing={2}
-                    sx={{
-                      p: 2,
-                      px: navigationPadding,
-                      alignItems: 'center',
-                      justifyContent: 'start',
-                      color: 'text.disabled',
-                    }}
-                  >
-                    <LogoutOutlinedIcon />
-                    <Typography
-                      variant={'h6'}
-                      color={'text.primary'}
-                      sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
-                    >
+                  <StyledSidebarNavigationItem direction={'row'} spacing={1.5} p={1.5} my={0.25}>
+                    <LogoutOutlinedIcon sx={{ height: '20px', color: theme.palette.grey[600] }} />
+                    <Typography variant={'h6'} sx={{ fontSize: defaultFontSize, lineHeight: 0 }}>
                       Sign Out
                     </Typography>
-                  </Stack>
+                  </StyledSidebarNavigationItem>
                 </Link>
               )}
             </Stack>

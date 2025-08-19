@@ -39,9 +39,7 @@ const ResetPasswordPage = () => {
         token,
       },
       {
-        onSuccess: () => {
-          navigate(paths.home.href());
-        },
+        onSuccess: () => navigate(paths.home.href()),
       }
     );
   };

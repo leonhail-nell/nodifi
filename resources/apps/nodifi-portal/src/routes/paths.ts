@@ -35,6 +35,10 @@ export const paths = {
     path: 'account-setup/:token',
     href: (token: string, email: string) => `/account-setup/${token}?email=${encodeURIComponent(email)}` as const,
   },
+  equifax: {
+    path: 'equifax',
+    href: () => '/equifax' as const,
+  },
   marketplace: {
     path: 'marketplace',
     href: () => '/marketplace' as const,
@@ -296,6 +300,16 @@ export const paths = {
   newReferral: {
     path: 'new-referral',
     href: () => '/new-referral' as const,
+
+    create: {
+      path: 'create',
+      href: () => '/new-referral/create' as const,
+    },
+
+    wizard: {
+      path: 'wizard',
+      href: () => '/new-referral/wizard' as const,
+    },
   },
   quotes: {
     path: 'quotes',

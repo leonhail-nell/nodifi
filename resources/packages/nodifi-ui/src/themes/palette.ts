@@ -1,6 +1,6 @@
 import { SimplePaletteColorOptions, alpha } from '@mui/material';
 import { TypeOfEnumsBrandLogoPreference } from '@nodifi/types';
-import { getColorSwatches } from '../utils/getColorSwatches';
+import { getColorSwatches } from '@nodifi/utils';
 
 function createGradient(color1?: string, color2?: string) {
   return `linear-gradient(to bottom, ${color1}, ${color2})`;
@@ -82,9 +82,9 @@ declare module '@mui/material' {
 
 export type ThemeMode = 'light' | 'dark';
 
-const PRIMARY = getColorSwatches('#327E73');
-const SECONDARY = getColorSwatches('#416A9F');
-const TERTIARY = getColorSwatches('#EA9B7B');
+const PRIMARY = getColorSwatches('#201547');
+const SECONDARY = getColorSwatches('#685BC7');
+const TERTIARY = getColorSwatches('#009CDE');
 const INFO = getColorSwatches('#0288D1');
 const SUCCESS = getColorSwatches('#2E7D32');
 const WARNING = getColorSwatches('#EF6C00');

@@ -47,6 +47,8 @@ start_app() {
     local display_name=$3
     local emoji=$4
 
+    stop_all_apps
+
     echo -e "${CYAN}${GEAR} Starting ${display_name}...${NC}"
 
     if is_app_running "$app_name"; then
@@ -79,7 +81,7 @@ stop_all_apps() {
     for app in "${apps[@]}"; do
         if is_app_running "$app"; then
             echo -e "${CYAN}Stopping $app...${NC}"
-            pm2 stop "$app"
+            pm2 delete "$app"
         fi
     done
 

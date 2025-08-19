@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const { mutate, error, isError, isLoading } = useMutation({
+  const { mutate, error, isError, isPending } = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
   });
 
@@ -29,7 +29,7 @@ const LoginPage = () => {
             return navigate(paths.twoFactorSetup.href());
           }
 
-          navigate(paths.home.href());
+          return navigate(paths.home.href());
         },
       }
     );
@@ -52,7 +52,7 @@ const LoginPage = () => {
         forgotPasswordPath={paths.forgotPassword.href()}
         error={{ isError, message }}
         brandLogo={nodifiLogos.large.dark}
-        isLoading={isLoading}
+        isLoading={isPending}
       />
     </>
   );

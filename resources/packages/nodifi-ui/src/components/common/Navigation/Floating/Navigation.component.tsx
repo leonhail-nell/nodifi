@@ -1,5 +1,5 @@
 import { useMediaQuery } from '@mui/material';
-import { NavigationProps } from '../../../../types/navigation';
+import { NavigationProps } from '@nodifi/types';
 import { DesktopNavigation } from './DesktopNavigation.component';
 import { MobileNavigation } from './MobileNavigation.component';
 

@@ -2,11 +2,11 @@ import Close from '@mui/icons-material/Close';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import Menu from '@mui/icons-material/Menu';
 import { Box, IconButton, Stack, styled, Typography } from '@mui/material';
+import { NavigationProps } from '@nodifi/types';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EasingValue } from '../../../../constants';
 import { useRouteMatch } from '../../../../hooks/useRouteMatch';
-import { NavigationProps } from '../../../../types/navigation';
 import { Motion } from '../../Motion';
 
 interface StyledMobileNavigationProps {

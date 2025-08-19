@@ -1,10 +1,10 @@
 import AddIcon from '@mui/icons-material/Add';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Avatar, Button, IconButton, Menu, MenuItem, Stack, Typography } from '@mui/material';
+import { NavigationItem } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCurrentUser } from '../../hooks';
-import { NavigationItem } from '../../types/navigation';
 
 interface ActionBarProps {
   items: NavigationItem[];

@@ -8,6 +8,7 @@ export { useSaveIntegration } from './AccountSettings/useSaveIntegration';
 export { useUpdateGroupTheme } from './AccountSettings/useUpdateGroupTheme';
 export { useUpdateTopSixLenders } from './AccountSettings/useUpdateTopSixLenders';
 export { useUploadLogo } from './AccountSettings/useUploadLogo';
+export { usePortalTheme } from './usePortalTheme';
 
 // Amortisation Calculator
 export { useAmortisationCalculator } from './AmortisationCalculator/useAmortisationCalculator';

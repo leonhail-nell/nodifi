@@ -41,9 +41,7 @@ const AccountSetup = () => {
         termsOfUse,
       },
       {
-        onSuccess: () => {
-          navigate(paths.applications.href());
-        },
+        onSuccess: () => navigate(paths.applications.href()),
       }
     );
   };

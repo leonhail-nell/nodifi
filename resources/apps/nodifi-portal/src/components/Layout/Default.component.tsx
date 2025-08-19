@@ -1,16 +1,15 @@
-import { Box, Stack } from '@mui/material';
+import { Box, Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { ActionBar, BlockNavigation, useEmbed } from '@nodifi/ui';
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { actionItems, navigationItems, nodifiLogos } from '../../constants';
+import { actionItems, navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout, user } = useAuth();
   const [open, setOpen] = useState(true);
-
-  // TODO - Can we get the data from a loader instead of the url param?
   const { embed } = useEmbed();
+  const theme = useTheme();
 
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
@@ -18,7 +17,7 @@ export const DefaultLayout = () => {
         {!embed && (
           <Stack sx={{ zIndex: 5 }}>
             <BlockNavigation
-              logos={nodifiLogos}
+              logos={theme.palette.branding.logos}
               items={navigationItems(user)}
               footer={
                 <Box

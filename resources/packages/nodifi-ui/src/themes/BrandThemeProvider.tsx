@@ -1,48 +1,47 @@
-import { getColorSwatches, PageLoader } from '@nodifi/ui';
-import { ThemeProvider } from '@nodifi/ui/src/themes';
+import { createThemePalette } from '@nodifi/utils';
 import { ReactNode, useMemo } from 'react';
-import { usePortalTheme } from '../hooks/usePortalTheme';
+import { mycrmPalette, salesforcePalette, ThemeProvider } from '.';
+import { PageLoader } from '../components';
+import { NodifiIntegrations } from '../constants';
+import { useEmbed, useGroupTheme, usePortalTheme } from '../hooks';
 
 type BrandThemeProviderProps = {
+  resolveFromPortal?: boolean;
   children: ReactNode;
 };
 
-export const BrandThemeProvider = ({ children }: BrandThemeProviderProps) => {
-  const { data, isLoading, isError } = usePortalTheme();
+export const BrandThemeProvider = ({ resolveFromPortal = false, children }: BrandThemeProviderProps) => {
+  const { embed, isContext } = useEmbed();
+  const { data: portalTheme, isInitialLoading: isPortalThemeLoading } = usePortalTheme(resolveFromPortal);
+  const { data: groupTheme, isInitialLoading: isGroupThemeLoading } = useGroupTheme(!resolveFromPortal);
 
   const paletteOverride = useMemo(() => {
-    if (!data) return undefined;
+    if (isContext(NodifiIntegrations.mycrm)) {
+      return mycrmPalette['light'];
+    }
 
-    return {
-      primary: getColorSwatches(data.primary),
-      secondary: getColorSwatches(data.secondary),
-      tertiary: getColorSwatches(data.tertiary),
-      sidebar: {
-        main: data.sidebar.main,
-        contrast: data.sidebar.contrast,
-        contrastText: data.sidebar.contrastText,
-        logoPreference: data.sidebar.logoPreference,
-      },
-      branding: {
-        introducerPortalHeroImage: data.branding.introducerPortalHeroImage ?? '/assets/img/login-image.jpg',
-        logos: {
-          small: {
-            light: data.branding.logos.small.light ?? '',
-            dark: data.branding.logos.small.light ?? '',
-          },
-          large: {
-            light: data.branding.logos.large.light ?? data.branding.logos.crmLogo ?? '',
-            dark: data.branding.logos.large.dark ?? data.branding.logos.crmLogo ?? '',
-          },
-          crmLogo: data.branding.logos.crmLogo ?? '',
-        },
-      },
-    };
-  }, [data]);
+    if (isContext(NodifiIntegrations.salesforce)) {
+      return salesforcePalette['light'];
+    }
+  }, [isContext]);
 
-  if (isLoading || isError) {
+  const isThemeLoading = useMemo(
+    () => isPortalThemeLoading || isGroupThemeLoading,
+    [isPortalThemeLoading, isGroupThemeLoading]
+  );
+
+  const brandTheme = useMemo(
+    () =>
+      createThemePalette({
+        theme: portalTheme ?? groupTheme,
+        paletteOverride,
+      }),
+    [groupTheme, portalTheme, paletteOverride]
+  );
+
+  if (!embed && isThemeLoading) {
     return <PageLoader isLoading />;
   }
 
-  return <ThemeProvider paletteOverride={paletteOverride}>{children}</ThemeProvider>;
+  return <ThemeProvider paletteOverride={brandTheme}>{children}</ThemeProvider>;
 };
