@@ -295,4 +295,9 @@ class Input extends Data implements ArrayAccess
     {
         return $this->termRequested / 12;
     }
+
+    public function wasPreviouslyBankrupt(): bool
+    {
+        return $this->previousBankrupt->toBoolean();
+    }
 }
