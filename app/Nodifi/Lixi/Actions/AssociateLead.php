@@ -303,9 +303,15 @@ class AssociateLead extends LixiAction
             Form::myCrmTickFlick(),
             Form::loanOptions(),
         ])) {
-            defer(fn () => match (in_array($this->traveler->getReferralHub()?->id ?: '', config('referral-hubs.hub_ids_direct_opportunity_creation'))) {
-                true => PushApplicationToNodifiCrm::dispatch($lead->application),
-                default => PushLeadToNodifiCrm::dispatch($lead),
+            defer(function () use ($lead) {
+                $shouldCreateApplication =
+                    in_array($this->traveler->getReferralHub()?->id ?: '', config('referral-hubs.hub_ids_direct_opportunity_creation')) ||
+                    $lead->form?->isLoanOptions();
+
+                match ($shouldCreateApplication) {
+                    true => PushApplicationToNodifiCrm::dispatch($lead->application),
+                    default => PushLeadToNodifiCrm::dispatch($lead),
+                };
             });
         }
     }
