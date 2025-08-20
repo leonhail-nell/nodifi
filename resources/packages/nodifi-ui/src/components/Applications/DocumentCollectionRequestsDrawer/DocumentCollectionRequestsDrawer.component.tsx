@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
-import { Alert, AlertTitle, Divider, Stack, Typography } from '@mui/material';
+import { Alert, AlertTitle, Divider, Stack, Typography, useTheme } from '@mui/material';
 import { EnumsApplicationsRoleType } from '@nodifi/types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
@@ -26,6 +26,7 @@ import { DocumentCollectionRequestsTabs } from './DocumentCollectionRequestsTabs
 
 export const DocumentCollectionRequestsDrawer = () => {
   const { application } = useParams();
+  const theme = useTheme();
   const [, close, isOpen] = useModal(Modal.DocumentCollectionRequestsDrawer);
   const { data: recipientData } = useGetDocumentCollectionRequests(application, !!application && isOpen);
   const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
@@ -335,8 +336,21 @@ export const DocumentCollectionRequestsDrawer = () => {
                 <Stack spacing={1} direction={'row'}>
                   <TabList
                     onChange={(_, value) => setCurrentTab(value)}
-                    sx={{ borderRight: 1, borderColor: 'divider', width: 220, flexShrink: 0 }}
+                    sx={{
+                      borderRight: 1,
+                      borderColor: 'divider',
+                      width: 220,
+                      flexShrink: 0,
+                      '& .MuiTab-root.Mui-selected': { color: theme.palette.primary.main },
+                    }}
                     orientation="vertical"
+                    slotProps={{
+                      indicator: {
+                        sx: {
+                          bgcolor: theme.palette.primary.main,
+                        },
+                      },
+                    }}
                   >
                     <DocumentCollectionRequestsTabs isHeading label="Individuals" />
                     {individualsData.map((person) => (
