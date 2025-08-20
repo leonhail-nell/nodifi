@@ -2,7 +2,16 @@ import { paths } from '@/routes/paths';
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import { Divider, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { AccountDetails, AccountSecurity, PageContainer, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
+import {
+  AccountDetails,
+  AccountSecurity,
+  PageContainer,
+  PageContent,
+  PageFooter,
+  PageHeader,
+  PageTitleWithIcon,
+  SecurityPrivacyLinks,
+} from '@nodifi/ui';
 
 const MyAccountPage = () => {
   const { user } = useAuth();
@@ -12,12 +21,16 @@ const MyAccountPage = () => {
       <PageHeader marginBottom={4}>
         <PageTitleWithIcon title={'My Account'} icon={AccountCircleOutlined}></PageTitleWithIcon>
       </PageHeader>
+      <PageContent>
+        <Stack spacing={{ xs: 2, md: 4 }} divider={<Divider />}>
+          <AccountDetails firstName={user?.firstName} lastName={user?.lastName} email={user?.email} />
 
-      <Stack spacing={{ xs: 2, md: 4 }} divider={<Divider />}>
-        <AccountDetails firstName={user?.firstName} lastName={user?.lastName} email={user?.email} />
-
-        <AccountSecurity onResetTwoFactorPath={paths.myAccount.twoFactorSetup.href()} />
-      </Stack>
+          <AccountSecurity onResetTwoFactorPath={paths.myAccount.twoFactorSetup.href()} />
+        </Stack>
+      </PageContent>
+      <PageFooter>
+        <SecurityPrivacyLinks />
+      </PageFooter>
     </PageContainer>
   );
 };

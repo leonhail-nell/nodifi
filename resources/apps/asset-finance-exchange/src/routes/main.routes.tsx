@@ -138,6 +138,14 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
             ],
           },
+          {
+            path: paths.reportIncident.path,
+            lazy: async () => await import('@/pages/SecurityIncidentReport.page').then(convertModule()),
+          },
+          {
+            path: paths.dataRequest.path,
+            lazy: async () => await import('@/pages/DataRequest.page').then(convertModule()),
+          },
           ...applicationRoutes(),
         ],
       },

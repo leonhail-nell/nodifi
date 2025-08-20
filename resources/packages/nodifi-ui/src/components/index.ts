@@ -15,7 +15,10 @@ export { PageTitleMeta } from './common/Page/PageTitleMeta.component';
 // Root components
 export { AddScenarioForm } from './AddScenarioForm.component';
 export { ContentExplorer } from './ContentExplorer.component';
+export { DataRequestIframe } from './DataRequestIframe.component';
 export { NodifiCRMEmbeddedToolsPageContent } from './NodifiCRMEmbeddedToolsPageContent.component';
+export { SecurityIncidentReportIframe } from './SecurityIncidentReportIframe.component';
+export { SecurityPrivacyLinks } from './SecurityPrivacyLinks.component';
 export { ServiceabilityCalculatorForm } from './ServiceabilityCalculatorForm.component';
 
 // AmortisationCalculator components

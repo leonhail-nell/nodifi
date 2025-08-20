@@ -121,4 +121,12 @@ export const paths = {
       href: () => '/owned/availability',
     },
   },
+  reportIncident: {
+    path: 'report-incident',
+    href: () => '/report-incident',
+  },
+  dataRequest: {
+    path: 'data-request',
+    href: () => '/data-request',
+  },
 } as const;
