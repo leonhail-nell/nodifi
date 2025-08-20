@@ -301,8 +301,10 @@ export { useUpdateReference } from './ConsumerAsset/References/useUpdateReferenc
 // Document Collection
 export { useCreateDocumentCollectionRequests } from './DocumentCollection/useCreateDocumentCollectionRequests';
 export { useDocumentCollectionClientExperienceDetails } from './DocumentCollection/useDocumentCollectionClientExperienceDetails';
+export { useFinishDocumentCollection } from './DocumentCollection/useFinishDocumentCollection';
 export { useGetDocumentCollectionRequests } from './DocumentCollection/useGetDocumentCollectionRequests';
 export { useRevokeDocumentCollectionRequests } from './DocumentCollection/useRevokeDocumentCollectionRequests';
+export { useSequentialDocumentCollectionFileUpload } from './DocumentCollection/useSequentialDocumentCollectionFileUpload';
 export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
 
 // Equifax

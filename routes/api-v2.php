@@ -179,6 +179,9 @@ Route::group([], function () {
 
         Route::post('{hashId}/upload', DocumentCollection\UploadDocumentController::class)
             ->name('upload');
+
+        Route::post('{hashId}/finish', DocumentCollection\FinishDocumentCollectionController::class)
+            ->name('finish');
     });
 });
 

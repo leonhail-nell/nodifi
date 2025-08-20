@@ -1,3 +1,6 @@
+import { ContainerProps } from '@mui/material';
+import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
+
 export interface DocumentCollectionSendToOptionsType {
   id: string;
   name: string;
@@ -7,3 +10,33 @@ export interface DocumentCollectionSendToOptionsType {
   hasRequestsViaEmail?: boolean;
   hasRequestsViaPhone?: boolean;
 }
+
+export type DocumentCollectionStepper = Record<
+  string,
+  {
+    title: string;
+    containerSize: ContainerProps['maxWidth'];
+    nextButtonText: string;
+  }
+>;
+
+export type UploadedDocumentCollectionFile = {
+  subjectType: 'entity' | 'individual';
+  subjectId: string;
+  subjectName: string;
+  type: TypeOfDocumentCollectionEnumsDocumentType;
+  name: string;
+  state: 'success' | 'error' | 'uploading';
+  file: File;
+  error?: string;
+};
+
+export type UploadedDocumentCollectionDocument = {
+  title: string;
+  files: UploadedDocumentCollectionFile[];
+};
+
+export type UploadedDocumentCollectionSubject = {
+  title: string;
+  documents: UploadedDocumentCollectionDocument[];
+};

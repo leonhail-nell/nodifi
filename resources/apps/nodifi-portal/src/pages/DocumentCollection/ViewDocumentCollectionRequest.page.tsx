@@ -1,44 +1,185 @@
-import { paths } from '@/routes/paths';
-import { Stack, Typography } from '@mui/material';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Typography } from '@mui/material';
 import {
-  DocumentCollectionSubjectsList,
+  DocumentCollectionFinish,
+  DocumentCollectionPrivacy,
+  documentCollectionPrivacyFormSchema,
+  DocumentCollectionPrivacyFormSchema,
+  DocumentCollectionStepper,
+  DocumentCollectionUpload,
+  documentCollectionUploadFormSchema,
+  DocumentCollectionUploadFormSchema,
+  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitleMeta,
   useDocumentCollectionClientExperienceDetails,
+  useSequentialDocumentCollectionFileUpload,
+  useStepper,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
 const ViewDocumentCollectionRequest = () => {
   const { hashId } = useParams();
-  const navigate = useNavigate();
 
-  const { data: clientExperienceDetails, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
+  const { data, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
     useErrorBoundary: true,
   });
+
+  const { beginUpload, subjects, state, progress } = useSequentialDocumentCollectionFileUpload();
+
+  const stepper = useStepper<DocumentCollectionStepper>({
+    privacy: {
+      containerSize: 'md',
+      title: 'Document Collection',
+      nextButtonText: 'Continue',
+    },
+    upload: {
+      containerSize: 'lg',
+      title: 'Document Collection',
+      nextButtonText: 'Send Documents',
+    },
+    finish: {
+      containerSize: 'xs',
+      title: 'Uploading Files',
+      nextButtonText: '',
+    },
+  });
+
+  const {
+    handleSubmit: privacySubmit,
+    control: privacyControl,
+    formState: { errors: privacyErrors },
+  } = useForm<DocumentCollectionPrivacyFormSchema>({
+    resolver: zodResolver(documentCollectionPrivacyFormSchema),
+    mode: 'onBlur',
+    defaultValues: {
+      isPrivacyAccepted: false,
+    },
+  });
+
+  const {
+    control: uploadControl,
+    setValue: uploadSetValue,
+    reset: uploadReset,
+    handleSubmit: uploadSubmit,
+  } = useForm<DocumentCollectionUploadFormSchema>({
+    resolver: zodResolver(documentCollectionUploadFormSchema),
+    mode: 'onBlur',
+    defaultValues: {
+      files: [],
+    },
+  });
+
+  const files = useWatch({
+    control: uploadControl,
+    name: 'files',
+  });
+
+  const isNextButtonDisabled = useMemo(() => stepper.isCurrent('upload') && !files.length, [stepper, files]);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollToBottom = useCallback(
+    () => setTimeout(() => scrollRef.current?.scrollIntoView({ behavior: 'smooth' }), 50),
+    [scrollRef]
+  );
+
+  const handleNextStep = useCallback(() => {
+    if (stepper.isCurrent('privacy')) {
+      privacySubmit(
+        () => stepper.goTo('upload'),
+        (errors) => console.error(errors)
+      )();
+    }
+
+    if (stepper.isCurrent('upload')) {
+      uploadSubmit(
+        (data) => {
+          beginUpload({
+            hashId,
+            files: data.files,
+            onProgress: scrollToBottom,
+          });
+          stepper.goTo('finish');
+        },
+        (errors) => console.error(errors)
+      )();
+    }
+  }, [stepper, privacySubmit, uploadSubmit, scrollToBottom, hashId, beginUpload]);
+
+  const handleReselectFiles = useCallback(() => {
+    uploadReset();
+    stepper.goTo('upload');
+  }, [stepper, uploadReset]);
+
+  // We need to skip the first step depending on the result of the document
+  // collection data request.
+  useEffect(() => {
+    if (stepper.isCurrent('privacy') && data?.existingRequest.subjects.filter((s) => !s.isForBusiness).length === 0) {
+      stepper.goTo('upload');
+    }
+  }, [stepper, data]);
 
   if (!isSuccess || !hashId) {
     return;
   }
 
   return (
-    <PageContainer size={'sm'} sx={{ px: 3 }}>
-      <PageHeader mt={{ xs: 0, md: 3 }}>
-        <Typography variant="h2">Document Upload</Typography>
-        <PageTitleMeta showAppName={false}>
-          <title>{`Document Collection | ${clientExperienceDetails.groupName}`}</title>
-        </PageTitleMeta>
-      </PageHeader>
+    <PageContainer disableGutters={false} size={stepper.current.containerSize} sx={{ height: '100vh' }}>
+      <PageTitleMeta showAppName={false}>
+        <title>{`Document Collection | ${data.groupName}`}</title>
+      </PageTitleMeta>
 
-      <PageContent>
-        <Stack spacing={2}>
-          <DocumentCollectionSubjectsList
-            subjects={clientExperienceDetails.existingRequest.subjects}
-            onClick={(type, subject) => navigate(paths.documentCollection.request.subjects.href(hashId, subject, type))}
+      {state !== 'finished' && (
+        <PageHeader>
+          <Typography variant="h2" mt={0} mb={0}>
+            {stepper.current.title}
+          </Typography>
+        </PageHeader>
+      )}
+
+      <PageContent pb={0} sx={{ height: '100%', overflow: 'hidden' }}>
+        {stepper.isCurrent('privacy') && (
+          <DocumentCollectionPrivacy
+            individuals={data.existingRequest.subjects.filter((s) => !s.isForBusiness)}
+            control={privacyControl}
+            errors={privacyErrors}
           />
-        </Stack>
+        )}
+
+        {stepper.isCurrent('upload') && (
+          <DocumentCollectionUpload
+            subjects={data.existingRequest.subjects}
+            setValue={uploadSetValue}
+            control={uploadControl}
+          />
+        )}
+
+        {stepper.isCurrent('finish') && (
+          <DocumentCollectionFinish
+            subjects={subjects}
+            onReselectFiles={handleReselectFiles}
+            progress={progress}
+            state={state}
+            scrollRef={scrollRef}
+          />
+        )}
       </PageContent>
+
+      {!!stepper.current.nextButtonText.length && (
+        <PageActions
+          primaryAction={{
+            text: stepper.current.nextButtonText,
+            onClick: handleNextStep,
+            buttonProps: {
+              disabled: isNextButtonDisabled,
+            },
+          }}
+        />
+      )}
     </PageContainer>
   );
 };

@@ -57,11 +57,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             lazy: async () =>
               await import('@/pages/DocumentCollection/ViewDocumentCollectionRequest.page').then(convertModule()),
           },
-          {
-            path: paths.documentCollection.request.subjects.path,
-            lazy: async () =>
-              await import('@/pages/DocumentCollection/ViewDocumentCollectionUpload.page').then(convertModule()),
-          },
         ],
       },
     ],

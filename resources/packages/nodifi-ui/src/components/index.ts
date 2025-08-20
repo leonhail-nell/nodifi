@@ -463,12 +463,14 @@ export { CommercialAssetExpensesIndexContent } from './CommercialAsset/Commercia
 export { EditBusinessIncomeForm } from './CommercialAsset/EditBusinessIncomeForm.component';
 
 // Document Collection Components
+export { DocumentCollectionFinish } from './DocumentCollection/DocumentCollectionFinish.component';
+export { DocumentCollectionPrivacy } from './DocumentCollection/DocumentCollectionPrivacy.component';
 export { DocumentCollectionSubjectsList } from './DocumentCollection/DocumentCollectionSubjectsList.component';
 export { DocumentCollectionSubjectsListItem } from './DocumentCollection/DocumentCollectionSubjectsListItem.component';
+export { DocumentCollectionUpload } from './DocumentCollection/DocumentCollectionUpload.component';
 export { DocumentCollectionUploadTable } from './DocumentCollection/DocumentCollectionUploadTable.component';
 export { DocumentCollectionUploadTableRow } from './DocumentCollection/DocumentCollectionUploadTableRow.component';
 export { UploadDocument } from './DocumentCollection/UploadDocument.component';
-export type { DocumentCollectionFile } from './DocumentCollection/UploadDocument.component';
 
 // Equifax components
 export { EquifaxAddressField } from './Equifax/EquifaxAddressField.component';

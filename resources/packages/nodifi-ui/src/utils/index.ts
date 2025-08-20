@@ -34,6 +34,7 @@ export { getPercentageFees } from './getPercentageFees';
 export { getReferralHubFeesData } from './getReferralHubFeesData';
 export { getServerError } from './getServerError';
 export { getTradeValues } from './getTradeValues';
+export { groupDocumentCollectionFiles } from './groupDocumentCollectionFiles';
 export { isCentrelinkComplete } from './isCentrelinkComplete';
 export { isFile } from './isFile';
 export { isFlatFeeData } from './isFlatFeeData';

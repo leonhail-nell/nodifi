@@ -92,7 +92,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Passport->value)
                         ->where('name', '')
                         ->where('description', '')
-                        ->where('files', [])
                     ))
             );
     });
@@ -141,7 +140,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Passport->value)
                         ->where('name', '')
                         ->where('description', '')
-                        ->where('files', [])
                     ))
             );
     });
@@ -190,7 +188,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Passport->value)
                         ->where('name', '')
                         ->where('description', '')
-                        ->where('files', [])
                     ))
             );
     });
@@ -243,7 +240,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Passport->value)
                         ->where('name', '')
                         ->where('description', '')
-                        ->where('files', [])
                     ))
             );
     });
@@ -294,7 +290,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Custom->value)
                         ->where('name', 'Custom Document Name')
                         ->where('description', 'Custom document description')
-                        ->where('files', [])
                     ))
             );
     });
@@ -363,7 +358,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Passport->value)
                         ->where('name', '')
                         ->where('description', '')
-                        ->where('files', [])
                     ))
                 ->has('subjects.1', fn (AssertableJson $json) => $json
                     ->has('id')
@@ -374,7 +368,6 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Custom->value)
                         ->where('name', 'Certificate of Incorporation')
                         ->where('description', 'Official company registration document')
-                        ->where('files', [])
                     ))
             );
     });

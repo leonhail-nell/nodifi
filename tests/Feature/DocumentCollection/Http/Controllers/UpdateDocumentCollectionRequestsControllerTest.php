@@ -107,7 +107,6 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                         ->where('type', DocumentType::Passport->value)
                         ->where('name', '')
                         ->where('description', '')
-                        ->where('files', [])
                     ))
             );
     });

@@ -1,0 +1,96 @@
+import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { sortBy } from 'lodash';
+import { useCallback, useMemo, useState } from 'react';
+import { DocumentCollectionFinishStates, TypeOfDocumentCollectionFinishStates } from '../../constants';
+import { DocumentCollectionUploadFormSchema } from '../../schemas';
+import { UploadedDocumentCollectionFile, UploadedDocumentCollectionSubject } from '../../types';
+import { getServerError, groupDocumentCollectionFiles } from '../../utils';
+import { useFinishDocumentCollection } from './useFinishDocumentCollection';
+import { useUploadDocumentCollectionDocument } from './useUploadDocumentCollectionDocument';
+
+const additionalUploadPayload = (file: DocumentCollectionUploadFormSchema['files'][0]) => ({
+  ...(file.type === DocumentCollectionEnumsDocumentType.Custom ? { name: file.name } : {}),
+  ...(file.subjectType === 'entity' ? { businessId: file.subjectId } : { personId: file.subjectId }),
+});
+
+interface UseSequentialDocumentCollectionFileUploadBeginUploadProps {
+  hashId?: string;
+  files: DocumentCollectionUploadFormSchema['files'];
+  onProgress: () => void;
+}
+
+export const useSequentialDocumentCollectionFileUpload = () => {
+  const { mutateAsync: uploadDocument, progress } = useUploadDocumentCollectionDocument();
+
+  const { mutateAsync: finishUpload } = useFinishDocumentCollection();
+
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedDocumentCollectionFile[]>([]);
+
+  const [state, setState] = useState<TypeOfDocumentCollectionFinishStates>(DocumentCollectionFinishStates.pending);
+
+  const subjects = useMemo<UploadedDocumentCollectionSubject[]>(
+    () => groupDocumentCollectionFiles(uploadedFiles),
+    [uploadedFiles]
+  );
+
+  const beginUpload = useCallback(
+    async ({ hashId, files, onProgress }: UseSequentialDocumentCollectionFileUploadBeginUploadProps) => {
+      if (!hashId) return;
+
+      setState(DocumentCollectionFinishStates.uploading);
+      setUploadedFiles([]);
+
+      let hasSuccesses = false;
+      let hasFailures = false;
+
+      for (const file of sortBy(files, (file) => `${file.subjectType}-${file.subjectId}-${file.type}`)) {
+        try {
+          setUploadedFiles((prev) => [
+            ...prev,
+            {
+              ...file,
+              state: 'uploading',
+              error: '',
+            },
+          ]);
+
+          await uploadDocument({
+            hashId,
+            data: {
+              type: file.type,
+              file: file.file,
+              ...additionalUploadPayload(file),
+            },
+          });
+
+          hasSuccesses = true;
+
+          setUploadedFiles((prev) => prev.map((f) => (f.file === file.file ? { ...f, state: 'success' } : f)));
+        } catch (error) {
+          hasFailures = true;
+
+          setUploadedFiles((prev) =>
+            prev.map((f) => (f.file === file.file ? { ...f, state: 'error', error: getServerError(error) } : f))
+          );
+        }
+
+        onProgress();
+      }
+
+      if (hasSuccesses) {
+        setState(DocumentCollectionFinishStates.finishing);
+
+        await finishUpload({ hashId });
+
+        onProgress();
+      }
+
+      setState(
+        hasFailures ? DocumentCollectionFinishStates.finishedWithFailures : DocumentCollectionFinishStates.finished
+      );
+    },
+    [uploadDocument, finishUpload, setUploadedFiles, setState]
+  );
+
+  return { subjects, state, beginUpload, progress };
+};

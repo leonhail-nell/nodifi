@@ -3,6 +3,7 @@ import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 export const DocumentCollectionType = {
   identification: 'identification',
   income: 'income',
+  bankStatements: 'bank-statements',
   custom: 'custom',
 } as const;
 export type KeyOfDocumentCollectionType = keyof typeof DocumentCollectionType;
@@ -16,6 +17,10 @@ export const DocumentCollectionTypeOptions = [
   {
     value: DocumentCollectionType.income,
     label: 'Income',
+  },
+  {
+    value: DocumentCollectionType.bankStatements,
+    label: 'Bank Statements',
   },
   {
     value: DocumentCollectionType.custom,
@@ -52,3 +57,14 @@ export const DocumentCollectionIndividualIncomeOptions = [
 ] as const;
 
 export const DocumentCollectionEntityIncomeOptions = [DocumentCollectionEnumsDocumentType.TaxReturn] as const;
+
+export const DocumentCollectionFinishStates = {
+  pending: 'pending',
+  uploading: 'uploading',
+  finishing: 'finishing',
+  finishedWithFailures: 'finishedWithFailures',
+  finished: 'finished',
+} as const;
+export type KeyOfDocumentCollectionFinishStates = keyof typeof DocumentCollectionFinishStates;
+export type TypeOfDocumentCollectionFinishStates =
+  (typeof DocumentCollectionFinishStates)[KeyOfDocumentCollectionFinishStates];

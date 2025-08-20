@@ -1,64 +1,100 @@
-import { LinearProgress, Stack, Typography } from '@mui/material';
-import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
-import { ReactNode, useCallback, useEffect, useState } from 'react';
-import { useUploadDocumentCollectionDocument } from '../../hooks/DocumentCollection/useUploadDocumentCollectionDocument';
-import { formatBytes, getServerError } from '../../utils';
-import { DocumentCollectionFile } from './UploadDocument.component';
+import Close from '@mui/icons-material/Close';
+import Delete from '@mui/icons-material/Delete';
+import Description from '@mui/icons-material/DescriptionOutlined';
+import Done from '@mui/icons-material/Done';
+import Image from '@mui/icons-material/ImageOutlined';
+import PictureAsPdf from '@mui/icons-material/PictureAsPdfOutlined';
+import { Button, LinearProgress, Stack, Typography } from '@mui/material';
+import { useMemo } from 'react';
+import { formatBytes } from '../../utils';
+import { Motion } from '../common/Motion';
 
 interface UploadDocumentFileProps {
-  hashId: string;
-  type: TypeOfDocumentCollectionEnumsDocumentType;
-  file: DocumentCollectionFile;
-  icon: ReactNode;
-  extraUploadData: Record<string, string>;
+  file: File;
+  onFileDeleted?: (file: File) => void;
+  uploadProgress?: number;
+  errorMessage?: string;
+  displayStatusIcon?: boolean;
 }
 
-export const UploadDocumentFile = ({ hashId, type, file, icon, extraUploadData }: UploadDocumentFileProps) => {
-  const [uploadInitiated, setUploadInitiated] = useState(false);
+export const UploadDocumentFile = ({
+  file,
+  onFileDeleted,
+  errorMessage,
+  uploadProgress,
+  displayStatusIcon,
+}: UploadDocumentFileProps) => {
+  const fileDetails = useMemo(() => {
+    if (errorMessage) {
+      return (
+        <Typography variant="small" color="error">
+          {errorMessage}
+        </Typography>
+      );
+    }
 
-  const { mutate, error, progress } = useUploadDocumentCollectionDocument();
+    if (uploadProgress === undefined || uploadProgress >= 100) {
+      return <Typography variant="small">{formatBytes(file.size)}</Typography>;
+    }
 
-  const fileDetails = useCallback(
-    (file: DocumentCollectionFile) => {
-      if (error) {
-        return (
-          <Typography variant="small" color="error">
-            Failed to upload: {getServerError(error)}
-          </Typography>
-        );
-      }
+    return <LinearProgress variant="determinate" value={uploadProgress} sx={{ marginTop: 1 }} />;
+  }, [errorMessage, uploadProgress, file]);
 
-      if (progress === 100) {
-        return <Typography variant="small">{formatBytes(file.file?.size)}</Typography>;
-      }
+  const iconForFileExtension = useMemo(() => {
+    const extension = file.name.split('.').pop() ?? '';
 
-      return <LinearProgress variant="determinate" value={progress} sx={{ marginTop: 1 }} />;
-    },
-    [error, progress]
-  );
+    if (['png', 'jpeg', 'jpg'].includes(extension)) {
+      return <Image color="primary" />;
+    }
 
-  useEffect(() => {
-    if (uploadInitiated) return;
+    if (extension === 'pdf') {
+      return <PictureAsPdf color="error" />;
+    }
 
-    mutate({
-      hashId,
-      data: {
-        type,
-        file: file.file,
-        ...extraUploadData,
-      },
-    });
+    return <Description color="primary" />;
+  }, [file]);
 
-    setUploadInitiated(true);
-  }, [hashId, file.file, type, mutate, uploadInitiated, setUploadInitiated, extraUploadData]);
+  const statusIcon = useMemo(() => {
+    if (uploadProgress !== undefined || !displayStatusIcon) {
+      return;
+    }
+
+    if (errorMessage) {
+      return <Close color="error" />;
+    }
+
+    return <Done color="success" />;
+  }, [uploadProgress, errorMessage, displayStatusIcon]);
 
   return (
-    <Stack direction="row" alignItems="center" spacing={2} key={file.id}>
-      {icon}
+    <Stack direction="row" flexGrow={1} alignItems="center" spacing={2}>
+      {iconForFileExtension}
+
       <Stack flexGrow={1}>
-        <Typography sx={{ wordBreak: 'break-all' }}>{file.file.name}</Typography>
-        {fileDetails(file)}
+        <Typography sx={{ wordBreak: 'break-all' }}>{file.name}</Typography>
+
+        {fileDetails}
       </Stack>
+
+      {onFileDeleted && (
+        <Button
+          variant="text"
+          onClick={() => onFileDeleted?.(file)}
+          color="error"
+          sx={{
+            p: 1,
+            minWidth: 'unset',
+          }}
+        >
+          <Delete />
+        </Button>
+      )}
+
+      {!!statusIcon && (
+        <Motion type="slideAndFadeIn" animate={true} initial={{ translateY: 10, opacity: 0 }}>
+          {statusIcon}
+        </Motion>
+      )}
     </Stack>
   );
 };

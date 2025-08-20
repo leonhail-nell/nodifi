@@ -28,8 +28,10 @@ export const ClientExperienceLayout = () => {
     >
       <Stack direction={{ md: 'row', xs: 'column' }}>
         <Box
+          flexGrow={0}
+          flexShrink={0}
+          flexBasis={78}
           sx={(theme) => ({
-            width: 78,
             minHeight: '100vh',
             backgroundColor: theme.palette.primary.main,
             display: { md: 'block', xs: 'none' },
@@ -37,8 +39,10 @@ export const ClientExperienceLayout = () => {
         ></Box>
 
         <Box
+          flexGrow={0}
+          flexShrink={0}
+          flexBasis={300}
           sx={(theme) => ({
-            width: 300,
             minHeight: '100vh',
             backgroundColor: theme.palette.grey[100],
             display: { md: 'block', xs: 'none' },
@@ -84,9 +88,7 @@ export const ClientExperienceLayout = () => {
           )}
         </Stack>
 
-        <Box height="auto" flex={1} p={3} m={0}>
-          <Outlet />
-        </Box>
+        <Outlet />
       </Stack>
     </ThemeProvider>
   );

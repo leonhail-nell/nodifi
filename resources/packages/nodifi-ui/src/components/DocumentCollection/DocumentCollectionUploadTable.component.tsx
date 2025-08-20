@@ -1,26 +1,32 @@
-import { Stack, Table, TableContainer } from '@mui/material';
+import { Stack, Table, TableContainer, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
   DocumentCollectionEntityIdentificationOptions,
   DocumentCollectionEntityIncomeOptions,
+  DocumentCollectionIndividualBankStatementsOptions,
   DocumentCollectionIndividualIdentificationOptions,
   DocumentCollectionIndividualIncomeOptions,
   DocumentCollectionType,
+  DocumentCollectionTypeOptions,
+  DocumentCollectionUploadFormSchema,
   DocumentCollectionUploadTableRow,
-  KeyOfDocumentCollectionType,
+  TypeOfDocumentCollectionType,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
+import { Control, UseFormSetValue } from 'react-hook-form';
 
 interface DocumentCollectionUploadTableProps {
-  hashId: string;
   subject: App.DocumentCollection.Data.Responses.SubjectData;
-  documentType: KeyOfDocumentCollectionType;
+  documentType: TypeOfDocumentCollectionType;
+  control: Control<DocumentCollectionUploadFormSchema>;
+  setValue: UseFormSetValue<DocumentCollectionUploadFormSchema>;
 }
 
 export const DocumentCollectionUploadTable = ({
-  hashId,
   subject,
   documentType,
+  control,
+  setValue,
 }: DocumentCollectionUploadTableProps) => {
   const documentTypes = useMemo(() => {
     if (documentType === DocumentCollectionType.identification) {
@@ -29,6 +35,8 @@ export const DocumentCollectionUploadTable = ({
         : DocumentCollectionIndividualIdentificationOptions;
     } else if (documentType === DocumentCollectionType.income) {
       return subject.isForBusiness ? DocumentCollectionEntityIncomeOptions : DocumentCollectionIndividualIncomeOptions;
+    } else if (documentType === DocumentCollectionType.bankStatements) {
+      return DocumentCollectionIndividualBankStatementsOptions;
     } else {
       return [DocumentCollectionEnumsDocumentType.Custom];
     }
@@ -40,18 +48,26 @@ export const DocumentCollectionUploadTable = ({
     });
   }, [subject, documentTypes]);
 
+  if (!requestedDocuments.length) {
+    return;
+  }
+
   return (
-    <Stack spacing={2}>
+    <Stack>
+      <Typography variant="h3" mb={2}>
+        {DocumentCollectionTypeOptions.find((o) => o.value === documentType)?.label ?? ''}
+      </Typography>
+
       <TableContainer>
         <Table>
           {requestedDocuments.map((document, index) => (
             <DocumentCollectionUploadTableRow
-              hashId={hashId}
-              subjectId={subject.id}
-              isForBusiness={subject.isForBusiness}
-              document={document}
               key={document.id}
+              subject={subject}
+              document={document}
               noBorderBottom={requestedDocuments.length === index + 1}
+              control={control}
+              setValue={setValue}
             />
           ))}
         </Table>

@@ -1,68 +1,33 @@
 import { Add } from '@mui/icons-material';
-import Description from '@mui/icons-material/DescriptionOutlined';
-import Image from '@mui/icons-material/ImageOutlined';
-import PictureAsPdf from '@mui/icons-material/PictureAsPdfOutlined';
 import { Box, Divider, Stack, TextField, Typography } from '@mui/material';
 import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
-import { ChangeEvent, DragEvent, useCallback, useState } from 'react';
+import { ChangeEvent, DragEvent, useCallback, useRef, useState } from 'react';
 import { UploadDocumentFile } from './UploadDocumentFile.component';
 
 const DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS = ['.png', '.jpeg', '.jpg', '.pdf', '.doc', '.docx'];
 
-const iconForFileExtension = (filename: string) => {
-  const extension = filename.split('.').pop() ?? '';
-
-  if (['png', 'jpeg', 'jpg'].includes(extension)) {
-    return <Image color="primary" />;
-  }
-
-  if (extension === 'pdf') {
-    return <PictureAsPdf color="error" />;
-  }
-
-  return <Description color="primary" />;
-};
-
-export interface DocumentCollectionFile {
-  id: string;
-  file: File;
-}
-
 interface UploadDocumentProps {
-  hashId: string;
-  onChange?: (files: DocumentCollectionFile[]) => void;
-  previouslyUploaded?: string[];
+  onFilesSelected?: (files: File[]) => void;
+  onFileDeleted?: (file: File) => void;
   type: TypeOfDocumentCollectionEnumsDocumentType;
-  id: number;
-  extraUploadData: Record<string, string>;
 }
 
-export const UploadDocument = ({
-  hashId,
-  onChange,
-  previouslyUploaded = [],
-  type,
-  id,
-  extraUploadData,
-}: UploadDocumentProps) => {
-  const [files, setFiles] = useState<DocumentCollectionFile[]>([]);
+export const UploadDocument = ({ onFilesSelected, onFileDeleted, type }: UploadDocumentProps) => {
+  const [files, setFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
+
+  const ref = useRef(Symbol());
 
   const processUploadFiles = useCallback(
     (inputFiles: FileList) => {
-      const newFiles = Array.from(inputFiles || [])
-        .filter((file) => DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS.some((ext) => file.name.endsWith(ext)))
-        .map((file) => ({
-          id: file.lastModified.toString() + Date.now().toString(),
-          name: file.name,
-          isPreviouslyUploaded: false,
-          file,
-        }));
+      const newFiles = Array.from(inputFiles || []).filter((file) =>
+        DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS.some((ext) => file.name.endsWith(ext))
+      );
 
       setFiles([...files, ...newFiles]);
-      onChange?.([...files, ...newFiles]);
+      onFilesSelected?.(newFiles);
     },
-    [files, onChange, setFiles]
+    [files, setFiles, onFilesSelected]
   );
 
   const handleChange = useCallback(
@@ -113,7 +78,7 @@ export const UploadDocument = ({
         >
           <Stack
             component="label"
-            htmlFor={`file-upload-${type}-${id}`}
+            htmlFor={`file-upload-${type}-${ref}`}
             p={1}
             direction="row"
             alignItems="center"
@@ -130,7 +95,7 @@ export const UploadDocument = ({
             })}
           >
             <TextField
-              id={`file-upload-${type}-${id}`}
+              id={`file-upload-${type}-${ref}`}
               type="file"
               sx={{
                 display: 'none',
@@ -152,27 +117,14 @@ export const UploadDocument = ({
         </Box>
       </Stack>
 
-      {previouslyUploaded.map((name, i) => (
-        <Stack key={i} spacing={2}>
-          <Stack direction="row" alignItems="center" spacing={2}>
-            {iconForFileExtension(name)}
-            <Stack flexGrow={1}>
-              <Typography sx={{ wordBreak: 'break-all' }}>{name}</Typography>
-              <Typography variant="small">Previously Uploaded</Typography>
-            </Stack>
-          </Stack>
-          {(files.length || i + 1 !== previouslyUploaded.length) && <Divider />}
-        </Stack>
-      ))}
-
       {files.map((file, i) => (
-        <Stack key={file.id} spacing={2}>
+        <Stack key={`${i}-${file.name}-${file.size}-${file.lastModified}`} spacing={2}>
           <UploadDocumentFile
-            hashId={hashId}
             file={file}
-            type={type}
-            icon={iconForFileExtension(file.file.name)}
-            extraUploadData={extraUploadData}
+            onFileDeleted={(file) => {
+              setFiles(files.filter((f) => f !== file));
+              onFileDeleted?.(file);
+            }}
           />
           {i + 1 !== files.length && <Divider />}
         </Stack>

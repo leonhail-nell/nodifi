@@ -126,12 +126,6 @@ export const paths = {
     request: {
       path: ':hashId',
       href: (hashId: string) => `/document-collection/${hashId}` as const,
-
-      subjects: {
-        path: 'subjects/:subject/:documentType',
-        href: (hashId: string, subject: string, documentType: string) =>
-          `/document-collection/${hashId}/subjects/${subject}/${documentType} ` as const,
-      },
     },
   },
   bankStatements: {
@@ -139,7 +133,7 @@ export const paths = {
 
     request: {
       path: ':hashId',
-      href: (hashId: string) => `/bank-statement-requests/${hashId}`,
+      href: (hashId: string) => `/bank-statement-requests/${hashId}` as const,
     },
   },
   ...applications,

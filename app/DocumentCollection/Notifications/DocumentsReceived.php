@@ -24,7 +24,7 @@ class DocumentsReceived extends Notification
     private User $broker;
 
     public function __construct(
-        private DocumentCollectionRequest $request,
+        public DocumentCollectionRequest $request,
     ) {
         $this->application = $this->request->application;
 

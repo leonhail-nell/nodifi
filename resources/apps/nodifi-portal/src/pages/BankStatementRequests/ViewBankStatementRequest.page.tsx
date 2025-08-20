@@ -75,8 +75,8 @@ const ViewBankStatementRequest = () => {
   }
 
   return (
-    <PageContainer size={'sm'}>
-      <PageHeader mt={0} mb={4}>
+    <PageContainer size={'sm'} disableGutters={false}>
+      <PageHeader>
         <PageTitleMeta showAppName={false}>
           <title>{`Bank Statements Request | ${clientExperienceDetails.groupName}`}</title>
         </PageTitleMeta>

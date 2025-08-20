@@ -5,8 +5,6 @@ declare(strict_types=1);
 use App\DocumentCollection\Actions\CreateDocumentCollectionFile;
 use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Jobs\UploadDocumentCollectionFileToBox;
-use App\DocumentCollection\Notifications\DocumentsReceived;
-use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Person;
@@ -58,28 +56,6 @@ it('stores the uploaded files against the record', function () {
     expect($collectedFile)
         ->getFile()
         ->toBe("document-collection-files/{$collectedFile->id}/test.png");
-});
-
-it('dispatches a notification if required', function () {
-    $request = DocumentCollectionRequest::factory()
-        ->withApplication(Application::factory()
-            ->owned()
-            ->create()
-        )
-        ->create();
-
-    $file = UploadedFile::fake()->create('test.png', 2048);
-
-    app(CreateDocumentCollectionFile::class)->__invoke(
-        documentCollectionRequest: $request,
-        uploadedFile: $file,
-        type: DocumentType::Payslip,
-    );
-
-    Notification::assertSentTo(
-        notifiable: $request->application->owner,
-        notification: DocumentsReceived::class
-    );
 });
 
 it('dispatches the job to upload files to Box', function () {
