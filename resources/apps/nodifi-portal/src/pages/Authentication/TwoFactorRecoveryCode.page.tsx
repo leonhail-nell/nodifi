@@ -1,7 +1,7 @@
 import { nodifiLogos } from '@/constants';
 import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
-import { TwoFactorRecoveryCodeForm } from '@nodifi/ui';
+import { PageTitleMeta, TwoFactorRecoveryCodeForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 
@@ -24,14 +24,20 @@ const TwoFactorRecoveryCodePage = () => {
   };
 
   return (
-    <TwoFactorRecoveryCodeForm
-      onVerify={handleVerifyRecoveryCode}
-      backToLoginPath={paths.login.href()}
-      appAuthenticationPath={paths.twoFactorAuthentication.href()}
-      error={isError}
-      brandLogo={nodifiLogos.large.dark}
-      isLoading={isPending}
-    />
+    <>
+      <PageTitleMeta>
+        <title>2fa Recovery</title>
+      </PageTitleMeta>
+
+      <TwoFactorRecoveryCodeForm
+        onVerify={handleVerifyRecoveryCode}
+        backToLoginPath={paths.login.href()}
+        appAuthenticationPath={paths.twoFactorAuthentication.href()}
+        error={isError}
+        brandLogo={nodifiLogos.large.dark}
+        isLoading={isPending}
+      />
+    </>
   );
 };
 

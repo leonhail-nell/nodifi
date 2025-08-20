@@ -1,6 +1,6 @@
 import { IncomesEmpty } from '@/components/Income/IncomesEmpty.component';
 import { IncomesIndex } from '@/components/Income/IncomesIndex.component';
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useIncomes } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';

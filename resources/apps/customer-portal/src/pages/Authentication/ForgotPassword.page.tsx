@@ -1,7 +1,7 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ForgotPasswordForm } from '@nodifi/ui';
+import { ForgotPasswordForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
@@ -20,13 +20,19 @@ const ForgotPassword = () => {
   );
 
   return (
-    <ForgotPasswordForm
-      backToLoginPath={paths.login.href()}
-      onSubmit={handleSubmit}
-      error={isError}
-      showSent={isSuccess}
-      brandLogo={theme.palette.branding.logos.large.dark}
-    />
+    <>
+      <PageTitleMeta>
+        <title>Forgot Password</title>
+      </PageTitleMeta>
+
+      <ForgotPasswordForm
+        backToLoginPath={paths.login.href()}
+        onSubmit={handleSubmit}
+        error={isError}
+        showSent={isSuccess}
+        brandLogo={theme.palette.branding.logos.large.dark}
+      />
+    </>
   );
 };
 

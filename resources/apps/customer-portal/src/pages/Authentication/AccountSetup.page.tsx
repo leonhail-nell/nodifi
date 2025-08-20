@@ -1,7 +1,7 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { AccountSetupForm } from '@nodifi/ui';
+import { AccountSetupForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
@@ -43,22 +43,28 @@ const AccountSetup = () => {
       },
       {
         onSuccess: () => {
-          navigate(paths.dashboard.href());
+          navigate(paths.applications.href());
         },
       }
     );
   };
 
   return (
-    <AccountSetupForm
-      backToLoginPath={paths.login.href()}
-      email={email}
-      onPasswordReset={handlePasswordReset}
-      error={isError}
-      brandLogo={theme.palette.branding.logos.large.dark}
-      privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
-      termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}
-    />
+    <>
+      <PageTitleMeta>
+        <title>Account Setup</title>
+      </PageTitleMeta>
+
+      <AccountSetupForm
+        backToLoginPath={paths.login.href()}
+        email={email}
+        onPasswordReset={handlePasswordReset}
+        error={isError}
+        brandLogo={theme.palette.branding.logos.large.dark}
+        privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
+        termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}
+      />
+    </>
   );
 };
 

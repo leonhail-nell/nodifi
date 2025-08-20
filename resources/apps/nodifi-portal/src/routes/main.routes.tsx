@@ -1,7 +1,7 @@
 import { DocumentCollectionErrorBoundary } from '@/components/DocumentCollectionErrorBoundary.component';
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { ClientExperienceLayout } from '@/components/Layout/ClientExperienceLayout.component';
-import { DefaultLayout } from '@/components/Layout/Default.component';
+import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
@@ -32,7 +32,7 @@ import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
-    path: '/',
+    path: paths.home.path,
     element: <Navigate to={paths.applications.path} />,
   },
   {
@@ -96,11 +96,17 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
         onAuthenticated={<DefaultLayout />}
       />
     ),
-    loader: async () => {
-      queryClient.invalidateQueries({ predicate: (query) => query.queryKey === QueryKeys.accountSettings.group.theme });
-      return null;
-    },
+
     children: [
+      {
+        index: true,
+        loader: async () => {
+          queryClient.invalidateQueries({
+            predicate: (query) => query.queryKey === QueryKeys.accountSettings.group.theme,
+          });
+          return redirect(paths.applications.href());
+        },
+      },
       {
         errorElement: <ApplicationErrorBoundary />,
         children: [

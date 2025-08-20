@@ -7,6 +7,7 @@
 .DS_Store
 openapi.json
 box_private_key.pem
+.claude
 
 resources/apps/*/tsconfig.tsbuildinfo
 resources/apps/*/node_modules

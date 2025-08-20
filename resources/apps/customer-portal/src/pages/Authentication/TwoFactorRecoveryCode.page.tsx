@@ -1,7 +1,7 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { TwoFactorRecoveryCodeForm } from '@nodifi/ui';
+import { PageTitleMeta, TwoFactorRecoveryCodeForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -22,7 +22,7 @@ const TwoFactorRecoveryCode = () => {
         },
         {
           onSuccess: () => {
-            navigate(paths.dashboard.href());
+            navigate(paths.applications.href());
           },
         }
       );
@@ -31,13 +31,19 @@ const TwoFactorRecoveryCode = () => {
   );
 
   return (
-    <TwoFactorRecoveryCodeForm
-      onVerify={handleVerifyRecoveryCode}
-      backToLoginPath={paths.login.href()}
-      appAuthenticationPath={paths.twoFactorAuthentication.href()}
-      error={isError}
-      brandLogo={theme.palette.branding.logos.large.dark}
-    />
+    <>
+      <PageTitleMeta>
+        <title>2fa Recovery</title>
+      </PageTitleMeta>
+
+      <TwoFactorRecoveryCodeForm
+        onVerify={handleVerifyRecoveryCode}
+        backToLoginPath={paths.login.href()}
+        appAuthenticationPath={paths.twoFactorAuthentication.href()}
+        error={isError}
+        brandLogo={theme.palette.branding.logos.large.dark}
+      />
+    </>
   );
 };
 

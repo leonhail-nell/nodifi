@@ -41,11 +41,34 @@ is_app_running() {
     pm2 list | grep -q "$app_name"
 }
 
+open_browser() {
+    local url=$1
+    echo -e "${BLUE}${ROCKET} Opening ${url} in browser...${NC}"
+    
+    # Add a small delay to ensure the app has time to start
+    sleep 3
+    
+    # Cross-platform browser opening
+    if command -v open &> /dev/null; then
+        # macOS
+        open "$url"
+    elif command -v xdg-open &> /dev/null; then
+        # Linux
+        xdg-open "$url"
+    elif command -v start &> /dev/null; then
+        # Windows
+        start "$url"
+    else
+        echo -e "${YELLOW}${EYES} Could not open browser automatically. Please visit: ${url}${NC}"
+    fi
+}
+
 start_app() {
     local app_name=$1
     local command=$2
     local display_name=$3
     local emoji=$4
+    local url=$5
 
     stop_all_apps
 
@@ -60,6 +83,9 @@ start_app() {
 
     if [ $? -eq 0 ]; then
         echo -e "${GREEN}${CHECK} ${emoji} ${display_name} started successfully!${NC}"
+        if [ -n "$url" ]; then
+            open_browser "$url"
+        fi
     else
         echo -e "${RED}${CROSS} Failed to start ${display_name}${NC}"
     fi
@@ -112,19 +138,19 @@ while true; do
 
     case $choice in
         1)
-            start_app "NodifiPortal" "bun run app:nodifi-portal" "Nodifi Portal" "${FIRE}"
+            start_app "NodifiPortal" "bun run app:nodifi-portal" "Nodifi Portal" "${FIRE}" "https://nodifi-portal.test"
             ;;
         2)
-            start_app "NodifiAFX" "bun run app:asset-finance-exchange" "Asset Finance Exchange" "${ROCKET}"
+            start_app "NodifiAFX" "bun run app:asset-finance-exchange" "Asset Finance Exchange" "${ROCKET}" "https://asset-finance-exchange.test"
             ;;
         3)
-            start_app "NodifiCustomerPortal" "bun run app:customer-portal" "Customer Portal" "${SPARKLES}"
+            start_app "NodifiCustomerPortal" "bun run app:customer-portal" "Customer Portal" "${SPARKLES}" "https://portal.customer.test"
             ;;
         4)
-            start_app "NodifiIntroducerPortal" "bun run app:introducer-portal" "Introducer Portal" "${GEAR}"
+            start_app "NodifiIntroducerPortal" "bun run app:introducer-portal" "Introducer Portal" "${GEAR}" "https://portal.introducer.test"
             ;;
         5)
-            start_app "NodifiInertia" "bun run app:inertia" "Nodifi Inertia" "${COMPUTER}"
+            start_app "NodifiInertia" "bun run app:inertia" "Nodifi Inertia" "${COMPUTER}" "https://nodifi.nodifi-inertia.test"
             ;;
         6)
             echo -e "${FIRE}${ROCKET} Rebuilding Backend in GO! ${ROCKET}${FIRE}"

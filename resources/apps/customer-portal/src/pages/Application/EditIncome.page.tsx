@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { t } from '@nodifi/i18n';

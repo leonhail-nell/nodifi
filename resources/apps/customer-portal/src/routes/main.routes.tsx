@@ -2,11 +2,11 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouteObject, RouterProvider } from 'react-router-dom';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 import { paths } from './paths';
 
-export const mainRoutes: RouteObject[] = [
+export const mainRoutes = (): RouteObject[] => [
   {
     path: paths.home.path,
     element: <Navigate to={paths.applications.path} />,
@@ -16,33 +16,33 @@ export const mainRoutes: RouteObject[] = [
     children: [
       {
         path: paths.login.path,
-        lazy: async () => await import('@/pages/Auth/Login.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/Login.page').then(convertModule()),
       },
       {
         path: paths.forgotPassword.path,
-        lazy: async () => await import('@/pages/Auth/ForgotPassword.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/ForgotPassword.page').then(convertModule()),
       },
       {
         path: paths.twoFactorAuthentication.path,
-        lazy: async () => await import('@/pages/Auth/TwoFactorAuthentication.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/TwoFactorAuthentication.page').then(convertModule()),
       },
       {
         path: paths.twoFactorRecovery.path,
-        lazy: async () => await import('@/pages/Auth/TwoFactorRecoveryCode.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/TwoFactorRecoveryCode.page').then(convertModule()),
       },
       {
         path: paths.twoFactorSetup.path,
-        lazy: async () => await import('@/pages/Auth/TwoFactorSetup.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/TwoFactorSetup.page').then(convertModule()),
       },
       {
         loader: validateResetPasswordTokenLoader,
         path: paths.resetPassword.path,
-        lazy: async () => await import('@/pages/Auth/ResetPassword.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/ResetPassword.page').then(convertModule()),
       },
       {
         loader: validateResetPasswordTokenLoader,
         path: paths.accountSetup.path,
-        lazy: async () => await import('@/pages/Auth/AccountSetup.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Authentication/AccountSetup.page').then(convertModule()),
       },
     ],
   },
@@ -174,3 +174,5 @@ export const mainRoutes: RouteObject[] = [
     ],
   },
 ];
+
+export const MainRoutesProvider = () => <RouterProvider router={createBrowserRouter(mainRoutes())} />;

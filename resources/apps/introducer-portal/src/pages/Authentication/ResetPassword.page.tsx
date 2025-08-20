@@ -1,7 +1,7 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ResetPasswordForm } from '@nodifi/ui';
+import { PageTitleMeta, ResetPasswordForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
@@ -40,20 +40,26 @@ const ResetPassword = () => {
       },
       {
         onSuccess: () => {
-          navigate(paths.applications.href());
+          navigate(paths.dashboard.href());
         },
       }
     );
   };
 
   return (
-    <ResetPasswordForm
-      backToLoginPath={paths.login.href()}
-      email={email}
-      onPasswordReset={handlePasswordReset}
-      error={isError}
-      brandLogo={theme.palette.branding.logos.large.dark}
-    />
+    <>
+      <PageTitleMeta>
+        <title>Reset Password</title>
+      </PageTitleMeta>
+
+      <ResetPasswordForm
+        backToLoginPath={paths.login.href()}
+        email={email}
+        onPasswordReset={handlePasswordReset}
+        error={isError}
+        brandLogo={theme.palette.branding.logos.large.dark}
+      />
+    </>
   );
 };
 

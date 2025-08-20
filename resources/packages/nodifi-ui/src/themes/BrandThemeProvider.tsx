@@ -1,3 +1,4 @@
+import { useAuth } from '@nodifi/auth';
 import { createThemePalette } from '@nodifi/utils';
 import { ReactNode, useMemo } from 'react';
 import { mycrmPalette, salesforcePalette, ThemeProvider } from '.';
@@ -11,9 +12,12 @@ type BrandThemeProviderProps = {
 };
 
 export const BrandThemeProvider = ({ resolveFromPortal = false, children }: BrandThemeProviderProps) => {
+  const { authenticated } = useAuth();
   const { embed, isContext } = useEmbed();
   const { data: portalTheme, isInitialLoading: isPortalThemeLoading } = usePortalTheme(resolveFromPortal);
-  const { data: groupTheme, isInitialLoading: isGroupThemeLoading } = useGroupTheme(!resolveFromPortal);
+  const { data: groupTheme, isInitialLoading: isGroupThemeLoading } = useGroupTheme(
+    !resolveFromPortal && authenticated
+  );
 
   const paletteOverride = useMemo(() => {
     if (isContext(NodifiIntegrations.mycrm)) {

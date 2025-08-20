@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { Stack, useTheme } from '@mui/material';

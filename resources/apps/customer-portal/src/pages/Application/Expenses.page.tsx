@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
 import {

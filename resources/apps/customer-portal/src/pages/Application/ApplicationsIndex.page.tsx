@@ -1,6 +1,6 @@
 import { ApplicationCard } from '@/components/Application/ApplicationCard.component';
-import { useCustomerApplications } from '@/hooks/Application/useCustomerApplications';
-import { paths } from '@/routes';
+import { useCustomerApplications } from '@/hooks/useCustomerApplications';
+import { paths } from '@/routes/paths';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { LayoutGrid, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
 import { Link } from 'react-router-dom';

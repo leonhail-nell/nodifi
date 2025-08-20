@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { Stack, Typography } from '@mui/material';
 import { NavigationBack, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 import { useNavigate, useParams } from 'react-router-dom';

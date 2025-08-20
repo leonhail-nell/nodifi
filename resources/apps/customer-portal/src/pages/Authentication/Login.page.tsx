@@ -1,7 +1,7 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { isValidationError, LoginForm } from '@nodifi/ui';
+import { isValidationError, LoginForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -30,7 +30,7 @@ const Login = () => {
             return navigate(paths.twoFactorSetup.href());
           }
 
-          navigate(paths.newReferral.href());
+          navigate(paths.applications.href());
         },
       }
     );
@@ -43,12 +43,18 @@ const Login = () => {
   }, [error]);
 
   return (
-    <LoginForm
-      onLogin={handleLogin}
-      forgotPasswordPath={paths.forgotPassword.href()}
-      error={{ isError, message }}
-      brandLogo={theme.palette.branding.logos.large.dark}
-    />
+    <>
+      <PageTitleMeta>
+        <title>Login</title>
+      </PageTitleMeta>
+
+      <LoginForm
+        onLogin={handleLogin}
+        forgotPasswordPath={paths.forgotPassword.href()}
+        error={{ isError, message }}
+        brandLogo={theme.palette.branding.logos.large.dark}
+      />
+    </>
   );
 };
 

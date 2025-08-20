@@ -1,7 +1,7 @@
 import { nodifiLogos } from '@/constants';
 import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
-import { TwoFactorAuthenticationForm } from '@nodifi/ui';
+import { PageTitleMeta, TwoFactorAuthenticationForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 
@@ -24,13 +24,19 @@ const TwoFactorAuthenticationPage = () => {
   };
 
   return (
-    <TwoFactorAuthenticationForm
-      onVerify={handleVerifyCode}
-      backToLoginPath={paths.login.href()}
-      recoveryCodePath={paths.twoFactorRecovery.href()}
-      error={isError}
-      brandLogo={nodifiLogos.large.dark}
-    />
+    <>
+      <PageTitleMeta>
+        <title>2fa Code</title>
+      </PageTitleMeta>
+
+      <TwoFactorAuthenticationForm
+        onVerify={handleVerifyCode}
+        backToLoginPath={paths.login.href()}
+        recoveryCodePath={paths.twoFactorRecovery.href()}
+        error={isError}
+        brandLogo={nodifiLogos.large.dark}
+      />
+    </>
   );
 };
 

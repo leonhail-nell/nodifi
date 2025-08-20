@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { CustomerAssetsAndLiabilitiesTable, KeyValue, LayoutGrid } from '@nodifi/ui';

@@ -1,5 +1,5 @@
 import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';

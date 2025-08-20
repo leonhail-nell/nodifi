@@ -6,13 +6,10 @@ import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { BrandThemeProvider, LayoutProvider, NotificationsProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { ReactNode, useState } from 'react';
+import { useState } from 'react';
+import { MainRoutesProvider } from './routes/main.routes';
 
-type AppProviderProps = {
-  children: ReactNode;
-};
-
-export const AppProvider = ({ children }: AppProviderProps) => {
+const App = () => {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -40,7 +37,9 @@ export const AppProvider = ({ children }: AppProviderProps) => {
           <I18nextProvider i18n={i18next}>
             <BrandThemeProvider resolveFromPortal>
               <NotificationsProvider>
-                <LayoutProvider>{children}</LayoutProvider>
+                <LayoutProvider>
+                  <MainRoutesProvider />
+                </LayoutProvider>
               </NotificationsProvider>
             </BrandThemeProvider>
           </I18nextProvider>
@@ -49,3 +48,5 @@ export const AppProvider = ({ children }: AppProviderProps) => {
     </LocalizationProvider>
   );
 };
+
+export default App;

@@ -1,12 +1,12 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { AccountSetupForm } from '@nodifi/ui';
+import { PageTitleMeta, ResetPasswordForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
-const AccountSetup = () => {
-  const { accountSetup } = useAuth();
+const ResetPassword = () => {
+  const { resetPassword } = useAuth();
   const theme = useTheme();
   const { token } = useParams();
   const navigate = useNavigate();
@@ -18,17 +18,15 @@ const AccountSetup = () => {
       password,
       repeatPassword,
       token,
-      termsOfUse,
     }: {
       email: string;
       password: string;
       repeatPassword: string;
       token: string;
-      termsOfUse: boolean;
-    }) => accountSetup(email, password, repeatPassword, termsOfUse, token),
+    }) => resetPassword(email, password, repeatPassword, token),
   });
 
-  const handlePasswordReset = async (email: string, password: string, repeatPassword: string, termsOfUse: boolean) => {
+  const handlePasswordReset = async (email: string, password: string, repeatPassword: string) => {
     if (!token) {
       throw Error('Token is required');
     }
@@ -39,7 +37,6 @@ const AccountSetup = () => {
         password,
         repeatPassword,
         token,
-        termsOfUse,
       },
       {
         onSuccess: () => {
@@ -50,16 +47,20 @@ const AccountSetup = () => {
   };
 
   return (
-    <AccountSetupForm
-      backToLoginPath={paths.login.href()}
-      email={email}
-      onPasswordReset={handlePasswordReset}
-      error={isError}
-      brandLogo={theme.palette.branding.logos.large.dark}
-      privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
-      termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}
-    />
+    <>
+      <PageTitleMeta>
+        <title>Reset Password</title>
+      </PageTitleMeta>
+
+      <ResetPasswordForm
+        backToLoginPath={paths.login.href()}
+        email={email}
+        onPasswordReset={handlePasswordReset}
+        error={isError}
+        brandLogo={theme.palette.branding.logos.large.dark}
+      />
+    </>
   );
 };
 
-export default AccountSetup;
+export default ResetPassword;

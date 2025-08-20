@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import {

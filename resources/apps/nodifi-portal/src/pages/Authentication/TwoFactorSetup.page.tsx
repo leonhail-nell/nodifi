@@ -1,7 +1,7 @@
 import { nodifiLogos } from '@/constants';
 import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
-import { AuthContainer, TwoFactorRecoveryCodesForm, TwoFactorSetupForm } from '@nodifi/ui';
+import { AuthContainer, PageTitleMeta, TwoFactorRecoveryCodesForm, TwoFactorSetupForm } from '@nodifi/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 const TwoFactorSetupPage = () => {
@@ -15,21 +15,27 @@ const TwoFactorSetupPage = () => {
   });
 
   return (
-    <AuthContainer backToLoginPath={paths.login.href()} brandLogo={nodifiLogos.large.dark}>
-      {isSuccess ? (
-        <TwoFactorRecoveryCodesForm recoveryCodes={data?.recoveryCodes} />
-      ) : (
-        <TwoFactorSetupForm
-          onVerify={mutate}
-          qrCode={data?.qrCode}
-          qrSecret={data?.qrSecret}
-          recoveryCodes={data?.recoveryCodes}
-          isLoading={isLoading}
-          error={isError}
-          showRecoveryCodesStep={isSuccess}
-        />
-      )}
-    </AuthContainer>
+    <>
+      <PageTitleMeta>
+        <title>2fa Setup</title>
+      </PageTitleMeta>
+
+      <AuthContainer backToLoginPath={paths.login.href()} brandLogo={nodifiLogos.large.dark}>
+        {isSuccess ? (
+          <TwoFactorRecoveryCodesForm recoveryCodes={data?.recoveryCodes} />
+        ) : (
+          <TwoFactorSetupForm
+            onVerify={mutate}
+            qrCode={data?.qrCode}
+            qrSecret={data?.qrSecret}
+            recoveryCodes={data?.recoveryCodes}
+            isLoading={isLoading}
+            error={isError}
+            showRecoveryCodesStep={isSuccess}
+          />
+        )}
+      </AuthContainer>
+    </>
   );
 };
 

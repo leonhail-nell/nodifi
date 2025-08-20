@@ -1,3 +1,5 @@
+import '@/css/fonts';
+import '@/css/styles.css';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
@@ -7,7 +9,6 @@ import { BrandThemeProvider, LayoutProvider, NotificationsProvider } from '@nodi
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
-import './App.css';
 import { MainRoutesProvider } from './routes/main.routes';
 
 const App = () => {

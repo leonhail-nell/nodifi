@@ -1,12 +1,12 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ResetPasswordForm } from '@nodifi/ui';
+import { AccountSetupForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
-const ResetPassword = () => {
-  const { resetPassword } = useAuth();
+const AccountSetup = () => {
+  const { accountSetup } = useAuth();
   const theme = useTheme();
   const { token } = useParams();
   const navigate = useNavigate();
@@ -18,15 +18,17 @@ const ResetPassword = () => {
       password,
       repeatPassword,
       token,
+      termsOfUse,
     }: {
       email: string;
       password: string;
       repeatPassword: string;
       token: string;
-    }) => resetPassword(email, password, repeatPassword, token),
+      termsOfUse: boolean;
+    }) => accountSetup(email, password, repeatPassword, termsOfUse, token),
   });
 
-  const handlePasswordReset = async (email: string, password: string, repeatPassword: string) => {
+  const handlePasswordReset = async (email: string, password: string, repeatPassword: string, termsOfUse: boolean) => {
     if (!token) {
       throw Error('Token is required');
     }
@@ -37,6 +39,7 @@ const ResetPassword = () => {
         password,
         repeatPassword,
         token,
+        termsOfUse,
       },
       {
         onSuccess: () => {
@@ -47,14 +50,22 @@ const ResetPassword = () => {
   };
 
   return (
-    <ResetPasswordForm
-      backToLoginPath={paths.login.href()}
-      email={email}
-      onPasswordReset={handlePasswordReset}
-      error={isError}
-      brandLogo={theme.palette.branding.logos.large.dark}
-    />
+    <>
+      <PageTitleMeta>
+        <title>Account Setup</title>
+      </PageTitleMeta>
+
+      <AccountSetupForm
+        backToLoginPath={paths.login.href()}
+        email={email}
+        onPasswordReset={handlePasswordReset}
+        error={isError}
+        brandLogo={theme.palette.branding.logos.large.dark}
+        privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
+        termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}
+      />
+    </>
   );
 };
 
-export default ResetPassword;
+export default AccountSetup;

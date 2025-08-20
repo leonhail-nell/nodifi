@@ -1,4 +1,4 @@
-import { paths } from '@/routes';
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
 import Send from '@mui/icons-material/Send';
