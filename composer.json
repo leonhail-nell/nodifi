@@ -203,7 +203,8 @@
   "extra": {
     "aws/aws-sdk-php": [
       "BedrockAgentRuntime",
-      "BedrockRuntime"
+      "BedrockRuntime",
+      "BedrockAgent"
     ]
   }
 }

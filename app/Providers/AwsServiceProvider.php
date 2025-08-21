@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use Aws\BedrockAgent\BedrockAgentClient;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\Credentials\Credentials;
@@ -16,6 +17,7 @@ class AwsServiceProvider extends ServiceProvider
     {
         $this->app->bind(BedrockAgentRuntimeClient::class, $this->buildBedrockAgentRuntimeClient(...));
         $this->app->bind(BedrockRuntimeClient::class, $this->buildBedrockRuntimeClient(...));
+        $this->app->bind(BedrockAgentClient::class, $this->buildBedrockAgentClient(...));
     }
 
     private function buildBedrockAgentRuntimeClient(): BedrockAgentRuntimeClient
@@ -34,6 +36,18 @@ class AwsServiceProvider extends ServiceProvider
     {
         return new BedrockRuntimeClient([
             'version' => '2023-09-30',
+            'region' => 'ap-southeast-2',
+            'credentials' => new Credentials(
+                key: Config::get('services.insights.bedrock.credentials.key'),
+                secret: Config::get('services.insights.bedrock.credentials.secret')
+            ),
+        ]);
+    }
+
+    private function buildBedrockAgentClient(): BedrockAgentClient
+    {
+        return new BedrockAgentClient([
+            'version' => '2023-06-05',
             'region' => 'ap-southeast-2',
             'credentials' => new Credentials(
                 key: Config::get('services.insights.bedrock.credentials.key'),

@@ -26,4 +26,5 @@ return [
     App\Providers\MacroServiceProvider::class,
     App\Providers\SMSServiceProvider::class,
     App\Providers\ScrambleServiceProvider::class,
+    App\Providers\InsightsServiceProvider::class,
 ];

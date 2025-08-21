@@ -74,7 +74,7 @@ it('requires the sheet id', function () {
     $this
         ->artisan('sync:product-bible')
         ->assertFailed()
-        ->expectsOutput('The sheets.0.id field is required.');
+        ->expectsOutput('The sheets.0.id field is required. (and 1 more error)');
 });
 
 it('requires the sheet id is an integer', function () {
@@ -93,7 +93,7 @@ it('requires the sheet id is an integer', function () {
     $this
         ->artisan('sync:product-bible')
         ->assertFailed()
-        ->expectsOutput('The sheets.0.id must be an integer.');
+        ->expectsOutput('The sheets.0.id field must be an integer. (and 1 more error)');
 });
 
 it('requires the sheet type is valid', function () {
