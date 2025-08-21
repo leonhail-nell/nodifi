@@ -21,8 +21,6 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
-    Carbon::setTestNow('2025-08-05');
-
     $this->actor = $this->resolveActor('admin');
 
     Occupancy::factory()->times(3)->create();
@@ -38,17 +36,17 @@ beforeEach(function () {
     // The financial objects need to be attached to the occupancy, address,
     // person, and application.
     $this->application->people->first()->occupancies()->saveMany($occupancies = [
-        Occupancy::factory()->create([
+        Occupancy::factory()->previous()->create([
             'start_date' => Date::parse('2010-01-01'),
             'end_date' => Date::parse('2020-01-01'),
         ]),
-        Occupancy::factory()->create([
+        Occupancy::factory()->previous()->create([
             'start_date' => Date::parse('2020-01-01'),
             'end_date' => Date::parse('2020-01-02'),
         ]),
-        Occupancy::factory()->create([
+        Occupancy::factory()->previous()->create([
             'start_date' => Date::parse('2020-01-02'),
-            'end_date' => Date::parse('2025-07-01'),
+            'end_date' => Date::parse('2025-08-01'),
         ]),
     ]);
     $this->application->people->first()->assets()->saveMany(Asset::all());
