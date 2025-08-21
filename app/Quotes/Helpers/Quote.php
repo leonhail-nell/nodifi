@@ -65,6 +65,7 @@ class Quote
             'Liberty',
             'Azora Commercial',
             'Branded Commercial',
+            'Branded Consumer',
         ];
     }
 

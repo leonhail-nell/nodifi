@@ -534,6 +534,14 @@ class QuoteLendersTableSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'id' => 70,
+                'name' => 'Branded Consumer',
+                'logo_class' => 'lender-logo-branded-financial-services',
+                'sf_lender_name' => 'Branded Financial Services',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ]);
     }
 }

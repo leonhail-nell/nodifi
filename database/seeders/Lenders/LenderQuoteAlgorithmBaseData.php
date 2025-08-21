@@ -225,5 +225,10 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'branded-financial-services',
             'lender_submission_connector_type_id' => null,
         ],
+        [
+            'slug' => 'nod-asset-branded-consumer',
+            'lender_slug' => 'branded-financial-services',
+            'lender_submission_connector_type_id' => null,
+        ],
     ];
 }
