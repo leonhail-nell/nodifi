@@ -80,7 +80,10 @@ export const useSequentialDocumentCollectionFileUpload = () => {
       if (hasSuccesses) {
         setState(DocumentCollectionFinishStates.finishing);
 
-        await finishUpload({ hashId });
+        // We would like this request to take a minimum of one second to
+        // allow for any UI we display while dispatching this request
+        // to be read by the user.
+        await Promise.all([new Promise((res) => setTimeout(res, 1000)), finishUpload({ hashId })]);
 
         onProgress();
       }

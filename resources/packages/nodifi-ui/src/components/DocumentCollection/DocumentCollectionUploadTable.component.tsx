@@ -42,11 +42,14 @@ export const DocumentCollectionUploadTable = ({
     }
   }, [documentType, subject.isForBusiness]);
 
-  const requestedDocuments = useMemo(() => {
-    return subject.requestedDocuments.filter((doc) => {
-      return documentTypes.find((option) => option === doc.type);
-    });
-  }, [subject, documentTypes]);
+  const requestedDocuments = useMemo(
+    () =>
+      documentTypes.reduce(
+        (acc, type) => [...acc, ...subject.requestedDocuments.filter((doc) => doc.type === type)],
+        [] as App.DocumentCollection.Data.Responses.RequestedDocument[]
+      ),
+    [subject, documentTypes]
+  );
 
   if (!requestedDocuments.length) {
     return;

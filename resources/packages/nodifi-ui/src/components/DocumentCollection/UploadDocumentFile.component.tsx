@@ -78,7 +78,7 @@ export const UploadDocumentFile = ({
 
       {onFileDeleted && (
         <Button
-          variant="text"
+          variant="light"
           onClick={() => onFileDeleted?.(file)}
           color="error"
           sx={{
