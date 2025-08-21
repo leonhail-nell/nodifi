@@ -49,7 +49,7 @@ export const ClientExperienceLayout = () => {
           })}
         >
           <Stack height="100%" sx={{ justifyContent: 'space-between' }}>
-            <Stack spacing={3} p={3}>
+            <Stack spacing={4} p={3}>
               {clientExperienceDetails.brandLogo && (
                 <Box height={64}>
                   <Logo
@@ -78,16 +78,18 @@ export const ClientExperienceLayout = () => {
 
         <Stack
           spacing={3}
-          p={3}
+          pt={1}
+          px={3}
           sx={{
             display: { md: 'none', xs: 'block' },
           }}
         >
           {clientExperienceDetails.brandLogo && (
-            <Logo height={64} src={clientExperienceDetails.brandLogo} alt={'Brand logo'} maxWidth={'80%'} mr={'auto'} />
+            <Box height={32} textAlign={'right'} alignItems={'center'} justifyContent={'center'}>
+              <Logo src={clientExperienceDetails.brandLogo} alt={'Brand logo'} height={'auto'} maxHeight={'100%'} />
+            </Box>
           )}
         </Stack>
-
         <Outlet />
       </Stack>
     </ThemeProvider>
