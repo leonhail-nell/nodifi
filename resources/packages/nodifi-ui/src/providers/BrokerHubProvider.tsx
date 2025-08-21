@@ -8,8 +8,8 @@ import {
 } from '@nodifi/types';
 import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { GroupItem } from '../components';
-import { useLenderResources } from '../hooks';
+import { GroupItem } from '../components/Tables/DataGroup.component';
+import { useLenderResources } from '../hooks/BrokerHub/useLenderResources';
 import { parseLenders } from '../utils';
 
 interface BrokerHubContextInterface {

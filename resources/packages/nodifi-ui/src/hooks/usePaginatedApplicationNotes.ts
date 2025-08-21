@@ -1,4 +1,4 @@
-import { usePaginated } from '..';
+import { usePaginated } from './usePaginated';
 
 export const usePaginatedApplicationNotes = (
   page: number = 1,

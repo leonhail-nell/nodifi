@@ -1,7 +1,8 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
 import { useEffect, useRef, useState } from 'react';
-import { DateFormat, useWindowSize } from '../..';
+import { DateFormat } from '../../constants';
+import { useWindowSize } from '../../hooks';
 
 type ApplicationNoteProps = {
   note: App.PartnerPortal.Referrals.Data.Responses.ApplicationNoteData;

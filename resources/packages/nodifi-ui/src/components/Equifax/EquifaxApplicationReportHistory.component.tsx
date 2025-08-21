@@ -10,13 +10,6 @@ import {
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import {
-  EquifaxApplicationApplyReport,
-  EquifaxApplicationBusinessReport,
-  EquifaxApplicationPPSRReport,
-  EquifaxReportListItem,
-  NavigationBack,
-} from '../../components';
 import { DateFormat } from '../../constants';
 import {
   useCreateApplicationPpsrReport,
@@ -26,6 +19,11 @@ import {
 } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EquifaxPPSRSearchSchema, EquifaxPPSRSearchSchemaType } from '../../schemas';
+import { NavigationBack } from '../common/Navigation/NavigationBack.component';
+import { EquifaxApplicationApplyReport } from './EquifaxApplicationApplyReport.component';
+import { EquifaxApplicationBusinessReport } from './EquifaxApplicationBusinessReport.component';
+import { EquifaxApplicationPPSRReport } from './EquifaxApplicationPPSRReport.component';
+import { EquifaxReportListItem } from './EquifaxReportListItem.component';
 
 interface EquifaxApplicationReportHistoryProps {
   application?: string;

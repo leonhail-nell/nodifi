@@ -9,7 +9,6 @@ import {
 } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { EquifaxApplicationReportHistory } from '..';
 import { EquifaxTabs, Modal } from '../../constants';
 import {
   useCreateApplicationPpsrReport,
@@ -21,6 +20,7 @@ import { useNotifications } from '../../providers';
 import { EquifaxPPSRSearchSchema, EquifaxPPSRSearchSchemaType } from '../../schemas';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { EquifaxApplicationPPSRReport } from './EquifaxApplicationPPSRReport.component';
+import { EquifaxApplicationReportHistory } from './EquifaxApplicationReportHistory.component';
 
 type EquifaxPPSRDrawerProps = {
   application?: string;

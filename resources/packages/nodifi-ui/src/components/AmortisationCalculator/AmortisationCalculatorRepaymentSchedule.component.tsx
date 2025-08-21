@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/material';
-import { StyledTableRow } from '../../components';
+import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
 interface AmortisationCalculatorRepaymentScheduleProps {
   results?: App.Calculators.StructuredPayments.Data.Output;

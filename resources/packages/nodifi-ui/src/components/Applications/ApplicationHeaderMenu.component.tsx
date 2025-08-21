@@ -19,18 +19,6 @@ import {
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ChangeApplicationOwnerDialog } from '..';
-import {
-  ChangeApplicationStatusDialog,
-  ChangeApplicationTypeDialog,
-  ConfigurePrintApplicationForBusinessApplicant,
-  DocumentCollectionRequestsDrawer,
-  GenerateBrokerAcknowledgementDialog,
-  SendBankStatementRequestDrawer,
-  SendFactFindDialog,
-  SendPrivacyPolicyAndCreditGuideDialog,
-  SubmitCoPilotDialog,
-} from '../../components';
 import { Modal } from '../../constants';
 import {
   useApplication,
@@ -40,6 +28,16 @@ import {
   useModal,
   usePrintIndividualApplication,
 } from '../../hooks';
+import { ChangeApplicationOwnerDialog } from './ChangeApplicationOwnerDialog.component';
+import { ChangeApplicationStatusDialog } from './ChangeApplicationStatusDialog.component';
+import { ChangeApplicationTypeDialog } from './ChangeApplicationTypeDialog.component';
+import { ConfigurePrintApplicationForBusinessApplicant } from './ConfigurePrintApplicationForBusinessApplicantDialog.component';
+import { DocumentCollectionRequestsDrawer } from './DocumentCollectionRequestsDrawer/DocumentCollectionRequestsDrawer.component';
+import { GenerateBrokerAcknowledgementDialog } from './GenerateBrokerAcknowledgementDialog.component';
+import { SendBankStatementRequestDrawer } from './SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
+import { SendFactFindDialog } from './SendFactFindDialog.component';
+import { SendPrivacyPolicyAndCreditGuideDialog } from './SendPrivacyPolicyAndCreditGuideDialog.component';
+import { SubmitCoPilotDialog } from './SubmitCoPilotDialog.component';
 
 type ApplicationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 'divider'> & {
   label: string;

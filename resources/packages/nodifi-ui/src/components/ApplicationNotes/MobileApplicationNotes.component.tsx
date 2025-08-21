@@ -1,8 +1,11 @@
 import { MessageOutlined } from '@mui/icons-material';
 import { Box, Button, Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { ApplicationNoteList, BaseDrawer, Modal, useModal, usePaginatedApplicationNotes } from '../..';
+import { Modal } from '../../constants';
+import { useModal, usePaginatedApplicationNotes } from '../../hooks';
+import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { ApplicationNoteDetails } from './ApplicationNoteDetails.component';
+import { ApplicationNoteList } from './ApplicationNoteList.component';
 
 type MobileApplicationNotesProps = {
   applicationId: string;

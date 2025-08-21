@@ -22,7 +22,6 @@ import { BankStatementsEnumsRequestType, BankStatementsEnumsStatementPeriod } fr
 import { Children, cloneElement, isValidElement, useCallback, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { CheckboxField } from '../../../components';
 import { BaseDrawerSizes, MAX_SELECTED_INDIVIDUALS, Modal } from '../../../constants';
 import {
   useApplicationType,
@@ -37,6 +36,7 @@ import { useNotifications } from '../../../providers';
 import { sendBankStatementRequestSchema, SendBankStatementRequestSchemaType } from '../../../schemas';
 import { BankStatementSendToOptionsType } from '../../../types';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 import { SendBankStatementRequestRecipientListItem } from './SendBankStatementRequestRecipientListItem.component';

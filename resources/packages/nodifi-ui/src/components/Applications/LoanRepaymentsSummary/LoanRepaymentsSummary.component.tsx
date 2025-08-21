@@ -6,16 +6,14 @@ import { EnumsApplicationsProductType } from '@nodifi/types';
 import currency from 'currency.js';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormSetValue, useFormState, UseFormWatch, useWatch } from 'react-hook-form';
-import {
-  AmortisationCalculatorSummaryValues,
-  CurrencyField,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  PercentageField,
-} from '../../../components';
 import { EditLoanSpecificDetailsSchemaType } from '../../../schemas';
 import { isNumber } from '../../../utils';
+import { AmortisationCalculatorSummaryValues } from '../../AmortisationCalculator/AmortisationCalculatorSummaryValues.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
+import { CurrencyField } from '../../Forms/CurrencyField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { PercentageField } from '../../Forms/PercentageField.component';
 
 interface LoanRepaymentsSummaryProps {
   control: Control<EditLoanSpecificDetailsSchemaType>;

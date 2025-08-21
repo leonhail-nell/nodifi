@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react';
-import { ApplicationNoteList, Modal, useModal, usePaginatedApplicationNotes } from '../..';
+import { Modal } from '../../constants';
+import { useModal, usePaginatedApplicationNotes } from '../../hooks';
+import { ApplicationNoteList } from './ApplicationNoteList.component';
 import { ApplicationNoteListDrawer } from './ApplicationNoteListDrawer.component';
 
 type DesktopApplicationNotesProps = {
