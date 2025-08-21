@@ -80,70 +80,74 @@ export const DocumentCollectionRequestsTabPanels = ({
     <TabPanel sx={{ flex: 1, pt: 2 }} {...rest}>
       <Stack spacing={2}>
         <Typography variant="h6">{title}</Typography>
-        <Typography variant="body2">Identification</Typography>
-        <LayoutGrid columnSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-          {IdentificationOptions.map((option) => (
-            <FieldWrapper
-              label=""
-              key={option}
-              fieldId={`subjects.${index}.requestedDocuments`}
-              disableHelperText
-              renderField={() => (
-                <Controller
-                  name={`subjects.${index}.requestedDocuments`}
-                  control={control}
-                  render={({ field: { onChange, ...field } }) => (
-                    <FormControlLabel
-                      label={option}
-                      sx={{ px: 2 }}
-                      control={
-                        <Checkbox
-                          {...field}
-                          onChange={(e, d) => onChange(handleChange(d, e.target.value))}
-                          checked={!!subjectsValue[index]?.requestedDocuments?.find((doc) => doc.type === option)}
-                          value={option}
-                        />
-                      }
-                    />
-                  )}
-                />
-              )}
-            />
-          ))}
-        </LayoutGrid>
-        <Typography variant="body2">Income</Typography>
-        <LayoutGrid columnSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-          {IncomeOptions.map((option) => (
-            <FieldWrapper
-              label=""
-              key={option}
-              fieldId={`subjects.${index}.requestedDocuments`}
-              disableHelperText
-              renderField={() => (
-                <Controller
-                  name={`subjects.${index}.requestedDocuments`}
-                  control={control}
-                  render={({ field: { onChange, ...field } }) => (
-                    <FormControlLabel
-                      label={option}
-                      sx={{ px: 2 }}
-                      control={
-                        <Checkbox
-                          {...field}
-                          onChange={(e, d) => onChange(handleChange(d, e.target.value))}
-                          checked={!!subjectsValue[index]?.requestedDocuments?.find((doc) => doc.type === option)}
-                          value={option}
-                        />
-                      }
-                    />
-                  )}
-                />
-              )}
-            />
-          ))}
-        </LayoutGrid>
+        <Stack spacing={1}>
+          <Typography variant="body2">Identification</Typography>
+          <LayoutGrid columnSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            {IdentificationOptions.map((option) => (
+              <FieldWrapper
+                label=""
+                key={option}
+                fieldId={`subjects.${index}.requestedDocuments`}
+                disableHelperText
+                renderField={() => (
+                  <Controller
+                    name={`subjects.${index}.requestedDocuments`}
+                    control={control}
+                    render={({ field: { onChange, ...field } }) => (
+                      <FormControlLabel
+                        label={option}
+                        sx={{ px: 2 }}
+                        control={
+                          <Checkbox
+                            {...field}
+                            onChange={(e, d) => onChange(handleChange(d, e.target.value))}
+                            checked={!!subjectsValue[index]?.requestedDocuments?.find((doc) => doc.type === option)}
+                            value={option}
+                          />
+                        }
+                      />
+                    )}
+                  />
+                )}
+              />
+            ))}
+          </LayoutGrid>
+        </Stack>
+        <Stack spacing={1}>
+          <Typography variant="body2">Income</Typography>
+          <LayoutGrid columnSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            {IncomeOptions.map((option) => (
+              <FieldWrapper
+                label=""
+                key={option}
+                fieldId={`subjects.${index}.requestedDocuments`}
+                disableHelperText
+                renderField={() => (
+                  <Controller
+                    name={`subjects.${index}.requestedDocuments`}
+                    control={control}
+                    render={({ field: { onChange, ...field } }) => (
+                      <FormControlLabel
+                        label={option}
+                        sx={{ px: 2 }}
+                        control={
+                          <Checkbox
+                            {...field}
+                            onChange={(e, d) => onChange(handleChange(d, e.target.value))}
+                            checked={!!subjectsValue[index]?.requestedDocuments?.find((doc) => doc.type === option)}
+                            value={option}
+                          />
+                        }
+                      />
+                    )}
+                  />
+                )}
+              />
+            ))}
+          </LayoutGrid>
+        </Stack>
         {!isBusiness && (
-          <Stack>
+          <Stack spacing={1}>
             <Typography variant="body2">Statements</Typography>
             <LayoutGrid columnSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
               {DocumentCollectionIndividualBankStatementsOptions.map((option) => (
