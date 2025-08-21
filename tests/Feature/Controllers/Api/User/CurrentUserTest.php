@@ -32,6 +32,7 @@ it('returns_the_user', function () {
                 'primaryScenarios' => false,
                 'nodifiInsights' => false,
                 'clientPortal' => false,
+                'directIntegrations' => false,
             ],
         ]);
 });
