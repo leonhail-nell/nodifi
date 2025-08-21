@@ -17,7 +17,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   const { messages, sendMessage, status } = useChat({
     messages: messageHistory,
     transport: new DefaultChatTransport({
-      api: `/api/v2/insights/interactions/${interactionId}/messages`,
+      api: `/api/v2/insights/interactions/${interactionId}/messages/retrieve-and-converse`,
       headers: {
         'X-XSRF-TOKEN': getCsrfToken(),
       },
