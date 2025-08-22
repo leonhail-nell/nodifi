@@ -60,6 +60,8 @@ export const QueryKeys = {
         [...QueryKeys.applications.enablement.all(application), 'individual-details'] as const,
       documentCollection: (application: string) =>
         [...QueryKeys.applications.enablement.all(application), 'document-collection'] as const,
+      clientPortal: (application: string) =>
+        [...QueryKeys.applications.enablement.all(application), 'client-portal'] as const,
     },
   },
   documentCollection: {

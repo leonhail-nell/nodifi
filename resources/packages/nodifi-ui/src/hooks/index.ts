@@ -109,6 +109,7 @@ export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement'
 // Client Portal
 export { useClientPortalConfiguration } from './ClientPortal/useClientPortalConfiguration';
 export { useClientPortalPeople } from './ClientPortal/useClientPortalPeople';
+export { useRevokeApplicationAccess } from './ClientPortal/useRevokeApplicationAccess';
 export { useSendClientPortalInvite } from './ClientPortal/useSendClientPortalInvite';
 
 // Broker Hub

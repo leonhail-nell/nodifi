@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Delete from '@mui/icons-material/Delete';
 import Link from '@mui/icons-material/Link';
 import MailOutline from '@mui/icons-material/MailOutline';
@@ -30,6 +31,7 @@ import {
   useClientPortalConfiguration,
   useClientPortalPeople,
   useNotifications,
+  useRevokeApplicationAccess,
   useSendClientPortalInvite,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
@@ -40,6 +42,7 @@ const ClientPortalConfiguration = () => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { mutate, isPending } = useSendClientPortalInvite();
+  const { mutate: revokeAccess } = useRevokeApplicationAccess();
   const [recipient, setRecipient] = useState<App.ClientPortal.Data.Responses.ClientPortalPeopleData | null>(null);
   const { data: peopleData } = useClientPortalPeople(application);
   const { addNotification } = useNotifications();
@@ -66,6 +69,11 @@ const ClientPortalConfiguration = () => {
     []
   );
 
+  const revokeDisabled = useMemo(
+    () => !recipient || !recipient?.clientPortalAccessSent || !recipient?.factFindEnabled,
+    [recipient]
+  );
+
   const handleSendInvite = useCallback(() => {
     if (!application || !recipient) {
       return console.error('Application ID and recipient are required to send an invite.', application, recipient);
@@ -88,6 +96,39 @@ const ClientPortalConfiguration = () => {
       );
     })();
   }, [addNotification, application, handleSubmit, mutate, recipient]);
+
+  const handleRevokeAccess = useCallback(() => {
+    if (!application || !recipient?.id) {
+      return console.error('Application and recipient ID are required to revoke access.', application, recipient);
+    }
+
+    revokeAccess(
+      {
+        application,
+        personId: recipient.id,
+      },
+      {
+        onSuccess: () => {
+          addNotification({
+            severity: 'success',
+            title: 'User portal access revoked successfully.',
+          });
+          navigate(paths.applications.application.loanDetails.href(application));
+        },
+        onError: () =>
+          addNotification({
+            severity: 'error',
+            title: 'Failed to revoke user portal access.',
+          }),
+      }
+    );
+  }, [addNotification, application, navigate, recipient, revokeAccess]);
+
+  if (!application || !recipient) {
+    console.error('Application and recipient are required.');
+
+    return;
+  }
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -114,13 +155,13 @@ const ClientPortalConfiguration = () => {
               filterOptions={filterOptions}
               getOptionDisabled={(option) => !option.email}
               renderInput={(params) => <TextField {...params} error={error} />}
-              renderOption={({ key, ...optionProps }, { email, clientPortalAccessSent }) => (
+              renderOption={({ key, ...optionProps }, { email, clientPortalAccessSent, factFindEnabled }) => (
                 <ListItem key={key} {...optionProps}>
                   <ListItemIcon sx={{ minWidth: 'unset', mr: 1 }}>
                     <MailOutline />
                   </ListItemIcon>
                   <ListItemText primary={email ? email : 'No email address entered.'} />
-                  {clientPortalAccessSent && <Link color="primary" />}
+                  {clientPortalAccessSent && factFindEnabled && <Link color="primary" />}
                 </ListItem>
               )}
               renderGroup={(params) => (
@@ -180,7 +221,7 @@ const ClientPortalConfiguration = () => {
         })}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(paths.applications.application.loanDetails.href(application)),
           buttonProps: {
             variant: 'light',
             color: 'secondary',
@@ -188,9 +229,9 @@ const ClientPortalConfiguration = () => {
         }}
         tertiaryAction={{
           text: 'Revoke Access',
-          onClick: () => console.log('Revoke Access clicked'),
+          onClick: handleRevokeAccess,
           buttonProps: {
-            disabled: !recipient,
+            disabled: revokeDisabled,
             variant: 'text',
             color: 'error',
             startIcon: <Delete />,

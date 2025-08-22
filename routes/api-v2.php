@@ -485,6 +485,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('people', ClientPortal\GetClientPortalPeopleController::class)->name('people');
                     Route::get('configuration/{person:id}', ClientPortal\GetClientPortalConfigurationController::class)->name('configuration');
                     Route::post('send-invite', ClientPortal\SendClientPortalInviteController::class)->name('send-invite');
+                    Route::post('revoke', ClientPortal\RevokeApplicationAccessController::class)->name('revoke');
                 });
 
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');

@@ -51,7 +51,7 @@ describe(GetClientPortalPeopleController::class, function () {
         ]))->assertForbidden();
     });
 
-    it('returns empty collection when no people on part tree', function () {
+    it('returns empty collection when no people on application', function () {
         Feature::define(ClientPortal::class, true);
 
         $emptyApplication = Application::factory()->withLoan()->create([
@@ -67,7 +67,7 @@ describe(GetClientPortalPeopleController::class, function () {
         expect($response->json())->toBeArray()->toHaveCount(0);
     });
 
-    it('returns people on part tree with correct data structure', function () {
+    it('returns people on application with correct data structure', function () {
         Feature::define(ClientPortal::class, true);
 
         Passport::actingAs($this->actor);
@@ -160,7 +160,7 @@ describe(GetClientPortalPeopleController::class, function () {
             ->{1}->email->toBe('');
     });
 
-    it('filters only people on part tree', function () {
+    it('also shows orphaned people on the application', function () {
         Feature::define(ClientPortal::class, true);
 
         $otherPerson = $this->application->people()->forceCreate([
@@ -176,6 +176,6 @@ describe(GetClientPortalPeopleController::class, function () {
         ]))->assertOk();
 
         expect($otherPerson->id)
-            ->not->toBeIn(collect($response->json())->pluck('id')->toArray());
+            ->toBeIn(collect($response->json())->pluck('id')->toArray());
     });
 });
