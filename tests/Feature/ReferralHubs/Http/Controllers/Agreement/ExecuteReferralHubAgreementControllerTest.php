@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\AuState;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
@@ -47,7 +48,12 @@ beforeEach(function () {
         ->open()
         ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
         ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
-        ->create();
+        ->create([
+            'loan_types' => [
+                ReferralHubLoanType::BusinessFunding,
+                ReferralHubLoanType::CommercialAsset,
+            ],
+        ]);
 });
 
 describe(ExecuteReferralHubAgreementController::class, function () {
