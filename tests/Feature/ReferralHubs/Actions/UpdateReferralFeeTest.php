@@ -218,7 +218,7 @@ describe(UpdateReferralFee::class, function () {
                     ]
                 ));
 
-        expect($data = ReferralFeeData::fromReferralHub($this->referralHub)->first())
+        expect($data = ReferralFeeData::fromReferralHub($this->referralHub->refresh())->first())
             ->loanType->toBe(ReferralHubLoanType::PersonalLoan)
             ->feeType->toBe(ReferralHubFeeType::Percentage)
             ->and($data->fees->first())

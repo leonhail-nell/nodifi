@@ -29,6 +29,7 @@ class UpdateReferralFee
             ],
             self::updateFeesPayload($referralFee)
         ));
+        $referralHub->syncReferralHubLoanTypes();
 
         return $referralHub->fresh();
     }

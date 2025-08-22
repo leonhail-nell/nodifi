@@ -109,7 +109,7 @@ describe(UpdateOwnedReferralHubSettingsController::class, function () {
                 ->fees->{1}->fees->{0}->maximum->value->toBe('2500.00')
             );
 
-        expect(ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(2);
+        expect(ReferralFeeData::fromReferralHub($this->referralHub->refresh()))->toHaveCount(2);
     });
 
     it('will require the missing fields if fee type is percentage', function () {
@@ -205,6 +205,6 @@ describe(UpdateOwnedReferralHubSettingsController::class, function () {
                 ->fees->{2}->fees->{0}->maximumNaf->value->toBeNull()
             );
 
-        expect(ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(2);
+        expect(ReferralFeeData::fromReferralHub($this->referralHub->refresh()))->toHaveCount(2);
     });
 });

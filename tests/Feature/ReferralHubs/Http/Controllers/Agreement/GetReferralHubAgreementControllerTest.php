@@ -99,7 +99,12 @@ describe(GetReferralHubAgreementController::class, function () {
     it('returns the agreement with fees', function () {
         $hub = ReferralHub::factory()
             ->open()
-            ->create();
+            ->create([
+                'loan_types' => [
+                    ReferralHubLoanType::ConsumerAsset,
+                    ReferralHubLoanType::BusinessFunding,
+                ],
+            ]);
 
         $terms = ReferralHubAgreementTerms::factory()
             ->available()

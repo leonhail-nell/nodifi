@@ -48,7 +48,9 @@ describe(GetOwnedReferralHubController::class, function () {
                     ),
                 ],
             ])->flatFee()->consumerAsset(), 'fees')
-            ->create([
+            ->create(['loan_types' => [
+                ReferralHubLoanType::ConsumerAsset,
+            ],
                 'group_id' => $user->refresh()->default_group_id,
             ]);
 

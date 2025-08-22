@@ -43,7 +43,12 @@ describe(ReferralHub::class, function () {
                     ),
                 ],
             ])->commercialAsset()->percentage(), 'fees')
-            ->create();
+            ->create([
+                'loan_types' => [
+                    ReferralHubLoanType::ConsumerAsset,
+                    ReferralHubLoanType::CommercialAsset,
+                ],
+            ]);
 
         expect($data = ReferralFeeData::fromReferralHub($hub))->toHaveCount(2);
 
@@ -62,7 +67,14 @@ describe(ReferralHubAgreement::class, function () {
         $agreement = ReferralHubAgreement::factory()
             ->has(ReferralHubAgreementFee::factory()->consumerAsset()->flatFee(), 'fees')
             ->has(ReferralHubAgreementFee::factory()->commercialAsset()->percentage(), 'fees')
-            ->create();
+            ->create([
+                'referral_hub_id' => ReferralHub::factory()->open()->withReferralAgreementExecutor()->create([
+                    'loan_types' => [
+                        ReferralHubLoanType::ConsumerAsset,
+                        ReferralHubLoanType::CommercialAsset,
+                    ],
+                ])->id,
+            ]);
 
         expect($data = ReferralFeeData::fromReferralHubAgreement($agreement))
             ->toHaveCount(2);

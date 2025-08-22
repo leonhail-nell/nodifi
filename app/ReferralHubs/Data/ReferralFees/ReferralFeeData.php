@@ -32,12 +32,16 @@ class ReferralFeeData extends Data
 
     public static function fromReferralHub(ReferralHub $referralHub): Collection
     {
-        return $referralHub->fees->map(static::fromFee(...));
+        return $referralHub->fees
+            ->filter(fn (ReferralHubFee $fee) => $referralHub->loan_types->contains($fee->loan_type))
+            ->map(static::fromFee(...));
     }
 
     public static function fromReferralHubAgreement(ReferralHubAgreement $agreement): Collection
     {
-        return $agreement->fees->map(static::fromFee(...));
+        return $agreement->fees
+            ->filter(fn (ReferralHubAgreementFee $fee) => $agreement->referralHub->loan_types->contains($fee->loan_type))
+            ->map(static::fromFee(...));
     }
 
     public static function fromUpdateReferralHubAgreementRequest(UpdateReferralHubAgreementRequest $request): Collection

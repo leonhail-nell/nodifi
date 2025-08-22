@@ -76,6 +76,15 @@ class ReferralHub extends Model
         return $this;
     }
 
+    public function syncReferralHubLoanTypes(): self
+    {
+        $this->update([
+            'loan_types' => $this->fees->pluck('loan_type')->unique()->values(),
+        ]);
+
+        return $this;
+    }
+
     public function scopeSupportsCoPilot(Builder $query): void
     {
         $query->where('supports_co_pilot', true);
