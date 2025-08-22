@@ -865,6 +865,34 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
         ],
       },
+      {
+        path: '/glass-guide',
+        element: <Navigate to={paths.tools.glassGuide.href()} />,
+      },
+      {
+        path: '/abn-lookup',
+        element: <Navigate to={paths.tools.abnLookup.href()} />,
+      },
+      {
+        path: '/servicing-calculator',
+        element: <Navigate to={paths.tools.servicingCalculator.href()} />,
+      },
+      {
+        path: '/ytd-calculator',
+        element: <Navigate to={paths.tools.ytdPayCalculator.href()} />,
+      },
+      {
+        path: '/property-development-funding-worksheet',
+        element: <Navigate to={paths.tools.propertyDevelopmentFundingWorksheet.href()} />,
+      },
+      {
+        path: '/statement-of-position',
+        element: <Navigate to={paths.tools.statementOfPosition.href()} />,
+      },
+      {
+        path: '/bas-calculator',
+        element: <Navigate to={paths.tools.basCalculator.href()} />,
+      },
     ],
   },
 ];
