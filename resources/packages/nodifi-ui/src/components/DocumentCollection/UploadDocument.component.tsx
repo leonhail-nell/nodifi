@@ -1,7 +1,7 @@
 import { Add } from '@mui/icons-material';
 import { Box, Divider, Stack, TextField, Typography } from '@mui/material';
 import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
-import { ChangeEvent, DragEvent, useCallback, useRef, useState } from 'react';
+import { ChangeEvent, DragEvent, useCallback, useId, useState } from 'react';
 import { UploadDocumentFile } from './UploadDocumentFile.component';
 
 const DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS = ['.png', '.jpeg', '.jpg', '.pdf', '.doc', '.docx'];
@@ -16,7 +16,7 @@ export const UploadDocument = ({ onFilesSelected, onFileDeleted, type }: UploadD
   const [files, setFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
 
-  const ref = useRef(Symbol());
+  const id = useId();
 
   const processUploadFiles = useCallback(
     (inputFiles: FileList) => {
@@ -78,7 +78,7 @@ export const UploadDocument = ({ onFilesSelected, onFileDeleted, type }: UploadD
         >
           <Stack
             component="label"
-            htmlFor={`file-upload-${type}-${ref}`}
+            htmlFor={`file-upload-${type}-${id}`}
             p={1}
             direction="row"
             alignItems="center"
@@ -95,7 +95,7 @@ export const UploadDocument = ({ onFilesSelected, onFileDeleted, type }: UploadD
             })}
           >
             <TextField
-              id={`file-upload-${type}-${ref}`}
+              id={`file-upload-${type}-${id}`}
               type="file"
               sx={{
                 display: 'none',
