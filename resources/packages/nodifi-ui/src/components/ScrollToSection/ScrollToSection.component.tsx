@@ -1,4 +1,4 @@
-import { Stack } from '@mui/material';
+import { Stack, SxProps, Theme } from '@mui/material';
 import { ReactElement, useEffect, useRef, useState } from 'react';
 
 interface ScrollToSectionProps {
@@ -9,6 +9,7 @@ interface ScrollToSectionProps {
       refs: Record<string, HTMLElement | null>;
     } & ScrollToSectionDefaults
   ) => ReactElement;
+  sx?: SxProps<Theme>;
 }
 
 export type Section = {
@@ -22,7 +23,7 @@ export type ScrollToSectionDefaults = {
   handleScrollToSection: (index: string) => void;
 };
 
-export const ScrollToSection = ({ sections, renderContent }: ScrollToSectionProps) => {
+export const ScrollToSection = ({ sections, renderContent, sx }: ScrollToSectionProps) => {
   const refs = useRef<Record<string, HTMLElement | null>>({});
   const [currentSection, setCurrentSection] = useState<string | null>(sections[0]?.id || null);
 
@@ -56,7 +57,7 @@ export const ScrollToSection = ({ sections, renderContent }: ScrollToSectionProp
   };
 
   return (
-    <Stack direction={'row'} spacing={4} sx={{ overflow: 'auto' }}>
+    <Stack direction={'row'} spacing={4} sx={{ overflow: 'auto', ...sx }}>
       {renderContent({ refs: refs.current, registerRef, currentSection, handleScrollToSection })}
     </Stack>
   );

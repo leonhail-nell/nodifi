@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import {
   DocumentCollectionFinish,
   DocumentCollectionPrivacy,
@@ -128,59 +128,61 @@ const ViewDocumentCollectionRequest = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={stepper.current.containerSize} sx={{ height: '100vh' }}>
-      <PageTitleMeta showAppName={false}>
-        <title>{`Document Collection | ${data.groupName}`}</title>
-      </PageTitleMeta>
+    <Stack sx={{ height: '100vh', width: '100%', overflowY: { sm: 'visible', md: 'scroll' }, margin: 'auto' }}>
+      <PageContainer disableGutters={false} size={stepper.current.containerSize}>
+        <PageTitleMeta showAppName={false}>
+          <title>{`Document Collection | ${data.groupName}`}</title>
+        </PageTitleMeta>
 
-      {state !== 'finished' && (
-        <PageHeader>
-          <Typography variant="h2" mt={0} mb={0}>
-            {stepper.current.title}
-          </Typography>
-        </PageHeader>
-      )}
-
-      <PageContent pb={0} sx={{ height: '100%', overflow: 'hidden' }}>
-        {stepper.isCurrent('privacy') && (
-          <DocumentCollectionPrivacy
-            individuals={data.existingRequest.subjects.filter((s) => !s.isForBusiness)}
-            control={privacyControl}
-            errors={privacyErrors}
-          />
+        {state !== 'finished' && (
+          <PageHeader>
+            <Typography variant="h2" mt={0} mb={0}>
+              {stepper.current.title}
+            </Typography>
+          </PageHeader>
         )}
 
-        {stepper.isCurrent('upload') && (
-          <DocumentCollectionUpload
-            subjects={data.existingRequest.subjects}
-            setValue={uploadSetValue}
-            control={uploadControl}
+        <PageContent pb={0}>
+          {stepper.isCurrent('privacy') && (
+            <DocumentCollectionPrivacy
+              individuals={data.existingRequest.subjects.filter((s) => !s.isForBusiness)}
+              control={privacyControl}
+              errors={privacyErrors}
+            />
+          )}
+
+          {stepper.isCurrent('upload') && (
+            <DocumentCollectionUpload
+              subjects={data.existingRequest.subjects}
+              setValue={uploadSetValue}
+              control={uploadControl}
+            />
+          )}
+
+          {stepper.isCurrent('finish') && (
+            <DocumentCollectionFinish
+              subjects={subjects}
+              onReselectFiles={handleReselectFiles}
+              progress={progress}
+              state={state}
+              scrollRef={scrollRef}
+            />
+          )}
+        </PageContent>
+
+        {!!stepper.current.nextButtonText.length && (
+          <PageActions
+            primaryAction={{
+              text: stepper.current.nextButtonText,
+              onClick: handleNextStep,
+              buttonProps: {
+                disabled: isNextButtonDisabled,
+              },
+            }}
           />
         )}
-
-        {stepper.isCurrent('finish') && (
-          <DocumentCollectionFinish
-            subjects={subjects}
-            onReselectFiles={handleReselectFiles}
-            progress={progress}
-            state={state}
-            scrollRef={scrollRef}
-          />
-        )}
-      </PageContent>
-
-      {!!stepper.current.nextButtonText.length && (
-        <PageActions
-          primaryAction={{
-            text: stepper.current.nextButtonText,
-            onClick: handleNextStep,
-            buttonProps: {
-              disabled: isNextButtonDisabled,
-            },
-          }}
-        />
-      )}
-    </PageContainer>
+      </PageContainer>
+    </Stack>
   );
 };
 

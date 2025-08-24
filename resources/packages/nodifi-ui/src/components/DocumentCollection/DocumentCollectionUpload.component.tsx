@@ -17,19 +17,27 @@ export const DocumentCollectionUpload = ({ subjects, setValue, control }: Docume
   const sections = useMemo(() => subjects.map((s) => ({ id: s.id, label: s.name })), [subjects]);
 
   return (
-    <Stack spacing={2} flexGrow={1} sx={{ height: 0, overflow: 'auto' }}>
+    <Stack spacing={2} flexGrow={1}>
       <Typography>
         Please upload the requested documents. After you've selected all the necessary files, click Send Documents to
         send them to your broker.
       </Typography>
 
-      <Stack flexGrow={1} sx={{ height: 0, overflow: 'auto' }}>
+      <Stack flexGrow={1}>
         <ScrollToSection
           sections={sections}
+          sx={{ overflow: 'visible' }}
           renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
             <>
               {subjects.length > 1 && (
-                <Stack display={{ xs: 'none', lg: 'flex' }}>
+                <Stack
+                  display={{ xs: 'none', lg: 'flex' }}
+                  sx={{
+                    position: 'sticky',
+                    height: 'fit-content',
+                    top: 0,
+                  }}
+                >
                   <ScrollToSectionSidebar
                     sections={sections}
                     currentSection={currentSection}
@@ -38,7 +46,7 @@ export const DocumentCollectionUpload = ({ subjects, setValue, control }: Docume
                 </Stack>
               )}
 
-              <Stack flexGrow={1} spacing={4} mb={2} sx={{ overflow: 'auto' }}>
+              <Stack flexGrow={1} spacing={4} mb={2}>
                 {subjects.map((subject) => (
                   <Stack key={subject.id} ref={(el) => registerRef(subject.id, el)}>
                     <Typography variant="h2" mb={3}>
