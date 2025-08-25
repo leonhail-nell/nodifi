@@ -7,6 +7,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
+ * @method static self new()
  * @method static self draft()
  * @method static self review()
  * @method static self submitted()
@@ -14,6 +15,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self committed()
  * @method static self closedLost()
  * @method static self closedWon()
+ * @method static bool isNew(int|string $value = null)
  * @method static bool isDraft(int|string $value = null)
  * @method static bool isReview(int|string $value = null)
  * @method static bool isSubmitted(int|string $value = null)
@@ -29,6 +31,11 @@ class ApplicationStatus extends Value
     public function applicableStages()
     {
         return match ($this) {
+            ApplicationStatus::new() => [
+                ApplicationStage::new(),
+                ApplicationStage::attemptedContact(),
+                ApplicationStage::ownerAssigned(),
+            ],
             ApplicationStatus::draft() => [
                 ApplicationStage::active(),
             ],

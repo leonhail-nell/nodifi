@@ -6,6 +6,8 @@ namespace App\Lodata\Models;
 
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Models\Application\Application as NodifiApplication;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Services\AppCloneService;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDate;
@@ -112,6 +114,12 @@ class Application extends NodifiApplication
                         'destination-application-id' => $model->id,
                     ],
                 ], false))->run();
+
+                // Any application cloned via NodifiCRM should end up in the lead status of New / New
+                $model->update([
+                    'status' => ApplicationStatus::new(),
+                    'stage' => ApplicationStage::new(),
+                ]);
             }
         });
     }

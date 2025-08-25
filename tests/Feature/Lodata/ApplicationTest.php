@@ -44,6 +44,10 @@ it('clones an application when a source is specified on creation', function () {
     expect($clone->assets->count())->toBe($source->assets->count());
     expect($clone->liabilities->count())->toBe($source->liabilities->count());
     expect($clone->people->count())->toBe($source->people->count());
+
+    expect($clone)
+        ->status->toBe(ApplicationStatus::new())
+        ->stage->toBe(ApplicationStage::new());
 });
 
 it('returns associated purchase descriptions when present', function () {

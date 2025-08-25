@@ -13,6 +13,8 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
@@ -30,12 +32,19 @@ abstract class CreateApplication
         CreateSalesforceApplicationRequest $request,
         ?Values\ApplicationType $type = null,
     ): Application {
-        return $this->application = Application::forceCreate([
+        return $this->application = tap(Application::forceCreate([
             'type' => $type?->value,
             'source_external_reference' => $request->input('opportunityId'),
             'owner_user_id' => $request->input('userId'),
             'group_id' => $request->input('groupId'),
-        ]);
+        ]), function (Application $application) use ($request) {
+            if ($request->has('status') && $request->has('stage')) {
+                $application->update([
+                    'status' => ApplicationStatus::from($request->input('status')),
+                    'stage' => ApplicationStage::from($request->input('stage')),
+                ]);
+            }
+        });
     }
 
     protected function createBusiness(?array $data = []): Business

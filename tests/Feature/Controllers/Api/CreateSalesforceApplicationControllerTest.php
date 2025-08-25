@@ -1411,4 +1411,55 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->parts->first()->priority->toBe(1)
             ->businesses_count->toBe(0);
     });
+
+    it('can set the status and stage on an application', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.applications.store', [
+            'userId' => $user->id,
+            'groupId' => $user->groups->first()->id,
+            'financeForBusinessPurposes' => false,
+            'opportunityId' => 'abc123def456',
+            'applicationType' => Values\ApplicationType::consumerIndividual()->value,
+            'status' => 'Review',
+            'stage' => 'Application Review',
+            'people' => [
+                [
+                    'firstName' => 'Testy',
+                    'middleName' => 'van der',
+                    'lastName' => 'Test',
+                    'dateOfBirth' => '1970-01-01',
+                    'email' => 'testy.test@nodifi.test',
+                    'mobilePhone' => '0498765432',
+                    'isApplicant' => true,
+                    'driversLicenceNumber' => '123456789',
+                    'driversLicenceCardNumber' => 'AB12345',
+                    'driversLicenceState' => 'South Australia',
+                    'driversLicenceExpiry' => '2025-12-31',
+                    'residentialAddress' => [
+                        'streetNumber' => 1,
+                        'streetName' => 'Testing',
+                        'streetType' => 'Street',
+                        'suburb' => 'Testingtohn',
+                        'state' => 'SA',
+                        'postcode' => '5000',
+                        'country' => 'Australia',
+                    ],
+                ],
+            ],
+        ]))
+            ->assertCreated()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->where('status', 'Review')
+                ->where('stage', 'Application Review')
+                ->etc()
+            );
+
+        assertDatabaseCount(Application::class, 1);
+
+        expect(Application::first())
+            ->not->toBeNull()
+            ->status->toBe(Values\ApplicationStatus::review())
+            ->stage->toBe(Values\ApplicationStage::applicationReview());
+    });
 });

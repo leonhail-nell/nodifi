@@ -47,6 +47,11 @@ export const EnablementIndividualApplicationType: TypeOfNodifiEnumValuesApplicat
 ] as const;
 
 export const EnablementApplicationStatusStageOptions = {
+  [NodifiEnumValuesApplicationStatus.New]: [
+    NodifiEnumValuesApplicationStage.New,
+    NodifiEnumValuesApplicationStage.AttemptedContact,
+    NodifiEnumValuesApplicationStage.OwnerAssigned,
+  ],
   [NodifiEnumValuesApplicationStatus.Draft]: [NodifiEnumValuesApplicationStage.Active],
   [NodifiEnumValuesApplicationStatus.Review]: [
     NodifiEnumValuesApplicationStage.WaitingOnDocs,

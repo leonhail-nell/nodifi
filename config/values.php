@@ -970,6 +970,7 @@ return [
         'Other',
     ],
     'application_statuses' => [
+        'New',
         'Draft',
         'Review',
         'Submitted',
@@ -1034,6 +1035,7 @@ return [
         'Closed Lost',
         'Closed Won',
         'New',
+        'Attempted Contact',
     ],
     'lender_submission_statuses' => [
         'Lender Submission Dispatched',

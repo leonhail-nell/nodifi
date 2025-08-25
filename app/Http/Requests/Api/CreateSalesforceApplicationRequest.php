@@ -7,8 +7,11 @@ namespace App\Http\Requests\Api;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Kinds\Business;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\State;
+use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
 use App\User;
@@ -67,6 +70,16 @@ class CreateSalesforceApplicationRequest extends FormRequest
                         $fail('Invalid :attribute `:value` specified.');
                     }
                 },
+            ],
+            'status' => [
+                'sometimes',
+                'required_with:stage',
+                new AcceptedEnum(ApplicationStatus::class),
+            ],
+            'stage' => [
+                'sometimes',
+                'required_with:status',
+                new AcceptedEnum(ApplicationStage::class),
             ],
             'people' => [
                 'array',
