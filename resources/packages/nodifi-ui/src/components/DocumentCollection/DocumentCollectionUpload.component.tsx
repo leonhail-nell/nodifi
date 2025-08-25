@@ -49,7 +49,17 @@ export const DocumentCollectionUpload = ({ subjects, setValue, control }: Docume
               <Stack flexGrow={1} spacing={4} mb={2}>
                 {subjects.map((subject) => (
                   <Stack key={subject.id} ref={(el) => registerRef(subject.id, el)}>
-                    <Typography variant="h2" mb={3}>
+                    <Typography
+                      variant="h2"
+                      mt={2}
+                      pb={1}
+                      sx={(theme) => ({
+                        position: { xs: 'sticky', md: 'static' },
+                        backgroundColor: theme.palette.common.white,
+                        zIndex: 1,
+                        top: '48px',
+                      })}
+                    >
                       {subject.name}
                     </Typography>
 

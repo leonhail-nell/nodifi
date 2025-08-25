@@ -1,4 +1,5 @@
 import { Theme } from '@mui/material/styles';
+
 declare module '@mui/material/Button' {
   interface ButtonPropsVariantOverrides {
     column: true;
@@ -42,7 +43,7 @@ export const Button = (theme: Theme) => {
             backgroundColor: theme.palette.error.lighter,
             color: theme.palette.error.main,
             '&:hover': {
-              backgroundColor: theme.palette.error.light,
+              backgroundColor: theme.palette.error.lighter,
             },
           },
         },

@@ -57,7 +57,7 @@ export const DocumentCollectionUploadTable = ({
 
   return (
     <Stack>
-      <Typography variant="h3" mb={2}>
+      <Typography variant="h3" mt={1}>
         {DocumentCollectionTypeOptions.find((o) => o.value === documentType)?.label ?? ''}
       </Typography>
 

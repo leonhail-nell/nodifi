@@ -78,11 +78,15 @@ export const ClientExperienceLayout = () => {
 
         <Stack
           spacing={3}
-          pt={1}
+          py={1}
           px={3}
-          sx={{
+          sx={(theme) => ({
             display: { md: 'none', xs: 'block' },
-          }}
+            position: 'sticky',
+            backgroundColor: theme.palette.common.white,
+            zIndex: 2,
+            top: 0,
+          })}
         >
           {clientExperienceDetails.brandLogo && (
             <Box height={32} textAlign={'right'} alignItems={'center'} justifyContent={'center'}>

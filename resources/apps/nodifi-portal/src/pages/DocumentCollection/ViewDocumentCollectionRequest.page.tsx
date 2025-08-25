@@ -128,7 +128,14 @@ const ViewDocumentCollectionRequest = () => {
   }
 
   return (
-    <Stack sx={{ height: '100vh', width: '100%', overflowY: { sm: 'visible', md: 'scroll' }, margin: 'auto' }}>
+    <Stack
+      sx={{
+        height: { sm: 'auto', md: '100vh' },
+        width: '100%',
+        overflowY: { sm: 'visible', md: 'scroll' },
+        margin: 'auto',
+      }}
+    >
       <PageContainer disableGutters={false} size={stepper.current.containerSize}>
         <PageTitleMeta showAppName={false}>
           <title>{`Document Collection | ${data.groupName}`}</title>
