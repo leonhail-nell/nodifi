@@ -6,6 +6,7 @@ namespace App\BankStatements\Http\Controllers;
 
 use App\BankStatements\Enums\StatementPeriod;
 use App\Documents\Concerns\RendersImages;
+use App\Features\BankStatementsInReact;
 use App\Models\Application\BankStatementRequest;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Arr;
@@ -29,6 +30,10 @@ class BankStatementsPageController
             || $bankStatement->is_revoked
             || $bankStatement->is_completed) {
             return $this->invalidResponse();
+        }
+
+        if ($bankStatement->application?->owner?->features()->active(BankStatementsInReact::class)) {
+            return view('nodifi');
         }
 
         $broker = $bankStatement->application?->owner;

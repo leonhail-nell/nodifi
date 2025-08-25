@@ -38,7 +38,7 @@ const ViewBankStatementRequest = () => {
   const individuals = useMemo(
     () =>
       clientExperienceDetails?.existingRequest.requestType === BankStatementsEnumsRequestType.Individual
-        ? Object.values(clientExperienceDetails.existingRequest.subjects).map((s) => s.id)
+        ? Object.values(clientExperienceDetails.existingRequest.subjects).map((s) => s.name)
         : [],
     [clientExperienceDetails]
   );
@@ -46,7 +46,7 @@ const ViewBankStatementRequest = () => {
   const businesses = useMemo(
     () =>
       clientExperienceDetails?.existingRequest.requestType === BankStatementsEnumsRequestType.BusinessEntity
-        ? Object.values(clientExperienceDetails.existingRequest.subjects).map((s) => s.id)
+        ? Object.values(clientExperienceDetails.existingRequest.subjects).map((s) => s.name)
         : [],
     [clientExperienceDetails]
   );

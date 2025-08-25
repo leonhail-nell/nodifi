@@ -129,11 +129,10 @@ export const paths = {
     },
   },
   bankStatements: {
-    path: 'bank-statement-requests',
-
+    path: 'bank-statements',
     request: {
       path: ':hashId',
-      href: (hashId: string) => `/bank-statement-requests/${hashId}` as const,
+      href: (hashId: string) => `/bank-statements/${hashId}` as const,
     },
   },
   ...applications,

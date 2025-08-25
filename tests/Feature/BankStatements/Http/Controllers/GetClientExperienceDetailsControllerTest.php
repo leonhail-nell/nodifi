@@ -15,6 +15,7 @@ uses(TenantedTestCase::class);
 
 beforeEach(function () {
     config(['services.bank_statements' => [
+        'domain' => 'nodifi.test',
         'multibank' => [
             'iframe_url' => 'https://testing-multibank.test/',
             'referral_code_90_days' => 'foo',

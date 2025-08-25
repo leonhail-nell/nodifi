@@ -97,6 +97,8 @@ spec:
               value: {{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
             - name: NODIFI_DOMAINS
               value: {{ printf "%s.%s" .Values.release .Values.review.nodifiDomain | default "dev.nodifi.cloud" }}
+            - name: BANK_STATEMENTS_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
           {{- end }}
             - name: DD_AGENT_HOST
               value: {{ .Values.nodifi.datadog.agentHost | default "datadog-agent.datadog.svc.cluster.local" }}

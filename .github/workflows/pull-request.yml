@@ -253,6 +253,7 @@ jobs:
           GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
           SKIP_PDF_GENERATION: false
           GOTENBERG_URL: http://localhost:3000
+          BANK_STATEMENTS_DOMAIN: nodifi.test
         run: |
           sudo apt-get update --allow-releaseinfo-change
           composer ptest

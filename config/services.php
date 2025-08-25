@@ -260,6 +260,7 @@ return [
     ],
 
     'bank_statements' => [
+        'domain' => env('BANK_STATEMENTS_DOMAIN', 'app.nodifi.cloud'),
         'auth' => [
             'username' => env('BANK_STATEMENTS_AUTH_USERNAME', ''),
             'password' => env('BANK_STATEMENTS_AUTH_PASSWORD', ''),
