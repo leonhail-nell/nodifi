@@ -107,9 +107,6 @@ final readonly class CreateInteractionMessageRetrieveAndConverseController
                 'temperature' => 0.1,
                 'topP' => 0.9,
             ],
-            'http' => [
-                'stream' => true,
-            ],
         ];
 
         $userMessage->update([
