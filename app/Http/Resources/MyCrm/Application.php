@@ -3,6 +3,7 @@
 namespace App\Http\Resources\MyCrm;
 
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Support\SplitCalculator;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
@@ -24,7 +25,7 @@ class Application extends JsonResource
             'application-type' => $this->calculation?->application_type,
             'loan-type' => $this->calculation?->app_loan_type,
             'brokerage' => $this->loan->actual_broker_commission_inc_gst,
-            'status' => $this->status,
+            'status' => $this->status === ApplicationStatus::new() ? ApplicationStatus::draft() : $this->status,
             'submitted-date' => ($this->target?->isAssister() ? $this->submitted_to_assister_date : $this->submitted_to_lender_date)?->toDateString(),
             'approval-date' => $this->approval_date?->toDateString(),
             'settlement-date' => $this->settlement_date?->toDateString(),

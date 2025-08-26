@@ -684,4 +684,23 @@ class ApplicationTransformTest extends TenantedTestCase
             ],
         ])->assertJsonValidationErrorFor('data.owner-user-id');
     }
+
+    #[Test]
+    public function it_maps_new_status_back_to_draft(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Model::withoutEvents(fn () => Application::factory()
+            ->owned()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'status' => ApplicationStatus::new(),
+            ]));
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful();
+
+        $this->assertEquals('Draft', $response->json('data.status'));
+    }
 }
