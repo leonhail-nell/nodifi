@@ -26,6 +26,7 @@ import {
 } from '@nodifi/ui/src/routes/loaders';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
+import { HttpStatusCode } from 'axios';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { authenticationRoutes } from './authentication.routes';
 import { paths } from './paths';
@@ -42,6 +43,15 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
   {
     path: paths.documentCollection.path,
     children: [
+      {
+        index: true,
+        loader: () => {
+          throw new Response('Not Found', {
+            status: HttpStatusCode.NotFound,
+          });
+        },
+        errorElement: <DocumentCollectionErrorBoundary />,
+      },
       {
         path: paths.documentCollection.request.path,
         element: <ClientExperienceLayout />,
