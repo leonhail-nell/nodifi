@@ -951,3 +951,95 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
 
     expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
 });
+
+it('creates an opportunity in NodifiCRM when comes through as a Loan Options without an introducer', function () {
+    Queue::fake([
+        PushAttributionToNodifiCRM::class,
+        SyncApplicationToNodifiCrm::class,
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationIndividuals::class,
+        SyncApplicationEntities::class,
+        SyncNoteToNodifiCrm::class,
+        CreateFoldersForApplication::class,
+    ]);
+
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('sobjects')->with('Opportunity', [
+            'method' => 'POST',
+            'body' => [
+                'Name' => 'Partner Industries',
+                'NodifiApplication__c' => '885042140821524480',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
+                'Introducer__c' => null,
+                'IntroducerAccount__c' => null,
+                'PreferredLoanAmount__c' => 35_000,
+                'FinanceForBusinessUse__c' => 'Yes',
+                'Lender__c' => null,
+                'Amount' => 2_644,
+                'NetAmountFinanced__c' => 39_000,
+                'StageName' => 'Draft',
+                'SubStage__c' => 'Active',
+                'LoanTerm__c' => 60,
+                'BalloonAmount__c' => 2_000,
+                'BrokerGroupID__c' => '196608000000135168',
+                'ReferralType__c' => null,
+                'CloseDate' => '2024-07-26',
+                'RecordTypeId' => 'finance-opportunity-id',
+                'LeadSource' => 'Other',
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+    });
+
+    $introducer = User::factory()
+        ->withDefaultGroup([
+            'id' => 420,
+            'crm' => Crm::MyCRM->value,
+            'name' => 'My Group',
+        ])
+        ->create([
+            'id' => '885043203943370752',
+            'first_name' => 'Distinguished',
+            'last_name' => 'Introducer',
+            'phone' => '0411111112',
+            'email' => 'distinguished.introducer@lmgaf.test',
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->createQuietly([
+            'id' => '885042140821524480',
+            'name' => 'Partner Industries',
+            'owner_user_id' => $this->owner->id,
+            'group_id' => $this->coPilotHub->group->id,
+        ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'jane.smith@example.net',
+        'person_1_first_name' => 'Jane',
+        'person_1_last_name' => 'Smith',
+        'person_1_mobile' => '0400000000',
+        'purchase_1_purchase_price' => 32000,
+        'form' => Form::loanOptions()->value,
+        'application_id' => $application->id,
+    ]);
+
+    PushApplicationToNodifiCrm::dispatchSync($application->refresh());
+
+    Queue::assertPushed(SyncApplicationEntities::class, function ($job) use ($application) {
+        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+    });
+    Queue::assertNotPushed(SyncApplicationIndividuals::class);
+
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
+        return $job->data->opportunity === '0059200000B4ZbxAAG';
+    });
+
+    expect($application->assisterSubmissions()->count())
+        ->toBe(0);
+
+    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
+});

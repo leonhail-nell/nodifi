@@ -33,6 +33,11 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         if ($this->preventLeadCreation($this->lead->form)) {
+            Log::info('Lead to NodifiCRM prevented, due to form type', [
+                'lead_id' => $this->lead->id,
+                'form' => (string) $this->lead->form,
+            ]);
+
             return;
         }
 
@@ -169,9 +174,10 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
     private function preventLeadCreation(?Form $leadForm): bool
     {
         return match (true) {
-            $leadForm?->isAfxCoPilot() => true,
-            $leadForm?->isMyCrmCoPilot() => true,
-            $leadForm?->isNodifiCrm() => true,
+            $leadForm?->isAfxCoPilot(),
+            $leadForm?->isMyCrmCoPilot(),
+            $leadForm?->isNodifiCrm(),
+            $leadForm?->isLoanOptions() => true,
             default => false,
         };
     }

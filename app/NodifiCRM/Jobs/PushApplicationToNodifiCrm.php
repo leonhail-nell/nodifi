@@ -38,24 +38,30 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
             throw new RuntimeException('Assister for nodifi referral hub must exist to push co-pilot application.');
         }
 
-        if (is_null($this->application->referredBy) || is_null($this->application->owner)) {
-            Log::info('No introducer or owner found on application, skipping push due to missing data', [
+        if (is_null($this->application->owner)) {
+            Log::info('No owner found on application, skipping push due to missing data', [
                 'application' => $this->application->id,
             ]);
 
             return;
         }
 
-        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->application->owner->id)), 'records.0.Id');
-        SyncIntroducer::dispatchSync($introducer = $this->application->referredBy, $this->application->owner);
+        $introducerAccountId = null;
+        $introducerContactId = null;
 
-        $introducerAccountId = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup?->id ?? '', $ownerId)), 'records.0.Id');
-        $introducerContactId = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
+        if (filled($this->application->referredBy)) {
+            $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->application->owner->id)), 'records.0.Id');
+            SyncIntroducer::dispatchSync($introducer = $this->application->referredBy, $this->application->owner);
 
-        throw_unless(
-            filled($introducerAccountId) && filled($introducerContactId),
-            new RuntimeException('Introducer Account and Contact not synced to NodifiCRM during CoPilot Submission')
-        );
+            $introducerAccountId = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup?->id ?? '', $ownerId)), 'records.0.Id');
+            $introducerContactId = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
+
+            throw_unless(
+                filled($introducerAccountId) && filled($introducerContactId),
+                new RuntimeException('Introducer Account and Contact not synced to NodifiCRM during CoPilot Submission')
+            );
+        }
+
         $opportunityData = CoPilot::fromApplicationAndIntroducer($this->application, $introducerAccountId, $introducerContactId)->toArray();
 
         try {
@@ -80,7 +86,7 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
                         'content' => $noteContent,
                         'subject' => 'Submission Notes',
                         'public' => true,
-                        'created_by_id' => $this->application->referredBy->id,
+                        'created_by_id' => $this->application->referred_by_id ?: $this->application->owner_user_id,
                     ]);
                     SyncNoteToNodifiCrm::dispatch($this->application, $note);
                 }

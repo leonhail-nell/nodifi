@@ -123,7 +123,7 @@ it('pushes a lead into salesforce', function () {
     ]);
 });
 
-it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
+it('doesnt push a lead to NodifiCRM if associated to specific forms', function (Form $form) {
     Queue::fake([
         PushLeadToNodifiCrm::class,
     ]);
@@ -133,6 +133,7 @@ it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
     });
 
     Lead::factory()->nodifiCrm()->create([
+        'form' => (string) $form,
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',
@@ -141,7 +142,20 @@ it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
     ]);
 
     Queue::assertNotPushed(PushLeadToNodifiCrm::class);
-});
+})->with([
+    'NodifiCRM Form' => [
+        fn () => Form::nodifiCRM(),
+    ],
+    ' MyCrm CoPilot Form' => [
+        fn () => Form::myCrmCoPilot(),
+    ],
+    'AFX CoPilot Form' => [
+        fn () => Form::afxCoPilot(),
+    ],
+    'Loan Options Form' => [
+        fn () => Form::loanOptions(),
+    ],
+]);
 
 it('pushes a lead with no found owner user from SF', function (array $query) {
     Queue::fake([

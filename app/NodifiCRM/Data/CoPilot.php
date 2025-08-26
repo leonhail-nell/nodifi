@@ -33,7 +33,7 @@ final readonly class CoPilot implements Arrayable
         private LeadSource $leadSource,
     ) {}
 
-    public static function fromApplicationAndIntroducer(Application $application, string $introducerAccountId, string $introducerContactId): self
+    public static function fromApplicationAndIntroducer(Application $application, ?string $introducerAccountId, ?string $introducerContactId): self
     {
         return new self(
             name: $application->name,
@@ -48,7 +48,7 @@ final readonly class CoPilot implements Arrayable
             loanTerm: $application->loan?->actual_term_months,
             balloonAmount: $application->loan?->actual_balloon,
             brokerGroupId: $application->group_id,
-            referralType: $application->referral_type->value,
+            referralType: ($application->lead?->form?->isLoanOptions() ?? false) ? null : $application->referral_type->value,
             closeDate: $application->closed_date?->format('Y-m-d') ?? Carbon::now()->addDays(30)->format('Y-m-d'),
             recordTypeId: config('services.salesforce_nodificrm.record_types.finance_opportunity'),
             leadSource: $application->lead?->form?->toLeadSource() ?? LeadSource::Other,
