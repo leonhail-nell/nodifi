@@ -395,6 +395,11 @@ class Group extends Model implements LodataReadonly
         return $this->slug === 'manheim';
     }
 
+    public function usesCoPilotProcessing(): bool
+    {
+        return $this->settings->usesCoPilotProcessing;
+    }
+
     public function requiresCreditLicenseChecks(): bool
     {
         return $this->credit_license_source !== CreditLicenseSource::Other;

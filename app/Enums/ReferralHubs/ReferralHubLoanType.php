@@ -36,12 +36,15 @@ enum ReferralHubLoanType: string
 
     case CommercialAssetCopilot = 'Commercial Asset - Copilot';
 
+    case CommercialAssetCopilotProcessing = 'Commercial Asset - Copilot (Processing)';
+
     public function isFinanceForBusiness(): bool
     {
         return match ($this) {
-            self::BusinessFunding => true,
-            self::CommercialAsset => true,
-            self::CommercialAssetCopilot => true,
+            self::BusinessFunding,
+            self::CommercialAsset,
+            self::CommercialAssetCopilot,
+            self::CommercialAssetCopilotProcessing => true,
             default => false
         };
     }
@@ -49,8 +52,9 @@ enum ReferralHubLoanType: string
     public function toLoanType(): LoanType
     {
         return match ($this) {
-            self::CommercialAsset => LoanType::assetFinance(),
-            self::CommercialAssetCopilot => LoanType::assetFinance(),
+            self::CommercialAsset,
+            self::CommercialAssetCopilot,
+            self::CommercialAssetCopilotProcessing,
             self::ConsumerAsset => LoanType::assetFinance(),
             self::NovatedLease => LoanType::novatedLease(),
             default => LoanType::unsecured()
@@ -84,6 +88,11 @@ enum ReferralHubLoanType: string
                 feePaid: Money::make($fee['fee_paid']),
             )),
             self::ConsumerAsset => collect(config('referral-hubs.default_fees.consumer_asset', []))->map(fn (array $fee) => new FlatFeeData(
+                minimumNaf: Money::make($fee['minimum_naf']),
+                maximumNaf: Money::makeWhen($fee['maximum_naf']),
+                feePaid: Money::make($fee['fee_paid']),
+            )),
+            self::CommercialAssetCopilotProcessing => collect(config('referral-hubs.default_fees.commercial_asset_copilot_processing', []))->map(fn (array $fee) => new FlatFeeData(
                 minimumNaf: Money::make($fee['minimum_naf']),
                 maximumNaf: Money::makeWhen($fee['maximum_naf']),
                 feePaid: Money::make($fee['fee_paid']),

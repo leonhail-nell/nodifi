@@ -20,18 +20,20 @@ class GroupSettingsData extends Data implements Castable
         public bool $canSubmitCoPilot,
         public bool $canUseEquifax,
         public bool $showBrokerAcknowledgement,
+        public bool $usesCoPilotProcessing,
     ) {}
 
     public static function fromArray(array $parameters): GroupSettingsData
     {
         return new self(
-            GroupThemeData::fromArray($parameters['theme'] ?? []),
-            GroupLenderData::fromArray($parameters['lenders'] ?? []),
-            GroupWidgetData::fromArray($parameters['widget'] ?? []),
-            $parameters['shouldCreateEngagement'] ?? false,
-            $parameters['canSubmitCoPilot'] ?? false,
-            $parameters['canUseEquifax'] ?? false,
-            $parameters['showBrokerAcknowledgement'] ?? false,
+            theme: GroupThemeData::fromArray($parameters['theme'] ?? []),
+            lenders: GroupLenderData::fromArray($parameters['lenders'] ?? []),
+            widget: GroupWidgetData::fromArray($parameters['widget'] ?? []),
+            shouldCreateEngagement: $parameters['shouldCreateEngagement'] ?? false,
+            canSubmitCoPilot: $parameters['canSubmitCoPilot'] ?? false,
+            canUseEquifax: $parameters['canUseEquifax'] ?? false,
+            showBrokerAcknowledgement: $parameters['showBrokerAcknowledgement'] ?? false,
+            usesCoPilotProcessing: $parameters['usesCoPilotProcessing'] ?? false,
         );
     }
 

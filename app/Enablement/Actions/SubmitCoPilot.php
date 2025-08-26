@@ -51,6 +51,7 @@ final readonly class SubmitCoPilot
             'applicantType' => $application->applicant_type,
             'primaryApplicant' => $application->primaryApplicant(),
             'primaryBusinessLegalName' => $application->primaryBusiness()?->business_legal_name,
+            'personExists' => $application->peopleOnPartTree()->isNotEmpty(),
         ], Ruleset::coPilotApplication(), [
             'applicantType' => 'Primary Entity or Applicant',
             'primaryApplicant.first_name' => 'Applicant first name',
@@ -58,6 +59,7 @@ final readonly class SubmitCoPilot
             'primaryApplicant.email' => 'Applicant email',
             'primaryApplicant.mobile_phone' => 'Applicant mobile number',
             'primaryBusinessLegalName' => 'Primary business legal name',
+            'personExists' => 'At least one person must exist on this application',
         ])->validate();
     }
 

@@ -8,6 +8,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\ReferralHub;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
@@ -104,9 +105,10 @@ describe(SubmitCoPilotController::class, function () {
             ->assertValidationFields(...$expectedValidationErrors);
     })->with([
         'Empty Application' => [
-            fn () => Application::factory()->create(),
+            fn () => Application::factory()->withLoan()->create(),
             [
                 'applicantType',
+                'personExists',
             ],
         ],
         'Primary applicant missing information' => [
@@ -146,6 +148,14 @@ describe(SubmitCoPilotController::class, function () {
                 ->create(),
             [
                 'primaryBusinessLegalName',
+            ],
+        ],
+        'Business application with no people on the part tree' => [
+            fn () => Application::factory()
+                ->withCommercialApplicant(Kinds\Business::company())
+                ->create(),
+            [
+                'personExists',
             ],
         ],
     ]);

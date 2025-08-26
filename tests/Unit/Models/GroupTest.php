@@ -222,6 +222,19 @@ it('identifies if group is manheim', function () {
     expect($group->isManheim())->toBeTrue();
 });
 
+it('identifies if group setting for coPilot processing only is enabled', function () {
+    $group = Group::factory()->make();
+    $group->settings->usesCoPilotProcessing = true;
+    $group->save();
+
+    expect($group->usesCoPilotProcessing())->toBeTrue();
+
+    $group->settings->usesCoPilotProcessing = false;
+    $group->save();
+
+    expect($group->usesCoPilotProcessing())->toBeFalse();
+});
+
 it('will return collection of states from associated users', function () {
     $group = Group::factory()->create([
         'name' => 'My Hub',

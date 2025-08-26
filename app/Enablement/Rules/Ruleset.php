@@ -352,6 +352,11 @@ class Ruleset
             'primaryBusinessLegalName' => [
                 'required_if:applicantType,businesses',
             ],
+            'personExists' => [
+                'required',
+                'boolean',
+                'accepted',
+            ],
         ];
     }
 }

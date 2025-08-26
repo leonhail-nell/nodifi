@@ -93,6 +93,13 @@ return [
                 'maximum' => null,
             ],
         ],
+        'commercial_asset_copilot_processing' => [
+            [
+                'minimum_naf' => 0,
+                'maximum_naf' => null,
+                'fee_paid' => 440,
+            ],
+        ],
     ],
 
     'hub_ids_direct_opportunity_creation' => array_filter(explode(',', env('HUBS_NODIFICRM_OPPORTUNITY_CREATION', '') ?: '')),

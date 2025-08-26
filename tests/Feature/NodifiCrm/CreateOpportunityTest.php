@@ -222,6 +222,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
                 'LMG_EnterpriseId__c' => null,
+                'CoPilot_Processing__c' => false,
             ],
         ])->andReturn([
             'success' => true,
@@ -428,6 +429,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
                 'LMG_EnterpriseId__c' => null,
+                'CoPilot_Processing__c' => false,
             ],
         ])->andReturn([
             'success' => true,
@@ -637,6 +639,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
                 'LMG_EnterpriseId__c' => null,
+                'CoPilot_Processing__c' => false,
             ],
         ])->andReturn([
             'success' => true,
@@ -841,6 +844,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
                 'LMG_EnterpriseId__c' => null,
+                'CoPilot_Processing__c' => false,
             ],
         ])->andReturn([
             'success' => true,

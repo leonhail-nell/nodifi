@@ -156,6 +156,15 @@ class Group extends Resource
                     ->fillUsing($this->storeCanSubmitCoPilot()),
 
                 Boolean::make(
+                    name: 'Use Co-Pilot Processing Only',
+                    resolveCallback: function (?string $value, Models\Group $group, string $attribute) {
+                        return $group->settings->usesCoPilotProcessing;
+                    }
+                )
+                    ->fillUsing($this->storeUsesCoPilotProcessing())
+                    ->help('When enabled, this group will only submit co-pilots for processing and get separate rates.'),
+
+                Boolean::make(
                     name: 'Show Broker Acknowledgement?',
                     resolveCallback: function (?string $value, Models\Group $group, string $attribute) {
                         return $group->settings->showBrokerAcknowledgement;
@@ -254,6 +263,13 @@ class Group extends Resource
     {
         return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
             $group->settings->canSubmitCoPilot = $request->boolean($attribute);
+        };
+    }
+
+    private function storeUsesCoPilotProcessing(): callable
+    {
+        return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
+            $group->settings->usesCoPilotProcessing = $request->boolean($attribute);
         };
     }
 

@@ -35296,31 +35296,6 @@ parameters:
 			path: app/NodifiCRM/Jobs/SyncIntroducer.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
-			message: "#^Cannot access property \\$state on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
-			message: "#^Cannot call method referralAgreementExecutors\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
-			message: "#^Cannot call method usesMyCrm\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
 			message: "#^Call to function is_null\\(\\) with array\\|string will always evaluate to false\\.$#"
 			count: 2
 			path: app/NodifiCRM/Jobs/SyncPrivateIntroducer.php
