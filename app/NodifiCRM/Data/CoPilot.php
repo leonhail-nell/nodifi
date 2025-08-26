@@ -7,6 +7,7 @@ namespace App\NodifiCRM\Data;
 use App\Enums\LeadSource;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
@@ -68,6 +69,7 @@ final readonly class CoPilot implements Arrayable
             'Amount' => $this->amount,
             'NetAmountFinanced__c' => $this->netAmountFinanced,
             'StageName' => ApplicationStatus::draft()->value,
+            'SubStage__c' => ApplicationStage::active()->value,
             'LoanTerm__c' => $this->loanTerm,
             'BalloonAmount__c' => $this->balloonAmount,
             'BrokerGroupID__c' => $this->brokerGroupId,
