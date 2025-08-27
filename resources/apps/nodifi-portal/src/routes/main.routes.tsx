@@ -13,6 +13,7 @@ import { brokerHubRoutes } from './brokerHub.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
 import { marketplaceRoutes } from './marketplace.routes';
 import { newReferralRoutes } from './newReferral.routes';
+import { nodifiCRMRedirectRoutes } from './nodifiCRMRedirect.routes';
 import { paths } from './paths';
 import { quotesRoutes } from './quotes.routes';
 import { toolsRoutes } from './tools.routes';
@@ -20,7 +21,7 @@ import { toolsRoutes } from './tools.routes';
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.home.path,
-    element: <Navigate to={paths.applications.path} />,
+    loader: () => redirect(paths.applications.href()),
   },
   {
     element: <AuthenticationLayout />,
@@ -125,34 +126,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           ...applicationsRoutes(),
         ],
       },
-      {
-        path: '/glass-guide',
-        element: <Navigate to={paths.tools.glassGuide.href()} />,
-      },
-      {
-        path: '/abn-lookup',
-        element: <Navigate to={paths.tools.abnLookup.href()} />,
-      },
-      {
-        path: '/servicing-calculator',
-        element: <Navigate to={paths.tools.servicingCalculator.href()} />,
-      },
-      {
-        path: '/ytd-calculator',
-        element: <Navigate to={paths.tools.ytdPayCalculator.href()} />,
-      },
-      {
-        path: '/property-development-funding-worksheet',
-        element: <Navigate to={paths.tools.propertyDevelopmentFundingWorksheet.href()} />,
-      },
-      {
-        path: '/statement-of-position',
-        element: <Navigate to={paths.tools.statementOfPosition.href()} />,
-      },
-      {
-        path: '/bas-calculator',
-        element: <Navigate to={paths.tools.basCalculator.href()} />,
-      },
+      ...nodifiCRMRedirectRoutes(),
     ],
   },
 ];

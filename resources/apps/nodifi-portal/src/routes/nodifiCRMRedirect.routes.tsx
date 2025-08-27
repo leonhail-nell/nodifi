@@ -1,0 +1,41 @@
+import { getSearchParamsFromRequest } from '@nodifi/utils';
+import { LoaderFunctionArgs, redirect } from 'react-router-dom';
+import { paths } from './paths';
+
+export const nodifiCRMRedirectRoutes = () => [
+  {
+    path: '/glass-guide',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.glassGuide.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/abn-lookup',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.abnLookup.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/servicing-calculator',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.servicingCalculator.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/ytd-pay-calculator',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.ytdPayCalculator.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/property-development-funding-worksheet',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.propertyDevelopmentFundingWorksheet.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/statement-of-position',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.statementOfPosition.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/bas-calculator',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.basCalculator.href()}${getSearchParamsFromRequest(request)}`),
+  },
+];
