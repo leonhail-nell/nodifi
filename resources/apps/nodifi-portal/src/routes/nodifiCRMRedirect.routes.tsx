@@ -38,4 +38,9 @@ export const nodifiCRMRedirectRoutes = () => [
     loader: ({ request }: LoaderFunctionArgs) =>
       redirect(`${paths.tools.basCalculator.href()}${getSearchParamsFromRequest(request)}`),
   },
+  {
+    path: '/equifax',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.equifax.href()}${getSearchParamsFromRequest(request)}`),
+  },
 ];

@@ -1,5 +1,6 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
+import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, PageLoader, QueryKeys, systemManagementRoutes } from '@nodifi/ui';
@@ -20,113 +21,114 @@ import { toolsRoutes } from './tools.routes';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
-    path: paths.home.path,
-    loader: () => redirect(paths.applications.href()),
-  },
-  {
-    element: <AuthenticationLayout />,
-    children: [...authenticationRoutes()],
-  },
-  ...documentCollectionRoutes({ queryClient }),
-  ...bankStatementsRoutes({ queryClient }),
-  {
-    element: (
-      <ProtectedRoute
-        onLoading={<PageLoader isLoading />}
-        onUnAuthenticated={<Navigate to={paths.login.href()} />}
-        onAuthenticated={<DefaultLayout />}
-      />
-    ),
-
+    errorElement: <ErrorLayout />,
     children: [
       {
-        index: true,
-        loader: async () => {
-          queryClient.invalidateQueries({
-            predicate: (query) => query.queryKey === QueryKeys.accountSettings.group.theme,
-          });
-          return redirect(paths.applications.href());
-        },
+        path: paths.home.path,
+        loader: () => redirect(paths.applications.href()),
       },
       {
-        errorElement: <ApplicationErrorBoundary />,
+        element: <AuthenticationLayout />,
+        children: [...authenticationRoutes()],
+      },
+      ...documentCollectionRoutes({ queryClient }),
+      ...bankStatementsRoutes({ queryClient }),
+      {
+        element: (
+          <ProtectedRoute
+            onLoading={<PageLoader isLoading />}
+            onUnAuthenticated={<Navigate to={paths.login.href()} />}
+            onAuthenticated={<DefaultLayout />}
+          />
+        ),
         children: [
           {
-            path: paths.equifax.path,
-            loader: async () => redirect(paths.tools.equifax.href()),
+            index: true,
+            loader: async () => {
+              queryClient.invalidateQueries({
+                predicate: (query) => query.queryKey === QueryKeys.accountSettings.group.theme,
+              });
+              return redirect(paths.applications.href());
+            },
           },
           {
-            path: paths.accountSettings.path,
+            errorElement: <ApplicationErrorBoundary />,
             children: [
               {
-                index: true,
-                lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+                path: paths.accountSettings.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.accountSettings.twoFactorSetup.path,
+                    lazy: async () => await import('@/pages/AccountSettings/TwoFactorSetup.page').then(convertModule()),
+                  },
+                ],
               },
               {
-                path: paths.accountSettings.twoFactorSetup.path,
-                lazy: async () => await import('@/pages/AccountSettings/TwoFactorSetup.page').then(convertModule()),
-              },
-            ],
-          },
-          {
-            path: paths.applications.path,
-            children: [
-              {
-                index: true,
-                lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
-              },
-              {
-                path: paths.applications.create.path,
-                lazy: async () => await import('@/pages/Applications/Application/Create.page').then(convertModule()),
-              },
-            ],
-          },
-          {
-            path: paths.afxReferrals.path,
-            children: [
-              {
-                index: true,
-                lazy: async () => await import('@/pages/AfxReferrals.page').then(convertModule()),
+                path: paths.applications.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.create.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/Create.page').then(convertModule()),
+                  },
+                ],
               },
               {
-                path: paths.afxReferrals.referrals.referral.path,
+                path: paths.afxReferrals.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@/pages/AfxReferrals.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.afxReferrals.referrals.referral.path,
+                    lazy: async () =>
+                      await import('@/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
+                  },
+                ],
+              },
+              {
+                path: paths.insights.chat.href(),
+                lazy: async () => await import('@/insights/pages/Insights.page').then(convertModule()),
+              },
+              {
+                path: paths.reportIncident.path,
                 lazy: async () =>
-                  await import('@/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
-              },
-            ],
-          },
-          {
-            path: paths.insights.chat.href(),
-            lazy: async () => await import('@/insights/pages/Insights.page').then(convertModule()),
-          },
-          {
-            path: paths.reportIncident.path,
-            lazy: async () =>
-              await import('@/pages/SystemManagement/SecurityIncidentReport.page').then(convertModule()),
-          },
-          {
-            path: paths.commercialLendingCreditPaper.path,
-            children: [
-              {
-                index: true,
-                lazy: async () => await import('@/pages/CommercialLendingIndex.page').then(convertModule()),
+                  await import('@/pages/SystemManagement/SecurityIncidentReport.page').then(convertModule()),
               },
               {
-                path: paths.commercialLendingCreditPaper.create.path,
-                lazy: async () => await import('@/pages/CreateCreditPaper.page').then(convertModule()),
+                path: paths.commercialLendingCreditPaper.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@/pages/CommercialLendingIndex.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.commercialLendingCreditPaper.create.path,
+                    lazy: async () => await import('@/pages/CreateCreditPaper.page').then(convertModule()),
+                  },
+                ],
               },
+              ...newReferralRoutes({ queryClient }),
+              ...systemManagementRoutes(),
+              ...brokerHubRoutes(),
+              ...toolsRoutes(),
+              ...quotesRoutes(),
+              ...marketplaceRoutes(),
+              ...applicationsRoutes(),
             ],
           },
-          ...newReferralRoutes({ queryClient }),
-          ...systemManagementRoutes(),
-          ...brokerHubRoutes(),
-          ...toolsRoutes(),
-          ...quotesRoutes(),
-          ...marketplaceRoutes(),
-          ...applicationsRoutes(),
+          ...nodifiCRMRedirectRoutes(),
         ],
       },
-      ...nodifiCRMRedirectRoutes(),
     ],
   },
 ];
