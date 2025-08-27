@@ -153,3 +153,72 @@ it('will throw an error if first recipient as owner is missing', function () {
 
     SendBidDocumentToSign::dispatch($application);
 });
+
+it('retrieves the correct bid document if many have been sent', function () {
+    Storage::fake();
+
+    $this->freezeTime();
+
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory([
+        'guid' => 'test-guid',
+    ])->owned()->consumerIndividual()->create();
+
+    $application->bid()->save(
+        Bid::factory()->make([
+            'updated_at' => '2023-10-09 10:46:10',
+        ])
+    );
+
+    $application->primaryApplicant()->update([
+        'first_name' => 'Bid Document',
+        'last_name' => 'BoxSignTest',
+        'email' => 'applicant.email@test.com',
+    ]);
+
+    $application->owner->update([
+        'email' => 'owner.email@test.com',
+    ]);
+
+    $signRequest = new SignRequest(
+        id: $this->faker->uuid(),
+        url: null,
+        status: 'successful'
+    );
+
+    Storage::putFileAs(
+        "files/bids/{$application->guid}",
+        UploadedFile::fake()->create($application->bid->bidFilename),
+        'Game Plan-B Name-20250826120634.pdf',
+    );
+
+    Storage::putFileAs(
+        "files/bids/{$application->guid}",
+        UploadedFile::fake()->create($application->bid->bidFilename),
+        'Game Plan-A Name-20250827095318.pdf',
+    );
+
+    $this->mock(Box::class, function (MockInterface $mock) use ($signRequest, $application) {
+        $mock
+            ->shouldReceive('uploadFromStorage')
+            ->withSomeOfArgs("files/bids/{$application->guid}/Game Plan-A Name-20250827095318.pdf")
+            ->once()
+            ->andReturn(new File([
+                'id' => 'bid-pdf-file-id',
+                'name' => 'Game Plan-B Name-20250827095318.pdf',
+            ]));
+
+        $mock
+            ->shouldReceive('createSignRequest')
+            ->withSomeOfArgs([
+                'owner.email@test.com',
+                'applicant.email@test.com',
+            ], [
+                'bid-pdf-file-id',
+            ])
+            ->once()
+            ->andReturn($signRequest);
+    });
+
+    SendBidDocumentToSign::dispatch($application);
+});

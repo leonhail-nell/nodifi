@@ -18,6 +18,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class SendBidDocumentToSign implements ShouldQueue
 {
@@ -80,8 +81,16 @@ class SendBidDocumentToSign implements ShouldQueue
 
     private function fetchBidDocument(): ?string
     {
-        return collect(Storage::files("files/bids/{$this->application->guid}"))
+        $path = collect(Storage::files("files/bids/{$this->application->guid}"))
             ->filter(fn ($file) => basename($file), $this->application->bid->bidFilename)
+            ->sortBy(fn ($file) => Str::afterLast($file, '-'))
             ->last() ?? null;
+
+        Log::info('Fetching BID Document URI:', [
+            'file_url' => $this->application->bid?->getRawOriginal('file_url'),
+            'resolved_path' => $path,
+        ]);
+
+        return $path;
     }
 }
