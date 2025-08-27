@@ -43,6 +43,7 @@ resources/packages/nodifi-types/src/enums.ts
 /storage/*.pem
 /storage/tenant*
 /storage/minio
+/storage/evaluation
 /vendor
 .env
 .env.testing

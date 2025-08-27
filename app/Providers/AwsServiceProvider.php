@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Insights\Actions\ConverseWithBedrock;
 use Aws\BedrockAgent\BedrockAgentClient;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
@@ -18,6 +19,9 @@ class AwsServiceProvider extends ServiceProvider
         $this->app->bind(BedrockAgentRuntimeClient::class, $this->buildBedrockAgentRuntimeClient(...));
         $this->app->bind(BedrockRuntimeClient::class, $this->buildBedrockRuntimeClient(...));
         $this->app->bind(BedrockAgentClient::class, $this->buildBedrockAgentClient(...));
+        $this->app->when(ConverseWithBedrock::class)
+            ->needs('$streamingBedrockRuntimeClient')
+            ->give(fn () => $this->buildStreamingBedrockRuntimeClient());
     }
 
     private function buildBedrockAgentRuntimeClient(): BedrockAgentRuntimeClient
@@ -36,6 +40,18 @@ class AwsServiceProvider extends ServiceProvider
     }
 
     private function buildBedrockRuntimeClient(): BedrockRuntimeClient
+    {
+        return new BedrockRuntimeClient([
+            'version' => '2023-09-30',
+            'region' => 'ap-southeast-2',
+            'credentials' => new Credentials(
+                key: Config::get('services.insights.bedrock.credentials.key'),
+                secret: Config::get('services.insights.bedrock.credentials.secret')
+            ),
+        ]);
+    }
+
+    private function buildStreamingBedrockRuntimeClient(): BedrockRuntimeClient
     {
         return new BedrockRuntimeClient([
             'version' => '2023-09-30',
