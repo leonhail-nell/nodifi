@@ -33,9 +33,6 @@ class AwsServiceProvider extends ServiceProvider
                 key: Config::get('services.insights.bedrock.credentials.key'),
                 secret: Config::get('services.insights.bedrock.credentials.secret')
             ),
-            'http' => [
-                'stream' => true,
-            ],
         ]);
     }
 
