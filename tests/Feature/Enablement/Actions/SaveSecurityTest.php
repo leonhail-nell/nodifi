@@ -78,7 +78,7 @@ beforeEach(function () {
             'payoutTo' => 'Nissan Inc',
         ],
         'additionalDetails' => [
-            'vin' => 'test vin',
+            'vin' => 'ZFAEFA261RX123456',
             'nvic' => 'NBHYU123',
             'serialNumber' => '3453244',
             'hin' => '12345',
@@ -224,7 +224,7 @@ describe(SaveSecurity::class, function () {
 
         expect(SecurityFormData::fromPurchase($security)->additionalDetails)
             ->toBeInstanceOf(SecurityFormAdditionalData::class)
-            ->vin->toBe('test vin')
+            ->vin->toBe('ZFAEFA261RX123456')
             ->nvic->toBe('NBHYU123')
             ->serialNumber->toBe('3453244')
             ->hin->toBe('12345')

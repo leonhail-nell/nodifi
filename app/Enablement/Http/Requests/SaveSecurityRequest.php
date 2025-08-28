@@ -136,7 +136,7 @@ class SaveSecurityRequest extends FormRequest
             'additionalDetails.vin' => [
                 'nullable',
                 'string',
-                'max:22',
+                'size:17',
             ],
             'additionalDetails.engineNumber' => [
                 'nullable',

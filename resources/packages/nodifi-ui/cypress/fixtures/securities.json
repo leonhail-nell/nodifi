@@ -108,7 +108,7 @@
         "fuelType": "Petrol",
         "nvic": "123",
         "yearOfManufacture": 2024,
-        "vin": "123",
+        "vin": "ZFAEFA261RX123456",
         "make": "test",
         "model": "test",
         "variant": "test",
@@ -187,7 +187,7 @@
         "payoutTo": "test"
       },
       "additionalDetails": {
-        "vin": "123",
+        "vin": "ZFAEFA261RX123456",
         "nvic": "123",
         "serialNumber": "",
         "hin": "",

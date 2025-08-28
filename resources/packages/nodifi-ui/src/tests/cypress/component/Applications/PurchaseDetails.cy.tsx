@@ -111,7 +111,7 @@ describe('Purchases details ', () => {
 
     cy.contains('h3', 'Additional Information').should('exist');
     cy.getByName('additionalInformation.nvic').clear().type('123');
-    cy.getByName('additionalInformation.vin').clear().type('123');
+    cy.getByName('additionalInformation.vin').clear().type('ZFAEFA261RX123456');
     cy.getByName('additionalInformation.engineNumber').clear().type('123');
     cy.getByName('additionalInformation.registrationNumber').clear().type('123');
     cy.autocomplete('additionalInformation.registrationState', ['Victoria']);
@@ -241,7 +241,7 @@ describe('Purchases details ', () => {
               fuelType: 'Petrol',
               nvic: '123',
               yearOfManufacture: 2024,
-              vin: '123',
+              vin: 'ZFAEFA261RX123456',
               make: 'test',
               model: 'test',
               variant: 'test',
@@ -364,7 +364,7 @@ describe('Purchases details ', () => {
               fuelType: 'Petrol',
               nvic: '123',
               yearOfManufacture: 2024,
-              vin: '123',
+              vin: 'ZFAEFA261RX123456',
               make: 'test',
               model: 'test',
               variant: 'test',

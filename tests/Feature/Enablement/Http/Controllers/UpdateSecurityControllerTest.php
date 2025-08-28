@@ -58,7 +58,7 @@ beforeEach(function () {
             'payoutTo' => 'Nissan Inc',
         ],
         'additionalDetails' => [
-            'vin' => 'test vin',
+            'vin' => 'ZFAEFA261RX123456',
             'hin' => '12345',
             'engineNumber' => 'B123',
             'registrationNumber' => 'ABC678',

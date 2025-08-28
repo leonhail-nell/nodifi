@@ -4,7 +4,7 @@ import { isNonFutureDate } from '../utils';
 
 export const additionalInformationSchema = z.object({
   nvic: z.string(),
-  vin: z.string(),
+  vin: z.string().length(17, { message: 'VIN must be 17 characters long' }).or(z.literal('')),
   serialNumber: z.string(),
   engineNumber: z.string(),
   hin: z.string(),
