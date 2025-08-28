@@ -3196,11 +3196,6 @@ parameters:
 			path: app/Data/Scenarios/ScenarioData.php
 
 		-
-			message: "#^Property App\\\\Data\\\\Set\\<TValue\\>\\:\\:\\$table \\(array\\<int, TValue\\>\\) does not accept array\\<int\\|string, TValue\\>\\.$#"
-			count: 1
-			path: app/Data/Set.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Data/TenantData.php
@@ -3411,32 +3406,12 @@ parameters:
 			path: app/Documents/Jobs/MoveDocumentToPartnerFolder.php
 
 		-
-			message: "#^Cannot access property \\$bidFilename on App\\\\Models\\\\Application\\\\Bid\\|null\\.$#"
-			count: 1
-			path: app/Documents/Jobs/SendBidDocumentToSign.php
-
-		-
 			message: "#^Cannot access property \\$folder on App\\\\Models\\\\Application\\\\Box\\|null\\.$#"
 			count: 1
 			path: app/Documents/Jobs/SendBidDocumentToSign.php
 
 		-
-			message: "#^Cannot call method borrowers\\(\\) on App\\\\Models\\\\Application\\\\Bid\\|null\\.$#"
-			count: 1
-			path: app/Documents/Jobs/SendBidDocumentToSign.php
-
-		-
 			message: "#^Cannot call method update\\(\\) on App\\\\Models\\\\Application\\\\Bid\\|null\\.$#"
-			count: 1
-			path: app/Documents/Jobs/SendBidDocumentToSign.php
-
-		-
-			message: "#^Method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),mixed\\>\\:\\:filter\\(\\) invoked with 2 parameters, 0\\-1 required\\.$#"
-			count: 1
-			path: app/Documents/Jobs/SendBidDocumentToSign.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),mixed\\>\\:\\:filter\\(\\) expects \\(callable\\(mixed, int\\|string\\)\\: bool\\)\\|null, Closure\\(mixed\\)\\: string given\\.$#"
 			count: 1
 			path: app/Documents/Jobs/SendBidDocumentToSign.php
 

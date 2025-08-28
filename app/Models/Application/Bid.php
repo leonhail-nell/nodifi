@@ -175,8 +175,11 @@ class Bid extends Model
 
     public function borrowers(): Collection
     {
-        return $this->application->people
-            ->filter->isBorrower();
+        return $this
+            ->application
+            ->people
+            ->filter->isBorrower()
+            ->values();
     }
 
     public function isSent(): bool

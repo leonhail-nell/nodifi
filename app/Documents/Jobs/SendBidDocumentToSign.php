@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Documents\Jobs;
 
 use App\Box\Box;
-use App\Data\Set;
 use App\Documents\Exceptions\SendBoxSignFailed;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
@@ -17,8 +16,6 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class SendBidDocumentToSign implements ShouldQueue
 {
@@ -36,21 +33,25 @@ class SendBidDocumentToSign implements ShouldQueue
     {
         throw_if($this->application->isGuest(), SendBoxSignFailed::noOwner($this->application));
 
-        $applicants = $this->application->bid->borrowers()->toArray();
-
         throw_unless($this->application->box->folder, SendBoxSignFailed::noBoxFolder($this->application));
 
-        // Get a set of valid email recipients
-        $emails = array_filter(
-            (new Set($this->application->owner?->email, array_column($applicants, 'email')))->all(),
-            fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false
-        );
+        $emails = collect([
+            $this->application->owner?->email,
+            ...($this->application->bid?->borrowers()->pluck('email') ?? []),
+        ])
+            ->filter(fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false)
+            ->values()
+            ->unique()
+            ->all();
 
         throw_if(Arr::first($emails) !== $this->application->owner?->email, SendBoxSignFailed::noRecipients($this->application));
 
         throw_if(empty($emails), SendBoxSignFailed::noRecipients($this->application));
 
-        $path = $this->fetchBidDocument();
+        $path = $this
+            ->application
+            ->bid
+            ?->getRawOriginal('file_url');
 
         throw_if(is_null($path), SendBoxSignFailed::noDocument($this->application));
 
@@ -77,20 +78,5 @@ class SendBidDocumentToSign implements ShouldQueue
             'application' => $this->application->id,
             'sign request' => $signRequest,
         ]);
-    }
-
-    private function fetchBidDocument(): ?string
-    {
-        $path = collect(Storage::files("files/bids/{$this->application->guid}"))
-            ->filter(fn ($file) => basename($file), $this->application->bid->bidFilename)
-            ->sortBy(fn ($file) => Str::afterLast($file, '-'))
-            ->last() ?? null;
-
-        Log::info('Fetching BID Document URI:', [
-            'file_url' => $this->application->bid?->getRawOriginal('file_url'),
-            'resolved_path' => $path,
-        ]);
-
-        return $path;
     }
 }
