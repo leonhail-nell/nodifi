@@ -1,6 +1,5 @@
 <?php
 
-use App\BankStatements\Http\Controllers\BankStatementsPageController;
 use App\Csp\NodifiPolicy;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth;
@@ -30,7 +29,6 @@ Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'h
 
 Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 Route::get('broker-acknowledgement/{hashId}', BrokerAcknowledgementController::class)->name('broker-acknowledgement');
-Route::get('bank-statements/{hashId}', BankStatementsPageController::class)->name('bank-statements');
 
 // This is for the old SF org and will be removed
 Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
