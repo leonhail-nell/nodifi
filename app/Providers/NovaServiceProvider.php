@@ -17,7 +17,6 @@ use App\Nova\Resources\Tenant\BankStatementCallback;
 use App\Nova\Resources\Tenant\BankStatementRequest;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
-use App\Nova\Resources\Tenant\InsightsInteractionPrompt;
 use App\Nova\Resources\Tenant\IntroducerGroup;
 use App\Nova\Resources\Tenant\IntroducerUser;
 use App\Nova\Resources\Tenant\Lender as TenantLender;
@@ -105,10 +104,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make('Passport', [
                     MenuItem::resource(Client::class),
                 ])->icon('finger-print'),
-
-                MenuSection::make('Insights', [
-                    MenuItem::resource(InsightsInteractionPrompt::class)->name('Prompts'),
-                ])->icon('light-bulb'),
             ];
 
             $base = [

@@ -2,20 +2,9 @@ import { AiChat } from '@/insights/components/AiChat.component';
 import { useCreateInteraction } from '@/insights/hooks/useCreateInteraction';
 import { useInteraction } from '@/insights/hooks/useInteraction';
 import { useInteractions } from '@/insights/hooks/useInteractions';
-import { usePrompts } from '@/insights/hooks/usePrompts';
 import { insightsFormSchema, InsightsFormSchemaType } from '@/insights/schemas/InsightsForm.schema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  CircularProgress,
-  FormControlLabel,
-  MenuItem,
-  Radio,
-  RadioGroup,
-  Select,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Button, FormControlLabel, MenuItem, Radio, RadioGroup, Select, Stack, Typography } from '@mui/material';
 import {
   InsightsEnumsInsight,
   InsightsEnumsKnowledgeBase,
@@ -40,7 +29,6 @@ const Insights = () => {
     resolver: zodResolver(insightsFormSchema),
     defaultValues: {
       interactionType: 'create-new',
-      prompt: '',
       model: '',
       knowledgeBase: '',
       existingInteraction: '',
@@ -50,7 +38,6 @@ const Insights = () => {
 
   const interactionType = watch('interactionType');
 
-  const { data: promptData, isLoading: promptDataIsLoading } = usePrompts();
   const { data: interactions } = useInteractions();
   const { data: interaction } = useInteraction(interactionId);
   const { mutateAsync: createInteraction } = useCreateInteraction();
@@ -62,7 +49,6 @@ const Insights = () => {
           createInteraction(
             {
               insight: InsightsEnumsInsight.KnowledgeBase,
-              promptId: data.prompt,
               llmModel: data.model,
               knowledgeBase: data.knowledgeBase,
             },
@@ -85,7 +71,6 @@ const Insights = () => {
   const handleReset = useCallback(() => {
     reset({
       interactionType: 'create-new',
-      prompt: '',
       model: '',
       knowledgeBase: '',
       existingInteraction: '',
@@ -121,121 +106,42 @@ const Insights = () => {
           </Button>
         </Stack>
 
-        {promptDataIsLoading ? (
-          <Stack direction={'row'} justifyContent={'center'}>
-            <CircularProgress />
-          </Stack>
-        ) : (
-          <Stack spacing={1}>
-            <Controller
-              control={control}
-              name="interactionType"
-              render={({ field }) => (
-                <RadioGroup row name="interaction-selector" value={field.value} onChange={field.onChange}>
-                  <FormControlLabel
-                    value="create-new"
-                    control={<Radio disabled={!!interactionId} />}
-                    label="Create New"
-                  />
-                  <FormControlLabel
-                    value="use-existing"
-                    control={<Radio disabled={!!interactionId} />}
-                    label="Use Existing"
-                  />
-                </RadioGroup>
-              )}
-            />
-
-            {interactionType === 'create-new' ? (
-              <Stack direction={'row'} spacing={2} alignItems={'center'}>
-                <FieldWrapper
-                  fieldId={'prompt'}
-                  label={'Prompt'}
-                  error={!!errors.prompt}
-                  errorMessage={errors.prompt?.message}
-                  renderField={() => (
-                    <Controller
-                      control={control}
-                      name={'prompt'}
-                      render={({ field }) => (
-                        <Select id={'prompt'} {...field}>
-                          {promptData?.map((prompt) => (
-                            <MenuItem key={prompt.id} value={prompt.id}>
-                              {prompt.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      )}
-                    />
-                  )}
+        <Stack spacing={1}>
+          <Controller
+            control={control}
+            name="interactionType"
+            render={({ field }) => (
+              <RadioGroup row name="interaction-selector" value={field.value} onChange={field.onChange}>
+                <FormControlLabel
+                  value="create-new"
+                  control={<Radio disabled={!!interactionId} />}
+                  label="Create New"
                 />
-
-                <FieldWrapper
-                  fieldId={'model'}
-                  label={'Model'}
-                  error={!!errors.model}
-                  errorMessage={errors.model?.message}
-                  renderField={() => (
-                    <Controller
-                      control={control}
-                      name={'model'}
-                      render={({ field }) => (
-                        <Select id={'model'} {...field}>
-                          {Object.values(InsightsEnumsLlmModel)?.map((value, index) => (
-                            <MenuItem key={index} value={value}>
-                              {value}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      )}
-                    />
-                  )}
+                <FormControlLabel
+                  value="use-existing"
+                  control={<Radio disabled={!!interactionId} />}
+                  label="Use Existing"
                 />
+              </RadioGroup>
+            )}
+          />
 
-                <FieldWrapper
-                  fieldId={'knowledgeBase'}
-                  label={'Knowledge Base'}
-                  error={!!errors.knowledgeBase}
-                  errorMessage={errors.knowledgeBase?.message}
-                  renderField={() => (
-                    <Controller
-                      control={control}
-                      name={'knowledgeBase'}
-                      render={({ field }) => (
-                        <Select id={'knowledgeBase'} {...field}>
-                          {Object.values(InsightsEnumsKnowledgeBase)?.map((value, index) => (
-                            <MenuItem key={index} value={value}>
-                              {value}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      )}
-                    />
-                  )}
-                />
-              </Stack>
-            ) : (
+          {interactionType === 'create-new' ? (
+            <Stack direction={'row'} spacing={2} alignItems={'center'}>
               <FieldWrapper
-                fieldId={'existingInteraction'}
-                label={'Existing Interaction'}
-                error={!!errors.existingInteraction}
-                errorMessage={errors.existingInteraction?.message}
+                fieldId={'model'}
+                label={'Model'}
+                error={!!errors.model}
+                errorMessage={errors.model?.message}
                 renderField={() => (
                   <Controller
                     control={control}
-                    name="existingInteraction"
+                    name={'model'}
                     render={({ field }) => (
-                      <Select id={'existingInteraction'} {...field}>
-                        {interactions?.map((interaction) => (
-                          <MenuItem key={interaction.id} value={interaction.id}>
-                            <Stack>
-                              <Typography variant={'body2'} fontWeight={500}>
-                                {interaction.id}
-                              </Typography>
-                              <Typography variant={'small'} color={'text.secondary'}>
-                                {interaction.insight} - {interaction.knowledgeBase} - {interaction.llmModel}
-                              </Typography>
-                            </Stack>
+                      <Select id={'model'} {...field}>
+                        {Object.values(InsightsEnumsLlmModel)?.map((value, index) => (
+                          <MenuItem key={index} value={value}>
+                            {value}
                           </MenuItem>
                         ))}
                       </Select>
@@ -243,9 +149,60 @@ const Insights = () => {
                   />
                 )}
               />
-            )}
-          </Stack>
-        )}
+
+              <FieldWrapper
+                fieldId={'knowledgeBase'}
+                label={'Knowledge Base'}
+                error={!!errors.knowledgeBase}
+                errorMessage={errors.knowledgeBase?.message}
+                renderField={() => (
+                  <Controller
+                    control={control}
+                    name={'knowledgeBase'}
+                    render={({ field }) => (
+                      <Select id={'knowledgeBase'} {...field}>
+                        {Object.values(InsightsEnumsKnowledgeBase)?.map((value, index) => (
+                          <MenuItem key={index} value={value}>
+                            {value}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    )}
+                  />
+                )}
+              />
+            </Stack>
+          ) : (
+            <FieldWrapper
+              fieldId={'existingInteraction'}
+              label={'Existing Interaction'}
+              error={!!errors.existingInteraction}
+              errorMessage={errors.existingInteraction?.message}
+              renderField={() => (
+                <Controller
+                  control={control}
+                  name="existingInteraction"
+                  render={({ field }) => (
+                    <Select id={'existingInteraction'} {...field}>
+                      {interactions?.map((interaction) => (
+                        <MenuItem key={interaction.id} value={interaction.id}>
+                          <Stack>
+                            <Typography variant={'body2'} fontWeight={500}>
+                              {interaction.id}
+                            </Typography>
+                            <Typography variant={'small'} color={'text.secondary'}>
+                              {interaction.insight} - {interaction.knowledgeBase} - {interaction.llmModel}
+                            </Typography>
+                          </Stack>
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  )}
+                />
+              )}
+            />
+          )}
+        </Stack>
 
         <Button onClick={handleStartInteraction} variant={'outlined'} disabled={!!interactionId}>
           Start Interaction

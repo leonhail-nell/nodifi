@@ -9,7 +9,6 @@ use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
 use App\Models\Application\InsightsInteractionMessage;
-use App\Models\Application\InsightsInteractionPrompt;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -29,7 +28,7 @@ class InsightsInteractionFactory extends Factory
             'insight' => Insight::KnowledgeBase,
             'llm_model' => LlmModel::default(),
             'knowledge_base' => KnowledgeBase::default(),
-            'insights_interaction_prompt_id' => InsightsInteractionPrompt::factory()->create(),
+            'insights_interaction_prompt_id' => null,
         ];
     }
 

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Insights\Actions;
 
-use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Enums\Role;
 use App\Models\Application\InsightsInteraction;
 use App\Models\Application\InsightsInteractionMessage;
@@ -12,11 +11,10 @@ use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\Result;
 use Illuminate\Support\Collection;
 
-final readonly class ConverseWithBedrock
+final class ConverseWithBedrock
 {
     public function __construct(
         private BedrockRuntimeClient $bedrockRuntimeClient,
-        private BedrockRuntimeClient $streamingBedrockRuntimeClient,
     ) {}
 
     public function converse(InsightsInteraction $interaction, Collection $retrieveResults, string $content): Result
@@ -30,7 +28,7 @@ final readonly class ConverseWithBedrock
     {
         $converseRequest = $this->buildConverseRequest($interaction, $retrieveResults, $content);
 
-        return $this->streamingBedrockRuntimeClient->converseStream($converseRequest);
+        return app('aws.streaming-bedrock-runtime-client')->converseStream($converseRequest);
     }
 
     private function buildConverseRequest(InsightsInteraction $interaction, Collection $retrieveResults, string $content): array
@@ -55,17 +53,15 @@ final readonly class ConverseWithBedrock
             'modelId' => $interaction->llm_model->toBedrockModelId(),
             'messages' => [
                 ...$conversationMessages,
-                $this->constructMessage($content, $retrieveResults),
+                $this->constructMessage($content, $retrieveResults, $interaction),
             ],
             'system' => [
                 [
-                    'text' => $interaction->prompt?->prompt ?? '',
+                    'text' => 'You are a helpful assistant designed to help brokers analyse lender policies and answer product-specific questions.',
                 ],
             ],
             'inferenceConfig' => [
-                'maxTokens' => 4096,
                 'temperature' => 0,
-                'topP' => 0.9,
             ],
         ];
 
@@ -76,21 +72,22 @@ final readonly class ConverseWithBedrock
         return $request;
     }
 
-    private function constructMessage(string $content, Collection $retrieveResults): array
+    private function constructMessage(string $content, Collection $retrieveResults, InsightsInteraction $interaction): array
     {
-        $documents = $retrieveResults->map(fn (BedrockRetrieveResult $chunk) => BedrockRetrieveResult::toXmlString($chunk));
+        $template = $interaction->messages->isEmpty()
+            ? 'prompts.initial-prompt'
+            : 'prompts.conversation-prompt';
 
-        $prompt = <<<XML
-        <user-query>
-        Based on the documents provided, please answer the following query: {$content}
-        </user-query>
-        XML;
+        $prompt = view($template, [
+            'userInput' => $content,
+            'contextData' => $retrieveResults,
+        ])->render();
 
         return [
             'role' => strtolower(Role::User->value),
             'content' => [
                 [
-                    'text' => $documents->isEmpty() ? $prompt : $documents."\n".$prompt,
+                    'text' => $prompt,
                 ],
             ],
         ];

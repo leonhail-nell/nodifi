@@ -23,7 +23,6 @@ final readonly class CreateInteractionController
         return InteractionData::fromInteraction($createInteraction(
             createdBy: $request->authenticatedUser(),
             insight: $insight,
-            promptId: $request->string('promptId')->toString(),
             llmModel: $request->enum('llmModel', LlmModel::class),
             knowledgeBase: $request->enum('knowledgeBase', KnowledgeBase::class),
         ));

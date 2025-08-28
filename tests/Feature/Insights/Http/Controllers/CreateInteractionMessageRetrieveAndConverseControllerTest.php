@@ -175,7 +175,7 @@ function mockBedrockRetrieveAndConverseResponse(string $output): void
     ]);
 
     app()->instance(BedrockAgentRuntimeClient::class, $bedrockAgentClient);
-    app()->instance(BedrockRuntimeClient::class, $bedrockRuntimeClient);
+    app()->instance('aws.streaming-bedrock-runtime-client', $bedrockRuntimeClient);
 }
 
 function createStreamResponseContent(string $response): string

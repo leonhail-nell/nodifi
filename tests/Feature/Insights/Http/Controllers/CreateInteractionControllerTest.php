@@ -7,8 +7,6 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Http\Controllers\CreateInteractionController;
-use App\Models\Application\InsightsInteractionPrompt;
-use Database\Seeders\Tenant\App\InsightsInteractionPromptsSeeder;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -18,8 +16,6 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    $this->seed(InsightsInteractionPromptsSeeder::class);
-
     Feature::define(NodifiInsights::class, true);
 });
 
@@ -66,23 +62,5 @@ describe(CreateInteractionController::class, function () {
                 ->where('knowledgeBase', KnowledgeBase::LenderFacets)
                 ->where('messages', [])
             );
-    });
-
-    it('fails when attempting to create an interaction with a specific prompt not for the insight', function () {
-        Passport::actingAs($this->resolveActor('user'));
-
-        $prompt = InsightsInteractionPrompt::factory()
-            ->insight(Insight::Quote)
-            ->create();
-
-        postJson(
-            uri: route('api.v2.insights.interactions.store'),
-            data: [
-                'insight' => Insight::KnowledgeBase,
-                'promptId' => $prompt->id,
-                'llmModel' => LlmModel::ClaudeSonnet4,
-                'knowledgeBase' => KnowledgeBase::LenderFacets,
-            ]
-        )->assertUnprocessable();
     });
 });

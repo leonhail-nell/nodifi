@@ -22,16 +22,4 @@ final class BedrockRetrieveResult extends Data
             score: $data['score'],
         );
     }
-
-    public static function toXmlString(self $result): string
-    {
-        return <<<XML
-        <document id="{$result->metadata->sourceId}" score="{$result->score}">
-        <content>
-        {$result->text}
-        </content>
-        </document>
-
-        XML;
-    }
 }

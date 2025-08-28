@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Insights\Actions\ConverseWithBedrock;
 use Aws\BedrockAgent\BedrockAgentClient;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
@@ -19,9 +18,7 @@ class AwsServiceProvider extends ServiceProvider
         $this->app->bind(BedrockAgentRuntimeClient::class, $this->buildBedrockAgentRuntimeClient(...));
         $this->app->bind(BedrockRuntimeClient::class, $this->buildBedrockRuntimeClient(...));
         $this->app->bind(BedrockAgentClient::class, $this->buildBedrockAgentClient(...));
-        $this->app->when(ConverseWithBedrock::class)
-            ->needs('$streamingBedrockRuntimeClient')
-            ->give(fn () => $this->buildStreamingBedrockRuntimeClient());
+        $this->app->bind('aws.streaming-bedrock-runtime-client', $this->buildStreamingBedrockRuntimeClient(...));
     }
 
     private function buildBedrockAgentRuntimeClient(): BedrockAgentRuntimeClient

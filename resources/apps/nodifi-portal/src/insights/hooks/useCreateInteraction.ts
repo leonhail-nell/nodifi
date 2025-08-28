@@ -3,7 +3,6 @@ import { useMutation } from '@tanstack/react-query';
 
 type CreateInteractionRequest = {
   insight: string;
-  promptId: string;
   llmModel: string;
   knowledgeBase: string;
 };
