@@ -1,3 +1,5 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   NavigationBack,
   PageContainer,
@@ -6,7 +8,7 @@ import {
   PageTitle,
   PageTitleProps,
   StatementOfPositionForm,
-  useCurrentUser,
+  useRouteLoaderData,
   useStatementOfPositionForm,
   useStatementOfPositionFormExport,
 } from '@nodifi/ui';
@@ -16,7 +18,7 @@ import { useNavigate } from 'react-router-dom';
 
 const StatementOfPosition = () => {
   const { methods } = useStatementOfPositionForm();
-  const { isNodifiCRM } = useCurrentUser();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
   const navigate = useNavigate();
 
   const { handleSubmit } = methods;

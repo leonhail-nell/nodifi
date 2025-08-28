@@ -1,3 +1,5 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Box, Stack, Typography } from '@mui/material';
 import {
@@ -8,11 +10,11 @@ import {
   PageHeader,
   PageTitleWithIcon,
   ReferralHubsMarketplaceList,
-  useCurrentUser,
+  useRouteLoaderData,
 } from '@nodifi/ui';
 
 export const Marketplace = () => {
-  const { isMyCRM } = useCurrentUser();
+  const { isMyCRM } = useRouteLoaderData<CrmLoaderData>(paths.marketplace.path);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

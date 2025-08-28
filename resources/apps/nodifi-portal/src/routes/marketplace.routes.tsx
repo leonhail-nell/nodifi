@@ -1,11 +1,15 @@
 import { ReferralHubAgreementCreateErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { Navigate, RouteObject } from 'react-router-dom';
+import { crmLoader } from './loaders/crmLoader';
 import { paths } from './paths';
 
-export const marketplaceRoutes = (): RouteObject[] => [
+export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
+    id: paths.marketplace.path,
     path: paths.marketplace.path,
+    loader: async () => await crmLoader({ queryClient }),
     children: [
       {
         index: true,

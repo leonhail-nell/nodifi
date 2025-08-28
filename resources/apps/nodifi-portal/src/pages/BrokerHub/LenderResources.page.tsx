@@ -1,25 +1,24 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   BrokerHubLenderResourcesPageContent,
   NavigationBack,
-  NodifiIntegrations,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  useEmbed,
+  useRouteLoaderData,
 } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 
 const LenderResources = () => {
-  const { isContext } = useEmbed();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.brokerHub.lenderResources.path);
   const navigate = useNavigate();
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        {!isContext(NodifiIntegrations.salesforce) ? (
-          <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />
-        ) : null}
+        {!isNodifiCRM && <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />}
         <PageTitle title="Lender Resources" />
       </PageHeader>
       <PageContent>

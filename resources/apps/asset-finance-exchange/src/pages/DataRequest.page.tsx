@@ -1,16 +1,7 @@
-import {
-  DataRequestIframe,
-  NavigationBack,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitleMeta,
-  useCurrentUser,
-} from '@nodifi/ui';
+import { DataRequestIframe, NavigationBack, PageContainer, PageContent, PageHeader, PageTitleMeta } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 
 const DataRequestPage = () => {
-  const { isMyCRM } = useCurrentUser();
   const navigate = useNavigate();
 
   return (
@@ -19,7 +10,7 @@ const DataRequestPage = () => {
         <PageTitleMeta>
           <title>{`Data Request Form`}</title>
         </PageTitleMeta>
-        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} hide={isMyCRM} />
+        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
       </PageHeader>
       <PageContent alignItems={'center'}>
         <DataRequestIframe />

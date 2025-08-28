@@ -1,24 +1,25 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import Settings from '@mui/icons-material/Settings';
 import {
   CommercialLendingTable,
-  NodifiIntegrations,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   PageTitleProps,
-  useEmbed,
   useFeatureAccess,
+  useRouteLoaderData,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
 
 const CommercialLendingIndex = () => {
-  const { embed } = useEmbed();
+  const { isCRM, isMyCRM } = useRouteLoaderData<CrmLoaderData>(paths.commercialLendingCreditPaper.path);
   const { isAccessible } = useFeatureAccess();
 
   const pageActions: PageTitleProps['actions'] = useMemo(() => {
-    if (embed === NodifiIntegrations.mycrm && isAccessible('canViewGroups')) {
+    if (isMyCRM && isAccessible('canViewGroups')) {
       return [
         {
           label: 'Branding Settings',
@@ -28,7 +29,7 @@ const CommercialLendingIndex = () => {
       ];
     }
 
-    if (!embed) {
+    if (!isCRM) {
       return [
         {
           label: 'Credit Paper',
@@ -37,7 +38,7 @@ const CommercialLendingIndex = () => {
         },
       ];
     }
-  }, [embed, isAccessible]);
+  }, [isCRM, isMyCRM, isAccessible]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

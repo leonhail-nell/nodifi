@@ -1,10 +1,12 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  useCurrentUser,
+  useRouteLoaderData,
   YTDPayCalculatorContent,
 } from '@nodifi/ui';
 import { ReactElement } from 'react';
@@ -12,7 +14,7 @@ import { useNavigate } from 'react-router-dom';
 
 const YTDPayCalculator = (): ReactElement => {
   const navigate = useNavigate();
-  const { isNodifiCRM } = useCurrentUser();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
 
   return (
     <PageContainer size="md">

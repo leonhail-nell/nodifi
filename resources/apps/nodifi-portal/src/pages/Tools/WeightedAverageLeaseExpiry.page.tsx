@@ -1,3 +1,5 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   NavigationBack,
   PageContainer,
@@ -5,7 +7,7 @@ import {
   PageHeader,
   PageTitle,
   PageTitleProps,
-  useCurrentUser,
+  useRouteLoaderData,
   useWeightedAverageLeaseExpiryForm,
   useWeightedAverageLeaseExpiryFormExport,
   WeightedAverageLeaseExpiryForm,
@@ -16,7 +18,7 @@ import { useNavigate } from 'react-router-dom';
 
 const WeightedAverageLeaseExpiry = () => {
   const { methods } = useWeightedAverageLeaseExpiryForm();
-  const { isNodifiCRM } = useCurrentUser();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
   const navigate = useNavigate();
 
   const { handleSubmit } = methods;

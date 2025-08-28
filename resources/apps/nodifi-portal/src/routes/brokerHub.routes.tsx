@@ -1,9 +1,11 @@
 import { BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { RouteObject } from 'react-router-dom';
+import { crmLoader } from './loaders/crmLoader';
 import { paths } from './paths';
 
-export const brokerHubRoutes = (): RouteObject[] => [
+export const brokerHubRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.brokerHub.path,
     element: <BrokerHubProvider />,
@@ -48,7 +50,9 @@ export const brokerHubRoutes = (): RouteObject[] => [
         ],
       },
       {
+        id: paths.brokerHub.lenderResources.path,
         path: paths.brokerHub.lenderResources.path,
+        loader: async () => await crmLoader({ queryClient }),
         children: [
           {
             index: true,

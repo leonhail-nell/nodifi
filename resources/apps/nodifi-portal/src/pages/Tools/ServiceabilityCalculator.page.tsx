@@ -1,3 +1,5 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   NavigationBack,
   PageContainer,
@@ -5,13 +7,13 @@ import {
   PageHeader,
   PageTitle,
   ServiceabilityCalculatorForm,
-  useCurrentUser,
+  useRouteLoaderData,
 } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 
 const ServiceabilityCalculator = () => {
   const navigate = useNavigate();
-  const { isNodifiCRM } = useCurrentUser();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

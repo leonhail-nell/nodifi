@@ -1,10 +1,14 @@
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { RouteObject } from 'react-router-dom';
+import { crmLoader } from './loaders/crmLoader';
 import { paths } from './paths';
 
-export const toolsRoutes = (): RouteObject[] => [
+export const toolsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
+    id: paths.tools.path,
     path: paths.tools.path,
+    loader: async () => await crmLoader({ queryClient }),
     children: [
       {
         index: true,

@@ -1,4 +1,5 @@
 import { NoReferralPartners } from '@/components/NoReferralPartners.component';
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
@@ -15,7 +16,6 @@ import {
   CreateReferralSummaryForm,
   CreateReferralWizardSchemaType,
   NavigationBack,
-  NodifiIntegrations,
   PageActions,
   PageContainer,
   PageContent,
@@ -24,9 +24,9 @@ import {
   PageTitleWithIcon,
   createReferralWizardSchema,
   useCreateReferral,
-  useEmbed,
   useGetReferralHubs,
   useNotifications,
+  useRouteLoaderData,
   useStepper,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
@@ -43,7 +43,7 @@ const NewReferralWizard = () => {
     isLoading: isLoadingReferralHubs,
     isSuccess: isReferralHubsSuccess,
   } = useGetReferralHubs({ perPage: 6, hasAgreement: true, loanType });
-  const { isContext } = useEmbed();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.newReferral.path);
   const navigate = useNavigate();
 
   const methods = useForm<CreateReferralWizardSchemaType>({
@@ -190,9 +190,7 @@ const NewReferralWizard = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        {isContext(NodifiIntegrations.salesforce) && (
-          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
-        )}
+        {isNodifiCRM && <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />}
         <PageTitleWithIcon title={'New Tick n Flick Referral'} icon={ForwardToInbox} />
       </PageHeader>
 

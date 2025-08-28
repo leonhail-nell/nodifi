@@ -1,3 +1,5 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   BASCalculatorForm,
   NavigationBack,
@@ -8,7 +10,7 @@ import {
   PageTitleProps,
   useBASCalculatorExport,
   useBusinessActivityStatementForm,
-  useCurrentUser,
+  useRouteLoaderData,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useWatch } from 'react-hook-form';
@@ -16,7 +18,7 @@ import { useNavigate } from 'react-router-dom';
 
 const BASCalculator = () => {
   const { methods, getValues } = useBusinessActivityStatementForm();
-  const { isNodifiCRM } = useCurrentUser();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
   const navigate = useNavigate();
   const { mutate: calculatorExport, isLoading } = useBASCalculatorExport();
 

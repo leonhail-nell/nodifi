@@ -5,12 +5,10 @@ import {
   PageHeader,
   PageTitleMeta,
   SecurityIncidentReportIframe,
-  useCurrentUser,
 } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 
 const SecurityIncidentReportPage = () => {
-  const { isMyCRM } = useCurrentUser();
   const navigate = useNavigate();
 
   return (
@@ -19,7 +17,7 @@ const SecurityIncidentReportPage = () => {
         <PageTitleMeta>
           <title>{`Security Incident Reporting Form`}</title>
         </PageTitleMeta>
-        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} hide={isMyCRM} />
+        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
       </PageHeader>
       <PageContent alignItems={'center'}>
         <SecurityIncidentReportIframe />

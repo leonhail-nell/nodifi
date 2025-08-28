@@ -1,3 +1,5 @@
+import { CrmLoaderData } from '@/routes/loaders/crmLoader';
+import { paths } from '@/routes/paths';
 import {
   NavigationBack,
   PageContainer,
@@ -6,16 +8,16 @@ import {
   PageTitle,
   PageTitleProps,
   PropertyDevelopmentFundingWorksheetForm,
-  useCurrentUser,
   usePropertyDevelopmentFundingWorksheetForm,
   usePropertyDevelopmentFundingWorksheetFormExport,
+  useRouteLoaderData,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { FormProvider, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const PropertyDevelopmentFundingWorksheet = () => {
-  const { isNodifiCRM } = useCurrentUser();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
   const { methods } = usePropertyDevelopmentFundingWorksheetForm();
   const navigate = useNavigate();
 

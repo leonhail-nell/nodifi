@@ -3,11 +3,14 @@ import { QueryKeys } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect, RouteObject } from 'react-router-dom';
+import { crmLoader } from './loaders/crmLoader';
 import { paths } from './paths';
 
 export const newReferralRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
+    id: paths.newReferral.path,
     path: paths.newReferral.path,
+    loader: async () => await crmLoader({ queryClient }),
     children: [
       {
         index: true,
