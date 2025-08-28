@@ -40,10 +40,10 @@ export const Button = (theme: Theme) => {
         {
           props: { variant: 'light', color: 'error' },
           style: {
-            backgroundColor: theme.palette.error.lighter,
+            backgroundColor: theme.palette.red[50],
             color: theme.palette.error.main,
             '&:hover': {
-              backgroundColor: theme.palette.error.lighter,
+              backgroundColor: theme.palette.red[100],
             },
           },
         },
