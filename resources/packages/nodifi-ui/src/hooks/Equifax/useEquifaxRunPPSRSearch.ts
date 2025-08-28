@@ -3,10 +3,8 @@ import { useMutation } from '@tanstack/react-query';
 import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface RunPPSRRequest {
-  searchMethod: string;
   collateralClass?: string;
   numberType?: string | null;
-  validateVIN?: boolean;
   searchTerm: string;
 }
 

@@ -21,7 +21,6 @@ export interface EquifaxPPSRDetailsProps {
   numberType?: string | null;
   searchTerm: string;
   collateralClass: string;
-  validateVIN: boolean;
   registrations: PpsrAttachmentsType[];
 }
 
@@ -32,7 +31,6 @@ export const EquifaxPPSRDetails = ({
   user,
   date,
   equifaxId,
-  validateVIN,
   collateralClass,
   registrations,
 }: EquifaxPPSRDetailsProps) => {
@@ -50,11 +48,11 @@ export const EquifaxPPSRDetails = ({
 
   const formattedSerialNumberType = useMemo(() => {
     if (numberType === EquifaxEnumsSerialNumberType.Vin || numberType === EquifaxEnumsSerialNumberType.Hin) {
-      return `${numberType} ${validateVIN ? '(Validated)' : ''}`;
+      return numberType;
     }
 
     return pascalToSentence(numberType ?? '');
-  }, [numberType, validateVIN]);
+  }, [numberType]);
 
   return (
     <Stack>

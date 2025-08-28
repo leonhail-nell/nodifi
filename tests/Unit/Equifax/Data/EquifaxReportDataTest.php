@@ -72,11 +72,6 @@ it('returns correct description for each search method', function (
         SearchMethod::SerialNumber,
         'Serial: MotorVehicle, VIN, 123456789',
     ],
-    'Registration' => [
-        '987654321',
-        SearchMethod::RegistrationNumber,
-        'Registration: 987654321',
-    ],
 ]);
 
 it('ensures failed data is not empty if status is failed', function () {

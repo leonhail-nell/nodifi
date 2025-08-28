@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Equifax\Requests;
 
 use App\Equifax\Enums\CollateralClass;
-use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -15,31 +14,16 @@ class PpsrFormRequest extends FormRequest
     public function rules()
     {
         return [
-            'validateVIN' => [
-                Rule::requiredIf($this->isSerialNumberReport()),
-                'boolean',
-            ],
             'searchTerm' => [
                 'required',
                 'string',
-                Rule::when($this->isSerialNumberReport() && $this->boolean('validateVIN') === true,
-                    ['min:17', 'max:17'],
-                    ['min:5', 'max:50']
-                ),
-                Rule::when($this->isRegistrationNumberReport(),
-                    ['min:15', 'max:20']
-                ),
             ],
             'numberType' => [
-                Rule::requiredIf($this->isSerialNumberReport()),
+                'required',
                 Rule::enum(SerialNumberType::class),
             ],
-            'searchMethod' => [
-                'required',
-                Rule::enum(SearchMethod::class),
-            ],
             'collateralClass' => [
-                Rule::requiredIf($this->isSerialNumberReport()),
+                'required',
                 Rule::enum(CollateralClass::class),
             ],
         ];
@@ -47,24 +31,10 @@ class PpsrFormRequest extends FormRequest
 
     public function description(): string
     {
-        if ($this->isRegistrationNumberReport()) {
-            return "Registration: {$this->searchTerm}";
-        }
-
         return vsprintf('Serial: %s, %s, %s', [
             $this->collateralClass,
             $this->numberType,
             $this->searchTerm,
         ]);
-    }
-
-    private function isRegistrationNumberReport(): bool
-    {
-        return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::RegistrationNumber;
-    }
-
-    private function isSerialNumberReport(): bool
-    {
-        return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::SerialNumber;
     }
 }

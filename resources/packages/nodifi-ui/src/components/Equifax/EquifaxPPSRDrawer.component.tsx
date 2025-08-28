@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import {
   EquifaxEnumsCollateralClass,
-  EquifaxEnumsSearchMethod,
   EquifaxEnumsSerialNumberType,
   TypeOfEquifaxEnumsCollateralClass,
   TypeOfEquifaxEnumsSerialNumberType,
@@ -27,6 +26,7 @@ type EquifaxPPSRDrawerProps = {
   collateralClass: TypeOfEquifaxEnumsCollateralClass;
   identifier?: string;
   identifierType: TypeOfEquifaxEnumsSerialNumberType;
+  onChangeSearchTerm?: (value: string) => void;
 };
 
 export const EquifaxPPSRDrawer = ({
@@ -34,6 +34,7 @@ export const EquifaxPPSRDrawer = ({
   collateralClass,
   identifier,
   identifierType,
+  onChangeSearchTerm,
 }: EquifaxPPSRDrawerProps) => {
   const [tab, setTab] = useState<string>(EquifaxTabs.AvailableReports);
   const [, close, isOpen] = useModal(Modal.EquifaxPPSRDrawer);
@@ -46,18 +47,14 @@ export const EquifaxPPSRDrawer = ({
   const methods = useForm<EquifaxPPSRSearchSchemaType>({
     resolver: zodResolver(EquifaxPPSRSearchSchema),
     defaultValues: {
-      searchMethod: EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: EquifaxEnumsCollateralClass.MotorVehicle,
       numberType: EquifaxEnumsSerialNumberType.Vin,
-      validateVIN: false,
     },
     mode: 'onBlur',
     values: {
-      searchMethod: EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: collateralClass,
       numberType: identifierType,
       searchTerm: identifier ?? '',
-      validateVIN: false,
     },
   });
 
@@ -65,19 +62,13 @@ export const EquifaxPPSRDrawer = ({
 
   const handleRunReport = useCallback(
     (values: EquifaxPPSRSearchSchemaType) => {
-      const { searchMethod } = values;
-
       createApplicationPpsrReport(
-        searchMethod === EquifaxEnumsSearchMethod.SerialNumber
-          ? {
-              application,
-              ...values,
-            }
-          : {
-              application,
-              searchMethod: searchMethod,
-              searchTerm: values.searchTerm,
-            },
+        {
+          application,
+          collateralClass: values.collateralClass,
+          numberType: values.numberType,
+          searchTerm: values.searchTerm,
+        },
         {
           onSuccess: (response: App.Equifax.Data.Responses.PpsrEquifaxReportData) => {
             setReportId(response.id);
@@ -149,6 +140,7 @@ export const EquifaxPPSRDrawer = ({
                 ppsrReport={ppsrReport}
                 handleReportRun={handleRunReport}
                 handleResetReportState={handleResetReportState}
+                onChangeSearchTerm={onChangeSearchTerm}
               />
             </FormProvider>
           </Stack>

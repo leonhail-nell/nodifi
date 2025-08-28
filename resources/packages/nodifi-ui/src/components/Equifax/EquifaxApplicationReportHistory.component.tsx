@@ -90,10 +90,8 @@ export const EquifaxApplicationReportHistory = ({ application, reports }: Equifa
   const methods = useForm<EquifaxPPSRSearchSchemaType>({
     resolver: zodResolver(EquifaxPPSRSearchSchema),
     defaultValues: {
-      searchMethod: EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: EquifaxEnumsCollateralClass.MotorVehicle,
       numberType: EquifaxEnumsSerialNumberType.Vin,
-      validateVIN: false,
     },
     mode: 'onBlur',
     values: values,
@@ -103,19 +101,13 @@ export const EquifaxApplicationReportHistory = ({ application, reports }: Equifa
 
   const handlePpsrRunReport = useCallback(
     (values: EquifaxPPSRSearchSchemaType) => {
-      const { searchMethod } = values;
-
       createApplicationPpsrReport(
-        searchMethod === EquifaxEnumsSearchMethod.SerialNumber
-          ? {
-              application,
-              ...values,
-            }
-          : {
-              application,
-              searchMethod: searchMethod,
-              searchTerm: values.searchTerm,
-            },
+        {
+          application,
+          collateralClass: values.collateralClass,
+          numberType: values.numberType,
+          searchTerm: values.searchTerm,
+        },
         {
           onSuccess: (response: App.Equifax.Data.Responses.PpsrEquifaxReportData) => {
             setSelectedReport({

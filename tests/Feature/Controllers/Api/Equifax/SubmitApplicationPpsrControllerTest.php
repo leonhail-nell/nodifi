@@ -50,10 +50,8 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
-                'validateVIN' => false,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
-                'searchMethod' => SearchMethod::SerialNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
             ],
         )->assertForbidden();
@@ -67,10 +65,8 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
-                'validateVIN' => false,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
-                'searchMethod' => SearchMethod::SerialNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
             ],
         )->assertForbidden();
@@ -90,18 +86,14 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
-                'validateVIN' => null,
                 'searchTerm' => null,
                 'numberType' => 'incorrect',
-                'searchMethod' => 'incorrect',
                 'collateralClass' => 'incorrect',
             ],
         )->assertUnprocessable()
             ->assertJsonValidationErrors([
-                'validateVIN',
                 'searchTerm',
                 'numberType',
-                'searchMethod',
                 'collateralClass',
             ]);
     });
@@ -125,10 +117,8 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
-                'validateVIN' => false,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
-                'searchMethod' => SearchMethod::SerialNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
             ],
         )->assertCreated()

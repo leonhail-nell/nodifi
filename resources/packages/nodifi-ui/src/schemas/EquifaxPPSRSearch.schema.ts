@@ -1,54 +1,28 @@
-import { EquifaxEnumsSearchMethod } from '@nodifi/types';
+import { t } from '@nodifi/i18n';
+import { EquifaxEnumsCollateralClass } from '@nodifi/types';
 import z from 'zod';
 
 export const EquifaxPPSRSearchSchema = z
   .object({
-    searchMethod: z.nativeEnum(EquifaxEnumsSearchMethod, { required_error: 'Search Method is required' }),
-    collateralClass: z.string(),
+    collateralClass: z.nativeEnum(EquifaxEnumsCollateralClass, { required_error: 'Collateral Class is required' }),
     numberType: z.string().optional().nullable(),
-    validateVIN: z.boolean(),
     searchTerm: z.string(),
   })
   .superRefine((data, ctx) => {
+    const serialNumberLabel = t(`serialNumberLabel.${data.collateralClass}`, { ns: 'equifax' });
+
     if (!data.searchTerm) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: `${data.searchMethod === EquifaxEnumsSearchMethod.RegistrationNumber ? 'Registration' : 'Serial'} Number is required`,
+        message: `${serialNumberLabel} is required`,
         path: ['searchTerm'],
       });
     }
 
-    if (data.searchMethod === EquifaxEnumsSearchMethod.SerialNumber) {
-      if (data.searchTerm.length < 5) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: `Registration Number must be at least 5 characters`,
-          path: ['searchTerm'],
-        });
-      }
-      if (data.numberType === 'VIN' && data.searchTerm.length !== 17) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: `Serial Number Type must be 17 characters`,
-          path: ['searchTerm'],
-        });
-      }
-      if (!data.numberType) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: `Serial Number Type is required`,
-          path: ['numberType'],
-        });
-      }
-    }
-
-    if (
-      data.searchMethod === EquifaxEnumsSearchMethod.RegistrationNumber &&
-      (data.searchTerm.length < 15 || data.searchTerm.length > 20)
-    ) {
+    if (data.searchTerm.length < 5) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: `Registration Number must be 15 to 20 characters`,
+        message: `${serialNumberLabel} must be at least 5 characters`,
         path: ['searchTerm'],
       });
     }

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
+import { EquifaxEnumsCollateralClass, EquifaxEnumsSerialNumberType } from '@nodifi/types';
 import {
   EquifaxPPSRSearch,
   EquifaxPPSRSearchSchema,
@@ -30,18 +30,14 @@ const EquifaxNewPPSRReport = () => {
   const methods = useForm<EquifaxPPSRSearchSchemaType>({
     resolver: zodResolver(EquifaxPPSRSearchSchema),
     defaultValues: {
-      searchMethod: EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: EquifaxEnumsCollateralClass.MotorVehicle,
       numberType: EquifaxEnumsSerialNumberType.Vin,
-      validateVIN: false,
       searchTerm: '',
     },
     mode: 'onSubmit',
     values: {
-      searchMethod: reportData?.formRequest.searchMethod ?? EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: reportData?.formRequest.collateralClass ?? EquifaxEnumsCollateralClass.MotorVehicle,
       numberType: reportData?.formRequest.numberType ?? EquifaxEnumsSerialNumberType.Vin,
-      validateVIN: !!reportData?.formRequest.validateVIN,
       searchTerm: reportData?.formRequest.searchTerm ?? '',
     },
   });
@@ -52,12 +48,11 @@ const EquifaxNewPPSRReport = () => {
     handleSubmit(
       (values) =>
         equifaxPPSRSearch(
-          values.searchMethod === EquifaxEnumsSearchMethod.SerialNumber
-            ? { ...values }
-            : {
-                searchMethod: values.searchMethod,
-                searchTerm: values.searchTerm,
-              },
+          {
+            collateralClass: values.collateralClass,
+            numberType: values.numberType,
+            searchTerm: values.searchTerm,
+          },
           {
             onSuccess: (response) => {
               navigate(`../ppsr/${response?.id}`);

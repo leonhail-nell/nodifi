@@ -37,7 +37,6 @@ describe(CreateEquifaxReport::class, function () {
                 serialNumberType: SerialNumberType::MotorVehicleManufacturersNumber,
                 searchMethod: SearchMethod::SerialNumber,
                 collateralClass: CollateralClass::MotorVehicle,
-                validateVin: false,
             ),
             name: 'Motor Vehicle',
             description: 'Test description',
@@ -54,7 +53,6 @@ describe(CreateEquifaxReport::class, function () {
             ->description->toBe('Test description')
             ->status->toBe(Status::Pending)
             ->form_request->toBe([
-                'validateVIN' => false,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => 'MotorVehicleManufacturersNumber',
                 'searchMethod' => 'Serial Number',
@@ -74,7 +72,6 @@ describe(CreateEquifaxReport::class, function () {
                 searchTerm: 'test-serial-number',
                 serialNumberType: null,
                 collateralClass: null,
-                validateVin: false,
                 searchMethod: SearchMethod::RegistrationNumber,
             ),
             description: 'Test description',

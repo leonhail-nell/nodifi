@@ -126,17 +126,12 @@ final class SubmitPpsr implements ShouldQueue
     private function createPpsrRequest(EquifaxReport $report): PpsrSoapRequest
     {
         throw_unless(
-            filled($search = SearchMethod::tryFromNull($report->form_request['searchMethod'] ?? null)) && filled($user = $report->user),
+            filled(SearchMethod::tryFromNull($report->form_request['searchMethod'] ?? null)) && filled($user = $report->user),
             new InvalidArgumentException('Invalid request type')
         );
 
-        $requestBody = match ($search) {
-            SearchMethod::RegistrationNumber => RegistrationNumberBodyData::fromEquifaxReport($report),
-            SearchMethod::SerialNumber => SerialNumberBodyData::fromEquifaxReport($report),
-        };
-
         return new PpsrSoapRequest(
-            requestBody: $requestBody,
+            requestBody: SerialNumberBodyData::fromEquifaxReport($report),
             clientReference: $report->id,
             user: $user,
         );

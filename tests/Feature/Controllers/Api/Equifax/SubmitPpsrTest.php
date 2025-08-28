@@ -99,7 +99,6 @@ it('stores pdf and updates ppsr detail resource', function () {
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
                 'searchMethod' => SearchMethod::SerialNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
-                'validateVIN' => false,
             ],
         ]);
 
@@ -152,16 +151,13 @@ it('requires fields if search method is serial number', function () {
         uri: route('api.v2.equifax-reports.ppsr'),
         data: (new FakePpsrRequest([
             'searchTerm' => 'test-serial-number',
-            'searchMethod' => SearchMethod::SerialNumber->value,
             'numberType' => '',
             'collateralClass' => '',
-            'validateVIN' => '',
         ]))->all(),
         headers: $this->authenticateAs($this->user)
     )->assertUnprocessable();
 
     expect(array_keys($response->json('errors')))->toMatchArray([
-        'validateVIN',
         'numberType',
         'collateralClass',
     ]);
@@ -183,7 +179,6 @@ it('handles multiple registration numbers', function () {
                 'searchMethod' => SearchMethod::SerialNumber->value,
                 'numberType' => SerialNumberType::Vin->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
-                'validateVIN' => true,
             ],
         ]);
 
@@ -214,7 +209,6 @@ it('it handles single registration number', function () {
                 'searchMethod' => SearchMethod::SerialNumber->value,
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
-                'validateVIN' => false,
             ],
         ]);
 

@@ -4,10 +4,8 @@ import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface CreateApplicationPpsrReportRequest {
   application?: string;
-  searchMethod: string;
   collateralClass?: string;
   numberType?: string | null;
-  validateVIN?: boolean;
   searchTerm: string;
 }
 

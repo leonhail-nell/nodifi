@@ -1,6 +1,7 @@
-import { Autocomplete, Button, Checkbox, Divider, FormControlLabel, Stack, TextField } from '@mui/material';
-import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
-import { useCallback } from 'react';
+import { Autocomplete, Button, Stack, TextField } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { EquifaxEnumsCollateralClass, EquifaxEnumsSerialNumberType } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import {
   EquifaxCollateralClassAircraftOptions,
@@ -9,7 +10,6 @@ import {
   EquifaxCollateralClassWatercraftOptions,
   EquifaxEnumsCollateralClassOptions,
   EquifaxEnumsSerialNumberTypeOptions,
-  EquifaxPPSRSearchMethodOptions,
 } from '../../constants';
 import { EquifaxPPSRSearchSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -17,9 +17,10 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 interface EquifaxPPSRSearchProps {
   onClick?: (formValues: EquifaxPPSRSearchSchemaType) => void;
+  onChangeSearchTerm?: (value: string) => void;
 }
 
-export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
+export const EquifaxPPSRSearch = ({ onClick, onChangeSearchTerm }: EquifaxPPSRSearchProps) => {
   const {
     formState: { errors },
     control,
@@ -29,12 +30,17 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
     watch,
   } = useFormContext<EquifaxPPSRSearchSchemaType>();
 
-  const searchMethod = watch('searchMethod');
   const collateralClass = watch('collateralClass');
-  const validateVIN = watch('validateVIN');
 
-  const getSerialNumberTypeOptions = useCallback((value: string) => {
-    switch (value) {
+  const hideSerialNumberType = useMemo(
+    () =>
+      collateralClass === EquifaxEnumsCollateralClass.MotorVehicle ||
+      collateralClass === EquifaxEnumsCollateralClass.Watercraft,
+    [collateralClass]
+  );
+
+  const serialNumberTypeOptions = useMemo(() => {
+    switch (collateralClass) {
       case EquifaxEnumsCollateralClass.MotorVehicle:
         return EquifaxCollateralClassMotorVehicleOptions;
       case EquifaxEnumsCollateralClass.Watercraft:
@@ -58,12 +64,7 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
       default:
         return EquifaxEnumsSerialNumberTypeOptions;
     }
-  }, []);
-
-  const getSerialNumberTypeDefault = useCallback(
-    (value: string) => getSerialNumberTypeOptions(value)[0],
-    [getSerialNumberTypeOptions]
-  );
+  }, [collateralClass]);
 
   const handleRunReport = useCallback(() => {
     handleSubmit(
@@ -76,40 +77,25 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
     )();
   }, [handleSubmit, onClick]);
 
+  const handleChangeCollateralClass = useCallback(
+    (value: string) => {
+      if (value === EquifaxEnumsCollateralClass.MotorVehicle) {
+        return setValue('numberType', EquifaxEnumsSerialNumberType.Vin);
+      }
+
+      if (value === EquifaxEnumsCollateralClass.Watercraft) {
+        return setValue('numberType', EquifaxEnumsSerialNumberType.Hin);
+      }
+
+      return setValue('numberType', serialNumberTypeOptions.at(0)?.value);
+    },
+    [setValue, serialNumberTypeOptions]
+  );
+
   return (
     <Stack spacing={2}>
-      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 3 }}>
-        <FieldWrapper
-          fieldId="searchMethod"
-          label="Search Method"
-          error={!!errors?.searchMethod}
-          errorMessage={errors?.searchMethod?.message}
-          renderField={(error) => (
-            <Controller
-              control={control}
-              name="searchMethod"
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={'searchMethod'}
-                  onChange={(_, data) => onChange(data?.value)}
-                  disableClearable
-                  value={EquifaxPPSRSearchMethodOptions.find((o) => o.value === value)}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={EquifaxPPSRSearchMethodOptions}
-                  renderInput={(params) => (
-                    <TextField {...params} error={error} {...field} placeholder="Select" inputRef={ref} />
-                  )}
-                />
-              )}
-            />
-          )}
-        />
-      </LayoutGrid>
-
-      <Divider />
-
-      {searchMethod === EquifaxEnumsSearchMethod.SerialNumber && (
-        <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 3 }} alignItems={'flex-end'}>
+      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 3 }} alignItems={'flex-end'}>
+        {!onClick && (
           <FieldWrapper
             fieldId="collateralClass"
             label="Collateral Class"
@@ -124,11 +110,8 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
                     id={'collateralClass'}
                     onChange={(_, data) => {
                       onChange(data?.value);
-                      setValue('numberType', getSerialNumberTypeDefault(value)?.value, {
-                        shouldValidate: true,
-                      });
+                      handleChangeCollateralClass(data?.value);
                     }}
-                    disabled={!!onClick}
                     disableClearable
                     value={EquifaxEnumsCollateralClassOptions.find((o) => o.value === value)}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -141,7 +124,9 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
               />
             )}
           />
+        )}
 
+        {!hideSerialNumberType && (
           <FieldWrapper
             fieldId="numberType"
             label="Serial Number Type"
@@ -156,12 +141,9 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
                     id={'numberType'}
                     onChange={(_, data) => onChange(data?.value)}
                     disableClearable
-                    value={
-                      getSerialNumberTypeOptions(collateralClass).find((o) => o.value === value) ??
-                      getSerialNumberTypeDefault(collateralClass)
-                    }
+                    value={serialNumberTypeOptions?.find((o) => o.value === value) ?? serialNumberTypeOptions.at(0)}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
-                    options={getSerialNumberTypeOptions(collateralClass)}
+                    options={serialNumberTypeOptions}
                     renderInput={(params) => (
                       <TextField {...params} error={error} {...field} placeholder="Select" inputRef={ref} />
                     )}
@@ -170,40 +152,23 @@ export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
               />
             )}
           />
-
-          {getSerialNumberTypeDefault(collateralClass)?.value === EquifaxEnumsSerialNumberType.Vin && (
-            <FieldWrapper
-              fieldId={'validateVIN'}
-              label={''}
-              fullWidth
-              error={!!errors?.validateVIN}
-              errorMessage={errors?.validateVIN?.message}
-              renderField={() => (
-                <Controller
-                  name={`validateVIN`}
-                  control={control}
-                  render={({ field: { onChange, ...field } }) => (
-                    <FormControlLabel
-                      label={'Validate VIN'}
-                      control={
-                        <Checkbox {...field} checked={validateVIN} value={true} onChange={(_e, d) => onChange(d)} />
-                      }
-                    />
-                  )}
-                />
-              )}
-            />
-          )}
-        </LayoutGrid>
-      )}
+        )}
+      </LayoutGrid>
 
       <LayoutGrid spacing={2} breakPoints={{ xs: 12 }}>
         <FieldWrapper
           fieldId={'searchTerm'}
-          label={searchMethod === EquifaxEnumsSearchMethod.SerialNumber ? 'Serial Number' : 'Registration Number'}
+          label={t(`serialNumberLabel.${collateralClass}`, { ns: 'equifax' })}
           error={!!errors?.searchTerm}
           errorMessage={errors?.searchTerm?.message}
-          renderField={(error) => <TextField {...register('searchTerm')} error={error} id={'searchTerm'} />}
+          renderField={(error) => (
+            <TextField
+              {...register('searchTerm')}
+              onChange={(event) => onChangeSearchTerm?.(event.target.value)}
+              error={error}
+              id={'searchTerm'}
+            />
+          )}
         />
       </LayoutGrid>
 

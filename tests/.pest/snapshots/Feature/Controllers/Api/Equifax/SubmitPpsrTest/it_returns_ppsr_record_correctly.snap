@@ -5,7 +5,6 @@
     "status": "Pending",
     "equifaxId": null,
     "formRequest": {
-        "validateVIN": false,
         "searchTerm": "test-serial-number",
         "numberType": "MotorVehicleManufacturersNumber",
         "searchMethod": "Serial Number",

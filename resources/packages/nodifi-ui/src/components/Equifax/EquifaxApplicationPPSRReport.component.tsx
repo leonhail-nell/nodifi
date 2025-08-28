@@ -14,12 +14,14 @@ interface EquifaxApplicationPPSRReportProps {
   ppsrReport?: App.Equifax.Data.Responses.PpsrEquifaxReportData;
   handleReportRun?: (values: EquifaxPPSRSearchSchemaType) => void;
   handleResetReportState: () => void;
+  onChangeSearchTerm?: (value: string) => void;
 }
 
 export const EquifaxApplicationPPSRReport = ({
   ppsrReport,
   handleReportRun,
   handleResetReportState,
+  onChangeSearchTerm,
 }: EquifaxApplicationPPSRReportProps) => {
   const isPending = useMemo(
     () => ppsrReport?.status === EquifaxEnumsStatus.Pending || ppsrReport?.status === EquifaxEnumsStatus.Running,
@@ -29,7 +31,7 @@ export const EquifaxApplicationPPSRReport = ({
   return (
     <Stack sx={{ containerType: 'inline-size' }} flexGrow={1}>
       <EquifaxThemeProvider>
-        {!ppsrReport && <EquifaxPPSRSearch onClick={handleReportRun} />}
+        {!ppsrReport && <EquifaxPPSRSearch onClick={handleReportRun} onChangeSearchTerm={onChangeSearchTerm} />}
         {isPending && <EquifaxReportRunning title={'Running PPSR Search.'} />}
         {ppsrReport?.status === EquifaxEnumsStatus.Failed && (
           <EquifaxReportError
@@ -51,7 +53,6 @@ export const EquifaxApplicationPPSRReport = ({
           numberType={ppsrReport.numberType}
           searchTerm={ppsrReport.searchTerm}
           collateralClass={ppsrReport.collateralClass}
-          validateVIN={ppsrReport.validateVin}
           registrations={ppsrReport.attachments}
         />
       )}

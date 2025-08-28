@@ -14,7 +14,6 @@ final readonly class SerialNumberBodyData implements Arrayable
         public string $serialNumber,
         public SerialNumberType $serialType,
         public string $reportId,
-        public bool $validateVin,
     ) {}
 
     public static function fromEquifaxReport(EquifaxReport $equifaxReport): self
@@ -23,7 +22,6 @@ final readonly class SerialNumberBodyData implements Arrayable
             serialNumber: $equifaxReport->form_request['searchTerm'] ?? '',
             serialType: SerialNumberType::from($equifaxReport->form_request['numberType'] ?? ''),
             reportId: $equifaxReport->id,
-            validateVin: (bool) ($equifaxReport->form_request['validateVIN']),
         );
     }
 
@@ -31,7 +29,7 @@ final readonly class SerialNumberBodyData implements Arrayable
     {
         return [
             'v:serialNumberSearchRequest' => [
-                'veda:validateVIN' => $this->validateVin ? 'true' : 'false',
+                'veda:validateVIN' => 'false',
                 'veda:continueUponVINValidationFailureOrServiceNotAvailable' => 'true',
                 'data:SearchBySerialNumberRequestType' => [
                     'data:CustomersRequestMessageId' => $this->reportId,

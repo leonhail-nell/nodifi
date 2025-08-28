@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import { t } from '@nodifi/i18n';
+import { handleChangeSearchTerm } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -17,7 +18,7 @@ import {
   PageTitle,
   SecuritiesEditForm,
 } from '../../../components';
-import { Modal } from '../../../constants';
+import { Modal, SecurityFormDefaults } from '../../../constants';
 import {
   useCheckPpsrAccess,
   useDeleteSecurity,
@@ -47,65 +48,12 @@ export const EditSecurity = () => {
 
   const methods = useForm<SecuritiesEditFormSchemaType>({
     resolver: zodResolver(securitiesEditFormSchema),
-    defaultValues: {
-      kindId: '',
-      parentKindId: undefined,
-      vendorDetails: {
-        vendorFound: undefined,
-        vendorType: undefined,
-        vendorBusiness: '',
-        name: '',
-        phone: '',
-        email: '',
-        vendorAddress: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: '',
-        },
-      },
-      securityDetails: {
-        condition: undefined,
-        yearOfManufacture: '',
-        make: '',
-        model: '',
-        variant: '',
-      },
-      purchasePrice: {
-        purchasePrice: '',
-        cashDeposit: '',
-        tradeInAmount: '',
-        tradeInDescription: '',
-        payoutAmount: '',
-        payoutTo: '',
-      },
-      additionalInformation: {
-        nvic: '',
-        vin: '',
-        serialNumber: '',
-        engineNumber: '',
-        hin: '',
-        registrationNumber: '',
-        registrationState: null,
-        buildDate: undefined,
-        complianceDate: undefined,
-        colour: '',
-        bodyType: null,
-        transmission: null,
-        odometer: '',
-        hours: '',
-        fuelType: null,
-      },
-    },
+    defaultValues: SecurityFormDefaults,
     ...(isSecuritySuccess && { values: securityData }),
     mode: 'onBlur',
   });
 
-  const { handleSubmit, watch } = methods;
+  const { handleSubmit, watch, setValue } = methods;
 
   const { vin, hin, serialNumber, engineNumber } = watch('additionalInformation');
 
@@ -200,6 +148,7 @@ export const EditSecurity = () => {
           collateralClass={collateralClass}
           identifier={identifier}
           identifierType={identifierType}
+          onChangeSearchTerm={(value) => handleChangeSearchTerm({ setValue, collateralClass, value })}
         />
       )}
       <EquifaxEnableIntegrationDrawer />

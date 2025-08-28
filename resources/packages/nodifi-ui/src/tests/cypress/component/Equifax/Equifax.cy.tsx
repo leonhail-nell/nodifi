@@ -168,13 +168,27 @@ describe('Equifax', () => {
 
     cy.clickByData('equifax-report-card-PPSR Search');
 
-    cy.getByName('numberType')
+    cy.getByName('collateralClass')
       .click()
       .then(() => {
-        cy.contains('Motor Vehicle Manufacturers Number').click();
+        cy.contains('Other Goods').click();
       });
+    cy.contains('Serial Number').should('exist');
 
-    cy.getByName('searchTerm').clear().type('201110200000613');
+    cy.getByName('collateralClass')
+      .click()
+      .then(() => {
+        cy.contains('Watercraft').click();
+      });
+    cy.contains('Hull Identification Number').should('exist');
+
+    cy.getByName('collateralClass')
+      .click()
+      .then(() => {
+        cy.contains('Motor Vehicle').click();
+      });
+    cy.contains('Vehicle Identification Number').should('exist');
+    cy.getByName('searchTerm').clear().type('20111020000061323');
 
     cy.clickButton('Run Report').then(() => {
       cy.contains('240610-A094E-197A9').should('exist');

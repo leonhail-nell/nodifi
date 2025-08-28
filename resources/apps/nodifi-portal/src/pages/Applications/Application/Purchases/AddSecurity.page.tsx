@@ -17,6 +17,7 @@ import {
   SecuritiesEditForm,
   SecuritiesEditFormSchemaType,
   SecuritiesTypeSelector,
+  SecurityFormDefaults,
   TypeSelectorValue,
   getKindById,
   securitiesEditFormSchema,
@@ -25,6 +26,7 @@ import {
   useEquifaxIntegration,
   useNotifications,
 } from '@nodifi/ui';
+import { handleChangeSearchTerm } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -40,60 +42,7 @@ const AddSecurity = () => {
 
   const methods = useForm<SecuritiesEditFormSchemaType>({
     resolver: zodResolver(securitiesEditFormSchema),
-    defaultValues: {
-      kindId: '',
-      parentKindId: undefined,
-      vendorDetails: {
-        vendorFound: undefined,
-        vendorType: undefined,
-        vendorBusiness: '',
-        name: '',
-        phone: '',
-        email: '',
-        vendorAddress: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: '',
-        },
-      },
-      securityDetails: {
-        condition: undefined,
-        yearOfManufacture: '',
-        make: '',
-        model: '',
-        variant: '',
-      },
-      purchasePrice: {
-        purchasePrice: '',
-        cashDeposit: '',
-        tradeInAmount: '',
-        tradeInDescription: '',
-        payoutAmount: '',
-        payoutTo: '',
-      },
-      additionalInformation: {
-        nvic: '',
-        vin: '',
-        serialNumber: '',
-        engineNumber: '',
-        hin: '',
-        registrationNumber: '',
-        registrationState: null,
-        buildDate: undefined,
-        complianceDate: undefined,
-        colour: '',
-        bodyType: null,
-        transmission: null,
-        odometer: '',
-        hours: '',
-        fuelType: null,
-      },
-    },
+    defaultValues: SecurityFormDefaults,
     mode: 'onBlur',
   });
 
@@ -203,6 +152,7 @@ const AddSecurity = () => {
           collateralClass={collateralClass}
           identifier={identifier}
           identifierType={identifierType}
+          onChangeSearchTerm={(value) => handleChangeSearchTerm({ setValue, collateralClass, value })}
         />
       )}
       <EquifaxEnableIntegrationDrawer />
