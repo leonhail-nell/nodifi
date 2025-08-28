@@ -15,6 +15,9 @@ export const useSendBankStatement = () => {
       clientApi.post(`applications/${application}/enablement/bank-statements`, data),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'bank-statements'] });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'client-portal', 'configuration'],
+      });
     },
   });
 };

@@ -25,6 +25,7 @@ export * from './ChangeApplicationOwner.schema';
 export * from './ChangeApplicationStatus.schema';
 export * from './ChangeApplicationType.schema';
 export * from './CitizenshipInformation.schema';
+export * from './ClientPortalConfiguration.schema';
 export * from './CommercialEntityForm.schema';
 export * from './ConfigurePrintApplicationForBusiness.schema';
 export * from './ConfirmTwoFactorAuth.schema';

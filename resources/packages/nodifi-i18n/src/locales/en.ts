@@ -1,4 +1,5 @@
 import {
+  BankStatementsEnumsRequestType,
   DocumentCollectionEnumsDocumentType,
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
@@ -485,6 +486,12 @@ export default {
         [EnumsApplicationsListStatus.Committed]: "Committed",
         [EnumsApplicationsListStatus.ClosedLost]: "Closed",
         [EnumsApplicationsListStatus.ClosedWon]: "Closed",
+      },
+    },
+    bankStatements: {
+      entityType: {
+        [BankStatementsEnumsRequestType.Individual]: "Individuals",
+        [BankStatementsEnumsRequestType.BusinessEntity]: "Entities",
       },
     },
   },

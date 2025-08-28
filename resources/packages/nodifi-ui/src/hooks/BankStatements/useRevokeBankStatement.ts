@@ -16,6 +16,9 @@ export const useRevokeBankStatement = () => {
       clientApi.post(`applications/${application}/enablement/bank-statements/${bankStatement}/revoke`),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'bank-statements'] });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'client-portal', 'configuration'],
+      });
     },
   });
 };

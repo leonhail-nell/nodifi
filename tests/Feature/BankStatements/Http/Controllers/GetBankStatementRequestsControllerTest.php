@@ -153,6 +153,7 @@ describe(GetBankStatementRequestsController::class, function () {
                             ->has('0', fn (AssertableJson $json) => $json
                                 ->has('id')
                                 ->where('name', 'Business One')
+                                ->where('type', RequestType::BusinessEntity->value)
                             ))
                     )->has('existingRequests.1', fn (AssertableJson $json) => $json
                     ->has('id')
@@ -168,10 +169,12 @@ describe(GetBankStatementRequestsController::class, function () {
                         ->has('0', fn (AssertableJson $json) => $json
                             ->has('id')
                             ->where('name', 'Director One')
+                            ->where('type', RequestType::Individual->value)
                         )
                         ->has('1', fn (AssertableJson $json) => $json
                             ->has('id')
                             ->where('name', 'Director Two')
+                            ->where('type', RequestType::Individual->value)
                         ))
                     )
                 )
@@ -203,10 +206,12 @@ describe(GetBankStatementRequestsController::class, function () {
                             ->has('0', fn (AssertableJson $json) => $json
                                 ->has('id')
                                 ->where('name', 'Director Two')
+                                ->where('type', RequestType::Individual->value)
                             )
                             ->has('1', fn (AssertableJson $json) => $json
                                 ->has('id')
                                 ->where('name', 'Director Three')
+                                ->where('type', RequestType::Individual->value)
                             ))
                     )
                 )

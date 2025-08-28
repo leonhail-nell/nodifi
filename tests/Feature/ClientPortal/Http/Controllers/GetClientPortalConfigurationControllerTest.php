@@ -2,11 +2,15 @@
 
 declare(strict_types=1);
 
+use App\BankStatements\Enums\RequestType;
+use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Data\Responses\ClientPortalConfigurationData;
 use App\ClientPortal\Http\Controllers\GetClientPortalConfigurationController;
 use App\Features\ClientPortal;
 use App\Models\Application\Application;
+use App\Models\Application\BankStatementRequest;
 use App\User;
+use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
@@ -144,6 +148,56 @@ describe(GetClientPortalConfigurationController::class, function () {
 
         expect($firstResponse->json('factFindEnabled'))->toBeFalse();
         expect($secondResponse->json('factFindEnabled'))->toBeTrue();
+    });
+
+    it('returns the selectable subjects for a new bank statement request', function () {
+        Feature::define(ClientPortal::class, true);
+        Passport::actingAs($this->actor);
+
+        getJson(route('api.v2.applications.enablement.client-portal.configuration', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]))->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('entities'))
+                    ->toHaveCount(2)
+                    ->{0}->type->toBe(RequestType::Individual->value)
+                    ->{1}->type->toBe(RequestType::Individual->value);
+            });
+    });
+
+    it('returns any pending or complete existing bank statement requests if they exist on the person', function () {
+        Feature::define(ClientPortal::class, true);
+        Passport::actingAs($this->actor);
+
+        BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
+            ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
+            ->withIndividualSubjects(collect([$this->person]));
+
+        BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
+            ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
+            ->withIndividualSubjects(collect([$this->person]))
+            ->revoke();
+
+        BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
+            ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
+            ->withIndividualSubjects(collect([$this->person]))
+            ->revoke();
+
+        BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
+            ->forPeriod(StatementPeriod::NinetyDays)
+            ->withIndividualSubjects(collect([$this->person]));
+
+        getJson(route('api.v2.applications.enablement.client-portal.configuration', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]))->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('existingRequests'))
+                    ->toHaveCount(2)
+                    ->{0}->statementPeriod->toBe(StatementPeriod::OneHundredAndEightyDays->value)
+                    ->{1}->statementPeriod->toBe(StatementPeriod::NinetyDays->value);
+            });
     });
 
     it('prevents access to person from different application', function () {

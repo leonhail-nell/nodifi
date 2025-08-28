@@ -1,3 +1,4 @@
+import { BankStatementRequestForm } from '@/components/ClientPortalConfiguration/BankStatementRequestForm.component';
 import { paths } from '@/routes/paths';
 import Delete from '@mui/icons-material/Delete';
 import Link from '@mui/icons-material/Link';
@@ -19,6 +20,7 @@ import {
 import {
   CheckButton,
   CheckButtonField,
+  ClientPortalConfigurationSchemaType,
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
@@ -48,14 +50,15 @@ const ClientPortalConfiguration = () => {
   const { addNotification } = useNotifications();
   const { data: configurationData } = useClientPortalConfiguration(application, recipient?.id);
 
-  const { control, handleSubmit } = useForm<{
-    factFindEnabled: string[];
-  }>({
+  const { control, handleSubmit, reset } = useForm<ClientPortalConfigurationSchemaType>({
+    mode: 'onBlur',
     defaultValues: {
       factFindEnabled: [],
+      bankStatementRequests: [],
     },
     values: {
       factFindEnabled: configurationData?.factFindEnabled ? ['enabled'] : [],
+      bankStatementRequests: configurationData?.existingRequests ?? [],
     },
   });
 
@@ -124,8 +127,8 @@ const ClientPortalConfiguration = () => {
     );
   }, [addNotification, application, navigate, recipient, revokeAccess]);
 
-  if (!application || !recipient) {
-    console.error('Application and recipient are required.');
+  if (!application) {
+    console.error('Application is required.');
 
     return;
   }
@@ -133,12 +136,15 @@ const ClientPortalConfiguration = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'..'} label={'Application Summary'} />
+        <NavigationBack
+          to={paths.applications.application.loanDetails.href(application)}
+          label={'Application Summary'}
+        />
 
         <PageTitle title={'Configure Client Portal Access'} />
       </PageHeader>
 
-      <PageContent spacing={2}>
+      <PageContent spacing={4}>
         <FieldWrapper
           fieldId={'recipient'}
           label={'Send To'}
@@ -149,6 +155,7 @@ const ClientPortalConfiguration = () => {
               getOptionLabel={(option) => `${option.name} - ${option.email}`}
               onChange={(_, data) => {
                 setRecipient(data || null);
+                reset();
               }}
               value={recipient ?? null}
               options={peopleData ?? []}
@@ -190,23 +197,11 @@ const ClientPortalConfiguration = () => {
 
         <Divider />
 
-        <LayoutGrid breakPoints={{ xs: 3 }} columnSpacing={2} sx={{ width: '100%' }}>
-          <Stack spacing={2}>
-            <Typography variant={'h3'}>Bank Statements</Typography>
-
-            <Typography color={'textSecondary'}>
-              Setup multiple bank statement collection requests for an application
-            </Typography>
-
-            <Typography color={'textSecondary'}>
-              Each request can contain up to 2 individuals or a single business entity.
-            </Typography>
-          </Stack>
-
-          <LayoutGridItem breakPoints={{ xs: 9 }}>
-            <></>
-          </LayoutGridItem>
-        </LayoutGrid>
+        <BankStatementRequestForm
+          control={control}
+          entities={configurationData?.entities ?? []}
+          recipient={recipient}
+        />
       </PageContent>
 
       <PageActions

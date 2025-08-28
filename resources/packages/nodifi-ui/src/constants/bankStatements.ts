@@ -1,3 +1,6 @@
+import { BankStatementsEnumsStatementPeriod, TypeOfBankStatementsEnumsStatementPeriod } from '@nodifi/types';
+import { BankStatementRequestRowSchemaType } from '../schemas';
+
 /**
  * @remarks
  * The maximum number of individuals that can be selected in the Bank Statement drawer.
@@ -13,3 +16,15 @@ export const BankStatementToggleOptions = {
 export const BankStatementLogos = {
   illion: `${import.meta.env.VITE_S3_URL}/img/illion.png`,
 } as const;
+
+export const BankStatementPeriodOptions: { label: string; value: TypeOfBankStatementsEnumsStatementPeriod }[] = [
+  { label: '90 Days', value: BankStatementsEnumsStatementPeriod.NinetyDays },
+  { label: '180 Days', value: BankStatementsEnumsStatementPeriod.OneHundredAndEightyDays },
+  { label: '365 Days', value: BankStatementsEnumsStatementPeriod.ThreeHundredAndSixtyFiveDays },
+] as const;
+
+export const defaultBankStatementRowRequest: BankStatementRequestRowSchemaType = {
+  id: '',
+  statementPeriod: BankStatementsEnumsStatementPeriod.NinetyDays,
+  subjects: [],
+};
