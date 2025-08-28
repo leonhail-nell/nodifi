@@ -21,7 +21,7 @@ num_tenants=`echo "$(php artisan tenant:list | wc -l)-1" | bc`
 if [ "$num_tenants" -lt 1 ]; then
     echo "# Adding initial tenant #"
 
-    php artisan tinker --execute='$tenant = Tenant::create(['\''id'\'' => '\'d5a6d348-747c-4c65-83ea-fcda1b724486\'', '\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_INTRODUCER_PORTAL_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_CUSTOMER_PORTAL_DOMAIN}\'']);'
+    php -d memory_limit=-1 artisan tinker --execute='$tenant = Tenant::create(['\''id'\'' => '\'d5a6d348-747c-4c65-83ea-fcda1b724486\'', '\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_INTRODUCER_PORTAL_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_CUSTOMER_PORTAL_DOMAIN}\'']);'
 
     echo "# Migrate and Seed Tenant #"
 
