@@ -6,6 +6,7 @@ use App\Auth\NodifiUserProvider;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
 use App\Nodifi\NodifiData;
+use App\Nodifi\Support\Specifications\Services\Specification;
 use Auth;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
@@ -47,6 +48,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ExceptionHandler::class, Handler::class);
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
+
+        $this->app->singleton(Specification::class, fn () => new Specification());
 
         if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(ParallelTestingProvider::class);
