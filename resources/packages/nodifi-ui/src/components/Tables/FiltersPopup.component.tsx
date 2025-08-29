@@ -1,4 +1,4 @@
-import { FilterList } from '@mui/icons-material';
+import FilterList from '@mui/icons-material/FilterList';
 import { Button, Popover, Stack, Typography } from '@mui/material';
 import { MouseEvent, ReactElement, ReactNode, useCallback, useMemo, useRef, useState } from 'react';
 import { FiltersType } from '../../utils/buildPathWithFilterParameters';

@@ -2,11 +2,13 @@ import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Collapse, IconButton, TableBody, TableCell, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
-import { DocumentCollectionUploadFormSchema, LayoutGrid, UploadDocument } from '@nodifi/ui';
 import { useMemo, useState } from 'react';
 import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
+import { DocumentCollectionUploadFormSchema } from '../../schemas';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { Motion } from '../common/Motion';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
+import { UploadDocument } from './UploadDocument.component';
 
 interface DocumentCollectionUploadTableRowProps {
   subject: App.DocumentCollection.Data.Responses.SubjectData;

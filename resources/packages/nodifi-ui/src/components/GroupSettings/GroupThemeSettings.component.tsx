@@ -7,22 +7,18 @@ import {
   EnumsBrandLogoPreference,
   TypeOfAccountSettingsGroupEnumBrandImageType,
 } from '@nodifi/types';
-import {
-  ColorInputField,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  LogoUploadField,
-  SidebarPreview,
-  StyledCard,
-  useDeleteGroupLogo,
-  useGroupTheme,
-  useNotifications,
-  useUpdateGroupTheme,
-} from '@nodifi/ui';
 import { groupSettingsThemeSchema, GroupSettingsThemeSchemaType } from '@nodifi/ui/src/schemas';
 import { useCallback, useMemo } from 'react';
 import { Controller, FieldPath, useForm, useFormState, useWatch } from 'react-hook-form';
+import { useDeleteGroupLogo, useGroupTheme, useUpdateGroupTheme } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { StyledCard } from '../Cards/StyledCard.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { ColorInputField } from '../Forms/ColorInputField/ColorInputField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { LogoUploadField } from './LogoUploadField.component';
+import { SidebarPreview } from './SidebarPreview.component';
 
 type GroupThemeSettingsProps = {
   hideLoginHeroImage?: boolean;
@@ -32,7 +28,7 @@ export const GroupThemeSettings = ({ hideLoginHeroImage }: GroupThemeSettingsPro
   const { data: theme } = useGroupTheme();
   const { addNotification } = useNotifications();
   const { mutate: deleteGroupLogo } = useDeleteGroupLogo();
-  const { mutate: updateGroupTheme, isLoading } = useUpdateGroupTheme();
+  const { mutate: updateGroupTheme, isPending } = useUpdateGroupTheme();
   const methods = useForm<GroupSettingsThemeSchemaType>({
     defaultValues: {
       lightLogo: null,
@@ -482,7 +478,7 @@ export const GroupThemeSettings = ({ hideLoginHeroImage }: GroupThemeSettingsPro
           )}
 
           <Stack direction={'row-reverse'}>
-            <Button onClick={handleSubmitForm} variant={'contained'} loading={isLoading}>
+            <Button onClick={handleSubmitForm} variant={'contained'} loading={isPending}>
               Save Branding
             </Button>
           </Stack>

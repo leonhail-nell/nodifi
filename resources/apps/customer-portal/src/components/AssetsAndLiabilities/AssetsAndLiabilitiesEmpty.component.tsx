@@ -1,5 +1,5 @@
 import { paths } from '@/routes/paths';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 

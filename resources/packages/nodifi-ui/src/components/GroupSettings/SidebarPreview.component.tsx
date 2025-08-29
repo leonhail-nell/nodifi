@@ -1,5 +1,5 @@
-import { Star } from '@mui/icons-material';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import Star from '@mui/icons-material/Star';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 
 type SidebarPreviewProps = {

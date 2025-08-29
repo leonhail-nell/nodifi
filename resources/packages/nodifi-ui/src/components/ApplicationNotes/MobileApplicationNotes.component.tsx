@@ -1,4 +1,4 @@
-import { MessageOutlined } from '@mui/icons-material';
+import MessageOutlined from '@mui/icons-material/MessageOutlined';
 import { Box, Button, Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Modal } from '../../constants';

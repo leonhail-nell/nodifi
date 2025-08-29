@@ -1,6 +1,5 @@
 import { Typography } from '@mui/material';
-import { PageTitleMeta } from '@nodifi/ui';
-import { BankStatementsContent, PageContainer, PageContent, PageHeader } from '../../components';
+import { BankStatementsContent, PageContainer, PageContent, PageHeader, PageTitleMeta } from '../../components';
 
 interface BankStatementsProps {
   multibankIframeUrl: string;

@@ -4,6 +4,7 @@ import prettier from "eslint-plugin-prettier";
 import reactHooks from "eslint-plugin-react-hooks";
 import unusedImports from "eslint-plugin-unused-imports";
 import globals from "globals";
+import { nodifiLintPlugin } from './plugins/nodifiEslint.js';
 
 const config = [
   {
@@ -35,6 +36,7 @@ const config = [
       prettier: prettier,
       "@typescript-eslint": typescript,
       "unused-imports": unusedImports,
+      "nodifi-eslint": nodifiLintPlugin,
     },
   },
   {
@@ -52,6 +54,8 @@ const config = [
           argsIgnorePattern: "^_",
         },
       ],
+      "nodifi-eslint/no-self-import": "error",
+      "nodifi-eslint/no-mui-icons-barrel-import": "error",
       ...typescript.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
     },

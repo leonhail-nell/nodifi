@@ -1,7 +1,7 @@
 import { Box, ButtonProps, Stack } from '@mui/material';
-import { NavigationBack } from '@nodifi/ui';
 import { ReactNode } from 'react';
 import { Logo } from '../common/Logo.component';
+import { NavigationBack } from '../common/Navigation/NavigationBack.component';
 
 interface ClientExperiencePageLayoutProps {
   brandLogo?: string;

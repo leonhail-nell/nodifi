@@ -1,5 +1,7 @@
 import { Stack, Table, TableContainer, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { useMemo } from 'react';
+import { Control, UseFormSetValue } from 'react-hook-form';
 import {
   DocumentCollectionEntityIdentificationOptions,
   DocumentCollectionEntityIncomeOptions,
@@ -8,12 +10,10 @@ import {
   DocumentCollectionIndividualIncomeOptions,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
-  DocumentCollectionUploadFormSchema,
-  DocumentCollectionUploadTableRow,
   TypeOfDocumentCollectionType,
-} from '@nodifi/ui';
-import { useMemo } from 'react';
-import { Control, UseFormSetValue } from 'react-hook-form';
+} from '../../constants';
+import { DocumentCollectionUploadFormSchema } from '../../schemas';
+import { DocumentCollectionUploadTableRow } from './DocumentCollectionUploadTableRow.component';
 
 interface DocumentCollectionUploadTableProps {
   subject: App.DocumentCollection.Data.Responses.SubjectData;

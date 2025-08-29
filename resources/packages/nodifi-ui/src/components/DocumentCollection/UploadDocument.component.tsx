@@ -1,4 +1,4 @@
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Box, Divider, Stack, TextField, Typography } from '@mui/material';
 import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { ChangeEvent, DragEvent, useCallback, useId, useState } from 'react';

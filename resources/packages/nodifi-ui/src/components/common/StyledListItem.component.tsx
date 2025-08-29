@@ -1,4 +1,4 @@
-import { Edit } from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
 import { IconButton, ListItem, ListItemProps, ListItemText, Stack, Typography, TypographyProps } from '@mui/material';
 import { ReactElement } from 'react';
 

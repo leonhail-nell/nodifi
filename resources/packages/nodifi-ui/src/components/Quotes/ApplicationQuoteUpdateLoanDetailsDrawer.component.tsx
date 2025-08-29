@@ -1,4 +1,5 @@
-import { CheckCircleOutlineOutlined, ErrorOutline } from '@mui/icons-material';
+import CheckCircleOutlineOutlined from '@mui/icons-material/CheckCircleOutlineOutlined';
+import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Button, Stack, Typography } from '@mui/material';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';

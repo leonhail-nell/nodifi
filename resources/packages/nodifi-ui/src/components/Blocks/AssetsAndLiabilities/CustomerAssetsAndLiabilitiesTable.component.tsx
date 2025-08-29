@@ -1,4 +1,4 @@
-import { ExpandMoreOutlined } from '@mui/icons-material';
+import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { assetKinds, AssetsAndLiabilitiesTableSections, monthlyExpenseKinds, owingKinds } from '../../../constants';

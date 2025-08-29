@@ -7,6 +7,7 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
+import { nodifiLintPlugin } from './plugins/nodifiEslint.js';
 
 const config = [
   eslint.configs.recommended,
@@ -32,6 +33,7 @@ const config = [
       'unused-imports': unusedImports,
       react: react,
       'react-hooks': reactHooks,
+      'nodifi-eslint': nodifiLintPlugin,
     },
   },
   {
@@ -47,6 +49,8 @@ const config = [
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'error',
       'unused-imports/no-unused-imports': 'error',
+      'nodifi-eslint/no-self-import': 'error',
+      'nodifi-eslint/no-mui-icons-barrel-import': 'error',
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
     },

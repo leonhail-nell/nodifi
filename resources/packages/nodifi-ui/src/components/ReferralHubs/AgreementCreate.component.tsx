@@ -1,21 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DownloadOutlined } from '@mui/icons-material';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import {
-  AgreementDetails,
-  AgreementExecuteForm,
-  ErrorDialog,
-  PageContentActions,
-  ReferralHubFees,
-  SendForApprovalDialog,
-} from '../../components';
 import { Modal } from '../../constants';
 import { useCurrentUser, useExecuteReferralHubAgreement, useModal } from '../../hooks';
 import { ReferralHubAgreementSchemaType, referralHubAgreementSchema } from '../../schemas';
+import { ErrorDialog } from '../common/ErrorDialog.component';
+import { PageContentActions } from '../common/Page/PageContentActions.component';
+import { AgreementDetails } from './AgreementDetails.component';
+import { AgreementExecuteForm } from './AgreementExecuteForm.component';
+import { ReferralHubFees } from './ReferralHubFees.component';
+import { SendForApprovalDialog } from './SendForApprovalDialog.component';
 
 interface AgreementCreateProps {
   agreementData?: App.ReferralHubs.Data.ReferralHubAgreementMetaData;

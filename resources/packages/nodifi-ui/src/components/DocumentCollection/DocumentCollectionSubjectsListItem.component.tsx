@@ -1,6 +1,7 @@
-import { ChevronRightOutlined } from '@mui/icons-material';
+import ChevronRightOutlined from '@mui/icons-material/ChevronRightOutlined';
 import { ListItem, ListItemButton, ListItemText, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { useMemo } from 'react';
 import {
   DocumentCollectionEntityIdentificationOptions,
   DocumentCollectionEntityIncomeOptions,
@@ -9,8 +10,7 @@ import {
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
   TypeOfDocumentCollectionType,
-} from '@nodifi/ui';
-import { useMemo } from 'react';
+} from '../../constants';
 
 interface DocumentCollectionSubjectsListItemProps {
   documentType: TypeOfDocumentCollectionType;

@@ -1,15 +1,15 @@
 import { List, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { useCallback } from 'react';
 import {
   DocumentCollectionEntityIdentificationOptions,
   DocumentCollectionEntityIncomeOptions,
   DocumentCollectionIndividualIdentificationOptions,
   DocumentCollectionIndividualIncomeOptions,
-  DocumentCollectionSubjectsListItem,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
-} from '@nodifi/ui';
-import { useCallback } from 'react';
+} from '../../constants';
+import { DocumentCollectionSubjectsListItem } from './DocumentCollectionSubjectsListItem.component';
 
 interface DocumentCollectionSubjectsListProps {
   subjects: App.DocumentCollection.Data.Responses.SubjectData[];

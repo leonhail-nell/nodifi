@@ -3,10 +3,12 @@ import HideImageOutlined from '@mui/icons-material/HideImageOutlined';
 import Undo from '@mui/icons-material/Undo';
 import { Box, Button, Stack, SxProps, Theme } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { FieldWrapper, FileInputField, StyledCard } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { Control, Controller, FieldPath, useFormState } from 'react-hook-form';
 import { GroupSettingsThemeSchemaType } from '../../schemas';
+import { StyledCard } from '../Cards/StyledCard.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { FileInputField } from '../Forms/FileInputField/FileInputField.component';
 
 type LogoUploadFieldProps = {
   name: Extract<
