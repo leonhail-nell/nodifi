@@ -15,6 +15,11 @@ export const applications = {
 
       ...individual,
 
+      smsWidget: {
+        path: 'sms-widget',
+        href: (application: string) => `/v2/applications/${application}/sms-widget` as const,
+      },
+
       loanDetails: {
         path: 'loan-details',
         href: (application: string) => `/v2/applications/${application}/loan-details` as const,

@@ -18,7 +18,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
-export const SmsWidgetPage = () => {
+const SmsWidget = () => {
   const { application } = useParams();
   const [open, close, isOpen] = useModal(Modal.SmsTemplateDrawer);
   const [rowsPerPage, setRowsPerPage] = useState(50);
@@ -26,7 +26,7 @@ export const SmsWidgetPage = () => {
   const { addNotification } = useNotifications();
   const { data: sms, hasNextPage } = usePaginatedSmsList(application, rowsPerPage, 1, { useErrorBoundary: true });
   const { data: recipients } = useGetAvailableRecipients(application);
-  const { mutate: sendSms, isLoading: isSendSmsLoading } = useSendSms(rowsPerPage, application);
+  const { mutate: sendSms, isPending: isSendSmsLoading } = useSendSms(rowsPerPage, application);
 
   const methods = useForm<CreateSmsSchemaType>({
     resolver: zodResolver(createSmsSchema),
@@ -131,3 +131,5 @@ export const SmsWidgetPage = () => {
     </FormProvider>
   );
 };
+
+export default SmsWidget;

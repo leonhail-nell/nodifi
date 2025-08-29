@@ -222,7 +222,7 @@ export const applicationsRoutes = (): RouteObject[] => [
         ],
       },
       {
-        path: 'sms-widget',
+        path: paths.applications.application.smsWidget.path,
         lazy: async () => await import('@/pages/Applications/Application/SmsWidget.page').then(convertModule()),
       },
     ],

@@ -43,4 +43,11 @@ export const nodifiCRMRedirectRoutes = () => [
     loader: ({ request }: LoaderFunctionArgs) =>
       redirect(`${paths.tools.equifax.href()}${getSearchParamsFromRequest(request)}`),
   },
+  {
+    path: '/applications/:application/sms-widget',
+    loader: ({ request, params }: LoaderFunctionArgs) =>
+      redirect(
+        `${paths.applications.application.smsWidget.href(params.application ?? '')}${getSearchParamsFromRequest(request)}`
+      ),
+  },
 ];
