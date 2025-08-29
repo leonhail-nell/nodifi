@@ -12,7 +12,6 @@ import {
   EditAssetsAndLiabilities,
   EditIncome,
   EntityStructureAddIndividualSpv,
-  EntityStructureEditDetails,
   EntityStructureRoleTreeLayout,
   EntityStructureSelectEntity,
   ReferencesBrokerAdd,
@@ -20,6 +19,9 @@ import {
   ReferencesBrokerIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
+  RoleTreeEditBusinessDetails,
+  RoleTreeEditDetailsLoader,
+  RoleTreeEditPersonDetails,
   RoleTreeIndex,
 } from '../pages';
 import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from './loaders';
@@ -62,9 +64,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               path: 'create',
-                              element: (
-                                <RoleTreeAddPerson backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />
-                              ),
+                              element: <RoleTreeAddPerson />,
                             },
                           ],
                         },
@@ -73,15 +73,26 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               path: 'create',
-                              element: (
-                                <RoleTreeAddBusiness backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />
-                              ),
+                              element: <RoleTreeAddBusiness />,
                             },
                           ],
                         },
                         {
                           path: 'details',
-                          element: <EntityStructureEditDetails nextButtonProps={{ to: '../income' }} />,
+                          children: [
+                            {
+                              index: true,
+                              element: <RoleTreeEditDetailsLoader />,
+                            },
+                            {
+                              path: 'person',
+                              element: <RoleTreeEditPersonDetails />,
+                            },
+                            {
+                              path: 'business',
+                              element: <RoleTreeEditBusinessDetails />,
+                            },
+                          ],
                         },
                         {
                           path: 'income',
@@ -95,12 +106,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                               children: [
                                 {
                                   index: true,
-                                  element: (
-                                    <CommercialAssetIncomesIndex
-                                      nextButtonProps={{ to: '../../assets-and-liabilities' }}
-                                      backButtonProps={{ to: '../../details' }}
-                                    />
-                                  ),
+                                  element: <CommercialAssetIncomesIndex />,
                                 },
                                 {
                                   path: 'create',
@@ -149,7 +155,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                               children: [
                                 {
                                   path: 'create',
-                                  element: <AddAssetsAndLiabilities isCommercial backButtonProps={{ to: '../../' }} />,
+                                  element: <AddAssetsAndLiabilities />,
                                 },
                                 {
                                   path: ':asset',
@@ -159,12 +165,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                                       children: [
                                         {
                                           path: 'edit',
-                                          element: (
-                                            <EditAssetsAndLiabilities
-                                              isCommercial
-                                              backButtonProps={{ to: '../../../../' }}
-                                            />
-                                          ),
+                                          element: <EditAssetsAndLiabilities />,
                                         },
                                       ],
                                     },
@@ -179,9 +180,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               index: true,
-                              element: (
-                                <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />
-                              ),
+                              element: <CommercialAssetExpensesIndex />,
                             },
                             {
                               path: 'edit',
@@ -208,7 +207,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                 },
                 {
                   path: 'business',
-                  element: <AddSpv backButtonProps={{ label: 'Add Entity' }} />,
+                  element: <AddSpv />,
                 },
                 {
                   path: 'individual',

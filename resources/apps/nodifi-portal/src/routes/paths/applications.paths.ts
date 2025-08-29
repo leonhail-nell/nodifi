@@ -1,3 +1,4 @@
+import { commercial } from './commercial.path';
 import { individual } from './individual.paths';
 
 export const applications = {
@@ -14,6 +15,7 @@ export const applications = {
       href: (application: string) => `/v2/applications/${application}` as const,
 
       ...individual,
+      ...commercial,
 
       smsWidget: {
         path: 'sms-widget',
@@ -36,7 +38,6 @@ export const applications = {
         path: 'documents',
         href: (application: string) => `/v2/applications/${application}/documents` as const,
       },
-
       amortisation: {
         path: 'amortisation',
         href: (application: string) => `/v2/applications/${application}/amortisation` as const,

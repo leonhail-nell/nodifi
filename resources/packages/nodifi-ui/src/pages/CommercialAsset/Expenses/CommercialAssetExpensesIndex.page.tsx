@@ -11,7 +11,7 @@ import {
   PageTitle,
   UnsavedChangesDialog,
 } from '../../../components';
-import { Modal } from '../../../constants';
+import { CommercialAssetExpensesFormDefaults, Modal } from '../../../constants';
 import {
   useAccommodationExpensesForPerson,
   useEditMonthlyLivingExpensesForPerson,
@@ -22,16 +22,7 @@ import {
 import { useNotifications } from '../../../providers';
 import { ExpensesSchemaType, expensesSchema } from '../../../schemas';
 
-type ButtonProps = {
-  label?: string;
-  to: string;
-};
-
-type ExpensesIndexProps = {
-  backButtonProps: ButtonProps;
-};
-
-export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexProps) => {
+export const CommercialAssetExpensesIndex = () => {
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
@@ -52,57 +43,7 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexP
   const navigate = useNavigate();
 
   const methods = useForm<ExpensesSchemaType>({
-    defaultValues: {
-      total: '',
-      propertyExpenses: {
-        ownerOccupiedPropertyMaintenance: '',
-        ownerOccupiedCouncilRates: '',
-        investmentPropertyMaintenance: '',
-        investmentPropertyCouncilRates: '',
-        bodyCorporateStrataLandTax: '',
-      },
-      utilitiesAndCommunications: {
-        electricity: '',
-        gas: '',
-        water: '',
-        phoneAndInternet: '',
-        payTvAndStreamingServices: '',
-      },
-      insurances: {
-        homeAndContentsInsurance: '',
-        motorVehicleInsurance: '',
-        otherVehicleInsurance: '',
-        healthInsurance: '',
-        sicknessAccidentIncomeLifeInsurance: '',
-        otherInsurance: '',
-      },
-      education: {
-        earlyChildhoodEducation: '',
-        publicSchooling: '',
-        privateSchooling: '',
-        higherEducationAndCourses: '',
-      },
-      vehicleRunningCosts: {
-        motorVehicleRegistration: '',
-        motorVehicleMaintenance: '',
-        motorVehicleFuel: '',
-        otherVehicleRegistration: '',
-        otherVehicleMaintenance: '',
-        otherVehicleFuel: '',
-      },
-      otherGeneralLiving: {
-        groceriesFoodAndAlcohol: '',
-        clothingAndPersonalCare: '',
-        medicalAndHealth: '',
-        recreationAndEntertainment: '',
-        holidaysAndTravel: '',
-        gambling: '',
-        publicTransportAndParking: '',
-        petCare: '',
-        familyMaintenance: '',
-        otherGeneralLiving: '',
-      },
-    },
+    defaultValues: CommercialAssetExpensesFormDefaults,
     mode: 'onBlur',
     resolver: zodResolver(expensesSchema),
     ...(isSuccess && { values: data }),
@@ -159,8 +100,8 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexP
           onClick: handleSave,
         }}
         tertiaryAction={{
-          text: backButtonProps.label ?? 'Back',
-          onClick: () => navigate(backButtonProps.to),
+          text: 'Back',
+          onClick: () => navigate('../assets-and-liabilities'),
         }}
       />
     </PageContainer>

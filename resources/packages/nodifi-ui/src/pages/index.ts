@@ -96,7 +96,6 @@ export { CommercialAssetIncomesIndex } from './CommercialAsset/Incomes/Commercia
 // Commercial Asset > Entity Structure
 export { EntityStructure } from './CommercialAsset/EntityStructure/EntityStructure.page';
 export { EntityStructureAddIndividualSpv } from './CommercialAsset/EntityStructure/EntityStructureAddIndividualSpv.page';
-export { EntityStructureEditDetails } from './CommercialAsset/EntityStructure/EntityStructureEditDetails.page';
 export { EntityStructureRoleTreeLayout } from './CommercialAsset/EntityStructure/EntityStructureRoleTreeLayout.page';
 export { EntityStructureSelectEntity } from './CommercialAsset/EntityStructure/EntityStructureSelectEntity.page';
 
@@ -219,11 +218,11 @@ export { ReferralHubsOwnedAgreements } from './ReferralHubs/ReferralHubsOwnedAgr
 export { ReferralHubUpdateAgreement } from './ReferralHubs/ReferralHubUpdateAgreement.page';
 
 // Role Tree
+export { RoleTreeEditDetailsLoader } from '../routes/loaders/RoleTreeEditDetails.loader';
 export { RoleTreeAddBusiness } from './RoleTree/RoleTreeAddBusiness.page';
 export { RoleTreeAddPerson } from './RoleTree/RoleTreeAddPerson.page';
 export { RoleTreeEditBusinessDetails } from './RoleTree/RoleTreeEditBusinessDetails.page';
-export { RoleTreeEditDetails } from './RoleTree/RoleTreeEditDetails.page';
-export { RoleTreeEditPersonDetailsPage } from './RoleTree/RoleTreeEditPersonDetails.page';
+export { RoleTreeEditPersonDetails } from './RoleTree/RoleTreeEditPersonDetails.page';
 
 // Simple KYC
 export { SimpleKYCPage } from './SimpleKYC/SimpleKYC.page';

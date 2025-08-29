@@ -6,7 +6,7 @@ type AddSpvParams = {
   application?: string;
 };
 
-type AddSpvRequest = AddSpvParams &
+export type AddSpvRequest = AddSpvParams &
   (
     | {
         data: {

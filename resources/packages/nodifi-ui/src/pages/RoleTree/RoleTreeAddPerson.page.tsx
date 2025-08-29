@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback } from 'react';
+import { addExistingPerson, addNewPerson } from '@nodifi/utils';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -13,55 +14,34 @@ import {
   PageHeader,
   PageTitle,
 } from '../../components';
-import { useAddPerson, useExistingPeople } from '../../hooks';
+import { RoleTreeAddPersonFormDefaults } from '../../constants';
+import { useAddPerson, useApplicationType, useExistingPeople } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { AddPersonSchemaType, addPersonSchema } from '../../schemas';
 
-type RoleTreeAddPersonProps = {
-  backButtonProps: {
-    label: string;
-    to: string;
-  };
-};
-
-export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) => {
+export const RoleTreeAddPerson = () => {
   const { application, node } = useParams();
+  const { isCommercial } = useApplicationType();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const navigate = useNavigate();
-  const addPerson = useAddPerson();
+  const { mutate: addPerson, isPending } = useAddPerson();
   const notifications = useNotifications();
   const existingPeople = useExistingPeople(application);
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
-    defaultValues: {
-      selectExisting: false,
-      role: '',
-      personId: '',
-      personalDetails: {
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        phone: '',
-        email: '',
-        address: {
-          placeId: undefined,
-          streetNumber: undefined,
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-    },
+    defaultValues: RoleTreeAddPersonFormDefaults,
   });
   const { handleSubmit } = methods;
 
+  const { to, label } = useMemo(
+    () => (isCommercial ? { to: '../../', label: 'Discovery' } : { to: '../../../', label: 'Entity Structure' }),
+    [isCommercial]
+  );
+
   const handleSuccess = useCallback(() => {
-    navigate(backButtonProps.to);
-  }, [backButtonProps.to, navigate]);
+    navigate(to);
+  }, [to, navigate]);
 
   const handleError = useCallback(() => {
     notifications.addNotification({
@@ -70,49 +50,29 @@ export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) =
     });
   }, [notifications]);
 
-  const addExistingPerson = (data: AddPersonSchemaType) => {
-    addPerson.mutate(
-      {
-        application,
-        node,
-        data: {
-          personId: data.personId,
-          partKindId: location.state?.partKind.id,
-          selectExisting: true,
-        },
-      },
-      {
-        onSuccess: handleSuccess,
-        onError: handleError,
-      }
-    );
-  };
-
-  const addNewPerson = (data: AddPersonSchemaType) => {
-    addPerson.mutate(
-      {
-        application,
-        node,
-        data: {
-          ...data,
-          selectExisting: false,
-          partKindId: location.state?.partKind.id,
-        },
-      },
-      {
-        onSuccess: handleSuccess,
-        onError: handleError,
-      }
-    );
-  };
-
   const handleAdd = async () => {
     handleSubmit(
       (data) => {
         if (data.selectExisting) {
-          addExistingPerson(data);
+          addExistingPerson({
+            addPerson,
+            data,
+            application,
+            node,
+            partKindId: location.state?.partKind.id,
+            onSuccess: () => handleSuccess(),
+            onError: () => handleError(),
+          });
         } else {
-          addNewPerson(data);
+          addNewPerson({
+            addPerson,
+            data,
+            application,
+            node,
+            partKindId: location.state?.partKind.id,
+            onSuccess: () => handleSuccess(),
+            onError: () => handleError(),
+          });
         }
       },
       (errors) => console.error('Form errors: ', errors)
@@ -128,8 +88,8 @@ export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) =
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={3}>
-        <Link to={backButtonProps.to}>
-          <NavigationBack label={backButtonProps.label} />
+        <Link to={to}>
+          <NavigationBack label={label} />
         </Link>
 
         <PageTitle title={pageTitle} />
@@ -148,12 +108,12 @@ export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) =
           text: 'Add',
           onClick: handleAdd,
           buttonProps: {
-            loading: addPerson.isLoading,
+            loading: isPending,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(backButtonProps.to),
+          onClick: () => navigate(to),
         }}
       />
     </PageContainer>

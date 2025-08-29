@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, Typography } from '@mui/material';
-import { NodifiEnumKindsPart } from '@nodifi/types';
+import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -18,19 +18,23 @@ import {
   UnsavedChangesDialog,
 } from '../../components';
 import { EquifaxBusinessReportDrawer } from '../../components/Equifax/EquifaxBusinessReportDrawer.component';
-import { Modal } from '../../constants';
-import { useBusiness, useDeleteNode, useEquifaxIntegration, useModal, useNode, useUpdateBusiness } from '../../hooks';
+import { Modal, RoleTreeEditBusinessFormDefaults } from '../../constants';
+import {
+  useApplicationType,
+  useBusiness,
+  useDeleteNode,
+  useEquifaxIntegration,
+  useModal,
+  useNode,
+  useUpdateBusiness,
+} from '../../hooks';
 import { useNotifications } from '../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
-import { ApplicationFormNavigationButtonProps } from '../../types';
 
-type RoleTreeEditBusinessDetailsProps = {
-  nextButtonProps: ApplicationFormNavigationButtonProps;
-};
-
-export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBusinessDetailsProps) => {
+export const RoleTreeEditBusinessDetails = () => {
   const navigate = useNavigate();
+  const { isCommercial } = useApplicationType();
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
@@ -48,31 +52,7 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
 
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
-    defaultValues: {
-      selectExisting: false,
-      id: '',
-      entityType: undefined,
-      trustType: null,
-      abn: '',
-      acn: '',
-      legalEntityName: '',
-      businessName: '',
-      industry: null,
-      address: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      website: '',
-      abnRegistrationDate: null,
-      gstRegistrationDate: null,
-      businessNotes: '',
-    },
+    defaultValues: RoleTreeEditBusinessFormDefaults,
     mode: 'onBlur',
     ...(isSuccess ? { values: business } : {}),
   });
@@ -81,6 +61,16 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     formState: { isValid, isDirty },
     control,
   } = methods;
+
+  const { to } = useMemo(() => {
+    if (isCommercial) {
+      if (node?.entity.kind.id === NodifiEnumKindsPerson.Individual) return { to: '../../income', label: 'Save' };
+
+      return { to: '../../financial-data' };
+    }
+
+    return { to: '../../income' };
+  }, [isCommercial, node]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 
@@ -162,7 +152,7 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate(nextButtonProps.to),
+          onClick: () => navigate(to),
         }}
         tertiaryAction={
           isGuarantor

@@ -7,7 +7,7 @@ type AddBusinessParams = {
   node?: string;
 };
 
-type AddBusinessRequest = AddBusinessParams &
+export type AddBusinessRequest = AddBusinessParams &
   (
     | {
         data: {

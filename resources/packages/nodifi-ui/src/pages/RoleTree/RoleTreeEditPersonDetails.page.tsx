@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, Typography } from '@mui/material';
-import { NodifiEnumKindsPart } from '@nodifi/types';
+import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -18,8 +18,9 @@ import {
   PageTitle,
   UnsavedChangesDialog,
 } from '../../components';
-import { IdInformationDefaultValues, Modal } from '../../constants';
+import { IdInformationDefaultValues, Modal, RoleTreeEditPersonFormDefaults } from '../../constants';
 import {
+  useApplicationType,
   useDeleteAddress,
   useDeleteNode,
   useEquifaxIntegration,
@@ -32,15 +33,12 @@ import {
 import { useNotifications } from '../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
-import { ApplicationFormNavigationButtonProps, EquifaxApplyPersonData } from '../../types';
+import { EquifaxApplyPersonData } from '../../types';
 import { generatePersonData } from '../../utils';
 
-type RoleTreeEditPersonDetailsPageProps = {
-  nextButtonProps: ApplicationFormNavigationButtonProps;
-};
-
-export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditPersonDetailsPageProps) => {
+export const RoleTreeEditPersonDetails = () => {
   const navigate = useNavigate();
+  const { isCommercial } = useApplicationType();
   const { addNotification } = useNotifications();
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
@@ -59,41 +57,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   const [setOpen, setClose, isOpen] = useModal(Modal.GuarantorDeleteDialog);
 
   const methods = useForm<EditPersonDetailsSchemaType>({
-    defaultValues: {
-      personalDetails: {
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        dateOfBirth: undefined,
-        phone: '',
-        otherPhone: '',
-        email: '',
-        gender: undefined,
-        maritalStatus: undefined,
-      },
-      dependants: {
-        numberOfDependants: '',
-        ageOfDependants: [],
-      },
-      citizenshipInformation: {
-        primaryCountryOfCitizenship: '',
-        secondaryCountryOfCitizenship: '',
-        visa: '',
-        visaExpiryDate: null,
-      },
-      idInformation: IdInformationDefaultValues,
-      creditInformation: {
-        comprehensiveCreditScore: '',
-        oneScore: '',
-        negativeDataScore: '',
-        oneToOneScore: '',
-        creditDefaults: undefined,
-        bankruptcyClaimed: undefined,
-        bankruptcyPart9: undefined,
-        bankruptcyDeclaredDate: null,
-        bankruptcyDischargedDate: null,
-      },
-    },
+    defaultValues: RoleTreeEditPersonFormDefaults,
     ...(isSuccess ? { values: person } : {}),
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
@@ -105,6 +69,16 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     trigger,
     formState: { isValid, isDirty },
   } = methods;
+
+  const { to, label } = useMemo(() => {
+    if (isCommercial) {
+      if (node?.entity.kind.id === NodifiEnumKindsPerson.Individual) return { to: '../../income', label: 'Save' };
+
+      return { to: '../../financial-data' };
+    }
+
+    return { to: '../../income' };
+  }, [isCommercial, node]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 
@@ -271,8 +245,8 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
 
       <PageActions
         primaryAction={{
-          text: nextButtonProps.label ?? 'Next',
-          onClick: () => navigate(nextButtonProps.to),
+          text: label ?? 'Next',
+          onClick: () => navigate(to),
         }}
         tertiaryAction={
           isGuarantor
@@ -304,4 +278,4 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     </PageContainer>
   );
 };
-export default RoleTreeEditPersonDetailsPage;
+export default RoleTreeEditPersonDetails;

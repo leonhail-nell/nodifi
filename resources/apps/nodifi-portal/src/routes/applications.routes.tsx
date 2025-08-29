@@ -1,7 +1,6 @@
 import {
   BrokerHubProvider,
   businessApplicationRoutes,
-  commercialLendingRoutes,
   individualApplicationRoutes,
   NavigationProvider,
 } from '@nodifi/ui';
@@ -14,6 +13,7 @@ import {
 } from '@nodifi/ui/src/routes/loaders';
 import { convertModule } from '@nodifi/utils';
 import { RouteObject } from 'react-router-dom';
+import { commercialRoutes } from './commercial.routes';
 import { paths } from './paths';
 
 export const applicationsRoutes = (): RouteObject[] => [
@@ -26,7 +26,7 @@ export const applicationsRoutes = (): RouteObject[] => [
       },
       {
         element: <NavigationProvider />,
-        children: [...commercialLendingRoutes(), ...individualApplicationRoutes(), ...businessApplicationRoutes()],
+        children: [...commercialRoutes(), ...individualApplicationRoutes(), ...businessApplicationRoutes()],
       },
       {
         lazy: async () => await import('@/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),

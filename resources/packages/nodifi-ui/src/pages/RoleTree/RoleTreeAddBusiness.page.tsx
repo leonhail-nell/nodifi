@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback } from 'react';
+import { addExistingBusiness, addNewBusiness } from '@nodifi/utils';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -12,59 +13,35 @@ import {
   PageHeader,
   PageTitle,
 } from '../../components';
-import { useAddBusiness, useExistingBusinesses } from '../../hooks';
+import { RoleTreeAddBusinessFormDefaults } from '../../constants';
+import { useAddBusiness, useApplicationType, useExistingBusinesses } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../schemas';
 
-type RoleTreeAddBusinessProps = {
-  backButtonProps: {
-    label: string;
-    to: string;
-  };
-};
-
-export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProps) => {
+export const RoleTreeAddBusiness = () => {
   const { application, node } = useParams();
+  const { isCommercial } = useApplicationType();
   const navigate = useNavigate();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
-  const addBusiness = useAddBusiness();
+  const { mutate: addBusiness, isPending } = useAddBusiness();
   const notifications = useNotifications();
   const existingBusinesses = useExistingBusinesses(application, node);
 
   const methods = useForm<CommercialEntitySchemaType>({
-    defaultValues: {
-      id: '',
-      entityType: undefined,
-      trustType: undefined,
-      abn: '',
-      acn: '',
-      legalEntityName: '',
-      businessName: '',
-      industry: null,
-      address: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      website: '',
-      abnRegistrationDate: null,
-      gstRegistrationDate: null,
-      businessNotes: '',
-      selectExisting: false,
-    },
+    defaultValues: RoleTreeAddBusinessFormDefaults,
     resolver: zodResolver(commercialEntityFormSchema),
     mode: 'onChange',
   });
   const { handleSubmit } = methods;
 
+  const { to, label } = useMemo(
+    () => (isCommercial ? { to: '../../', label: 'Discovery' } : { to: '../../../', label: 'Entity Structure' }),
+    [isCommercial]
+  );
+
   const handleSuccess = useCallback(() => {
-    navigate(backButtonProps.to);
-  }, [backButtonProps.to, navigate]);
+    navigate(to);
+  }, [to, navigate]);
 
   const handleError = useCallback(() => {
     notifications.addNotification({
@@ -73,51 +50,29 @@ export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProp
     });
   }, [notifications]);
 
-  const addExistingBusiness = async (data: CommercialEntitySchemaType) => {
-    addBusiness.mutate(
-      {
-        application,
-        node,
-        data: {
-          businessId: data.id,
-          kindId: data.entityType ?? '',
-          partKindId: location.state?.partKind.id,
-          selectExisting: true,
-        },
-      },
-      {
-        onSuccess: handleSuccess,
-        onError: handleError,
-      }
-    );
-  };
-
-  const addNewBusiness = async (data: CommercialEntitySchemaType) => {
-    addBusiness.mutate(
-      {
-        application,
-        node,
-        data: {
-          ...data,
-          selectExisting: false,
-          kindId: data.entityType ?? '',
-          partKindId: location.state?.partKind.id,
-        },
-      },
-      {
-        onSuccess: handleSuccess,
-        onError: handleError,
-      }
-    );
-  };
-
   const handleAdd = () => {
     handleSubmit(
       (data) => {
         if (data.selectExisting) {
-          addExistingBusiness(data);
+          addExistingBusiness({
+            addBusiness,
+            data,
+            application,
+            node,
+            partKindId: location.state?.partKind.id,
+            onSuccess: () => handleSuccess(),
+            onError: () => handleError(),
+          });
         } else {
-          addNewBusiness(data);
+          addNewBusiness({
+            addBusiness,
+            data,
+            application,
+            node,
+            partKindId: location.state?.partKind.id,
+            onSuccess: () => handleSuccess(),
+            onError: () => handleError(),
+          });
         }
       },
       (errors) => console.error('Form errors: ', errors)
@@ -133,8 +88,8 @@ export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProp
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={backButtonProps.to}>
-          <NavigationBack label={backButtonProps.label} />
+        <Link to={to}>
+          <NavigationBack label={label} />
         </Link>
 
         <PageTitle title={pageTitle} />
@@ -154,12 +109,12 @@ export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProp
           text: 'Add',
           onClick: handleAdd,
           buttonProps: {
-            loading: addBusiness.isLoading,
+            loading: isPending,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(backButtonProps.to),
+          onClick: () => navigate(to),
         }}
       />
     </PageContainer>

@@ -1,0 +1,112 @@
+import { IdInformationDefaultValues } from './discovery';
+
+export const RoleTreeAddBusinessFormDefaults = {
+  id: '',
+  entityType: undefined,
+  trustType: undefined,
+  abn: '',
+  acn: '',
+  legalEntityName: '',
+  businessName: '',
+  industry: null,
+  address: {
+    placeId: undefined,
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: undefined,
+  },
+  website: '',
+  abnRegistrationDate: null,
+  gstRegistrationDate: null,
+  businessNotes: '',
+  selectExisting: false,
+};
+
+export const RoleTreeAddPersonFormDefaults = {
+  selectExisting: false,
+  role: '',
+  personId: '',
+  personalDetails: {
+    firstName: '',
+    middleName: '',
+    lastName: '',
+    phone: '',
+    email: '',
+    address: {
+      placeId: undefined,
+      streetNumber: undefined,
+      streetName: '',
+      streetType: '',
+      suburb: '',
+      state: '',
+      postcode: '',
+      fullAddress: undefined,
+    },
+  },
+};
+
+export const RoleTreeEditPersonFormDefaults = {
+  personalDetails: {
+    firstName: '',
+    middleName: '',
+    lastName: '',
+    dateOfBirth: undefined,
+    phone: '',
+    otherPhone: '',
+    email: '',
+    gender: undefined,
+    maritalStatus: undefined,
+  },
+  dependants: {
+    numberOfDependants: '',
+    ageOfDependants: [],
+  },
+  citizenshipInformation: {
+    primaryCountryOfCitizenship: '',
+    secondaryCountryOfCitizenship: '',
+    visa: '',
+    visaExpiryDate: null,
+  },
+  idInformation: IdInformationDefaultValues,
+  creditInformation: {
+    comprehensiveCreditScore: '',
+    oneScore: '',
+    negativeDataScore: '',
+    oneToOneScore: '',
+    creditDefaults: undefined,
+    bankruptcyClaimed: undefined,
+    bankruptcyPart9: undefined,
+    bankruptcyDeclaredDate: null,
+    bankruptcyDischargedDate: null,
+  },
+};
+
+export const RoleTreeEditBusinessFormDefaults = {
+  selectExisting: false,
+  id: '',
+  entityType: undefined,
+  trustType: null,
+  abn: '',
+  acn: '',
+  legalEntityName: '',
+  businessName: '',
+  industry: null,
+  address: {
+    placeId: undefined,
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: undefined,
+  },
+  website: '',
+  abnRegistrationDate: null,
+  gstRegistrationDate: null,
+  businessNotes: '',
+};

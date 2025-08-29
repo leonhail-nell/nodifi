@@ -21,7 +21,7 @@ export const individual = {
     },
     income: {
       path: 'income',
-      href: (application: string) => `/v2/applications/${application}/individual/income` as const,
+      href: (application?: string) => `/v2/applications/${application}/individual/income` as const,
       person: {
         path: ':person',
         href: (application: string, person: string) =>
@@ -55,7 +55,7 @@ export const individual = {
     },
     assetsAndLiabilities: {
       path: 'assets-and-liabilities',
-      href: (application: string) => `/v2/applications/${application}/individual/assets-and-liabilities` as const,
+      href: (application?: string) => `/v2/applications/${application}/individual/assets-and-liabilities` as const,
       household: {
         path: 'household',
         href: (application: string) => `/v2/applications/${application}/individual/household` as const,
@@ -191,7 +191,7 @@ export const individual = {
             },
             assetsAndLiabilities: {
               path: 'assets-and-liabilities',
-              href: (application: string, structure: string, node: string) =>
+              href: (application?: string, structure?: string, node?: string) =>
                 `/v2/applications/${application}/individual/role-tree/${structure}/${node}/assets-and-liabilities` as const,
               entity: {
                 path: ':entity',

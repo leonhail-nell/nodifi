@@ -21,7 +21,9 @@ import {
   Profitability,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
-  RoleTreeEditDetails,
+  RoleTreeEditBusinessDetails,
+  RoleTreeEditDetailsLoader,
+  RoleTreeEditPersonDetails,
   RoleTreeIndex,
   RoleTreeLayout,
 } from '../pages';
@@ -58,7 +60,20 @@ export const discoveryRoutes = (): RouteObject[] => {
                     },
                     {
                       path: 'details',
-                      element: <RoleTreeEditDetails />,
+                      children: [
+                        {
+                          index: true,
+                          element: <RoleTreeEditDetailsLoader />,
+                        },
+                        {
+                          path: 'person',
+                          element: <RoleTreeEditPersonDetails />,
+                        },
+                        {
+                          path: 'business',
+                          element: <RoleTreeEditBusinessDetails />,
+                        },
+                      ],
                     },
                     {
                       path: 'financial-data',
@@ -66,11 +81,11 @@ export const discoveryRoutes = (): RouteObject[] => {
                     },
                     {
                       path: 'person/create',
-                      element: <RoleTreeAddPerson backButtonProps={{ to: '../../', label: 'Discovery' }} />,
+                      element: <RoleTreeAddPerson />,
                     },
                     {
                       path: 'business/create',
-                      element: <RoleTreeAddBusiness backButtonProps={{ to: '../../', label: 'Discovery' }} />,
+                      element: <RoleTreeAddBusiness />,
                     },
                     {
                       path: 'financial-analysis',
@@ -118,12 +133,7 @@ export const discoveryRoutes = (): RouteObject[] => {
                           children: [
                             {
                               index: true,
-                              element: (
-                                <CommercialAssetIncomesIndex
-                                  nextButtonProps={{ to: '../../assets-and-liabilities' }}
-                                  backButtonProps={{ to: '../../details' }}
-                                />
-                              ),
+                              element: <CommercialAssetIncomesIndex />,
                             },
                             {
                               path: 'create',
@@ -172,7 +182,7 @@ export const discoveryRoutes = (): RouteObject[] => {
                           children: [
                             {
                               path: 'create',
-                              element: <AddAssetsAndLiabilities isCommercial backButtonProps={{ to: '../../' }} />,
+                              element: <AddAssetsAndLiabilities />,
                             },
                             {
                               path: ':asset',
@@ -182,12 +192,7 @@ export const discoveryRoutes = (): RouteObject[] => {
                                   children: [
                                     {
                                       path: 'edit',
-                                      element: (
-                                        <EditAssetsAndLiabilities
-                                          isCommercial
-                                          backButtonProps={{ to: '../../../../' }}
-                                        />
-                                      ),
+                                      element: <EditAssetsAndLiabilities />,
                                     },
                                   ],
                                 },
@@ -202,9 +207,7 @@ export const discoveryRoutes = (): RouteObject[] => {
                       children: [
                         {
                           index: true,
-                          element: (
-                            <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />
-                          ),
+                          element: <CommercialAssetExpensesIndex />,
                         },
                       ],
                     },
@@ -264,13 +267,11 @@ export const discoveryRoutes = (): RouteObject[] => {
         },
         {
           path: 'spv/create',
-          element: <AddSpv backButtonProps={{ label: 'Discovery' }} />,
+          element: <AddSpv />,
         },
         {
           path: 'no-primary-entity',
-          element: (
-            <NoPrimaryEntity description={'Please add a primary entity prior to completing the discovery step.'} />
-          ),
+          element: <NoPrimaryEntity />,
         },
       ],
     },

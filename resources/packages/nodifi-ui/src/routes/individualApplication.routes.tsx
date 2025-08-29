@@ -12,7 +12,6 @@ import {
   CommercialAssetIncomesIndex,
   EditAssetsAndLiabilities,
   EditIncome,
-  EntityStructureEditDetails,
   EntityStructureSelectEntity,
   ExpensesIndex,
   ExpensesWizard,
@@ -30,6 +29,9 @@ import {
   ReferencesBrokerIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
+  RoleTreeEditBusinessDetails,
+  RoleTreeEditDetailsLoader,
+  RoleTreeEditPersonDetails,
   RoleTreeIndex,
 } from '../pages';
 import {
@@ -165,7 +167,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
               children: [
                 {
                   path: 'create',
-                  element: <AddAssetsAndLiabilities household backButtonProps={{ to: '../' }} />,
+                  element: <AddAssetsAndLiabilities />,
                 },
                 {
                   path: ':asset',
@@ -175,7 +177,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                       children: [
                         {
                           path: 'edit',
-                          element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
+                          element: <EditAssetsAndLiabilities />,
                         },
                       ],
                     },
@@ -188,7 +190,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
               children: [
                 {
                   path: 'create',
-                  element: <AddAssetsAndLiabilities backButtonProps={{ to: '../' }} />,
+                  element: <AddAssetsAndLiabilities />,
                 },
                 {
                   path: ':asset',
@@ -198,7 +200,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                       children: [
                         {
                           path: 'edit',
-                          element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
+                          element: <EditAssetsAndLiabilities />,
                         },
                       ],
                     },
@@ -275,9 +277,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               path: 'create',
-                              element: (
-                                <RoleTreeAddPerson backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />
-                              ),
+                              element: <RoleTreeAddPerson />,
                             },
                           ],
                         },
@@ -286,15 +286,26 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               path: 'create',
-                              element: (
-                                <RoleTreeAddBusiness backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />
-                              ),
+                              element: <RoleTreeAddBusiness />,
                             },
                           ],
                         },
                         {
                           path: 'details',
-                          element: <EntityStructureEditDetails nextButtonProps={{ to: '../income' }} />,
+                          children: [
+                            {
+                              index: true,
+                              element: <RoleTreeEditDetailsLoader />,
+                            },
+                            {
+                              path: 'person',
+                              element: <RoleTreeEditPersonDetails />,
+                            },
+                            {
+                              path: 'business',
+                              element: <RoleTreeEditBusinessDetails />,
+                            },
+                          ],
                         },
                         {
                           path: 'income',
@@ -308,12 +319,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                               children: [
                                 {
                                   index: true,
-                                  element: (
-                                    <CommercialAssetIncomesIndex
-                                      nextButtonProps={{ to: '../../assets-and-liabilities' }}
-                                      backButtonProps={{ to: '../../details' }}
-                                    />
-                                  ),
+                                  element: <CommercialAssetIncomesIndex />,
                                 },
                                 {
                                   path: 'create',
@@ -362,7 +368,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                               children: [
                                 {
                                   path: 'create',
-                                  element: <AddAssetsAndLiabilities isCommercial backButtonProps={{ to: '../../' }} />,
+                                  element: <AddAssetsAndLiabilities />,
                                 },
                                 {
                                   path: ':asset',
@@ -372,12 +378,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                                       children: [
                                         {
                                           path: 'edit',
-                                          element: (
-                                            <EditAssetsAndLiabilities
-                                              isCommercial
-                                              backButtonProps={{ to: '../../../../' }}
-                                            />
-                                          ),
+                                          element: <EditAssetsAndLiabilities />,
                                         },
                                       ],
                                     },
@@ -392,9 +393,7 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               index: true,
-                              element: (
-                                <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />
-                              ),
+                              element: <CommercialAssetExpensesIndex />,
                             },
                             {
                               path: 'edit',

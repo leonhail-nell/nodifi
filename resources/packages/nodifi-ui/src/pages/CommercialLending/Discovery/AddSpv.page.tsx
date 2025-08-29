@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { NodifiEnumKindsPart } from '@nodifi/types';
+import { addExistingSpv, addSpv } from '@nodifi/utils';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -11,120 +12,69 @@ import {
   PageHeader,
   PageTitle,
 } from '../../../components';
-import { useAddSpv, useExistingBusinesses } from '../../../hooks';
+import { AddSPVFormDefaults } from '../../../constants';
+import { useAddSpv, useApplicationType, useExistingBusinesses } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../schemas';
+import { commercialEntityFormSchema, CommercialEntitySchemaType } from '../../../schemas';
 
-type AddSpvProps = {
-  backButtonProps?: {
-    label: string;
-    to?: string;
-  };
-};
-
-export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
+export const AddSpv = () => {
   const { application } = useParams();
+  const { isCommercial } = useApplicationType();
+  const { addNotification } = useNotifications();
+  const { mutate: addSpvMutation, isPending } = useAddSpv();
   const navigate = useNavigate();
-  const addSpvMutation = useAddSpv();
-  const notifications = useNotifications();
   const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
-    defaultValues: {
-      id: '',
-      purpose: '',
-      entityType: undefined,
-      abn: '',
-      acn: '',
-      legalEntityName: '',
-      businessName: '',
-      industry: null,
-      address: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      website: '',
-      abnRegistrationDate: null,
-      gstRegistrationDate: null,
-      businessNotes: '',
-      selectExisting: false,
-    },
+    defaultValues: AddSPVFormDefaults,
     resolver: zodResolver(commercialEntityFormSchema),
     mode: 'onChange',
   });
   const { handleSubmit } = methods;
 
-  const addExistingSpv = async (data: CommercialEntitySchemaType) => {
-    addSpvMutation.mutate(
-      {
-        application,
-        data: {
-          businessId: data.id,
-          kindId: data.entityType ?? '',
-          partKindId: NodifiEnumKindsPart.SpecialPurposeVehicle,
-          purpose: data.purpose ?? '',
-          selectExisting: true,
-        },
-      },
-      {
-        onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
-        onError: () => {
-          notifications.addNotification({
-            description: 'Something went wrong. Please try again',
-            severity: 'error',
-          });
-        },
-      }
-    );
-  };
+  const { to, label } = useMemo(
+    () => (isCommercial ? { to: '../', label: 'Discovery' } : { to: '../', label: 'Add Entity' }),
+    [isCommercial]
+  );
 
-  const addSpv = async (data: CommercialEntitySchemaType) => {
-    addSpvMutation.mutate(
-      {
-        application,
-        data: {
-          ...data,
-          selectExisting: false,
-          kindId: data.entityType ?? '',
-          partKindId: NodifiEnumKindsPart.SpecialPurposeVehicle,
-        },
-      },
-      {
-        onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
-        onError: () => {
-          notifications.addNotification({
-            description: 'Something went wrong. Please try again',
-            severity: 'error',
-          });
-        },
-      }
-    );
-  };
-
-  const handleAdd = () => {
+  const handleAdd = useCallback(() => {
     handleSubmit(
       (data) => {
         if (data.selectExisting) {
-          addExistingSpv(data);
-        } else {
-          addSpv(data);
+          return addExistingSpv({
+            addSpvMutation,
+            data,
+            application,
+            onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
+            onError: () =>
+              addNotification({
+                description: 'Something went wrong. Please try again',
+                severity: 'error',
+              }),
+          });
         }
+
+        return addSpv({
+          addSpvMutation,
+          data,
+          application,
+          onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
+          onError: () =>
+            addNotification({
+              description: 'Something went wrong. Please try again',
+              severity: 'error',
+            }),
+        });
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  };
+  }, [handleSubmit, application, addNotification, navigate, addSpvMutation]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={backButtonProps?.to ?? `../`}>
-          <NavigationBack label={backButtonProps?.label ?? 'Back'} />
+        <Link to={to}>
+          <NavigationBack label={label} />
         </Link>
 
         <PageTitle title={'Add Entity'} />
@@ -141,12 +91,12 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
           text: 'Add',
           onClick: handleAdd,
           buttonProps: {
-            loading: addSpvMutation.isLoading,
+            loading: isPending,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(backButtonProps?.to ?? `../`),
+          onClick: () => navigate(to),
         }}
       />
     </PageContainer>

@@ -15,7 +15,7 @@ import {
   PageHeader,
   PageTitle,
 } from '../../../components';
-import { Modal } from '../../../constants';
+import { EditIncomeFormDefaults, Modal } from '../../../constants';
 import {
   useApplicant,
   useApplicationType,
@@ -51,107 +51,7 @@ export const EditIncome = () => {
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
-    defaultValues: {
-      kind: '',
-      situation: NodifiEnumValuesIncomeSituation.Current,
-      individualIncomeDetails: {
-        incomeAmount: '',
-        incomePeriod: null,
-        noIncomeReason: null,
-        additionalComments: '',
-        otherBenefitDescription: '',
-      },
-      individualIncome: {
-        startDate: null,
-        endDate: null,
-        onProbation: null,
-        employmentStatus: null,
-        jobTitle: '',
-      },
-      individualIncomeBusinessDetails: {
-        businessName: '',
-        natureOfBusiness: '',
-        abn: '',
-        gstRegistered: null,
-        gstDateRegistered: null,
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-      individualIncomeEmployerDetails: {
-        employerName: '',
-        abn: '',
-        natureOfBusiness: '',
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-        contactPerson: {
-          name: '',
-          landline: '',
-          directMobile: '',
-        },
-        baseSalary: {
-          netStandardPay: '',
-          incomePeriod: null,
-          grossAnnualIncome: '',
-        },
-        additionalPackageElements: {
-          overtimePay: '',
-          bonus: '',
-          commission: '',
-          workAllowance: '',
-        },
-      },
-      individualIncomeBaseSalary: {
-        netStandardPay: '',
-        incomePeriod: null,
-        grossAnnualIncome: '',
-        netMonthlyAmount: '',
-      },
-      individualIncomeAdditionalPackage: {
-        overtimePay: '',
-        bonus: '',
-        commission: '',
-        workAllowance: '',
-      },
-      propertyAddress: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      individualIncomeRentalAssetDetails: {
-        assignedTo: [],
-        assetValue: '',
-        ownedOutright: null,
-        liabilityDetails: [],
-      },
-      incomeSplit: {
-        splitRentalIncome: null,
-        primaryPerson: {
-          amount: '',
-          percentage: '',
-        },
-      },
-    },
+    defaultValues: EditIncomeFormDefaults,
     ...(isSuccess && { values: income }),
     mode: 'onBlur',
   });

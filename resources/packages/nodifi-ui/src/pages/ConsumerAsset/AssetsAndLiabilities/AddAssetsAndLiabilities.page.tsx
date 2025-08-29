@@ -1,6 +1,6 @@
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useMatch, useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
   AddAssetsAndLiabilitiesComponentMapperForm,
@@ -12,27 +12,29 @@ import {
   PageTitle,
 } from '../../../components';
 import { AssetsAndLiabilitiesTypeSelectorValue } from '../../../constants';
-import { useNode, useApplicants as usePeopleApplicants } from '../../../hooks';
+import { useApplicationType, useNode, useApplicants as usePeopleApplicants } from '../../../hooks';
 
-type AddAssetsAndLiabilitiesProps = {
-  household?: boolean;
-  isCommercial?: boolean;
-  backButtonProps: {
-    to: string;
-  };
-};
-
-export const AddAssetsAndLiabilities = ({
-  backButtonProps,
-  isCommercial = false,
-  household = false,
-}: AddAssetsAndLiabilitiesProps) => {
+export const AddAssetsAndLiabilities = () => {
   const { application, node: nodeId, person } = useParams();
+  const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
+  const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
   const navigate = useNavigate();
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants } = usePeopleApplicants(application);
   const [showSelector, setShowSelector] = useState(true);
   const [currentValue, setCurrentValue] = useState<AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>>();
+
+  const { to, isCommercialApp, household } = useMemo(() => {
+    if (isIndividualForBusiness || isIndividualNotForBusiness) {
+      if (isHouseholdRoutes) {
+        return { to: '../', isCommercial: false, household: true };
+      }
+
+      return { to: '../', isCommercial: false };
+    }
+
+    return { to: '../../', isCommercialApp: isCommercial || isBusiness };
+  }, [isHouseholdRoutes, isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness]);
 
   const handleTypeSelected = useCallback((item: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>) => {
     if (!item.value) return;
@@ -48,8 +50,8 @@ export const AddAssetsAndLiabilities = ({
       return;
     }
 
-    navigate(backButtonProps.to);
-  }, [backButtonProps.to, currentValue, navigate, showSelector]);
+    navigate(to);
+  }, [to, currentValue, navigate, showSelector]);
 
   const name = useMemo(() => node?.entity.name, [node?.entity.name]);
 
@@ -65,7 +67,7 @@ export const AddAssetsAndLiabilities = ({
 
   const subTitle = useMemo(() => {
     if (showSelector) {
-      switch (isCommercial) {
+      switch (isCommercialApp) {
         case true:
           return name ?? 'Business';
         default:
@@ -74,30 +76,30 @@ export const AddAssetsAndLiabilities = ({
     }
 
     return currentValue?.value.subtitle;
-  }, [isCommercial, currentValue?.value.subtitle, household, name, showSelector]);
+  }, [isCommercialApp, currentValue?.value.subtitle, household, name, showSelector]);
 
   const applicants = useMemo(() => {
-    if (isCommercial && node) {
+    if (isCommercialApp && node) {
       return [node];
     }
 
     return dataApplicants ?? [];
-  }, [isCommercial, dataApplicants, node]);
+  }, [isCommercialApp, dataApplicants, node]);
 
   // If the application is commercial asset we expect the assignedTo kinds to be either people or businesses
   // If the application is consumer asset we expect the assignedTo kinds to always be people
   const assignedToKind = useMemo(() => {
-    if (!isCommercial) {
+    if (!isCommercialApp) {
       return NodifiEnumKindsPerson.Person;
     }
 
     return node?.entity.parentKind.id === NodifiEnumKindsBusiness.Business
       ? NodifiEnumKindsBusiness.Business
       : NodifiEnumKindsPerson.Person;
-  }, [isCommercial, node]);
+  }, [isCommercialApp, node]);
 
   const assignedTo = useMemo(() => {
-    if (isCommercial && node?.entity.id) {
+    if (isCommercialApp && node?.entity.id) {
       return [node.entity.id];
     }
 
@@ -106,7 +108,7 @@ export const AddAssetsAndLiabilities = ({
     }
 
     return [];
-  }, [applicants, isCommercial, household, node?.entity.id, person]);
+  }, [applicants, isCommercialApp, household, node?.entity.id, person]);
 
   const handleOnSuccess = useCallback(() => {
     setShowSelector(true);
@@ -128,7 +130,7 @@ export const AddAssetsAndLiabilities = ({
             applicants={applicants}
             assignedTo={assignedTo}
             assignedToKind={assignedToKind}
-            backButtonProps={backButtonProps}
+            backButtonProps={{ to: to }}
             onSuccess={handleOnSuccess}
           />
         ) : (

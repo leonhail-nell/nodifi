@@ -7,7 +7,7 @@ type AddPersonParams = {
   node?: string;
 };
 
-type AddPersonRequest = AddPersonParams &
+export type AddPersonRequest = AddPersonParams &
   (
     | {
         data: {

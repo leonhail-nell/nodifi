@@ -33,3 +33,55 @@ export const expensesFrequencyOptions = [
     label: NodifiEnumValuesFrequency.Annual,
   },
 ] as const;
+
+export const CommercialAssetExpensesFormDefaults = {
+  total: '',
+  propertyExpenses: {
+    ownerOccupiedPropertyMaintenance: '',
+    ownerOccupiedCouncilRates: '',
+    investmentPropertyMaintenance: '',
+    investmentPropertyCouncilRates: '',
+    bodyCorporateStrataLandTax: '',
+  },
+  utilitiesAndCommunications: {
+    electricity: '',
+    gas: '',
+    water: '',
+    phoneAndInternet: '',
+    payTvAndStreamingServices: '',
+  },
+  insurances: {
+    homeAndContentsInsurance: '',
+    motorVehicleInsurance: '',
+    otherVehicleInsurance: '',
+    healthInsurance: '',
+    sicknessAccidentIncomeLifeInsurance: '',
+    otherInsurance: '',
+  },
+  education: {
+    earlyChildhoodEducation: '',
+    publicSchooling: '',
+    privateSchooling: '',
+    higherEducationAndCourses: '',
+  },
+  vehicleRunningCosts: {
+    motorVehicleRegistration: '',
+    motorVehicleMaintenance: '',
+    motorVehicleFuel: '',
+    otherVehicleRegistration: '',
+    otherVehicleMaintenance: '',
+    otherVehicleFuel: '',
+  },
+  otherGeneralLiving: {
+    groceriesFoodAndAlcohol: '',
+    clothingAndPersonalCare: '',
+    medicalAndHealth: '',
+    recreationAndEntertainment: '',
+    holidaysAndTravel: '',
+    gambling: '',
+    publicTransportAndParking: '',
+    petCare: '',
+    familyMaintenance: '',
+    otherGeneralLiving: '',
+  },
+};
