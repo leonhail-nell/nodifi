@@ -13,7 +13,6 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class InsightsInteraction extends Model
@@ -34,7 +33,6 @@ class InsightsInteraction extends Model
     protected $casts = [
         'id' => 'string',
         'user_id' => 'string',
-        'insights_interaction_prompt_id' => 'string',
         'insight' => Insight::class,
         'llm_model' => LlmModel::class,
         'knowledge_base' => KnowledgeBase::class,
@@ -57,13 +55,5 @@ class InsightsInteraction extends Model
     public function messages(): HasMany
     {
         return $this->hasMany(InsightsInteractionMessage::class, 'interaction_id');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\InsightsInteractionPrompt>
-     */
-    public function prompt(): HasOne
-    {
-        return $this->hasOne(InsightsInteractionPrompt::class, 'id', 'insights_interaction_prompt_id');
     }
 }

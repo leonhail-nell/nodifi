@@ -20,7 +20,6 @@ describe(CreateInteraction::class, function () {
         ))
             ->toBeInstanceOf(InsightsInteraction::class)
             ->user->toBeInstanceOf(User::class)
-            ->prompt->toBe(null)
             ->llm_model->toBe(LlmModel::default())
             ->knowledge_base->toBe(KnowledgeBase::default());
     });

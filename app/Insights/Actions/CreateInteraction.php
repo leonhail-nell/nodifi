@@ -20,7 +20,6 @@ final readonly class CreateInteraction
     ): InsightsInteraction {
         return InsightsInteraction::create([
             'user_id' => $createdBy->id,
-            'insights_interaction_prompt_id' => null,
             'insight' => $insight,
             'llm_model' => $llmModel ?: LlmModel::default(),
             'knowledge_base' => $knowledgeBase ?: KnowledgeBase::default(),

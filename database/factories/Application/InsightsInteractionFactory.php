@@ -28,7 +28,6 @@ class InsightsInteractionFactory extends Factory
             'insight' => Insight::KnowledgeBase,
             'llm_model' => LlmModel::default(),
             'knowledge_base' => KnowledgeBase::default(),
-            'insights_interaction_prompt_id' => null,
         ];
     }
 

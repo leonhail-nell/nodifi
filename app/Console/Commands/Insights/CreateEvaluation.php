@@ -137,7 +137,6 @@ final class CreateEvaluation extends Command
 
         return InsightsInteraction::create([
             'user_id' => $user->id,
-            'insights_interaction_prompt_id' => $this->argument('prompt'),
             'insight' => Insight::KnowledgeBase,
             'llm_model' => LlmModel::ClaudeSonnet4,
             'knowledge_base' => KnowledgeBase::LenderFacets,
