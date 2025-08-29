@@ -1,4 +1,14 @@
-import { AppBar, AppBarProps, Button, ButtonProps, Divider, SxProps, Theme, Toolbar } from '@mui/material';
+import {
+  AppBar,
+  AppBarProps,
+  Button,
+  ButtonProps,
+  Divider,
+  SxProps,
+  Theme,
+  Toolbar,
+  useMediaQuery,
+} from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ReactNode } from 'react';
 import { ModalActions } from '../../../types';
@@ -27,6 +37,8 @@ export const PageActions = ({
   quaternaryAction,
   ...rest
 }: PageActionsProps) => {
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+
   return (
     <AppBar
       position="sticky"
@@ -42,6 +54,7 @@ export const PageActions = ({
             variant={'light'}
             {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
             onClick={tertiaryAction.onClick}
+            fullWidth={isMobile}
             {...tertiaryAction.buttonProps}
             sx={{ marginRight: 'auto' }}
             data-testid="tertiaryAction"
@@ -55,6 +68,7 @@ export const PageActions = ({
             variant={'light'}
             {...(secondaryAction.icon && { startIcon: <secondaryAction.icon /> })}
             onClick={secondaryAction.onClick}
+            fullWidth={isMobile}
             {...secondaryAction.buttonProps}
             data-testid="secondaryAction"
           >
@@ -67,6 +81,7 @@ export const PageActions = ({
             variant={'contained'}
             {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
             onClick={primaryAction.onClick}
+            fullWidth={isMobile}
             {...primaryAction.buttonProps}
             data-testid="primaryAction"
           >

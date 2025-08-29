@@ -75,7 +75,7 @@ const ViewBankStatementRequest = () => {
   }
 
   return (
-    <PageContainer size={'sm'} disableGutters={false}>
+    <PageContainer size={'sm'} disableGutters={false} sx={{ flexGrow: 1 }}>
       <PageHeader>
         <PageTitleMeta showAppName={false}>
           <title>{`Bank Statements Request | ${clientExperienceDetails.groupName}`}</title>
@@ -83,7 +83,7 @@ const ViewBankStatementRequest = () => {
         <Typography variant="h2">{'Bank Statements Request'}</Typography>
       </PageHeader>
 
-      <PageContent>
+      <PageContent justifyContent={stepper.isCurrent('complete') ? 'center' : 'flex-start'}>
         <Stack spacing={3} height="100%">
           {stepper.isCurrent('begin') && (
             <BankStatementsBegin onBegin={handleBegin} individuals={individuals} businesses={businesses} />

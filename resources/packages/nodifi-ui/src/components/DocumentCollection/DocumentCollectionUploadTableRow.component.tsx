@@ -70,7 +70,7 @@ export const DocumentCollectionUploadTableRow = ({
         <TableCell align={'right'}>
           <Typography>{`${fileCount} ${fileCount === 1 ? 'File' : 'Files'}`}</Typography>
         </TableCell>
-        <TableCell align={'right'} width={10}>
+        <TableCell align={'right'} width={10} sx={{ px: 0 }}>
           <IconButton size={'small'} disableRipple>
             <Motion type="rotate" animate={open}>
               <ExpandMoreOutlined fontSize={'small'} />

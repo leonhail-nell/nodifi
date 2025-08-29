@@ -26,7 +26,7 @@ export const ClientExperienceLayout = () => {
         tertiary: getColorSwatches(clientExperienceDetails.brandColour),
       }}
     >
-      <Stack direction={{ md: 'row', xs: 'column' }}>
+      <Stack direction={{ md: 'row', xs: 'column' }} minHeight="100vh">
         <Box
           flexGrow={0}
           flexShrink={0}
@@ -43,7 +43,8 @@ export const ClientExperienceLayout = () => {
           flexShrink={0}
           flexBasis={300}
           sx={(theme) => ({
-            minHeight: '100vh',
+            height: '100vh',
+            overflowY: 'auto',
             backgroundColor: theme.palette.grey[100],
             display: { md: 'block', xs: 'none' },
           })}
@@ -94,7 +95,15 @@ export const ClientExperienceLayout = () => {
             </Box>
           )}
         </Stack>
-        <Outlet />
+
+        <Stack
+          height={{ sm: 'auto', md: '100vh' }}
+          width={'100%'}
+          overflow={{ sm: 'visible', md: 'auto' }}
+          flexGrow={{ xs: 1, md: 0 }}
+        >
+          <Outlet />
+        </Stack>
       </Stack>
     </ThemeProvider>
   );

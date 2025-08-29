@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import {
   DocumentCollectionFinish,
   DocumentCollectionPrivacy,
@@ -24,11 +24,9 @@ import { useParams } from 'react-router-dom';
 
 const ViewDocumentCollectionRequest = () => {
   const { hashId } = useParams();
-
   const { data, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
     useErrorBoundary: true,
   });
-
   const { beginUpload, subjects, state, progress } = useSequentialDocumentCollectionFileUpload();
 
   const stepper = useStepper<DocumentCollectionStepper>({
@@ -128,68 +126,66 @@ const ViewDocumentCollectionRequest = () => {
   }
 
   return (
-    <Stack
+    <PageContainer
+      disableGutters
+      size={stepper.current.containerSize}
       sx={{
-        height: { sm: 'auto', md: '100vh' },
-        width: '100%',
-        overflowY: { sm: 'visible', md: 'scroll' },
-        margin: 'auto',
+        flexGrow: 1,
+        my: state === 'finished' ? 'auto' : '0',
       }}
     >
-      <PageContainer disableGutters={false} size={stepper.current.containerSize}>
-        <PageTitleMeta showAppName={false}>
-          <title>{`Document Collection | ${data.groupName}`}</title>
-        </PageTitleMeta>
+      <PageTitleMeta showAppName={false}>
+        <title>{`Document Collection | ${data.groupName}`}</title>
+      </PageTitleMeta>
 
-        {state !== 'finished' && (
-          <PageHeader>
-            <Typography variant="h2" mt={0} mb={0}>
-              {stepper.current.title}
-            </Typography>
-          </PageHeader>
-        )}
+      {state !== 'finished' && (
+        <PageHeader px={2}>
+          <Typography variant="h2" mt={0} mb={0}>
+            {stepper.current.title}
+          </Typography>
+        </PageHeader>
+      )}
 
-        <PageContent pb={0}>
-          {stepper.isCurrent('privacy') && (
-            <DocumentCollectionPrivacy
-              individuals={data.existingRequest.subjects.filter((s) => !s.isForBusiness)}
-              control={privacyControl}
-              errors={privacyErrors}
-            />
-          )}
-
-          {stepper.isCurrent('upload') && (
-            <DocumentCollectionUpload
-              subjects={data.existingRequest.subjects}
-              setValue={uploadSetValue}
-              control={uploadControl}
-            />
-          )}
-
-          {stepper.isCurrent('finish') && (
-            <DocumentCollectionFinish
-              subjects={subjects}
-              onReselectFiles={handleReselectFiles}
-              progress={progress}
-              state={state}
-              scrollRef={scrollRef}
-            />
-          )}
-        </PageContent>
-
-        {!!stepper.current.nextButtonText.length && (
-          <PageActions
-            primaryAction={{
-              text: stepper.current.nextButtonText,
-              onClick: handleNextStep,
-              buttonProps: {
-                disabled: isNextButtonDisabled,
-              },
-            }}
+      <PageContent pb={0} px={2}>
+        {stepper.isCurrent('privacy') && (
+          <DocumentCollectionPrivacy
+            individuals={data.existingRequest.subjects.filter((s) => !s.isForBusiness)}
+            control={privacyControl}
+            errors={privacyErrors}
           />
         )}
-      </PageContainer>
-    </Stack>
+
+        {stepper.isCurrent('upload') && (
+          <DocumentCollectionUpload
+            subjects={data.existingRequest.subjects}
+            setValue={uploadSetValue}
+            control={uploadControl}
+          />
+        )}
+
+        {stepper.isCurrent('finish') && (
+          <DocumentCollectionFinish
+            subjects={subjects}
+            onReselectFiles={handleReselectFiles}
+            progress={progress}
+            state={state}
+            scrollRef={scrollRef}
+          />
+        )}
+      </PageContent>
+
+      {!!stepper.current.nextButtonText.length && (
+        <PageActions
+          primaryAction={{
+            text: stepper.current.nextButtonText,
+            onClick: handleNextStep,
+            buttonProps: {
+              disabled: isNextButtonDisabled,
+            },
+          }}
+        />
+      )}
+    </PageContainer>
   );
 };
 

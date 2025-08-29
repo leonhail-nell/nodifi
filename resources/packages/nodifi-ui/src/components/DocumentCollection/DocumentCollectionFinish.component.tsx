@@ -23,7 +23,11 @@ export const DocumentCollectionFinish = ({
   scrollRef,
 }: DocumentCollectionFinishProps) => {
   return (
-    <Stack spacing={4} sx={{ overflow: 'auto' }} flexGrow={1}>
+    <Stack
+      spacing={4}
+      flexGrow={1}
+      justifyContent={state === DocumentCollectionFinishStates.finished ? 'center' : 'flex-start'}
+    >
       {state !== DocumentCollectionFinishStates.finished &&
         subjects.map((subject, i) => (
           <Stack pt={4} spacing={3} key={i}>
