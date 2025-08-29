@@ -28,7 +28,7 @@ abstract class BaseLoanDetailsSummary extends Component
 
     protected function amortisation(): ?Output
     {
-        return ! $this->application->loan?->product_type?->supportsStructuredPayments() ? null : rescue(
+        return once(fn () => ! $this->application->loan?->product_type?->supportsStructuredPayments() ? null : rescue(
             callback: fn () => $this->calculate->__invoke(
                 input: AmortisationFormData::fromApplication($this->application)->toInput(),
                 schedule: $this->application->loan->amortisationSchedule,
@@ -36,7 +36,7 @@ abstract class BaseLoanDetailsSummary extends Component
             report: fn (Throwable $ex) => Log::warning('Failed to amortise loan when running calculations on loan details.', [
                 'exception' => $ex,
             ]),
-        );
+        ));
     }
 
     protected function loanTerm(): string
