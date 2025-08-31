@@ -43,25 +43,6 @@ describe(AlexBank::class, function () {
         'Vehicle with above 14 years of age' => [2001, 0],
     ]);
 
-    it('correctly gets 6 and 7 year rate add on', function (
-        int $termRequested,
-        int $vehicleYear,
-        float $expected,
-    ) {
-        test()->travelTo('2025-05-05');
-
-        $alexBank = new Calculations(Input::fromArray([
-            'term_requested' => $termRequested,
-            'vehicle_year' => $vehicleYear,
-        ]));
-
-        expect($alexBank->rateAddOn())->toBe($expected);
-    })->with([
-        'less than 60 term months' => [24, 2011, 0.0],
-        'exactly 60 term months' => [60, 2015, 0.0],
-        'greater than 60 term months' => [72, 2017, 2.5],
-    ]);
-
     it('correctly gets electic vehicle discount rate add on', function (
         string $electricVehicle,
         float $expected,
@@ -73,7 +54,7 @@ describe(AlexBank::class, function () {
             'vehicle_year' => 2025,
         ]));
 
-        expect($alexBank->rateAddOn())->toBe($expected);
+        expect($alexBank->greenVehicleDiscountAddOn())->toBe($expected);
     })->with([
         'Full Electric' => ['Full Electric', -1.0],
         'Not Electric Vehicle' => ['No', 0.0],

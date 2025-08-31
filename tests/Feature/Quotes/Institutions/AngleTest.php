@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Quotes\Data\Input;
 use App\Quotes\Institutions\Angle;
 use App\Quotes\Institutions\Angle\Calculations;
-use App\Quotes\Models\Rates\AngleBaseRate;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
 
@@ -40,13 +39,13 @@ describe(Angle::class, function () {
             'vehicle_year' => $vehicleYear,
         ]));
 
-        expect($angle->getRateColumn())->toBe($expected);
+        expect($angle->getRateColumn()->value)->toBe($expected);
     })->with([
-        'ABN >2years, <1 or no GST' => ['Motor Vehicle', '', 2, 0, 'Mortgage - Owner Occupied', 900, 'Full Time', 2020, 'ABN >2years, <1 or no GST'],
-        'ABN >2 - EOT 10' => ['Motor Vehicle', '', 4, 4, 'Renter - Agent', 500, 'Full Time', 2025, 'ABN >2 - EOT 10'],
-        'ABN >2 - EOT 15' => ['Motor Vehicle', '', 4, 4, 'Renter - Agent', 500, 'Full Time', 2013, 'ABN >2 - EOT 15'],
-        'ABN >2 - EOT 20' => ['', '', 4, 4, '', 0, '', 2004, 'ABN >2 - EOT 20'],
-        'ABN >2 - EOT 20' => ['', '', 4, 4, '', '', '', 2005, 'ABN >2 - EOT 20'],
+        'ABN >2years, <1 or no GST' => ['Motor Vehicle', '', 2, 0, 'Mortgage - Owner Occupied', 900, 'Full Time', 2020, 'ABN > 2 years, < 1 year or no GST'],
+        'ABN >2 - EOT 10' => ['Motor Vehicle', '', 4, 4, 'Renter - Agent', 500, 'Full Time', 2025, 'ABN > 2 - EOT 10'],
+        'ABN >2 - EOT 15' => ['Motor Vehicle', '', 4, 4, 'Renter - Agent', 500, 'Full Time', 2013, 'ABN > 2 - EOT 15'],
+        'ABN >2 - EOT 20' => ['', '', 4, 4, '', 0, '', 2004, 'ABN > 2 - EOT 20'],
+        'ABN >2 - EOT 20' => ['', '', 4, 4, '', '', '', 2005, 'ABN > 2 - EOT 20'],
     ]);
 
     it('correctly identifies rate column based on end of term age', function (
@@ -66,11 +65,11 @@ describe(Angle::class, function () {
             'vehicle_year' => $vehicleYear,
         ]));
 
-        expect($angle->getRateColumn())->toBe($expected);
+        expect($angle->getRateColumn()->value)->toBe($expected);
     })->with([
-        'EOT 10' => [2025, 'ABN >2 - EOT 10'],
-        'EOT 15' => [2013, 'ABN >2 - EOT 15'],
-        'EOT 20' => [2005, 'ABN >2 - EOT 20'],
+        'EOT 10' => [2025, 'ABN > 2 - EOT 10'],
+        'EOT 15' => [2013, 'ABN > 2 - EOT 15'],
+        'EOT 20' => [2005, 'ABN > 2 - EOT 20'],
     ]);
 
     it('correctly identifies rate discount', function (
@@ -100,34 +99,79 @@ describe(Angle::class, function () {
         'Zero values' => [0, 0, 0.0],
     ]);
 
-    it('correctly gets the rate for Birthday Special and A plus Eligible', function (
-        string $residentialStatus,
-        int $abn,
-        int $gst,
-        float $rate,
-        string $age,
-        float $expected,
+    it('correctly determines A+ eligibility', function (
+        ?int $abnTerm,
+        ?int $gstTerm,
+        ?int $creditScore,
+        ?int $vehicleYear,
+        ?string $assetType,
+        bool $expected,
     ) {
-        AngleBaseRate::query()->delete();
-        AngleBaseRate::create([
-            'asset_category' => 'MV & Primary (Property Owner)',
-            'age' => $age,
-            'rate' => $rate,
-        ]);
+        test()->travelTo('2025-08-21');
         $angle = new Calculations(Input::fromArray([
-            'asset_type' => 'Motor Vehicle',
-            'credit_score_range' => 900,
-            'abn_registered_term' => $abn,
-            'gst_registered_term' => $gst,
-            'vehicle_year' => 2025,
-            'residential_status' => $residentialStatus,
+            'asset_type' => $assetType,
+            'abn_registered_term' => $abnTerm,
+            'gst_registered_term' => $gstTerm,
+            'credit_score_range' => $creditScore,
+            'vehicle_year' => $vehicleYear,
         ]));
 
-        expect($angle->getBaseRate())
-            ->toBe($expected);
+        expect($angle->isAPlusEligible())->toBe($expected);
     })->with([
-        'Birthday Special' => ['Mortgage - Owner Occupied', 9, 6, 3.45, 'Birthday Special', 3.45],
-        'A+ Eligible' => ['Mortgage - Owner Occupied', 4, 4, 1.23, 'A+ Rate', 1.23],
-        'No inputs' => ['', 0, 0, 1.23, '', 0.0],
+        'Eligible case' => [4, 2, 650, 2025, 'Motor Vehicle', true],
+        'Non eligible case' => [2, 2, 650, 2000, 'Motor Vehicle', false],
+        'Negative inputs' => [-4, -2, -650, 2025, 'Motor Vehicle', false],
+        'Extremely large inputs' => [4, 2, 999999999999, 2025, 'Motor Vehicle', true],
+        'Empty inputs' => [0, 0, 0, 0, 'Motor Vehicle', false],
+        'Missing fields' => [4, null, null, 2025, 'Motor Vehicle', false],
+    ]);
+
+    it('correctly determines A++ eligibility', function (
+        ?int $abnTerm,
+        ?int $gstTerm,
+        ?int $creditScore,
+        ?int $vehicleYear,
+        ?string $assetType,
+        bool $expected,
+    ) {
+        test()->travelTo('2025-08-21');
+        $angle = new Calculations(Input::fromArray([
+            'asset_type' => $assetType,
+            'abn_registered_term' => $abnTerm,
+            'gst_registered_term' => $gstTerm,
+            'credit_score_range' => $creditScore,
+            'vehicle_year' => $vehicleYear,
+        ]));
+
+        expect($angle->isAPlusDoubleEligible())->toBe($expected);
+    })->with([
+        'Eligible case' => [8, 4, 650, 2025, 'Motor Vehicle', true],
+        'Non eligible case' => [4, 4, 650, 2000, 'Motor Vehicle', false],
+        'Negative inputs' => [-8, -4, -650, 2025, 'Motor Vehicle', false],
+        'Extremely large inputs' => [8, 4, 999999999999, 2025, 'Motor Vehicle', true],
+        'Empty inputs' => [0, 0, 0, 0, 'Motor Vehicle', false],
+        'Missing fields' => [null, null, null, 2025, 'Motor Vehicle', false],
+    ]);
+
+    it('correctly identifies asset category', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        bool $propertyOwner,
+        ?string $expected,
+    ) {
+        $angle = new Calculations(Input::fromArray([
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'property_owner' => $propertyOwner,
+        ]));
+
+        expect($angle->getAssetCategory())->toBe($expected);
+    })->with([
+        'Property owner with primary asset' => ['Motor Vehicle', '', true, 'MV & Primary (Property Owner)'],
+        'Property owner with secondary asset' => ['Other Equipment', 'Medical Equipment', true, 'Secondary (Property Owner)'],
+        'Property owner with tertiary asset' => ['Other Equipment', 'Solar Equipment', true, 'Tertiary (Property Owner)'],
+        'Non property owner with asset' => ['Leisure Goods', 'Jetski', true, null],
+        'Empty inputs' => ['', '', false, null],
+        'Missing fields' => ['Motor Vehicle', null, true, 'MV & Primary (Property Owner)'],
     ]);
 });

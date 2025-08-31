@@ -13,7 +13,7 @@
   "amount_required": "150000",
   "payment_terms": "In Arrears",
   "term_requested": "60",
-  "balloon_requested": 40000,
+  "balloon_requested": 0,
   "residential_status": "Renter - Agent",
   "employment_type": "Self Employed - Company",
   "credit_history": "No Infringements",

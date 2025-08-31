@@ -18,7 +18,6 @@ class DynamoneyBaseRate extends QuoteLenderResource
     {
         return [
             'Category',
-            'Type',
             'Term',
         ];
     }

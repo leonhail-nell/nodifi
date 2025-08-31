@@ -10,7 +10,7 @@ interface Definitions
 
     public const int ACCELERATE_NON_PROPERTY_OWNER_LIMIT = 35_000;
 
-    public const int ACCELERATE_PROPERTY_OWNER_LIMIT = 50_000;
+    public const int ACCELERATE_PROPERTY_OWNER_LIMIT = 100_000;
 
     public const float ACTUAL_BROKER_FEE = 990.0;
 

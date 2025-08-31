@@ -15,7 +15,7 @@ uses(
 beforeEach(function () {
     // Fix time such that all the relative dates, ages, etc. are consistent. This should
     // probably change whenever making updates to calculations from the ultimate calc.
-    test()->travelTo('2025-08-14');
+    test()->travelTo('2025-08-20');
 });
 
 describe(RunQuote::class, function () {
@@ -46,16 +46,16 @@ describe(RunQuote::class, function () {
         ]);
     })->with([
         // Commercial lending quotes
-        'Commercial - Quote 1' => ['commercial_1', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'autopay-commercial', 'azora-commercial', 'branded-commercial']],
+        'Commercial - Quote 1' => ['commercial_1', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'azora-commercial', 'branded-commercial']],
         'Commercial - Quote 2' => ['commercial_2', ['dynamoney', 'capital', 'metro', 'anz-edge', 'westpac', 'flexi-commercial', 'branded-commercial']],
         'Commercial - Quote 3' => ['commercial_3', ['angle', 'dynamoney', 'capital', 'resimac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'azora-commercial']],
         'Commercial - Quote 4' => ['commercial_4', ['morris', 'azora-commercial']],
-        'Commercial - Quote 5' => ['commercial_5', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'plenti', 'selfco-leasing', 'azora-commercial', 'branded-commercial']],
-        'Commercial - Quote 6' => ['commercial_6', ['finance-one-commercial', 'morris']],
-        'Commercial - Quote 7' => ['commercial_7', ['angle', 'pepper', 'dynamoney', 'resimac', 'finance-one-commercial', 'anz-other-wheels', 'morris', 'branded-commercial']],
-        'Commercial - Quote 8' => ['commercial_8', ['pepper', 'resimac', 'morris']],
-        'Commercial - Quote 9' => ['commercial_9', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'anz-edge', 'resimac', 'westpac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'azora-commercial', 'branded-commercial']],
-        'Commercial - Quote 10' => ['commercial_10', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'anz-edge', 'resimac', 'westpac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'azora-commercial', 'branded-commercial']],
+        'Commercial - Quote 5' => ['commercial_5', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'plenti', 'selfco-leasing', 'azora-commercial']],
+        'Commercial - Quote 6' => ['commercial_6', ['dynamoney', 'anz-other-wheels']],
+        'Commercial - Quote 7' => ['commercial_7', ['dynamoney', 'resimac', 'anz-other-wheels']],
+        'Commercial - Quote 8' => ['commercial_8', ['pepper', 'dynamoney', 'capital', 'morris', 'flexi-commercial', 'selfco-leasing']],
+        'Commercial - Quote 9' => ['commercial_9', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'selfco-leasing', 'finance-one-commercial', 'morris', 'anz-other-wheels', 'azora-commercial']],
+        'Commercial - Quote 10' => ['commercial_10', ['angle', 'pepper', 'dynamoney', 'capital', 'resimac', 'selfco-leasing', 'finance-one-commercial', 'morris']],
 
         // // Consumer lending quotes
         'Consumer - Quote 11' => ['consumer_1', ['alex-bank', 'pepper-consumer', 'latitude', 'plenti', 'liberty', 'wisr-auto', 'now-finance', 'branded-consumer']],

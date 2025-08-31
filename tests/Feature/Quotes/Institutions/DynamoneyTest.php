@@ -51,68 +51,122 @@ describe(Dynamoney::class, function () {
     ]);
 
     it('correctly gets rate chart selection', function (
-        string $assetType,
-        string $subAssetType,
-        int $expected,
+        ?string $assetType,
+        ?string $subAssetType,
+        ?string $expected,
     ) {
         $dynamoney = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
         ]));
-        expect($dynamoney->getRateChartSelection())->toBe($expected);
+        expect($dynamoney->getRateChartSelection()?->value)->toBe($expected);
     })->with([
-        'Tier 1' => ['Motor Vehicle', '', 5],
-        'Tier 2' => ['Heavy Vehicles', 'Camper Trailer', 1],
-        'Tier 3' => ['Other Equipment', 'Solar Equipment', 2],
-        'Tier 4' => ['Other Equipment', 'Computer Hardware', 3],
-        'No inputs' => ['', '', 0],
-    ]);
-
-    it('correctly include yellow goods asset type in the rate loadings', function (
-        string $assetType,
-        float $expected,
-    ) {
-        $dynamoney = new Calculations(Input::fromArray([
-            'asset_type' => $assetType,
-        ]));
-        expect($dynamoney->getRateLoadingsTable())->{'Yellow Goods'}->toBe($expected);
-    })->with([
-        'Yellow Goods asset' => ['Yellow Goods', 0.5],
-        'Non Yellow Goods asset' => ['Motor Vehicle', 0.0],
-        'No inputs' => ['', 0.0],
+        'Tier 1' => ['Motor Vehicle', '', 'Tier 1'],
+        'Tier 2' => ['Heavy Vehicles', 'Camper Trailer', 'Tier 2'],
+        'Tier 3' => ['Other Equipment', 'Solar Equipment', 'Tier 3'],
+        'Tier 4' => ['Other Equipment', 'Computer Hardware', 'Tier 4'],
+        'No inputs' => ['', '', null],
+        'Missing Fields' => [null, null, null],
     ]);
 
     it('correctly gets the lender rate in the brokerage loading', function () {
         DynamoneyBaseRate::query()->delete();
         DynamoneyBaseRate::create([
             'category' => 'Tier 2',
-            'type' => null,
-            'term' => 'New',
+            'term' => 'Used (3+)Years',
             'rate' => '7.79',
         ]);
 
         $dynamoney = new Calculations(Input::fromArray($this->fixture('quotes/payloads/dynamoney-input-test-20250716')));
         expect($dynamoney->getBrokerageLoading('lender_rate'))
-            ->toBe(10.04);
+            ->toBe(9.04);
     });
 
-    it('qualifies promo rate', function (
-        int $gst,
-        string $assetType,
-        string $subAssetType,
-        bool $expected,
+    it('correctly include tier 1 and tier 2 rate loadings', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        ?int $vehicleYear,
+        float $expected,
     ) {
+        test()->travelTo('2025-08-20');
+
         $dynamoney = new Calculations(Input::fromArray([
-            'gst_registered_term' => $gst,
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'vehicle_year' => $vehicleYear,
+        ]));
+        expect($dynamoney->getRateLoadingsTable())->{'Tier 1 and 2 Age Loadings'}->toBe($expected);
+    })->with([
+        'Tier 1 and Tier 2 under 10 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2015, 0.0],
+        'Tier 1 and Tier 2 under 15 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2013, 1.75],
+        'Tier 1 and Tier 2 over 15 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2005, 3.0],
+        'Negative Inputs' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', -2005, 3.0],
+        'Empty Inputs' => ['', '', 2005, 0.0],
+        'Missing Fields' => [null, null, null, 0.0],
+    ]);
+
+    it('correctly gets maximum term based on vehicle age', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        ?int $vehicleYear,
+        int $expected,
+    ) {
+        test()->travelTo('2025-08-20');
+
+        $dynamoney = new Calculations(Input::fromArray([
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'vehicle_year' => $vehicleYear,
+        ]));
+        expect($dynamoney->getMaxTerm()->value)->toBe($expected);
+    })->with([
+        '84 maximum loan term' => ['Motor Vehicle', '', 2024, 84],
+        '72 maximum loan term' => ['Motor Vehicle', '', 2016, 72],
+        '60 maximum loan term' => ['Motor Vehicle', '', 2005, 60],
+        'Non Motor Vehicle Asset Type' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2005, 60],
+        'Negative Inputs' => ['Motor Vehicle', '', -2005, 60],
+        'Empty Inputs' => ['Motor Vehicle', '', 2005, 60],
+        'Missing Fields' => [null, null, null, 60],
+    ]);
+
+    it('correctly gets maximum age at end of term', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        int $expected,
+    ) {
+        test()->travelTo('2025-08-20');
+
+        $dynamoney = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
         ]));
-
-        expect($dynamoney->qualifiesForPromoRate())
-            ->toBe($expected);
+        expect($dynamoney->getMaxAgeAtEndOfTerm())->toBe($expected);
     })->with([
-        'Happy inputs' => [6, 'Motor Vehicle', '', true],
-        'Bad inputs' => [4, 'Motor Vehicle', '', false],
-        'No inputs' => [0, '', '', false],
+        'Leisure Good' => ['Leisure Goods', 'Caravan', 15],
+        'Heavy Vehicles' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 25],
+        'Yellow Goods and Agriculture Machinery' => ['Yellow Goods', '', 20],
+        'Solar Equipment' => ['Other Equipment', 'Solar Equipment', 7],
+        'Empty Inputs' => ['Motor Vehicle', '', 15],
+        'Missing Fields' => [null, null, 0],
+    ]);
+
+    it('correctly gets maximum naf', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        ?string $propertyOwner,
+        float $expected,
+    ) {
+        $dynamoney = new Calculations(Input::fromArray([
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'property_owner' => $propertyOwner,
+        ]));
+        expect($dynamoney->getMaxNafFullDoc())->toBe($expected);
+    })->with([
+        'Tier 1 - property owner' => ['Motor Vehicle', '', 'Yes', 1_000_000.0],
+        'Non Tier 1 - property owner' => ['Other Equipment', 'Computer Hardware', 'Yes', 500_000.0],
+        'Non property owner' => ['Motor Vehicle', '', 'No', 250_000.0],
+        'No inputs' => ['', '', 'No', 250_000.0],
+        'Missing Fields' => [null, null, null, 250_000.0],
     ]);
 });

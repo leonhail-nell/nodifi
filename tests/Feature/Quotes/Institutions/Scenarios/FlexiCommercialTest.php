@@ -17,10 +17,10 @@ describe('Flexi Commercial commmercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
             ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 6.65,
-                'customer-rate' => 7.69,
+                'customer-rate' => 7.51,
                 'term-in-months' => 60,
-                'monthly-payment' => 803.03,
-                'commission-inc-gst' => 1_650.0,
+                'monthly-payment' => 2_001.55,
+                'commission-inc-gst' => 2_200.0,
                 'bank-fees' => 495.0,
                 'broker-fee' => 0.0,
             ])->etc());
@@ -30,9 +30,9 @@ describe('Flexi Commercial commmercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_2'))['lenders'])
             ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 9.9,
-                'customer-rate' => 11.14,
+                'customer-rate' => 11.38,
                 'term-in-months' => 60,
-                'monthly-payment' => 2_755.52,
+                'monthly-payment' => 3_269.19,
                 'commission-inc-gst' => 5_500.0,
                 'bank-fees' => 495.0,
                 'broker-fee' => 0.0,
@@ -82,7 +82,15 @@ describe('Flexi Commercial commmercial scenarios', function () {
 
     it('returns correct data for scenario 8', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_8'))['lenders'])
-            ->missing('nod-asset-flexi-commercial');
+            ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 14.9,
+                'customer-rate' => 15.01,
+                'term-in-months' => 48,
+                'monthly-payment' => 1_388.3,
+                'commission-inc-gst' => 110.0,
+                'bank-fees' => 495.0,
+                'broker-fee' => 0.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 9', function () {
@@ -100,14 +108,6 @@ describe('Flexi Commercial commmercial scenarios', function () {
 
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_10'))['lenders'])
-            ->has('nod-asset-flexi-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 16.15,
-                'customer-rate' => 16.15,
-                'term-in-months' => 84,
-                'monthly-payment' => 408.32,
-                'commission-inc-gst' => 0.0,
-                'bank-fees' => 745.0,
-                'broker-fee' => 0.0,
-            ])->etc());
+            ->missing('nod-asset-flexi-commercial');
     });
 });

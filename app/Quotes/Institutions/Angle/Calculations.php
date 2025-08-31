@@ -2,10 +2,16 @@
 
 namespace App\Quotes\Institutions\Angle;
 
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Institutions\Angle\Enums\AgeTerm;
+use App\Quotes\Institutions\Angle\Enums\AssetCategory;
 use App\Quotes\Models\Rates\AngleBaseRate;
 use Illuminate\Support\Facades\DB;
 
@@ -206,45 +212,33 @@ class Calculations implements Definitions
         return ($this->input['sub_asset_type'] == 'Boat - Trailered' || $this->input['sub_asset_type'] == 'Boat - Moared' || $this->input['sub_asset_type'] == 'Jetski') ? 4 : 0;
     }
 
-    public function getAssetCategory()
+    public function getAssetCategory(): ?string
     {
-        if ($this->input['sub_asset_type'] == 'Prime Mover') {
-            return null;
-        }
-
-        $propertyType = ($this->getResidenceDetailed() == 'Mortgage')
-            ? '(Property Owner)'
-            : '(Non Property Owner)';
-
-        if (in_array($this->input['asset_type'], ['Motor Vehicle', 'Heavy Vehicles', 'Agricultural Machinery', 'Yellow Goods'])
-            || in_array($this->input['sub_asset_type'], ['Material Handling - Fork Lifts, Scissor Lifts, etc', 'Caravan', 'Camper Trailer'])
-        ) {
-            return 'MV & Primary '.$propertyType;
-        } elseif (in_array($this->input['sub_asset_type'], ['Industrial Plant - Lathes, Presses, etc', 'Medical Equipment'])) {
-            return 'Secondary '.$propertyType;
-        } elseif (in_array($this->input['sub_asset_type'], ['Office Equipment - Copiers, Printers, etc', 'Other - Not Listed', 'Computer Hardware', 'Solar Equipment', 'POS Systems'])) {
-            return 'Tertiary '.$propertyType;
-        }
-
-        return null;
-    }
-
-    public function getEligibilityCategory()
-    {
-        return (strpos('MV & Primary', $this->getAssetCategory()) !== false) ? 'MV & Primary' : $this->getAssetCategory();
-    }
-
-    public function getRateColumn(): string
-    {
-        $abnTerm = $this->input['abn_registered_term'];
-        $gstTerm = $this->input['gst_registered_term'];
-
         return match (true) {
-            $abnTerm < 2 && $abnTerm > 0 => 'ABN < 2 - EOT 15',
-            $abnTerm >= 2 && $gstTerm < 1 => 'ABN >2years, <1 or no GST',
-            $this->getAdjustedAgeEOT() <= 10 => 'ABN >2 - EOT 10',
-            $this->getAdjustedAgeEOT() <= 15 => 'ABN >2 - EOT 15',
-            default => 'ABN >2 - EOT 20'
+            $this->input->subAssetType === AssetTypeHeavyVehicle::PrimeMover->value => null,
+            $this->isPrimaryAssets() => $this->input->isPropertyOwner()
+                ? AssetCategory::MotorVehicleAndPrimaryPropertyOwner->value
+                : AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner->value,
+            $this->isSecondaryAssets() => $this->input->isPropertyOwner()
+                ? AssetCategory::SecondaryPropertyOwner->value
+                : AssetCategory::SecondaryNonPropertyOwner->value,
+            $this->isTertiaryAssets() => $this->input->isPropertyOwner()
+                ? AssetCategory::TertiaryPropertyOwner->value
+                : AssetCategory::TertiaryNonPropertyOwner->value,
+            default => null,
+        };
+    }
+
+    public function getRateColumn(): AgeTerm
+    {
+        return match (true) {
+            $this->isAPlusEligible() => AgeTerm::APlusRate,
+            $this->isAPlusDoubleEligible() => AgeTerm::ADoublePlus,
+            $this->input->abnRegisteredTerm < 2 && $this->input->abnRegisteredTerm > 0 => AgeTerm::AbnUnderTwoYearsEotFifteen,
+            $this->input->abnRegisteredTerm >= 2 && $this->input->gstRegisteredTerm < 1 => AgeTerm::AbnOverTwoYearsNoGst,
+            $this->getAdjustedAgeEOT() <= 10 => AgeTerm::AbnOverTwoYearsEotTen,
+            $this->getAdjustedAgeEOT() <= 15 => AgeTerm::AbnOverTwoYearsEotFifteen,
+            default => AgeTerm::AbnOverTwoYearsEotTwenty
         };
     }
 
@@ -284,15 +278,9 @@ class Calculations implements Definitions
 
     public function getBaseRate()
     {
-        [$assetCategory, $age] = match (true) {
-            $this->isBirthdaySpecial() => ['MV & Primary (Property Owner)', 'Birthday Special'],
-            $this->isAPlusEligible() => ['MV & Primary (Property Owner)', 'A+ Rate'],
-            default => [$this->getAssetCategory(), $this->getRateColumn()],
-        };
-
         $rate = AngleBaseRate::where([
-            'asset_category' => $assetCategory,
-            'age' => $age,
+            'asset_category' => $this->getAssetCategory(),
+            'age' => $this->getRateColumn(),
         ])->value('rate') ?: 0;
 
         return $rate > 0 ? $rate + $this->getRateDiscount() : 0.0;
@@ -416,36 +404,33 @@ class Calculations implements Definitions
 
     public function getRateDiscount(): float
     {
-        if (! $this->isAPlusEligible() && ! $this->isBirthdaySpecial()) {
+        if (! $this->isAPlusEligible() && ! $this->isAPlusDoubleEligible()) {
             return 0.0;
         }
 
         return ($this->getNaf() > 300000
-            && IncomeVerificationMethod::tryFrom($this->input->businessIncomeVerificationMethod)?->isFullDocumentation())
+            && IncomeVerificationMethod::tryFrom($this->input->businessIncomeVerificationMethod)?->isFullDocumentation()
+            && $this->getResidenceDetailed() === 'Mortgage')
                 ? static::RATE_DISCOUNT
                 : 0.0;
     }
 
-    // A+ Eligibility
     public function isAPlusEligible()
     {
-        return ($this->getResidenceDetailed() === 'Mortgage'
-            && $this->input['abn_registered_term'] >= 4
-            && $this->input['gst_registered_term'] >= 2
+        return $this->input->abnRegisteredTerm >= 4
+            && $this->input->gstRegisteredTerm >= 2
             && $this->getRequestedAgeEOT() <= 10
-            && $this->input['credit_score_range'] >= 600
-            && $this->input['employment_type'] != 'Self Employed - Sole Trader') && (in_array($this->getAssetCategory(), ['MV & Primary (Property Owner)', 'Secondary (Property Owner)']));
+            && $this->input->creditScoreRange >= 600
+            && AssetCategory::tryFromNull($this->getAssetCategory())?->isNonTertiaryAssets();
     }
 
-    // Birthday Special
-    public function isBirthdaySpecial()
+    public function isAPlusDoubleEligible()
     {
-        return $this->getResidenceDetailed() === 'Mortgage'
-            && $this->input['abn_registered_term'] >= 8
-            && $this->input['gst_registered_term'] >= 4
+        return $this->input->abnRegisteredTerm >= 8
+            && $this->input->gstRegisteredTerm >= 4
             && $this->input->securityAge() <= 3
-            && $this->input['credit_score_range'] >= 600
-            && $this->input['employment_type'] != 'Self Employed - Sole Trader';
+            && $this->input->creditScoreRange >= 600
+            && AssetCategory::tryFromNull($this->getAssetCategory())?->isNonTertiaryAssets();
     }
 
     public function getMaxLend()
@@ -484,6 +469,39 @@ class Calculations implements Definitions
         }
 
         return min($maxLend);
+    }
+
+    private function isPrimaryAssets(): bool
+    {
+        return in_array(AssetType::tryFrom($this->input->assetType), [
+            AssetType::MotorVehicle,
+            AssetType::HeavyVehicles,
+            AssetType::AgriculturalMachinery,
+            AssetType::YellowGoods,
+        ]) || in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::MaterialHandlingForkLiftsEtc->value,
+            AssetTypeLeisure::Caravan->value,
+            AssetTypeLeisure::CamperTrailer->value,
+        ]);
+    }
+
+    private function isSecondaryAssets(): bool
+    {
+        return in_array(AssetTypeOtherEquipment::tryFrom($this->input->subAssetType), [
+            AssetTypeOtherEquipment::IndustrialPlantLathesEtc,
+            AssetTypeOtherEquipment::MedicalEquipment,
+        ]);
+    }
+
+    private function isTertiaryAssets(): bool
+    {
+        return in_array(AssetTypeOtherEquipment::tryFrom($this->input->subAssetType), [
+            AssetTypeOtherEquipment::OfficeEquipmentCopiersEtc,
+            AssetTypeOtherEquipment::OtherNotListed,
+            AssetTypeOtherEquipment::ComputerHardware,
+            AssetTypeOtherEquipment::SolarEquipment,
+            AssetTypeOtherEquipment::POSSystems,
+        ]);
     }
 
     private function getAsPercentageOrDollar()

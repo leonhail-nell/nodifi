@@ -4,7 +4,9 @@ namespace App\Quotes\Institutions\AlexBank;
 
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
-use Illuminate\Support\Facades\DB;
+use App\Quotes\Institutions\AlexBank\Enums\ComprehensiveCreditScoreRange;
+use App\Quotes\Institutions\AlexBank\Enums\VehicleAgeTerms;
+use App\Quotes\Models\Rates\AlexBankBaseRate;
 
 class Calculations implements Definitions
 {
@@ -40,43 +42,19 @@ class Calculations implements Definitions
         return ($this->input['vehicle_condition'] == 'New') ? $this->getLTVOffRetail() : $this->getLTVOffRRP();
     }
 
-    public function getBaseRate()
+    public function getBaseRate(): float
     {
-        $comprehensive_credit_score = null;
-
-        if ($this->input['credit_score_range'] > 950) {
-            $comprehensive_credit_score = '951 - PLUS';
-        } elseif ($this->input['credit_score_range'] > 900 && $this->input['credit_score_range'] < 951) {
-            $comprehensive_credit_score = '901 - 950';
-        } elseif ($this->input['credit_score_range'] > 850 && $this->input['credit_score_range'] < 901) {
-            $comprehensive_credit_score = '851 - 900';
-        } elseif ($this->input['credit_score_range'] > 800 && $this->input['credit_score_range'] < 851) {
-            $comprehensive_credit_score = '801 - 850';
-        } elseif ($this->input['credit_score_range'] > 750 && $this->input['credit_score_range'] < 801) {
-            $comprehensive_credit_score = '751 - 800';
-        } elseif ($this->input['credit_score_range'] > 700 && $this->input['credit_score_range'] < 751) {
-            $comprehensive_credit_score = '701 - 750';
-        } elseif ($this->input['credit_score_range'] > 650 && $this->input['credit_score_range'] < 701) {
-            $comprehensive_credit_score = '651 - 700';
-        } elseif ($this->input['credit_score_range'] > 600 && $this->input['credit_score_range'] < 651) {
-            $comprehensive_credit_score = '601 - 650';
-        } elseif ($this->input['credit_score_range'] == 0) {
-            $comprehensive_credit_score = '651 - 700';
-        }
-
-        $result = DB::connection('quotes')->table('alex_bank_auto_base_rates')
-            ->where('category', 'Secured')
-            ->where('comprehensive_credit_score', $comprehensive_credit_score)
-            ->where('age', 'Age 0-7 years')
-            ->first();
-
-        return ! (empty($result)) ? $result->rate : 0;
+        return AlexBankBaseRate::where([
+            'category' => 'Secured',
+            'comprehensive_credit_score' => ComprehensiveCreditScoreRange::fromCreditScore($this->input->creditScoreRange),
+            'age' => VehicleAgeTerms::fromActualTerm($this->getActualTerm()),
+        ])->value('rate') ?: 0;
     }
 
     public function getRates()
     {
         $commissionIncGst = $this->getCommissionIncGst();
-        $baseRate = (float) $this->getBaseRate() + $this->rateAddOn();
+        $baseRate = (float) $this->getBaseRate() + $this->greenVehicleDiscountAddOn();
 
         return [
             'actual' => [
@@ -130,25 +108,10 @@ class Calculations implements Definitions
         };
     }
 
-    public function rateAddOn(): float
-    {
-        return collect([
-            $this->greenVehicleDiscountAddOn(),
-            $this->sixAndSevenYearTermAddOn(),
-        ])->sum();
-    }
-
     public function greenVehicleDiscountAddOn(): float
     {
         return $this->input['electric_vehicle'] === 'Full Electric'
             ? static::RATE_ADD_ONS['green vehicle discount']
-            : 0.0;
-    }
-
-    public function sixAndSevenYearTermAddOn(): float
-    {
-        return $this->getActualTerm() > 60
-            ? static::RATE_ADD_ONS['6 and 7 year term loading']
             : 0.0;
     }
 

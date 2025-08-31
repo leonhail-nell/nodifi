@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Quotes\Data\Input;
 use App\Quotes\Institutions\AzoraCommercial\Calculations;
+use App\Quotes\Institutions\AzoraCommercial\Definitions;
 use App\Quotes\Institutions\AzoraCommercial\Enums\AssetType;
 use App\Quotes\Institutions\AzoraCommercial\Enums\ProductType;
 use Tests\Concerns\HasPayloads;
@@ -115,11 +116,11 @@ describe(Calculations::class, function () {
 
         expect($azora->getMaxLoanAmount())->toBe($expected);
     })->with([
-        'Accelerate: Property owner => $50k cap' => [1.0, 'Motor Vehicle', 'Full Time', 'Yes', 50000],
-        'Accelerate: Non-property owner => $35k cap' => [1.0, 'Motor Vehicle', 'Full Time', 'No', 35000],
-        'Streamline: Sole trader, <4 GST terms => $150k cap' => [3.0, 'Motor Vehicle', 'Self Employed - Sole Trader', 'Yes', 150000],
-        'Streamline: Full time, ≥4 GST terms, A-Asset => $250k cap' => [6.0, 'Yellow Goods', 'Full Time', 'Yes', 250000],
-        'Accelerate: Negative GST term but property owner => $50k cap' => [-3.0, 'Motor Vehicle', 'Full Time', 'Yes', 50000],
-        'Accelerate: No data => defaults to non-property owner => $35k cap' => [0, '', '', '', 35000],
+        'Accelerate: Property owner => $50k cap' => [1.0, 'Motor Vehicle', 'Full Time', 'Yes', Definitions::ACCELERATE_PROPERTY_OWNER_LIMIT],
+        'Accelerate: Non-property owner => $35k cap' => [1.0, 'Motor Vehicle', 'Full Time', 'No', Definitions::ACCELERATE_NON_PROPERTY_OWNER_LIMIT],
+        'Streamline: Sole trader, <4 GST terms => $150k cap' => [3.0, 'Motor Vehicle', 'Self Employed - Sole Trader', 'Yes', Definitions::REDUCED_MAX_LOAN_AMOUNT],
+        'Streamline: Full time, ≥4 GST terms, A-Asset => $250k cap' => [6.0, 'Yellow Goods', 'Full Time', 'Yes', Definitions::STANDARD_MAX_LOAN_AMOUNT],
+        'Accelerate: Negative GST term but property owner => $50k cap' => [-3.0, 'Motor Vehicle', 'Full Time', 'Yes', Definitions::ACCELERATE_PROPERTY_OWNER_LIMIT],
+        'Accelerate: No data => defaults to non-property owner => $35k cap' => [0, '', '', '', Definitions::ACCELERATE_NON_PROPERTY_OWNER_LIMIT],
     ]);
 });

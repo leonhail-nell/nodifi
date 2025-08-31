@@ -2,12 +2,17 @@
 
 namespace App\Quotes\Institutions\Dynamoney;
 
+use App\Enums\LoanTerm;
 use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
+use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Institutions\Dynamoney\Enums\Category;
+use App\Quotes\Institutions\Dynamoney\Enums\VehicleAge;
 use App\Quotes\Models\Rates\DynamoneyBaseRate;
 use Illuminate\Support\Facades\DB;
 
@@ -54,44 +59,34 @@ class Calculations implements Definitions
         return static::CHATTEL_MORTGAGE_LENDER_FEE + static::PPSR;
     }
 
-    public function getMaxTerm()
+    public function getMaxTerm(): LoanTerm
     {
-        $rateChart = $this->getRateChartSelection();
         $currentAssetAge = $this->getCurrentAssetAge();
 
-        if ($rateChart == 1 || $rateChart == 5) {
-            if ($currentAssetAge <= 8) {
-                return 84;
-            } elseif ($currentAssetAge == 9) {
-                return 72;
-            } elseif ($currentAssetAge >= 10) {
-                return 60;
-            }
-        } else {
-            return 60;
+        if (! $this->getRateChartSelection()?->isTierOneOrTierTwo()) {
+            return LoanTerm::TERM_60_MONTHS;
         }
+
+        return match (true) {
+            $currentAssetAge <= 8 => LoanTerm::TERM_84_MONTHS,
+            $currentAssetAge === 9 => LoanTerm::TERM_72_MONTHS,
+            default => LoanTerm::TERM_60_MONTHS,
+        };
     }
 
-    public function getMaxAgeAtEndOfTerm()
+    public function getMaxAgeAtEndOfTerm(): int
     {
         $rateChart = $this->getRateChartSelection();
 
-        if ($rateChart == 5) {
-            return 15;
-        } elseif (in_array($this->input['sub_asset_type'], ['Rigid Truck (> 4.5t)', 'Prime Mover', 'Trailer (truck)'])) {
-            return 25;
-        } elseif (in_array($this->input['sub_asset_type'], ['Crane', 'Material Handling - Fork Lifts, Scissor Lifts, etc', 'Bus'])
-            || in_array($this->input['asset_type'], ['Yellow Goods', 'Agricultural Machinery'])) {
-            return 20;
-        } elseif (in_array($this->input['sub_asset_type'], ['Caravan', 'Camper Trailer', 'Industrial Plant - Lathes, Presses, etc', 'Medical Equipment'])) {
-            return 15;
-        } elseif ($this->input['sub_asset_type'] == 'Solar Equipment') {
-            return 7;
-        } elseif ($rateChart == 3 || $rateChart == 4) {
-            return 5;
-        }
-
-        return 0;
+        return match (true) {
+            $rateChart?->isTierOne(),
+            $this->isIndustrialSubAsset() => self::MAXIMUM_AGE_TERM_MOTOR_VEHICLE_INDUSTRIAL_SUB_ASSETS,
+            $this->isHeavyVehicle() => self::MAXIMUM_AGE_TERM_HEAVY_VEHICLE,
+            $this->isIndustrialAsset() => self::MAXIMUM_AGE_TERM_INDUSTRIAL_ASSETS,
+            $this->input->subAssetType === AssetTypeOtherEquipment::SolarEquipment->value => self::MAXIMUM_AGE_TERM_SOLAR_EQUIPMENT,
+            $rateChart?->isTierThreeOrTierFour() => self::MAXIMUM_AGE_TERM_SPECIALISED_OTHER_EQUIPMENTS,
+            default => 0,
+        };
     }
 
     public function getCurrentAssetAge()
@@ -128,7 +123,7 @@ class Calculations implements Definitions
 
     public function getActualTerm()
     {
-        return min($this->getMaxTerm(), $this->getAdjustedAcceptableTerm());
+        return min($this->getMaxTerm()->value, $this->getAdjustedAcceptableTerm());
     }
 
     public function getPaymentTerms()
@@ -160,17 +155,16 @@ class Calculations implements Definitions
         }
     }
 
-    public function getMaxNafFullDoc()
+    public function getMaxNafFullDoc(): float
     {
-        $rateChartNumber = $this->getRateChartSelection();
-
-        if ($rateChartNumber == 1) {
-            return ($this->input->isPropertyOwner()) ? 1000000 : 250000;
-        } elseif (in_array($rateChartNumber, [2, 3, 4])) {
-            return ($this->input->isPropertyOwner()) ? 500000 : 250000;
-        } else {
-            return ($this->input->isPropertyOwner()) ? 1000000 : 250000;
-        }
+        return match (true) {
+            $this->getRateChartSelection()?->isTierThreeOrTierFour() => $this->input->isPropertyOwner()
+                ? self::NAF_TIER_3_AND_4_PROPERTY_OWNER
+                : self::NAF_NON_PROPERTY_OWNER,
+            default => $this->input->isPropertyOwner()
+                ? self::NAF_TIER_1_AND_TIER_2_PROPERTY_OWNER
+                : self::NAF_NON_PROPERTY_OWNER,
+        };
     }
 
     public function getActualBrokerFee()
@@ -225,35 +219,15 @@ class Calculations implements Definitions
         return ($this->input['vendor_type'] == 'Dealer') ? 125 : 100;
     }
 
-    public function getRateChartSelection()
+    public function getRateChartSelection(): ?Category
     {
-        $selections = [
-            'Tier 2' => (in_array($this->input['asset_type'], [
-                'Heavy Vehicles',
-                'Yellow Goods',
-                'Agricultural Machinery',
-            ]) || in_array($this->input['sub_asset_type'], [
-                'Material Handling - Fork Lifts, Scissor Lifts, etc',
-                'Caravan',
-                'Camper Trailer',
-            ])) ? $this->rateChartSelection['Tier 2'] : 0,
-
-            'Tier 3' => in_array($this->input['sub_asset_type'], [
-                'Industrial Plant - Lathes, Presses, etc',
-                'Solar Equipment',
-                'Medical Equipment',
-            ]) ? $this->rateChartSelection['Tier 3'] : 0,
-
-            'Tier 4' => in_array($this->input['sub_asset_type'], [
-                'Office Equipment - Copiers, Printers, etc',
-                'Computer Hardware',
-                'Other - Not listed',
-            ]) ? $this->rateChartSelection['Tier 4'] : 0,
-
-            'Tier 1' => $this->input['asset_type'] === 'Motor Vehicle' ? $this->rateChartSelection['Tier 1'] : 0,
-        ];
-
-        return array_sum($selections);
+        return match (true) {
+            $this->isMotorVehicle() => Category::TierOne,
+            $this->isHeavyOrCertainLeisure() => Category::TierTwo,
+            $this->isIndustrialOrSpecialised() => Category::TierThree,
+            $this->isOfficeOrMiscellaneous() => Category::TierFour,
+            default => null,
+        };
     }
 
     public function getMvRateRow()
@@ -286,43 +260,17 @@ class Calculations implements Definitions
         return 'n/a';
     }
 
-    public function getRateRowLookup()
-    {
-        $rateChartNumber = $this->getRateChartSelection();
-        $category = array_search($rateChartNumber, $this->rateChartSelection);
-        $rateColumn = $this->input['vehicle_condition'];
-
-        switch ($category) {
-            case 'Tier 1':
-                return [$category, $rateColumn, null];
-
-            case 'Tier 2':
-                return [$category, $rateColumn, null];
-
-            case 'Tier 3':
-                return ['Tier 3 and 4', $rateColumn, 'Tier 3'];
-
-            case 'Tier 4':
-                return ['Tier 3 and 4', $rateColumn, 'Tier 4'];
-
-            default:
-                return [];
-        }
-    }
-
     public function getBaseRate(): float
     {
-        [$category, $term, $type] = $this->getRateRowLookup();
+        $category = $this->getRateChartSelection();
+        $term = $category?->isTierOneOrTierTwo()
+            ? VehicleAge::fromAssetAge($this->getCurrentAssetAge())
+            : VehicleAge::fromVehicleCondition($this->input->vehicleCondition);
 
-        if ($this->qualifiesForPromoRate()) {
-            $rate = self::PROMO_RATE;
-        } else {
-            $rate = DynamoneyBaseRate::where([
-                'category' => $category,
-                'type' => $type,
-                'term' => $term,
-            ])->value('rate') ?: 0.0;
-        }
+        $rate = DynamoneyBaseRate::where([
+            'category' => $category,
+            'term' => $term,
+        ])->value('rate') ?: 0.0;
 
         return $rate > 0 ? $rate + $this->getRateLoadings() : $rate;
     }
@@ -441,22 +389,16 @@ class Calculations implements Definitions
 
         return [
             'Director Score < 500' => ($creditScore > 0 && $creditScore < 500)
-                ? static::RATE_LOADINGS['Director Score < 500']
+                ? static::RATE_LOADINGS_DIRECTOR_SCORE
                 : 0.0,
             'Private Sale' => in_array($this->input->vendorType, [SaleType::privateSale(), SaleType::refinance(), SaleType::saleBuyback()])
-                ? static::RATE_LOADINGS['Private Sale']
-                : 0.0,
-            'Yellow Goods' => $this->input->assetType === AssetType::YellowGoods->value
-                ? static::RATE_LOADINGS['Yellow Goods']
+                ? static::RATE_LOADINGS_PRIVATE_SALE
                 : 0.0,
             'Non-property owner' => $this->input->isPropertyOwner() === false
-                ? static::RATE_LOADINGS['Non-property owner']
+                ? static::RATE_LOADINGS_NON_PROPERTY
                 : 0.0,
             'ABN/GST age < 24 months' => ($this->input['abn_registered_term'] < 2 || $this->input['gst_registered_term'] < 2)
-                ? static::RATE_LOADINGS['ABN/GST age < 24 months']
-                : 0.0,
-            'Paid adverse' => ($this->input['credit_history'] != 'No Infringements')
-                ? static::RATE_LOADINGS['Paid adverse']
+                ? static::RATE_LOADINGS_ABN_GST_AGE
                 : 0.0,
             'Tier 1 and 2 Age Loadings' => $this->tierOneAndTwoLoading(),
         ];
@@ -526,7 +468,7 @@ class Calculations implements Definitions
     public function getBalloonAllowableRate()
     {
         $result = DB::connection('quotes')->table('dynamoney_allowable_balloon')
-            ->where('row', $this->getBalloonRow())
+            ->where('row', $this->getRateChartSelection()?->value)
             ->where('column', $this->getBalloonColumn())
             ->first();
 
@@ -542,9 +484,71 @@ class Calculations implements Definitions
         return $this->input->securityAge() + ($this->getActualTerm() / 12);
     }
 
-    public function qualifiesForPromoRate(): bool
+    private function isHeavyVehicle(): bool
     {
-        return $this->qualifyAbnGstOverFiveYears() && $this->qualifyTiersAssets() && $this->qualifyNoYellowGoodsNorMaterialHandlingForkLifts();
+        return in_array($this->input->subAssetType, [
+            AssetTypeHeavyVehicle::RigidTruck45t->value,
+            AssetTypeHeavyVehicle::PrimeMover->value,
+            AssetTypeHeavyVehicle::TrailerTruck->value,
+        ]);
+    }
+
+    private function isIndustrialAsset(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeHeavyVehicle::Crane->value,
+            AssetTypeHeavyVehicle::Bus->value,
+            AssetTypeOtherEquipment::MaterialHandlingForkLiftsEtc->value,
+        ]) || in_array($this->input->assetType, [
+            AssetType::YellowGoods->value,
+            AssetType::AgriculturalMachinery->value,
+        ]);
+    }
+
+    private function isIndustrialSubAsset(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeLeisure::Caravan->value,
+            AssetTypeLeisure::CamperTrailer->value,
+            AssetTypeOtherEquipment::IndustrialPlantLathesEtc->value,
+            AssetTypeOtherEquipment::MedicalEquipment->value,
+        ]);
+    }
+
+    private function isMotorVehicle(): bool
+    {
+        return $this->input->assetType === AssetType::MotorVehicle->value;
+    }
+
+    private function isHeavyOrCertainLeisure(): bool
+    {
+        return in_array($this->input->assetType, [
+            AssetType::HeavyVehicles->value,
+            AssetType::YellowGoods->value,
+            AssetType::AgriculturalMachinery->value,
+        ]) || in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::MaterialHandlingForkLiftsEtc->value,
+            AssetTypeLeisure::Caravan->value,
+            AssetTypeLeisure::CamperTrailer->value,
+        ]);
+    }
+
+    private function isIndustrialOrSpecialised(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::IndustrialPlantLathesEtc->value,
+            AssetTypeOtherEquipment::SolarEquipment->value,
+            AssetTypeOtherEquipment::MedicalEquipment->value,
+        ]);
+    }
+
+    private function isOfficeOrMiscellaneous(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::OfficeEquipmentCopiersEtc->value,
+            AssetTypeOtherEquipment::ComputerHardware->value,
+            AssetTypeOtherEquipment::OtherNotListed->value,
+        ]);
     }
 
     private function brokerTrailFee(): float
@@ -552,27 +556,17 @@ class Calculations implements Definitions
         return $this->getActualBrokerFee() / 11;
     }
 
-    private function tierOneAndTwoLoading()
+    private function tierOneAndTwoLoading(): float
     {
-        $vehicleAge = $this->getActualAgeAndTerm();
-
-        if (in_array($this->getRateChartSelection(), [5, 1])) {
-            if ($vehicleAge < 8) {
-                return 0;
-            }
-
-            if ($vehicleAge > 7 && $vehicleAge <= 10) {
-                return 1;
-            }
-
-            if ($vehicleAge <= 15) {
-                return 2.5;
-            } else {
-                return 3.75;
-            }
+        if (! $this->getRateChartSelection()?->isTierOneOrTierTwo()) {
+            return 0;
         }
 
-        return 0;
+        return match (true) {
+            $this->getActualAgeAndTerm() <= 10 => self::RATE_LOADINGS_TIER_1_AND_2_UNDER_10,
+            $this->getActualAgeAndTerm() <= 15 => self::RATE_LOADINGS_TIER_1_AND_2_UNDER_15,
+            default => self::RATE_LOADINGS_TIER_1_AND_2,
+        };
     }
 
     private function getAsPercentageA()
@@ -603,22 +597,6 @@ class Calculations implements Definitions
         return 0;
     }
 
-    private function qualifyAbnGstOverFiveYears(): bool
-    {
-        return $this->input->gstRegisteredTerm >= 5;
-    }
-
-    private function qualifyTiersAssets(): bool
-    {
-        return in_array($this->getRateChartSelection(), [5, 1]);
-    }
-
-    private function qualifyNoYellowGoodsNorMaterialHandlingForkLifts(): bool
-    {
-        return $this->input->assetType !== AssetType::YellowGoods->value
-            || $this->input->subAssetType !== AssetTypeOtherEquipment::MaterialHandlingForkLiftsEtc->value;
-    }
-
     private function getAsPercentageB()
     {
         $baseRate = $this->getBaseRate();
@@ -635,28 +613,6 @@ class Calculations implements Definitions
             'payment' => $payment = CommonHelper::pmt($lenderRate / 12, $actualTerm, $nafIncBrokerage, $residualAmount, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE,
             'customer_rate' => CommonHelper::rate($actualTerm, $payment, -$pv, $residualAmount, $paymentTerms) * 12,
         ];
-    }
-
-    private function getBalloonRow()
-    {
-        $chart = $this->getRateChartSelection();
-
-        switch ($chart) {
-            case 5:
-                return 'Tier 1';
-
-            case 1:
-                return 'Tier 2';
-
-            case 2:
-                return 'Tier 3';
-
-            case 3:
-                return 'Tier 4';
-
-            default:
-                return null;
-        }
     }
 
     private function getBalloonColumn()
