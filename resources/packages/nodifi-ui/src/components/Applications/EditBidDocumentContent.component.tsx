@@ -56,7 +56,7 @@ export const EditBidDocumentContent = () => {
   });
   const {
     handleSubmit,
-    formState: { isValid, errors, isDirty },
+    formState: { isValid, errors, isDirty, isSubmitting },
   } = methods;
 
   const handleSave = useCallback(() => {
@@ -236,7 +236,7 @@ export const EditBidDocumentContent = () => {
           onClick={handleSend}
           loading={isSendBidLoading}
           loadingPosition="start"
-          disabled={bidSent}
+          disabled={bidSent || isSubmitting}
         >
           BID Document
         </Button>
