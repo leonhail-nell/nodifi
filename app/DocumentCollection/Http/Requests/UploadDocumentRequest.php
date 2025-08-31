@@ -38,6 +38,10 @@ class UploadDocumentRequest extends FormRequest
             'name' => [
                 'required_if:type,'.DocumentType::Custom->value,
             ],
+            'isTermsAccepted' => [
+                'required',
+                'accepted',
+            ],
         ];
     }
 }

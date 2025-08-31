@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\DocumentCollection\Actions\AcceptDocumentCollectionTerms;
 use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionFile;
@@ -38,6 +39,7 @@ it('uploads a file', function () {
         'file' => UploadedFile::fake()->create('test.pdf', 2048),
         'type' => DocumentType::Payslip,
         'personId' => $person->id,
+        'isTermsAccepted' => true,
     ])->assertNoContent();
 
     expect(DocumentCollectionFile::count())->toBeOne();
@@ -70,6 +72,7 @@ it('uploads a custom document', function () {
         'type' => DocumentType::Custom,
         'businessId' => $business->id,
         'name' => 'Foo Bar',
+        'isTermsAccepted' => true,
     ])->assertNoContent();
 
     expect(DocumentCollectionFile::count())->toBeOne();
@@ -103,6 +106,7 @@ it('returns not found if the document is void', function () {
         'type' => DocumentType::Custom,
         'personId' => $person->id,
         'name' => 'Foo Bar',
+        'isTermsAccepted' => true,
     ])->assertNotFound();
 
     expect(DocumentCollectionFile::count())->toBe(0);
@@ -126,6 +130,7 @@ it('validates the file', function (?UploadedFile $file) {
         'type' => DocumentType::Custom,
         'personId' => $person->id,
         'name' => 'Foo Bar',
+        'isTermsAccepted' => true,
     ])->assertJsonValidationErrors(['file']);
 })->with([
     'Missing' => fn () => null,
@@ -149,5 +154,48 @@ it('validates the name', function () {
         'type' => DocumentType::Custom,
         'personId' => $person->id,
         'name' => '',
+        'isTermsAccepted' => true,
     ])->assertJsonValidationErrors(['name']);
+});
+
+it('fails if the terms are not accepted', function () {
+    $request = DocumentCollectionRequest::factory()
+        ->withApplication()
+        ->withSubject(DocumentCollectionSubject::factory()
+            ->withPerson($person = Person::factory()->create())
+            ->create()
+        )
+        ->create();
+
+    postJson(route('api.v2.document-collection.upload', [
+        'hashId' => $request->hashed_id,
+    ]), [
+        'file' => UploadedFile::fake()->create('test.pdf', 2048),
+        'type' => DocumentType::Payslip,
+        'personId' => $person->id,
+        'isTermsAccepted' => false,
+    ])->assertJsonValidationErrors(['isTermsAccepted']);
+});
+
+it('accepts the terms', function () {
+    $request = DocumentCollectionRequest::factory()
+        ->withApplication()
+        ->withSubject(DocumentCollectionSubject::factory()
+            ->withPerson($person = Person::factory()->create())
+            ->create()
+        )
+        ->create();
+
+    AcceptDocumentCollectionTerms::shouldBeInvoked()
+        ->once()
+        ->withArgs(fn ($documentCollectionRequest, $isTermsAccepted) => $documentCollectionRequest->is($request) && $isTermsAccepted);
+
+    postJson(route('api.v2.document-collection.upload', [
+        'hashId' => $request->hashed_id,
+    ]), [
+        'file' => UploadedFile::fake()->create('test.pdf', 2048),
+        'type' => DocumentType::Payslip,
+        'personId' => $person->id,
+        'isTermsAccepted' => true,
+    ])->assertNoContent();
 });

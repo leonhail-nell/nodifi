@@ -15,6 +15,7 @@ const additionalUploadPayload = (file: DocumentCollectionUploadFormSchema['files
 
 interface UseSequentialDocumentCollectionFileUploadBeginUploadProps {
   hashId?: string;
+  isTermsAccepted: boolean;
   files: DocumentCollectionUploadFormSchema['files'];
   onProgress: () => void;
 }
@@ -34,7 +35,12 @@ export const useSequentialDocumentCollectionFileUpload = () => {
   );
 
   const beginUpload = useCallback(
-    async ({ hashId, files, onProgress }: UseSequentialDocumentCollectionFileUploadBeginUploadProps) => {
+    async ({
+      hashId,
+      isTermsAccepted,
+      files,
+      onProgress,
+    }: UseSequentialDocumentCollectionFileUploadBeginUploadProps) => {
       if (!hashId) return;
 
       setState(DocumentCollectionFinishStates.uploading);
@@ -59,6 +65,7 @@ export const useSequentialDocumentCollectionFileUpload = () => {
             data: {
               type: file.type,
               file: file.file,
+              isTermsAccepted,
               ...additionalUploadPayload(file),
             },
           });

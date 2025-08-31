@@ -77,6 +77,16 @@ const ViewDocumentCollectionRequest = () => {
     name: 'files',
   });
 
+  const isPrivacyAccepted = useWatch({
+    control: privacyControl,
+    name: 'isPrivacyAccepted',
+  });
+
+  const isTermsAccepted = useMemo(
+    () => isPrivacyAccepted || data?.existingRequest.subjects.filter((s) => !s.isForBusiness).length === 0,
+    [isPrivacyAccepted, data]
+  );
+
   const isNextButtonDisabled = useMemo(() => stepper.isCurrent('upload') && !files.length, [stepper, files]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -98,6 +108,7 @@ const ViewDocumentCollectionRequest = () => {
         (data) => {
           beginUpload({
             hashId,
+            isTermsAccepted,
             files: data.files,
             onProgress: scrollToBottom,
           });
@@ -106,7 +117,7 @@ const ViewDocumentCollectionRequest = () => {
         (errors) => console.error(errors)
       )();
     }
-  }, [stepper, privacySubmit, uploadSubmit, scrollToBottom, hashId, beginUpload]);
+  }, [stepper, privacySubmit, uploadSubmit, scrollToBottom, hashId, beginUpload, isTermsAccepted]);
 
   const handleReselectFiles = useCallback(() => {
     uploadReset();

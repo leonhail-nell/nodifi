@@ -13,6 +13,8 @@ class Term extends Model
     use HasFactory;
     use HasSnowflakes;
 
+    public const string DOCUMENTS_COLLECTION_TERM_SLUG = 'document-collection-terms-of-use-and-privacy-policy';
+
     protected const FOREIGN_KEY_NAME = 'term_id';
 
     protected $fillable = [

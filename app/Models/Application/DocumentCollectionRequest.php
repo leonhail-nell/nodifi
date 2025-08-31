@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Date;
@@ -113,6 +114,14 @@ class DocumentCollectionRequest extends Model
     {
         return $this->hasMany(
             related: DocumentCollectionFile::class,
+        );
+    }
+
+    public function commitments(): MorphToMany
+    {
+        return $this->morphToMany(
+            related: Commitment::class,
+            name: 'commitmentable',
         );
     }
 

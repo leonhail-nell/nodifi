@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\DocumentCollection\Http\Controllers;
 
+use App\DocumentCollection\Actions\AcceptDocumentCollectionTerms;
 use App\DocumentCollection\Actions\CreateDocumentCollectionFile;
 use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Http\Requests\UploadDocumentRequest;
@@ -16,6 +17,7 @@ class UploadDocumentController
         string $hashId,
         UploadDocumentRequest $request,
         CreateDocumentCollectionFile $createDocumentCollectionFile,
+        AcceptDocumentCollectionTerms $acceptDocumentCollectionTerms,
     ) {
         /** @var \App\Models\Application\DocumentCollectionRequest $documentCollectionRequest */
         $documentCollectionRequest = DocumentCollectionRequest::query()
@@ -28,6 +30,11 @@ class UploadDocumentController
         throw_if(
             $documentCollectionRequest->is_void,
             new NotFoundHttpException(),
+        );
+
+        $acceptDocumentCollectionTerms(
+            documentCollectionRequest: $documentCollectionRequest,
+            isTermsAccepted: $request->boolean('isTermsAccepted'),
         );
 
         $createDocumentCollectionFile(

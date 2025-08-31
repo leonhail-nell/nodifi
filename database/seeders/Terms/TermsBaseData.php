@@ -17,6 +17,8 @@
 
 namespace Database\Seeders\Terms;
 
+use App\Models\Application\Term;
+
 class TermsBaseData
 {
     public const TERMS = [
@@ -269,6 +271,14 @@ class TermsBaseData
             'slug' => 'portal-terms-of-use-and-privacy-policy',
             'description' => 'Acknowledgement of the portal terms of use and privacy policy',
             'content' => 'portal/terms-of-use-and-privacy-policy.jsonc',
+        ],
+
+        // Documents collection terms.
+
+        [
+            'slug' => Term::DOCUMENTS_COLLECTION_TERM_SLUG,
+            'description' => 'Acknowledgement of the documents collection terms of use and privacy policy.',
+            'content' => Term::DOCUMENTS_COLLECTION_TERM_SLUG.'.jsonc',
         ],
     ];
 }

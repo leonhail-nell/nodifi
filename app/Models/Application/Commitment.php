@@ -111,4 +111,11 @@ class Commitment extends Model
     {
         return $this->casts;
     }
+
+    public function hasTerm(Term $term): bool
+    {
+        return $this
+            ->terms
+            ->contains($term);
+    }
 }
