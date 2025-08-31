@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexApplicantData;
 use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexData;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
@@ -589,4 +591,97 @@ it('returns does not return any unmapped liabilities if not for a vehicle or if 
         ->primary->vehicles->rows->{0}->kind->toBe(Kinds\Asset::motorVehicle()->value)
         ->primary->vehicles->rows->{0}->isUnmappedLiability->toBeFalse()
         ->primary->vehicles->hasUnmappedLiability->toBeFalse();
+});
+
+it('will not show in vehicles if already exists in other investments', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add($primary = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->create([
+            'kind_id' => (string) Kinds\Asset::yellowGoods(),
+            'asset_value' => 1.00,
+        ]))
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => (string) Kinds\Liability::otherAssetLoan(),
+                'amount_financed' => 1234.45,
+                'amount_owing' => 345.56,
+                'financial_institution' => null,
+                'other_institution' => 'Bank of Haydn',
+            ]),
+            attachedExpense: Expense::factory()->create([
+                'kind_id' => (string) Kinds\Expense::otherAssetLoan(),
+                'payment_amount' => 123.34,
+                'payment_frequency' => (string) Frequency::monthly(),
+            ])
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    expect(IndexData::fromApplication($application->refresh()))
+        ->primary->vehicles->rows->toBeEmpty()
+        ->primary->otherInvestments->rows->toHaveCount(1)
+        ->primary->otherInvestments->rows->{0}->kind->toBe(Kinds\Asset::yellowGoods()->value);
+});
+
+it('will not return duplicate vehicles if contains of unmapped liabilities', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add($primary = Business::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->create([
+            'kind_id' => (string) Kinds\Asset::yellowGoods(),
+            'asset_value' => 1.00,
+        ]))
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => (string) Kinds\Liability::otherAssetLoan(),
+                'amount_financed' => 1234.45,
+                'amount_owing' => 345.56,
+                'financial_institution' => null,
+                'other_institution' => 'Bank of Haydn',
+            ]),
+            attachedExpense: Expense::factory()->create([
+                'kind_id' => (string) Kinds\Expense::otherAssetLoan(),
+                'payment_amount' => 123.34,
+                'payment_frequency' => (string) Frequency::monthly(),
+            ])
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => (string) Kinds\Liability::otherAssetLoan(),
+                'amount_financed' => 1234.45,
+                'amount_owing' => 345.56,
+                'financial_institution' => null,
+                'other_institution' => 'Bank of Haydn',
+            ]),
+            attachedExpense: Expense::factory()->create([
+                'kind_id' => (string) Kinds\Expense::otherAssetLoan(),
+                'payment_amount' => 123.34,
+                'payment_frequency' => (string) Frequency::monthly(),
+            ])
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    expect(IndexApplicantData::fromBusiness($primary))
+        ->vehicles->rows->toHaveCount(1)
+        ->vehicles->rows->{0}->kind->toBe(Kinds\Liability::otherAssetLoan()->value)
+        ->otherInvestments->rows->toHaveCount(1)
+        ->otherInvestments->rows->{0}->kind->toBe(Kinds\Asset::yellowGoods()->value);
 });
