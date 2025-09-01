@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Insights\Data;
+
+use App\Data\Casts\SpatieEnumCast;
+use App\Nodifi\Enum\Kinds\Liability;
+use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Money\Money;
+use Spatie\LaravelData\Attributes\WithCast;
+
+final class AccountInsight extends Insight
+{
+    public function __construct(
+        #[WithCast(SpatieEnumCast::class)]
+        public Liability $liability,
+        #[WithCast(SpatieEnumCast::class)]
+        public FinancialInstitution $financialInstitution,
+        public Money $amount,
+    ) {}
+}

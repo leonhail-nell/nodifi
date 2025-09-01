@@ -11,6 +11,12 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input as PropertyD
 use App\Calculators\StatementsOfPosition\Data\Input as StatementOfPositionInput;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\WALE\Data\Input as WaleInput;
+use App\Insights\Data\AccountInsight;
+use App\Insights\Data\AddressInsight;
+use App\Insights\Data\CreditInformationInsight;
+use App\Insights\Data\DriversLicenseInsight;
+use App\Insights\Data\EmploymentInsight;
+use App\Insights\Enums\InsightType;
 use Illuminate\Support\ServiceProvider;
 use Spatie\LaravelData\Support\DataConfig;
 
@@ -25,6 +31,11 @@ class LaravelDataProvider extends ServiceProvider
             CalculatorType::StatementOfPosition->value => StatementOfPositionInput::class,
             CalculatorType::PropertyDevelopmentFundingWorksheet->value => PropertyDevelopmentFundingWorksheetInput::class,
             CalculatorType::AmortisationCalculator->value => AmortisationFormData::class,
+            InsightType::Account->morphMapKey() => AccountInsight::class,
+            InsightType::Address->morphMapKey() => AddressInsight::class,
+            InsightType::CreditInformation->morphMapKey() => CreditInformationInsight::class,
+            InsightType::DriversLicense->morphMapKey() => DriversLicenseInsight::class,
+            InsightType::Employment->morphMapKey() => EmploymentInsight::class,
         ]);
     }
 }

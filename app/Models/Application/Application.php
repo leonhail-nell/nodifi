@@ -1503,6 +1503,14 @@ class Application extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Insight>
+     */
+    public function insights(): HasMany
+    {
+        return $this->hasMany(Insight::class);
+    }
+
     public function isClosed(): bool
     {
         return $this->status?->isClosedWon() || $this->status?->isClosedLost();

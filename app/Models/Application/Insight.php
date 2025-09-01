@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Insights\Data\AccountInsight;
+use App\Insights\Data\AddressInsight;
+use App\Insights\Data\CreditInformationInsight;
+use App\Insights\Data\DriversLicenseInsight;
+use App\Insights\Data\EmploymentInsight;
+use App\Insights\Data\Insight as InsightData;
+use App\Insights\Enums\DataSource;
+use App\Insights\Enums\InsightType;
+use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Insight extends Model
+{
+    /** @use HasFactory<\Database\Factories\Application\InsightFactory> */
+    use HasFactory;
+
+    use HasSnowflakes;
+    use SoftDeletes;
+
+    protected $guarded = [
+        'id',
+        'created_at',
+        'updated_at',
+        'deleted_at',
+    ];
+
+    protected $casts = [
+        'id' => 'string',
+        'data_source' => DataSource::class,
+        'type' => InsightType::class,
+        'is_hidden' => 'boolean',
+        'data' => InsightData::class,
+    ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, \App\Models\Application\Insight>
+     */
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
+
+    public function asAccount(): AccountInsight
+    {
+        return $this->data;
+    }
+
+    public function asAddress(): AddressInsight
+    {
+        return $this->data;
+    }
+
+    public function asCreditInformation(): CreditInformationInsight
+    {
+        return $this->data;
+    }
+
+    public function asDriversLicense(): DriversLicenseInsight
+    {
+        return $this->data;
+    }
+
+    public function asEmployment(): EmploymentInsight
+    {
+        return $this->data;
+    }
+}
