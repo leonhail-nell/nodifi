@@ -29,7 +29,7 @@ export const DocumentCollectionTypeOptions = [
 ] as const;
 
 export const DocumentCollectionIndividualIdentificationOptions = [
-  DocumentCollectionEnumsDocumentType.DriversLicense,
+  DocumentCollectionEnumsDocumentType.DriversLicence,
   DocumentCollectionEnumsDocumentType.Passport,
   DocumentCollectionEnumsDocumentType.Medicare,
   DocumentCollectionEnumsDocumentType.ProofOfAgeCard,

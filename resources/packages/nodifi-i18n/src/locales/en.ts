@@ -497,7 +497,7 @@ export default {
   },
   documentCollection: {
     individual: {
-      [DocumentCollectionEnumsDocumentType.DriversLicense]:
+      [DocumentCollectionEnumsDocumentType.DriversLicence]:
         "Include the front and back of the driver's licence, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
       [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]: "-",
       [DocumentCollectionEnumsDocumentType.Medicare]:

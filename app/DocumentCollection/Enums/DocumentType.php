@@ -16,7 +16,7 @@ enum DocumentType: string
 
     case Custom = 'Custom';
 
-    case DriversLicense = 'Drivers License';
+    case DriversLicence = 'Drivers Licence';
 
     case Medicare = 'Medicare';
 

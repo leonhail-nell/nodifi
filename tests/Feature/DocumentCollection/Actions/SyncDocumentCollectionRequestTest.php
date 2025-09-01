@@ -28,7 +28,7 @@ describe(SyncDocumentCollectionRequest::class, function () {
             'id' => $individual->id,
             'requestedDocuments' => [
                 [
-                    'type' => DocumentType::DriversLicense->value,
+                    'type' => DocumentType::DriversLicence->value,
                 ],
             ],
         ]);
@@ -43,7 +43,7 @@ describe(SyncDocumentCollectionRequest::class, function () {
             ->subjects->count()->toBe(1)
             ->subjects->first()->isForPerson($individual)->toBeTrue()
             ->subjects->first()->documents->count()->toBe(1)
-            ->subjects->first()->documents->first()->type->toBe(DocumentType::DriversLicense);
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::DriversLicence);
     });
 
     it('removes any subjects of an existing document collection request', function () {
@@ -67,7 +67,7 @@ describe(SyncDocumentCollectionRequest::class, function () {
             'id' => $newPerson->id,
             'requestedDocuments' => [
                 [
-                    'type' => DocumentType::DriversLicense->value,
+                    'type' => DocumentType::DriversLicence->value,
                 ],
             ],
         ]);
@@ -82,6 +82,6 @@ describe(SyncDocumentCollectionRequest::class, function () {
             ->subjects->count()->toBe(1)
             ->subjects->first()->isForPerson($newPerson)->toBeTrue()
             ->subjects->first()->documents->count()->toBe(1)
-            ->subjects->first()->documents->first()->type->toBe(DocumentType::DriversLicense);
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::DriversLicence);
     });
 });
