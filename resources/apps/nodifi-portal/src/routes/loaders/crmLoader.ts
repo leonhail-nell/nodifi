@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
-import { EnumsCrm } from '@nodifi/types';
 import { QueryKeys } from '@nodifi/ui';
+import { crmDataFromUser } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 
 export interface CrmLoaderData {
@@ -22,10 +22,5 @@ export const crmLoader = async ({ queryClient }: CrmLoaderProps) => {
     queryFn: () => clientApi.get('users/current-user'),
   });
 
-  return {
-    isMyCRM: userData?.user?.defaultGroup?.crm === EnumsCrm.MyCRM,
-    isNodifiCRM: userData?.user?.defaultGroup?.crm === EnumsCrm.NodifiCRM,
-    isCRM:
-      userData?.user?.defaultGroup?.crm === EnumsCrm.MyCRM || userData?.user?.defaultGroup?.crm === EnumsCrm.NodifiCRM,
-  };
+  return crmDataFromUser(userData?.user);
 };

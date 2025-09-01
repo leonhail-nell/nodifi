@@ -1,16 +1,16 @@
-import { CrmLoaderData } from '@/routes/loaders/crmLoader';
 import { Box, Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ActionBar, BlockNavigation, useLoaderData } from '@nodifi/ui';
-import { useState } from 'react';
+import { ActionBar, BlockNavigation } from '@nodifi/ui';
+import { crmDataFromUser } from '@nodifi/utils';
+import { useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { actionItems, navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout, user } = useAuth();
-  const { isCRM } = useLoaderData<CrmLoaderData>();
   const [open, setOpen] = useState(true);
   const theme = useTheme();
+  const { isCRM } = useMemo(() => crmDataFromUser(user), [user]);
 
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>

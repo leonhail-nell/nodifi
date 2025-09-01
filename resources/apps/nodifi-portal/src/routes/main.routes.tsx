@@ -35,7 +35,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
       ...documentCollectionRoutes({ queryClient }),
       ...bankStatementsRoutes({ queryClient }),
       {
-        loader: async () => await crmLoader({ queryClient }),
         element: (
           <ProtectedRoute
             onLoading={<PageLoader isLoading />}

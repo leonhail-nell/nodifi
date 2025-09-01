@@ -1,5 +1,6 @@
 export { convertModule } from './convertModule';
 export { createThemePalette } from './createThemePalette';
+export { crmDataFromUser } from './crmDataFromUser';
 export { getColorSwatches } from './getColorSwatches';
 export { getSearchParamsFromRequest } from './getSearchParams';
 export { getThemeLogo } from './getThemeLogo';
