@@ -141,6 +141,7 @@ export const DocumentCollectionRequestsExistingRequests = ({
                   disabled={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === request.id}
                   loading={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === request.id}
                   onClick={() => handleRevokeAccess(request)}
+                  data-dd-action-name="Revoke Document Collection Access"
                 >
                   Revoke Access
                 </Button>

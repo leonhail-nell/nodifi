@@ -255,6 +255,9 @@ export const DocumentCollectionRequestsDrawer = () => {
         buttonProps: {
           disabled: !isValid || !recipientValue || !isConfigurationFilled || isOperationLoading,
           loading: isOperationLoading,
+          'data-dd-action-name': !!selectedExistingRequest
+            ? 'Re-Send Document Collection Request'
+            : 'Send Document Collection Request',
         },
       }}
       secondaryAction={{
@@ -268,6 +271,7 @@ export const DocumentCollectionRequestsDrawer = () => {
           buttonProps: {
             disabled: !selectedRecipient || isOperationLoading,
             loading: isOperationLoading || isLoadingUpdateDocumentCollectionRequests,
+            'data-dd-action-name': 'Save Document Collection Configuration',
           },
         },
       })}

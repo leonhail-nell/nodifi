@@ -355,6 +355,9 @@ export const SendBankStatementRequestDrawer = () => {
         buttonProps: {
           disabled: !selectedRecipient || isSubjectsMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
           loading: isOperationLoading,
+          'data-dd-action-name': !!selectedExisitingAccess
+            ? 'Re-Send Bank Statement Request'
+            : 'Send Bank Statement Request',
         },
       }}
       secondaryAction={{
@@ -369,6 +372,7 @@ export const SendBankStatementRequestDrawer = () => {
             disabled:
               !selectedRecipient || isSubjectsMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
             loading: isLoadingSendBankStatement || isLoadingUpdateBankStatement,
+            'data-dd-action-name': 'Save Bank Statement Configuration',
           },
         },
       })}
@@ -510,6 +514,7 @@ export const SendBankStatementRequestDrawer = () => {
                           disabled={isLoadingRevokeBankStatement && revokeAccessId === request.id}
                           loading={isLoadingRevokeBankStatement && revokeAccessId === request.id}
                           onClick={() => handleRevokeAccess(request)}
+                          data-dd-action-name="Revoke Bank Statement Access"
                         >
                           Revoke Access
                         </Button>

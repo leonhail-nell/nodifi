@@ -1,7 +1,8 @@
 import { Theme } from '@emotion/react';
-import { Alert, AlertProps, Box, Button, ButtonProps, Drawer, Stack, SxProps, Typography } from '@mui/material';
+import { Alert, AlertProps, Box, Button, Drawer, Stack, SxProps, Typography } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ResponsiveStyleValue } from '@mui/system';
+import { ButtonProps } from '@nodifi/types';
 import { Property } from 'csstype';
 import { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { ModalActions } from '../../../types';
