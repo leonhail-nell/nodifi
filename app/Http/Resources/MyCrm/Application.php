@@ -4,6 +4,7 @@ namespace App\Http\Resources\MyCrm;
 
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\SplitCalculator;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
@@ -40,7 +41,7 @@ class Application extends JsonResource
             'lender' => $this->loan->actualLender?->slug,
             'purchase-price' => $this->purchases->sum('purchase_price') ?: null,
             'repayment-amount' => $this->loan->getRepayment() ?: null,
-            'repayment-frequency' => $this->loan->actual_payment_frequency,
+            'repayment-frequency' => $this->repaymentFrequency(),
             'loan-term' => $this->loan->actual_term_months ?: null,
             'referrer-commission' => (is_null($this->loan) || ($splitCalculator = SplitCalculator::fromLoan($this->loan)->toMoney())->isZero())
                 ? null
@@ -66,5 +67,13 @@ class Application extends JsonResource
             ]),
             'updated-at' => (max($this->updated_at, $this->loan->updated_at, $this->purchases->max('updated_at')))?->toDateString(),
         ];
+    }
+
+    private function repaymentFrequency(): ?string
+    {
+        return match ($this->loan?->actual_payment_frequency) {
+            Frequency::structured()->value => (string) Frequency::monthly()->value,
+            default => $this->loan->actual_payment_frequency,
+        };
     }
 }

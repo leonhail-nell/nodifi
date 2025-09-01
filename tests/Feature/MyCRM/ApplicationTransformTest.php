@@ -10,6 +10,7 @@ use App\Models\Application\Purchase;
 use App\Models\Model;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\Frequency;
 use App\User;
 use DateTime;
 use Illuminate\Support\Facades\Storage;
@@ -702,5 +703,24 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertSuccessful();
 
         $this->assertEquals('Draft', $response->json('data.status'));
+    }
+
+    #[Test]
+    public function it_maps_structured_payments_to_monthly(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()->owned($this->resolveActor('admin'))->create();
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create(['actual_payment_frequency' => Frequency::structured()->value]);
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful();
+
+        $this->assertEquals('Monthly', $response->json('data.repayment-frequency'));
     }
 }
