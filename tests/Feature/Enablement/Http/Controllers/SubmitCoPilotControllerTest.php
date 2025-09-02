@@ -88,7 +88,7 @@ describe(SubmitCoPilotController::class, function () {
             'application' => $application->guid,
         ]))
             ->assertUnprocessable()
-            ->assertValidationFields('application');
+            ->assertJsonValidationErrors('application');
     });
 
     it('will throw a validation exception if application missing key information for the mapping service to process', function (Application $application, array $expectedValidationErrors) {
@@ -102,10 +102,13 @@ describe(SubmitCoPilotController::class, function () {
             'application' => $application->guid,
         ]))
             ->assertUnprocessable()
-            ->assertValidationFields(...$expectedValidationErrors);
+            ->assertJsonValidationErrors($expectedValidationErrors);
     })->with([
         'Empty Application' => [
-            fn () => Application::factory()->withLoan()->create(),
+            fn () => Application::factory()->withLoan()->create([
+                'group_id' => $this->resolveActor('admin')->default_group_id,
+                'owner_user_id' => $this->resolveActor('admin')->id,
+            ]),
             [
                 'applicantType',
                 'personExists',
@@ -129,7 +132,10 @@ describe(SubmitCoPilotController::class, function () {
                             ->make()
                     );
                 })
-                ->create(),
+                ->create([
+                    'group_id' => $this->resolveActor('admin')->default_group_id,
+                    'owner_user_id' => $this->resolveActor('admin')->id,
+                ]),
             [
                 'primaryApplicant.email',
                 'primaryApplicant.first_name',
@@ -145,7 +151,10 @@ describe(SubmitCoPilotController::class, function () {
                         'business_legal_name' => null,
                     ]);
                 })
-                ->create(),
+                ->create([
+                    'group_id' => $this->resolveActor('admin')->default_group_id,
+                    'owner_user_id' => $this->resolveActor('admin')->id,
+                ]),
             [
                 'primaryBusinessLegalName',
             ],
@@ -153,7 +162,10 @@ describe(SubmitCoPilotController::class, function () {
         'Business application with no people on the part tree' => [
             fn () => Application::factory()
                 ->withCommercialApplicant(Kinds\Business::company())
-                ->create(),
+                ->create([
+                    'group_id' => $this->resolveActor('admin')->default_group_id,
+                    'owner_user_id' => $this->resolveActor('admin')->id,
+                ]),
             [
                 'personExists',
             ],
@@ -167,7 +179,8 @@ describe(SubmitCoPilotController::class, function () {
             ->coPilotApplication()
             ->withActiveAssisterSubmissions()
             ->create([
-                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+                'group_id' => ($user = $this->resolveActor('user'))->default_group_id,
+                'owner_user_id' => $user->id,
             ]);
 
         $user->defaultGroup->settings->canSubmitCoPilot = true;
@@ -203,7 +216,8 @@ describe(SubmitCoPilotController::class, function () {
         $application = Application::factory()
             ->commercialEntity()
             ->create([
-                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+                'group_id' => ($user = $this->resolveActor('user'))->default_group_id,
+                'owner_user_id' => $user->id,
             ]);
 
         $user->defaultGroup->settings->canSubmitCoPilot = true;
@@ -240,7 +254,8 @@ describe(SubmitCoPilotController::class, function () {
         $application = Application::factory()
             ->commercialEntity()
             ->create([
-                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+                'group_id' => ($user = $this->resolveActor('user'))->default_group_id,
+                'owner_user_id' => $user->id,
             ]);
 
         $user->defaultGroup->crm = Crm::NodifiCRM;
@@ -277,7 +292,8 @@ describe(SubmitCoPilotController::class, function () {
         $application = Application::factory()
             ->coPilotApplication($hub)
             ->create([
-                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+                'group_id' => ($user = $this->resolveActor('user'))->default_group_id,
+                'owner_user_id' => $user->id,
             ]);
 
         $user->defaultGroup->settings->canSubmitCoPilot = true;
@@ -294,5 +310,39 @@ describe(SubmitCoPilotController::class, function () {
             ->locked->toEqual(1);
 
         Queue::assertPushed(PushApplicationToNodifiCrm::class);
+    });
+
+    it('prevent an admin being able to submit a co-pilot application on behalf of the referrer', function () {
+        Queue::fake([
+            PushApplicationToNodifiCrm::class,
+        ]);
+
+        $admin = $this->resolveActor('admin');
+        $admin->defaultGroup->settings->canSubmitCoPilot = true;
+        $admin->defaultGroup->save();
+        Passport::actingAs($admin);
+
+        $hub = ReferralHub::supportsCoPilot()
+            ->first();
+
+        User::factory()
+            ->groupAppManager()
+            ->hasAttached($hub->group)
+            ->create([
+                'default_group_id' => $hub->group_id,
+            ]);
+
+        $application = Application::factory()
+            ->commercialEntity()
+            ->for(User::factory()->active()->create(), 'owner')
+            ->create();
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('application');
+
+        Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
     });
 });

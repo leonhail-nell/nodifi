@@ -28,6 +28,13 @@ final readonly class SubmitCoPilot
             ])
         );
 
+        throw_unless(
+            $application->group_id === $referrer->default_group_id,
+            ValidationException::withMessages([
+                'application' => 'You must be associated to the same group as this application to submit as a co-pilot.',
+            ])
+        );
+
         $this->checkApplicationMeetsMinimumRequirements($application);
 
         $this->updateReferralDetails($application, $referrer);

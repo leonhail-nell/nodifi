@@ -318,7 +318,7 @@ describe('Business application details', () => {
         return HttpResponse.json(
           {
             errors: {
-              primaryBusinessLegalName: ['Primary business legal name'],
+              primaryBusinessLegalName: ['Primary Business Legal Name'],
             },
           },
           { status: 422 }

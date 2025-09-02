@@ -37,8 +37,8 @@ export const SubmitCoPilotDialog = ({ application }: { application?: string }) =
   }, [close, resetValidationErrors]);
 
   const errors = useMemo(() => {
-    return Object.entries(validationErrors?.response?.data.errors || {}).map(([field, message]) =>
-      startCase(message[0] ?? field)
+    return Object.entries(validationErrors?.response?.data.errors || {}).map(
+      ([field, message]) => message[0] ?? startCase(field)
     );
   }, [validationErrors?.response?.data.errors]);
 
