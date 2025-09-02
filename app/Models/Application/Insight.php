@@ -14,6 +14,7 @@ use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -72,5 +73,10 @@ class Insight extends Model
     public function asEmployment(): EmploymentInsight
     {
         return $this->data;
+    }
+
+    protected function scopeHidden(Builder $query): Builder
+    {
+        return $query->where('is_hidden', true);
     }
 }

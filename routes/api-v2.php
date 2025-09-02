@@ -233,7 +233,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('{application:guid}/available-owners', GetAvailableOwnersController::class)->name('available-owners');
             Route::post('{application:guid}/duplicate', DuplicateApplicationController::class)->name('duplicate');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
-            Route::get('{application:guid}/insights', Insights\GetInsightsController::class)->name('insights');
+
+            Route::prefix('{application:guid}/insights')->name('insights.')->group(function () {
+                Route::get('/', Insights\GetInsightsController::class)->name('index');
+                Route::post('{insight:id}/hide', Insights\HideInsightController::class)->name('hide');
+            });
 
             Route::prefix('{application:guid}/sms')->name('sms.')->group(function () {
                 Route::get('/', GetSmsMessagesController::class)->name('index');

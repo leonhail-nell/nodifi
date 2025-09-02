@@ -79,7 +79,7 @@ beforeEach(function () {
 
 describe(GetInsightsController::class, function () {
     it('authenticates the endpoint', function () {
-        getJson(route('api.v2.applications.insights', [
+        getJson(route('api.v2.applications.insights.index', [
             'application' => $this->application->guid,
         ]))->assertUnauthorized();
     });
@@ -87,7 +87,7 @@ describe(GetInsightsController::class, function () {
     it('returns all insights', function () {
         Passport::actingAs($this->resolveActor('user'));
 
-        getJson(route('api.v2.applications.insights', [
+        getJson(route('api.v2.applications.insights.index', [
             'application' => $this->application->guid,
         ]))
             ->assertOk()
@@ -171,5 +171,37 @@ describe(GetInsightsController::class, function () {
                     )
                 )
             );
+    });
+
+    it('can filter insights by type', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        getJson(route('api.v2.applications.insights.index', [
+            'application' => $this->application->guid,
+            'type' => [InsightType::Address->value, InsightType::DriversLicense->value],
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->count(2)
+                ->has('0', fn (AssertableJson $json) => $json
+                    ->where('type', InsightType::Address->value)
+                    ->etc()
+                )
+                ->has('1', fn (AssertableJson $json) => $json
+                    ->where('type', InsightType::DriversLicense->value)
+                    ->etc()
+                )
+            );
+    });
+
+    it('fails if the type filter is not a valid insight type', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        getJson(route('api.v2.applications.insights.index', [
+            'application' => $this->application->guid,
+            'type' => ['something'],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrorFor('type.0');
     });
 });
