@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Data\Applications;
+namespace App\Data\Applications\Customer;
 
 use App\Data\Data;
 use App\Enums\Applications\ProductType;
@@ -13,7 +13,7 @@ use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class CustomerApplicationData extends Data
+class ApplicationData extends Data
 {
     public function __construct(
         public string $id,

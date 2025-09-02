@@ -97,6 +97,7 @@ use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\GetAvailableOwnersController;
 use App\Http\Controllers\Api\Application\GetCustomerApplicationsController;
+use App\Http\Controllers\Api\Application\GetCustomerIndividualApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\Application\SyncNodifiCrmContactWithMyCrmController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -229,6 +230,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
         Route::middleware(AuthorizeApplicationForms::class)->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('show');
+            Route::get('{application:guid}/customer/individual', GetCustomerIndividualApplicationController::class)->name('customer.individual-application');
             Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
             Route::get('{application:guid}/available-owners', GetAvailableOwnersController::class)->name('available-owners');
             Route::post('{application:guid}/duplicate', DuplicateApplicationController::class)->name('duplicate');

@@ -186,6 +186,7 @@ export { BankStatementsComplete } from './BankStatements/BankStatementsComplete.
 export { BankStatementsLoader } from './BankStatements/BankStatementsLoader.component';
 export { BankStatementsMultibankIframe } from './BankStatements/BankStatementsMultibankIframe.component';
 export { BankStatementsSecurityInformation } from './BankStatements/BankStatementsSecurityInformation.component';
+export { BankStatementsStepper } from './BankStatements/BankStatementsStepper.component';
 
 // BASCalculator components
 export { BASCalculatorDrawer } from './BASCalculator/BASCalculatorDrawer.component';

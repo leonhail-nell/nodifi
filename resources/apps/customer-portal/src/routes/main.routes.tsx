@@ -150,6 +150,11 @@ export const mainRoutes = (): RouteObject[] => [
                         path: paths.applications.application.individual.expenses.path,
                         lazy: async () => await import('@/pages/Application/Expenses.page').then(convertModule()),
                       },
+                      {
+                        path: paths.applications.application.individual.bankStatements.path,
+                        lazy: async () =>
+                          await import('@/pages/Application/ViewBankStatementRequest.page').then(convertModule()),
+                      },
                     ],
                   },
                 ],

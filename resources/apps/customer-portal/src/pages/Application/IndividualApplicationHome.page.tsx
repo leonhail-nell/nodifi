@@ -1,30 +1,22 @@
 import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
+import { BankStatementNavButton } from '@/components/Application/BankStatementNavButton.component';
+import { useCustomerIndividualApplication } from '@/hooks/useCustomerIndividualApplication';
 import { paths } from '@/routes/paths';
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import Portrait from '@mui/icons-material/Portrait';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
-import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } from '@mui/material';
+import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography, useMediaQuery } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import {
-  LayoutGrid,
-  NavigationBack,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-  StyledCard,
-  useApplicants,
-  useApplication,
-} from '@nodifi/ui';
+import { LayoutGrid, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, StyledCard } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 export const IndividualApplicationHome = () => {
   const { applicationId } = useParams();
-  const { data: application } = useApplication(applicationId);
-  const { data: applicants } = useApplicants(applicationId);
+  const { data: application } = useCustomerIndividualApplication(applicationId);
+  const isSmallMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const formattedCreatedDate = useMemo(
     () =>
@@ -54,7 +46,7 @@ export const IndividualApplicationHome = () => {
               {application.guid}
             </Typography>
 
-            <Chip label={t(`clientPortal.application.status`, application.status)} color={'info'} />
+            {!isSmallMobile && <Chip label={t(`clientPortal.application.status`, application.status)} color={'info'} />}
           </Stack>
         </Stack>
       </PageHeader>
@@ -78,7 +70,7 @@ export const IndividualApplicationHome = () => {
             to your broker below.
           </Typography>
           <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={3} justifyItems={'stretch'}>
-            {applicants?.map((applicant, index) => (
+            {application.applicants?.map((applicant, index) => (
               <StyledCard key={index}>
                 <Stack mb={2} spacing={2} direction={'row'} alignItems={'center'}>
                   <Typography variant="h6">{applicant.entity.name}</Typography>
@@ -116,7 +108,7 @@ export const IndividualApplicationHome = () => {
               </StyledCard>
             ))}
 
-            {applicants?.length && applicants.length <= 1 && (
+            {application.applicants?.length && application.applicants.length <= 1 && (
               <ButtonBase
                 to={paths.applications.application.individual.people.create.href(applicationId)}
                 component={Link}
@@ -163,8 +155,8 @@ export const IndividualApplicationHome = () => {
 
           <Typography variant={'h4'}>Bank Statements</Typography>
 
-          <Stack direction={'row'} spacing={3}>
-            <Stack width={'50%'} spacing={1}>
+          <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
+            <Stack spacing={1}>
               <Typography color={'textSecondary'} variant={'small'}>
                 As part of the application process we need to collect bank statements as supporting documents in order
                 to assess your loan application and gain a full picture of your recent finances.
@@ -179,7 +171,13 @@ export const IndividualApplicationHome = () => {
                 Illion Open Banking solutions at no cost to you.
               </Typography>
             </Stack>
-          </Stack>
+
+            <Stack spacing={1} divider={<Divider />}>
+              {application.bankStatementRequests.map((request) => (
+                <BankStatementNavButton key={request.id} applicationId={applicationId} bankStatementRequest={request} />
+              ))}
+            </Stack>
+          </LayoutGrid>
 
           {!application.factFindLocked && (
             <Stack alignItems={'center'}>
