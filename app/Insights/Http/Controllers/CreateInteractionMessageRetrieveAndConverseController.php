@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Insights\Http\Controllers;
 
 use App\Insights\Actions\ConverseWithBedrock;
-use App\Insights\Actions\RetrieveKnowledgeBaseDocuments;
+use App\Insights\Actions\DecomposeQuery;
+use App\Insights\Actions\RetrieveQueries;
 use App\Insights\Actions\StreamAwsBedrockConverse;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\Role;
@@ -17,7 +18,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 final readonly class CreateInteractionMessageRetrieveAndConverseController
 {
     public function __construct(
-        private RetrieveKnowledgeBaseDocuments $retrieveKnowledgeBaseDocuments,
+        private RetrieveQueries $retrieveQueries,
+        private DecomposeQuery $decomposeQuery,
         private ConverseWithBedrock $converseWithBedrock,
     ) {}
 
@@ -26,7 +28,9 @@ final readonly class CreateInteractionMessageRetrieveAndConverseController
         CreateInteractionMessageRequest $request,
         StreamAwsBedrockConverse $streamAwsBedrockConverse,
     ): StreamedResponse {
-        $retrieveResults = $this->retrieveKnowledgeBaseDocuments->__invoke($request->input('content'), KnowledgeBase::LenderFacets);
+        $queries = $this->decomposeQuery->__invoke($request->input('content'));
+
+        $retrieveResults = $this->retrieveQueries->__invoke($queries, KnowledgeBase::LenderFacets);
 
         return response()->stream(
             function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {

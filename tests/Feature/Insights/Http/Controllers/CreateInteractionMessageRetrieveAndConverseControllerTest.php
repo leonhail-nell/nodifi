@@ -121,7 +121,7 @@ function mockBedrockRetrieveAndConverseResponse(string $output): void
 
     $bedrockAgentClient = new BedrockAgentRuntimeClient([
         'version' => 'latest',
-        'region' => 'us-east-1',
+        'region' => 'ap-southeast-2',
         'credentials' => [
             'key' => 'fake-key',
             'secret' => 'fake-secret',
@@ -166,7 +166,7 @@ function mockBedrockRetrieveAndConverseResponse(string $output): void
 
     $bedrockRuntimeClient = new BedrockRuntimeClient([
         'version' => 'latest',
-        'region' => 'us-east-1',
+        'region' => 'ap-southeast-2',
         'credentials' => [
             'key' => 'fake-key',
             'secret' => 'fake-secret',

@@ -29,8 +29,8 @@ const Insights = () => {
     resolver: zodResolver(insightsFormSchema),
     defaultValues: {
       interactionType: 'create-new',
-      model: '',
-      knowledgeBase: '',
+      model: InsightsEnumsLlmModel.ClaudeSonnet4,
+      knowledgeBase: InsightsEnumsKnowledgeBase.LenderFacets,
       existingInteraction: '',
     },
     disabled: !!interactionId,
@@ -71,8 +71,8 @@ const Insights = () => {
   const handleReset = useCallback(() => {
     reset({
       interactionType: 'create-new',
-      model: '',
-      knowledgeBase: '',
+      model: InsightsEnumsLlmModel.ClaudeSonnet4,
+      knowledgeBase: InsightsEnumsKnowledgeBase.LenderFacets,
       existingInteraction: '',
     });
 
@@ -126,53 +126,7 @@ const Insights = () => {
             )}
           />
 
-          {interactionType === 'create-new' ? (
-            <Stack direction={'row'} spacing={2} alignItems={'center'}>
-              <FieldWrapper
-                fieldId={'model'}
-                label={'Model'}
-                error={!!errors.model}
-                errorMessage={errors.model?.message}
-                renderField={() => (
-                  <Controller
-                    control={control}
-                    name={'model'}
-                    render={({ field }) => (
-                      <Select id={'model'} {...field}>
-                        {Object.values(InsightsEnumsLlmModel)?.map((value, index) => (
-                          <MenuItem key={index} value={value}>
-                            {value}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                )}
-              />
-
-              <FieldWrapper
-                fieldId={'knowledgeBase'}
-                label={'Knowledge Base'}
-                error={!!errors.knowledgeBase}
-                errorMessage={errors.knowledgeBase?.message}
-                renderField={() => (
-                  <Controller
-                    control={control}
-                    name={'knowledgeBase'}
-                    render={({ field }) => (
-                      <Select id={'knowledgeBase'} {...field}>
-                        {Object.values(InsightsEnumsKnowledgeBase)?.map((value, index) => (
-                          <MenuItem key={index} value={value}>
-                            {value}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                )}
-              />
-            </Stack>
-          ) : (
+          {interactionType === 'use-existing' && (
             <FieldWrapper
               fieldId={'existingInteraction'}
               label={'Existing Interaction'}
