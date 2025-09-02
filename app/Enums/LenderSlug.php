@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
@@ -250,6 +251,11 @@ enum LenderSlug: string
     case ZipBusiness = 'zip-business';
 
     case FinanceOneCommercial = 'finance-one-commercial';
+
+    public static function fromApplication(Application $application): ?self
+    {
+        return self::tryFrom($application->loan?->actualLender?->slug ?? '');
+    }
 
     public function toApplicationLender(): Lender
     {

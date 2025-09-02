@@ -31,6 +31,9 @@ it('returns an application structure', function () {
         'application' => $application->guid,
     ]))
         ->assertOk()
+        ->assertJsonStructure([
+            'isDirectSubmissionSupported',
+        ])
         ->assertJson([
             'ownerUsername' => 'testing.user',
             'ownerName' => 'testing.user',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\Data;
+use App\Enablement\DirectIntegrations\Actions\ResolveSupportedDirectIntegrations;
 use App\Enablement\Enums\ComplianceDocumentType;
 use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ApplicationFormType;
@@ -73,6 +74,7 @@ class ApplicationData extends Data
         public ?CarbonInterface $actualEarlyPayoutDate,
         public ?Crm $crm,
         public ApplicationFormType $applicationFormType,
+        public bool $isDirectSubmissionSupported,
         public ?ApplicationUserContext $applicationUserContext = null,
     ) {}
 
@@ -129,6 +131,8 @@ class ApplicationData extends Data
             $application->actual_early_payout_date ?: null,
             $application->group?->crm,
             $application->application_form_type ?? ApplicationFormType::Individual,
+            collect((new ResolveSupportedDirectIntegrations())->__invoke())
+                ->contains->isSupportedBy($application),
         );
     }
 
@@ -183,6 +187,7 @@ class ApplicationData extends Data
             actualEarlyPayoutDate: $this->actualEarlyPayoutDate,
             crm: $this->crm,
             applicationFormType: $this->applicationFormType,
+            isDirectSubmissionSupported: $this->isDirectSubmissionSupported,
             applicationUserContext: ApplicationUserContext::fromApplicationAndUser($application, $user),
         );
     }

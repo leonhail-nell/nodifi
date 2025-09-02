@@ -2,35 +2,41 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Enum;
-
 use App\Enums\LenderSlug;
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use Illuminate\Support\Facades\Schema;
-use PHPUnit\Framework\Attributes\Test;
-use RuntimeException;
 use Tests\TenantedTestCase;
 
-class LenderSlugTest extends TenantedTestCase
-{
-    #[Test]
-    public function it_returns_a_lender(): void
-    {
-        $this->assertInstanceOf(
-            Lender::class,
-            LenderSlug::Westpac->toApplicationLender()
-        );
-    }
+uses(TenantedTestCase::class);
 
-    #[Test]
-    public function it_explodes_when_lenders_mismatch(): void
-    {
-        Schema::disableForeignKeyConstraints();
-        LenderSlug::AFS->toApplicationLender()->delete();
-        Schema::enableForeignKeyConstraints();
+it('returns a lender', function () {
+    test()->assertInstanceOf(
+        Lender::class,
+        LenderSlug::Westpac->toApplicationLender()
+    );
+});
 
-        $this->expectException(RuntimeException::class);
+it('explodes when lenders mismatch', function () {
+    Schema::disableForeignKeyConstraints();
+    LenderSlug::AFS->toApplicationLender()->delete();
+    Schema::enableForeignKeyConstraints();
 
-        LenderSlug::AFS->toApplicationLender();
-    }
-}
+    LenderSlug::AFS->toApplicationLender();
+})->throws(RuntimeException::class);
+
+it('can be created from an application', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Capital)->id,
+        ])
+        ->create();
+
+    expect(LenderSlug::fromApplication($application))->toBe(LenderSlug::Capital);
+});
+
+it('handles an application with no lender', function () {
+    $application = Application::factory()->create();
+
+    expect(LenderSlug::fromApplication($application))->toBeNull();
+});

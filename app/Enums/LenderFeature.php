@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use App\Models\Application\Application;
+
 enum LenderFeature: int
 {
     case CommercialSecured = 1 << 0;
@@ -15,4 +17,16 @@ enum LenderFeature: int
     case NovatedLease = 1 << 4;
 
     case CommercialLending = 1 << 5;
+
+    public static function fromApplication(Application $application): ?self
+    {
+        return match ([true, true]) {
+            [$application->type?->isCommercialLending(), true] => self::CommercialLending,
+            [$application->isCommercial(), $application->loan?->isSecured()] => self::CommercialSecured,
+            [$application->isCommercial(), $application->loan?->isUnsecured()] => self::CommercialUnsecured,
+            [$application->isConsumer(), $application->loan?->isSecured()] => self::ConsumerSecured,
+            [$application->isConsumer(), $application->loan?->isUnsecured()] => self::ConsumerUnsecured,
+            default => null,
+        };
+    }
 }
