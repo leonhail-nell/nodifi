@@ -12,6 +12,7 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubFee;
 use App\Nodifi\Money\Money;
+use App\ReferralHubs\Data\Responses\ReferralFees\AdditionalFeeData;
 use App\ReferralHubs\Data\Responses\ReferralFees as Responses;
 use App\ReferralHubs\Http\Requests\UpdateReferralHubAgreementRequest;
 use Illuminate\Support\Arr;
@@ -28,6 +29,8 @@ class ReferralFeeData extends Data
         public readonly string $description,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\FlatFeeData|\App\ReferralHubs\Data\Responses\ReferralFees\PercentageFeeData> $fees */
         public readonly Collection $fees,
+        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\AdditionalFeeData> $additionalFees */
+        public readonly Collection $additionalFees = new Collection(),
     ) {}
 
     public static function fromReferralHub(ReferralHub $referralHub): Collection
@@ -52,7 +55,7 @@ class ReferralFeeData extends Data
             loanType: ReferralHubLoanType::from($rate['loanType']),
             feeType: $feeType = ReferralHubFeeType::from($rate['feeType']),
             description: '',
-            fees: collect($rate['fees'])->map(fn ($fee) => self::formatFeesArray($feeType, $fee))
+            fees: collect($rate['fees'])->map(fn ($fee) => self::formatFeesArray($feeType, $fee)),
         ));
     }
 
@@ -63,6 +66,10 @@ class ReferralFeeData extends Data
             feeType: $fee->fee_type,
             description: static::describeFee($fee),
             fees: static::formatFees($fee->fees),
+            additionalFees: $fee
+                ->loan_type
+                ->getDefaultAdditionalFees()
+                ->map(AdditionalFeeData::fromAdditionalFeeType(...)),
         );
     }
 

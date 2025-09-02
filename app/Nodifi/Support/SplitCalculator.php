@@ -71,11 +71,18 @@ final readonly class SplitCalculator
 
     private function calculatePartnerSplitFromAgreement(ReferralHubAgreement $agreement): Money
     {
+        /** @var \App\Models\Application\Application $application */
+        $application = $this->loan->application;
+
+        $splitLoanType = match (true) {
+            $application->isCoPilot() && $application->referredBy?->defaultGroup?->usesCoPilotProcessing() => ReferralHubLoanType::CommercialAssetCopilotProcessing,
+            $application->isCoPilot() => ReferralHubLoanType::CommercialAssetCopilot,
+            default => $this->loan->getAppLoanType()->toReferralHubLoanType()
+        };
+
         $agreementFee = $agreement->fees->firstWhere(
             'loan_type',
-            ($this->loan->application?->isCoPilot() ?: false)
-                ? ReferralHubLoanType::CommercialAssetCopilot
-                : $this->loan->getAppLoanType()->toReferralHubLoanType()
+            $splitLoanType
         );
 
         $totalPartnerSplit = match ($agreementFee?->fee_type) {

@@ -103,6 +103,7 @@ describe(GetReferralHubAgreementController::class, function () {
                 'loan_types' => [
                     ReferralHubLoanType::ConsumerAsset,
                     ReferralHubLoanType::BusinessFunding,
+                    ReferralHubLoanType::CommercialAssetCopilotProcessing,
                 ],
             ]);
 
@@ -113,6 +114,7 @@ describe(GetReferralHubAgreementController::class, function () {
         ReferralHubAgreement::factory()
             ->has(ReferralHubAgreementFee::factory()->businessFunding()->percentage(), 'fees')
             ->has(ReferralHubAgreementFee::factory()->consumerAsset()->flatFee(), 'fees')
+            ->has(ReferralHubAgreementFee::factory()->coPilotProcessing()->flatFee(), 'fees')
             ->create([
                 'referral_hub_id' => $hub->id,
                 'group_id' => $this->resolveActor('user')->defaultGroup->id,
@@ -141,6 +143,7 @@ describe(GetReferralHubAgreementController::class, function () {
                         ->where('maximum.value', '10000.00')
                         ->where('maximum.currency', '$10,000.00')
                     )
+                    ->has('additionalFees', 0)
                 )
                 ->has('agreement.fees.1', fn (AssertableJson $json) => $json
                     ->where('loanType', ReferralHubLoanType::ConsumerAsset->value)
@@ -155,6 +158,22 @@ describe(GetReferralHubAgreementController::class, function () {
                         ->where('feePaid.value', '100.00')
                         ->where('feePaid.currency', '$100.00')
                     )
+                    ->has('additionalFees', 0)
+                )
+                ->has('agreement.fees.2', fn (AssertableJson $json) => $json
+                    ->where('loanType', ReferralHubLoanType::CommercialAssetCopilotProcessing->value)
+                    ->where('feeType', ReferralHubFeeType::FlatFee->value)
+                    ->where('description', '$100 to $500')
+                    ->has('fees', 3)
+                    ->has('fees.0', fn (AssertableJson $json) => $json
+                        ->where('minimumNaf.value', '0.00')
+                        ->where('minimumNaf.currency', '$0.00')
+                        ->where('maximumNaf.value', '1000.00')
+                        ->where('maximumNaf.currency', '$1,000.00')
+                        ->where('feePaid.value', '100.00')
+                        ->where('feePaid.currency', '$100.00')
+                    )
+                    ->has('additionalFees', 3)
                 )
                 ->etc()
             )

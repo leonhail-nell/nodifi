@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
+use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementFee;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\SplitCalculator;
 use App\User;
@@ -201,3 +204,52 @@ describe(SplitCalculator::class, function () {
             ->and($loan->application->actualPartnerSplit)->toBe(90.0);
     });
 });
+
+it('handles a co-pilot application with processing only split set on the introducer with different loan amounts', function (float $loanAmount, float $expectedSplit) {
+    $introducer = User::factory()
+        ->active()
+        ->withDefaultGroup()
+        ->create();
+
+    $agreement = ReferralHubAgreement::factory()
+        ->for(ReferralHub::factory()->create([
+            'loan_types' => [
+                ReferralHubLoanType::CommercialAssetCopilot->value,
+                ReferralHubLoanType::CommercialAssetCopilotProcessing->value,
+            ],
+        ]))
+        ->has(ReferralHubAgreementFee::factory()->coPilot()->percentage(), 'fees')
+        ->has(ReferralHubAgreementFee::factory()->coPilotProcessing()->flatFee(), 'fees')
+        ->create([
+            'group_id' => $introducer->defaultGroup->id,
+        ]);
+
+    // Set flag for introducer to only process co-pilot applications
+    $introducer->defaultGroup->settings->usesCoPilotProcessing = true;
+    $introducer->defaultGroup->save();
+
+    $loan = Loan::factory()
+        ->for(Application::factory()
+            ->withCompanyLead([
+                'form' => Form::afxCoPilot()->value,
+            ])->create([
+                'referred_to_id' => $agreement->referral_hub_id,
+                'referred_by_id' => $introducer->id,
+            ]))
+        ->createQuietly([
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'actual_required_loan_amount' => $loanAmount,
+            'actual_broker_commission_inc_gst' => 1000,
+            'actual_broker_fee' => 0,
+            'actual_lender_rebate' => 0,
+            'actual_partner_split' => null,
+        ]);
+
+    expect(SplitCalculator::fromLoan($loan)->toFloat())
+        ->toBe($expectedSplit)
+        ->and($loan->application->actualPartnerSplit)->toBe($expectedSplit);
+})->with([
+    'Loan amount below 1k' => [500, 100.0],
+    'Loan amount above 1k' => [500_000, 500.0],
+]);

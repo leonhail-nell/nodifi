@@ -1,4 +1,4 @@
-import { Divider, Stack, Typography } from '@mui/material';
+import { Divider, Stack, Tooltip, Typography } from '@mui/material';
 import { formatCurrency, isFlatFeeData } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
@@ -42,6 +42,20 @@ export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.Referra
               )
             )}
           </Stack>
+          {fee.additionalFees.length > 0 && (
+            <Typography variant={'caption'} color={'text.secondary'}>
+              The following additional fees may also be applicable:{' '}
+              <Stack paddingLeft={1}>
+                {fee.additionalFees.map((additionalFee) => (
+                  <Tooltip key={additionalFee.id} title={additionalFee.description} placement={'left'}>
+                    <Typography variant={'caption'}>
+                      - {additionalFee.formattedName} ({additionalFee.amount?.currency})
+                    </Typography>
+                  </Tooltip>
+                ))}
+              </Stack>
+            </Typography>
+          )}
         </Stack>
       ))}
     </LayoutGrid>

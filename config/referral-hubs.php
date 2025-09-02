@@ -101,6 +101,13 @@ return [
             ],
         ],
     ],
+    'additional_fees' => [
+        'commercial_asset_copilot_processing' => [
+            'complex_deal_fee' => 220,
+            'private_sale_fee' => 100,
+            'application_taking_fee' => 220,
+        ],
+    ],
 
     'hub_ids_direct_opportunity_creation' => array_filter(explode(',', env('HUBS_NODIFICRM_OPPORTUNITY_CREATION', '') ?: '')),
 ];

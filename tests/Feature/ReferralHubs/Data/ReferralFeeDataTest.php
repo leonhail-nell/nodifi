@@ -403,4 +403,38 @@ describe(ReferralHubAgreementFee::class, function () {
         expect(ReferralFeeData::fromFee($fee))
             ->description->toBe('');
     });
+
+    it('returns the correct additional fees for the loan type regardless of fee type', function (ReferralHubFee|ReferralHubAgreementFee $fee, int $expectedCount) {
+        expect(ReferralFeeData::fromFee($fee))
+            ->additionalFees->toHaveCount($expectedCount);
+    })->with([
+        'Referral Hub Fee processing loan type' => [
+            fn () => ReferralHubFee::factory()
+                ->commercialAssetCopilotProcessing()
+                ->flatFee()
+                ->create(),
+            3,
+        ],
+        'Referral Hub Agreement Fee processing loan type' => [
+            fn () => ReferralHubAgreementFee::factory()
+                ->coPilotProcessing()
+                ->flatFee()
+                ->create(),
+            3,
+        ],
+        'Referral Hub Fee with standard loan type' => [
+            fn () => ReferralHubFee::factory()
+                ->commercialAssetCopilot()
+                ->flatFee()
+                ->create(),
+            0,
+        ],
+        'Referral Hub Agreement Fee with standard loan type' => [
+            fn () => ReferralHubAgreementFee::factory()
+                ->coPilot()
+                ->flatFee()
+                ->create(),
+            0,
+        ],
+    ]);
 });

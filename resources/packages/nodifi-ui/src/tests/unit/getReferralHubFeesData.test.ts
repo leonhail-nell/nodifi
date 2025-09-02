@@ -43,6 +43,7 @@ const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
           maximumNaf: null,
         },
       ],
+      additionalFees: [],
     },
     {
       loanType: 'Consumer Asset',
@@ -117,6 +118,7 @@ const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
           maximumNaf: null,
         },
       ],
+      additionalFees: [],
     },
     {
       loanType: 'Commercial Asset',
@@ -177,6 +179,7 @@ const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
           maximumNaf: null,
         },
       ],
+      additionalFees: [],
     },
     {
       loanType: 'Business Funding',
@@ -191,6 +194,7 @@ const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
           },
         },
       ],
+      additionalFees: [],
     },
   ],
   email: null,

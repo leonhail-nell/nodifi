@@ -42,6 +42,16 @@
                                 </tr>
                             @endif
                         @endforeach
+                        @if($feesForLoanType->loan_type->getDefaultAdditionalFees()->isNotEmpty())
+                            <tr>
+                                <td><small>The following additional fees may also apply:</small></td>
+                            </tr>
+                            @foreach($feesForLoanType->loan_type->getDefaultAdditionalFees() as $additionalFee)
+                                <tr>
+                                    <td><small>&nbsp; - {{ $additionalFee->toLabel() }} ({{ $additionalFee->fee()->toDollars() }})</small></td>
+                                </tr>
+                            @endforeach
+                        @endif
                         </tbody>
                     </table>
                 </div>

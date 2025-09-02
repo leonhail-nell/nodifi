@@ -41,6 +41,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -73,6 +74,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -133,6 +135,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -193,6 +196,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -247,6 +251,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -279,6 +284,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -339,6 +345,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -399,6 +406,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -453,6 +461,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -485,6 +494,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -545,6 +555,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -605,6 +616,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -659,6 +671,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -691,6 +704,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -751,6 +765,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -811,6 +826,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -865,6 +881,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -897,6 +914,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -957,6 +975,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1017,6 +1036,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -1071,6 +1091,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -1103,6 +1124,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1163,6 +1185,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1223,6 +1246,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -1263,6 +1287,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -1295,6 +1320,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1355,6 +1381,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1415,6 +1442,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -1460,6 +1488,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -1492,6 +1521,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1552,6 +1582,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1612,6 +1643,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -1666,6 +1698,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -1698,6 +1731,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1758,6 +1792,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1818,6 +1853,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [
@@ -1872,6 +1908,7 @@
                 "fees": [
                     {
                         "loanType": "Personal Loan",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $330",
                         "fees": [
@@ -1904,6 +1941,7 @@
                     },
                     {
                         "loanType": "Consumer Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -1964,6 +2002,7 @@
                     },
                     {
                         "loanType": "Commercial Asset",
+                        "additionalFees": [],
                         "feeType": "flat-fee",
                         "description": "$220 to $550",
                         "fees": [
@@ -2024,6 +2063,7 @@
                     },
                     {
                         "loanType": "Business Funding",
+                        "additionalFees": [],
                         "feeType": "percentage",
                         "description": "2.0% up to $1,000",
                         "fees": [

@@ -76,11 +76,6 @@ class ReferralHub extends Resource
      */
     public function fields(NovaRequest $request): array
     {
-        $supportedLoanTypes = array_filter(
-            ReferralHubLoanType::values(),
-            fn ($loanType) => $loanType !== ReferralHubLoanType::CommercialAssetCopilotProcessing->value
-        );
-
         return [
             ID::make()
                 ->sortable()
@@ -103,7 +98,7 @@ class ReferralHub extends Resource
 
             Multiselect::make('Loan Types')
                 ->required()
-                ->options(array_combine($supportedLoanTypes, $supportedLoanTypes))
+                ->options(array_combine(ReferralHubLoanType::values(), ReferralHubLoanType::values()))
                 ->saveAsJSON(),
 
             Multiselect::make('States')
