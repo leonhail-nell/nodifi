@@ -1,8 +1,11 @@
-import { ApplicationErrorBoundary, creditPaperRoutes, feasibilityRoutes, scenariosRoutes } from '@nodifi/ui';
+import { ApplicationErrorBoundary } from '@nodifi/ui';
 import { Navigate, RouteObject } from 'react-router-dom';
+import { creditPapersRoutes } from './creditPapers.routes';
 import { discoveryRoutes } from './discovery.routes';
 import { enquiryRoutes } from './enquiry.routes';
+import { feasibilityRoutes } from './feasibility.routes';
 import { paths } from './paths';
+import { scenariosRoutes } from './scenarios.routes';
 
 export const commercialRoutes = (): RouteObject[] => [
   {
@@ -17,7 +20,7 @@ export const commercialRoutes = (): RouteObject[] => [
       ...discoveryRoutes(),
       ...feasibilityRoutes(),
       ...scenariosRoutes(),
-      ...creditPaperRoutes(),
+      ...creditPapersRoutes(),
     ],
   },
 ];

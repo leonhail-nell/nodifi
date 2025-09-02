@@ -12,6 +12,7 @@ import {
   PageHeader,
   UnsavedChangesDialog,
 } from '../../../components';
+import { CreditPaperContentDefaults } from '../../../constants';
 import { useCreditPaper, useGetTheme, useRoleTree, useUpdateCreditPaper } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { CreditPaperContentSchemaType, creditPaperContentSchema } from '../../../schemas';
@@ -29,105 +30,7 @@ export const CreditPaperContent = (): ReactElement => {
 
   const methods = useForm<CreditPaperContentSchemaType>({
     resolver: zodResolver(creditPaperContentSchema),
-    defaultValues: {
-      name: '',
-      coverPage: {
-        enabled: true,
-        expanded: true,
-        title: '',
-        subtitle: '',
-        documentColour: '',
-      },
-      tableOfContents: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-      },
-      brokerContactDetails: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        people: [],
-        group: {
-          id: '',
-          name: '',
-          phone: '',
-          email: '',
-          address: '',
-          abn: '',
-        },
-      },
-      purpose: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        content: '',
-      },
-      clientOverview: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        showPrimaryBorrowerDetails: false,
-        showBusinessBackground: false,
-        showBusinessStrategy: false,
-        showManagementExperience: false,
-        businessBackground: '',
-        businessStrategy: '',
-        managementExperience: '',
-      },
-      consolidatedGroup: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        financialScorecard: false,
-        profitability: false,
-        cashFlow: false,
-        fundingAndDebtServicing: false,
-        businessValue: false,
-        industryAnalysis: false,
-        observations: false,
-      },
-      businessStructureTree: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        structures: [],
-      },
-      proposedScenario: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        scenario: '',
-        entitySummary: true,
-        sourceAndFunds: true,
-        debtServicingRatios: true,
-        commentary: true,
-        facilitiesDetailsBreakdown: true,
-      },
-      businessDetails: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        businesses: [],
-      },
-      feasibility: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        businesses: [],
-        people: [],
-      },
-      peopleDetails: {
-        enabled: true,
-        pageBreak: true,
-        expanded: true,
-        people: [],
-      },
-      formulas: {
-        enabled: true,
-        expanded: true,
-      },
-    },
+    defaultValues: CreditPaperContentDefaults,
     mode: 'onBlur',
     ...(creditPaperData && {
       values: {
