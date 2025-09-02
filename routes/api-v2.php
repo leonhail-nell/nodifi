@@ -56,6 +56,7 @@ use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
+use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
@@ -588,6 +589,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::post('/', DocumentCollection\CreateDocumentCollectionRequestsController::class)->name('store');
                     Route::patch('/{documentCollectionRequest}', DocumentCollection\UpdateDocumentCollectionRequestsController::class)->name('update');
                     Route::post('/{documentCollectionRequest}/revoke', DocumentCollection\RevokeDocumentCollectionRequestsController::class)->name('revoke');
+                });
+
+                Route::prefix('direct-integrations')->name('direct-integrations.')->group(function () {
+                    Route::get('supported', DirectIntegrations\GetSupportedDirectIntegrationsController::class)
+                        ->name('supported');
                 });
             });
         });
