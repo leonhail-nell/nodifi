@@ -3,8 +3,15 @@
 use App\Http\Controllers\Auth\AccountSetupController;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAndLogInController;
 use App\Http\Controllers\PlatformController;
+use Dedoc\Scramble\Scramble;
 use Illuminate\Support\Facades\Route;
 
+/* Scramble API documentation routes */
+
+Scramble::registerUiRoute('docs/api');
+Scramble::registerJsonSpecificationRoute('docs/api.json');
+
+/* Platform routes */
 Route::get('/', PlatformController::class);
 Route::get('/{any?}', PlatformController::class)->where('any', '.*');
 Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class);
