@@ -1,5 +1,8 @@
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 
+export const DOCUMENT_UPLOAD_MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB
+export const DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS = ['.png', '.jpeg', '.jpg', '.pdf', '.doc', '.docx'] as const;
+
 export const DocumentCollectionType = {
   identification: 'identification',
   income: 'income',

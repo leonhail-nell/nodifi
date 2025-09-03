@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
 import {
+  DOCUMENT_UPLOAD_MAX_FILE_SIZE,
   DocumentCollectionFinish,
   DocumentCollectionPrivacy,
   documentCollectionPrivacyFormSchema,
@@ -87,7 +88,13 @@ const ViewDocumentCollectionRequest = () => {
     [isPrivacyAccepted, data]
   );
 
-  const isNextButtonDisabled = useMemo(() => stepper.isCurrent('upload') && !files.length, [stepper, files]);
+  const isNextButtonDisabled = useMemo(() => {
+    if (stepper.isCurrent('upload')) {
+      return !files.some((file) => file.file.size < DOCUMENT_UPLOAD_MAX_FILE_SIZE);
+    }
+
+    return false;
+  }, [stepper, files]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollToBottom = useCallback(
@@ -109,7 +116,7 @@ const ViewDocumentCollectionRequest = () => {
           beginUpload({
             hashId,
             isTermsAccepted,
-            files: data.files,
+            files: data.files.filter((file) => file.file.size < DOCUMENT_UPLOAD_MAX_FILE_SIZE),
             onProgress: scrollToBottom,
           });
           stepper.goTo('finish');

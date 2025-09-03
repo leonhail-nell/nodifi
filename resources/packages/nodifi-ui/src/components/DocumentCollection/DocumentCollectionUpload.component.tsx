@@ -18,10 +18,15 @@ export const DocumentCollectionUpload = ({ subjects, setValue, control }: Docume
 
   return (
     <Stack spacing={2} flexGrow={1}>
-      <Typography>
-        Please upload the requested documents. After you've selected all the necessary files, click Send Documents to
-        send them to your broker.
-      </Typography>
+      <Stack spacing={1}>
+        <Typography>
+          Please upload the requested documents. After you've selected all the necessary files, click Send Documents to
+          send them to your broker.
+        </Typography>
+        <Typography variant="small" color="text.secondary">
+          Maximum file size: 20MB. Accepted file types: png, jpg, jpeg, pdf, doc, docx.
+        </Typography>
+      </Stack>
 
       <Stack flexGrow={1}>
         <ScrollToSection

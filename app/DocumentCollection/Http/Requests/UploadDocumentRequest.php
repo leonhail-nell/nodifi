@@ -44,4 +44,11 @@ class UploadDocumentRequest extends FormRequest
             ],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'file.max' => 'File is larger than 20MB.',
+        ];
+    }
 }

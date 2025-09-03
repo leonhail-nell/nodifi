@@ -531,7 +531,7 @@ export default {
     },
     entity: {
       [DocumentCollectionEnumsDocumentType.TaxReturn]:
-        "Two most recent personal tax returns, prepared by an accountant.\r\n\r\n Please ensure the following is details for your accountant is included on the uploaded document:\r\n \n• Accountant's name \n• Best contact phone number \n• Email address \n• Business name",
+        "Most recent two years accountant prepared trust tax returns.\r\n\r\n Please ensure the following is details for your accountant is included on the uploaded document:\r\n \n• Accountant's name \n• Best contact phone number \n• Email address \n• Business name",
       [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]:
         "Please upload the following business structure verification documents:\r\n Cover page, schedule page, execution page, and deed of amendment (if applicable) certified by an acceptable certifier \r\n \nAcceptable certifiers include:\n• Justice of the Peace\n• Police Officer\n• Pharmacist\n• Chartered practicing accountant",
     },

@@ -2,10 +2,8 @@ import Add from '@mui/icons-material/Add';
 import { Box, Divider, Stack, TextField, Typography } from '@mui/material';
 import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { ChangeEvent, DragEvent, useCallback, useId, useState } from 'react';
+import { DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS, DOCUMENT_UPLOAD_MAX_FILE_SIZE } from '../../constants';
 import { UploadDocumentFile } from './UploadDocumentFile.component';
-
-const DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS = ['.png', '.jpeg', '.jpg', '.pdf', '.doc', '.docx'];
-
 interface UploadDocumentProps {
   onFilesSelected?: (files: File[]) => void;
   onFileDeleted?: (file: File) => void;
@@ -125,6 +123,7 @@ export const UploadDocument = ({ onFilesSelected, onFileDeleted, type }: UploadD
               setFiles(files.filter((f) => f !== file));
               onFileDeleted?.(file);
             }}
+            errorMessage={file.size > DOCUMENT_UPLOAD_MAX_FILE_SIZE ? 'File is larger than 20MB.' : undefined}
           />
           {i + 1 !== files.length && <Divider />}
         </Stack>
