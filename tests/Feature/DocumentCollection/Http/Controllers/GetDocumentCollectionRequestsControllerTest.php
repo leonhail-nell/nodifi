@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionDocument;
@@ -75,9 +76,9 @@ it('returns structured document collection request data', function () {
             ->{0}->existingRequests->{0}->subjects->{0}->id->toBe($application->primaryApplicant()->id)
             ->{0}->existingRequests->{0}->subjects->{0}->name->toBe('Jane Smith')
             ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->toHaveCount(3)
-            ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{0}->type->toBe('Tax Return')
-            ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{1}->type->toBe('Payslip')
-            ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{2}->type->toBe('Custom')
+            ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{0}->type->toBe(DocumentType::TaxReturn->value)
+            ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{1}->type->toBe(DocumentType::Payslips->value)
+            ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{2}->type->toBe(DocumentType::Custom->value)
             ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{2}->name->toBe('My Custom Document')
             ->{0}->existingRequests->{0}->subjects->{0}->requestedDocuments->{2}->description->toBe('Please upload "My Custom Document" for record-keeping purposes.')
             ->{1}->id->toBe('foo@bar.com')

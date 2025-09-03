@@ -506,7 +506,7 @@ export default {
         "Most recent Notice of Assessment (NOA) generated from the Australian Taxation Office.",
       [DocumentCollectionEnumsDocumentType.Passport]:
         "Colour copy of the details page of passport including the photograph of the individual.",
-      [DocumentCollectionEnumsDocumentType.Payslip]:
+      [DocumentCollectionEnumsDocumentType.Payslips]:
         "Two most recent, consecutive payslips for all current employment income",
       [DocumentCollectionEnumsDocumentType.ProofOfAgeCard]:
         "Front of the Proof of Age Card, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",

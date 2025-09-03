@@ -51,7 +51,7 @@ export const DocumentCollectionEntityIdentificationOptions = [
 
 export const DocumentCollectionIndividualIncomeOptions = [
   DocumentCollectionEnumsDocumentType.TaxReturn,
-  DocumentCollectionEnumsDocumentType.Payslip,
+  DocumentCollectionEnumsDocumentType.Payslips,
   DocumentCollectionEnumsDocumentType.RentalIncome,
   DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
 ] as const;

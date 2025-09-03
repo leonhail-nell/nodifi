@@ -221,12 +221,12 @@ it('can identify the type of a document collection document', function () {
         ->create();
 
     expect($document1)
-        ->isType(DocumentType::Payslip)->toBeTrue()
+        ->isType(DocumentType::Payslips)->toBeTrue()
         ->isType(DocumentType::Custom)->toBeFalse();
 
     expect($document2)
         ->isType(DocumentType::TaxReturn)->toBeTrue()
-        ->isType(DocumentType::Payslip)->toBeFalse();
+        ->isType(DocumentType::Payslips)->toBeFalse();
 
     expect($document3)
         ->isType(DocumentType::Custom)->toBeTrue()

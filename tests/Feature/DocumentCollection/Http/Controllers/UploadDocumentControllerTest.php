@@ -37,7 +37,7 @@ it('uploads a file', function () {
         'hashId' => $request->hashed_id,
     ]), [
         'file' => UploadedFile::fake()->create('test.pdf', 2048),
-        'type' => DocumentType::Payslip,
+        'type' => DocumentType::Payslips,
         'personId' => $person->id,
         'isTermsAccepted' => true,
     ])->assertNoContent();
@@ -47,7 +47,7 @@ it('uploads a file', function () {
     $file = DocumentCollectionFile::first();
 
     expect($file)
-        ->type->toBe(DocumentType::Payslip)
+        ->type->toBe(DocumentType::Payslips)
         ->person_id->toBe($person->id)
         ->business_id->toBeNull()
         ->custom_name->toBe('')
@@ -171,7 +171,7 @@ it('fails if the terms are not accepted', function () {
         'hashId' => $request->hashed_id,
     ]), [
         'file' => UploadedFile::fake()->create('test.pdf', 2048),
-        'type' => DocumentType::Payslip,
+        'type' => DocumentType::Payslips,
         'personId' => $person->id,
         'isTermsAccepted' => false,
     ])->assertJsonValidationErrors(['isTermsAccepted']);
@@ -194,7 +194,7 @@ it('accepts the terms', function () {
         'hashId' => $request->hashed_id,
     ]), [
         'file' => UploadedFile::fake()->create('test.pdf', 2048),
-        'type' => DocumentType::Payslip,
+        'type' => DocumentType::Payslips,
         'personId' => $person->id,
         'isTermsAccepted' => true,
     ])->assertNoContent();

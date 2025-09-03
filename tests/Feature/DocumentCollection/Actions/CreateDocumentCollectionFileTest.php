@@ -30,13 +30,13 @@ it('creates the record', function () {
     $collectedFile = app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
     );
 
     expect($collectedFile)
         ->id->not->toBeNull()
         ->document_collection_request_id->toBe($request->id)
-        ->type->toBe(DocumentType::Payslip)
+        ->type->toBe(DocumentType::Payslips)
         ->custom_name->toBe('')
         ->person_id->toBeNull()
         ->business_id->toBeNull();
@@ -50,7 +50,7 @@ it('stores the uploaded files against the record', function () {
     $collectedFile = app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
     );
 
     expect($collectedFile)
@@ -66,7 +66,7 @@ it('dispatches the job to upload files to Box', function () {
     app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
     );
 
     Queue::assertPushed(UploadDocumentCollectionFileToBox::class);
@@ -80,7 +80,7 @@ it('only saves names for custom documents', function () {
     $payslip = app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
         name: 'My Custom Payslip'
     );
 
@@ -103,7 +103,7 @@ it('attaches a business', function () {
     $collectedFile = app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
         businessId: ($business = Business::factory()->create())->id,
     );
 
@@ -120,7 +120,7 @@ it('attaches a person', function () {
     $collectedFile = app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
         personId: ($person = Person::factory()->create())->id,
     );
 
@@ -137,7 +137,7 @@ it('does not attach both a person and a business', function () {
     $collectedFile = app(CreateDocumentCollectionFile::class)->__invoke(
         documentCollectionRequest: $request,
         uploadedFile: $file,
-        type: DocumentType::Payslip,
+        type: DocumentType::Payslips,
         personId: ($person = Person::factory()->create())->id,
         businessId: Business::factory()->create()->id,
     );

@@ -26,7 +26,7 @@ class DocumentCollectionDocumentFactory extends Factory
     public function customDocument(): self
     {
         return $this->state([
-            'type' => 'Custom',
+            'type' => DocumentType::Custom->value,
             'name' => 'My Custom Document',
             'description' => 'Please upload "My Custom Document" for record-keeping purposes.',
         ]);
@@ -35,7 +35,7 @@ class DocumentCollectionDocumentFactory extends Factory
     public function payslip(): self
     {
         return $this->state([
-            'type' => 'Payslip',
+            'type' => DocumentType::Payslips->value,
             'name' => null,
             'description' => null,
         ]);
@@ -44,7 +44,7 @@ class DocumentCollectionDocumentFactory extends Factory
     public function taxReturn(): self
     {
         return $this->state([
-            'type' => 'Tax Return',
+            'type' => DocumentType::TaxReturn->value,
             'name' => null,
             'description' => null,
         ]);

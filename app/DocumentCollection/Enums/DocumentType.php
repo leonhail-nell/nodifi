@@ -24,7 +24,7 @@ enum DocumentType: string
 
     case Passport = 'Passport';
 
-    case Payslip = 'Payslip';
+    case Payslips = 'Payslips';
 
     case ProofOfAgeCard = 'Proof of Age Card';
 

@@ -12,7 +12,7 @@ describe('groupDocumentCollectionFiles', () => {
         subjectType: 'individual',
         subjectId: '1',
         subjectName: 'Foo',
-        type: DocumentCollectionEnumsDocumentType.Payslip,
+        type: DocumentCollectionEnumsDocumentType.Payslips,
         name: '',
         file,
         state: 'success',
@@ -24,13 +24,13 @@ describe('groupDocumentCollectionFiles', () => {
         title: 'Foo',
         documents: [
           {
-            title: DocumentCollectionEnumsDocumentType.Payslip,
+            title: DocumentCollectionEnumsDocumentType.Payslips,
             files: [
               {
                 subjectType: 'individual',
                 subjectId: '1',
                 subjectName: 'Foo',
-                type: DocumentCollectionEnumsDocumentType.Payslip,
+                type: DocumentCollectionEnumsDocumentType.Payslips,
                 name: '',
                 file,
                 state: 'success',
@@ -50,7 +50,7 @@ describe('groupDocumentCollectionFiles', () => {
         subjectType: 'individual',
         subjectId: '1',
         subjectName: 'Foo',
-        type: DocumentCollectionEnumsDocumentType.Payslip,
+        type: DocumentCollectionEnumsDocumentType.Payslips,
         name: '',
         file,
         state: 'success',
@@ -59,7 +59,7 @@ describe('groupDocumentCollectionFiles', () => {
         subjectType: 'individual',
         subjectId: '1',
         subjectName: 'Foo',
-        type: DocumentCollectionEnumsDocumentType.Payslip,
+        type: DocumentCollectionEnumsDocumentType.Payslips,
         name: '',
         file,
         state: 'success',
@@ -71,13 +71,13 @@ describe('groupDocumentCollectionFiles', () => {
         title: 'Foo',
         documents: [
           {
-            title: DocumentCollectionEnumsDocumentType.Payslip,
+            title: DocumentCollectionEnumsDocumentType.Payslips,
             files: [
               {
                 subjectType: 'individual',
                 subjectId: '1',
                 subjectName: 'Foo',
-                type: DocumentCollectionEnumsDocumentType.Payslip,
+                type: DocumentCollectionEnumsDocumentType.Payslips,
                 name: '',
                 file,
                 state: 'success',
@@ -86,7 +86,7 @@ describe('groupDocumentCollectionFiles', () => {
                 subjectType: 'individual',
                 subjectId: '1',
                 subjectName: 'Foo',
-                type: DocumentCollectionEnumsDocumentType.Payslip,
+                type: DocumentCollectionEnumsDocumentType.Payslips,
                 name: '',
                 file,
                 state: 'success',
@@ -106,7 +106,7 @@ describe('groupDocumentCollectionFiles', () => {
         subjectType: 'individual',
         subjectId: '1',
         subjectName: 'Foo',
-        type: DocumentCollectionEnumsDocumentType.Payslip,
+        type: DocumentCollectionEnumsDocumentType.Payslips,
         name: '',
         file,
         state: 'success',
@@ -127,13 +127,13 @@ describe('groupDocumentCollectionFiles', () => {
         title: 'Foo',
         documents: [
           {
-            title: DocumentCollectionEnumsDocumentType.Payslip,
+            title: DocumentCollectionEnumsDocumentType.Payslips,
             files: [
               {
                 subjectType: 'individual',
                 subjectId: '1',
                 subjectName: 'Foo',
-                type: DocumentCollectionEnumsDocumentType.Payslip,
+                type: DocumentCollectionEnumsDocumentType.Payslips,
                 name: '',
                 file,
                 state: 'success',
@@ -167,7 +167,7 @@ describe('groupDocumentCollectionFiles', () => {
         subjectType: 'individual',
         subjectId: '1',
         subjectName: 'Foo',
-        type: DocumentCollectionEnumsDocumentType.Payslip,
+        type: DocumentCollectionEnumsDocumentType.Payslips,
         name: '',
         file,
         state: 'success',
@@ -176,7 +176,7 @@ describe('groupDocumentCollectionFiles', () => {
         subjectType: 'individual',
         subjectId: '2',
         subjectName: 'Bar',
-        type: DocumentCollectionEnumsDocumentType.Payslip,
+        type: DocumentCollectionEnumsDocumentType.Payslips,
         name: '',
         file,
         state: 'success',
@@ -188,13 +188,13 @@ describe('groupDocumentCollectionFiles', () => {
         title: 'Foo',
         documents: [
           {
-            title: DocumentCollectionEnumsDocumentType.Payslip,
+            title: DocumentCollectionEnumsDocumentType.Payslips,
             files: [
               {
                 subjectType: 'individual',
                 subjectId: '1',
                 subjectName: 'Foo',
-                type: DocumentCollectionEnumsDocumentType.Payslip,
+                type: DocumentCollectionEnumsDocumentType.Payslips,
                 name: '',
                 state: 'success',
                 file,
@@ -207,13 +207,13 @@ describe('groupDocumentCollectionFiles', () => {
         title: 'Bar',
         documents: [
           {
-            title: DocumentCollectionEnumsDocumentType.Payslip,
+            title: DocumentCollectionEnumsDocumentType.Payslips,
             files: [
               {
                 subjectType: 'individual',
                 subjectId: '2',
                 subjectName: 'Bar',
-                type: DocumentCollectionEnumsDocumentType.Payslip,
+                type: DocumentCollectionEnumsDocumentType.Payslips,
                 name: '',
                 state: 'success',
                 file,
