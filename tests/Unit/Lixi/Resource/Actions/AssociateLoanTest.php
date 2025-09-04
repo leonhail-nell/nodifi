@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds;
@@ -247,6 +248,119 @@ describe(AssociateLoan::class, function () {
             ],
             ReferralHubLoanType::ConsumerAsset,
             fn () => Kinds\Loan::individual()->value,
+        ],
+    ]);
+
+    it('correctly sets identifies the forBusinessPurposes flag for different applicant types', function (
+        array $application,
+        bool $isForBusinessPurposes,
+    ) {
+        $traveler = LixiTraveler::make()
+            ->setApplication(
+                Application::factory()->create()
+            )->setLixiPackage(LixiPackage::make([
+                'Package' => [
+                    'Content' => [
+                        'Application' => $application,
+                    ],
+                ],
+            ]));
+
+        $this->invokeAction(AssociateLoan::class, $traveler);
+
+        expect($traveler->getApplication()->loan)->finance_for_business_purposes->toBe(YesNo::fromBooleanValue($isForBusinessPurposes)->value);
+    })->with([
+        'Trust Applicant' => [
+            [
+                'TrustApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        '@BusinessName' => 'Some kind of trust',
+                    ],
+                ],
+            ],
+            true,
+        ],
+        'Partnership' => [
+            [
+                'CompanyApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        '@BusinessName' => 'A Beautiful Partnership',
+                        '@BusinessStructure' => 'Partnership',
+                    ],
+                ],
+            ],
+            true,
+        ],
+        'Sole Trader' => [
+            [
+                'CompanyApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        '@BusinessName' => 'I Work For Myself',
+                        '@BusinessStructure' => 'Sole Trader',
+                    ],
+                ],
+            ],
+            true,
+        ],
+        'Company' => [
+            [
+                'CompanyApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        '@BusinessName' => 'Some Incorporated Company',
+                        '@BusinessStructure' => 'Company',
+                    ],
+                ],
+            ],
+            true,
+        ],
+        'Unstructured Company' => [
+            [
+                'CompanyApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        '@BusinessName' => 'Some Unstructured Company',
+                    ],
+                ],
+            ],
+            true,
+        ],
+        'Individual' => [
+            [
+                'PersonApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        'PersonName' => [
+                            '@FirstName' => 'Test',
+                            '@Surname' => 'Applicant',
+                        ],
+                    ],
+                ],
+            ],
+            false,
+        ],
+        'Joint' => [
+            [
+                'PersonApplicant' => [
+                    [
+                        '@ApplicantType' => 'Borrower',
+                        'PersonName' => [
+                            '@FirstName' => 'First',
+                            '@Surname' => 'Applicant',
+                        ],
+                    ],
+                    [
+                        'PersonName' => [
+                            '@FirstName' => 'Second',
+                            '@Surname' => 'Applicant',
+                        ],
+                    ],
+                ],
+            ],
+            false,
         ],
     ]);
 

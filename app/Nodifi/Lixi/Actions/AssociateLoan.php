@@ -55,7 +55,7 @@ class AssociateLoan extends LixiAction
             return true;
         }
 
-        if ($this->getPackage()->applicant()->isBusiness()) {
+        if ($this->getPackage()->applicant()->isBusiness() || $this->getPackage()->applicant()->isTrust()) {
             return true;
         }
 
