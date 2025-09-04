@@ -45,4 +45,16 @@ enum DocumentType: string
     case BankStatements6Months = 'Bank Statements, 6 Months';
 
     case BankStatements12Months = 'Bank Statements, 12 Months';
+
+    case TrustDeed = 'Trust Deed';
+
+    case ProfitAndLossStatement = 'Profit & Loss Statement';
+
+    case BalanceSheet = 'Balance Sheet';
+
+    case BasStatements = 'BAS Statements';
+
+    case AtoIntegratedClientAccount = 'ATO Integrated Client Account';
+
+    case AtoIncomeTaxAccount = 'ATO Income Tax Account';
 }

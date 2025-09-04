@@ -1,5 +1,13 @@
 import { ContainerProps } from '@mui/material';
 import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import {
+  DocumentCollectionEntityBankStatementsOptions,
+  DocumentCollectionEntityIdentificationOptions,
+  DocumentCollectionEntityIncomeOptions,
+  DocumentCollectionIndividualBankStatementsOptions,
+  DocumentCollectionIndividualIdentificationOptions,
+  DocumentCollectionIndividualIncomeOptions,
+} from '../constants';
 
 export interface DocumentCollectionSendToOptionsType {
   id: string;
@@ -40,3 +48,13 @@ export type UploadedDocumentCollectionSubject = {
   title: string;
   documents: UploadedDocumentCollectionDocument[];
 };
+
+export type TypeOfDocumentCollectionIndividualOptions =
+  | (typeof DocumentCollectionIndividualIdentificationOptions)[number]
+  | (typeof DocumentCollectionIndividualIncomeOptions)[number]
+  | (typeof DocumentCollectionIndividualBankStatementsOptions)[number];
+
+export type TypeOfDocumentCollectionEntityOptions =
+  | (typeof DocumentCollectionEntityIdentificationOptions)[number]
+  | (typeof DocumentCollectionEntityIncomeOptions)[number]
+  | (typeof DocumentCollectionEntityBankStatementsOptions)[number];

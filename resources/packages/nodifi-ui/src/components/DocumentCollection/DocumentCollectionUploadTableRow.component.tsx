@@ -5,6 +5,7 @@ import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { useMemo, useState } from 'react';
 import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
 import { DocumentCollectionUploadFormSchema } from '../../schemas';
+import { TypeOfDocumentCollectionEntityOptions, TypeOfDocumentCollectionIndividualOptions } from '../../types';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { Motion } from '../common/Motion';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
@@ -46,15 +47,12 @@ export const DocumentCollectionUploadTableRow = ({
     if (document.type === DocumentCollectionEnumsDocumentType.Custom) {
       return document.description;
     }
-    if (
-      subject.isForBusiness &&
-      (document.type === DocumentCollectionEnumsDocumentType.TaxReturn ||
-        document.type === DocumentCollectionEnumsDocumentType.CertifiedTrustDeed)
-    ) {
-      return t(`entity.${document.type}`, { ns: 'documentCollection' });
+
+    if (subject.isForBusiness) {
+      return t(`entity.${document.type as TypeOfDocumentCollectionEntityOptions}`, { ns: 'documentCollection' });
     }
 
-    return t(`individual.${document.type}`, { ns: 'documentCollection' });
+    return t(`individual.${document.type as TypeOfDocumentCollectionIndividualOptions}`, { ns: 'documentCollection' });
   }, [document.type, document.description, subject]);
 
   return (

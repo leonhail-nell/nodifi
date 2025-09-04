@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import { Alert, AlertTitle, Divider, Stack, Typography, useTheme } from '@mui/material';
-import { EnumsApplicationsRoleType } from '@nodifi/types';
+import { EnumsApplicationsRoleType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -382,6 +382,9 @@ export const DocumentCollectionRequestsDrawer = () => {
                       isBusiness={!!entitiesData.find((entity) => entity.id === subject.id)}
                       value={subject.id}
                       key={subject.id}
+                      showIdentificationDocuments={
+                        'entityType' in subject ? subject.entityType?.id === NodifiEnumKindsBusiness.Trust : true
+                      }
                     />
                   ))}
                 </Stack>

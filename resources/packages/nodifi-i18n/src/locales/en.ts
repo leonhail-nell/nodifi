@@ -499,7 +499,6 @@ export default {
     individual: {
       [DocumentCollectionEnumsDocumentType.DriversLicence]:
         "Include the front and back of the driver's licence, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
-      [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]: "-",
       [DocumentCollectionEnumsDocumentType.Medicare]:
         "Front of the Medicare Card, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
       [DocumentCollectionEnumsDocumentType.NoticeOfAssessment]:
@@ -532,8 +531,26 @@ export default {
     entity: {
       [DocumentCollectionEnumsDocumentType.TaxReturn]:
         "Most recent two years accountant prepared trust tax returns.\r\n\r\n Please ensure the following is details for your accountant is included on the uploaded document:\r\n \n• Accountant's name \n• Best contact phone number \n• Email address \n• Business name",
+      [DocumentCollectionEnumsDocumentType.ProfitAndLossStatement]:
+        "Most recent two years accountant prepared profit and loss statement noting company revenue and expenses.",
+      [DocumentCollectionEnumsDocumentType.BalanceSheet]:
+        "Most recent two years accountant prepared balance sheet noting company assets and liabilities.",
+      [DocumentCollectionEnumsDocumentType.BasStatements]:
+        "Most recent quarter lodged Business Activity Statement (BAS).",
+      [DocumentCollectionEnumsDocumentType.TrustDeed]:
+        "Please upload the following business structure verification documents: \r\n\r\n Cover page, schedule page, execution page, and deed of amendment (if applicable).",
       [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]:
         "Please upload the following business structure verification documents:\r\n Cover page, schedule page, execution page, and deed of amendment (if applicable) certified by an acceptable certifier \r\n \nAcceptable certifiers include:\n• Justice of the Peace\n• Police Officer\n• Pharmacist\n• Chartered practicing accountant",
+      [DocumentCollectionEnumsDocumentType.AtoIntegratedClientAccount]:
+        "Available from the ATO portal, please include 12 months running balance for this account.",
+      [DocumentCollectionEnumsDocumentType.AtoIncomeTaxAccount]:
+        "Available from the ATO portal, please include 12 months running balance for this account.",
+      [DocumentCollectionEnumsDocumentType.BankStatements3Months]:
+        "Latest 3 months of bank statements for all accounts.",
+      [DocumentCollectionEnumsDocumentType.BankStatements6Months]:
+        "Latest 6 months of bank statements for all accounts.",
+      [DocumentCollectionEnumsDocumentType.BankStatements12Months]:
+        "Latest 12 months of bank statements for all accounts.",
     },
   },
   equifax: {

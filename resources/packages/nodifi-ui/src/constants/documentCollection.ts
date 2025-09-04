@@ -23,7 +23,7 @@ export const DocumentCollectionTypeOptions = [
   },
   {
     value: DocumentCollectionType.bankStatements,
-    label: 'Bank Statements',
+    label: 'Statements',
   },
   {
     value: DocumentCollectionType.custom,
@@ -41,6 +41,13 @@ export const DocumentCollectionIndividualIdentificationOptions = [
   DocumentCollectionEnumsDocumentType.CouncilRatesNotice,
 ] as const;
 
+export const DocumentCollectionIndividualIncomeOptions = [
+  DocumentCollectionEnumsDocumentType.TaxReturn,
+  DocumentCollectionEnumsDocumentType.Payslips,
+  DocumentCollectionEnumsDocumentType.RentalIncome,
+  DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
+] as const;
+
 export const DocumentCollectionIndividualBankStatementsOptions = [
   DocumentCollectionEnumsDocumentType.BankStatements3Months,
   DocumentCollectionEnumsDocumentType.BankStatements6Months,
@@ -49,17 +56,24 @@ export const DocumentCollectionIndividualBankStatementsOptions = [
 ] as const;
 
 export const DocumentCollectionEntityIdentificationOptions = [
+  DocumentCollectionEnumsDocumentType.TrustDeed,
   DocumentCollectionEnumsDocumentType.CertifiedTrustDeed,
 ] as const;
 
-export const DocumentCollectionIndividualIncomeOptions = [
-  DocumentCollectionEnumsDocumentType.TaxReturn,
-  DocumentCollectionEnumsDocumentType.Payslips,
-  DocumentCollectionEnumsDocumentType.RentalIncome,
-  DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
+export const DocumentCollectionEntityBankStatementsOptions = [
+  DocumentCollectionEnumsDocumentType.BankStatements3Months,
+  DocumentCollectionEnumsDocumentType.BankStatements6Months,
+  DocumentCollectionEnumsDocumentType.BankStatements12Months,
 ] as const;
 
-export const DocumentCollectionEntityIncomeOptions = [DocumentCollectionEnumsDocumentType.TaxReturn] as const;
+export const DocumentCollectionEntityIncomeOptions = [
+  DocumentCollectionEnumsDocumentType.TaxReturn,
+  DocumentCollectionEnumsDocumentType.ProfitAndLossStatement,
+  DocumentCollectionEnumsDocumentType.BalanceSheet,
+  DocumentCollectionEnumsDocumentType.BasStatements,
+  DocumentCollectionEnumsDocumentType.AtoIntegratedClientAccount,
+  DocumentCollectionEnumsDocumentType.AtoIncomeTaxAccount,
+] as const;
 
 export const DocumentCollectionFinishStates = {
   pending: 'pending',
