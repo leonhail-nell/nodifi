@@ -2,16 +2,22 @@
 
 declare(strict_types=1);
 
+use App\Box\Box as BoxBox;
+use App\Box\DataTransferObjects\File;
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Jobs\UploadDocumentCollectionFileToBox;
 use App\Models\Application\Box;
 use App\Models\Application\DocumentCollectionFile;
+use App\Models\Application\Person;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
@@ -34,8 +40,6 @@ it('saves a reference to the file in box on the model', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
         MockResponse::fixture('create_box_folder_client'),
-        MockResponse::fixture('create_box_folder_client'),
-        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
     ]);
 
@@ -57,7 +61,7 @@ it('saves a reference to the file in box on the model', function () {
 
     UploadDocumentCollectionFileToBox::dispatchSync($file);
 
-    Saloon::assertSentCount(5);
+    Saloon::assertSentCount(3);
 
     expect($file->refresh())
         ->box_id
@@ -116,8 +120,6 @@ it('creates folders for application if they do not exist', function () {
         MockResponse::fixture('create_box_folder_group'),
         MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('create_box_folder_client'),
-        MockResponse::fixture('create_box_folder_client'),
-        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
     ]);
 
@@ -133,7 +135,7 @@ it('creates folders for application if they do not exist', function () {
 
     UploadDocumentCollectionFileToBox::dispatchSync($file);
 
-    Saloon::assertSentCount(10);
+    Saloon::assertSentCount(8);
 
     expect($file->refresh())
         ->box_id
@@ -143,7 +145,6 @@ it('creates folders for application if they do not exist', function () {
 it('fails if a folder was unable to be created', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
-        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('box-response-error'),
     ]);
 
@@ -166,14 +167,12 @@ it('fails if a folder was unable to be created', function () {
     UploadDocumentCollectionFileToBox::dispatchSync($file);
 })->throws(
     exception: InvalidArgumentException::class,
-    exceptionMessage: 'The provided document collection request does not have a subject Box folder.'
+    exceptionMessage: 'The provided document collection request does not have a document collection Box folder.'
 );
 
 it('fails when the file is not uploaded', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
-        MockResponse::fixture('create_box_folder_client'),
-        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('box-response-error'),
     ]);
@@ -199,3 +198,283 @@ it('fails when the file is not uploaded', function () {
     exception: RuntimeException::class,
     exceptionMessage: 'The file was unable to be uploaded to Box.'
 );
+
+it('names the files that are uploaded to box', function () {
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->withPerson(Person::factory()->create([
+            'first_name' => 'Haydn',
+            'middle_name' => 'James',
+            'last_name' => 'Smith',
+        ]))
+        ->create([
+            'type' => DocumentType::Centrelink,
+        ]);
+
+    $file
+        ->documentCollectionRequest
+        ->application
+        ->box()
+        ->save(Box::factory()->create());
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test.pdf', 2048),
+        name: 'test.pdf',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            ->withSomeOfArgs('haydn-james-smith-centrelink-20250304111213.pdf')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});
+
+it('names files with no extension', function () {
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->withPerson(Person::factory()->create([
+            'first_name' => 'Haydn',
+            'middle_name' => 'James',
+            'last_name' => 'Smith',
+        ]))
+        ->create([
+            'type' => DocumentType::Centrelink,
+        ]);
+
+    $file
+        ->documentCollectionRequest
+        ->application
+        ->box()
+        ->save(Box::factory()->create());
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test', 2048),
+        name: 'test',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            ->withSomeOfArgs('haydn-james-smith-centrelink-20250304111213')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});
+
+it('names files with multiple extensions', function () {
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->withPerson(Person::factory()->create([
+            'first_name' => 'Haydn',
+            'middle_name' => 'James',
+            'last_name' => 'Smith',
+        ]))
+        ->create([
+            'type' => DocumentType::Centrelink,
+        ]);
+
+    $file
+        ->documentCollectionRequest
+        ->application
+        ->box()
+        ->save(Box::factory()->create());
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test.blade.php', 2048),
+        name: 'test.blade.php',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            ->withSomeOfArgs('haydn-james-smith-centrelink-20250304111213.php')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});
+
+it('names files with subjects with no name', function () {
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->withPerson(Person::factory()->create([
+            'id' => '1234',
+            'first_name' => null,
+            'middle_name' => '',
+            'last_name' => null,
+        ]))
+        ->create([
+            'type' => DocumentType::Centrelink,
+        ]);
+
+    $file
+        ->documentCollectionRequest
+        ->application
+        ->box()
+        ->save(Box::factory()->create());
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test.pdf', 2048),
+        name: 'test.pdf',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            ->withSomeOfArgs('person1234-centrelink-20250304111213.pdf')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});
+
+it('names files with subjects with long names', function () {
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->withPerson(Person::factory()->create([
+            // The max length of these database fields is 40 characters.
+            'first_name' => 'this name is exactly forty characters...',
+            'middle_name' => 'this name is exactly forty characters...',
+            'last_name' => 'this name is exactly forty characters...',
+        ]))
+        ->create([
+            'type' => DocumentType::Centrelink,
+        ]);
+
+    $file
+        ->documentCollectionRequest
+        ->application
+        ->box()
+        ->save(Box::factory()->create());
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test.pdf', 2048),
+        name: 'test.pdf',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            // Box support file names up to 255 characters.
+            ->withSomeOfArgs('this-name-is-exactly-forty-characters...-this-name-is-exactly-forty-characters...-this-name-is-exactly-forty-characters...-centrelink-20250304111213.pdf')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});
+
+it('names files with subjects with problematic names', function () {
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->withPerson(Person::factory()->create([
+            // Box item names cannot have the characters '\/<>:`'.
+            'first_name' => "Ha\/ydn",
+            'middle_name' => 'Ja<m>es:::',
+            'last_name' => '``Sm\/:i<th>>>>>>',
+        ]))
+        ->create([
+            'type' => DocumentType::Centrelink,
+        ]);
+
+    $file
+        ->documentCollectionRequest
+        ->application
+        ->box()
+        ->save(Box::factory()->create());
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test.pdf', 2048),
+        name: 'test.pdf',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            ->withSomeOfArgs('haydn-james-smith-centrelink-20250304111213.pdf')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});

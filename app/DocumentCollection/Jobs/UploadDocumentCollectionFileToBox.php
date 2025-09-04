@@ -6,7 +6,6 @@ namespace App\DocumentCollection\Jobs;
 
 use App\Box\Box;
 use App\Box\Jobs\CreateFoldersForApplication;
-use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionFile;
@@ -65,19 +64,22 @@ class UploadDocumentCollectionFileToBox implements ShouldQueue
 
         $folder = $this->createFolders(
             $application,
-            $subject,
-            $this->file->type,
             $box,
+        );
+
+        $filename = $this->createFilename(
+            $subject,
+            $file,
         );
 
         Log::info('Uploading file to Box.', [
             'file' => $file,
-            'filename' => Str::afterLast($file, '/'),
+            'filename' => $filename,
             'destinationFolderId' => $folder,
         ]);
 
         $fileId = rescue(fn () => $box->uploadFromContent(
-            filename: Str::afterLast($file, '/'),
+            filename: $filename,
             content: $content,
             destinationFolderId: $folder,
         ))?->id;
@@ -98,8 +100,6 @@ class UploadDocumentCollectionFileToBox implements ShouldQueue
 
     private function createFolders(
         Application $application,
-        Person|Business $subject,
-        DocumentType $type,
         Box $box,
     ): int {
         CreateFoldersForApplication::dispatchSync($application);
@@ -119,26 +119,23 @@ class UploadDocumentCollectionFileToBox implements ShouldQueue
             new InvalidArgumentException('The provided document collection request does not have a document collection Box folder.'),
         );
 
-        $subjectFolder = $box->createFolder(
-            folderName: $subject->display_name,
-            parentFolderId: $documentCollectionFolder,
-        )?->id;
+        return $documentCollectionFolder;
+    }
 
-        throw_unless(
-            $subjectFolder,
-            new InvalidArgumentException('The provided document collection request does not have a subject Box folder.'),
-        );
+    private function createFilename(
+        Person|Business $subject,
+        string $file,
+    ): string {
+        $extension = pathinfo($file, PATHINFO_EXTENSION);
 
-        $typeFolder = $box->createFolder(
-            folderName: $type->value,
-            parentFolderId: $subjectFolder,
-        )?->id;
-
-        throw_unless(
-            $typeFolder,
-            new InvalidArgumentException('The provided document collection request does not have a document type Box folder.'),
-        );
-
-        return $typeFolder;
+        return Str::of($subject->display_name)
+            ->append(' ')
+            ->append($this->file->type->value)
+            ->append('-')
+            ->append(now()->format('YmdHis'))
+            ->append(filled($extension) ? ".{$extension}" : '')
+            ->remove(['\\', '/', '<', '>', ':', '`'])
+            ->kebab()
+            ->toString();
     }
 }
