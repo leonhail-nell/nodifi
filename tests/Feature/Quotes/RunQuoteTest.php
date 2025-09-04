@@ -46,7 +46,7 @@ describe(RunQuote::class, function () {
         ]);
     })->with([
         // Commercial lending quotes
-        'Commercial - Quote 1' => ['commercial_1', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'azora-commercial', 'branded-commercial']],
+        'Commercial - Quote 1' => ['commercial_1', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'autopay-commercial', 'azora-commercial', 'branded-commercial']],
         'Commercial - Quote 2' => ['commercial_2', ['dynamoney', 'capital', 'metro', 'anz-edge', 'westpac', 'flexi-commercial', 'branded-commercial']],
         'Commercial - Quote 3' => ['commercial_3', ['angle', 'dynamoney', 'capital', 'resimac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'azora-commercial']],
         'Commercial - Quote 4' => ['commercial_4', ['morris', 'azora-commercial']],

@@ -7,6 +7,9 @@ use App\Quotes\Enums\BrokerType;
 use App\Quotes\Enums\EmploymentType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Institutions\Autopay\Enums\CreditScoreRange;
+use App\Quotes\Institutions\Autopay\Enums\LoanToValueRatio;
+use App\Quotes\Institutions\Autopay\Enums\VehicleAgeRange;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -100,33 +103,27 @@ class Calculations implements Definitions
         return $this->getVehicleAge() + ($this->actualTerm / 12);
     }
 
-    public function getMaxLend()
+    public function getMaxLend(): float
     {
         $maxLend = [
-            'age' => match (true) {
-                $this->input->applicantAge() < 22 => 20000,
-                $this->input->applicantAge() < 26 => 50000,
-                default => 150000,
-            },
-
-            'creditScore' => match (true) {
-                $this->input->creditScoreRange != 0 && $this->input->creditScoreRange < 650 => 50000,
-                $this->input->creditScoreRange >= 650 && $this->input->creditScoreRange < 750 => 75000,
-                default => 150000,
-            },
-
-            'propOwner' => $this->input->isPropertyOwner() ? 150000 : 100000,
-
-            'ageVehicle' => $this->getActualAgeEOT() <= 10 ? 150000 : 100000,
-
-            'employment' => ($this->input->termCurrentEmployment === 0 || $this->input->termCurrentEmployment >= 24) ? 150000 : 100000,
-
-            'casuals' => $this->input->employmentType !== EmploymentType::Casual->value
-                ? 150000
-                : ($this->input->isPropertyOwner() ? 100000 : 50000),
+            'age' => $this->maxLendAge(),
+            'creditScore' => $this->maxLendCreditScore(),
+            'propOwner' => $this->maxLendPropertyOwner(),
+            'ageVehicle' => $this->maxLendAgeVehicle(),
+            'employment' => $this->maxLendEmploymentTerm(),
+            'casuals' => $this->maxLendEmploymentType(),
         ];
 
         return min($maxLend);
+    }
+
+    public function deposit(): float
+    {
+        if ($this->input->vehiclePurchasePrice === 0.0) {
+            return self::DEPOSIT_PERCENTAGE;
+        }
+
+        return (($this->input->deposit + $this->input->tradeInAmount - $this->input->payoutAmount) / $this->input->vehiclePurchasePrice) * 100.0;
     }
 
     public function getRetailValue()
@@ -144,8 +141,8 @@ class Calculations implements Definitions
     public function getMaxBrokerage()
     {
         $maxBrokeragePecentage = $this->input->isAssetBroker()
-            ? static::MAX_BROKERAGE_PERCENT['Asset Broker']
-            : static::MAX_BROKERAGE_PERCENT['Mortgage Broker'];
+            ? self::MAX_BROKERAGE_PERCENTAGE_ASSET_BROKER
+            : self::MAX_BROKERAGE_PERCENTAGE_MORTGAGE_BROKER;
 
         return ($this->naf * $maxBrokeragePecentage) / 100;
     }
@@ -159,7 +156,7 @@ class Calculations implements Definitions
     {
         return $this->input->isAssetBroker()
             ? $this->getRate() + $this->rateLoadings() + static::MAXIMUM_RATE
-            : $this->getRate();
+            : $this->getRate() + $this->rateLoadings();
     }
 
     public function getBaseRate(): float
@@ -205,38 +202,29 @@ class Calculations implements Definitions
     {
         return array_sum([
             'Age of Vehicle' => ($this->getActualAgeEOT() > 15)
-                ? static::RATE_LOADINGS['Age of Vehicle']
+                ? self::RATE_LOADING_VEHICLE_AGE
                 : 0.0,
-            'Non property owner' => (! $this->input->isPropertyOwner())
-                ? static::RATE_LOADINGS['Non property owner']
+            'Casual' => ($this->input->employmentType === EmploymentType::Casual->value)
+                ? self::RATE_LOADING_CASUAL
                 : 0.0,
             'Full Electric' => ($this->input['electric_vehicle'] === 'Full Electric')
-                ? static::RATE_LOADINGS['Full Electric']
+                ? self::RATE_DISCOUNT_FULL_ELECTRIC
                 : 0.0,
         ]);
     }
 
     public function getRate(): float
     {
-        return AutopayBaseRate::consumer()
+        return AutopayBaseRate::hasProperty($this->input->isPropertyOwner())
             ->forBrokerType($this->brokerType)
             ->where([
-                'credit_score' => $this->getCreditScoreSearch(),
-                'age' => $this->getRateRow(),
-                'lvr' => $this->getRateColumn(),
+                'credit_score' => CreditScoreRange::fromCreditScore($this->input->creditScoreRange),
+                'age' => VehicleAgeRange::fromVehicleConditionAndAge(
+                    $this->input->vehicleCondition,
+                    $this->getVehicleAge()
+                ),
+                'lvr' => LoanToValueRatio::fromLtvOffRetail(($this->getLtvOffRetail() * 100)),
             ])->value('rate') ?: 0.0;
-    }
-
-    public function getRateRow(): string
-    {
-        $vehicleAge = $this->getVehicleAge();
-
-        return match (true) {
-            $this->input['vehicle_condition'] === 'New' => 'New',
-            $vehicleAge <= 5 => '0-5',
-            $vehicleAge <= 9 => '0-9',
-            default => '10+',
-        };
     }
 
     public function getBalloonRow(): string
@@ -251,36 +239,70 @@ class Calculations implements Definitions
         };
     }
 
-    private function getRateColumn()
+    public function maxAllowableLtv(): float
     {
-        $ltvRetail = $this->getLtvOffRetail() * 100;
-
-        if ($ltvRetail < 2) {
-            return '>90%-110%';
-        } elseif ($ltvRetail <= 90) {
-            return '<=90%';
-        } elseif ($ltvRetail > 90 && $ltvRetail <= 110) {
-            return '>90%-110%';
-        }
-
-        return '>110%-130%';
+        return match (true) {
+            $this->getNafBeforeFees() < 100_000,
+            $this->input->isPropertyOwner() => self::MAX_ALLOWABLE_LTV_UNDER_100K,
+            default => self::MAX_ALLOWABLE_LTV_NON_PROPERTY_OWNER,
+        };
     }
 
-    private function getCreditScoreSearch()
+    private function maxLendAge(): float
     {
-        $creditScore = $this->input['credit_score_range'];
+        return match (true) {
+            $this->input->applicantAge() < 22 => self::MAXIMUM_LENDING_AMOUNT_AGE_UNDER_22,
+            $this->input->applicantAge() < 26 => self::MAXIMUM_LENDING_AMOUNT_AGE_UNDER_26,
+            default => self::MAXIMUM_LENDING_AMOUNT_AGE_DEFAULT,
+        };
+    }
 
-        if ($creditScore >= 850) {
-            return '850+';
-        } elseif ($creditScore >= 750 && $creditScore < 850) {
-            return '750-849';
-        } elseif ($creditScore >= 650 && $creditScore < 750) {
-            return '650-749';
-        } elseif ($creditScore >= 550 && $creditScore < 650) {
-            return '550-649';
-        }
+    private function maxLendCreditScore(): float
+    {
+        return match (true) {
+            $this->input->creditScoreRange === 0,
+            $this->input->creditScoreRange >= 650 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_OVER_650,
+            default => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_650,
+        };
+    }
 
-        return '650-749';
+    private function maxLendPropertyOwner(): float
+    {
+        return $this->input->isPropertyOwner() ? self::MAXIMUM_LENDING_AMOUNT_PROPERTY_OWNER : $this->maxLendNonPropertyOwner();
+    }
+
+    private function maxLendAgeVehicle(): float
+    {
+        return $this->getActualAgeEOT() <= 10 ? self::MAXIMUM_LENDING_AMOUNT_VEHICLE_AGE_UNDER_10 : self::MAXIMUM_LENDING_AMOUNT_VEHICLE_AGE_OVER_10;
+    }
+
+    private function maxLendEmploymentTerm(): float
+    {
+        return match (true) {
+            $this->input->termCurrentEmployment === 0,
+            $this->input->termCurrentEmployment >= 12 => self::MAXIMUM_LENDING_AMOUNT_EMPLOYMENT_TERM_OVER_12,
+            default => self::MAXIMUM_LENDING_AMOUNT_EMPLOYMENT_TERM_UNDER_12,
+        };
+    }
+
+    private function maxLendEmploymentType(): float
+    {
+        return match (true) {
+            $this->input->employmentType !== EmploymentType::Casual->value => self::MAXIMUM_LENDING_AMOUNT_NON_CASUAL,
+            $this->input->isPropertyOwner() => self::MAXIMUM_LENDING_AMOUNT_CASUAL_PROPERTY_OWNER,
+            default => self::MAXIMUM_LENDING_AMOUNT_CASUAL_NON_PROPERTY_OWNER,
+        };
+    }
+
+    private function maxLendNonPropertyOwner(): int
+    {
+        $ltvOffRetail = $this->getLtvOffRetail() * 100;
+
+        return match (true) {
+            $ltvOffRetail <= 90 && $ltvOffRetail > 5,
+            $this->deposit() >= 10 => self::MAXIMUM_LENDING_AMOUNT_PROPERTY_OWNER,
+            default => self::MAXIMUM_LENDING_AMOUNT_NON_PROPERTY_OWNER,
+        };
     }
 
     private function getDiscountPercentage()

@@ -15,7 +15,15 @@ uses(
 describe('Auto Commercial commercial scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
-            ->missing('nod-asset-autopay-commercial.actual-payment');
+            ->has('nod-asset-autopay-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 7.15,
+                'customer-rate' => 7.95,
+                'term-in-months' => 60,
+                'monthly-payment' => 2_079.06,
+                'commission-inc-gst' => 2_040.80,
+                'bank-fees' => 550.0,
+                'broker-fee' => 1_490.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 2', function () {

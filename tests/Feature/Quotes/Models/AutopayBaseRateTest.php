@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Quotes\Enums\BrokerType;
-use App\Quotes\Enums\LoanType;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Tests\QuoteTestCase;
 
@@ -16,9 +15,9 @@ beforeEach(function () {
 });
 
 describe(AutopayBaseRate::class, function () {
-    it('fetches commercial base rates', function () {
-        $commercial = AutopayBaseRate::create([
-            'loan_type' => LoanType::Commercial,
+    it('fetches has property base rates', function () {
+        $hasProperty = AutopayBaseRate::create([
+            'has_property' => true,
             'broker_type' => null,
             'credit_score' => '850+',
             'age' => 'New',
@@ -28,7 +27,7 @@ describe(AutopayBaseRate::class, function () {
 
         AutopayBaseRate::insert([
             [
-                'loan_type' => LoanType::Consumer,
+                'has_property' => false,
                 'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => 'New',
@@ -36,7 +35,7 @@ describe(AutopayBaseRate::class, function () {
                 'rate' => 1.23,
             ],
             [
-                'loan_type' => LoanType::Consumer,
+                'has_property' => false,
                 'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => 'New',
@@ -44,7 +43,7 @@ describe(AutopayBaseRate::class, function () {
                 'rate' => 4.56,
             ],
             [
-                'loan_type' => LoanType::Consumer,
+                'has_property' => false,
                 'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => 'New',
@@ -53,16 +52,16 @@ describe(AutopayBaseRate::class, function () {
             ],
         ]);
 
-        $baseRates = AutopayBaseRate::commercial()->get();
+        $baseRates = AutopayBaseRate::hasProperty(true)->get();
         expect($baseRates)->tohaveCount(1);
         expect($baseRates->first())
-            ->id->toBe($commercial->id)
-            ->rate->toBe('7.35');
+            ->id->toBe($hasProperty->id)
+            ->rate->toBe(7.35);
     });
 
-    it('fetches consumer base rates', function () {
-        $consumer = AutopayBaseRate::create([
-            'loan_type' => LoanType::Consumer,
+    it('fetches non property owner base rates', function () {
+        $nonPropertyOwner = AutopayBaseRate::create([
+            'has_property' => false,
             'broker_type' => BrokerType::AssetBroker,
             'credit_score' => '850+',
             'age' => 'New',
@@ -72,7 +71,7 @@ describe(AutopayBaseRate::class, function () {
 
         AutopayBaseRate::insert([
             [
-                'loan_type' => LoanType::Commercial,
+                'has_property' => true,
                 'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => 'New',
@@ -80,7 +79,7 @@ describe(AutopayBaseRate::class, function () {
                 'rate' => 1.23,
             ],
             [
-                'loan_type' => LoanType::Commercial,
+                'has_property' => true,
                 'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => 'New',
@@ -88,7 +87,7 @@ describe(AutopayBaseRate::class, function () {
                 'rate' => 4.56,
             ],
             [
-                'loan_type' => LoanType::Commercial,
+                'has_property' => true,
                 'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => 'New',
@@ -97,16 +96,16 @@ describe(AutopayBaseRate::class, function () {
             ],
         ]);
 
-        $baseRates = AutopayBaseRate::consumer()->get();
+        $baseRates = AutopayBaseRate::hasProperty(false)->get();
         expect($baseRates)->tohaveCount(1);
         expect($baseRates->first())
-            ->id->toBe($consumer->id)
-            ->rate->toBe('7.35');
+            ->id->toBe($nonPropertyOwner->id)
+            ->rate->toBe(7.35);
     });
 
     it('fetches asset broker base rates', function () {
         $assetBroker = AutopayBaseRate::create([
-            'loan_type' => LoanType::Consumer,
+            'has_property' => true,
             'broker_type' => BrokerType::AssetBroker,
             'credit_score' => '850+',
             'age' => 'New',
@@ -116,7 +115,7 @@ describe(AutopayBaseRate::class, function () {
 
         AutopayBaseRate::insert([
             [
-                'loan_type' => LoanType::Consumer,
+                'has_property' => true,
                 'broker_type' => BrokerType::MortgageBroker,
                 'credit_score' => '750-849',
                 'age' => 'New',
@@ -124,7 +123,7 @@ describe(AutopayBaseRate::class, function () {
                 'rate' => 1.23,
             ],
             [
-                'loan_type' => LoanType::Commercial,
+                'has_property' => true,
                 'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => 'New',
@@ -137,12 +136,12 @@ describe(AutopayBaseRate::class, function () {
         expect($baseRates)->tohaveCount(1);
         expect($baseRates->first())
             ->id->toBe($assetBroker->id)
-            ->rate->toBe('7.35');
+            ->rate->toBe(7.35);
     });
 
     it('fetches mortgage broker base rates', function () {
         $mortagageBrokers = AutopayBaseRate::create([
-            'loan_type' => LoanType::Consumer,
+            'has_property' => true,
             'broker_type' => BrokerType::MortgageBroker,
             'credit_score' => '850+',
             'age' => 'New',
@@ -152,7 +151,7 @@ describe(AutopayBaseRate::class, function () {
 
         AutopayBaseRate::insert([
             [
-                'loan_type' => LoanType::Consumer,
+                'has_property' => true,
                 'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => 'New',
@@ -160,7 +159,7 @@ describe(AutopayBaseRate::class, function () {
                 'rate' => 1.23,
             ],
             [
-                'loan_type' => LoanType::Commercial,
+                'has_property' => true,
                 'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => 'New',
@@ -173,6 +172,6 @@ describe(AutopayBaseRate::class, function () {
         expect($baseRates)->tohaveCount(1);
         expect($baseRates->first())
             ->id->toBe($mortagageBrokers->id)
-            ->rate->toBe('7.35');
+            ->rate->toBe(7.35);
     });
 });

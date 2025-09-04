@@ -22,8 +22,8 @@ class AutopayCommercial extends Institution implements Definitions
         $knockouts->assessAgeOfAsset($actualTerm = $calc->getActualTerm());
         $knockouts->assessCreditHistory($this->input['credit_history']);
         $knockouts->assessCreditScore($this->input['credit_score_range']);
-        $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->getMaxLend());
-        $knockouts->assessLtv($calc->getLtvOffRetail(), self::MAX_ALLOWABLE_LTV);
+        $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->maxLend());
+        $knockouts->assessLtv($calc->getLtvOffRetail(), $calc->maxAllowableLtv());
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $this->input->applicantAge());
         $knockouts->assessSaleType($this->input->vendorType);
         $knockouts->assessAcceptableAssets($this->input['asset_type']);
@@ -47,7 +47,7 @@ class AutopayCommercial extends Institution implements Definitions
                 'Broker Fee' => $actualBrokerFee = $calc->getActualBrokerFee(),
                 'NAF' => $naf = $calc->getNaf(),
                 'Balloon' => $residualAmount = $calc->getActualResidualAmount(),
-                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
                 'PPSR Fee' => self::PPSR,
             ];
@@ -61,7 +61,7 @@ class AutopayCommercial extends Institution implements Definitions
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
                 'Balloon' => $residualAmount,
-                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $baseRate,
@@ -73,12 +73,12 @@ class AutopayCommercial extends Institution implements Definitions
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
                 'Balloon' => $residualAmount,
-                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => static::PPSR,
-                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'ppsr' => self::PPSR,
+                'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
                 'setup_risk_fee' => self::RISK_FEE,
             ];
         } else {

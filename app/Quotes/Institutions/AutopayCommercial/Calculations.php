@@ -5,6 +5,9 @@ namespace App\Quotes\Institutions\AutopayCommercial;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Institutions\Autopay\Enums\CreditScoreRange;
+use App\Quotes\Institutions\Autopay\Enums\LoanToValueRatio;
+use App\Quotes\Institutions\Autopay\Enums\VehicleAgeRange;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Illuminate\Support\Facades\DB;
 
@@ -54,7 +57,7 @@ class Calculations implements Definitions
 
     public function getActualBrokerFee()
     {
-        return min(static::MAXIMUM_BROKER_FEE, $this->input['requested_broker_fee']);
+        return min(self::MAXIMUM_BROKER_FEE, $this->input->requestedBrokerFee);
     }
 
     public function getNafBeforeFees()
@@ -84,7 +87,7 @@ class Calculations implements Definitions
     public function getActualTerm()
     {
         return min(
-            max(static::MINIMUM_TERM, $this->input['term_requested']),
+            max(self::MINIMUM_TERM, $this->input->termRequested),
             $this->getMaxTerm()
         );
     }
@@ -92,54 +95,6 @@ class Calculations implements Definitions
     public function getActualAgeEOT()
     {
         return $this->input->securityAge() + ($this->actualTerm / 12);
-    }
-
-    public function getMaxLend()
-    {
-        $age = $this->input->applicantAge();
-        $maxLend = [];
-
-        $maxLend['age'] = 150000;
-
-        if ($age > 0 && $age < 22) {
-            $maxLend['age'] = 20000;
-        } elseif ($age > 0 && $age < 26) {
-            $maxLend['age'] = 50000;
-        }
-
-        $maxLend['creditScore'] = 150000;
-
-        if ($this->input['credit_score_range'] > 0 && $this->input['credit_score_range'] < 650) {
-            $maxLend['creditScore'] = 50000;
-        } elseif ($this->input['credit_score_range'] >= 650 && $this->input['credit_score_range'] < 750) {
-            $maxLend['creditScore'] = 75000;
-        }
-
-        $maxLend['propOwner'] = 150000;
-
-        if ($this->input['property_owner'] === 'No') {
-            $maxLend['propOwner'] = 100000;
-        }
-
-        $maxLend['ageVehicle'] = 100000;
-
-        if ($this->getActualAgeEOT() <= 10) {
-            $maxLend['ageVehicle'] = 150000;
-        }
-
-        $maxLend['abnAndGSTMaxLend'] = 100000;
-
-        if ($this->input['abn_registered_term'] >= 2 && $this->input['gst_registered_term'] >= 2) {
-            $maxLend['abnAndGSTMaxLend'] = 150000;
-        }
-
-        $maxLend['incomeVerification'] = 150000;
-
-        if ($this->input['business_income_verification_method'] === 'Self Declaration') {
-            $maxLend['incomeVerification'] = 100000;
-        }
-
-        return min($maxLend);
     }
 
     public function getRetailValue()
@@ -172,7 +127,7 @@ class Calculations implements Definitions
     public function getMonthlyPayment($rate)
     {
         return round(CommonHelper::pmt($rate / 12, $this->actualTerm, $this->naf, $this->getActualResidualAmount(), 0)
-            + static::MONTHLY_ACCOUNT_FEE, 2);
+            + self::MONTHLY_ACCOUNT_FEE, 2);
     }
 
     public function getActualResidualAmount()
@@ -201,72 +156,122 @@ class Calculations implements Definitions
     {
         return array_sum([
             'Age of Vehicle' => ($this->getActualAgeEOT() > 15)
-                ? self::RATE_LOADINGS['Age of Vehicle']
+                ? self::RATE_LOADING_VEHICLE_AGE
                 : 0.0,
-            'Non property owner' => (! $this->input->isPropertyOwner())
-                ? self::RATE_LOADINGS['Non property owner']
-                : 0.0,
-            'Full Electric' => ($this->input['electric_vehicle'] === 'Full Electric')
-                ? self::RATE_LOADINGS['Full Electric']
+            'Full Electric' => ($this->input->electricVehicle === 'Full Electric')
+                ? self::RATE_DISCOUNT_FULL_ELECTRIC
                 : 0.0,
         ]);
     }
 
-    private function getRateColumn()
+    public function maxAllowableLtv(): float
     {
-        $ltvRetail = $this->getLtvOffRetail() * 100;
-
-        if ($ltvRetail < 2) {
-            return '>90%-110%';
-        } elseif ($ltvRetail <= 90) {
-            return '<=90%';
-        } elseif ($ltvRetail > 90 && $ltvRetail <= 110) {
-            return '>90%-110%';
-        }
-
-        return '>110%-130%';
+        return match (true) {
+            $this->getNafBeforeFees() < 100_000,
+            $this->input->isPropertyOwner() => self::MAX_ALLOWABLE_LTV_UNDER_100K,
+            default => self::MAX_ALLOWABLE_LTV_NON_PROPERTY_OWNER,
+        };
     }
 
-    private function getRateRow()
+    public function maxLend(): float
     {
-        $age = $this->input->securityAge();
-
-        if ($this->input['vehicle_condition'] === 'New') {
-            return 'New';
-        } elseif ($age <= 5) {
-            return '0-5';
-        } elseif ($age <= 9) {
-            return '0-9';
-        }
-
-        return '10+';
+        return min([
+            $this->maxLendLvrAndDeposit(),
+            $this->maxLendAge(),
+            $this->maxLendCreditScore(),
+            $this->maxLendPropertyOwner(),
+            $this->maxLendAgeVehicle(),
+            $this->maxLendAbnGst(),
+            $this->maxLendIncomeVerificationType(),
+        ]);
     }
 
-    private function getCreditScoreSearch()
+    public function maxLendLvrAndDeposit(): float
     {
-        $creditScore = $this->input['credit_score_range'];
+        $ltvOffRetail = $this->getLtvOffRetail() * 100;
 
-        if ($creditScore >= 850) {
-            return '850+';
-        } elseif ($creditScore >= 750 && $creditScore < 850) {
-            return '750-849';
-        } elseif ($creditScore >= 650 && $creditScore < 750) {
-            return '650-749';
-        } elseif ($creditScore >= 550 && $creditScore < 650) {
-            return '550-649';
+        return match (true) {
+            $this->input->isPropertyOwner() => self::MAXIMUM_LENDING_AMOUNT_PROPERTY_OWNER,
+            $ltvOffRetail <= 90 && $ltvOffRetail > 5 => self::MAXIMUM_LENDING_AMOUNT_LVR_BETWEEN_90_AND_5_PERCENT,
+            $this->deposit() >= 10 => self::MAXIMUM_LENDING_AMOUNT_DEPOSIT_OVER_10_PERCENT,
+            default => self::MAXIMUM_LENDING_AMOUNT_DEPOSIT_UNDER_10_PERCENT,
+        };
+    }
+
+    public function maxLendAge(): float
+    {
+        return match (true) {
+            $this->input->applicantAge() < 22 => self::MAXIMUM_LENDING_AMOUNT_AGE_UNDER_22,
+            $this->input->applicantAge() < 26 => self::MAXIMUM_LENDING_AMOUNT_AGE_UNDER_26,
+            default => self::MAXIMUM_LENDING_AMOUNT_AGE_DEFAULT,
+        };
+    }
+
+    public function maxLendCreditScore(): float
+    {
+        return match (true) {
+            $this->input->creditScoreRange === 0 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_DEFAULT,
+            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => $this->selfDeclarationCreditScoreLendingAmount(),
+            $this->input->creditScoreRange < 650 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_650,
+            default => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_DEFAULT,
+        };
+    }
+
+    public function maxLendPropertyOwner(): float
+    {
+        return match (true) {
+            $this->input->isPropertyOwner(),
+            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => self::MAXIMUM_LENDING_AMOUNT_PROPERTY_OWNER,
+            default => self::MAXIMUM_LENDING_AMOUNT_NON_PROPERTY_OWNER,
+        };
+    }
+
+    public function maxLendAgeVehicle(): float
+    {
+        return $this->getActualAgeEOT() <= 10 ? self::MAXIMUM_LENDING_AMOUNT_VEHICLE_AGE_UNDER_10 : self::MAXIMUM_LENDING_AMOUNT_VEHICLE_AGE_OVER_10;
+    }
+
+    public function maxLendAbnGst(): float
+    {
+        return $this->input->abnRegisteredTerm >= 0.25 && $this->input->gstRegisteredTerm >= 0.25
+            ? self::MAXIMUM_LENDING_AMOUNT_ABN_AND_GST_OVER_1
+            : self::MAXIMUM_LENDING_AMOUNT_ABN_AND_GST_UNDER_1;
+    }
+
+    public function maxLendIncomeVerificationType(): float
+    {
+        return match (true) {
+            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => $this->selfDeclarationCreditScoreLendingAmount(),
+            default => self::MAXIMUM_LENDING_AMOUNT_NON_SELF_DECLARATION,
+        };
+    }
+
+    private function selfDeclarationCreditScoreLendingAmount(): float
+    {
+        return $this->input->creditScoreRange >= 700 ? self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_OVER_700 : self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_700;
+    }
+
+    private function deposit(): float
+    {
+        if ($this->input->vehiclePurchasePrice === 0.0) {
+            return self::DEPOSIT_PERCENTAGE;
         }
 
-        return '650-749';
+        return (($this->input->deposit + $this->input->tradeInAmount - $this->input->payoutAmount) / $this->input->vehiclePurchasePrice) * 100.0;
     }
 
     private function getRate()
     {
-        return AutopayBaseRate::commercial()
+        return AutopayBaseRate::assetBroker()
+            ->hasProperty($this->input->isPropertyOwner())
             ->where([
-                'credit_score' => $this->getCreditScoreSearch(),
-                'age' => $this->getRateRow(),
-                'lvr' => $this->getRateColumn(),
-            ])->value('rate') ?: 0;
+                'credit_score' => CreditScoreRange::fromCreditScore($this->input->creditScoreRange),
+                'age' => VehicleAgeRange::fromVehicleConditionAndAge(
+                    $this->input->vehicleCondition,
+                    $this->input->securityAge()
+                ),
+                'lvr' => LoanToValueRatio::fromLtvOffRetail(($this->getLtvOffRetail() * 100)),
+            ])->value('rate') ?: 0.0;
     }
 
     private function getBalloonColumn()

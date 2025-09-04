@@ -19,18 +19,136 @@ beforeEach(function () {
 });
 
 describe(Calculations::class, function () {
-    it('correctly includes a non property owner in the rate loadings', function (
-        string $propertyOwner,
+    it('includes maximum lending amount for lvr and deposit correctly', function (
+        ?string $propertyOwner,
+        float $amountRequired,
+        float $deposit,
+        float $vehiclePurchasePrice,
         float $expected,
     ) {
         $autopay = new Calculations(Input::fromArray([
             'property_owner' => $propertyOwner,
+            'amount_required' => $amountRequired,
+            'deposit' => $deposit,
+            'vehicle_purchase_price' => $vehiclePurchasePrice,
+            'retail_value' => 11_500,
         ]));
-        expect($autopay->rateLoadings())->toBe($expected);
+        expect($autopay->maxLendLvrAndDeposit())->toBe($expected);
     })->with([
-        'Non property owner' => ['No', 1.5],
-        'A property owner' => ['Yes', 0.0],
-        'No inputs' => ['', 1.5],
+        'Property owner' => ['Yes', 50_000, 10_000, 60_000, 150_000],
+        'Retail value ratio between 90 and 5 percent' => ['No', 10_000, 0, 10_000, 150_000],
+        'Deposit more than 10 percent' => ['No', 50_000, 30_000, 80_000, 150_000],
+        'Deposit less than 10 percent' => ['No', 50_000, 0, 50_000, 100_000],
+        'Extremely large inputs' => ['No', 999_999_999, 0, 9_999_999_999, 100_000],
+        'Negative inputs' => ['No', -50_000, 0, -50_000, 100_000],
+        'Empty inputs' => ['No', 0, 0, 0, 100_000],
+        'Missing inputs' => [null, 50_000, 30_000, 80_000, 150_000],
+    ]);
+
+    it('includes maximum lending amount for client age correctly', function (?int $clientAge, float $expected) {
+        $autopay = new Calculations(Input::fromArray([
+            'client_age' => $clientAge,
+        ]));
+        expect($autopay->maxLendAge())->toBe($expected);
+    })->with([
+        'Under 22 yrs old' => [20, 20_000],
+        'Under 26 yrs old' => [25, 50_000],
+        'Over 26 yrs old' => [30, 150_000],
+        'Extremely large inputs' => [999_999_999, 150_000],
+        'Negative inputs' => [-27, 20_000],
+        'Empty inputs' => [0, 20_000],
+        'Missing inputs' => [null, 20_000],
+    ]);
+
+    it('includes maximum lending amount for property owner with self dec income verification correctly', function (
+        ?string $propertyOwner,
+        ?string $incomeVerificationMethod,
+        float $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'property_owner' => $propertyOwner,
+            'business_income_verification_method' => $incomeVerificationMethod,
+        ]));
+        expect($autopay->maxLendPropertyOwner())->toBe($expected);
+    })->with([
+        'Property owner' => ['Yes', 'Full Documentation', 150_000],
+        'Non property owner but self declaration' => ['No', 'Self Declaration', 150_000],
+        'Non property owner' => ['No', 'Full Documentation', 100_000],
+        'Empty inputs' => ['Yes', '', 150_000],
+        'Missing inputs' => [null, null, 100_000],
+    ]);
+
+    it('includes maximum lending amount for credit score with self dec income verification correctly', function (
+        ?int $creditScore,
+        ?string $incomeVerificationMethod,
+        float $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'credit_score_range' => $creditScore,
+            'business_income_verification_method' => $incomeVerificationMethod,
+        ]));
+        expect($autopay->maxLendCreditScore())->toBe($expected);
+    })->with([
+        'Credit score more than 700 with self dec' => [850, 'Self Declaration', 150_000],
+        'Credit score less than 700 with self dec' => [650, 'Self Declaration', 100_000],
+        'Credit score less than 600' => [500, 'Full Documentation', 50_000],
+        'Extremely large inputs' => [999_999_999, 'Full Documentation', 150_000],
+        'Negative inputs' => [-500, 'Full Documentation', 50_000],
+        'Empty inputs' => [0, '', 150_000],
+        'Missing inputs' => [null, null, 150_000],
+    ]);
+
+    it('includes maximum lending amount for income verification method correctly', function (
+        ?int $creditScore,
+        ?string $incomeVerificationMethod,
+        float $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'credit_score_range' => $creditScore,
+            'business_income_verification_method' => $incomeVerificationMethod,
+        ]));
+        expect($autopay->maxLendIncomeVerificationType())->toBe($expected);
+    })->with([
+        'Credit score more than 700 with self dec' => [850, 'Self Declaration', 150_000],
+        'Credit score less than 700 with self dec' => [650, 'Self Declaration', 100_000],
+        'Credit score less than 600' => [500, 'Full Documentation', 150_000],
+        'Extremely large inputs' => [999_999_999, 'Full Documentation', 150_000],
+        'Negative inputs' => [-500, 'Full Documentation', 150_000],
+        'Empty inputs' => [0, '', 150_000],
+        'Missing inputs' => [null, null, 150_000],
+    ]);
+
+    it('includes maximum lending amount for abn and gst correctly', function (
+        ?float $abn,
+        ?float $gst,
+        float $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'abn_registered_term' => $abn,
+            'gst_registered_term' => $gst,
+        ]));
+        expect($autopay->maxLendAbnGst())->toBe($expected);
+    })->with([
+        'Abn and gst are more than 1' => [2.5, 2.5, 150_000],
+        'Abn and gst are less than 0.25' => [0.10, 0.10, 100_000],
+        'Extremely large inputs' => [999_999_999, 999_999_999, 150_000],
+        'Negative inputs' => [-1, -1, 100_000],
+        'Empty inputs' => [0, 0, 100_000],
+        'Missing inputs' => [null, null, 100_000],
+    ]);
+
+    it('includes maximum lending amount for vehicle age correctly', function (?int $vehicleYear, float $expected) {
+        $autopay = new Calculations(Input::fromArray([
+            'vehicle_year' => $vehicleYear,
+        ]));
+        expect($autopay->maxLendAgeVehicle())->toBe($expected);
+    })->with([
+        'Under 10 yrs vehicle age' => [2023, 150_000],
+        'Over 10 yrs vehicle age' => [2010, 100_000],
+        'Extremely large inputs' => [999_999_999, 150_000],
+        'Negative inputs' => [-2010, 100_000],
+        'Empty inputs' => [0, 150_000],
+        'Missing inputs' => [null, 150_000],
     ]);
 
     it('correctly determines requirements for self declaration', function (array $input, bool $expected) {

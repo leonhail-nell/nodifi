@@ -7,6 +7,7 @@ namespace App\Quotes\Data;
 use App\Data\Data;
 use App\Enums\YesNo;
 use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
@@ -299,5 +300,10 @@ class Input extends Data implements ArrayAccess
     public function wasPreviouslyBankrupt(): bool
     {
         return $this->previousBankrupt->toBoolean();
+    }
+
+    public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod
+    {
+        return IncomeVerificationMethod::tryFromNull($this->businessIncomeVerificationMethod);
     }
 }

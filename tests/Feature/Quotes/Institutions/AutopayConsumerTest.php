@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Enums\BrokerType;
-use App\Quotes\Enums\LoanType;
 use App\Quotes\Institutions\AutopayConsumer\Calculations;
 use App\Quotes\Institutions\AutopayConsumer\KnockOuts;
 use App\Quotes\Models\Rates\AutopayBaseRate;
@@ -18,19 +17,19 @@ uses(
 )->group('Quotes');
 
 describe(Calculations::class, function () {
-    it('correctly includes a non property owner in the rate loadings', function (
-        string $propertyOwner,
+    it('correctly includes a casual employment in the rate loadings', function (
+        string $employmentType,
         float $expected,
     ) {
         $autopay = new Calculations(Input::fromArray([
-            'property_owner' => $propertyOwner,
+            'employment_type' => $employmentType,
         ]));
 
         expect($autopay->rateLoadings())->toBe($expected);
     })->with([
-        'Non property owner' => ['No', 3.0],
-        'A property owner' => ['Yes', 1.5],
-        'No inputs' => ['', 3.0],
+        'Non Casual' => ['Full-Time', 1.5],
+        'Casual' => ['Casual', 2.5],
+        'No inputs' => ['', 1.5],
     ]);
 
     it('gets the correct discount for an asset broker', function (
@@ -54,7 +53,7 @@ describe(Calculations::class, function () {
     it('will calculate the maximum rate and rate loadings for an asset broker', function () {
         AutopayBaseRate::query()->delete();
         AutopayBaseRate::create([
-            'loan_type' => LoanType::Consumer,
+            'has_property' => true,
             'broker_type' => BrokerType::AssetBroker,
             'credit_score' => '650-749',
             'age' => '10+',
@@ -66,13 +65,13 @@ describe(Calculations::class, function () {
             'asset_broker' => 'Yes',
         ]));
 
-        expect($autopay->getMaxRate())->toBe(6.23);
+        expect($autopay->getMaxRate())->toBe(3.5);
     });
 
     it('will calculate the maximum rate for an asset broker', function () {
         AutopayBaseRate::query()->delete();
         AutopayBaseRate::create([
-            'loan_type' => LoanType::Consumer,
+            'has_property' => true,
             'broker_type' => BrokerType::AssetBroker,
             'credit_score' => '650-749',
             'age' => '10+',
@@ -84,13 +83,13 @@ describe(Calculations::class, function () {
             'asset_broker' => 'Yes',
         ]));
 
-        expect($autopay->getBaseRate())->toBe(4.23);
+        expect($autopay->getBaseRate())->toBe(1.5);
     });
 
     it('gets the correct rate for a non-asset broker', function () {
         AutopayBaseRate::query()->delete();
         AutopayBaseRate::create([
-            'loan_type' => LoanType::Consumer,
+            'has_property' => true,
             'broker_type' => BrokerType::MortgageBroker,
             'credit_score' => '650-749',
             'age' => '10+',
@@ -102,13 +101,13 @@ describe(Calculations::class, function () {
             'asset_broker' => 'No',
         ]));
 
-        expect($autopay->getMaxRate())->toBe(1.23);
-        expect($autopay->getBaseRate())->toBe(1.23);
+        expect($autopay->getMaxRate())->toBe(1.5);
+        expect($autopay->getBaseRate())->toBe(1.5);
     });
 
     it('correctly gets the max lend for credit score', function (
         ?int $creditScore,
-        int $expected,
+        float $expected,
     ) {
         $autopay = new Calculations(Input::fromArray([
             'client_age' => 35,
@@ -119,16 +118,16 @@ describe(Calculations::class, function () {
 
         expect($autopay->getMaxLend())->toBe($expected);
     })->with([
-        'A credit score with more than 650' => [700, 75000],
-        'Negative numbers' => [-600, 50000],
-        'Zero inputs' => [0, 150000],
-        'Null inputs' => [null, 150000],
+        'A credit score with more than 650' => [700, 150_000],
+        'Negative numbers' => [-600, 50_000],
+        'Zero inputs' => [0, 150_000],
+        'Null inputs' => [null, 150_000],
     ]);
 
     it('correctly gets the max lend for casuals', function (
         ?string $employmentType,
         ?string $propertyOwner,
-        int $expected,
+        float $expected,
     ) {
         $autopay = new Calculations(Input::fromArray([
             'client_age' => 35,
@@ -140,10 +139,10 @@ describe(Calculations::class, function () {
 
         expect($autopay->getMaxLend())->toBe($expected);
     })->with([
-        'A Casual employment with property' => ['Casual', 'Yes', 100000],
-        'A Casual employment but non property owner' => ['Casual', 'No', 50000],
-        'A non casual employment' => ['Full-Time', 'No', 100000],
-        'Null inputs' => [null, null, 100000],
+        'A Casual employment with property' => ['Casual', 'Yes', 100_000],
+        'A Casual employment but non property owner' => ['Casual', 'No', 50_000],
+        'A non casual employment' => ['Full-Time', 'Yes', 150_000],
+        'Null inputs' => [null, null, 100_000],
     ]);
 });
 

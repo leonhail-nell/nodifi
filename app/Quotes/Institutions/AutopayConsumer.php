@@ -23,7 +23,7 @@ class AutopayConsumer extends Institution implements Definitions
         $knockouts->assessCreditHistory($this->input['credit_history']);
         $knockouts->assessCreditScore($this->input['credit_score_range'], $this->input->employmentType);
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->getMaxLend());
-        $knockouts->assessLtv($calc->getLtvOffRetail(), static::MAX_ALLOWABLE_LTV);
+        $knockouts->assessLtv($calc->getLtvOffRetail(), $calc->maxAllowableLtv());
         $knockouts->assessEmployment($this->input->termCurrentEmployment, $this->input->employmentType);
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $calc->getClientAge());
         $knockouts->assessSaleType($this->input->vendorType);
@@ -46,9 +46,9 @@ class AutopayConsumer extends Institution implements Definitions
                 'Broker Fee' => $actualBrokerFee = $calc->getActualBrokerFee(),
                 'NAF' => $naf = $calc->getNaf(),
                 'Balloon' => $residualAmount = $calc->getActualResidualAmount(),
-                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => static::PPSR,
+                'PPSR Fee' => self::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $baseRate,
@@ -60,7 +60,7 @@ class AutopayConsumer extends Institution implements Definitions
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
                 'Balloon' => $residualAmount,
-                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $maxRate = $calc->getMaxRate(),
@@ -72,12 +72,12 @@ class AutopayConsumer extends Institution implements Definitions
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
                 'Balloon' => $residualAmount,
-                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => static::PPSR,
-                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'ppsr' => self::PPSR,
+                'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
                 'setup_risk_fee' => self::RISK_FEE,
             ];
         } else {
