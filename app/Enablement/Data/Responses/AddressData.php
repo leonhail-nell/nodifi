@@ -7,6 +7,7 @@ namespace App\Enablement\Data\Responses;
 use App\Concerns\FormatsIntervals;
 use App\Data\Data;
 use App\Models\Application\Occupancy;
+use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -18,6 +19,7 @@ class AddressData extends Data
 
     public function __construct(
         public ?string $fullAddress,
+        public ?OccupancySituation $type,
         public ?ResidentialSituation $situation,
         public ?CarbonInterface $startDate,
         public ?CarbonInterface $endDate,
@@ -28,6 +30,7 @@ class AddressData extends Data
     {
         return new self(
             fullAddress: $occupancy->address?->fullAddress(),
+            type: OccupancySituation::whenFilled($occupancy->occupancy_situation),
             situation: ResidentialSituation::whenFilled($occupancy->residential_situation),
             startDate: $occupancy->start_date,
             endDate: $occupancy->end_date,

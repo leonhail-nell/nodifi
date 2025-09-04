@@ -9,6 +9,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { format } from 'date-fns';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
@@ -18,6 +19,9 @@ export interface AddressDetailsProps {
 
 export const AddressHistoryDetails = ({ addressHistory }: AddressDetailsProps) => {
   const { addresses, totalOccupancyTime } = addressHistory;
+
+  const defaultEndDate = (address: App.Enablement.Data.Responses.AddressData) =>
+    address.type === NodifiEnumValuesOccupancySituation.Current ? 'Current' : 'DD/MM/YYYY';
 
   return (
     <Stack spacing={2}>
@@ -30,7 +34,7 @@ export const AddressHistoryDetails = ({ addressHistory }: AddressDetailsProps) =
               <TableCell>Situation</TableCell>
               <TableCell>Address</TableCell>
               <TableCell width={100}>Start Date</TableCell>
-              <TableCell width={100}>End Date</TableCell>
+              <TableCell width={140}>End Date</TableCell>
               <TableCell width={200}>Time</TableCell>
             </TableRow>
           </TableHead>
@@ -41,7 +45,9 @@ export const AddressHistoryDetails = ({ addressHistory }: AddressDetailsProps) =
                   <TableCell>{address.situation}</TableCell>
                   <TableCell>{address.fullAddress}</TableCell>
                   <TableCell>{address.startDate ? format(address.startDate, 'dd/MM/yyyy') : ''}</TableCell>
-                  <TableCell>{address.endDate ? format(address.endDate, 'dd/MM/yyyy') : 'Current'}</TableCell>
+                  <TableCell>
+                    {address.endDate ? format(address.endDate, 'dd/MM/yyyy') : defaultEndDate(address)}
+                  </TableCell>
                   <TableCell>{address.duration}</TableCell>
                 </StyledTableRow>
               ))
