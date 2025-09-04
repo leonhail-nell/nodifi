@@ -1,5 +1,5 @@
 import { ApplicationErrorBoundary } from '@nodifi/ui';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
 import { creditPapersRoutes } from './creditPapers.routes';
 import { discoveryRoutes } from './discovery.routes';
 import { enquiryRoutes } from './enquiry.routes';
@@ -14,7 +14,8 @@ export const commercialRoutes = (): RouteObject[] => [
     children: [
       {
         index: true,
-        element: <Navigate to={'./enquiry'} />,
+        loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+          redirect(paths.applications.application.commercial.enquiry.href(application)),
       },
       ...enquiryRoutes(),
       ...discoveryRoutes(),

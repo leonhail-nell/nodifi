@@ -2,7 +2,7 @@ import { useMatch } from 'react-router-dom';
 
 export const useDiscoveryLayoutRoute = () => {
   const isNodeDetailsRoute = useMatch(
-    '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/details'
+    '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/details/*'
   );
   const isCreateBusinessRoute = useMatch(
     '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/business/create'

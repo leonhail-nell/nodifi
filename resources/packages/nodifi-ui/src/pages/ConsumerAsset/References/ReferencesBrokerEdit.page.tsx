@@ -14,7 +14,7 @@ import {
   PageTitle,
   ReferenceEditor,
 } from '../../../components';
-import { Modal } from '../../../constants';
+import { Modal, ReferencesBrokerEditFormDefaults } from '../../../constants';
 import { useDeleteReference, useModal, useReference, useUpdateReference } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '../../../schemas';
@@ -30,24 +30,7 @@ export const ReferencesBrokerEdit = () => {
 
   const methods = useForm<ReferenceEditorSchemaType>({
     resolver: zodResolver(referenceEditorFormSchema),
-    defaultValues: {
-      kindId: undefined,
-      relationship: null,
-      businessName: '',
-      name: '',
-      phone: '',
-      email: '',
-      address: {
-        placeId: '',
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: '',
-      },
-    },
+    defaultValues: ReferencesBrokerEditFormDefaults,
     ...(isReferenceSuccess && { values: reference }),
     mode: 'onBlur',
   });

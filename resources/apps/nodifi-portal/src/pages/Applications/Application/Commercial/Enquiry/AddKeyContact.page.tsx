@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   AddPerson,
+  AddPersonFormDefaults,
   AddPersonSchemaType,
   NavigationBack,
   PageActions,
@@ -24,28 +25,7 @@ const AddKeyContact = () => {
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
-    defaultValues: {
-      selectExisting: false,
-      personId: '',
-      role: '',
-      personalDetails: {
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        phone: '',
-        email: '',
-        address: {
-          placeId: undefined,
-          streetNumber: undefined,
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-    },
+    defaultValues: AddPersonFormDefaults,
     mode: 'onChange',
   });
 

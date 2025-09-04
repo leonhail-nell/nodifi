@@ -7,7 +7,7 @@ export const discovery = {
       href: (application: string) => `/v2/applications/${application}/commercial/discovery/role-tree` as const,
       structure: {
         path: ':structure',
-        href: (application: string, structure: string) =>
+        href: (application?: string, structure?: string) =>
           `/v2/applications/${application}/commercial/discovery/role-tree/${structure}` as const,
         node: {
           path: ':node',
@@ -15,7 +15,7 @@ export const discovery = {
             `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}` as const,
           details: {
             path: 'details',
-            href: (application: string, structure: string, node: string) =>
+            href: (application?: string, structure?: string, node?: string) =>
               `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/details` as const,
             person: {
               path: 'person',
@@ -49,7 +49,7 @@ export const discovery = {
               `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/financial-analysis` as const,
             profitability: {
               path: 'profitability',
-              href: (application: string, structure: string, node: string) =>
+              href: (application?: string, structure?: string, node?: string) =>
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/financial-analysis/profitability` as const,
             },
             cashFlow: {
@@ -82,9 +82,14 @@ export const discovery = {
             path: 'income',
             href: (application?: string, structure?: string, node?: string) =>
               `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/income` as const,
+            business: {
+              path: 'business',
+              href: (application?: string, structure?: string, node?: string) =>
+                `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/income/business` as const,
+            },
             person: {
               path: ':person',
-              href: (application: string, structure: string, node: string, person: string) =>
+              href: (application?: string, structure?: string, node?: string, person?: string) =>
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/income/${person}` as const,
               create: {
                 path: 'create',
@@ -179,7 +184,7 @@ export const discovery = {
             `/v2/applications/${application}/commercial/discovery/role-tree/financial-analysis` as const,
           profitability: {
             path: 'profitability',
-            href: (application: string) =>
+            href: (application?: string) =>
               `/v2/applications/${application}/commercial/discovery/role-tree/consolidated-group/financial-analysis/profitability` as const,
           },
           cashFlow: {
@@ -216,7 +221,7 @@ export const discovery = {
     },
     noPrimaryEntity: {
       path: 'no-primary-entity',
-      href: (application: string) => `/v2/applications/${application}/commercial/discovery/no-primary-entity` as const,
+      href: (application?: string) => `/v2/applications/${application}/commercial/discovery/no-primary-entity` as const,
     },
   },
 };

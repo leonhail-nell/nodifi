@@ -106,7 +106,7 @@ export const individual = {
     },
     expenses: {
       path: 'expenses',
-      href: (application: string) => `/v2/applications/${application}/individual/expenses` as const,
+      href: (application?: string) => `/v2/applications/${application}/individual/expenses` as const,
       edit: {
         path: 'edit',
         href: (application: string) => `/v2/applications/${application}/individual/expenses/edit` as const,
@@ -127,7 +127,7 @@ export const individual = {
     },
     guarantor: {
       path: 'guarantor',
-      href: (application: string) => `/v2/applications/${application}/individual/guarantor` as const,
+      href: (application?: string) => `/v2/applications/${application}/individual/guarantor` as const,
       roleTree: {
         path: 'role-tree',
         href: (application: string) => `/v2/applications/${application}/individual/role-tree` as const,

@@ -94,8 +94,13 @@ const RoleTreeEditPersonDetails = () => {
       };
     }
 
-    // will update once the business application is done
-    return { to: '../../income' };
+    return {
+      to: paths.applications.application.business.entityStructure.roleTree.structure.node.income.href(
+        application,
+        structure,
+        nodeId
+      ),
+    };
   }, [isCommercial, node, application, structure, nodeId]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);

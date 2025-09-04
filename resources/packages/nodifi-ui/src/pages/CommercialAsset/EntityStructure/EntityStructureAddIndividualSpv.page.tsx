@@ -12,6 +12,7 @@ import {
   PageHeader,
   PageTitle,
 } from '../../../components';
+import { EntityStructureAddIndividualSpvFormDefaults } from '../../../constants';
 import { useAddIndividualSpv, useExistingPeople } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { AddPersonSchemaType, addPersonSchema } from '../../../schemas';
@@ -32,29 +33,7 @@ export const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStruc
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
-    defaultValues: {
-      selectExisting: false,
-      role: '',
-      personId: '',
-      purpose: '',
-      personalDetails: {
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        phone: '',
-        email: '',
-        address: {
-          placeId: undefined,
-          streetNumber: undefined,
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-    },
+    defaultValues: EntityStructureAddIndividualSpvFormDefaults,
   });
   const { handleSubmit } = methods;
 

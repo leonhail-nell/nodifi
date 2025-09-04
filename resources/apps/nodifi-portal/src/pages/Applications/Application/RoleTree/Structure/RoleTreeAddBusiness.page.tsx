@@ -38,12 +38,11 @@ const RoleTreeAddBusiness = () => {
   });
   const { handleSubmit } = methods;
 
-  // TODO: once the business application is done will update navigation
   const { to, label } = useMemo(
     () =>
       isCommercial
         ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
-        : { to: '../../../', label: 'Entity Structure' },
+        : { to: paths.applications.application.business.entityStructure.href(application), label: 'Entity Structure' },
     [isCommercial, application]
   );
 

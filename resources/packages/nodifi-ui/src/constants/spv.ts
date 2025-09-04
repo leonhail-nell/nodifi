@@ -23,3 +23,27 @@ export const AddSPVFormDefaults = {
   businessNotes: '',
   selectExisting: false,
 };
+
+export const EntityStructureAddIndividualSpvFormDefaults = {
+  selectExisting: false,
+  role: '',
+  personId: '',
+  purpose: '',
+  personalDetails: {
+    firstName: '',
+    middleName: '',
+    lastName: '',
+    phone: '',
+    email: '',
+    address: {
+      placeId: undefined,
+      streetNumber: undefined,
+      streetName: '',
+      streetType: '',
+      suburb: '',
+      state: '',
+      postcode: '',
+      fullAddress: undefined,
+    },
+  },
+};

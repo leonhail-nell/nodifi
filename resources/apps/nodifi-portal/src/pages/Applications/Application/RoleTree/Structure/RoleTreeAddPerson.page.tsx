@@ -4,6 +4,8 @@ import { Stack } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   AddPerson as AddPersonBlock,
+  AddPersonFormDefaults,
+  addPersonSchema,
   AddPersonSchemaType,
   NavigationBack,
   PageActions,
@@ -11,8 +13,6 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  RoleTreeAddPersonFormDefaults,
-  addPersonSchema,
   useAddPerson,
   useApplicationType,
   useExistingPeople,
@@ -34,16 +34,15 @@ const RoleTreeAddPerson = () => {
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
-    defaultValues: RoleTreeAddPersonFormDefaults,
+    defaultValues: AddPersonFormDefaults,
   });
   const { handleSubmit } = methods;
 
-  // TODO: once the business application is done will update navigation
   const { to, label } = useMemo(
     () =>
       isCommercial
         ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
-        : { to: '../../../', label: 'Entity Structure' },
+        : { to: paths.applications.application.business.entityStructure.href(application), label: 'Entity Structure' },
     [isCommercial, application]
   );
 

@@ -36,12 +36,11 @@ const AddSpv = () => {
   });
   const { handleSubmit } = methods;
 
-  // TODO: once the business application is done will update navigation
   const { to, label } = useMemo(
     () =>
       isCommercial
         ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
-        : { to: '../', label: 'Add Entity' },
+        : { to: paths.applications.application.business.entityStructure.href(application), label: 'Add Entity' },
     [isCommercial, application]
   );
 

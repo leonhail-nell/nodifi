@@ -94,3 +94,22 @@ export const referenceTypes = [
     value: NodifiEnumKindsReference.Personal,
   },
 ];
+
+export const ReferencesBrokerEditFormDefaults = {
+  kindId: undefined,
+  relationship: null,
+  businessName: '',
+  name: '',
+  phone: '',
+  email: '',
+  address: {
+    placeId: '',
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: '',
+  },
+};

@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import { Stack, TextField, Typography } from '@mui/material';
 import {
+  AddPersonFormDefaults,
   AddPersonSchemaType,
   DeleteDialog,
   FieldWrapper,
@@ -33,28 +34,7 @@ const EditKeyContact = () => {
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
-    defaultValues: {
-      selectExisting: false,
-      role: '',
-      personId: '',
-      personalDetails: {
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        phone: '',
-        email: '',
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-    },
+    defaultValues: AddPersonFormDefaults,
     ...(keyContact
       ? {
           values: keyContact,

@@ -1,7 +1,7 @@
 export const enquiry = {
   enquiry: {
     path: 'enquiry',
-    href: (application: string) => `/v2/applications/${application}/commercial/enquiry` as const,
+    href: (application?: string) => `/v2/applications/${application}/commercial/enquiry` as const,
     keyContacts: {
       path: 'key-contacts',
       href: (application: string) => `/v2/applications/${application}/commercial/key-contacts` as const,

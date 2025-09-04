@@ -14,7 +14,7 @@ import {
   PageHeader,
   PageTitle,
 } from '../../components';
-import { RoleTreeAddPersonFormDefaults } from '../../constants';
+import { AddPersonFormDefaults } from '../../constants';
 import { useAddPerson, useApplicationType, useExistingPeople } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { AddPersonSchemaType, addPersonSchema } from '../../schemas';
@@ -30,7 +30,7 @@ export const RoleTreeAddPerson = () => {
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
-    defaultValues: RoleTreeAddPersonFormDefaults,
+    defaultValues: AddPersonFormDefaults,
   });
   const { handleSubmit } = methods;
 

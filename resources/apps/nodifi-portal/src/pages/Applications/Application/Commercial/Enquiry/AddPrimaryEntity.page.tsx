@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   AddBusiness as AddBusinessBlock,
+  AddPrimaryBorrowerFormDefaults,
   CommercialEntitySchemaType,
   NavigationBack,
   PageActions,
@@ -31,30 +32,7 @@ const AddPrimaryEntity = () => {
   const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
-    defaultValues: {
-      id: '',
-      entityType: undefined,
-      abn: '',
-      acn: '',
-      legalEntityName: '',
-      businessName: '',
-      industry: null,
-      address: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      website: '',
-      abnRegistrationDate: null,
-      gstRegistrationDate: null,
-      businessNotes: '',
-      selectExisting: false,
-    },
+    defaultValues: AddPrimaryBorrowerFormDefaults,
     resolver: zodResolver(commercialEntityFormSchema),
     mode: 'onChange',
     ...(primaryEntity

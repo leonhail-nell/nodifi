@@ -1,3 +1,4 @@
+import { business } from './business.paths';
 import { commercial } from './commercial.path';
 import { individual } from './individual.paths';
 
@@ -16,6 +17,7 @@ export const applications = {
 
       ...individual,
       ...commercial,
+      ...business,
 
       smsWidget: {
         path: 'sms-widget',

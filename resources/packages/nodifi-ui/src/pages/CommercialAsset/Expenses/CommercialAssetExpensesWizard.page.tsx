@@ -20,6 +20,7 @@ import {
   UtilitiesAndCommunicationExpenses,
   VehicleRunningCostExpenses,
 } from '../../../components';
+import { CommercialAssetExpensesFormDefaults } from '../../../constants';
 import {
   useEditMonthlyLivingExpensesForPerson,
   useMonthlyLivingExpensesForPerson,
@@ -61,57 +62,7 @@ export const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?:
   const { addNotification } = useNotifications();
 
   const methods = useForm<ExpensesSchemaType>({
-    defaultValues: {
-      total: '',
-      propertyExpenses: {
-        ownerOccupiedPropertyMaintenance: '',
-        ownerOccupiedCouncilRates: '',
-        investmentPropertyMaintenance: '',
-        investmentPropertyCouncilRates: '',
-        bodyCorporateStrataLandTax: '',
-      },
-      utilitiesAndCommunications: {
-        electricity: '',
-        gas: '',
-        water: '',
-        phoneAndInternet: '',
-        payTvAndStreamingServices: '',
-      },
-      insurances: {
-        homeAndContentsInsurance: '',
-        motorVehicleInsurance: '',
-        otherVehicleInsurance: '',
-        healthInsurance: '',
-        sicknessAccidentIncomeLifeInsurance: '',
-        otherInsurance: '',
-      },
-      education: {
-        earlyChildhoodEducation: '',
-        publicSchooling: '',
-        privateSchooling: '',
-        higherEducationAndCourses: '',
-      },
-      vehicleRunningCosts: {
-        motorVehicleRegistration: '',
-        motorVehicleMaintenance: '',
-        motorVehicleFuel: '',
-        otherVehicleRegistration: '',
-        otherVehicleMaintenance: '',
-        otherVehicleFuel: '',
-      },
-      otherGeneralLiving: {
-        groceriesFoodAndAlcohol: '',
-        clothingAndPersonalCare: '',
-        medicalAndHealth: '',
-        recreationAndEntertainment: '',
-        holidaysAndTravel: '',
-        gambling: '',
-        publicTransportAndParking: '',
-        petCare: '',
-        familyMaintenance: '',
-        otherGeneralLiving: '',
-      },
-    },
+    defaultValues: CommercialAssetExpensesFormDefaults,
     resolver: zodResolver(expensesSchema),
     mode: 'onBlur',
     ...(isSuccess && { values: data }),

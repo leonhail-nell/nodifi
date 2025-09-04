@@ -1,7 +1,7 @@
 import { ErrorBoundary, RoleTreeEditDetailsLoader } from '@nodifi/ui';
 import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from '@nodifi/ui/src/routes/loaders';
 import { convertModule } from '@nodifi/utils';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
 import { paths } from './paths';
 
 export const discoveryRoutes = (): RouteObject[] => [
@@ -16,7 +16,7 @@ export const discoveryRoutes = (): RouteObject[] => [
       {
         path: paths.applications.application.commercial.discovery.roleTree.path,
         lazy: async () =>
-          await import('@/pages/Applications/Application/Commercial/Discovery/RoleTree/RoleTreeLayout.page').then(
+          await import('@/pages/Applications/Application/Commercial/Discovery/RoleTreeLayout.page').then(
             convertModule()
           ),
         children: [
@@ -26,9 +26,9 @@ export const discoveryRoutes = (): RouteObject[] => [
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/RoleTreeIndex.page'
-                  ).then(convertModule()),
+                  await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeIndex.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.commercial.discovery.roleTree.structure.node.path,
@@ -36,7 +36,14 @@ export const discoveryRoutes = (): RouteObject[] => [
                 children: [
                   {
                     index: true,
-                    element: <Navigate to={'./details'} />,
+                    loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                      redirect(
+                        paths.applications.application.commercial.discovery.roleTree.structure.node.details.href(
+                          application,
+                          structure,
+                          node
+                        )
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.details.path,
@@ -50,7 +57,7 @@ export const discoveryRoutes = (): RouteObject[] => [
                           .path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/RoleTreeEditPersonDetails.page'
+                            '@/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page'
                           ).then(convertModule()),
                       },
                       {
@@ -58,7 +65,7 @@ export const discoveryRoutes = (): RouteObject[] => [
                           .business.path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/RoleTreeEditBusinessDetails.page'
+                            '@/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page'
                           ).then(convertModule()),
                       },
                     ],
@@ -74,17 +81,17 @@ export const discoveryRoutes = (): RouteObject[] => [
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.personCreate.path,
                     lazy: async () =>
-                      await import(
-                        '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/RoleTreeAddPerson.page'
-                      ).then(convertModule()),
+                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.businessCreate
                       .path,
                     lazy: async () =>
-                      await import(
-                        '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/RoleTreeAddBusiness.page'
-                      ).then(convertModule()),
+                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.financialAnalysis
@@ -96,7 +103,14 @@ export const discoveryRoutes = (): RouteObject[] => [
                     children: [
                       {
                         index: true,
-                        element: <Navigate to={'./profitability'} />,
+                        loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                          redirect(
+                            paths.applications.application.commercial.discovery.roleTree.structure.node.financialAnalysis.profitability.href(
+                              application,
+                              structure,
+                              node
+                            )
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
@@ -156,15 +170,23 @@ export const discoveryRoutes = (): RouteObject[] => [
                         element: <BusinessIncomeLoader />,
                       },
                       {
+                        path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
+                          .business.path,
+                        lazy: async () =>
+                          await import(
+                            '@/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page'
+                          ).then(convertModule()),
+                      },
+                      {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.income.person
                           .path,
                         children: [
                           {
                             index: true,
                             lazy: async () =>
-                              await import(
-                                '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/Incomes/IncomeIndex.page'
-                              ).then(convertModule()),
+                              await import('@/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
@@ -173,9 +195,9 @@ export const discoveryRoutes = (): RouteObject[] => [
                               {
                                 index: true,
                                 lazy: async () =>
-                                  await import(
-                                    '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/Incomes/AddIncome.page'
-                                  ).then(convertModule()),
+                                  await import('@/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
+                                    convertModule()
+                                  ),
                               },
                             ],
                           },
@@ -187,16 +209,16 @@ export const discoveryRoutes = (): RouteObject[] => [
                                 path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
                                   .person.employment.create.path,
                                 lazy: async () =>
-                                  await import(
-                                    '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/Incomes/AddIncome.page'
-                                  ).then(convertModule()),
+                                  await import('@/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
+                                    convertModule()
+                                  ),
                               },
                               {
                                 path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
                                   .person.employment.income.path,
                                 lazy: async () =>
                                   await import(
-                                    '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/Incomes/EditIncome.page'
+                                    '@/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
                                   ).then(convertModule()),
                               },
                             ],
@@ -209,7 +231,7 @@ export const discoveryRoutes = (): RouteObject[] => [
                                 index: true,
                                 lazy: async () =>
                                   await import(
-                                    '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/Incomes/EditIncome.page'
+                                    '@/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
                                   ).then(convertModule()),
                               },
                             ],
@@ -226,7 +248,7 @@ export const discoveryRoutes = (): RouteObject[] => [
                         index: true,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page'
+                            '@/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page'
                           ).then(convertModule()),
                       },
                       {
@@ -272,7 +294,7 @@ export const discoveryRoutes = (): RouteObject[] => [
                         index: true,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/Commercial/Discovery/RoleTree/Structure/CommercialAssetExpensesIndex.page'
+                            '@/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page'
                           ).then(convertModule()),
                       },
                     ],
@@ -309,7 +331,12 @@ export const discoveryRoutes = (): RouteObject[] => [
                 children: [
                   {
                     index: true,
-                    element: <Navigate to={'./profitability'} />,
+                    loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+                      redirect(
+                        paths.applications.application.commercial.discovery.roleTree.consolidatedGroup.financialAnalysis.profitability.href(
+                          application
+                        )
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup

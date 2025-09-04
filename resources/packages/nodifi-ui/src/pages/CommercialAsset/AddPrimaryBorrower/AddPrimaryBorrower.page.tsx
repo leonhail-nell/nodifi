@@ -11,6 +11,7 @@ import {
   PageLoader,
   PageTitle,
 } from '../../../components';
+import { AddPrimaryBorrowerFormDefaults } from '../../../constants';
 import { useAddPrimaryBorrower, useExistingBusinesses, useGetPrimaryBorrower } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../schemas';
@@ -24,30 +25,7 @@ export const AddPrimaryBorrower = () => {
   const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
-    defaultValues: {
-      id: '',
-      entityType: undefined,
-      abn: '',
-      acn: '',
-      legalEntityName: '',
-      businessName: '',
-      industry: null,
-      address: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      website: '',
-      abnRegistrationDate: null,
-      gstRegistrationDate: null,
-      businessNotes: '',
-      selectExisting: false,
-    },
+    defaultValues: AddPrimaryBorrowerFormDefaults,
     resolver: zodResolver(commercialEntityFormSchema),
     mode: 'onChange',
   });

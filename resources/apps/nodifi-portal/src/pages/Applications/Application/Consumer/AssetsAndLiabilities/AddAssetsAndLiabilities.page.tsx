@@ -19,7 +19,7 @@ import { useMatch, useNavigate, useParams } from 'react-router-dom';
 
 const AddAssetsAndLiabilities = () => {
   const { application, structure, node: nodeId, person } = useParams();
-  const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
+  const { isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
   const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
   const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
   const navigate = useNavigate();
@@ -47,16 +47,26 @@ const AddAssetsAndLiabilities = () => {
       };
     }
 
+    if (isBusiness) {
+      return {
+        to: paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          nodeId
+        ),
+        isCommercialApp: true,
+      };
+    }
+
     return {
       to: paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.href(
         application,
         structure,
         nodeId
       ),
-      isCommercialApp: isCommercial || isBusiness,
+      isCommercialApp: true,
     };
   }, [
-    isCommercial,
     isBusiness,
     isIndividualForBusiness,
     isIndividualNotForBusiness,
