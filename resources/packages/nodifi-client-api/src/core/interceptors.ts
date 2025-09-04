@@ -1,4 +1,5 @@
 import { AxiosInstance, AxiosResponse } from "axios";
+import { getAuthInstance } from "@nodifi/auth";
 
 export const setupInterceptors = (
   axiosInstance: AxiosInstance,
@@ -21,6 +22,16 @@ export const setupInterceptors = (
 
   axiosInstance.interceptors.response.use(
     (response: AxiosResponse) => response,
-    async (error) => Promise.reject(error),
+    async (error) => {
+      if (error.response?.status === 401) {
+        const authInstance = getAuthInstance();
+
+        if (authInstance) {
+          await authInstance.logout();
+        }
+      }
+
+      return Promise.reject(error);
+    },
   );
 };

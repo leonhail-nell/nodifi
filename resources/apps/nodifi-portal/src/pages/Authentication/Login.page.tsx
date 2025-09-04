@@ -1,6 +1,6 @@
 import { nodifiLogos } from '@/constants';
 import { paths } from '@/routes/paths';
-import { useAuth } from '@nodifi/auth';
+import { navigateToRedirectOrFallback, useAuth } from '@nodifi/auth';
 import { isValidationError, LoginForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useMemo } from 'react';
@@ -29,7 +29,7 @@ const LoginPage = () => {
             return navigate(paths.twoFactorSetup.href());
           }
 
-          return navigate(paths.home.href());
+          return navigateToRedirectOrFallback(navigate, paths.home.href());
         },
       }
     );

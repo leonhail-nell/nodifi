@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getAuthConfig } from "../utils/getAuthConfig";
 import { setDatadogUser } from "@nodifi/datadog";
 import { useQueryClient } from "@tanstack/react-query";
+import { storeRedirectPath } from "../utils/redirectHelpers";
 
 type UseAuthClientProps = {
   checkOnInit: boolean;
@@ -114,18 +115,25 @@ export const useAuthClient = ({
   );
 
   const logout = useCallback(async () => {
-    await axiosInstance.post(signOutRoute, null, {
-      withCredentials: true,
-    });
+    storeRedirectPath();
 
-    // Only sign out after the server has successfully responded.
-    setSanctumState({
-      user: undefined,
-      authenticated: false,
-      isLoading: false,
-    });
-    setDatadogUser({ currentUser: null });
-    queryClient.clear();
+    try {
+      await axiosInstance.post(signOutRoute, null, {
+        withCredentials: true,
+      });
+    } catch (error) {
+      console.warn("Logout API call failed: ", error);
+    } finally {
+      setSanctumState({
+        user: undefined,
+        authenticated: false,
+        isLoading: false,
+      });
+
+      setDatadogUser({ currentUser: null });
+
+      queryClient.clear();
+    }
   }, [axiosInstance, signOutRoute, queryClient]);
 
   const twoFactorChallenge = useCallback(
