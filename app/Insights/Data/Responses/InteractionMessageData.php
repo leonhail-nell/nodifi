@@ -19,6 +19,7 @@ final class InteractionMessageData extends Data
         public string $id,
         public Role $role,
         public string $content,
+        public InteractionMessageMetadataData $metadata,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?CarbonImmutable $createdAt,
     ) {}
@@ -29,6 +30,7 @@ final class InteractionMessageData extends Data
             id: $interactionMessage->id,
             role: $interactionMessage->role,
             content: $interactionMessage->content,
+            metadata: InteractionMessageMetadataData::fromInteractionMessage($interactionMessage),
             createdAt: $interactionMessage->created_at,
         );
     }

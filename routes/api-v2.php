@@ -837,6 +837,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
             Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
             Route::post('/{interaction}/messages/retrieve-and-converse', Insights\CreateInteractionMessageRetrieveAndConverseController::class)->name('messages.retrieve-and-converse');
+            Route::prefix('message')->name('messages.')->group(function () {
+                Route::post('/{interactionMessage}/feedback', Insights\CreateInteractionMessageFeedbackController::class)->name('feedback.store');
+                Route::put('/{interactionMessage}/feedback', Insights\UpdateInteractionMessageFeedbackController::class)->name('feedback.update');
+            });
         });
     });
 });

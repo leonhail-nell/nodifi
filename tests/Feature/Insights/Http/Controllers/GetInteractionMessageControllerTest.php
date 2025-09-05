@@ -57,12 +57,14 @@ describe(GetInteractionMessageController::class, function () {
                     ->where('role', Role::User)
                     ->where('content', 'How many lenders do you have?')
                     ->has('createdAt')
+                    ->has('metadata')
                 )
                 ->has('messages.1', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('role', Role::Assistant)
                     ->where('content', 'I have 10 lenders available.')
                     ->has('createdAt')
+                    ->has('metadata')
                 ));
     });
 });

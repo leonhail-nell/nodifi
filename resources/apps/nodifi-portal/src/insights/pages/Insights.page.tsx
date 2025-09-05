@@ -79,12 +79,13 @@ const Insights = () => {
     setInteractionId(undefined);
   }, [reset]);
 
-  const transformedMessages = useMemo((): UIMessage[] => {
+  const transformedMessages = useMemo((): UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>[] => {
     if (!interaction?.messages) return [];
 
     return interaction.messages.map((message) => ({
       id: message.id,
       role: message.role === InsightsEnumsRole.User ? 'user' : 'assistant',
+      metadata: message.metadata,
       parts: [
         {
           type: 'text',

@@ -468,6 +468,7 @@ export {
 export { useIncludesApplicationPath } from './useIncludesApplicationPath';
 export { useIndividualDetails } from './useIndividualDetails';
 export { useIntersectionObserver } from './useIntersectionObserver';
+export { useIsFirstRender } from './useIsFirstRender';
 export { useIsRoute } from './useIsRoute';
 export { useLenders } from './useLenders';
 export { useMenu } from './useMenu';

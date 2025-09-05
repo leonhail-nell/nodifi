@@ -1,20 +1,31 @@
 import { useChat } from '@ai-sdk/react';
 import Send from '@mui/icons-material/Send';
 import { Box, Button, CircularProgress, Stack, TextField, Typography } from '@mui/material';
+import { InsightsEnumsFeedbackRating, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
+import { useIsFirstRender } from '@nodifi/ui';
 import { DefaultChatTransport, UIMessage } from 'ai';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCreateInteractionMessageFeedback } from '../hooks/useCreateInteractionMessageFeedback';
+import { useUpdateInteractionMessageFeedback } from '../hooks/useUpdateInteractionMessageFeedback';
 import { getCsrfToken } from '../utils/getCsrfToken';
+import { MessageFeedbackActions } from './MessageFeedbackActions';
+import { MessageFeedbackForm } from './MessageFeedbackForm';
 
 type AiChatProps = {
   interactionId?: string;
-  messageHistory?: UIMessage[];
+  messageHistory?: UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>[];
 };
 
 export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   const [input, setInput] = useState('');
   const contentRef = useRef<HTMLDivElement>(null);
+  const editPaneRef = useRef<HTMLDivElement>(null);
+  const [editingMessageId, setEditingMessageId] = useState<string>();
+  const isFirstRender = useIsFirstRender();
+  const { mutate: createInteractionMessageFeedback } = useCreateInteractionMessageFeedback();
+  const { mutate: updateInteractionMessageFeedback, isPending } = useUpdateInteractionMessageFeedback();
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, status, setMessages } = useChat({
     messages: messageHistory,
     transport: new DefaultChatTransport({
       api: `/api/v2/insights/interactions/${interactionId}/messages/retrieve-and-converse`,
@@ -33,14 +44,91 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     }),
   });
 
-  useEffect(() => {
-    if (contentRef.current) {
-      contentRef.current.scrollTo({
-        top: contentRef.current.scrollHeight,
+  const handleCloseEditPane = useCallback(() => {
+    setEditingMessageId(undefined);
+  }, []);
+
+  const handleUpdateInteractionMessageFeedback = useCallback(
+    (comment: string) => {
+      if (!editingMessageId) {
+        return console.error('No message is being edited');
+      }
+
+      updateInteractionMessageFeedback(
+        {
+          interactionMessageId: editingMessageId,
+          rating: InsightsEnumsFeedbackRating.Helpful,
+          comment,
+        },
+        {
+          onSuccess: () => handleCloseEditPane(),
+        }
+      );
+    },
+    [editingMessageId, handleCloseEditPane, updateInteractionMessageFeedback]
+  );
+
+  const scrollEditPaneIntoViewAndFocus = useCallback(() => {
+    if (editPaneRef.current) {
+      editPaneRef.current.scrollIntoView({
+        block: 'center',
         behavior: 'smooth',
       });
     }
-  }, [messages]);
+
+    setTimeout(() => {
+      editPaneRef.current?.focus();
+    }, 100);
+  }, []);
+
+  const handleCreateMessageFeedback = useCallback(
+    (messageId: string, rating: TypeOfInsightsEnumsFeedbackRating) => {
+      setEditingMessageId(messageId);
+
+      setTimeout(() => {
+        scrollEditPaneIntoViewAndFocus();
+      }, 100);
+
+      createInteractionMessageFeedback(
+        {
+          interactionMessageId: messageId,
+          rating,
+        },
+        {
+          onSuccess: () => {
+            setMessages((prevMessages) =>
+              prevMessages.map((msg) => (msg.id === messageId ? { ...msg, metadata: { rating } } : msg))
+            );
+          },
+        }
+      );
+    },
+    [createInteractionMessageFeedback, scrollEditPaneIntoViewAndFocus, setMessages]
+  );
+
+  useEffect(() => {
+    if (contentRef.current && isFirstRender) {
+      setTimeout(() => {
+        contentRef.current?.scrollTo({
+          top: contentRef.current.scrollHeight,
+          behavior: 'smooth',
+        });
+      }, 500);
+    }
+  }, [isFirstRender, messages]);
+
+  useEffect(() => {
+    if (editPaneRef.current) {
+      editPaneRef.current.scrollIntoView({
+        block: 'center',
+        behavior: 'smooth',
+      });
+    }
+
+    setTimeout(() => {
+      editPaneRef.current?.focus();
+    }, 500);
+  }, [editingMessageId]);
 
   return (
     <Stack spacing={2} height={'100%'} overflow={'hidden'}>
@@ -77,7 +165,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
           </Stack>
         </Stack>
 
-        <Stack spacing={2} height={'100%'} overflow={'auto'} ref={contentRef}>
+        <Stack spacing={1} height={'100%'} overflow={'auto'} ref={contentRef}>
           <Box color={'#4658CB'} marginRight={8} fontFamily={'Rubik'}>
             Describe the lending scenario you want to find a lender for.
           </Box>
@@ -104,11 +192,13 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                       )
                   )
                 : undefined}
-              {message.role === 'assistant'
-                ? message.parts.map(
+              {message.role === 'assistant' ? (
+                <>
+                  {message.parts.map(
                     (part, index) =>
                       part.type === 'text' && (
                         <Stack
+                          marginTop={1}
                           spacing={2}
                           key={index}
                           color={'#4658CB'}
@@ -122,8 +212,25 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                           {part.text}
                         </Stack>
                       )
-                  )
-                : null}
+                  )}
+
+                  <MessageFeedbackActions
+                    message={message}
+                    editingMessageId={editingMessageId}
+                    feedbackType={message.metadata?.rating}
+                    onClickFeedback={handleCreateMessageFeedback}
+                  />
+
+                  {editingMessageId === message.id && (
+                    <MessageFeedbackForm
+                      editPaneRef={editPaneRef}
+                      onClose={handleCloseEditPane}
+                      onSubmit={handleUpdateInteractionMessageFeedback}
+                      isSubmitting={isPending}
+                    />
+                  )}
+                </>
+              ) : null}
             </Box>
           ))}
           {status === 'submitted' && (

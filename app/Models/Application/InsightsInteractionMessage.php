@@ -8,6 +8,7 @@ use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -45,5 +46,10 @@ class InsightsInteractionMessage extends Model
     public function interaction(): BelongsTo
     {
         return $this->belongsTo(InsightsInteraction::class, 'interaction_id');
+    }
+
+    public function feedback(): HasOne
+    {
+        return $this->hasOne(InsightsInteractionMessageFeedback::class, 'insights_interaction_message_id');
     }
 }
