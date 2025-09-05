@@ -5,6 +5,8 @@ import { InsightsEnumsFeedbackRating, TypeOfInsightsEnumsFeedbackRating } from '
 import { useIsFirstRender } from '@nodifi/ui';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import { markdownComponents } from '../config/reactMarkdown';
 import { useCreateInteractionMessageFeedback } from '../hooks/useCreateInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../hooks/useUpdateInteractionMessageFeedback';
 import { getCsrfToken } from '../utils/getCsrfToken';
@@ -197,20 +199,21 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                   {message.parts.map(
                     (part, index) =>
                       part.type === 'text' && (
-                        <Stack
-                          marginTop={1}
-                          spacing={2}
+                        <Box
                           key={index}
-                          color={'#4658CB'}
+                          marginTop={1}
                           marginRight={8}
-                          fontFamily={'Rubik'}
                           sx={{
-                            whiteSpace: 'pre-wrap',
-                            wordBreak: 'break-word',
+                            color: '#4658CB',
+                            fontFamily: 'Rubik',
+                            '& *': {
+                              color: 'inherit',
+                              fontFamily: 'inherit',
+                            },
                           }}
                         >
-                          {part.text}
-                        </Stack>
+                          <ReactMarkdown components={markdownComponents}>{part.text}</ReactMarkdown>
+                        </Box>
                       )
                   )}
 

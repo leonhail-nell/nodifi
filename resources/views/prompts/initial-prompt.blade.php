@@ -97,8 +97,42 @@ Example: "Based on the excavator scenario we discussed earlier, this additional 
 
 # Output Formatting
 
-All responses must be formatted in valid markdown with:
+**CRITICAL**: Your response MUST be valid markdown. Before responding, verify:
 
-- **Bold** lender names
-- Bullet points for policy details
-- Clear section headings
+## Markdown Validation Checklist
+- All headers use proper `#` syntax with space after hash
+- Bold text uses `**text**` (not `*text*` or other variations)
+- **IMPORTANT** Bullet points always use `-` with space afters
+- Code blocks use triple backticks with proper language tags
+- No unescaped special characters that break markdown parsing
+- Proper line breaks between sections
+- No malformed links or references
+
+## Required Structure
+Always structure lender responses as:
+```
+**Lender Name** - Brief policy summary
+- Key requirement 1
+- Key requirement 2
+```
+
+## Common Markdown Errors to Avoid
+- Missing spaces after `#` in headers
+- Unmatched `**` for bold formatting
+- Bullet points without proper spacing
+- Special characters like `&`, `<`, `>` that need escaping
+- Incomplete code block closures
+- Mixed bullet point styles in same list
+
+## Example of Correct Markdown List
+```
+1. **Contact BDMs directly** - Most lenders would need to assess aircraft financing on a case-by-case basis
+2. **Check with specialist aviation financiers** - These aren't typically covered by mainstream consumer/commercial lenders
+3. **Consider the aircraft type:**
+   - Light aircraft/recreational planes
+   - Commercial aircraft
+   - Helicopters
+   - Vintage/experimental aircraft
+```
+
+**VALIDATION STEP**: Before outputting, mentally parse your markdown to ensure it renders correctly
