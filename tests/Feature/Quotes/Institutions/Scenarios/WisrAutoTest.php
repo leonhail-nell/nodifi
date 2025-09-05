@@ -74,10 +74,10 @@ describe('Wisr consumer scenarios', function () {
     it('returns correct data for scenario 7', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_7'))['lenders'])
             ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 11.74,
-                'customer-rate' => 11.74,
+                'base-rate' => 10.09,
+                'customer-rate' => 10.09,
                 'term-in-months' => 36,
-                'monthly-payment' => 1_093.04,
+                'monthly-payment' => 1_067.49,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 730.0,
                 'broker-fee' => 2_000.0,
@@ -92,10 +92,10 @@ describe('Wisr consumer scenarios', function () {
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_9'))['lenders'])
             ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 10.49,
-                'customer-rate' => 10.49,
+                'base-rate' => 9.29,
+                'customer-rate' => 9.29,
                 'term-in-months' => 84,
-                'monthly-payment' => 881.76,
+                'monthly-payment' => 849.76,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 730.0,
                 'broker-fee' => 990.0,
@@ -105,10 +105,10 @@ describe('Wisr consumer scenarios', function () {
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_10'))['lenders'])
             ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 13.99,
-                'customer-rate' => 15.49,
+                'base-rate' => 11.59,
+                'customer-rate' => 13.09,
                 'term-in-months' => 60,
-                'monthly-payment' => 540.74,
+                'monthly-payment' => 513.18,
                 'commission-inc-gst' => 750.0,
                 'bank-fees' => 570.0,
                 'broker-fee' => 1_500.0,

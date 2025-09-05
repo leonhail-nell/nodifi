@@ -2,6 +2,9 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\ElectricVehicle;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Metro\Definitions;
@@ -207,43 +210,16 @@ class Metro extends Institution implements Definitions
 
     public function getRateLoadings(): float
     {
-        $rate = 0.0;
-
-        if (InputHelper::getVehicleAge($this->input) > 5) {
-            $rate += static::RATE_LOADINGS['Asset older than 5 years at beginning of term'];
-        }
-
-        if ($this->getActualAgeAtEOT() > 10) {
-            $rate += static::RATE_LOADINGS['Asset older than 10 years at end of term'];
-        }
-
-        if (in_array($this->input['vendor_type'], ['Private Sale', 'Refinance'])) {
-            $rate += static::RATE_LOADINGS['Private Sale'];
-        }
-
-        if ($this->input['vendor_type'] === 'Sale & Buyback') {
-            $rate += static::RATE_LOADINGS['Sale / Hire back < 90 Days'];
-        }
-
-        if ($this->input['asset_type'] === 'Other Equipment') {
-            $rate += static::RATE_LOADINGS['Other Equipment'];
-        }
-
-        if ($this->input->isPropertyOwner() === false) {
-            $rate += static::RATE_LOADINGS['Non-Property Owner'];
-        }
-
-        if ($this->input['amount_required'] < 90000) {
-            if ($this->input['vehicle_condition'] === 'New' && $this->input['electric_vehicle'] === 'Full Electric') {
-                $rate += static::RATE_DISCOUNTS['Electric Vehicle'];
-            }
-        }
-
-        if ($this->input['sub_asset_type'] === 'Solar Equipment') {
-            $rate += static::RATE_DISCOUNTS['Solar Equipment'];
-        }
-
-        return $rate;
+        return array_sum([
+            $this->assetOlderFiveAtBeginningOfTermRateLoading(),
+            $this->assetOlderTenAtEndOfTermRateLoading(),
+            $this->privateSaleRateLoading(),
+            $this->saleBuybackRateLoading(),
+            $this->otherEquipmentRateLoading(),
+            $this->nonPropertyOwnerRateLoading(),
+            $this->electricVehicleRateDiscount(),
+            $this->solarEquipmentRateDiscount(),
+        ]);
     }
 
     public function getNAF(): float
@@ -262,6 +238,55 @@ class Metro extends Institution implements Definitions
                 ($this->actual_broker_fee / 1.1),
                 self::MAXIMUM_LENDER_FEE
             );
+    }
+
+    private function assetOlderFiveAtBeginningOfTermRateLoading(): float
+    {
+        return $this->input->securityAge() > 5 ? self::RATE_LOADING_ASSET_OLDER_5_AT_BEGINNING_OF_TERM : 0;
+    }
+
+    private function assetOlderTenAtEndOfTermRateLoading(): float
+    {
+        return $this->getActualAgeAtEOT() > 10 ? self::RATE_LOADING_ASSET_OLDER_10_AT_END_OF_TERM : 0;
+    }
+
+    private function privateSaleRateLoading(): float
+    {
+        return $this->input->vendorType?->isPrivateSale() ? self::RATE_LOADING_PRIVATE_SALE : 0;
+    }
+
+    private function saleBuybackRateLoading(): float
+    {
+        return $this->input->vendorType?->isSaleBuyback() ? self::RATE_LOADING_SALE_HIRE_BACK : 0;
+    }
+
+    private function otherEquipmentRateLoading(): float
+    {
+        return $this->input->assetType === AssetType::OtherEquipment->value ? self::RATE_LOADING_OTHER_EQUIPMENT : 0;
+    }
+
+    private function nonPropertyOwnerRateLoading(): float
+    {
+        if ($this->input->businessIncomeVerificationMethod()?->isFullDocumentation()) {
+            return 0;
+        }
+
+        return $this->input->isPropertyOwner() === false ? self::RATE_LOADING_NON_PROPERTY_OWNER : 0;
+    }
+
+    private function electricVehicleRateDiscount(): float
+    {
+        return match (true) {
+            $this->input->amountRequired < 90_000 => $this->input->vehicleCondition?->isNew() && $this->input->electricVehicle === ElectricVehicle::FullElectric->value
+                ? self::RATE_DISCOUNT_ELECTRIC_VEHICLE
+                : 0,
+            default => 0,
+        };
+    }
+
+    private function solarEquipmentRateDiscount(): float
+    {
+        return $this->input->subAssetType === AssetTypeOtherEquipment::SolarEquipment->value ? self::RATE_DISCOUNT_SOLAR_EQUIPMENT : 0;
     }
 
     private function calculateForKnockouts()

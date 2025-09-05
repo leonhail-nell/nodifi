@@ -4,8 +4,10 @@ namespace App\Quotes\Institutions\WisrAuto;
 
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
+use App\Quotes\Institutions\WisrAuto\Enums\AgeRange;
+use App\Quotes\Institutions\WisrAuto\Enums\CategoryType;
+use App\Quotes\Institutions\WisrAuto\Enums\CreditScoreRange;
+use App\Quotes\Models\Rates\WisrAutoBaseRate;
 
 class Calculations implements Definitions
 {
@@ -54,11 +56,6 @@ class Calculations implements Definitions
         $this->rates = $this->getRates(); // column C
         $this->writing_rate = $this->getWritingRate();
         $this->base_rate = $this->getBaseRate();
-    }
-
-    public function getWisrAutoBaseRatesTable(): Collection
-    {
-        return once(fn () => DB::connection('quotes')->table('wisrauto_base_rates')->get());
     }
 
     public function getPrivateSaleFee()
@@ -195,66 +192,13 @@ class Calculations implements Definitions
         return min($ltvBasedCreditScore, $ltvBasedAgeAsset, $ltvBasedLoanAmount);
     }
 
-    public function getRateRow()
-    {
-        $credit_score_range = ($this->input['credit_score_range'] ?? 0) ?: 0;
-
-        if ($this->getRateChart() == 'Home Owner' && ($credit_score_range >= 450 || $credit_score_range == 0)) {
-            return '450';
-        } elseif ($credit_score_range >= 835) {
-            return '835';
-        } elseif ($credit_score_range >= 730) {
-            return '730';
-        } elseif ($credit_score_range >= 640) {
-            return '640';
-        } elseif ($credit_score_range == 0 || $credit_score_range >= 540) {
-            return '540';
-        } elseif ($credit_score_range >= 450) {
-            return '450';
-        }
-
-        return '540';
-    }
-
-    /*
-    * Waiting for chris to update
-    */
-
-    public function getRateColumn()
-    {
-        if ($this->vehicle_age >= 8) {
-            return '8-12yrs';
-        } elseif ($this->vehicle_age >= 5) {
-            return '5-7yrs';
-        } elseif ($this->vehicle_age >= 2) {
-            return '2-4yrs';
-        } else {
-            return '0-1yrs';
-        }
-    }
-
-    public function getRateChart()
-    {
-        if ($this->input->isPropertyOwner()) {
-            return 'Home Owner';
-        }
-
-        if ($this->input->isRenter()) {
-            return 'Renters';
-        }
-
-        return 'Boarder or Living at Home';
-    }
-
     public function getMaxEarnRate()
     {
-        $rateRow = DB::connection('quotes')->table('wisrauto_base_rates')->where([
-            'category' => $this->getRateChart(),
-            'comprehensive' => $this->getRateRow(),
-            'age' => $this->getRateColumn(),
+        $rateRow = WisrAutoBaseRate::where([
+            'category' => CategoryType::fromResidentialSituation($this->input->residentialStatus),
+            'credit_score' => $this->creditScoreRange(),
+            'age' => AgeRange::fromVehicleAge($this->input->securityAge()),
         ])->first();
-
-        $this->max_lend = data_get($rateRow, 'max_lend', 0);
 
         return data_get($rateRow, 'rate') ?: 0;
     }
@@ -419,6 +363,13 @@ class Calculations implements Definitions
         }
 
         return 65000;
+    }
+
+    private function creditScoreRange(): CreditScoreRange
+    {
+        return $this->input->isPropertyOwner()
+            ? CreditScoreRange::OverFourHundredFifty
+            : CreditScoreRange::fromCreditScore($this->input->creditScoreRange);
     }
 
     private function getBrokerageLoadingRates()

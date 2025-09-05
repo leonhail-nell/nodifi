@@ -35,7 +35,7 @@ interface Definitions
 
     public const float MINIMUM_BROKER_FEE = 0;
 
-    public const float MONTHLY_ACCOUNT_FEE = 8;
+    public const float MONTHLY_ACCOUNT_FEE = 0;
 
     /** @var array<string, float> */
     public const array MULTIPLIER_RATES = [

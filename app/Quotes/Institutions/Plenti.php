@@ -3,6 +3,7 @@
 namespace App\Quotes\Institutions;
 
 use App\Quotes\Data\Input;
+use App\Quotes\Enums\EmploymentType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Plenti\Definitions;
@@ -659,22 +660,13 @@ class Plenti extends Institution implements Definitions
         return 'Pass';
     }
 
-    private function getTierKnockoutStatus()
+    private function getTierKnockoutStatus(): string
     {
-        // =IF(R26=10,"Fail",IF(AND(H19=3,H20=6),"Fail","Pass"))
-        if ($this->input['loan_product'] == 'Commercial Asset') {
-            return 'Pass';
-        }
-
-        if ($this->applicable_tier == 10) {
-            return 'Fail';
-        }
-
-        if ($this->applicable_tier == 3 && $this->getRateColumn() == 6) {
-            return 'Fail';
-        }
-
-        return 'Pass';
+        return match (true) {
+            $this->input->loanProduct?->isCommercialAsset() => 'Pass',
+            $this->applicable_tier === 10 => 'Fail',
+            default => 'Pass'
+        };
     }
 
     private function getMaxLoanSizePropertyOwnerKnockOutStatus()
@@ -732,41 +724,17 @@ class Plenti extends Institution implements Definitions
         return 'Fail';
     }
 
-    private function getEmploymentKnockOutStatus()
+    private function getEmploymentKnockOutStatus(): string
     {
-        if ($this->input['loan_product'] == 'Commercial Asset') {
-            return 'Pass';
-        }
-
-        if ($this->input['term_current_employment'] == '') {
-            return 'Pass';
-        }
-
-        if ($this->input['employment_type'] == 'Self Employed - Sole Trader' || $this->input['employment_type'] == 'Self Employed - Company') {
-            if ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 12) {
-                return 'Fail';
-            }
-        }
-
-        if ($this->input['employment_type'] == 'Casual') {
-            if ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 12) {
-                return 'Fail';
-            }
-        }
-
-        if ($this->input['employment_type'] == 'Part Time') {
-            if ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 6) {
-                return 'Fail';
-            }
-        }
-
-        if ($this->input['employment_type'] == 'Full Time') {
-            if ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 2) {
-                return 'Fail';
-            }
-        }
-
-        return 'Pass';
+        return match (true) {
+            $this->input->termCurrentEmployment === 0,
+            $this->input->loanProduct?->isCommercialAsset() => true,
+            $this->input->employmentType()?->isSelfEmployed() => $this->input->termCurrentEmployment >= 12,
+            $this->input->employmentType()?->isCasual() => $this->input->termCurrentEmployment >= 6,
+            $this->input->employmentType()?->isPartTime() => $this->input->termCurrentEmployment >= 3,
+            $this->input->employmentType()?->isFullTime() => $this->input->termCurrentEmployment >= 2,
+            default => true,
+        } ? 'Pass' : 'Fail';
     }
 
     private function getRetailValue()

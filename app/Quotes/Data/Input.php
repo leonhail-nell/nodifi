@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Quotes\Enums\EmploymentType;
 use ArrayAccess;
 use BackedEnum;
 use Carbon\CarbonInterface;
@@ -305,5 +306,10 @@ class Input extends Data implements ArrayAccess
     public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod
     {
         return IncomeVerificationMethod::tryFromNull($this->businessIncomeVerificationMethod);
+    }
+
+    public function employmentType(): ?EmploymentType
+    {
+        return EmploymentType::tryFromNull($this->employmentType);
     }
 }

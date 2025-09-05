@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\WisrAuto;
 
+use App\Quotes\Data\Input;
+
 class KnockOuts
 {
     protected $term = false;
@@ -19,6 +21,8 @@ class KnockOuts
     protected $credit_score;
 
     protected $previous_bankrupt;
+
+    public function __construct(protected Input $input, protected Calculations $calc) {}
 
     public function proceed()
     {
@@ -106,13 +110,9 @@ class KnockOuts
         $this->max_loan_size = ($naf > $max_lend) ? false : true;
     }
 
-    /**
-     * FORMULA
-     * =IF(G33="N/A","Fail","Pass")
-     */
-    public function assessCreditScore($rateRow)
+    public function assessCreditScore(): void
     {
-        $this->credit_score = ($rateRow == 'N/A') ? false : true;
+        $this->credit_score = $this->input->creditScoreRange === 0 || $this->input->creditScoreRange >= 450;
     }
 
     public function assessBankrupt($previousBankrupt)

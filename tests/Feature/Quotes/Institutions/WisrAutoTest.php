@@ -6,6 +6,9 @@ use App\Quotes\Actions\RunQuote;
 use App\Quotes\Data\Input;
 use App\Quotes\Institutions\WisrAuto;
 use App\Quotes\Institutions\WisrAuto\Calculations;
+use App\Quotes\Institutions\WisrAuto\Enums\AgeRange;
+use App\Quotes\Institutions\WisrAuto\Enums\CategoryType;
+use App\Quotes\Institutions\WisrAuto\Enums\CreditScoreRange;
 use App\Quotes\Models\Rates\WisrAutoBaseRate;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
@@ -21,12 +24,10 @@ describe(WisrAuto::class, function () {
 
         WisrAutoBaseRate::query()->delete();
         WisrAutoBaseRate::create([
-            'category' => 'Home Owner',
-            'comprehensive' => '450',
-            'credit_score' => 'PLUS',
-            'age' => '0-1yrs',
+            'category' => CategoryType::HomeOwner,
+            'credit_score' => CreditScoreRange::OverFourHundredFifty,
+            'age' => AgeRange::ZeroToOneYears,
             'rate' => 8.74,
-            'max_lend' => 'N/A',
         ]);
 
         $output = app(RunQuote::class)($this->fixture('quotes/wisr-negative-base-rate-20250303'));

@@ -18,10 +18,8 @@ class WisrAutoBaseRate extends QuoteLenderResource
     {
         return [
             'Category',
-            'Comprehensive',
             'Credit Score',
             'Age',
-            'Max Lend',
         ];
     }
 

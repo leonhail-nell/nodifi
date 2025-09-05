@@ -3,6 +3,7 @@
 namespace App\Quotes\Institutions\PlentiAutoMortgage;
 
 use App\Quotes\Data\Input;
+use App\Quotes\Enums\EmploymentType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
 
@@ -179,25 +180,15 @@ class Calculations implements Definitions
         return 84;
     }
 
-    public function getEmploymentRequirements()
+    public function getEmploymentRequirements(): bool
     {
-        $employmentRequirements = [];
-
-        // Full Time: Must be min 3m
-        $employmentRequirements['Full Time'] = ! ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 2);
-
-        // Part Time: Must be min 6m
-        $employmentRequirements['Part Time'] = ! ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 6);
-
-        // Casual: Must be min 12m
-        $employmentRequirements['Casual'] = ! ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 12);
-
-        // Self Employed: Must be min 12m
-        $employmentRequirements['Self Employed'] = ! ($this->input['term_current_employment'] > 0 && $this->input['term_current_employment'] < 12);
-
-        $employmentType = (strpos($key = $this->input['employment_type'], 'Self Employed') !== false) ? 'Self Employed' : $key;
-
-        return $employmentRequirements[$employmentType] ?? $employmentRequirements['Full Time'];
+        return match (true) {
+            $this->input->termCurrentEmployment <= 0 => true,
+            $this->input->employmentType()?->isSelfEmployed() => $this->input->termCurrentEmployment >= 12,
+            $this->input->employmentType()?->isCasual() => $this->input->termCurrentEmployment >= 6,
+            $this->input->employmentType()?->isPartTime() => $this->input->termCurrentEmployment >= 3,
+            default => $this->input->termCurrentEmployment >= 2,
+        };
     }
 
     public function getMaxAllowableLTV()

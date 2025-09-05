@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Quotes\Data\Input;
 use App\Quotes\Institutions\PlentiAutoMortgage;
 use App\Quotes\Institutions\PlentiAutoMortgage\Calculations;
+use App\Quotes\Institutions\PlentiAutoMortgage\KnockOuts;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
 
@@ -71,5 +72,31 @@ describe(PlentiAutoMortgage::class, function () {
         'Not Electric Vehicle' => ['No', 0.0],
         'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
         'No inputs' => ['', 0.0],
+    ]);
+    
+    it('correctly assesses employment', function (
+        ?string $employmentType,
+        ?int $termCurrentEmployment,
+        string $expected,
+    ) {
+        $calc = new Calculations(Input::fromArray([
+            'employment_type' => $employmentType,
+            'term_current_employment' => $termCurrentEmployment,
+        ]));
+        $knockouts = new KnockOuts();
+        $knockouts->assessEmployment($calc->getEmploymentRequirements());
+
+        expect($knockouts->summary())->{'employment'}->toBe($expected);
+    })->with([
+        'Full time with 2 years employment' => ['Full Time', 2, 'Pass'],
+        'Part time with 3 years employment' => ['Part Time', 3, 'Pass'],
+        'Casual with 6 years employment' => ['Casual', 6, 'Pass'],
+        'Self Employed with 12 years employment' => ['Self Employed - Company', 12, 'Pass'],
+        'Full time with 1 year employment' => ['Full Time', 1, 'Fail'],
+        'Zero input' => ['Full Time', 0, 'Pass'],
+        'Empty input' => [null, null, 'Pass'],
+        'Negative input' => ['Full Time', -34, 'Pass'],
+        'Extremely large input' => ['Full Time', 9999999, 'Pass'],
+        'Missing field' => [null, 6, 'Pass'],
     ]);
 });

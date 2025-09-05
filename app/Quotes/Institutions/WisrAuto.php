@@ -38,7 +38,7 @@ class WisrAuto extends Institution implements Definitions
         }
 
         $calc = new Calculations($this->input);
-        $knockouts = new KnockOuts();
+        $knockouts = new KnockOuts($this->input, $calc);
 
         /*
             * Assess Knockouts
@@ -50,7 +50,7 @@ class WisrAuto extends Institution implements Definitions
         $knockouts->assessAssetType($this->input['asset_type'], $this->input['sub_asset_type']);
         $knockouts->assessMinLoanSize($this->input['amount_required']);
         $knockouts->assessMaxLoanSize($calc->getNAF(), $calc->getMaxLend());
-        $knockouts->assessCreditScore($calc->getRateRow());
+        $knockouts->assessCreditScore();
         $knockouts->assessBankrupt($this->input['previous_bankrupt']);
 
         if ($knockouts->proceed()) {

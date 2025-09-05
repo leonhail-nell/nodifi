@@ -6,7 +6,7 @@ namespace App\Quotes\Institutions\LibertyCommercial;
 
 interface Definitions
 {
-    public const float LENDER_ESTABLISHMENT_FEE = 545;
+    public const float LENDER_ESTABLISHMENT_FEE = 595;
 
     /** @var array<string, float> */
     public const array MAXIMUM_RATE_ADDONS = [

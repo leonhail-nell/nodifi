@@ -29,10 +29,10 @@ describe('Metro commercial scenarios', function () {
     it('returns correct data for scenario 2', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_2'))['lenders'])
             ->has('nod-asset-metro.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.15,
-                'customer-rate' => 10.59,
+                'base-rate' => 8.15,
+                'customer-rate' => 9.58,
                 'term-in-months' => 60,
-                'monthly-payment' => 3_250.43,
+                'monthly-payment' => 3_175.07,
                 'commission-inc-gst' => 5_500.0,
                 'bank-fees' => 450.0,
                 'broker-fee' => 495.0,

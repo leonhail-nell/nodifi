@@ -120,7 +120,7 @@ describe(Metro::class, function () {
             '',
             '',
             '',
-            2.5,
+            1.75,
         ],
     ]);
 
