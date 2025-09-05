@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\DataTransferObjects\Quotes\QuoteSettingData;
@@ -15,6 +16,8 @@ use Illuminate\Support\Facades\Date;
 
 class IndicativeFinanceQuote implements CanGeneratePdf, Document
 {
+    use RendersImages;
+
     private CarbonInterface $generatedAt;
 
     public function __construct(
@@ -41,7 +44,7 @@ class IndicativeFinanceQuote implements CanGeneratePdf, Document
             'id' => $this->quoteSetting->id,
             'quoteId' => sprintf('#%s - %s', $this->quoteSetting->id, $this->quoteSetting->name),
             'generatedAt' => $this->generatedAt,
-            'logoPath' => $this->group?->theme?->logoPath ?? '',
+            'logoPath' => $this->groupLogoUrl($this->group),
             'licenseeName' => $this->group?->name ?: '',
             'licenseeAbn' => $this->group?->abn ?: '',
             'quoteSettingData' => $this->quoteSettingData,
