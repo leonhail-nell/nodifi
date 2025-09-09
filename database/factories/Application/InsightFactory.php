@@ -9,14 +9,15 @@ use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditInformationInsight;
 use App\Insights\Data\CreditScore;
-use App\Insights\Data\DriversLicenseInsight;
+use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
+use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
-use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
@@ -58,6 +59,7 @@ class InsightFactory extends Factory
                 'data' => $account ?: new AccountInsight(
                     liability: Liability::creditCard(),
                     financialInstitution: FinancialInstitution::ANZ(),
+                    otherFinancialInstitution: null,
                     amount: Money::make($this->faker->randomFloat(2, 0, 100000)),
                 ),
             ]);
@@ -69,7 +71,16 @@ class InsightFactory extends Factory
             ->state([
                 'type' => InsightType::Address,
                 'data' => $address ?: new AddressInsight(
-                    address: $this->faker->address(),
+                    property: null,
+                    unitNumber: $this->faker->optional()->numerify(),
+                    streetNumber: $this->faker->numerify(),
+                    streetName: $this->faker->streetName(),
+                    streetType: $this->faker->randomElement(['Road', 'Street', 'Avenue']),
+                    suburb: $this->faker->city(),
+                    state: State::southAustralia(),
+                    postcode: $this->faker->numerify('####'),
+                    countryCode: 'AU',
+                    type: CurrentPrevious::Current,
                     firstReportedAt: Date::parse($this->faker->dateTimeBetween('-2 year', '-1 year')),
                     lastReportedAt: Date::parse($this->faker->dateTimeBetween('-1 year')),
                 ),
@@ -92,13 +103,18 @@ class InsightFactory extends Factory
             ]);
     }
 
-    public function asDriversLicense(?DriversLicenseInsight $driversLicense = null): self
+    public function asDriversLicence(?DriversLicenceInsight $driversLicence = null): self
     {
         return $this
             ->state([
-                'type' => InsightType::DriversLicense,
-                'data' => $driversLicense ?: new DriversLicenseInsight(
-                    number: Str::upper($this->faker->bothify('??####'))
+                'type' => InsightType::DriversLicence,
+                'data' => $driversLicence ?: new DriversLicenceInsight(
+                    number: Str::upper($this->faker->bothify('??####')),
+                    state: State::southAustralia(),
+                    cardNumber: Str::upper($this->faker->bothify('D0########')),
+                    dateOfExpiry: Date::parse($this->faker->dateTimeBetween('1 year', '2 year')),
+                    firstReportedAt: Date::parse($this->faker->dateTimeBetween('-2 year', '-1 year')),
+                    lastReportedAt: Date::parse($this->faker->dateTimeBetween('-1 year')),
                 ),
             ]);
     }
@@ -109,8 +125,9 @@ class InsightFactory extends Factory
             ->state([
                 'type' => InsightType::Employment,
                 'data' => $employment ?: new EmploymentInsight(
-                    employer: 'LMG Asset Finance',
-                    status: IncomeSituation::current(),
+                    name: 'LMG Asset Finance',
+                    occupation: 'Software Engineer',
+                    status: CurrentPrevious::Current,
                     firstReportedAt: Date::parse($this->faker->dateTimeBetween('-2 year', '-1 year')),
                     lastReportedAt: Date::parse($this->faker->dateTimeBetween('-1 year')),
                 ),
@@ -124,7 +141,7 @@ class InsightFactory extends Factory
                 InsightType::Account => $this->asAccount(),
                 InsightType::Address => $this->asAddress(),
                 InsightType::CreditInformation => $this->asCreditInformation(),
-                InsightType::DriversLicense => $this->asDriversLicense(),
+                InsightType::DriversLicence => $this->asDriversLicence(),
                 InsightType::Employment => $this->asEmployment(),
             };
         });

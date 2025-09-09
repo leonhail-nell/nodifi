@@ -17,6 +17,7 @@ final class AccountInsight extends Insight
         public Liability $liability,
         #[WithCast(SpatieEnumCast::class)]
         public FinancialInstitution $financialInstitution,
+        public ?string $otherFinancialInstitution,
         public Money $amount,
     ) {}
 }

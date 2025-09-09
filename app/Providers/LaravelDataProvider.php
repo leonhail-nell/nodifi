@@ -14,7 +14,7 @@ use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditInformationInsight;
-use App\Insights\Data\DriversLicenseInsight;
+use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\InsightType;
 use Illuminate\Support\ServiceProvider;
@@ -34,7 +34,7 @@ class LaravelDataProvider extends ServiceProvider
             InsightType::Account->morphMapKey() => AccountInsight::class,
             InsightType::Address->morphMapKey() => AddressInsight::class,
             InsightType::CreditInformation->morphMapKey() => CreditInformationInsight::class,
-            InsightType::DriversLicense->morphMapKey() => DriversLicenseInsight::class,
+            InsightType::DriversLicence->morphMapKey() => DriversLicenceInsight::class,
             InsightType::Employment->morphMapKey() => EmploymentInsight::class,
         ]);
     }

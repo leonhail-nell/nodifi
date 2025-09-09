@@ -7,7 +7,7 @@ namespace App\Models\Application;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditInformationInsight;
-use App\Insights\Data\DriversLicenseInsight;
+use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Data\Insight as InsightData;
 use App\Insights\Enums\DataSource;
@@ -65,7 +65,7 @@ class Insight extends Model
         return $this->data;
     }
 
-    public function asDriversLicense(): DriversLicenseInsight
+    public function asDriversLicence(): DriversLicenceInsight
     {
         return $this->data;
     }
