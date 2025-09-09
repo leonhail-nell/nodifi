@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lodata\Models;
 
+use App\Models\Application\Application;
 use App\Models\Application\Purchase as NodifiPurchase;
 use App\Observers\Application\PurchaseObserver;
 use Flat3\Lodata\Attributes\LodataIdentifier;
@@ -30,6 +31,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[ObservedBy(PurchaseObserver::class)]
 class Purchase extends NodifiPurchase
 {
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo
     {

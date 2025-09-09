@@ -16,7 +16,6 @@ use App\Nodifi\Enum\Values\SaleType;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Lottery;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
@@ -107,7 +106,7 @@ it('can store quote setting', function (): void {
 
     $user = $this->resolveActor('admin');
 
-    $response = $this
+    $this
         ->postJson(
             route('api.v2.quotes.store'),
             [
@@ -121,7 +120,6 @@ it('can store quote setting', function (): void {
                 'tradeInValue' => 0,
                 'payoutAmount' => 0,
                 'termRequested' => TermRequested::TERM_12_MONTHS->value,
-                'balloonRequested' => 0,
                 'balloon' => [
                     'amount' => 123.45,
                     'percentage' => 0,
@@ -380,8 +378,6 @@ it('returns 403 when generating a pdf', function (): void {
 });
 
 it('can generate a pdf', function (): void {
-    Storage::fake();
-
     $user = $this->resolveActor('user');
 
     $user->userSetting->update([
@@ -400,11 +396,8 @@ it('can generate a pdf', function (): void {
         $this->authenticateAs($user)
     )
         ->assertOk()
-        ->assertDownload();
-})->skip(
-    conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
-    message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
-);
+        ->assertDownload("Indicative Finance Quote - Gary's quote for a Jetski..pdf");
+});
 
 it('validates updating a quote', function ($payload, $fields) {
     $user = $this->resolveActor('admin');

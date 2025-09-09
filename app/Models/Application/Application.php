@@ -104,6 +104,7 @@ class Application extends Model
     // base `route`
     public $baseRoute = 'applications';
 
+    /** @var list<string> */
     protected $fillable = [
         'guid',
         'meta_data',
@@ -335,11 +336,17 @@ class Application extends Model
         return $this->getEnum(ApplicationTarget::class, data_get($this->attributes, 'target'));
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_user_id', 'id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this, \App\Models\Application\ApplicationUser>
+     */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)
@@ -353,6 +360,8 @@ class Application extends Model
 
     /**
      * Return loan attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Loan, $this>
      */
     public function loan(): HasOne
     {
@@ -361,32 +370,49 @@ class Application extends Model
 
     /**
      * Return box attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Box, $this>
      */
     public function box(): HasOne
     {
         return $this->hasOne(Box::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\CreditProposalDisclosure, $this>
+     */
     public function creditProposalDisclosure(): HasOne
     {
         return $this->hasOne(CreditProposalDisclosure::class)->current()->latest();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CreditProposalDisclosure, $this>
+     */
     public function creditProposalDisclosures(): HasMany
     {
         return $this->hasMany(CreditProposalDisclosure::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PrivacyDisclosure, $this>
+     */
     public function privacyDisclosures(): HasMany
     {
         return $this->hasMany(PrivacyDisclosure::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BrokerAcknowledgement, $this>
+     */
     public function brokerAcknowledgements(): HasMany
     {
         return $this->hasMany(BrokerAcknowledgement::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
+     */
     public function purchasesAndPolicies(): HasMany
     {
         return $this->hasMany(Purchase::class);
@@ -394,6 +420,8 @@ class Application extends Model
 
     /**
      * Return purchases attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
      */
     public function purchases(): HasMany
     {
@@ -402,6 +430,8 @@ class Application extends Model
 
     /**
      * Return policies attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
      */
     public function policies(): HasMany
     {
@@ -410,6 +440,8 @@ class Application extends Model
 
     /**
      * Return addresses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Address, $this>
      */
     public function addresses(): HasMany
     {
@@ -418,6 +450,8 @@ class Application extends Model
 
     /**
      * Return occupancies attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Occupancy, $this>
      */
     public function occupancies(): HasMany
     {
@@ -426,6 +460,8 @@ class Application extends Model
 
     /**
      * Return people attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Person, $this>
      */
     public function people(): HasMany
     {
@@ -442,6 +478,8 @@ class Application extends Model
 
     /**
      * Return businesses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Business, $this>
      */
     public function businesses(): HasMany
     {
@@ -456,6 +494,9 @@ class Application extends Model
         return PartTree::make($this)->businesses();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Trust, $this>
+     */
     public function trusts(): HasMany
     {
         return $this->hasMany(Trust::class);
@@ -463,6 +504,8 @@ class Application extends Model
 
     /**
      * Return occupancies attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Reference, $this>
      */
     public function references(): HasMany
     {
@@ -471,6 +514,8 @@ class Application extends Model
 
     /**
      * Return assets attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Asset, $this>
      */
     public function assets(): HasMany
     {
@@ -479,6 +524,8 @@ class Application extends Model
 
     /**
      * Return liabilities attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Liability, $this>
      */
     public function liabilities(): HasMany
     {
@@ -487,12 +534,17 @@ class Application extends Model
 
     /**
      * Return incomes attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Income, $this>
      */
     public function incomes(): HasMany
     {
         return $this->hasMany(Income::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Employment, $this>
+     */
     public function employments(): HasMany
     {
         return $this->hasMany(Employment::class);
@@ -500,6 +552,8 @@ class Application extends Model
 
     /**
      * Return expenses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Expense, $this>
      */
     public function expenses(): HasMany
     {
@@ -508,27 +562,41 @@ class Application extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): HasMany
     {
         return $this->hasMany(Validation::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\FlowStatus, $this>
+     */
     public function flowStatuses(): HasMany
     {
         return $this->hasMany(FlowStatus::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Flex\StepStatus, \App\Models\Flex\FlowStatus, $this>
+     */
     public function stepStatuses(): HasManyThrough
     {
         return $this->hasManyThrough(StepStatus::class, FlowStatus::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Part, $this>
+     */
     public function parts(): HasMany
     {
         return $this->hasMany(Part::class);
@@ -559,61 +627,97 @@ class Application extends Model
         return $this->parts()->where('kind_id', Kinds\Part::trustee());
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     */
     public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Sub, $this>
+     */
     public function sub(): HasOne
     {
         return $this->hasOne(Sub::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Bid, $this>
+     */
     public function bid(): HasOne
     {
         return $this->hasOne(Bid::class)->latest();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\BidLender, \App\Models\Application\Bid, $this>
+     */
     public function bidLenders(): HasManyThrough
     {
         return $this->hasManyThrough(BidLender::class, Bid::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Lead, $this>
+     */
     public function lead(): HasOne
     {
         return $this->hasOne(Lead::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Lead, $this>
+     */
     public function leads(): HasMany
     {
         return $this->hasMany(Lead::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Calculation, $this>
+     */
     public function calculation(): HasOne
     {
         return $this->hasOne(Calculation::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphOne<\App\Models\Application\Quote, $this>
+     */
     public function quote(): MorphOne
     {
         return $this->morphOne(Quote::class, 'quoteable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\MappingResult, $this>
+     */
     public function mappingResults(): HasMany
     {
         return $this->hasMany(MappingResult::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\FileNote, $this>
+     */
     public function fileNotes(): HasMany
     {
         return $this->hasMany(FileNote::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Commitment, $this>
+     */
     public function commitments(): HasMany
     {
         return $this->hasMany(Commitment::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AssisterSubmission, $this>
+     */
     public function assisterSubmissions(): HasMany
     {
         return $this->hasMany(AssisterSubmission::class);
@@ -624,11 +728,17 @@ class Application extends Model
         return $this->lenderSubmissions()->active()->latest()->one();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderSubmission, $this>
+     */
     public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenario, $this>
+     */
     public function commercialScenarios(): HasMany
     {
         return $this->hasMany(CommercialScenario::class);
@@ -644,29 +754,41 @@ class Application extends Model
         return $this->lenderSubmissions()->firstWhere('status', LenderSubmissionStatus::lenderSubmissionSuccessful());
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\FinancialLog, $this>
+     */
     public function financialLogs(): HasMany
     {
         return $this->hasMany(FinancialLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\SmsMessage, $this>
+     */
     public function smsMessages(): HasMany
     {
         return $this->hasMany(SmsMessage::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EquifaxReport, $this>
+     */
     public function equifaxReports(): HasMany
     {
         return $this->hasMany(EquifaxReport::class);
     }
 
     /**
-     * @return HasMany<\App\Models\Application\BankStatementRequest>
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BankStatementRequest, $this>
      */
     public function bankStatementRequests(): HasMany
     {
         return $this->hasMany(BankStatementRequest::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionRequest, $this>
+     */
     public function documentCollectionRequests(): HasMany
     {
         return $this->hasMany(DocumentCollectionRequest::class);
@@ -887,15 +1009,15 @@ class Application extends Model
             })
             ->partition(fn (Person $person) => $person->parentParts->contains('kind_id', Kinds\Part::applicant()));
 
-        if ($applicants->count() === 1 && $nbs->count() === 1) {
+        if (($applicants?->count() ?? 0) === 1 && ($nbs?->count() ?? 0) === 1) {
             return (string) ApplicationType::consumerIndividualNonBorrowingSpouse();
         }
 
-        if ($applicants->count() > 1) {
+        if (($applicants?->count() ?? 0) > 1) {
             return (string) ApplicationType::consumerJoint();
         }
 
-        if ($applicants->count() === 1) {
+        if (($applicants?->count() ?? 0) === 1) {
             return (string) ApplicationType::consumerIndividual();
         }
 
@@ -1329,6 +1451,9 @@ class Application extends Model
         return 'quoted';
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function creditOfficer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'credit_officer_user_id');
@@ -1377,12 +1502,12 @@ class Application extends Model
 
     public function getActiveAssisterSubmission(): ?AssisterSubmission
     {
-        return $this->assisterSubmissions()?->active()->first();
+        return $this->assisterSubmissions()->active()->first();
     }
 
     public function getActiveLenderSubmission(): ?LenderSubmission
     {
-        return $this->lenderSubmissions()?->active()->first();
+        return $this->lenderSubmissions()->active()->first();
     }
 
     public function accessibleToUser(User|string $user): bool
@@ -1473,38 +1598,56 @@ class Application extends Model
         return $this->people()->has('parentParts');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\CommercialEnquiry, $this>
+     */
     public function commercialEnquiry(): HasOne
     {
         return $this->hasOne(CommercialEnquiry::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CreditPaper, $this>
+     */
     public function creditPapers(): HasMany
     {
         return $this->hasMany(CreditPaper::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Calculator, $this>
+     */
     public function calculators(): HasMany
     {
         return $this->hasMany(Calculator::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ApplicationQuote, $this>
+     */
     public function applicationQuotes(): HasMany
     {
         return $this->hasMany(ApplicationQuote::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ReferralHub, $this>
+     */
     public function referredTo(): BelongsTo
     {
         return $this->belongsTo(ReferralHub::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function referredBy(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Insight>
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Insight, $this>
      */
     public function insights(): HasMany
     {
@@ -1546,6 +1689,9 @@ class Application extends Model
         return $this;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Note, $this>
+     */
     public function brokerNotes(): HasMany
     {
         return $this->hasMany(Note::class);
@@ -1632,7 +1778,7 @@ class Application extends Model
     protected function smsSender(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->creditOfficer ? 'LMG AF' : $this->group?->sms_from_name ?? 'Nodifi'
+            get: fn () => ($this->creditOfficer ? 'LMG AF' : $this->group?->sms_from_name) ?? 'Nodifi'
         );
     }
 

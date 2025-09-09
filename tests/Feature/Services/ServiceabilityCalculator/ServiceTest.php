@@ -7,11 +7,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\TenantedTestCase;
+use Tests\KnowledgeTestCase;
 
 #[Group('Services')]
 #[Group('Serviceability')]
-class ServiceTest extends TenantedTestCase
+#[Group('Knowledge')]
+class ServiceTest extends KnowledgeTestCase
 {
     use AuthenticatesApiUsers;
 

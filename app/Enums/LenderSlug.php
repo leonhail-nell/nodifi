@@ -254,7 +254,7 @@ enum LenderSlug: string
 
     public static function fromApplication(Application $application): ?self
     {
-        return self::tryFrom($application->loan?->actualLender?->slug ?? '');
+        return self::tryFrom($application->loan->actualLender->slug ?? '');
     }
 
     public function toApplicationLender(): Lender

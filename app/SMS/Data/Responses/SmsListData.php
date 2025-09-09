@@ -25,7 +25,7 @@ class SmsListData extends Data
     ) {}
 
     /**
-     * @param \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Models\Application\SmsMessage>
+     * @param  \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\SMS\Data\Responses\SmsData>  $smsCollection
      */
     public static function fromPaginatedSmsData(Application $application, PaginatedDataCollection $smsCollection): self
     {

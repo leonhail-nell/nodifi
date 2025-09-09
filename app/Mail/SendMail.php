@@ -40,12 +40,7 @@ class SendMail extends Mailable
             ];
         }
 
-        $tenant = in_array($tenant = getCurrentTenantSubDomain(), [
-            'fast',
-            'plan',
-            'choice',
-            'byob',
-        ]) ? 'nodifi' : $tenant;
+        $tenant = isAfx() ? 'afx' : 'nodifi';
 
         return [
             config("mail.from.{$tenant}.address"),

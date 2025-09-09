@@ -24,7 +24,7 @@ final class AuthenticateRequest extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
-    public function defaultAuth(): ?Authenticator
+    public function defaultAuth(): Authenticator
     {
         return new BasicAuthenticator(
             config('services.macquarie.api-key'),

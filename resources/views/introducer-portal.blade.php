@@ -30,7 +30,7 @@
 
     @viteReactRefresh
 
-    @tenantVite('src/main.tsx', 'introducer-portal')
+    @vite('src/main.tsx', 'introducer-portal')
 </head>
 
 <body>

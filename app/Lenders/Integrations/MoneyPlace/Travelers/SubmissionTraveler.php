@@ -59,7 +59,7 @@ final class SubmissionTraveler
         $this->lastRequest = $request;
         $this->lastResponse = $request->send();
 
-        return $this->lastResponse->dto();
+        return $this->lastResponse?->dto();
     }
 
     public function setMoneyPlaceApplicationId(string $id): void

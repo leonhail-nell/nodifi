@@ -7,7 +7,6 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\SplitCalculator;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Str;
 
 /**
  * @mixin \App\Models\Application\Application
@@ -46,7 +45,7 @@ class Application extends JsonResource
             'referrer-commission' => (is_null($this->loan) || ($splitCalculator = SplitCalculator::fromLoan($this->loan)->toMoney())->isZero())
                 ? null
                 : $splitCalculator->toFloat(),
-            'referral-id' => sprintf('%s-%s', Str::of(tenant()->name)->replace(' ', '')->lower(), $this->id),
+            'referral-id' => "nodifi-{$this->id}",
             'referral-agent' => $this->creditOfficer?->name,
             'origination-fee' => $this->loan->actual_broker_fee,
             'lender-fees' => $this->loan->actual_bank_fees + $this->loan->actual_ppsr_fee + $this->loan->actual_risk_fee,

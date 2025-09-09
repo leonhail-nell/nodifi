@@ -101,7 +101,6 @@ enum FinancedGoodType: string implements HasLabel, Nodifiable
             self::PlantEquipmentAndIndustrial => 'Plant, Equipment and Industrial',
             self::ToolsOfTrade => 'Tools of Trade',
             self::Other => 'Other',
-            default => $this->value
         };
     }
 }

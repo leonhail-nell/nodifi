@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use Fidry\CpuCoreCounter\CpuCoreCounter;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -13,6 +14,17 @@ final class ResetParallel extends Command
 
     protected $description = 'Resets test databases when performing parallel testing';
 
+    private $connections = [
+        'nodifi',
+        'quotes',
+        'knowledge',
+    ];
+
+    public function __construct(private CpuCoreCounter $cpuCoreCounter)
+    {
+        parent::__construct();
+    }
+
     public function handle(): int
     {
         if (! app()->runningUnitTests()) {
@@ -21,57 +33,39 @@ final class ResetParallel extends Command
             return Command::FAILURE;
         }
 
-        $this->dropCentralTestDatabases();
-        $this->dropTenantTestDatabases();
-        $this->dropQuotesTestDatabases();
-        $this->recreateCentralTestDatabase();
+        $this->dropTokenisedDatabases();
+        $this->createTokenisedDatabases();
 
         return Command::SUCCESS;
     }
 
-    private function dropCentralTestDatabases(): void
+    private function createTokenisedDatabases(): void
     {
-        $databases = DB::select("SHOW DATABASES LIKE 'test_central_test_%'");
+        $cores = $this->cpuCoreCounter->getAvailableForParallelisation()->availableCpus;
 
-        foreach ($databases as $database) {
-            $name = $database->{'Database (test_central_test_%)'};
+        foreach ($this->connections as $connection) {
+            $this->info("Creating tokenised databases for {$connection}...");
 
-            $this->info("Removing {$name}...");
-
-            DB::statement("DROP DATABASE IF EXISTS `{$name}`");
+            for ($i = 1; $i <= $cores; $i++) {
+                DB::statement("CREATE DATABASE test_{$connection}_test_{$i}");
+            }
         }
     }
 
-    private function dropQuotesTestDatabases(): void
+    private function dropTokenisedDatabases(): void
     {
-        $databases = DB::select("SHOW DATABASES LIKE 'test_quotes_test_%'");
+        foreach ($this->connections as $connection) {
+            $this->info("Removing tokenised databases for {$connection}...");
 
-        foreach ($databases as $database) {
-            $name = $database->{'Database (test_quotes_test_%)'};
+            $databases = DB::select("SHOW DATABASES LIKE 'test_{$connection}_test_%'");
 
-            $this->info("Removing {$name}...");
+            foreach ($databases as $database) {
+                $name = $database->{"Database (test_{$connection}_test_%)"};
 
-            DB::statement("DROP DATABASE IF EXISTS `{$name}`");
+                $this->info("  Removing {$name}...");
+
+                DB::statement("DROP DATABASE IF EXISTS `{$name}`");
+            }
         }
-    }
-
-    private function dropTenantTestDatabases(): void
-    {
-        $databases = DB::select("SHOW DATABASES LIKE 'test_tenant_%'");
-
-        foreach ($databases as $database) {
-            $name = $database->{'Database (test_tenant_%)'};
-
-            $this->info("Removing {$name}...");
-
-            DB::statement("DROP DATABASE IF EXISTS `{$name}`");
-        }
-    }
-
-    private function recreateCentralTestDatabase()
-    {
-        $this->info('Creating test_central...');
-
-        DB::statement('CREATE DATABASE IF NOT EXISTS `test_central`');
     }
 }

@@ -1,8 +1,6 @@
 <?php
 
 return [
-    'central' => [],
-
     'tenants' => [
         // Application models
         'permissions' => [

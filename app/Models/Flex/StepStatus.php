@@ -19,6 +19,7 @@ class StepStatus extends Model
      */
     protected $table = 'flx1_step_statuses';
 
+    /** @var list<string> */
     protected $fillable = [
         'value',
     ];
@@ -62,11 +63,17 @@ class StepStatus extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\FlowStatus, $this>
+     */
     public function flowStatus(): BelongsTo
     {
         return $this->belongsTo(FlowStatus::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     */
     public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);

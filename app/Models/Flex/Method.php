@@ -20,9 +20,11 @@ class Method extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = ['arguments'];
+    protected $fillable = [
+        'arguments',
+    ];
 
     /**
      * @var array<string, string>
@@ -60,6 +62,9 @@ class Method extends Model
         return $this->morphTo();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\MethodType, $this>
+     */
     public function methodType(): BelongsTo
     {
         return $this->belongsTo(MethodType::class);

@@ -27,7 +27,7 @@
 
     @viteReactRefresh
 
-    @tenantVite('src/main.tsx', 'nodifi-portal')
+    @vite('src/main.tsx', 'nodifi-portal')
 </head>
 
 <body>

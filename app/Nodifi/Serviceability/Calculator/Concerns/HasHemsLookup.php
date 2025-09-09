@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Serviceability\Calculator\Concerns;
 
-use App\Models\Central\HemServiceability;
+use App\Models\Knowledge\HemServiceability;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\App;
 
@@ -23,7 +23,7 @@ trait HasHemsLookup
         return App::make($hemServiceability->getHemsScale(), [
             'combinedNetIncome' => $this->input->totalNetMonthlyIncome(),
             'state' => $this->input->state,
-            'criteria' => $hemServiceability->hemLenderScaleCriteria->criteria,
+            'criteria' => $hemServiceability->hemLenderScaleCriteria?->criteria,
         ])->applicable();
     }
 
@@ -43,7 +43,7 @@ trait HasHemsLookup
                 ['dependants', '<=', $this->input->dependantCount],
             ]))
             ->get()
-            ->sortByDesc(fn (HemServiceability $hemServiceability) => $hemServiceability->hemLenderFamilySituation->hemFamilySituation->dependants)
+            ->sortByDesc(fn (HemServiceability $hemServiceability) => $hemServiceability->hemLenderFamilySituation?->hemFamilySituation?->dependants)
             ->first(fn (HemServiceability $hemServiceability) => $this->appliesToInput($hemServiceability));
     }
 

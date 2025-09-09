@@ -64,7 +64,7 @@ enum Product: string
         };
     }
 
-    public function price(): ?Money
+    public function price(): Money
     {
         return match ($this) {
             self::ScoreSeeker => Money::make(2.37),

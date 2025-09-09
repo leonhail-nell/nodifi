@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enums\Platform;
 use App\Models\Application\PlatformDomain;
 use App\User;
-use Database\Seeders\PlatformsSeeder;
 use Database\Seeders\Tenant\GroupSeeder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Context;
@@ -19,7 +18,6 @@ uses(TenantedTestCase::class)->group('Platform');
 
 beforeEach(function () {
     $this->seed(GroupSeeder::class);
-    $this->seed(PlatformsSeeder::class);
 });
 
 describe('Platform authentication', function () {

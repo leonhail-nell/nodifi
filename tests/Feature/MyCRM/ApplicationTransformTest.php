@@ -65,7 +65,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertNull($data['repayment-frequency']);
         $this->assertNull($data['loan-term']);
         $this->assertNull($data['referrer-commission']);
-        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), $response['data']['referral-id']);
+        $this->assertEquals(sprintf('nodifi-%s', $loan->application->id), $response['data']['referral-id']);
         $this->assertEquals($user->name, $response['data']['referral-agent']);
         $this->assertEquals($application->updated_at->toDateString(), $response['data']['updated-at']);
     }
@@ -143,7 +143,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Monthly', $response['data']['repayment-frequency']);
         $this->assertEquals(60, $response['data']['loan-term']);
         $this->assertEquals(39000, $response['data']['referrer-commission']);
-        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), $response['data']['referral-id']);
+        $this->assertEquals(sprintf('nodifi-%s', $loan->application->id), $response['data']['referral-id']);
         $this->assertEquals($user->name, $response['data']['referral-agent']);
         $this->assertEquals($loan->actual_broker_commission_inc_gst, $response['data']['brokerage']);
         $this->assertEquals($loan->actual_broker_fee, $response['data']['origination-fee']);

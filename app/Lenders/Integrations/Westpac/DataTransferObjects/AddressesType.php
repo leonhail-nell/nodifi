@@ -15,7 +15,7 @@ final class AddressesType extends DataTransferObject
     /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\AddressType[]|null */
     public ?array $address;
 
-    public static function fromBusiness(Business $business): ?self
+    public static function fromBusiness(Business $business): self
     {
         return new self([
             'address' => $business->addresses->map(fn (Address $address) => AddressType::fromAddress(
@@ -26,7 +26,7 @@ final class AddressesType extends DataTransferObject
         ]);
     }
 
-    public static function fromPerson(Person $person): ?self
+    public static function fromPerson(Person $person): self
     {
         return new self([
             'address' => $person->occupancies->map(

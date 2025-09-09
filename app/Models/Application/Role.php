@@ -25,6 +25,7 @@ class Role extends Model
     // base `route`
     public $baseRoute = 'approles';
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
     ];

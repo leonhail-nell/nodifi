@@ -245,7 +245,7 @@ it('should be able to show active theme', function () {
     $user = $this->resolveActor('user');
 
     /** @var \App\Models\Application\Group */
-    $group = Group::factory()->create(['slug' => 'nodifi']);
+    $group = Group::factory()->create(['slug' => 'app']);
 
     /** @var \App\Models\Application\Theme */
     $theme = Theme::factory()->create();

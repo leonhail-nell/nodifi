@@ -101,7 +101,7 @@ abstract class BaseApi
 
     protected function failed(string $reason, array $context = []): void
     {
-        $externalData = $this->lenderSubmission?->external_data ?? array_merge([
+        $externalData = $this->lenderSubmission->external_data ?? array_merge([
             'reason' => $reason,
         ], $context);
 

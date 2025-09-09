@@ -99,7 +99,7 @@ class ServiceabilityInput extends DataTransferObject
     {
         return (float) max(
             static::MAXIMUM_NBS_PROPORTIONATE_SPLIT,
-            bcsub(1, $this->nonBorrowingSpouseIncomeSplit(), 2)
+            bcsub('1', (string) $this->nonBorrowingSpouseIncomeSplit(), 2)
         );
     }
 

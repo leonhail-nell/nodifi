@@ -19,14 +19,15 @@ class Platform extends Model
     use HasFactory;
     use HasSnowflakes;
 
-    protected $connection = 'app';
-
     protected $guarded = [];
 
     protected $casts = [
         'id' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PlatformDomain, $this>
+     */
     public function domains(): HasMany
     {
         return $this->hasMany(PlatformDomain::class);

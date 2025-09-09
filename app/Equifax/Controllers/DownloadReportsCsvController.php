@@ -52,7 +52,7 @@ class DownloadReportsCsvController
                     $report->status->value,
                     Date::parse($report->created_at)->format('m/d/Y \\a\\t h:i a'),
                     $report->status === Status::Complete ? Money::make($report->price)->toDecimal() : '',
-                    ($report->user?->name ?? '').' - '.($report->user?->email ?? ''),
+                    ($report->user->name ?? '').' - '.($report->user->email ?? ''),
                 ]);
             }
 

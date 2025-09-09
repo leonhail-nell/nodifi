@@ -7,8 +7,10 @@ use App\Box\DataTransferObjects\File;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Jobs\UploadDocumentCollectionFileToBox;
+use App\Models\Application\Application;
 use App\Models\Application\Box;
 use App\Models\Application\DocumentCollectionFile;
+use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Person;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Date;
@@ -37,6 +39,8 @@ beforeEach(function () {
 });
 
 it('saves a reference to the file in box on the model', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
         MockResponse::fixture('create_box_folder_client'),
@@ -45,14 +49,9 @@ it('saves a reference to the file in box on the model', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson()
         ->create();
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -69,7 +68,7 @@ it('saves a reference to the file in box on the model', function () {
 });
 
 it('handles when there is no stored file attached to the model', function () {
-    Saloon::fake([]);
+    Queue::fake(CreateFoldersForApplication::class);
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
@@ -89,16 +88,12 @@ it('handles when there is no stored file attached to the model', function () {
 );
 
 it('handles when there is no subject attached to the model', function () {
-    Saloon::fake([]);
+    Queue::fake(CreateFoldersForApplication::class);
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
-    $file = DocumentCollectionFile::factory()->create();
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
+    $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
+        ->create();
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -143,6 +138,8 @@ it('creates folders for application if they do not exist', function () {
 });
 
 it('fails if a folder was unable to be created', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
         MockResponse::fixture('box-response-error'),
@@ -150,14 +147,9 @@ it('fails if a folder was unable to be created', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson()
         ->create();
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -171,6 +163,8 @@ it('fails if a folder was unable to be created', function () {
 );
 
 it('fails when the file is not uploaded', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
         MockResponse::fixture('create_box_folder_client'),
@@ -179,14 +173,9 @@ it('fails when the file is not uploaded', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson()
         ->create();
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -200,6 +189,8 @@ it('fails when the file is not uploaded', function () {
 );
 
 it('names the files that are uploaded to box', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+    
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -209,6 +200,7 @@ it('names the files that are uploaded to box', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
             'first_name' => 'Haydn',
             'middle_name' => 'James',
@@ -217,12 +209,6 @@ it('names the files that are uploaded to box', function () {
         ->create([
             'type' => DocumentType::Centrelink,
         ]);
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -246,6 +232,8 @@ it('names the files that are uploaded to box', function () {
 });
 
 it('names files with no extension', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+    
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -255,6 +243,7 @@ it('names files with no extension', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
             'first_name' => 'Haydn',
             'middle_name' => 'James',
@@ -263,12 +252,6 @@ it('names files with no extension', function () {
         ->create([
             'type' => DocumentType::Centrelink,
         ]);
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test', 2048),
@@ -292,6 +275,8 @@ it('names files with no extension', function () {
 });
 
 it('names files with multiple extensions', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+    
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -301,6 +286,7 @@ it('names files with multiple extensions', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
             'first_name' => 'Haydn',
             'middle_name' => 'James',
@@ -309,12 +295,6 @@ it('names files with multiple extensions', function () {
         ->create([
             'type' => DocumentType::Centrelink,
         ]);
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.blade.php', 2048),
@@ -338,6 +318,8 @@ it('names files with multiple extensions', function () {
 });
 
 it('names files with subjects with no name', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+    
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -347,6 +329,7 @@ it('names files with subjects with no name', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
             'id' => '1234',
             'first_name' => null,
@@ -356,12 +339,6 @@ it('names files with subjects with no name', function () {
         ->create([
             'type' => DocumentType::Centrelink,
         ]);
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -385,6 +362,8 @@ it('names files with subjects with no name', function () {
 });
 
 it('names files with subjects with long names', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+    
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -394,6 +373,7 @@ it('names files with subjects with long names', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
             // The max length of these database fields is 40 characters.
             'first_name' => 'this name is exactly forty characters...',
@@ -403,12 +383,6 @@ it('names files with subjects with long names', function () {
         ->create([
             'type' => DocumentType::Centrelink,
         ]);
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),
@@ -433,6 +407,8 @@ it('names files with subjects with long names', function () {
 });
 
 it('names files with subjects with problematic names', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+    
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -442,6 +418,7 @@ it('names files with subjects with problematic names', function () {
 
     /** @var \App\Models\Application\DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
             // Box item names cannot have the characters '\/<>:`'.
             'first_name' => "Ha\/ydn",
@@ -451,12 +428,6 @@ it('names files with subjects with problematic names', function () {
         ->create([
             'type' => DocumentType::Centrelink,
         ]);
-
-    $file
-        ->documentCollectionRequest
-        ->application
-        ->box()
-        ->save(Box::factory()->create());
 
     $file->storeFile(
         file: UploadedFile::fake()->create('test.pdf', 2048),

@@ -16,6 +16,7 @@ class AssisterSubmission extends Model
 
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'active',
         'external_reference',
@@ -55,11 +56,17 @@ class AssisterSubmission extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Assister, $this>
+     */
     public function assister(): BelongsTo
     {
         return $this->belongsTo(Assister::class);

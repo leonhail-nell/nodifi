@@ -110,6 +110,7 @@ class PatchModel extends Model
 {
     use PatchesJsonAttribute;
 
+    /** @var list<string> */
     protected $fillable = [
         'patched_field',
     ];

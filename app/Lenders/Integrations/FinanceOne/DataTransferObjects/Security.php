@@ -35,7 +35,7 @@ final class Security extends DataTransferObject
     /** @var \App\Lenders\Integrations\FinanceOne\DataTransferObjects\Security\OtherGoods[] */
     public array $otherGoods;
 
-    public static function fromPurchase(Purchase $purchase): ?self
+    public static function fromPurchase(Purchase $purchase): self
     {
         return new self([
             'preApproval' => filter_var($purchase->vehicle_known, FILTER_VALIDATE_BOOLEAN),

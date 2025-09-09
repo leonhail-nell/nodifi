@@ -24,7 +24,7 @@ final readonly class CheckLenderSubmission
         $loan = $application->loan;
 
         try {
-            match (LenderSlug::tryFrom($loan?->actualLender?->slug ?? '')) {
+            match (LenderSlug::tryFrom($loan?->actualLender->slug ?? '')) {
                 LenderSlug::Pepper => (new PepperPrepareSubmission())($application),
                 LenderSlug::FinanceOne => (new FinanceOnePrepareSubmission())($application),
                 LenderSlug::Money3 => (new Money3PrepareSubmission())($application),

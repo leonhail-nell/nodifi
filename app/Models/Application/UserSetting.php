@@ -34,6 +34,7 @@ class UserSetting extends Model
         'api_rate_limit',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'settingable_id',
         'settingable_type',
@@ -72,7 +73,7 @@ class UserSetting extends Model
     /**
      * The model's default values for attributes.
      *
-     * @var array
+     * @var array<string, mixed>
      */
     protected $attributes = [
         'bid' => 0,
@@ -152,6 +153,9 @@ class UserSetting extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\User, $this>
+     */
     public function owner(): MorphTo
     {
         return $this->morphTo('settingable');

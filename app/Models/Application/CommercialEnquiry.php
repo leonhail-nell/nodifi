@@ -25,6 +25,7 @@ class CommercialEnquiry extends Model
 
     protected $touches = ['application'];
 
+    /** @var list<string> */
     protected $fillable = [
         'initial_requirements',
         'customer_background',
@@ -60,16 +61,25 @@ class CommercialEnquiry extends Model
         'updated_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     */
     public function primaryBank(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Lender, $this>
+     */
     public function alternativeLenders(): BelongsToMany
     {
         return $this->belongsToMany(Lender::class);

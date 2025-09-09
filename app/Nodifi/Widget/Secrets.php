@@ -8,25 +8,20 @@ use App\Actions\MapIdToSnowflake;
 use App\Data\Groups\GroupWidgetData;
 use App\Models\Application\Group;
 use App\Nodifi\Concerns\Makeable;
-use App\Tenant;
 use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use RuntimeException;
 
 final class Secrets
 {
     use Makeable;
-
-    private ?Tenant $tenant = null;
 
     private ?Group $group = null;
 
     private ?User $user = null;
 
     public function __construct(
-        private string $tenantId,
         private int $groupId,
         private int $userId,
     ) {}
@@ -35,12 +30,11 @@ final class Secrets
     {
         $parts = Str::of(Crypt::decryptString($encrypted))->explode('.');
 
-        abort_unless($parts->count() === 3, Response::HTTP_BAD_REQUEST, 'Invalid widget secret.');
+        abort_unless($parts->count() === 2, Response::HTTP_BAD_REQUEST, 'Invalid widget secret.');
 
         return new self(
-            $parts->get(0),
-            (int) ($parts->get(1)),
-            (int) ($parts->get(2))
+            (int) ($parts->get(0)),
+            (int) ($parts->get(1))
         );
     }
 
@@ -48,27 +42,14 @@ final class Secrets
     {
         return Crypt::encryptString(
             implode('.', [
-                $this->tenantId,
                 $this->groupId,
                 $this->userId,
             ])
         );
     }
 
-    public function tenant(): Tenant
-    {
-        return $this->tenant ?: tap(
-            Tenant::findOrFail($this->tenantId),
-            fn ($tenant) => $this->tenant = $tenant
-        );
-    }
-
     public function user(): User
     {
-        throw_unless(tenant(), new RuntimeException(
-            'User in widget secrets is accessed before tenant initialization.'
-        ));
-
         $this->ensureIdsAreSnowflakes();
 
         return $this->user?->load('userSetting') ?: tap(
@@ -79,10 +60,6 @@ final class Secrets
 
     public function group(): Group
     {
-        throw_unless(tenant(), new RuntimeException(
-            'Group in widget secrets is accessed before tenant initialization.'
-        ));
-
         $this->ensureIdsAreSnowflakes();
 
         return $this->group ?: tap(

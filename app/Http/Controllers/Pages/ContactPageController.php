@@ -18,10 +18,7 @@ class ContactPageController
                 ->groupBy('team')->map(
                     fn ($c) => ContactData::collection($c)
                 ),
-            'referralHubPhoneNumber' => match (tenant()->name) {
-                'Loan Market' => '1300 443 410',
-                default => '1300 769 416'
-            },
+            'referralHubPhoneNumber' => '1300 769 416',
             'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
         ]);
     }

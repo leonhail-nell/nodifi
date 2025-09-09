@@ -31,7 +31,7 @@ class AssociatePersonApplicantIncome extends LixiAction
                 $contactPerson = $this->contactPerson($employer);
                 $contactPhone = $this->contactPhone($employer);
 
-                $this->associateIncome(array_merge(Arr::except($income, ['employer_id']), [
+                $this->associateIncome(array_merge(Arr::except($income ?: [], ['employer_id']), [
                     'abn' => $employer->ABN ?? null,
                     'address_id' => $this->identifyAddress($contactPerson?->contact?->x_Address),
                     'business_name' => ($isPAYG === false) ? ($employer?->businessName ?: $employer?->companyName) : null,

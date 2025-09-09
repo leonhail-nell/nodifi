@@ -12,8 +12,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self secondary()
  * @method static self previous()
  * @method static bool isCurrent(int|string $value = null)
- * @method static bool isSecondary(int|string $value = nullj)
- * @method static bool isPrevious(int|string $value = nullj)
+ * @method static bool isSecondary(int|string $value = null)
+ * @method static bool isPrevious(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]

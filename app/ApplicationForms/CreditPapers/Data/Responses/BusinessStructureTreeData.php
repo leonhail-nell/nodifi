@@ -23,9 +23,9 @@ class BusinessStructureTreeData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->businessStructureTree?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->businessStructureTree?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->businessStructureTree?->pageBreak ?? true,
+            enabled: $creditPaper->report_data->sections?->businessStructureTree->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->businessStructureTree->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->businessStructureTree->pageBreak ?? true,
             structures: collect($creditPaper->report_data->businessStructureTree?->structures?->toCollection() ?? [])
                 ->map(BusinessStructureTreeNodeData::fromCreditPaperData(...))
                 ->all(),

@@ -28,12 +28,12 @@ class FeasibilityCalculatorData extends Data
         return new self(
             id: $calculator->id,
             name: $calculator->type->value,
-            description: $calculator->input?->description ?? '',
+            description: $calculator->input->description ?? '',
             createdAt: $calculator->created_at,
             enabled: $feasibilityData
                 ?->calculators
                 ->first(fn ($data) => $data->id === $calculator->id)
-                ?->enabled ?? false
+                ->enabled ?? false
         );
     }
 }

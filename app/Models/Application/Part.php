@@ -27,7 +27,7 @@ class Part extends Model implements FamResource
     // default `type`
     public $type = 'parts';
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [
         'priority',
         'metadata->purpose',
@@ -73,11 +73,17 @@ class Part extends Model implements FamResource
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     */
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
@@ -88,11 +94,17 @@ class Part extends Model implements FamResource
         return $this->morphTo(type: 'parent_partable_type', id: 'parent_partable_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\Models\Application\Business|\App\Models\Application\Person|\App\Models\Application\Reference, $this>
+     */
     public function child(): MorphTo
     {
         return $this->morphTo(type: 'child_partable_type', id: 'child_partable_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     */
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');

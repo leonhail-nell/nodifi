@@ -54,8 +54,8 @@ class AssociateLiabilities extends LixiAction
                     || $this->getPackage()->resource($party) instanceof RelatedPerson;
             });
 
-        $this->associatePeople($people, $liability, $expense);
-        $this->associateBusinesses($businesses, $liability, $expense);
+        $this->associatePeople($people ?? collect(), $liability, $expense);
+        $this->associateBusinesses($businesses ?? collect(), $liability, $expense);
     }
 
     private function associatePeople(Collection $people, Liability $liability, Expense $expense): void

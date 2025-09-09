@@ -13,6 +13,7 @@ class MappingResult extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'mapping_result_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'output',
     ];
@@ -51,11 +52,17 @@ class MappingResult extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Mapping, $this>
+     */
     public function mapping(): BelongsTo
     {
         return $this->belongsTo(Mapping::class);

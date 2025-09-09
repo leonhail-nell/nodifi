@@ -289,7 +289,7 @@ class EquifaxService extends Service
     private function prepareXmlPayload()
     {
         $xml = Array2XML::createXML('soapenv:Envelope', $this->xmlPayload())->saveXML();
-        $payload = trim(str_replace('<?xml version="1.0"?>', '', $xml));
+        $payload = trim(str_replace('<?xml version="1.0"?>', '', (string) $xml));
 
         return $payload;
     }

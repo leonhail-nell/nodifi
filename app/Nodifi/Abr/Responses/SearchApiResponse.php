@@ -13,7 +13,7 @@ abstract class SearchApiResponse extends Data
     protected static function extractResults(Response $response, string $key): array
     {
         $results = XmlToArray::convert(
-            preg_replace("/>[\\s\r\n]*</", '><', $response->xml()->response->asXML())
+            preg_replace("/>[\\s\r\n]*</", '><', $response->xml()->response->asXML() ?: '')
         );
 
         return $results['response'][$key] ?? [];

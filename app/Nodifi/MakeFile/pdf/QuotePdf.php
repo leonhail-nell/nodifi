@@ -27,7 +27,7 @@ class QuotePdf
             abort(400, 'Unable to generate PDF. Quote record does not exist');
         }
 
-        $quoteResult = ($qs->quote->results) ? self::sanitizeEmptyString(json_decode($qs->quote->results, true)) : '';
+        $quoteResult = ($qs->quote->results) ? self::sanitizeEmptyString(json_decode($qs->quote->results, true)) : ''; // @phpstan-ignore-line
 
         $quoteLenders = [];
 

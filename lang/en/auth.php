@@ -18,4 +18,5 @@ return [
     'mycrm_login_required' => 'You must log in using MyCRM.',
     'nodificrm_login_required' => 'You must log in using NodifiCRM.',
     'afx_login_required' => 'You must log in using AFX.',
+    'afx_token_no_user' => 'Authentication token is invalid.',
 ];

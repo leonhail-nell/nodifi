@@ -9,6 +9,7 @@ use App\MyCRM\Requests\Engagements\CreateEngagementWithPersonRequest;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
@@ -145,6 +146,8 @@ describe('Create engagement for application', function () {
 
     it('does not create an engagement if the broker is using a lender not on panel', function () {
         Saloon::fake([]);
+        Queue::fake();
+
         $application = Models\Application::factory()->owned(
             User::factory()->create([
                 'mycrm_id' => '123456',

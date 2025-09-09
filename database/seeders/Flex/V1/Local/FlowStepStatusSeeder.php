@@ -8,13 +8,17 @@ use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class FlowStepStatusSeeder extends Seeder
 {
     public function run(): void
     {
-        $application = Application::create();
-        $application->group()->associate(Group::factory()->create())->saveQuietly();
+        $application = Application::forceCreateQuietly([
+            'id' => snowflake()->make()->id(),
+            'guid' => Str::orderedUuid()->toString(),
+            'group_id' => Group::factory()->create()->id,
+        ]);
 
         $flow = Flow::firstWhere('slug', 'phpunit-test-1');
 

@@ -8,16 +8,9 @@ use App\Enums;
 use App\Models\Application\Group;
 use App\Models\Application\Platform;
 use App\User;
-use Database\Seeders\PlatformsSeeder;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('Platform');
-
-beforeEach(function () {
-    $this->artisan('db:seed', [
-        '--class' => PlatformsSeeder::class,
-    ]);
-});
 
 describe(class_basename(ResolveNotificationThemeAction::class), function () {
     it('requires platform context', function () {

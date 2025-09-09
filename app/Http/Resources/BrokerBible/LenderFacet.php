@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Resources\BrokerBible;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Central\LenderFacet
+ * @mixin \App\Models\Knowledge\LenderFacet
  */
 class LenderFacet extends JsonResource
 {
@@ -20,7 +22,7 @@ class LenderFacet extends JsonResource
     public function label(): ?string
     {
         if ($this->type === 'asset-types') {
-            return collect(explode("\n", $this->label))
+            return collect(explode("\n", $this->label ?: ''))
                 ->map(fn ($value) => trim($value))
                 ->unique(fn ($label) => strtolower($label))
                 ->sort()

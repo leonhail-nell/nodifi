@@ -28,6 +28,7 @@ class LenderQuoteAlgorithm extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_quote_algorithm_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'slug',
     ];
@@ -72,11 +73,17 @@ class LenderQuoteAlgorithm extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ConnectorType, $this>
+     */
     public function lenderSubmissionConnectorType(): BelongsTo
     {
         return $this->belongsTo(ConnectorType::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     */
     public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);

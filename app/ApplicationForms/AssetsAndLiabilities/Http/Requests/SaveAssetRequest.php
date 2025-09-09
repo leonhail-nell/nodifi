@@ -51,10 +51,16 @@ class SaveAssetRequest extends FormRequest
         SaveAsset $saveAsset,
         SaveAssetWithLiability $saveAssetWithLiability,
     ): Asset {
+        /** @var \App\Models\Application\Application */
+        $application = $this->route('application');
+
+        /** @var \App\Models\Application\Asset */
+        $asset = $this->route('asset');
+
         if ($this->filled('liability')) {
             return $saveAssetWithLiability(
-                application: $this->route('application'),
-                asset: $this->route('asset'),
+                application: $application,
+                asset: $asset,
                 liability: Liability::firstWhere('id', $this->input('liability.id')),
                 parties: $this->parties($this->input('assignedToKind'), $this->input('assignedTo')),
                 assetData: UpdateAssetData::fromSaveAssetRequest($this),
@@ -64,8 +70,8 @@ class SaveAssetRequest extends FormRequest
         }
 
         $financialObject = FinancialObject::from($asset = $saveAsset(
-            application: $this->route('application'),
-            asset: $this->route('asset'),
+            application: $application,
+            asset: $asset,
             parties: $this->parties($this->input('assignedToKind'), $this->input('assignedTo')),
             assetData: UpdateAssetData::fromSaveAssetRequest($this),
         ));

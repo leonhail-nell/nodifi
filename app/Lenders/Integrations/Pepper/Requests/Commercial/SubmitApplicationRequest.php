@@ -35,7 +35,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
         return SubmitApplicationResponse::fromResponse($response);
     }
 
-    public function getAuthenticator(): ?Authenticator
+    public function getAuthenticator(): Authenticator
     {
         return new BasicAuthenticator(
             config('services.pepper.client-id'),

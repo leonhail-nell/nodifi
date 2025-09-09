@@ -214,7 +214,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self GAndCMutualBankLimited()
  * @method static self GEAutomotive()
  * @method static self GECapitalFinance()
- * @method static self GECapitalFinance(GoMastercard)()
+ * @method static self GECapitalFinanceGoMastercard()
  * @method static self GECreditLine()
  * @method static self GEMoneyAustPtyLtd()
  * @method static self GEMortgages()
@@ -369,7 +369,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self plum()
  * @method static self policeBankLtd()
  * @method static self policeCreditUnion()
- * @method static self policeCreditUnion(NSW)()
+ * @method static self policeCreditUnionNSW()
  * @method static self policeAndNurses()
  * @method static self powerstateCreditUnion()
  * @method static self primaryIndustryBankOfAustralia()
@@ -692,7 +692,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isGAndCMutualBankLimited(int|string $value = null)
  * @method static bool isGEAutomotive(int|string $value = null)
  * @method static bool isGECapitalFinance(int|string $value = null)
- * @method static bool isGECapitalFinance(GoMastercard)(int|string $value = null)
+ * @method static bool isGECapitalFinanceGoMastercard(int|string $value = null)
  * @method static bool isGECreditLine(int|string $value = null)
  * @method static bool isGEMoneyAustPtyLtd(int|string $value = null)
  * @method static bool isGEMortgages(int|string $value = null)
@@ -847,7 +847,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isPlum(int|string $value = null)
  * @method static bool isPoliceBankLtd(int|string $value = null)
  * @method static bool isPoliceCreditUnion(int|string $value = null)
- * @method static bool isPoliceCreditUnion(NSW)(int|string $value = null)
+ * @method static bool isPoliceCreditUnionNSW(int|string $value = null)
  * @method static bool isPoliceAndNurses(int|string $value = null)
  * @method static bool isPowerstateCreditUnion(int|string $value = null)
  * @method static bool isPrimaryIndustryBankOfAustralia(int|string $value = null)
@@ -1149,7 +1149,7 @@ class FinancialInstitution extends Enum
             'GandCMutualBankLimited' => 'G and C Mutual Bank Limited',
             'GEAutomotive' => 'GE Automotive',
             'GECapitalFinance' => 'GE Capital Finance',
-            'GECapitalFinance(GoMastercard)' => 'GE Capital Finance (Go Mastercard)',
+            'GECapitalFinanceGoMastercard' => 'GE Capital Finance (Go Mastercard)',
             'GECreditLine' => 'GE Credit Line',
             'GEMoneyAustPtyLtd' => 'GE Money Aust Pty Ltd',
             'GEMortgages' => 'GE Mortgages',
@@ -1285,7 +1285,7 @@ class FinancialInstitution extends Enum
             'plum' => 'Plum',
             'policeBankLtd' => 'Police Bank Ltd',
             'policeCreditUnion' => 'Police Credit Union',
-            'policeCreditUnion(NSW)' => 'Police Credit Union (NSW)',
+            'policeCreditUnionNSW' => 'Police Credit Union (NSW)',
             'policeAndNurses' => 'Police and Nurses',
             'powerstateCreditUnion' => 'Powerstate Credit Union',
             'primaryIndustryBankOfAustralia' => 'Primary Industry Bank of Australia',

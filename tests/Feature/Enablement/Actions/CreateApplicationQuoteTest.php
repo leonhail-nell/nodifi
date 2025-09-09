@@ -44,12 +44,14 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Lottery;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
+use Tests\Concerns\HasQuotes;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
+    HasQuotes::class,
 )->group('Calculators', 'AmortisationCalculator');
 
 beforeEach(function () {

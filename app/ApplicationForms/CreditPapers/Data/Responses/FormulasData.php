@@ -19,8 +19,8 @@ class FormulasData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->formulas?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->formulas?->expanded ?? true,
+            enabled: $creditPaper->report_data->sections?->formulas->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->formulas->expanded ?? true,
         );
     }
 }

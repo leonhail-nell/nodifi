@@ -51,6 +51,8 @@ class ExecuteReferralHubAgreement
         if (($firstTimeAgreement = is_null($referralHubAgreement)) || $referralHubAgreement->isTerminated()) {
             $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
+            throw_if(is_null($terms), 'Terms cannot be found for referral hub agreement.');
+
             /** @var ReferralHubAgreement $referralHubAgreement */
             $referralHubAgreement = $referralHub->agreements()->create([
                 'group_id' => $user->defaultGroup->id,

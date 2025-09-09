@@ -23,7 +23,6 @@ enum FuelType: string implements HasLabel
             self::Petrol => 'Petrol',
             self::Diesel => 'Diesel',
             self::LPG => 'LPG',
-            default => $this->value
         };
     }
 }

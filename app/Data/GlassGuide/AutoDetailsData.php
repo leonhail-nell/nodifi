@@ -34,7 +34,7 @@ class AutoDetailsData extends Data
         public int $calculatedKilometers = 0,
     ) {}
 
-    public static function fromXml(SimpleXMLElement $element): static
+    public static function fromXml(SimpleXMLElement $element): self
     {
         return AutoDetailsData::from([
             'nvic' => (string) $element->NVIC_CUR,

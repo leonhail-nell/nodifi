@@ -26,6 +26,7 @@ class Commitment extends Model
         'commitmentable_type',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'committer_user_id',
         'application_id',
@@ -74,32 +75,49 @@ class Commitment extends Model
     }
 
     // Relationships
-
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Term, $this>
+     */
     public function terms(): BelongsToMany
     {
         return $this->belongsToMany(Term::class, 'commitment_term');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     */
     public function committedPeople(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'commitmentable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     */
     public function committedBusinesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'commitmentable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\User, $this>
+     */
     public function committedUsers(): MorphToMany
     {
         return $this->morphedByMany(User::class, 'commitmentable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function committer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'committer_user_id', 'id');

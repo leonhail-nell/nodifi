@@ -3,24 +3,24 @@
 declare(strict_types=1);
 
 use App\Jobs\ParseProductBible;
-use App\Models\Central\Lender;
-use App\Models\Central\LenderFacet;
+use App\Models\Knowledge\Lender;
+use App\Models\Knowledge\LenderFacet;
 use App\Nodifi\BrokerBible\Parser;
 use Google\Client;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Sleep;
 use Mockery\MockInterface;
 use Tests\Concerns\MocksGuzzle;
-use Tests\TestCase;
+use Tests\Concerns\ResolvesTestingActors;
+use Tests\KnowledgeTestCase;
 
 uses(
-    TestCase::class,
+    KnowledgeTestCase::class,
     MocksGuzzle::class,
-    RefreshDatabase::class,
-)->group('Central');
+    ResolvesTestingActors::class,
+)->group('Knowledge');
 
 beforeEach(function () {
     config([
@@ -32,11 +32,6 @@ beforeEach(function () {
             ],
         ],
     ]);
-});
-
-afterEach(function () {
-    Lender::query()->delete();
-    LenderFacet::query()->delete();
 });
 
 it('requires a document id', function () {
@@ -84,7 +79,7 @@ it('requires the sheet id is an integer', function () {
                 [
                     'document_id' => 'the-document-id',
                     'id' => 'hsdf',
-                    'type' => 'invalid',
+                    'type' => Parser::CONSUMER_SECURED,
                 ],
             ],
         ],
@@ -93,7 +88,7 @@ it('requires the sheet id is an integer', function () {
     $this
         ->artisan('sync:product-bible')
         ->assertFailed()
-        ->expectsOutput('The sheets.0.id field must be an integer. (and 1 more error)');
+        ->expectsOutput('The sheets.0.id field must be an integer.');
 });
 
 it('requires the sheet type is valid', function () {
@@ -142,8 +137,8 @@ it('does not clear old lenders when syncing', function () {
         ->artisan('sync:product-bible')
         ->assertExitCode(0);
 
-    // 0 lenders because the mocked response is not a valid CSV
-    $this->assertSame(10, Lender::count());
+    // 0 additional lenders because the mocked response is not a valid CSV
+    $this->assertSame(15, Lender::count());
     $this->assertSame(0, LenderFacet::count());
 
     // The file should be deleted once sync is complete
@@ -165,7 +160,7 @@ it('clears old lenders only when there are new lenders to fetch', function () {
         ->artisan('sync:product-bible')
         ->assertExitCode(0);
 
-    $this->assertSame(10, Lender::count());
+    $this->assertSame(15, Lender::count());
     $this->assertSame(10, LenderFacet::count());
 });
 

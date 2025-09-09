@@ -94,7 +94,7 @@ class User extends Authenticatable implements LodataReadonly
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'active',
@@ -115,7 +115,7 @@ class User extends Authenticatable implements LodataReadonly
     /**
      * The attributes that should be hidden for arrays.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $hidden = [
         'password',
@@ -240,82 +240,130 @@ class User extends Authenticatable implements LodataReadonly
         return $this->where($usernameOrEmail)->where('active', 1)->first();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function creator(): BelongsTo
     {
         return $this->belongsTo(self::class, 'created_by_user_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Application, $this>
+     */
     public function ownedApplications(): HasMany
     {
         return $this->hasMany(Application::class, 'owner_user_id', 'id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Connector, $this>
+     */
     public function ownedConnectors(): HasMany
     {
         return $this->hasMany(Connector::class, 'owner_user_id', 'id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Application, $this>
+     */
     public function applications(): BelongsToMany
     {
         return $this->belongsToMany(Application::class, 'application_user');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     */
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     */
     #[LodataRelationship('Groups')]
     public function groups(): BelongsToMany
     {
         return $this->belongsToMany(Group::class, 'group_user');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphOne<\App\Models\Application\UserSetting, $this>
+     */
     public function userSetting(): MorphOne
     {
         return $this->morphOne(UserSetting::class, 'settingable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\QuoteSetting, $this>
+     */
     public function quoteSettings(): HasMany
     {
         return $this->hasMany(QuoteSetting::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     */
     public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     */
     public function committedCommitments(): MorphToMany
     {
         return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Commitment, $this>
+     */
     public function committerCommitments(): HasMany
     {
         return $this->hasMany(Commitment::class, 'committer_user_id', 'id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\KycLookup, $this>
+     */
     public function kycLookups(): HasMany
     {
         return $this->hasMany(KycLookup::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function defaultGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function introducerGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'default_group_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EquifaxReport, $this>
+     */
     public function equifaxReports(): HasMany
     {
         return $this->hasMany(EquifaxReport::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Calculator, $this>
+     */
     public function calculators(): HasMany
     {
         return $this->hasMany(Calculator::class);
@@ -474,12 +522,12 @@ class User extends Authenticatable implements LodataReadonly
 
     public function canSelectForOwn(): bool
     {
-        return $this->userSetting->can_select_app_owner_own === 1;
+        return $this->userSetting?->can_select_app_owner_own === 1;
     }
 
     public function canSelectForOther(string $otherId): bool
     {
-        return $this->userSetting->can_select_app_owner_others === 1 &&
+        return $this->userSetting?->can_select_app_owner_others === 1 &&
             $this->allAccessible($this)->pluck('id')->contains($otherId);
     }
 

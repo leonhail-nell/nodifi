@@ -4,7 +4,6 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RedirectWithTokenIfAuthenticated;
 use App\Providers\AppServiceProvider;
 use Laravel\Fortify\Features;
-use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 return [
     /*
@@ -92,10 +91,7 @@ return [
     */
 
     'middleware' => [
-        'universal',
         'web',
-        'tenant',
-        PreventAccessFromCentralDomains::class,
         'throttle:tenant',
         RedirectWithTokenIfAuthenticated::class,
         HandleInertiaRequests::class,

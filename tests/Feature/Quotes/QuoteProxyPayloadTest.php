@@ -16,7 +16,11 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\withoutExceptionHandling;
 
-uses(TenantedTestCase::class, HasPayloads::class, MocksGuzzle::class);
+uses(
+    TenantedTestCase::class,
+    HasPayloads::class,
+    MocksGuzzle::class
+)->group('Quotes');
 
 describe('Quote proxy payloads', function () {
     it('the v2 quote endpoint generates the same payload to the proxy as the v1 quote endpoint', function (array $payload, string $expectedQuotePayload) {

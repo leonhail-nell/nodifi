@@ -123,8 +123,8 @@ jobs:
           restore-keys: ${{ runner.os }}-phpstan-
       - name: Static analysis
         run: |
-          composer stan -- -v
-  phpunit:
+          composer stan
+  test:
     services:
       gotenberg:
         image: gotenberg/gotenberg:8
@@ -134,18 +134,20 @@ jobs:
       fail-fast: false
       matrix:
         php-versions: ["8.4"]
+        shard: [1, 2, 3, 4, 5]
     runs-on: ubuntu-latest-16-cores
     needs: ["changed-files"]
     env:
-      DB_DATABASE: test_central
-      QUOTES_DB_DATABASE: test_quotes
+      DB_CONNECTION: mysql
+      DB_DATABASE: test_nodifi
       DB_USERNAME: root
       DB_PASSWORD: root
-      APP_DB_USERNAME: root
-      APP_DB_PASSWORD: root
-      CENTRAL_DB_PASSWORD: root
+      QUOTES_DB_DATABASE: test_quotes
       QUOTES_DB_USERNAME: root
       QUOTES_DB_PASSWORD: root
+      KNOWLEDGE_DB_DATABASE: test_knowledge
+      KNOWLEDGE_DB_USERNAME: root
+      KNOWLEDGE_DB_PASSWORD: root
     if: needs.changed-files.outputs.backend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     steps:
@@ -180,14 +182,15 @@ jobs:
           sudo systemctl start mysql.service
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.DB_DATABASE}}' -h 127.0.0.1
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.QUOTES_DB_DATABASE}}' -h 127.0.0.1
+          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.KNOWLEDGE_DB_DATABASE}}' -h 127.0.0.1
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'set global max_connections = 1000;' -h 127.0.0.1
-      - name: Test with phpunit
+      - name: Test with phpunit (Shard ${{ matrix.shard }}/5)
         env:
           APP_ENV: testing
           BITS_EPOCH: "2017-06-15"
           DB_HOST: 127.0.0.1
-          APP_DB_HOST: 127.0.0.1
-          CENTRAL_DB_HOST: 127.0.0.1
+          QUOTES_DB_HOST: 127.0.0.1
+          KNOWLEDGE_DB_HOST: 127.0.0.1
           NOWFINANCE_URL: https://nowfinance.lender.test
           NOWFINANCE_TOKEN_KEY: default-token-key
           PLENTI_MODE: development
@@ -256,7 +259,8 @@ jobs:
           BANK_STATEMENTS_DOMAIN: nodifi.test
         run: |
           sudo apt-get update --allow-releaseinfo-change
-          composer ptest
+          php artisan test:reset-parallel
+          php -d memory_limit=-1 vendor/bin/pest -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-warnings --shard=${{ matrix.shard }}/5
   typecheck:
     runs-on: ubuntu-latest-4-cores
     steps:

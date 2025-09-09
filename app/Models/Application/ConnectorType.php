@@ -46,6 +46,7 @@ class ConnectorType extends Model
 
     public const CAPITAL = ConnectorTypeSlug::Capital->value;
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'description',
@@ -80,6 +81,9 @@ class ConnectorType extends Model
         return $lenderQuoteAlgorithm->lenderSubmissionConnectorType ?? null;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     */
     public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
@@ -98,7 +102,7 @@ class ConnectorType extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Enums\LenderFeature>
+     * @return \Illuminate\Support\Collection<\App\Enums\LenderFeature>
      */
     public function lenderFeatures(): Collection
     {

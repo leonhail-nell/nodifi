@@ -78,6 +78,15 @@ trait CreatesQuote
 
     public function balloonRequested(): ?float
     {
+        if ($this->filled('balloonRequested')) {
+            return FixedPayment::forMethod(
+                method: FinancialMethod::Dollar,
+                amount: $this->money('balloonRequested'),
+                ofAmount: $this->money('amountRequired'),
+                percentage: BigDecimal::of($this->float('balloon.percentage') ?: 0),
+            )->amount->toFloat();
+        }
+
         return FixedPayment::forMethod(
             method: $this->enum('balloon.method', FinancialMethod::class) ?: FinancialMethod::Dollar,
             amount: $this->money('balloon.amount'),

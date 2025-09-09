@@ -26,9 +26,9 @@ class ProposedScenarioData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->proposedScenario?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->proposedScenario?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->proposedScenario?->pageBreak ?? true,
+            enabled: $creditPaper->report_data->sections?->proposedScenario->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->proposedScenario->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->proposedScenario->pageBreak ?? true,
             scenario: $creditPaper->report_data->proposedScenario->id,
             entitySummary: $creditPaper->report_data->proposedScenario->entitySummary,
             sourceAndFunds: $creditPaper->report_data->proposedScenario->sourceAndFunds,

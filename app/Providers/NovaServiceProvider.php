@@ -2,15 +2,10 @@
 
 namespace App\Providers;
 
-use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
-use App\Http\Middleware\PreventAccessFromTenantDomains;
-use App\Http\Middleware\RedirectTenantNovaLoginToAppLogin;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Nodifi\Enum\RoleName;
 use App\Nova\Dashboards\Main;
-use App\Nova\Resources\Central\Lender;
-use App\Nova\Resources\Central\LenderContact;
-use App\Nova\Resources\Central\Tenant;
+use App\Nova\Resources\Knowledge;
 use App\Nova\Resources\Passport\Client;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\BankStatementCallback;
@@ -19,15 +14,13 @@ use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
 use App\Nova\Resources\Tenant\IntroducerGroup;
 use App\Nova\Resources\Tenant\IntroducerUser;
-use App\Nova\Resources\Tenant\Lender as TenantLender;
+use App\Nova\Resources\Tenant\Lender;
 use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\Resources\Tenant\ReferralHubAgreement;
 use App\Nova\Resources\Tenant\ReferralHubAgreementTerms;
 use App\Nova\User;
 use App\Quotes\Nova\Resources\Rates;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Kaiserkiwi\NovaQueueManagement\Resources\FailedJob;
@@ -55,13 +48,12 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::dashboard(Main::class)->icon('chart-bar'),
 
                 MenuSection::make('Lenders', [
-                    MenuItem::resource(Lender::class),
-                    MenuItem::resource(LenderContact::class),
+                    MenuItem::resource(Knowledge\Lender::class),
+                    MenuItem::resource(Knowledge\LenderContact::class),
                 ])->icon('cash'),
 
                 MenuSection::make('Admin', [
                     MenuItem::resource(User::class),
-                    MenuItem::resource(Tenant::class),
                 ])->icon('briefcase'),
 
                 MenuSection::make(config('nova-two-factor.menu_text'))
@@ -79,7 +71,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::resource(User::class)->icon('user'),
                 MenuSection::resource(Group::class)->icon('user-group'),
                 MenuSection::resource(Application::class)->icon('clipboard-list'),
-                MenuSection::resource(TenantLender::class)->icon('currency-dollar'),
+                MenuSection::resource(Lender::class)->icon('currency-dollar'),
 
                 MenuSection::make('Bank Statements', [
                     MenuItem::resource(BankStatementRequest::class),
@@ -117,11 +109,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 ])->icon('desktop-computer'),
             ];
 
-            if (tenancy()->initialized) {
-                return array_merge($tenant, $base);
-            }
-
-            return array_merge($admin, $base);
+            return array_merge($admin, $tenant, $base);
         });
 
         Nova::withBreadcrumbs();
@@ -132,12 +120,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function tools(): array
     {
-        return collect()
-            ->unless(tenancy()->initialized, fn (Collection $tools) => $tools->merge([
-                new NovaTwoFactor(),
-                new \Kaiserkiwi\NovaQueueManagement\Tool(),
-            ]))
-            ->all();
+        return [
+            new NovaTwoFactor(),
+            new \Kaiserkiwi\NovaQueueManagement\Tool(),
+        ];
     }
 
     /**
@@ -156,9 +142,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
         Nova::routes()
             ->withAuthenticationRoutes([
                 ResolvePlatformContext::class,
-                InitializeTenancyByPlatformContextOrDomain::class,
-                RedirectTenantNovaLoginToAppLogin::class,
-                PreventAccessFromTenantDomains::class,
                 'universal',
                 'web',
                 'nova',
@@ -174,9 +157,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function gate(): void
     {
         Gate::define('viewNova', function ($user) {
-            return tenancy()->initialized || Context::has('platform')
-                ? $user->hasRole('admin')
-                : true;
+            return $user->hasRole('admin');
         });
     }
 
@@ -192,10 +173,8 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
 
     protected function resources()
     {
-        Nova::resourcesIn(match (true) {
-            tenancy()->initialized => app_path('Nova/Resources/Tenant'),
-            default => app_path('Nova/Resources/Central'),
-        });
+        Nova::resourcesIn(app_path('Nova/Resources/Tenant'));
+        Nova::resourcesIn(app_path('Nova/Resources/Knowledge'));
 
         Nova::resourcesIn(app_path('Quotes/Nova/Resources/Rates'));
         Nova::resourcesIn(app_path('Nova/Resources/Passport'));

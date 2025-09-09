@@ -2,8 +2,6 @@
 
 namespace App\Data;
 
-use App\Tenant;
-use Illuminate\Support\Str;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -13,7 +11,6 @@ class TenantData extends Data
     public string $nodifiDataUrl;
 
     public function __construct(
-        public string $id,
         public string $name,
         public string $subdomain,
         public string $nodifiCloudUrl,
@@ -23,14 +20,13 @@ class TenantData extends Data
         $this->nodifiDataUrl = $this->nodifiDataUrl();
     }
 
-    public static function fromTenant(Tenant $tenant): TenantData
+    public static function default(): TenantData
     {
         return new self(
-            $tenant->id,
-            $tenant->name ?: 'app',
-            Str::of($tenant->domains->pluck('domain')->first() ?: '')->before('.'),
+            'Nodifi',
+            config('app.tenant_domain'),
             getNodifiCloudUrl(),
-            ThemeData::from($tenant),
+            new ThemeData(),
             FeatureData::fromConfig(),
         );
     }

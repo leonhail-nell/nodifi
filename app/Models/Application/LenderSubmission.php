@@ -66,6 +66,7 @@ class LenderSubmission extends Model
     // base `route`
     public $baseRoute = 'lender_submissions';
 
+    /** @var list<string> */
     protected $fillable = [
         'connector_id',
         'submitted_by',
@@ -138,23 +139,34 @@ class LenderSubmission extends Model
     }
 
     // Relationships
-
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     #[LodataRelationship('Application')]
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Connector, $this>
+     */
     public function connector(): BelongsTo
     {
         return $this->belongsTo(Connector::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     */
     public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     */
     public function lenderQuoteAlgorithm(): BelongsTo
     {
         return $this->belongsTo(LenderQuoteAlgorithm::class, 'lender_quote_algorithm_slug', 'slug');
@@ -174,6 +186,8 @@ class LenderSubmission extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -188,7 +202,7 @@ class LenderSubmission extends Model
     public function payload(string $direction = 'request'): string
     {
         return rescue(
-            fn () => Cache::rememberForever("lendersubmission:{$this->external_identifier}:{$direction}", fn () => app(Encrypter::class)->decryptString(Storage::get("traces/{$this->external_identifier}-{$direction}"))),
+            fn () => Cache::rememberForever("lendersubmission:{$this->external_identifier}:{$direction}", fn () => app(Encrypter::class)->decryptString(Storage::get("traces/{$this->external_identifier}-{$direction}") ?: '')),
             ''
         );
     }

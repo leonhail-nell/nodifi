@@ -4,15 +4,17 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Expenses\Requests;
 
+use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Values\Frequency;
+use Illuminate\Container\Attributes\RouteParameter;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateAccommodationExpenseRequest extends FormRequest
 {
-    public function rules()
+    public function rules(#[RouteParameter('application')] Application $application)
     {
         return [
             'kind' => [
@@ -46,7 +48,7 @@ class UpdateAccommodationExpenseRequest extends FormRequest
             ],
             'people.*' => [
                 'distinct',
-                Rule::exists(Person::class, 'id')->where('application_id', $this->route('application')?->id),
+                Rule::exists(Person::class, 'id')->where('application_id', $application->id),
             ],
         ];
     }

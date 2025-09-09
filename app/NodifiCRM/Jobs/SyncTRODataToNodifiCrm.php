@@ -19,7 +19,7 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function handle(Client $salesforce, TROGenerator $troGenerator): void
     {
-        if (! $this->application->group->usesNodifiCrm()) {
+        if (! $this->application->group?->usesNodifiCrm()) {
             return;
         }
 

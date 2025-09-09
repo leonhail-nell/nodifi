@@ -11,10 +11,6 @@ class NovaTwoFa extends TwoFa
 {
     public function handle($request, Closure $next)
     {
-        if (tenancy()->initialized) {
-            return $next($request);
-        }
-
         return parent::handle($request, $next);
     }
 }

@@ -91,6 +91,7 @@ class Loan extends Model
 
     protected $touches = ['application'];
 
+    /** @var list<string> */
     protected $fillable = [
         'loan_type',
         'product_type',
@@ -320,6 +321,9 @@ class Loan extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo
     {
@@ -328,23 +332,34 @@ class Loan extends Model
 
     /**
      * Return kind attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     */
     #[LodataRelationship(name: 'Lender')]
     public function actualLender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     */
     public function selectedLenderQuoteAlgorithm(): BelongsTo
     {
         return $this->belongsTo(LenderQuoteAlgorithm::class, 'selected_lender_quote_algorithm_slug', 'slug');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     */
     public function actualLenderQuoteAlgorithm(): BelongsTo
     {
         return $this->belongsTo(LenderQuoteAlgorithm::class, 'actual_lender_quote_algorithm_slug', 'slug');
@@ -352,22 +367,33 @@ class Loan extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     */
     public function childParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'parent_partable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ScheduledPayment, $this>
+     */
     public function scheduledPayments(): HasMany
     {
         return $this->hasMany(ScheduledPayment::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AmortisationSchedule, $this>
+     */
     public function amortisationSchedule(): HasMany
     {
         return $this->hasMany(AmortisationSchedule::class);
@@ -722,7 +748,7 @@ class Loan extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<non-falsy-string, never>
      */
     protected function loanTerm(): Attribute
     {

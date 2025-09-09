@@ -19,7 +19,7 @@ final class RecreationalAsset extends Vehicle
         ]));
     }
 
-    public static function fromPurchase(Purchase $purchase): ?self
+    public static function fromPurchase(Purchase $purchase): self
     {
         return new self([
             'recreationalAssetType' => RecreationalAssetType::fromNodifi(PurchaseKind::tryFrom($purchase->kind_id)),

@@ -33,7 +33,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
         return SubmitLoanApplication::fromSaloon($response);
     }
 
-    public function getAuthenticator(): ?Authenticator
+    public function getAuthenticator(): Authenticator
     {
         return new TokenAuthenticator(
             config('services.money-3.secret')

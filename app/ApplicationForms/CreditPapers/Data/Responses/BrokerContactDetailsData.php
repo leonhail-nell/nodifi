@@ -25,10 +25,10 @@ class BrokerContactDetailsData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->brokerContactDetails?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->brokerContactDetails?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->brokerContactDetails?->pageBreak ?? true,
-            people: collect($creditPaper->report_data->brokerContactDetails?->users ?? [])
+            enabled: $creditPaper->report_data->sections?->brokerContactDetails->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->brokerContactDetails->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->brokerContactDetails->pageBreak ?? true,
+            people: collect($creditPaper->report_data->brokerContactDetails->users ?? [])
                 ->map(BrokerContactDetailsUserData::fromUserId(...))
                 ->all(),
             group: filled($creditPaper->report_data->brokerContactDetails?->group)

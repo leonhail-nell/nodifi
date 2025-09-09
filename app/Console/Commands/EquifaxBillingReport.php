@@ -4,20 +4,15 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
-use App\Equifax\Enums\ReportType;
-use App\Equifax\Enums\Status;
+use App\Equifax\Actions\BuildEquifaxBillingReport;
 use App\Equifax\Mail\EquifaxBillingReportMailable;
-use App\Models\Application\EquifaxReport;
-use App\Nodifi\Money\Money;
-use App\Tenant;
-use App\User;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Console\Command;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
+use Throwable;
 
 class EquifaxBillingReport extends Command
 {
@@ -25,9 +20,7 @@ class EquifaxBillingReport extends Command
 
     protected $description = 'Generate a Monthly Equifax bill report.';
 
-    protected Tenant $tenant;
-
-    public function handle(): int
+    public function handle(BuildEquifaxBillingReport $report): int
     {
         Log::info('Running command {class} at {date}.', [
             'class' => self::class,
@@ -42,8 +35,8 @@ class EquifaxBillingReport extends Command
         ]);
 
         try {
-            $this->sendMail($start, $end, $this->report($start, $end));
-        } catch (\Throwable $th) {
+            $this->sendMail($start, $end, $report($start, $end));
+        } catch (Throwable $th) {
             Log::error('Generating "Equifax Billing Report" for date range {from} - {to}.', [
                 'from' => $start,
                 'to' => $end,
@@ -56,38 +49,7 @@ class EquifaxBillingReport extends Command
         return 0;
     }
 
-    public function report(Carbon $start, Carbon $end): string
-    {
-        $equifaxReports = EquifaxReport::whereNot('report_type', ReportType::ScoreSeeker)
-            ->whereNot('user_id', User::firstWhere('username', 'developer')?->id)
-            ->where('status', Status::Complete)
-            ->whereBetween('created_at', [$start, $end])
-            ->orderByDesc('created_at')
-            ->get();
-
-        return $this->arrayToCsv(collect($equifaxReports)->map(function ($equifaxReport) {
-            $name = Str::of("{$equifaxReport->user?->first_name} {$equifaxReport->user?->last_name}")->toString();
-            $brokerName = filled($name) ? vsprintf('%s - %s', [
-                $name,
-                $equifaxReport->user?->email,
-            ]) : $equifaxReport->user?->email;
-
-            return [
-                $equifaxReport->id,
-                $equifaxReport->user?->mycrm_id,
-                $equifaxReport->description,
-                $equifaxReport->user?->username,
-                $brokerName,
-                $equifaxReport->equifax_id,
-                $equifaxReport->report_type->value,
-                getCurrentTenant(),
-                Money::make($equifaxReport->price ?: 0)->getAmount()->toBigDecimal()->multipliedBy(100)->toInt(),
-                $equifaxReport->created_at?->toDateTimeString(),
-            ];
-        }));
-    }
-
-    private function sendMail(Carbon $start, Carbon $end, string $csv = ''): void
+    private function sendMail(CarbonInterface $start, CarbonInterface $end, string $csv = ''): void
     {
         if (filled($to = array_filter(config('mail.to.equifax_reporting.billing_to')))) {
             $cc = array_filter(config('mail.to.equifax_reporting.billing_cc'));
@@ -112,43 +74,18 @@ class EquifaxBillingReport extends Command
         }
     }
 
-    private function arrayToCsv(Collection $records, bool $addHeader = true): string
-    {
-        $stream = fopen('php://temp', 'r+');
-        $header = [
-            'credit_check_id',
-            'family_id',
-            'client_name',
-            'username',
-            'broker_name',
-            'equifax_id',
-            'report_type',
-            'nodifi_tenant',
-            'price',
-            'date',
-        ];
-
-        if ($stream) {
-            if ($addHeader) {
-                fputcsv($stream, $header);
-            }
-
-            $records->each(fn ($r) => fputcsv($stream, $r));
-            rewind($stream);
-            $csv = stream_get_contents($stream);
-            fclose($stream);
-
-            return $csv ?: '';
-        }
-
-        return '';
-    }
-
     private function prepare(): array
     {
+        $start = $this->argument('start')
+            ? Date::parse($this->argument('start'))
+            : Date::parse('first day of last month')->startOfDay();
+        $end = $this->argument('end')
+            ? Date::parse($this->argument('end'))
+            : Date::parse('last day of last month')->endOfDay();
+
         Validator::validate([
-            'start' => $this->input->getArgument('start'),
-            'end' => $this->input->getArgument('end'),
+            'start' => $start->toDateString(),
+            'end' => $end->toDateString(),
         ], [
             'start' => [
                 'nullable',
@@ -163,9 +100,6 @@ class EquifaxBillingReport extends Command
                 'after_or_equal:dateFrom',
             ],
         ]);
-
-        $start = Carbon::parse($this->input->getArgument('start') ?: (new Carbon('first day of last month'))->startOfDay());
-        $end = Carbon::parse($this->input->getArgument('end') ?: (new Carbon('last day of last month'))->endOfDay());
 
         return [$start, $end];
     }

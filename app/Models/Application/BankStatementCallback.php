@@ -20,6 +20,7 @@ class BankStatementCallback extends Model
 {
     use HasFactory;
 
+    /** @var list<string> */
     protected $fillable = [
         'referral_code',
         'raw_data',
@@ -30,6 +31,9 @@ class BankStatementCallback extends Model
         'raw_data' => 'encrypted',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\BankStatementRequest, $this>
+     */
     public function bankStatementRequest(): BelongsTo
     {
         return $this->belongsTo(BankStatementRequest::class);

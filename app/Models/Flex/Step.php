@@ -24,9 +24,13 @@ class Step extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = [/* 'flow_id', 'layout_id', */ 'index', 'name', 'css_class'];
+    protected $fillable = [
+        'index',
+        'name',
+        'css_class',
+    ];
 
     /**
      * @var array<string, string>
@@ -66,31 +70,49 @@ class Step extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Block, $this>
+     */
     public function blocks(): HasMany
     {
         return $this->hasMany(Block::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     */
     public function flow(): BelongsTo
     {
         return $this->belongsTo(Flow::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Layout, $this>
+     */
     public function layout(): BelongsTo
     {
         return $this->belongsTo(Layout::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\StepStatus, $this>
+     */
     public function statuses(): HasMany
     {
         return $this->hasMany(StepStatus::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\State, $this>
+     */
     public function states(): HasMany
     {
         return $this->hasMany(State::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Listener, $this>
+     */
     public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');

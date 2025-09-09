@@ -44,7 +44,7 @@ class ReferralData extends Data
     {
         $isNovatedLease = LoanType::tryFromNull($application->lead?->loan_type)?->isNovatedLease() ?: false;
 
-        $isForBusiness = YesNo::tryFromNull($application->lead?->finance_for_business_purposes
+        $isForBusiness = YesNo::tryFromNull($application->lead->finance_for_business_purposes
             ?? $application->loan?->finance_for_business_purposes)?->toBoolean()
             ?: false;
 

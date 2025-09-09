@@ -42,7 +42,7 @@ class CpddDetailsData extends Data
             meetsTargetMarket: $application->creditProposalDisclosure?->tmd_client_fit,
             whyDoesNotMeetTargetMarket: $application->creditProposalDisclosure->tmd_client_recommendation_reason_other ?? '',
             payingReferralFees: $application->creditProposalDisclosure?->referral_payment,
-            referralPartnerName: $application->creditProposalDisclosure?->referral_partner_name ?: $application->referredBy?->defaultGroup?->name ?? '',
+            referralPartnerName: $application->creditProposalDisclosure?->referral_partner_name ?: $application->referredBy?->defaultGroup->name ?? '',
             referralFeeEstimate: $application->creditProposalDisclosure?->referral_fee_estimate ?: (string) $application->actual_partner_split,
             referralFeeMethod: $application->creditProposalDisclosure->referral_fee_method ?? ReferralHubFeeType::FlatFee,
             documentSent: $application->creditProposalDisclosure?->isSent() ?? false,

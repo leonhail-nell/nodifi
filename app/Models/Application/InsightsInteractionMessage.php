@@ -41,7 +41,7 @@ class InsightsInteractionMessage extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\InsightsInteraction, \App\Models\Application\InsightsInteractionMessage>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\InsightsInteraction, $this>
      */
     public function interaction(): BelongsTo
     {

@@ -49,7 +49,7 @@ final class OrganisationIdentificationRequest extends Request implements HasBody
         );
     }
 
-    public function hasRequestFailed(Response $response): ?bool
+    public function hasRequestFailed(Response $response): bool
     {
         return $this->isMissingResponse($response)
             || $this->isMissingCredentials($response);

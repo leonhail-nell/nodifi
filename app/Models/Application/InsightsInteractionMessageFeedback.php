@@ -35,7 +35,7 @@ class InsightsInteractionMessageFeedback extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\InsightsInteractionMessage, \App\Models\Application\InsightsInteractionMessageFeedback>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\InsightsInteractionMessage, $this>
      */
     public function interactionMessage(): BelongsTo
     {
@@ -43,7 +43,7 @@ class InsightsInteractionMessageFeedback extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, \App\Models\Application\InsightsInteractionMessageFeedback>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
      */
     public function user(): BelongsTo
     {

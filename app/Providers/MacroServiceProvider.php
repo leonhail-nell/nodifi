@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -30,7 +29,6 @@ class MacroServiceProvider extends ServiceProvider
     {
         $this->bootFactoryMacros();
         $this->bootTestMacros();
-        $this->bootUrlMacros();
         $this->bootRequestMacros();
         $this->bootArrayMacros();
         $this->bootFormRequestMacros();
@@ -48,31 +46,6 @@ class MacroServiceProvider extends ServiceProvider
         TestResponse::macro('assertValidationFields', function (string ...$fields) {
             /** @var \Illuminate\Testing\TestResponse $this */
             TestCase::assertEqualsCanonicalizing($fields, array_keys($this->json()['errors']));
-        });
-    }
-
-    private function bootUrlMacros()
-    {
-        URL::macro('tenantTemporarySignedRoute', function ($name, $expiration, $parameters = [], $absolute = true) {
-            /** @var \Illuminate\Routing\UrlGenerator $this */
-            return $this->tenantSignedRoute($name, $parameters, $expiration, $absolute);
-        });
-
-        URL::macro('tenantSignedRoute', function ($name, $parameters = [], $expiration = null, $absolute = true) {
-            /** @var \Illuminate\Routing\UrlGenerator $this */
-            if ($domain = tenant()->domains?->first()?->domain) {
-                $original = $this->formatHostUsing; // @phpstan-ignore-line
-
-                $url = $this
-                    ->formatHostUsing(fn () => sprintf('%s://%s', $this->request->getScheme(), $domain)) // @phpstan-ignore-line
-                    ->signedRoute($name, $parameters, $expiration, $absolute);
-
-                $this->formatHostUsing = $original ?: null; // @phpstan-ignore-line
-
-                return $url;
-            }
-
-            return URL::signedRoute($name, $parameters, $expiration, $absolute);
         });
     }
 

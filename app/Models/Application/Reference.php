@@ -23,6 +23,7 @@ class Reference extends Model
     // base `route`
     public $baseRoute = 'references';
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'name',
@@ -84,12 +85,17 @@ class Reference extends Model
 
     /**
      * Return Application attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
@@ -97,6 +103,8 @@ class Reference extends Model
 
     /**
      * Return kind attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -105,12 +113,17 @@ class Reference extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     */
     public function parentParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'child_partable');

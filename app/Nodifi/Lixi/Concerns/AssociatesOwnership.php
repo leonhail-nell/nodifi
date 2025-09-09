@@ -20,8 +20,8 @@ trait AssociatesOwnership
                     || $this->getPackage()->resource($owner) instanceof RelatedPerson;
             });
 
-        $this->associatePeople($people, $record);
-        $this->associateBusinesses($businesses, $record);
+        $this->associatePeople($people ?? collect(), $record);
+        $this->associateBusinesses($businesses ?? collect(), $record);
     }
 
     protected function associateBusinesses(Collection $businesses, Model $record): void

@@ -60,7 +60,7 @@ it('stores redirect url in session', function () {
             'okta',
         ]);
 
-    $this->assertEquals('http://nodifi.testing.localhost/test-route?embed=mycrm', Session::get('url.intended'));
+    $this->assertEquals('http://localhost/test-route?embed=mycrm', Session::get('url.intended'));
 });
 
 it('doesnt redirect when feature is disabled', function () {

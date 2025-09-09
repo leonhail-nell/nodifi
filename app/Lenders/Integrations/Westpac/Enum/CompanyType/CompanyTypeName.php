@@ -29,7 +29,6 @@ enum CompanyTypeName: string implements HasLabel
             self::Pty => 'Proprietary (Pty)',
             self::ForeignCompany => 'Foreign Company',
             self::NL => 'No Liability (NL)',
-            default => $this->value
         };
     }
 }

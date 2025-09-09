@@ -8,9 +8,9 @@ use PHPUnit\Framework\Attributes\Test;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AssertsMoney;
 use Tests\Feature\Services\ServiceabilityCalculator\Concerns\HasServiceabilityInput;
-use Tests\TestCase;
+use Tests\KnowledgeTestCase;
 
-abstract class CalculatorTestCase extends TestCase
+abstract class CalculatorTestCase extends KnowledgeTestCase
 {
     use AssertsMoney;
     use HasServiceabilityInput;

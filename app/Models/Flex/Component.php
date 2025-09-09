@@ -22,9 +22,11 @@ class Component extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = ['name'];
+    protected $fillable = [
+        'name',
+    ];
 
     /**
      * @var array<string, string>
@@ -54,6 +56,9 @@ class Component extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Block, $this>
+     */
     public function blocks(): HasMany
     {
         return $this->hasMany(Block::class);

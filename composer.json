@@ -27,6 +27,14 @@
     "laravel-json-api": {
       "type": "git",
       "url": "https://github.com/positivegroup/laravel-json-api.git"
+    },
+    "json-schema-assertions": {
+      "type": "git",
+      "url": "https://github.com/positivegroup/json-schema-assertions.git"
+    },
+    "laravel-json-schema-assertions": {
+      "type": "git",
+      "url": "https://github.com/positivegroup/laravel-json-schema-assertions.git"
     }
   },
   "require": {
@@ -94,7 +102,6 @@
     "spatie/laravel-webhook-server": "^3.8.2",
     "spatie/typescript-transformer": "2.3.1",
     "spatie/url": "^2.4",
-    "stancl/tenancy": "3.8.4",
     "swaggest/json-schema": "^0.12.43",
     "symfony/cache": "^7.2.3",
     "symfony/process": "^7.2",
@@ -109,18 +116,17 @@
   "require-dev": {
     "barryvdh/laravel-ide-helper": "^3.5.4",
     "cloudcreativity/json-api-testing": "dev-v2.1.0-php81",
-    "ergebnis/phpstan-rules": "2.3.0",
+    "ergebnis/phpstan-rules": "^2.10",
     "fakerphp/faker": "^1.24.1",
-    "hammerstone/airdrop": "^0.3.0",
     "laracraft-tech/laravel-xhprof": "^1.1.0",
-    "larastan/larastan": "2.9.8",
+    "larastan/larastan": "^3.5",
     "laravel/pint": "1.23.0",
     "mockery/mockery": "^1.6.12",
     "nunomaduro/collision": "^8.6.1",
-    "pestphp/pest": "^3.7.4",
-    "pestphp/pest-plugin-laravel": "^3.1",
-    "phpstan/phpstan": "1.12.0",
-    "sixlive/laravel-json-schema-assertions": "^4.3.2",
+    "pestphp/pest": "^4.0",
+    "pestphp/pest-plugin-laravel": "^4.0",
+    "sixlive/json-schema-assertions": "dev-main as 2.2.999",
+    "sixlive/laravel-json-schema-assertions": "dev-main",
     "soloterm/dumps": "^1.0",
     "spatie/laravel-ray": "^1.39.1",
     "spatie/phpunit-snapshot-assertions": "^5.1.7"
@@ -182,13 +188,12 @@
     ],
     "ptest": [
       "rm -rf storage/tenant* || true",
-      "@php artisan test:reset-parallel --env=testing",
       "Composer\\Config::disableProcessTimeout",
-      "php -d memory_limit=-1 artisan test -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --exclude-group Central"
+      "php -d memory_limit=-1 artisan test -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --recreate-databases"
     ],
     "helpers": [
-      "@php artisan tenants:run ide-helper:generate",
-      "@php artisan tenants:run ide-helper:models --option='nowrite=1'"
+      "@php artisan ide-helper:generate",
+      "@php artisan ide-helper:models -N"
     ],
     "post-update-cmd": [
       "@php artisan vendor:publish --tag=laravel-assets --ansi --force"

@@ -14,7 +14,7 @@ class Theme extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'active_theme_id';
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [];
 
     /**
@@ -48,11 +48,17 @@ class Theme extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Organisation, $this>
+     */
     public function organisation(): BelongsTo
     {
         return $this->belongsTo(Organisation::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     */
     public function groups(): BelongsToMany
     {
         return $this->belongsToMany(Group::class, 'group_theme');

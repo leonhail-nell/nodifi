@@ -74,16 +74,25 @@ class CommercialScenarioFacility extends Model
         'proposed_manual_buffered_annual_repayment' => Casts\Money::class,
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenario, $this>
+     */
     public function commercialScenario(): BelongsTo
     {
         return $this->belongsTo(CommercialScenario::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenarioEntity, $this>
+     */
     public function commercialScenarioEntity(): BelongsTo
     {
         return $this->belongsTo(CommercialScenarioEntity::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\CommercialScenarioSecurity, $this>
+     */
     public function commercialScenarioSecurities(): BelongsToMany
     {
         return $this

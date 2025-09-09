@@ -423,6 +423,7 @@ class CredentialsTest extends TenantedTestCase
         string $connectorType,
         string $credentialClass,
         array $credentials,
+        array $expected,
     ): void {
         try {
             call_user_func([$credentialClass, 'make'], []);
@@ -520,7 +521,7 @@ class CredentialsTest extends TenantedTestCase
     ): void {
         $user = User::firstWhere('username', 'testing.admin');
 
-        /** @var \App\Models\Application\Connector $connector */
+        /** @var \App\Models\Application\Connector */
         $user->ownedConnectors()->save(
             Connector::factory()->active()->{$state}()->make()
         );

@@ -6,10 +6,8 @@ namespace App\Actions\Widget;
 
 use App\Models\Application\Group;
 use App\Nodifi\Widget\Secrets;
-use App\Tenant;
 use App\User;
 use Illuminate\Config\Repository as ConfigRepository;
-use RuntimeException;
 
 class GenerateEmbedCode
 {
@@ -17,10 +15,9 @@ class GenerateEmbedCode
         private ConfigRepository $config,
     ) {}
 
-    public function __invoke(User $user, Group $group, ?Tenant $tenant = null)
+    public function __invoke(User $user, Group $group)
     {
         $secret = Secrets::make(
-            $this->resolveTenant($tenant)->id,
             $group->id,
             $user->id
         );
@@ -39,14 +36,6 @@ class GenerateEmbedCode
     src="{$this->prepareUrl()}/widget/nodificx.js"
 ></script>
 DOC;
-    }
-
-    private function resolveTenant(?Tenant $tenant): Tenant
-    {
-        return tap(($tenant ?: tenant()), fn ($resolved) => throw_if(
-            empty($resolved),
-            new RuntimeException('Could not resolve tenant to generate widget embed code.', 1)
-        ));
     }
 
     private function prepareUrl(): string

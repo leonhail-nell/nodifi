@@ -20,7 +20,7 @@ class Validation extends Model
         'validatable_type',
     ];
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [];
 
     /**
@@ -69,16 +69,25 @@ class Validation extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ValidationRule, $this>
+     */
     public function validationRule(): BelongsTo
     {
         return $this->belongsTo(ValidationRule::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Field, $this>
+     */
     public function field(): BelongsTo
     {
         return $this->belongsTo(Field::class);

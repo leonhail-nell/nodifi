@@ -6,6 +6,7 @@ namespace App\Observers;
 
 use App\Actions\Fortify\ConfirmTwoFactor;
 use App\Auth\Concerns\ConfiguresTwoFactorAuthentication;
+use App\Models\Passport\Token;
 use App\User;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
@@ -14,7 +15,6 @@ use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Laravel\Passport\Token;
 
 class TokenObserver
 {
@@ -114,7 +114,7 @@ class TokenObserver
 
     private function twoFactorConfirmed(Token $token): bool
     {
-        return filled($token->user->two_factor_secret)
+        return filled($token->user?->two_factor_secret)
             && $token->user->two_factor_confirmed
             && in_array(TwoFactorAuthenticatable::class, class_uses_recursive($token->user));
     }
@@ -139,7 +139,8 @@ class TokenObserver
 
     private function isTwoFactorCodeInvalid(Token $token): bool
     {
-        return $this->twoFactorConfirmed($token)
+        return ! is_null($token->user)
+            && $this->twoFactorConfirmed($token)
             && $this->requestHasCode()
             && ! $this->codePasses($token->user);
     }

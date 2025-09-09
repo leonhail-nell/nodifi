@@ -45,7 +45,6 @@ enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContrac
             self::TermDeposit => 'Term Deposit',
             self::TransactionAccount => 'Transaction Account',
             self::OtherFinancialAsset => 'Other',
-            default => $this->value
         };
     }
 }

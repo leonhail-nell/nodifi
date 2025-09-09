@@ -29,7 +29,7 @@ final class Entity extends DataTransferObject
     public static function fromIncome(Income $income): self
     {
         return new self([
-            'entityType' => $income->lender->financeOne?->entityType ?? EntityType::soleTrader(),
+            'entityType' => $income->lender->financeOne->entityType ?? EntityType::soleTrader(),
             'tradingName' => $income->business_name,
             'abn' => $income->abn,
             'address' => $income->address ? Address::fromAddress($income->address) : (object) [],

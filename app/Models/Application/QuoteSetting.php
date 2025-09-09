@@ -44,6 +44,7 @@ class QuoteSetting extends Model implements DetailsQuote
         'balloon_percentage',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'active',
         'name',
@@ -263,11 +264,17 @@ class QuoteSetting extends Model implements DetailsQuote
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphOne<\App\Models\Application\Quote, $this>
+     */
     public function quote(): MorphOne
     {
         return $this->morphOne(Quote::class, 'quoteable');
@@ -275,10 +282,10 @@ class QuoteSetting extends Model implements DetailsQuote
 
     public function scopeAccessible(Builder $query, User $user)
     {
-        $query->whereHas(
-            'owner',
-            fn ($query) => $query->active()->accessible($user)
-        );
+        $query->whereHas('owner', function (Builder $query) use ($user) {
+            /** @var \Illuminate\Database\Eloquent\Builder<\App\User> $query */
+            $query->active()->accessible($user);
+        });
     }
 
     public function scopeApplication(Builder $query): void

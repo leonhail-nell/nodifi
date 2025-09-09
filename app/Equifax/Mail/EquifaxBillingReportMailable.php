@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Mail;
 
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -14,7 +14,7 @@ class EquifaxBillingReportMailable extends Mailable
 {
     public function __construct(
         public string $csv,
-        public Carbon $startDate,
+        public CarbonInterface $startDate,
         public string $fileName,
     ) {}
 

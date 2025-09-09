@@ -23,7 +23,7 @@ final class Watercraft extends DataTransferObject
 
     public string $hin;
 
-    public static function fromPurchase(Purchase $purchase): ?self
+    public static function fromPurchase(Purchase $purchase): self
     {
         return new self([
             'watercraftType' => WaterCraftType::fromNodifi(PurchaseKind::tryFrom($purchase->kind_id)) ?? $purchase->lender->financeOne?->watercraftType,

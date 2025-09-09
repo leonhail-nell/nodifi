@@ -247,7 +247,7 @@ it('returns the nodifi cloud url for a valid package on creation', function () {
 
     $guid = $response->json('application.guid');
 
-    expect($response->json('links.self'))->toBe("https://nodifi.nodificloud.test/my-group/applications/b2b-landing?app={$guid}");
+    expect($response->json('links.self'))->toBe("https://app.nodificloud.test/my-group/applications/b2b-landing?app={$guid}");
 });
 
 it('creates an empty people record if no person applicant resources exist', function () {

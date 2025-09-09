@@ -52,6 +52,9 @@ class SupportingDocumentsTest extends TenantedTestCase
     #[DataProvider('personDocumentTypeProvider')]
     #[Test]
     public function it_omits_person_requirement_types_when_not_required(
+        string $documentGroup,
+        string $documentPrefix,
+        string $documentCategory,
         string $documentType,
     ): void {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
@@ -61,7 +64,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         $documents = new SupportingDocuments($person->application);
 
         $this->assertArrayNotHasKey(
-            $documentType,
+            $documentGroup,
             $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements']
         );
     }
@@ -69,6 +72,9 @@ class SupportingDocumentsTest extends TenantedTestCase
     #[DataProvider('assetDocumentTypeProvider')]
     #[Test]
     public function it_omits_asset_requirement_types_when_not_required(
+        string $documentGroup,
+        string $documentPrefix,
+        string $documentCategory,
         string $documentType,
     ): void {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
@@ -83,7 +89,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         $asset = $person->application->assets->first();
 
         $this->assertArrayNotHasKey(
-            $documentType,
+            $documentGroup,
             $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements']
         );
     }

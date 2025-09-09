@@ -84,7 +84,7 @@ final class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
         ];
     }
 
-    public function hasRequestFailed(Response $response): ?bool
+    public function hasRequestFailed(Response $response): bool
     {
         try {
             SearchResultData::fromString($response->body());
@@ -115,7 +115,7 @@ final class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
         return [];
     }
 
-    protected function defaultBody(): ?string
+    protected function defaultBody(): string
     {
         return (new ArrayToXml([
             '_attributes' => [

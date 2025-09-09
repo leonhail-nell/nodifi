@@ -14,7 +14,7 @@ abstract class ApplicationSubmission extends Action
     protected SubmissionTraveler $traveler;
 
     /**
-     * @param  callable(\App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler)  $next
+     * @param  (callable(\App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler): mixed)  $next
      */
     public function __invoke(SubmissionTraveler $traveler, callable $next)
     {
@@ -29,9 +29,6 @@ abstract class ApplicationSubmission extends Action
 
     abstract public function execute(): void;
 
-    /**
-     * @throws \Throwable
-     */
     public function ensureValidAction(): self
     {
         return $this;

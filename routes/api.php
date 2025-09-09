@@ -49,9 +49,6 @@ use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\DefaultHeaders;
-use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
-use App\Http\Middleware\InitializeTenancyByWidgetSecret;
-use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Models\Application\Application;
 use App\Models\Application\Note;
@@ -67,29 +64,23 @@ use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
 use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
 use Laravel\Passport\Http\Middleware\CheckClientCredentials;
 use Spatie\Csp\AddCspHeaders;
-use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 Route::middleware([
-    PreventAccessFromTenantDomains::class,
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
     Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
     Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
     Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
-    Route::middleware(InitializeTenancyByWidgetSecret::class)->group(function () {
-        Route::post('/initialize', InitializeController::class)->name('initialize');
-        Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
-        Route::post('/submit', SubmitController::class)->name('submit');
-    });
+    Route::post('/initialize', InitializeController::class)->name('initialize');
+    Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
+    Route::post('/submit', SubmitController::class)->name('submit');
 });
 
 // Client credentials routes.
 Route::middleware([
     'client',
-    PreventAccessFromCentralDomains::class,
     ResolvePlatformContext::class,
-    InitializeTenancyByPlatformContextOrDomain::class,
     'throttle:tenant',
     DefaultHeaders::class,
 ])->prefix('client')->name('client.')->group(function () {
@@ -142,9 +133,7 @@ Route::middleware([
 });
 
 Route::middleware([
-    PreventAccessFromCentralDomains::class,
     ResolvePlatformContext::class,
-    InitializeTenancyByPlatformContextOrDomain::class,
     'throttle:tenant',
 ])->group(function () {
     Route::middleware([

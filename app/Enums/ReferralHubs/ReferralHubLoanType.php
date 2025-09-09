@@ -116,10 +116,11 @@ enum ReferralHubLoanType: string
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\Enums\ReferralHubs\ReferralHubAdditionalFeeType> $fees
+     * @return \Illuminate\Support\Collection<int, \App\Enums\ReferralHubs\ReferralHubAdditionalFeeType>
      */
     public function getDefaultAdditionalFees(): Collection
     {
+        /** @var \Illuminate\Support\Collection<int, \App\Enums\ReferralHubs\ReferralHubAdditionalFeeType> */
         return match ($this) {
             ReferralHubLoanType::CommercialAssetCopilotProcessing => collect(ReferralHubAdditionalFeeType::cases()),
             default => collect(),

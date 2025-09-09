@@ -1,5 +1,6 @@
 <?php
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\ClientApi\Scope;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -140,6 +141,7 @@ NOTES;
     });
 
     Queue::fake([
+        CreateFoldersForApplication::class,
         SyncNoteToNodifiCrm::class,
         PushAttributionToNodifiCRM::class,
     ]);

@@ -21,6 +21,7 @@ class EventLog extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'event_log_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'client_id',
         'user_id',
@@ -97,26 +98,41 @@ class EventLog extends Model
         return $this->belongsTo(Passport::clientModel()); // @phpstan-ignore-line
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class, 'application_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     */
     public function flow(): BelongsTo
     {
         return $this->belongsTo(Flow::class, 'flow_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Event, $this>
+     */
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'group_id');

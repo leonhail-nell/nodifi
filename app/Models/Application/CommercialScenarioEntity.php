@@ -38,11 +38,17 @@ class CommercialScenarioEntity extends Model
         'business_id' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenario, $this>
+     */
     public function commercialScenario(): BelongsTo
     {
         return $this->belongsTo(CommercialScenario::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Business, $this>
+     */
     public function business(): BelongsTo
     {
         return $this->belongsTo(Business::class);
@@ -53,11 +59,17 @@ class CommercialScenarioEntity extends Model
         return PartTree::make($this->commercialScenario->application)->has($this->business);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioFacility, $this>
+     */
     public function commercialScenarioFacilities(): HasMany
     {
         return $this->hasMany(CommercialScenarioFacility::class)->orderBy('created_at');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioSecurity, $this>
+     */
     public function commercialScenarioSecurities(): HasMany
     {
         return $this->hasMany(CommercialScenarioSecurity::class)->orderBy('created_at');

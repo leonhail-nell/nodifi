@@ -64,7 +64,7 @@ class LenderSubmission extends Resource
         return [
             ID::make()->sortable(),
             BelongsTo::make('Application')->readonly(),
-            Text::make('Lender', fn (LenderSubmissionModel $l) => $l->lender->name)->readonly(),
+            Text::make('Lender', fn (LenderSubmissionModel $l) => $l->lender?->name)->readonly(),
             Boolean::make('Active')->readonly(),
             Text::make('Status')->readonly(),
             Date::make('Created At')->readonly()->filterable(),
@@ -77,7 +77,7 @@ class LenderSubmission extends Resource
                     $filename = $path->basename()->beforeLast('.');
                     $extension = $path->afterLast('.');
 
-                    $payload = App::make(Encrypter::class)->decryptString(Storage::get($path->toString()));
+                    $payload = App::make(Encrypter::class)->decryptString(Storage::get($path->toString()) ?: '');
                     $mode = match ($extension->toString()) {
                         'json' => 'application/json',
                         'xml' => 'application/xml',

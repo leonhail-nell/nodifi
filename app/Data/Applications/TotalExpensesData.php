@@ -37,7 +37,7 @@ class TotalExpensesData extends Data
     ) {}
 
     /**
-     * @param \Illuminate\Support\Collection<array-key>, \App\Models\Application\Expenses> $expenses
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expenses>  $expenses
      */
     public static function fromExpenses(Collection $expenses): self
     {

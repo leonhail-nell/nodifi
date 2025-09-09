@@ -39,13 +39,14 @@ class ReferralHubData extends Data
     public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): self
     {
         if (filled($user)
+            && ! is_null($user->defaultGroup)
             && $agreement = ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->latest()->first()
         ) {
             return new self(
                 id: $referralHub->id,
                 name: $referralHub->name,
                 logoPath: $referralHub->logo_path,
-                loanTypes: $referralHub->loan_types?->all() ?? [],
+                loanTypes: $referralHub->loan_types?->all() ?: [],
                 description: $referralHub->description,
                 available: $referralHub->available,
                 supportsCoPilot: $referralHub->supports_co_pilot,
@@ -64,7 +65,7 @@ class ReferralHubData extends Data
             id: $referralHub->id,
             name: $referralHub->name,
             logoPath: $referralHub->logo_path,
-            loanTypes: $referralHub->loan_types?->all() ?? [],
+            loanTypes: $referralHub->loan_types?->all() ?: [],
             description: $referralHub->description,
             available: $referralHub->available,
             supportsCoPilot: $referralHub->supports_co_pilot,

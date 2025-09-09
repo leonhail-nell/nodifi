@@ -65,7 +65,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::PointOfSaleSystem => 'Point of Sale System',
             self::SurveillanceEquipment => 'Surveillance Equipment',
             self::OtherITAndAVEquipment => 'Other',
-            default => $this->value
         };
     }
 }

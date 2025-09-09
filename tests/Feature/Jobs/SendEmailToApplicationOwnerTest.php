@@ -7,9 +7,9 @@ namespace Tests\Feature\Jobs;
 use App\Jobs\SendEmailToApplicationOwner;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
+use App\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -18,42 +18,52 @@ uses(TenantedTestCase::class);
 it('will send notification to app owner if target is null', function () {
     Mail::fake();
 
-    Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs(User::factory()->active()->create([
+        'username' => 'test.user',
+    ]));
 
     $application = Application::factory()
         ->consumerIndividual()
         ->withFlowStatusesInviteFlowTag()
         ->withSetOpportunityIdActiveAssisterSubmissions()
         ->owned()
-        ->create();
+        ->create([
+            'guid' => '76f9a0a6-9b5c-4a5a-ac46-720d68cae3f5',
+        ]);
 
     $application->owner->update([
+        'first_name' => 'Joy',
+        'last_name' => 'Tapar',
         'email' => 'joy.tapar@test.com',
     ]);
 
-    $application->users()->attach($application->owner->id);
+    $application->users()->attach($application->owner);
 
     SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
     $this->assertNull($application->target);
 
-    $applicantName = $application->getPrimaryPerson()->name();
-    $authUser = Auth::user();
+    Mail::assertSent(SendMail::class, function (SendMail $mail) {
+        expect($mail)
+            ->hasTo('joy.tapar@test.com')->toBeTrue()
+            ->data->body->toMatchArray([
+                'tenant' => 'Nodifi',
+                'name' => 'Jane Smith',
+                'username' => 'test.user',
+                'owner' => 'Joy Tapar',
+            ])
+            ->data->body->{'url'}->toContain('76f9a0a6-9b5c-4a5a-ac46-720d68cae3f5');
 
-    Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
-        return $mail->hasTo('joy.tapar@test.com')
-        && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
-        && $mail->data->body['name'] === $applicantName
-        && $mail->data->body['username'] === $authUser->username
-            && $mail->data->body['owner'] === $application->owner->name
-            && Str::endsWith($mail->data->body['url'], $application->guid);
+        return true;
     });
 });
 
 it('will send notification to sf app owner and app owner if target is assister', function () {
     Mail::fake();
 
-    Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs(User::factory()->active()->create([
+        'username' => 'test.user',
+    ]));
 
     $application = Application::factory()
         ->consumerIndividual()
@@ -61,24 +71,30 @@ it('will send notification to sf app owner and app owner if target is assister',
         ->owned()
         ->withFlowStatusesInviteFlowTag()
         ->withSetOpportunityIdActiveAssisterSubmissions()
-        ->create();
+        ->create([
+            'guid' => 'cb2a9ec8-d875-4026-8b23-f31049191672',
+        ]);
 
     $application->owner->update([
+        'first_name' => 'Cherry',
+        'last_name' => "O'Top",
         'email' => 'cherry.on.top@test.com',
     ]);
 
     SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-    $applicantName = $application->getPrimaryPerson()->name();
-    $authUser = Auth::user();
+    Mail::assertSent(SendMail::class, function (SendMail $mail) {
+        expect($mail)
+            ->hasTo(['cherry.on.top@test.com', 'Oppowner@pgatest.com'])->toBeTrue()
+            ->data->body->toMatchArray([
+                'tenant' => 'Nodifi',
+                'name' => 'Jane Smith',
+                'username' => 'test.user',
+                'owner' => "Cherry O'Top",
+            ])
+            ->data->body->url->toContain('cb2a9ec8-d875-4026-8b23-f31049191672');
 
-    Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
-        return $mail->hasTo(['cherry.on.top@test.com', 'Oppowner@pgatest.com'])
-        && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
-        && $mail->data->body['name'] === $applicantName
-            && $mail->data->body['username'] === $authUser->username
-            && $mail->data->body['owner'] === $application->owner->name
-            && Str::endsWith($mail->data->body['url'], $application->guid);
+        return true;
     });
 
     Mail::assertSent(SendMail::class);
@@ -87,7 +103,9 @@ it('will send notification to sf app owner and app owner if target is assister',
 it('will send an email if application has tick n flick', function () {
     Mail::fake();
 
-    Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs(User::factory()->active()->create([
+        'username' => 'test.user',
+    ]));
 
     $application = Application::factory()
         ->consumerIndividual()
@@ -105,7 +123,9 @@ it('will send an email if application has tick n flick', function () {
 it('will not send an email if application has no tag invite', function () {
     Mail::fake();
 
-    Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs(User::factory()->active()->create([
+        'username' => 'test.user',
+    ]));
 
     $application = Application::factory()
         ->consumerIndividual()
@@ -123,7 +143,9 @@ it('will not send an email if application has no tag invite', function () {
 it('will not send an email if lead has no opportunity', function () {
     Mail::fake();
 
-    Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs(User::factory()->active()->create([
+        'username' => 'test.user',
+    ]));
 
     $application = Application::factory()
         ->withFlowStatusesInviteFlowTag()
@@ -147,7 +169,9 @@ it('will not send an email if lead has no opportunity', function () {
 it('will not send an email if lead has opportunity', function () {
     Mail::fake();
 
-    Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs(User::factory()->active()->create([
+        'username' => 'test.user',
+    ]));
 
     $application = Application::factory()
         ->consumerIndividual()

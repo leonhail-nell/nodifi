@@ -26,16 +26,25 @@ class ApplicationQuote extends Model
         'lender_id' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\QuoteSetting, $this>
+     */
     public function lenderComparison(): BelongsTo
     {
         return $this->belongsTo(QuoteSetting::class)->application();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Calculator, $this>
+     */
     public function loanCalculator(): BelongsTo
     {
         return $this->belongsTo(Calculator::class)->amortisationSchedule();

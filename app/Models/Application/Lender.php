@@ -41,6 +41,7 @@ class Lender extends Model implements LodataReadonly
         'on_panel',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'slug',
@@ -97,16 +98,25 @@ class Lender extends Model implements LodataReadonly
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     */
     public function lenderQuoteAlgorithms(): HasMany
     {
         return $this->hasMany(LenderQuoteAlgorithm::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderSubmission, $this>
+     */
     public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
@@ -130,6 +140,9 @@ class Lender extends Model implements LodataReadonly
         return $this->slug === LenderSlug::Other->value;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     */
     public function groups(): BelongsToMany
     {
         return $this->belongsToMany(Group::class);

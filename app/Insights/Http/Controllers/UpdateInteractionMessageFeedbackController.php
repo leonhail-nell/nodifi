@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Insights\Data\Responses\InteractionMessageFeedbackData;
 use App\Insights\Http\Requests\CreateOrUpdateInteractionMessageFeedbackRequest;
 use App\Models\Application\InsightsInteractionMessage;
+use App\Models\Application\InsightsInteractionMessageFeedback;
 use Illuminate\Http\Response;
 
 class UpdateInteractionMessageFeedbackController extends Controller
@@ -16,8 +17,9 @@ class UpdateInteractionMessageFeedbackController extends Controller
         CreateOrUpdateInteractionMessageFeedbackRequest $request,
         InsightsInteractionMessage $interactionMessage,
     ): InteractionMessageFeedbackData {
+        $feedback = $interactionMessage->feedback;
         abort_unless(
-            filled($feedback = $interactionMessage->feedback),
+            $feedback instanceof InsightsInteractionMessageFeedback,
             Response::HTTP_NOT_FOUND
         );
 

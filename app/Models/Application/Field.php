@@ -18,7 +18,7 @@ class Field extends Model
 
     protected $keyType = 'string';
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [
         'resource',
         'name',
@@ -57,16 +57,25 @@ class Field extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Validation, $this>
+     */
     public function validations(): HasMany
     {
         return $this->hasMany(Validation::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ValidationRule, $this>
+     */
     public function validationRules(): HasMany
     {
         return $this->hasMany(ValidationRule::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Flow, $this>
+     */
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'field_flx1_flow');

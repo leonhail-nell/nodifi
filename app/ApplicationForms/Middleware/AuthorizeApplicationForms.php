@@ -9,7 +9,6 @@ use App\User;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
-use RuntimeException;
 
 class AuthorizeApplicationForms
 {
@@ -23,10 +22,10 @@ class AuthorizeApplicationForms
 
     public function __invoke(Request $request, Closure $next)
     {
-        throw_if(
-            empty($application = $request->route('application')),
-            new RuntimeException('No application in context!')
-        );
+        /** @var \App\Models\Application\Application|null $application */
+        $application = $request->route('application');
+
+        throw_if(is_null($application), 'No application in context!');
 
         throw_unless(
             $this->isAuthorised($request, $application),

@@ -39,10 +39,10 @@ class UpdateCommercialEnquiry
         [$other, $alternative] = $request->collect('lendersBanking.otherLenders')
             ->partition(fn ($value) => CommercialLenderData::from($value)?->value === UpdateEnquiryRequest::OTHER_LENDER_VALUE);
 
-        $commercialEnquiry->alternativeLenders()->sync($alternative->pluck('value'));
+        $commercialEnquiry->alternativeLenders()->sync($alternative?->pluck('value') ?? []);
 
         $commercialEnquiry->update([
-            'other_lenders' => $other->pluck('label'),
+            'other_lenders' => $other?->pluck('label') ?? [],
         ]);
     }
 }

@@ -16,6 +16,7 @@ class Sub extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'sub_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'application_id',
         'primary_applicant_name',
@@ -166,6 +167,9 @@ class Sub extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -173,6 +177,8 @@ class Sub extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {

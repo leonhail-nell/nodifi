@@ -39,6 +39,7 @@ class BankStatementRequest extends Model
 
     public const int DEFAULT_EXPIRATION_DAYS = 7;
 
+    /** @var list<string> */
     protected $fillable = [
         'recipient_id',
         'application_id',
@@ -69,6 +70,9 @@ class BankStatementRequest extends Model
         ]);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BankStatementCallback, $this>
+     */
     public function callbacks(): HasMany
     {
         return $this->hasMany(BankStatementCallback::class)->oldest();
@@ -127,7 +131,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return BelongsTo<\App\Models\Application\Application, \App\Models\Application\BankStatementRequest>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -135,7 +139,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return BelongsTo<\App\Models\Application\Person, \App\Models\Application\BankStatementRequest>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
      */
     public function recipient(): BelongsTo
     {
@@ -143,7 +147,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return BelongsToMany<\App\Models\Application\Person>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
      */
     public function individuals(): BelongsToMany
     {
@@ -151,7 +155,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return BelongsToMany<\App\Models\Application\Business>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
      */
     public function businesses(): BelongsToMany
     {
@@ -176,7 +180,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<non-falsy-string, never>
      */
     protected function link(): Attribute
     {

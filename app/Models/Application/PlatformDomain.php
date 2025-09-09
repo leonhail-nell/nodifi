@@ -18,8 +18,6 @@ class PlatformDomain extends Model
     use HasFactory;
     use HasSnowflakes;
 
-    protected $connection = 'app';
-
     protected $guarded = [];
 
     protected $casts = [
@@ -28,11 +26,17 @@ class PlatformDomain extends Model
         'group_id' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Platform, $this>
+     */
     public function platform(): BelongsTo
     {
         return $this->belongsTo(Platform::class);

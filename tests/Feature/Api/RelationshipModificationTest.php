@@ -59,8 +59,12 @@ class RelationshipModificationTest extends TenantedTestCase
 
     #[DataProvider('famResourceProvider')]
     #[Test]
-    public function it_requires_one_and_only_one_related_resource(string $resource): void
-    {
+    public function it_requires_one_and_only_one_related_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model,
+    ): void {
         $this->createValidationRule($resource);
 
         $this
@@ -138,6 +142,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $resource,
         string $relationshipMethod,
         string $relationshipName,
+        string $model,
     ): void {
         $this->createValidationRule($resource);
 
@@ -163,6 +168,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $resource,
         string $relationshipMethod,
         string $relationshipName,
+        string $model,
     ): void {
         $this->createValidationRule($resource);
 

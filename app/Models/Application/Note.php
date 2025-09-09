@@ -45,6 +45,7 @@ class Note extends Model implements FamResource
         'public' => 'bool',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'id',
         'application_id',
@@ -54,6 +55,9 @@ class Note extends Model implements FamResource
         'public',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -76,6 +80,9 @@ class Note extends Model implements FamResource
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class);

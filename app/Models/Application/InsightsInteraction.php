@@ -44,7 +44,7 @@ class InsightsInteraction extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, \App\Models\Application\InsightsInteraction>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
      */
     public function user(): BelongsTo
     {
@@ -52,7 +52,7 @@ class InsightsInteraction extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\InsightsInteractionMessage>
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\InsightsInteractionMessage, $this>
      */
     public function messages(): HasMany
     {

@@ -26,6 +26,7 @@ class BidLender extends Model
         'regular_repayment',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'lender_type',
         'lender_name',
@@ -129,6 +130,9 @@ class BidLender extends Model
         return $this->bid->application();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Bid, $this>
+     */
     public function bid(): BelongsTo
     {
         return $this->belongsTo(Bid::class);
@@ -136,6 +140,8 @@ class BidLender extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {

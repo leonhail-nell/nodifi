@@ -7,8 +7,6 @@ use App\Http\Controllers\PlatformController;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Models\Application\PlatformDomain;
 use App\User;
-use Database\Seeders\PlatformsSeeder;
-use Database\Seeders\Tenant\GroupSeeder;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Route;
 use Tests\TenantedTestCase;
@@ -16,11 +14,6 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\get;
 
 uses(TenantedTestCase::class)->group('Platform');
-
-beforeEach(function () {
-    $this->seed(PlatformsSeeder::class);
-    $this->seed(GroupSeeder::class);
-});
 
 describe(ResolvePlatformContext::class, function () {
     it('can reach asset finance exchange', function () {

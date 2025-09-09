@@ -25,9 +25,11 @@ class Block extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id', */ 'order'];
+    protected $fillable = [
+        'order',
+    ];
 
     /**
      * @var array<string, string>
@@ -65,26 +67,41 @@ class Block extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Setting, $this>
+     */
     public function settings(): HasMany
     {
         return $this->hasMany(Setting::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     */
     public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Component, $this>
+     */
     public function component(): BelongsTo
     {
         return $this->belongsTo(Component::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Space, $this>
+     */
     public function space(): BelongsTo
     {
         return $this->belongsTo(Space::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Subscription, $this>
+     */
     public function subscriptions(): BelongsToMany
     {
         return $this->belongsToMany(Subscription::class, vsprintf('%s_%s', [
@@ -93,6 +110,9 @@ class Block extends Model
         ]));
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Listener, $this>
+     */
     public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');

@@ -87,7 +87,10 @@ class UpdatePreferencesAndPrioritiesRequest extends FormRequest
 
     protected function passedValidation()
     {
-        $this->ensureApplicationHasLoan($this->route('application'));
+        /** @var \App\Models\Application\Application */
+        $application = $this->route('application');
+
+        $this->ensureApplicationHasLoan($application);
 
         parent::passedValidation();
     }

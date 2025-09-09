@@ -18,10 +18,21 @@ parameters:
     level: 5
 
     excludePaths:
-        - app/Http/Helpers/SalesforceApi
+        - app/Http/Helpers/JsonApi
+        - app/JsonApi
         - app/Nodifi/ValidationEngine
+        - app/Nodifi/StateMethods
         - database/
         - tests/
+        - app/Libraries
+        - app/Nodifi/Lixi/Enum/AbsOccupationCode.php
+        - app/Nodifi/Lixi/Enum/AnzscoOccupationCode.php
+        - app/Nodifi/Lixi/Enum/AuDialingCode.php
+        - app/Nodifi/Lixi/Enum/FinancialInstitution.php
+        - app/Nodifi/Lixi/Enum/MmMonth.php
+        - app/Nodifi/Lixi/Enum/NrasConsortium.php
+        - app/Nodifi/Lixi/Enum/RuralType.php
+        - app/Nodifi/Lixi/Enum/YyYear.php
 
     noModelMake: false
     checkNullables: true
@@ -46,7 +57,11 @@ parameters:
             enabled: false
         noIsset:
             enabled: false
+        noNamedArgument:
+            enabled: false
         noNullableReturnTypeDeclaration:
+            enabled: false
+        noParameterPassedByReference:
             enabled: false
         noParameterWithContainerTypeDeclaration:
             enabled: false

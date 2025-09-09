@@ -40,7 +40,6 @@ enum YesNo: string
         return match (true) {
             filter_var($boolean, FILTER_VALIDATE_BOOLEAN) === true => self::Yes,
             filter_var($boolean, FILTER_VALIDATE_BOOLEAN) === false => self::No,
-            default => null,
         };
     }
 

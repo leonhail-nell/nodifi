@@ -20,6 +20,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -29,20 +30,33 @@ class UploadSupportingDocuments implements ShouldQueue
 
     protected ?Person $primaryPerson;
 
+    protected int $folder;
+
     public function __construct(
         public Application $application,
-    ) {}
+    ) {
+        $this->loadApplication();
+
+        if (is_null($this->application->box) || is_null($this->application->box->b2c_folder)) {
+            Log::info('Unable to upload supporting document. Box folder missing.', [
+                'application' => $this->application->guid,
+                'box_folder' => $this->application->box?->b2c_folder,
+            ]);
+
+            return;
+        }
+
+        $this->folder = $this->application->box->b2c_folder;
+    }
 
     public function __invoke(Box $box)
     {
-        $this->loadApplication();
-
         $this
             ->gatherSupportingDocuments()
             ->each(function (string $boxPath, string $storagePath) use ($box) {
                 if ($box->uploadFromStorage(
                     $storagePath,
-                    $this->application->box->b2c_folder,
+                    $this->folder,
                     destinationFilename: $boxPath
                 )) {
                     // Once the file is uploaded, we need to delete it from storage
@@ -54,6 +68,7 @@ class UploadSupportingDocuments implements ShouldQueue
     protected function loadApplication(): void
     {
         $this->application = $this->application->load([
+            'box',
             'people',
             'assets.address',
         ]);

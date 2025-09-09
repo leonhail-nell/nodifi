@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Console\Commands\EquifaxBillingReport;
+use App\Equifax\Actions\BuildEquifaxBillingReport;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\Mail\EquifaxBillingReportMailable;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Mockery\MockInterface;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -64,11 +66,11 @@ it('generates equifax csv billing report with default dates', function () {
         ],
     ]);
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report');
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-01-02 08:00:00"
+        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-01-02 08:00:00"
 
         EOF;
 
@@ -84,7 +86,7 @@ it('generates equifax csv billing report with default dates', function () {
 });
 
 it('sends an email with empty document', function () {
-    $this->artisan('tenants:run "report:equifax-billing-report" --argument start="2024-02-13" --argument end="2024-02-13" --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report 2024-02-13 2024-02-13');
 
     expect(EquifaxReport::all())->toBeEmpty();
 
@@ -117,11 +119,11 @@ it('runs the report with the given dates', function () {
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-02-13 00:00:00"
+        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-02-13 00:00:00"
 
         EOF;
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --argument start=2025-02-13  --argument end=2025-02-13 --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report 2025-02-13  2025-02-13');
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
         return $mail->hasSubject('Equifax Billing Report for February 2025')
@@ -140,7 +142,7 @@ it('will not send an email if empty recipients', function () {
         'mail.to.equifax_reporting.billing_cc' => [''],
     ]);
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report');
 
     Mail::assertNotSent(EquifaxBillingReportMailable::class);
 });
@@ -150,7 +152,7 @@ it('will still send an email if the cc recipients are not defined', function () 
         'mail.to.equifax_reporting.billing_cc' => [''],
     ]);
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report');
 
     Mail::assertSent(EquifaxBillingReportMailable::class);
 });
@@ -179,11 +181,11 @@ it('should exclude score seeker from the report', function () {
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-02-13 00:00:00"
+        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-02-13 00:00:00"
 
         EOF;
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --argument start=2025-02-13  --argument end=2025-02-13 --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report 2025-02-13  2025-02-13');
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
         return $mail->hasSubject('Equifax Billing Report for February 2025')
@@ -220,12 +222,12 @@ it('sorts record by created date in descending order', function () {
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171460,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",9100-3028-0038,"Company File Current","Nodifi Testing Tenant",2000,"2025-02-15 00:00:00"
-        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-02-13 00:00:00"
+        1016497963009171460,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",9100-3028-0038,"Company File Current",Nodifi,2000,"2025-02-15 00:00:00"
+        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-02-13 00:00:00"
 
         EOF;
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --argument start=2025-02-01  --argument end=2025-02-15 --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report 2025-02-01  2025-02-15');
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
         return $mail->hasSubject('Equifax Billing Report for February 2025')
@@ -269,12 +271,11 @@ it('runs the report with start date before the current month', function () {
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-01-18 00:00:00"
+        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-01-18 00:00:00"
 
         EOF;
 
-    $this
-        ->artisan('tenants:run "report:equifax-billing-report" --argument start=2025-01-18 --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report 2025-01-18');
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
         return $mail->hasSubject('Equifax Billing Report for January 2025')
@@ -288,7 +289,7 @@ it('runs the report with start date before the current month', function () {
 });
 
 it('will not allow user to enter a date after the current month ', function () {
-    $this->artisan('tenants:run "report:equifax-billing-report" --argument start=2025-01-01 --argument end=2025-03-10 --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report 2025-01-01 2025-03-10');
 
     Mail::assertNotSent(SendMail::class);
 })->throws(
@@ -325,11 +326,11 @@ it('exclude records created by developer', function () {
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-01-29 00:00:00"
+        1016497963009171459,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-01-29 00:00:00"
 
         EOF;
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report');
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
         return $mail->hasSubject('Equifax Billing Report for January 2025')
@@ -343,11 +344,11 @@ it('exclude records created by developer', function () {
 });
 
 it('will send an email if class throws an error', function () {
-    $this->mock(EquifaxBillingReport::class)
-        ->shouldReceive('report')
-        ->andReturn(InvalidArgumentException::class);
+    $this->mock(BuildEquifaxBillingReport::class, function (MockInterface $mock) {
+        $mock->shouldReceive('__invoke')->once()->andThrow(InvalidArgumentException::class);
+    });
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+    $this->artisan(EquifaxBillingReport::class);
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) {
         return $mail->hasSubject('Equifax Billing Report for January 2025')
@@ -362,7 +363,7 @@ it('will send a correct email content', function () {
 
     $fixture = <<<'EOF'
         credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
-        1016497963009171458,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-02-28 09:00:00"
+        1016497963009171458,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,Nodifi,2000,"2025-02-28 09:00:00"
 
         EOF;
 
@@ -376,7 +377,7 @@ it('will send a correct email content', function () {
         'price' => Money::make(20),
     ]);
 
-    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+    $this->artisan('report:equifax-billing-report');
 
     Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
         return $mail->hasSubject('Equifax Billing Report for February 2025')

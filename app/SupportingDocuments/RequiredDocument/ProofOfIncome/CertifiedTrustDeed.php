@@ -13,7 +13,7 @@ class CertifiedTrustDeed extends ProofOfIncome
             return false;
         }
 
-        return in_array($this->owner->application->calculation?->application_type, [
+        return in_array($this->owner->application?->calculation?->application_type, [
             ApplicationType::commercialTrustIndividualTrustee(),
             ApplicationType::commercialTrustCompanyTrustee(),
         ]);

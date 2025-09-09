@@ -77,7 +77,6 @@ enum LiabilityType: string implements HasLabel, Nodifiable
             self::BusinessLoan => 'Business Loan',
             self::TaxDebt => 'Tax Debt',
             self::Other => 'Other',
-            default => $this->value
         };
     }
 }

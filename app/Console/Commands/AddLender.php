@@ -63,9 +63,6 @@ class AddLender extends Command
 
     /**
      * Execute the console command.
-     *
-     *
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function handle(): int
     {
@@ -214,7 +211,7 @@ class AddLender extends Command
         $configPath = CommonHelpers::isWindows() ? 'config\lenders.php' : 'config/lenders.php';
         $path = base_path($configPath);
 
-        $lenderKey = strtolower(str_replace(' ', '-', $this->option('name')));
+        $lenderKey = strtolower(str_replace(' ', '-', $this->option('name') ?: ''));
         $lenderLogo = strtolower($this->getNameInput());
         $lenderName = $this->option('name');
 
@@ -263,7 +260,7 @@ class AddLender extends Command
      */
     private function getNameInput(): string
     {
-        return str_replace(' ', '', $this->option('name'));
+        return str_replace(' ', '', $this->option('name') ?: '');
     }
 
     /**

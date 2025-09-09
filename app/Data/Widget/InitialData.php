@@ -11,7 +11,6 @@ use App\Models\Application\Group;
 use App\User;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Stancl\Tenancy\Contracts\Tenant;
 
 #[TypeScript]
 class InitialData extends Data
@@ -22,12 +21,12 @@ class InitialData extends Data
         public TenantData $tenant,
     ) {}
 
-    public static function fromModels(User $user, Group $group, Tenant $tenant)
+    public static function fromModels(User $user, Group $group)
     {
         return new self(
             UserData::from($user),
             GroupData::from($group),
-            TenantData::from($tenant)
+            TenantData::default(),
         );
     }
 }

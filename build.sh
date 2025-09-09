@@ -16,34 +16,32 @@ php artisan hems:populate-tables
 
 # Check to see if a tenant already exists or not. This will prevent multiple tenants from being created in
 # the same database and seeded multiple times.
-num_tenants=`echo "$(php artisan tenant:list | wc -l)-1" | bc`
+echo "# Migrate and Seed #"
 
-if [ "$num_tenants" -lt 1 ]; then
-    echo "# Adding initial tenant #"
+php artisan migrate
+php artisan db:seed
+php artisan db:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"
 
-    php -d memory_limit=-1 artisan tinker --execute='$tenant = Tenant::create(['\''id'\'' => '\'d5a6d348-747c-4c65-83ea-fcda1b724486\'', '\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_INTRODUCER_PORTAL_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_CUSTOMER_PORTAL_DOMAIN}\'']);'
+echo "# Create Quotes DB #"
 
-    echo "# Migrate and Seed Tenant #"
+mysql -u root -p${QUOTES_ROOT_PASSWORD} --host=${QUOTES_DB_HOST} -e "CREATE DATABASE ${QUOTES_DB_DATABASE};"
 
-    php artisan tenants:migrate
-    php artisan tenants:seed
-    php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"
+echo "# Create Knowledge DB #"
 
-    echo "# Create Quotes DB #"
+mysql -u root -p${KNOWLEDGE_ROOT_PASSWORD} --host=${KNOWLEDGE_DB_HOST} -e "CREATE DATABASE ${KNOWLEDGE_DB_DATABASE};"
 
-    mysql -u root -p${QUOTES_ROOT_PASSWORD} --host=${QUOTES_DB_HOST} -e "CREATE DATABASE ${QUOTES_DB_DATABASE};"
-fi
+echo "# Migrate and seed #"
 
-echo "# Migrate and seed tenants #"
-
-php artisan tenants:migrate
-php artisan tenants:seed
-php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubSeeder"
-php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubAgreementTermsSeeder"
-php artisan tenants:seed --class="Database\Seeders\Tenant\App\FormulaSeeder"
+php artisan db:seed --class="Database\Seeders\Tenant\App\ReferralHubSeeder"
+php artisan db:seed --class="Database\Seeders\Tenant\App\ReferralHubAgreementTermsSeeder"
+php artisan db:seed --class="Database\Seeders\Tenant\App\FormulaSeeder"
 php artisan migrate --database="quotes" --path="database/migrations/quotes"
+php artisan migrate --database="knowledge" --path="database/migrations/knowledge"
 php artisan db:seed --class="Database\Seeders\Quotes\QuotesSystemSeeder" --database="quotes"
-php artisan tenants:seed --class="Database\Seeders\IntroducerPortalUserSeeder"
+php artisan db:seed --class="Database\Seeders\IntroducerPortalUserSeeder"
+php artisan db:seed --class="Database\Seeders\Tenant\App\InsightsInteractionPromptsSeeder"
+php artisan db:seed --class="Database\Seeders\Knowledge\HemsTableSeeder" --database="knowledge"
+php artisan db:seed --class="Database\Seeders\IntroducerPortalUserSeeder"
 
 echo "# Fix permissions for Apache #"
 

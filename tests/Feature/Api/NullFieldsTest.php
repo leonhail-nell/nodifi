@@ -41,29 +41,33 @@ class NullFieldsTest extends TenantedTestCase
 
     #[DataProvider('famResourceProvider')]
     #[Test]
-    public function can_create_a_resource_with_all_fields_set_to_null(string $resource): void
-    {
-        if ($resource === 'bid-lenders') {
-            $attributes = $this->createBidLender($resource);
+    public function can_create_a_resource_with_all_fields_set_to_null(
+        string $resourceType,
+        string $method,
+        string $relationship,
+        string $model,
+    ): void {
+        if ($resourceType === 'bid-lenders') {
+            $attributes = $this->createBidLender($resourceType);
         } else {
-            $payload = $this->payload("fam/create-{$resource}", [
+            $payload = $this->payload("fam/create-{$resourceType}", [
                 'applicationId' => Application::factory()->create()->getKey(),
                 'assisterId' => Assister::factory()->create()->getKey(),
                 'lenderId' => Lender::factory()->create()->getKey(),
             ]);
 
-            $payload->attributes = $attributes = collect($payload->attributes)->map(fn () => null)->asResource($resource);
+            $payload->attributes = $attributes = collect($payload->attributes)->map(fn () => null)->asResource($resourceType);
 
             $this
-                ->withResourceType($resource)
+                ->withResourceType($resourceType)
                 ->doCreate($payload)
                 ->assertStatus(201);
         }
 
         // Box resources are created with attributes returned from an external source
-        if (! in_array($resource, ['boxes'])) {
+        if (! in_array($resourceType, ['boxes'])) {
             $this->assertDatabaseHas(
-                Resources::getClass($resource),
+                Resources::getClass($resourceType),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }

@@ -4,7 +4,4 @@ namespace App\Models\Passport;
 
 use Laravel\Passport\RefreshToken as PassportRefreshToken;
 
-class RefreshToken extends PassportRefreshToken
-{
-    protected $connection = 'central';
-}
+class RefreshToken extends PassportRefreshToken {}

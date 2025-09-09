@@ -40,6 +40,7 @@ class FinancialLog extends Model implements FamResource
 
     protected $guarded = [];
 
+    /** @var list<string> */
     protected $fillable = [
         'application_id',
         'kind_id',
@@ -82,11 +83,17 @@ class FinancialLog extends Model implements FamResource
         'updated_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     */
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);

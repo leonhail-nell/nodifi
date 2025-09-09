@@ -54,16 +54,25 @@ class PrivacyDisclosure extends Model implements FamResource
         'expires_at' => 'date',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(Person::class, 'person_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function loanWriter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'loan_writer_id');

@@ -31,6 +31,9 @@ class DocumentCollectionDocument extends Model
         'deleted_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\DocumentCollectionSubject, $this>
+     */
     public function subject(): BelongsTo
     {
         return $this->belongsTo(

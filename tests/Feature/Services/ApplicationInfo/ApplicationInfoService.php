@@ -225,20 +225,20 @@ abstract class ApplicationInfoService extends TenantedTestCase
         $servicing = data_get($response, 'finance-position.servicing');
         $assetPosition = data_get($response, 'finance-position.asset-position');
 
-        $this->assertContainsOnly('string', data_get($servicing, 'total-income'));
+        $this->assertContainsOnlyString(data_get($servicing, 'total-income'));
         $this->assertDecimalLength(data_get($servicing, 'total-income.Jane Smith'), 2);
         $this->assertDecimalLength(data_get($servicing, 'total-income.John Smith'), 2);
 
-        $this->assertContainsOnly('string', data_get($servicing, 'total-expenses'));
+        $this->assertContainsOnlyString(data_get($servicing, 'total-expenses'));
         $this->assertDecimalLength(data_get($servicing, 'total-expenses.general-expense'), 2);
         $this->assertDecimalLength(data_get($servicing, 'total-expenses.financial-expense'), 2);
 
         $this->assertDecimalLength(data_get($servicing, 'commitment'), 2);
-        $this->assertContainsOnly('string', array_slice($servicing, 2));
+        $this->assertContainsOnlyString(array_slice($servicing, 2));
         $this->assertDecimalLength(data_get($servicing, 'total-surplus'), 2);
-        $this->assertContainsOnly('string', array_slice($servicing, 2));
+        $this->assertContainsOnlyString(array_slice($servicing, 2));
 
-        $this->assertContainsOnly('string', $assetPosition);
+        $this->assertContainsOnlyString($assetPosition);
         $this->assertDecimalLength(data_get($assetPosition, 'total-assets'), 2);
         $this->assertDecimalLength(data_get($assetPosition, 'total-liabilities'), 2);
         $this->assertDecimalLength(data_get($assetPosition, 'total-net-position'), 2);

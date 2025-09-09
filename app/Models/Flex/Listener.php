@@ -21,7 +21,7 @@ class Listener extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
     protected $fillable = [];
 
@@ -58,21 +58,33 @@ class Listener extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Event, $this>
+     */
     public function event(): BelongsTo
     {
         return $this->belongsTo(\App\Models\Application\Event::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     */
     public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Setting, $this>
+     */
     public function setting(): BelongsTo
     {
         return $this->belongsTo(Setting::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Block, $this>
+     */
     public function block(): BelongsTo
     {
         return $this->belongsTo(Block::class);
@@ -83,6 +95,9 @@ class Listener extends Model
         return $this->morphTo();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Method, $this>
+     */
     public function method(): MorphMany
     {
         return $this->morphMany(Method::class, 'methodable');

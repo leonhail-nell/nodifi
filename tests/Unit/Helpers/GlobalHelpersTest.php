@@ -10,9 +10,9 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Stringable;
-use Tests\TenantedTestCase;
+use Tests\TestCase;
 
-class GlobalHelpersTest extends TenantedTestCase
+class GlobalHelpersTest extends TestCase
 {
     #[Test]
     public function it_handles_getting_bare_nodifi_cloud_url(): void
@@ -22,7 +22,7 @@ class GlobalHelpersTest extends TenantedTestCase
             'app.nodifi_cloud_domain' => 'nodifidata.test',
         ]);
 
-        $this->assertSame('https://nodifi.nodifidata.test', getNodifiCloudUrl());
+        $this->assertSame('https://app.nodifidata.test', getNodifiCloudUrl());
     }
 
     #[Test]
@@ -33,8 +33,8 @@ class GlobalHelpersTest extends TenantedTestCase
             'app.nodifi_cloud_domain' => 'nodifidata.test',
         ]);
 
-        $this->assertSame('https://nodifi.nodifidata.test/testing', getNodifiCloudUrl('/testing'));
-        $this->assertSame('https://nodifi.nodifidata.test/testing', getNodifiCloudUrl('testing'));
+        $this->assertSame('https://app.nodifidata.test/testing', getNodifiCloudUrl('/testing'));
+        $this->assertSame('https://app.nodifidata.test/testing', getNodifiCloudUrl('testing'));
     }
 
     #[Test]
@@ -45,9 +45,9 @@ class GlobalHelpersTest extends TenantedTestCase
             'app.nodifi_cloud_domain' => 'nodifidata.test',
         ]);
 
-        $this->assertSame('https://nodifi.nodifidata.test', getNodifiCloudUrl(null, ['testing' => null]));
-        $this->assertSame('https://nodifi.nodifidata.test/?testing=', getNodifiCloudUrl(null, ['testing' => '']));
-        $this->assertSame('https://nodifi.nodifidata.test/?testing=something', getNodifiCloudUrl(null, ['testing' => 'something']));
+        $this->assertSame('https://app.nodifidata.test', getNodifiCloudUrl(null, ['testing' => null]));
+        $this->assertSame('https://app.nodifidata.test/?testing=', getNodifiCloudUrl(null, ['testing' => '']));
+        $this->assertSame('https://app.nodifidata.test/?testing=something', getNodifiCloudUrl(null, ['testing' => 'something']));
     }
 
     #[Test]
@@ -58,9 +58,9 @@ class GlobalHelpersTest extends TenantedTestCase
             'app.nodifi_cloud_domain' => 'nodifidata.test',
         ]);
 
-        $this->assertSame('https://nodifi.nodifidata.test/something', getNodifiCloudUrl('/something', ['testing' => null]));
-        $this->assertSame('https://nodifi.nodifidata.test/something?testing=', getNodifiCloudUrl('/something', ['testing' => '']));
-        $this->assertSame('https://nodifi.nodifidata.test/something?testing=something', getNodifiCloudUrl('something', ['testing' => 'something']));
+        $this->assertSame('https://app.nodifidata.test/something', getNodifiCloudUrl('/something', ['testing' => null]));
+        $this->assertSame('https://app.nodifidata.test/something?testing=', getNodifiCloudUrl('/something', ['testing' => '']));
+        $this->assertSame('https://app.nodifidata.test/something?testing=something', getNodifiCloudUrl('something', ['testing' => 'something']));
     }
 
     #[Test]
@@ -70,7 +70,7 @@ class GlobalHelpersTest extends TenantedTestCase
             'app.nodifi_cloud_domain' => 'nodificloud.test',
         ]);
 
-        $this->assertSame('nodifi.nodificloud.test', getNodifiCloudDomain());
+        $this->assertSame('app.nodificloud.test', getNodifiCloudDomain());
     }
 
     #[Test]
@@ -79,8 +79,8 @@ class GlobalHelpersTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         $this->assertSame(
-            'https://nodifi.nodificloud.test?token=the-token',
-            getTokenisedUrl('https://nodifi.nodificloud.test', 'the-token')
+            'https://app.nodificloud.test?token=the-token',
+            getTokenisedUrl('https://app.nodificloud.test', 'the-token')
         );
     }
 
@@ -90,8 +90,8 @@ class GlobalHelpersTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         $this->assertSame(
-            'https://nodifi.nodificloud.test/some/delicious/path?token=the-token',
-            getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path', 'the-token')
+            'https://app.nodificloud.test/some/delicious/path?token=the-token',
+            getTokenisedUrl('https://app.nodificloud.test/some/delicious/path', 'the-token')
         );
     }
 
@@ -101,13 +101,13 @@ class GlobalHelpersTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         $this->assertSame(
-            'https://nodifi.nodificloud.test/?some=parameter&token=the-token',
-            getTokenisedUrl('https://nodifi.nodificloud.test/?some=parameter', 'the-token')
+            'https://app.nodificloud.test/?some=parameter&token=the-token',
+            getTokenisedUrl('https://app.nodificloud.test/?some=parameter', 'the-token')
         );
 
         $this->assertSame(
-            'https://nodifi.nodificloud.test?some=parameter&token=the-token',
-            getTokenisedUrl('https://nodifi.nodificloud.test?some=parameter', 'the-token')
+            'https://app.nodificloud.test?some=parameter&token=the-token',
+            getTokenisedUrl('https://app.nodificloud.test?some=parameter', 'the-token')
         );
     }
 
@@ -117,13 +117,13 @@ class GlobalHelpersTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         $this->assertSame(
-            'https://nodifi.nodificloud.test/some/delicious/path?some=parameter&token=the-token',
-            getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path?some=parameter', 'the-token')
+            'https://app.nodificloud.test/some/delicious/path?some=parameter&token=the-token',
+            getTokenisedUrl('https://app.nodificloud.test/some/delicious/path?some=parameter', 'the-token')
         );
 
         $this->assertSame(
-            'https://nodifi.nodificloud.test/some/delicious/path/?some=parameter&token=the-token',
-            getTokenisedUrl('https://nodifi.nodificloud.test/some/delicious/path/?some=parameter', 'the-token')
+            'https://app.nodificloud.test/some/delicious/path/?some=parameter&token=the-token',
+            getTokenisedUrl('https://app.nodificloud.test/some/delicious/path/?some=parameter', 'the-token')
         );
     }
 
@@ -291,22 +291,6 @@ class GlobalHelpersTest extends TenantedTestCase
             'string',
             [],
         ], array_of_strings(['string', []]));
-    }
-
-    #[Test]
-    public function it_handles_no_linked_domains_when_resolving_subdomain(): void
-    {
-        $originalDomain = tenant()->domains->first()->domain;
-
-        $this->assertSame('nodifi', getCurrentTenantSubdomain());
-
-        tenant()->domains->each->delete();
-
-        tenant()->refresh();
-
-        $this->assertSame('app', getCurrentTenantSubdomain());
-
-        $this->setTenantDomain($originalDomain);
     }
 }
 

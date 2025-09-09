@@ -17,6 +17,7 @@ class WebhookSubscription extends Model
     use HasFactory;
     use HasSnowflakes;
 
+    /** @var list<string> */
     protected $fillable = [
         'user_id',
         'group_id',
@@ -40,11 +41,17 @@ class WebhookSubscription extends Model
         $query->where('active', true);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Webhooks\WebhookNotification, $this>
+     */
     public function notifications(): HasMany
     {
         return $this->hasMany(WebhookNotification::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);

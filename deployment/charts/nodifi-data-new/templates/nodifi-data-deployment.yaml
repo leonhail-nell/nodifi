@@ -59,10 +59,12 @@ spec:
               value: mysql
             - name: APP_DB_HOST
               value: mysql
-            - name: APP_DB_DATABASE
-              value: dat_d5a6d348-747c-4c65-83ea-fcda1b724486
             - name: QUOTES_DB_HOST
               value: mysql
+            - name: KNOWLEDGE_DB_HOST
+              value: mysql
+            - name: APP_DB_DATABASE
+              value: dat_d5a6d348-747c-4c65-83ea-fcda1b724486
             - name: MAIL_HOST
               value: mailpit
             - name: MAIL_PORT

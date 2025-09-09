@@ -15,8 +15,6 @@ use App\Http\Controllers\Salesforce\SalesforceToolController;
 use App\Http\Middleware\SalesforceCanvasMiddleware;
 use Illuminate\Support\Facades\Route;
 use Spatie\Csp\AddCspHeaders;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
-use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,9 +27,6 @@ Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'h
 
 Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 Route::get('broker-acknowledgement/{hashId}', BrokerAcknowledgementController::class)->name('broker-acknowledgement');
-
-// This is for the old SF org and will be removed
-Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
 
 Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.NodifiPolicy::class)->group(function () {
     Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
@@ -50,8 +45,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 });
 
 Route::middleware([
-    InitializeTenancyByDomain::class,
-    PreventAccessFromCentralDomains::class,
     'throttle:tenant',
 ])->group(function () {
     Route::webhooks('webhooks/applications/psp', 'applications.psp');

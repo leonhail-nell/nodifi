@@ -26,6 +26,7 @@ final class GroupAppManagerTest extends IncludeRelatedResource
         string $resource,
         string $relationship,
         string $relationshipName,
+        string $model,
     ): void {
         $state = sprintf('with%s', Str::ucfirst($relationship));
 

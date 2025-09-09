@@ -46,7 +46,10 @@ class SalesforceCanvasMiddleware
     private function setRequest(Request $request): void
     {
         if ($request->filled('signed_request')) {
-            [$this->signature, $this->context] = array_pad(explode('.', $request->input('signed_request')), 2, null);
+            [$signature, $context] = array_pad(explode('.', $request->input('signed_request')), 2, null);
+
+            $this->signature = $signature ?? '';
+            $this->context = $context ?? '';
             $decodedContext = json_decode(base64_decode($this->context), true);
             $request->merge(data_get($decodedContext, 'context.environment.parameters') ?: []);
         }
@@ -86,7 +89,7 @@ class SalesforceCanvasMiddleware
     private function ensureSignatureValid(): void
     {
         abort_unless(
-            collect($this->signingSecrets)->map(fn (string $secret) => hash_equals(base64_encode(hash_hmac('sha256', $this->context, $secret, true)), $this->signature))->filter()->count(),
+            collect($this->signingSecrets)->map(fn (string $secret) => hash_equals(base64_encode(hash_hmac('sha256', $this->context, $secret, true)), $this->signature))->filter()->isNotEmpty(),
             Response::HTTP_UNAUTHORIZED
         );
     }

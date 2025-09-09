@@ -15,7 +15,6 @@ class InitializeController extends Controller
         return response(InitialData::from(
             $secrets->user(),
             $secrets->group(),
-            $secrets->tenant()
         ), 200);
     }
 }

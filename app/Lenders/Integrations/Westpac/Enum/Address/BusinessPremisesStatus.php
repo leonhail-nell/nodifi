@@ -23,7 +23,6 @@ enum BusinessPremisesStatus: string implements HasLabel
             self::Leased => 'Leased',
             self::Own => 'Own',
             self::RunFromHome => 'Run from home',
-            default => $this->value
         };
     }
 }

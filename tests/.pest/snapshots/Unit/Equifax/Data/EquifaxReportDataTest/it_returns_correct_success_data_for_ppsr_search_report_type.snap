@@ -34,7 +34,7 @@
             {
                 "registrationNumber": "",
                 "restrictionDetail": "Sample description detail",
-                "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
+                "link": "http:\/\/localhost\/s3\/ppsr-detail-certificate-pdf.pdf",
                 "fileSize": "0.25 MB",
                 "fileName": "ppsr-detail-certificate-pdf.pdf",
                 "description": "Search Certificate"
@@ -42,7 +42,7 @@
             {
                 "registrationNumber": "",
                 "restrictionDetail": "Sample description detail",
-                "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
+                "link": "http:\/\/localhost\/s3\/ppsr-detail-certificate-pdf.pdf",
                 "fileSize": "0.25 MB",
                 "fileName": "ppsr-detail-certificate-pdf.pdf",
                 "description": "Search Certificate"

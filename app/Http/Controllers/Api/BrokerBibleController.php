@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\BrokerBible\Lender as LenderResource;
 use App\Models\Application\EventLog;
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 

@@ -121,7 +121,7 @@ class DataHelpers
         $string = preg_replace("/[\s-]+/", ' ', $string);
 
         // Convert whitespaces and underscore to dash
-        $string = preg_replace("/[\s_]/", '-', $string);
+        $string = preg_replace("/[\s_]/", '-', $string ?: '');
 
         return $string;
     }
@@ -134,7 +134,7 @@ class DataHelpers
         $string = preg_replace("/[\s_]+/", ' ', $string);
 
         // Convert whitespaces and dash to underscore
-        $string = preg_replace("/[\s-]/", '_', $string);
+        $string = preg_replace("/[\s-]/", '_', $string ?: '');
 
         return $string;
     }
@@ -346,25 +346,6 @@ class DataHelpers
         }
 
         return array_keys($arr) !== range(0, count($arr) - 1);
-    }
-
-    public static function changeEnvironmentVariable($key, $value)
-    {
-        $path = base_path('.env');
-
-        if (is_bool(env($key))) {
-            $old = env($key) ? 'true' : 'false';
-        } elseif (env($key) === null) {
-            $old = 'null';
-        } else {
-            $old = env($key);
-        }
-
-        if (file_exists($path)) {
-            file_put_contents($path, str_replace(
-                "{$key}=".$old, "{$key}=".$value, file_get_contents($path)
-            ));
-        }
     }
 
     public static function setZeroIfNull($value)

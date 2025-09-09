@@ -12,23 +12,6 @@ use Tests\TenantedTestCase;
 
 class LeadRelatedDataHelpersTest extends TenantedTestCase
 {
-    public static function leadChannelDataProvider(): iterable
-    {
-        yield 'Online Loans' => ['onlineloans', 'OLOANS'];
-
-        yield 'Loan Market' => ['loanmarket', 'LMAF'];
-
-        yield 'Plan' => ['plan', 'LMAF'];
-
-        yield 'Choice' => ['choice', 'LMAF'];
-
-        yield 'Fast' => ['fast', 'LMAF'];
-
-        yield 'Nodifi' => ['nodifi', 'NODIFI'];
-
-        yield 'Totally Random' => ['totallyrandom', 'NODIFI'];
-    }
-
     public static function loanTypeProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance', '0122e0000004Na2AAE'];
@@ -126,19 +109,6 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
             ],
             null,
         ];
-    }
-
-    #[DataProvider('leadChannelDataProvider')]
-    #[Test]
-    public function it_correctly_identifies_the_lead_channel(string $domain, string $channel): void
-    {
-        $originalDomain = tenant()->domains->first()->domain;
-
-        $this->setTenantDomain("{$domain}.localhost");
-
-        $this->assertSame($channel, LeadRelatedDataHelpers::getChannel());
-
-        $this->setTenantDomain($originalDomain);
     }
 
     #[DataProvider('loanTypeProvider')]

@@ -40,7 +40,7 @@ it('returns correct success data for ppsr search report type', function () {
         'report_type' => ReportType::PpsrSearch->value,
     ]);
 
-    $ppsrDetails = PpsrDetail::factory(2)
+    PpsrDetail::factory(2)
         ->searchCertificate()
         ->for($equifaxReport)
         ->create();

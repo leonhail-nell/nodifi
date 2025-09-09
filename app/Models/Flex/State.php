@@ -20,7 +20,7 @@ class State extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
     protected $fillable = [];
 
@@ -54,16 +54,25 @@ class State extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     */
     public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\StateType, $this>
+     */
     public function stateType(): BelongsTo
     {
         return $this->belongsTo(StateType::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Method, $this>
+     */
     public function methods(): MorphMany
     {
         return $this->morphMany(Method::class, 'methodable');

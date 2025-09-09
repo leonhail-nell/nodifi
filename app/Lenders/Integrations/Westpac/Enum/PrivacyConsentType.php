@@ -23,7 +23,6 @@ enum PrivacyConsentType: string implements HasLabel
             self::NotHeld => 'Not Held',
             self::Signed => 'Signed',
             self::Electronic => 'Electronic',
-            default => $this->value
         };
     }
 }

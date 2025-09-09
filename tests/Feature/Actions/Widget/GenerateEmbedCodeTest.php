@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use RuntimeException;
-use Stancl\Tenancy\Facades\Tenancy;
 use Tests\TenantedTestCase;
 
 #[Group('Widget')]
@@ -35,7 +33,6 @@ class GenerateEmbedCodeTest extends TenantedTestCase
         $embedCode = $this->action->__invoke(
             $this->resolveActor('admin'),
             $this->resolveActor('admin')->groups->first(),
-            tenant()
         );
 
         $this->assertEquals(<<<'DOC'
@@ -78,22 +75,5 @@ DOC, $embedCode);
     src="http://localhost/widget/nodificx.js"
 ></script>
 DOC, $embedCode);
-    }
-
-    #[Test]
-    public function it_fails_gracefully_in_non_tenant_context(): void
-    {
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionCode(1);
-
-        $user = $this->resolveActor('admin');
-        $group = $this->resolveActor('admin')->groups->first();
-
-        Tenancy::central(function () use ($user, $group) {
-            $this->action->__invoke(
-                $user,
-                $group
-            );
-        });
     }
 }

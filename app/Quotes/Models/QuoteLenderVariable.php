@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class QuoteLenderVariable extends Model
 {
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Quotes\Models\QuoteLender, $this>
+     */
     public function quoteLender(): BelongsTo
     {
         return $this->belongsTo(QuoteLender::class);

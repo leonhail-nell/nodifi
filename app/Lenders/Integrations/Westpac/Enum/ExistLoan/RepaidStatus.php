@@ -20,7 +20,6 @@ enum RepaidStatus: string implements HasLabel
         return match ($this) {
             self::Repaid => 'Repaid',
             self::ToBeRepaid => 'To Be Repaid',
-            default => $this->value
         };
     }
 }

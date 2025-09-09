@@ -26,6 +26,7 @@ class CreditPaper extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'report_uri',
@@ -54,11 +55,17 @@ class CreditPaper extends Model
         });
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

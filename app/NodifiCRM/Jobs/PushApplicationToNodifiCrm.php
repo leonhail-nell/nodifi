@@ -50,10 +50,10 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
         $introducerContactId = null;
 
         if (filled($this->application->referredBy)) {
-            $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->application->owner->id)), 'records.0.Id');
+            $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->application->owner_user_id)), 'records.0.Id');
             SyncIntroducer::dispatchSync($introducer = $this->application->referredBy, $this->application->owner);
 
-            $introducerAccountId = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup?->id ?? '', $ownerId)), 'records.0.Id');
+            $introducerAccountId = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id ?? '', $ownerId)), 'records.0.Id');
             $introducerContactId = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
 
             throw_unless(

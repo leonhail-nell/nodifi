@@ -36,8 +36,8 @@ class IndexRowData extends Data
     public static function fromFinancialObject(FinancialObject $financialObject): self
     {
         return new self(
-            id: $financialObject->asset?->id ?? $financialObject->liabilities->first()?->id,
-            kind: $financialObject->asset?->kind?->id ?? $financialObject->liabilities->first()?->kind?->id,
+            id: $financialObject->asset->id ?? $financialObject->liabilities->first()?->id,
+            kind: $financialObject->asset->kind->id ?? $financialObject->liabilities->first()?->kind?->id,
             details1: $financialObject->asset?->kind?->name ?: $financialObject->liabilities->first()?->kind?->name ?: '',
             details2: static::description($financialObject),
             details3: $financialObject->asset->financial_institution ?? $financialObject->liabilities->map->financial_institution_name->join(', '),

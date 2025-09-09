@@ -125,6 +125,7 @@ it('pushes a lead into salesforce', function () {
 
 it('doesnt push a lead to NodifiCRM if associated to specific forms', function (Form $form) {
     Queue::fake([
+        CreateFoldersForApplication::class,
         PushLeadToNodifiCrm::class,
     ]);
 
@@ -257,6 +258,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
 
 it('will use the lead purchase price if there is not loan amount on the loan resource for Asset Finance Exchange', function () {
     Queue::fake([
+        CreateFoldersForApplication::class,
         PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
     ]);
@@ -342,6 +344,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
 
 it('will set the state value from the introducer for both the Account & Contact when from Asset Finance Exchange', function (?AuState $expectedAccountState, ?AuState $expectedContactState) {
     Queue::fake([
+        CreateFoldersForApplication::class,
         PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
     ]);
@@ -559,6 +562,7 @@ it('will set the state value from the introducer for both the Account & Contact 
 
 it('will append the purchase kind to the notes if the notes do not exists', function () {
     Queue::fake([
+        CreateFoldersForApplication::class,
         PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
         SyncIntroducer::class,
@@ -717,6 +721,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
 
 it('will not throw an undefined error if introducer default group has no referral agreement executor', function () {
     Queue::fake([
+        CreateFoldersForApplication::class,
         SyncNoteToNodifiCrm::class,
         PushAttributionToNodifiCRM::class,
     ]);
@@ -928,6 +933,7 @@ it('will not throw an undefined error if introducer default group has no referra
 
 it('will use the nodificrm_id on an introducer user and group without triggering the sync introducer job if explicitly set in Nodifi', function () {
     Queue::fake([
+        CreateFoldersForApplication::class,
         PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
         SyncIntroducer::class,
@@ -1048,6 +1054,7 @@ it('will map the introducer contact details correctly', function (
 ) {
     Queue::fake([
         SyncNoteToNodifiCrm::class,
+        CreateFoldersForApplication::class,
         PushAttributionToNodifiCRM::class,
     ]);
 

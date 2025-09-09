@@ -3,16 +3,3 @@
 namespace App {
     class User extends \Illuminate\Database\Eloquent\Model {}
 }
-
-namespace Laravel\Passport {
-    class Client extends \Illuminate\Database\Eloquent\Model {}
-
-    class Token extends \Illuminate\Database\Eloquent\Model
-    {
-        /** @phpstan-return \Illuminate\Database\Eloquent\Relations\BelongsTo<\Laravel\Passport\Client, $this> */
-        public function client();
-
-        /** @phpstan-return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this> */
-        public function user();
-    }
-}

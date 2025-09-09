@@ -14,12 +14,8 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 describe(CheckSMSStatus::class, function () {
-    beforeEach(function () {
-        $this->tenantKey = tenant()->getTenantKey();
-    });
-
     it('logs info and does nothing if there are no SMS messages in a sending state', function () {
-        $this->artisan('sms:check-status '.$this->tenantKey)
+        $this->artisan('sms:check-status')
             ->expectsOutput('No pending SMS messages found.')
             ->assertExitCode(0);
     });
@@ -46,7 +42,7 @@ describe(CheckSMSStatus::class, function () {
                 ],
             ]);
 
-        $this->artisan(sprintf('sms:check-status %s %s', $this->tenantKey, $application->id))
+        $this->artisan(sprintf('sms:check-status %s', $application->id))
             ->expectsOutput('Checking SMS status for specific application: '.$application->id)
             ->assertExitCode(0);
 
@@ -86,7 +82,7 @@ describe(CheckSMSStatus::class, function () {
                 'external_id' => '021d4910-658a-4d5c-b253-f8ee5c78e254',
             ]);
 
-        $this->artisan('sms:check-status '.$this->tenantKey)
+        $this->artisan('sms:check-status')
             ->assertExitCode(0);
 
         expect(SmsMessage::all())
@@ -111,7 +107,7 @@ describe(CheckSMSStatus::class, function () {
                 'external_id' => '021d4910-658a-4d5c-b253-f8ee5c78e252',
             ]);
 
-        $this->artisan('sms:check-status '.$this->tenantKey)
+        $this->artisan('sms:check-status')
             ->assertExitCode(0);
 
         expect(SmsMessage::all())
@@ -131,7 +127,7 @@ describe(CheckSMSStatus::class, function () {
                 'external_id' => '021d4910-658a-4d5c-b253-f8ee5c78e252',
             ]);
 
-        $this->artisan('sms:check-status '.$this->tenantKey)
+        $this->artisan('sms:check-status')
             ->assertExitCode(0);
 
         expect(SmsMessage::all())

@@ -18,6 +18,7 @@ class Location extends Model
     // base `route`
     public $baseRoute = 'locations';
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'postcode',

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enablement\Http\Controllers\SubmitCoPilotController;
 use App\Enums\Crm;
 use App\Events\Services\TriggeredService;
@@ -188,7 +189,10 @@ describe(SubmitCoPilotController::class, function () {
     });
 
     it('will successfully send to NodifiCRM and realign group/ownership on the application to suit the standard opp ownership change', function () {
-        Queue::fake(PushApplicationToNodifiCrm::class);
+        Queue::fake([
+            PushApplicationToNodifiCrm::class,
+            CreateFoldersForApplication::class,
+        ]);
 
         $hub = ReferralHub::supportsCoPilot()
             ->first();
@@ -225,6 +229,7 @@ describe(SubmitCoPilotController::class, function () {
         Queue::fake([
             PushApplicationToNodifiCrm::class,
             SyncReferredByApplication::class,
+            CreateFoldersForApplication::class,
         ]);
 
         $hub = ReferralHub::supportsCoPilot()
@@ -263,6 +268,7 @@ describe(SubmitCoPilotController::class, function () {
     it('allows submission of a co-pilot application if created via the original lead process', function () {
         Queue::fake([
             PushApplicationToNodifiCrm::class,
+            CreateFoldersForApplication::class,
         ]);
         $hub = ReferralHub::supportsCoPilot()
             ->first();

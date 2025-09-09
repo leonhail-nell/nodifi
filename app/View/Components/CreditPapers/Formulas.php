@@ -6,7 +6,6 @@ namespace App\View\Components\CreditPapers;
 
 use App\Models\Application\CreditPaper;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\View\Component;
@@ -23,7 +22,7 @@ final class Formulas extends Component
         private readonly Collection $formulas,
     ) {}
 
-    public function render(): View|Closure|string
+    public function render(): View|string
     {
         if (! $this->shouldDisplayFormulasPage($this->creditPaper)) {
             return '';

@@ -32,7 +32,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
         throw_unless($accountRecordTypeId, new RuntimeException('No RecordTypeId found for Account - Organisation'));
 
         $contactRecordTypeId = $recordTypes->where('SobjectType', 'Contact')->where('Name', 'Contact')->pluck('Id')->first();
-        throw_unless($accountRecordTypeId, new RuntimeException('No RecordTypeId found for Contact - Contact'));
+        throw_unless($contactRecordTypeId, new RuntimeException('No RecordTypeId found for Contact - Contact'));
 
         $introducerAccountId = data_get($salesforce->query("SELECT Id FROM Account WHERE NodifiID__c = '{$this->introducer->default_group_id}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
         $introducerContactId = data_get($salesforce->query("SELECT Id FROM Contact WHERE NodifiID__c = '{$this->introducer->id}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');

@@ -4,7 +4,6 @@ use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Money\Money;
 use App\Services\NodifiPortalLotteryService;
 use GuzzleHttp\Psr7\Utils;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 /*
@@ -65,14 +64,14 @@ if (! function_exists('getMiddlewareData')) {
 if (! function_exists('getCurrentTenant')) {
     function getCurrentTenant(): string
     {
-        return tenancy()->tenant->name ?? 'Nodifi';
+        return 'Nodifi';
     }
 }
 
 if (! function_exists('getCurrentTenantSubDomain')) {
     function getCurrentTenantSubDomain(): ?string
     {
-        return Arr::first(explode('.', tenant()->domains->first()?->domain ?: '')) ?: 'app';
+        return 'app';
     }
 }
 
@@ -93,7 +92,7 @@ if (! function_exists('getNodifiDataUrl')) {
     {
         $protocol = config('app.nodifi_cloud_protocol');
         $subDomain = getCurrentTenantSubDomain();
-        $domain = Arr::last(config('tenancy.central_domains'));
+        $domain = config('app.tenant_domain');
 
         return "{$protocol}://{$subDomain}.{$domain}";
     }
@@ -217,16 +216,14 @@ if (! function_exists('getGroupSlug')) {
 if (! function_exists('getDefaultAssister')) {
     function getDefaultAssister()
     {
-        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
-
-        return Assister::tryFrom(config("tenants.{$tenant}.assisters.default"));
+        return Assister::nodifiReferralHub();
     }
 }
 
 if (! function_exists('getCurrentTenantDomain')) {
-    function getCurrentTenantDomain(): ?string
+    function getCurrentTenantDomain(): string
     {
-        return tenant()->domains->first()?->domain;
+        return 'app';
     }
 }
 
@@ -240,7 +237,7 @@ if (! function_exists('nodifiPortalLottery')) {
 if (! function_exists('isAfx')) {
     function isAfx(): bool
     {
-        return Str::of(request()->header('host') ?? '')->contains(config('app.afx_domains'));
+        return Str::of(request()->host())->contains(config('app.afx_domains'));
     }
 }
 

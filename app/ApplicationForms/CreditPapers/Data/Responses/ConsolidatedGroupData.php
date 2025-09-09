@@ -27,16 +27,16 @@ class ConsolidatedGroupData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->consolidatedGroup?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->consolidatedGroup?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->consolidatedGroup?->pageBreak ?? true,
-            financialScorecard: $creditPaper->report_data->consolidatedGroup?->financialScorecard ?? true,
-            profitability: $creditPaper->report_data->consolidatedGroup?->profitability ?? true,
-            cashFlow: $creditPaper->report_data->consolidatedGroup?->cashFlow ?? true,
-            fundingAndDebtServicing: $creditPaper->report_data->consolidatedGroup?->fundingAndDebtServicing ?? true,
-            businessValue: $creditPaper->report_data->consolidatedGroup?->businessValue ?? true,
-            industryAnalysis: $creditPaper->report_data->consolidatedGroup?->industryAnalysis ?? true,
-            observations: $creditPaper->report_data->consolidatedGroup?->observations ?? true,
+            enabled: $creditPaper->report_data->sections?->consolidatedGroup->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->consolidatedGroup->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->consolidatedGroup->pageBreak ?? true,
+            financialScorecard: $creditPaper->report_data->consolidatedGroup->financialScorecard ?? true,
+            profitability: $creditPaper->report_data->consolidatedGroup->profitability ?? true,
+            cashFlow: $creditPaper->report_data->consolidatedGroup->cashFlow ?? true,
+            fundingAndDebtServicing: $creditPaper->report_data->consolidatedGroup->fundingAndDebtServicing ?? true,
+            businessValue: $creditPaper->report_data->consolidatedGroup->businessValue ?? true,
+            industryAnalysis: $creditPaper->report_data->consolidatedGroup->industryAnalysis ?? true,
+            observations: $creditPaper->report_data->consolidatedGroup->observations ?? true,
         );
     }
 }

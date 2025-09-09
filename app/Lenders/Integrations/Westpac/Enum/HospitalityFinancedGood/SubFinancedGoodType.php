@@ -30,7 +30,6 @@ enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContrac
             self::Kitchen => 'Kitchen',
             self::Gaming => 'Gaming',
             self::OtherHospitalityAndLeisure => 'Other',
-            default => $this->value
         };
     }
 }

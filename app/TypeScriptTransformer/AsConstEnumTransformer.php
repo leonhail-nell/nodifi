@@ -20,7 +20,7 @@ class AsConstEnumTransformer implements Transformer
             return $this->transformSpatieEnum($class);
         }
 
-        if (method_exists($class, 'isEnum') && $class->isEnum()) {
+        if ($class->isEnum()) {
             return $this->transformNativeEnum($class);
         }
 

@@ -31,8 +31,8 @@ class GetSmsMessagesController
     }
 
     /**
-     * @param \Illuminate\Pagination\LengthAwarePaginator<array-key, \App\Models\Application\SmsMessage>
-     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Models\Application\SmsMessage>
+     * @param  \Illuminate\Pagination\LengthAwarePaginator<array-key, \App\Models\Application\SmsMessage>  $smsMessages
+     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\SMS\Data\Responses\SmsData>
      */
     private function groupPaginatedSmsMessages(LengthAwarePaginator $smsMessages): PaginatedDataCollection
     {
@@ -43,7 +43,7 @@ class GetSmsMessagesController
                     || (filled($chunk->last()->recipient_id) && $chunk->last()->recipient_id === $sms->recipient_id)
                     || (is_null($chunk->last()->recipient_id) && $chunk->last()->mobile_number === $sms->mobile_number);
             })
-            ->map(fn ($chunk) => SmsData::fromSmsMessages($chunk));
+            ->map(SmsData::fromSmsMessages(...));
 
         $smsMessages->setCollection($groupConsecutive);
 

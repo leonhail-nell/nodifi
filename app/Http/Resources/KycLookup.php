@@ -56,7 +56,7 @@ class KycLookup extends JsonResource
             return null;
         }
 
-        return URL::tenantTemporarySignedRoute('kyc.reports.pdf.show', Date::now()->addMinutes(10), [
+        return URL::temporarySignedRoute('kyc.reports.pdf.show', Date::now()->addMinutes(10), [
             'lookup' => $this->resource,
         ]);
     }
@@ -67,7 +67,7 @@ class KycLookup extends JsonResource
             return null;
         }
 
-        return URL::tenantTemporarySignedRoute('kyc.reports.tree.show', Date::now()->addMinutes(10), [
+        return URL::temporarySignedRoute('kyc.reports.tree.show', Date::now()->addMinutes(10), [
             'lookup' => $this->resource,
         ]);
     }

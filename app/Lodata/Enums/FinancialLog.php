@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lodata\Enums;
 
-use App\Nodifi\Enum\Kinds\FinancialLog as FinancialLogNodifiKind;
+use App\Nodifi\Enum\Kinds;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -29,18 +29,17 @@ enum FinancialLog: string
 
     case Clawback = 'Clawback';
 
-    public function toNodifi(): ?FinancialLogNodifiKind
+    public function toNodifi(): Kinds\FinancialLog
     {
-        return match (true) {
-            self::OriginationFee => FinancialLogNodifiKind::originationFee(),
-            self::Brokerage => FinancialLogNodifiKind::brokerage(),
-            self::AggregatorCommission => FinancialLogNodifiKind::aggregatorCommission(),
-            self::Redraw => FinancialLogNodifiKind::redraw(),
-            self::Trail => FinancialLogNodifiKind::trail(),
-            self::Insurance => FinancialLogNodifiKind::insurance(),
-            self::ReferralFee => FinancialLogNodifiKind::referralFee(),
-            self::Clawback => FinancialLogNodifiKind::clawback(),
-            default => null,
+        return match ($this) {
+            self::OriginationFee => Kinds\FinancialLog::originationFee(),
+            self::Brokerage => Kinds\FinancialLog::brokerage(),
+            self::AggregatorCommission => Kinds\FinancialLog::aggregatorCommission(),
+            self::Redraw => Kinds\FinancialLog::redraw(),
+            self::Trail => Kinds\FinancialLog::trail(),
+            self::Insurance => Kinds\FinancialLog::insurance(),
+            self::ReferralFee => Kinds\FinancialLog::referralFee(),
+            self::Clawback => Kinds\FinancialLog::clawback(),
         };
     }
 }

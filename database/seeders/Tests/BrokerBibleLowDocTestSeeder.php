@@ -2,14 +2,14 @@
 
 namespace Database\Seeders\Tests;
 
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use Illuminate\Database\Seeder;
 
 class BrokerBibleLowDocTestSeeder extends Seeder
 {
     public function run(): void
     {
-        /** @var \App\Models\Central\Lender $lender */
+        /** @var \App\Models\Knowledge\Lender $lender */
         $lender = Lender::factory()->prime()->active()->create([
             'name' => 'The Prime Lender',
             'logo' => 'lender-logo-theprimelender',

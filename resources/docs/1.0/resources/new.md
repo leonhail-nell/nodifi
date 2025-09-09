@@ -92,6 +92,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Developer extends Model
 {
+    /** @var list<string> */
     protected $fillable = [
         // add columns that can be filled here (excluding the id and timestamps fields)
         'name',

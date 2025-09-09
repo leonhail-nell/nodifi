@@ -64,6 +64,7 @@ class CompanyWithPrivateMotorVehicleSale extends SubmissionScenarioSeeder
                 'engine_number' => '454323453FDF',
                 'registration_number' => 'ABC123',
                 'nvic' => null,
+                'vendor_type' => (string) Values\SaleType::dealer(),
             ])
         );
     }

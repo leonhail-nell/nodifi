@@ -116,7 +116,7 @@ class QuotesController extends Controller
             abnRegisteredTerm: $request->abnRegisteredTerm,
             gstRegisteredTerm: $request->gstRegisteredTerm,
             preferredRate: $request->preferredRate,
-            assetBroker: YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
+            assetBroker: YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)->value ?? 'No',
             nvic: $request->nvic,
             tradeInValue: $request->tradeInValue
         );

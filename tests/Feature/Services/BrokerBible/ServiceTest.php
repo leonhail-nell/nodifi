@@ -2,18 +2,20 @@
 
 declare(strict_types=1);
 
-use App\Models\Central\Lender;
-use App\Models\Central\LenderContact;
+use App\Models\Knowledge\Lender;
+use App\Models\Knowledge\LenderContact;
 use Database\Seeders\Tests\PrimeLenderTestSeeder;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FlagsFeatures;
-use Tests\TenantedTestCase;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\ResolvesTestingActors;
+use Tests\KnowledgeTestCase;
 
 uses(
-    TenantedTestCase::class,
-    FlagsFeatures::class,
-)->group('BrokerBible');
+    KnowledgeTestCase::class,
+    AuthenticatesApiUsers::class,
+    ResolvesTestingActors::class,
+)->group('Knowledge');
 
 beforeEach(function () {
     config(['features.broker_bible.enabled' => true]);
@@ -260,7 +262,7 @@ it('returns loan types alphabetically', function () {
 });
 
 it('returns facets alphabetically', function () {
-    /** @var \App\Models\Central\Lender $lender */
+    /** @var \App\Models\Knowledge\Lender $lender */
     $lender = Lender::factory()->active()->create();
     $lender->facets()->createMany([
         ['type' => 'pay-day-lender', 'applicant_type' => 'Consumer'],

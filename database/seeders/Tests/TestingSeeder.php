@@ -12,7 +12,9 @@ use App\Models\Application\Theme;
 use App\Models\Application\ValidationRule;
 use App\Models\Application\Visa;
 use App\User;
-use Database\Seeders\RolesTableSeeder;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\Lenders\LenderGroupSeeder;
+use Database\Seeders\PlatformsSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Hash;
@@ -28,7 +30,11 @@ class TestingSeeder extends Seeder
 
     public function run(): void
     {
-        $this->call(RolesTableSeeder::class);
+        $this->call([
+            DatabaseSeeder::class,
+            PlatformsSeeder::class,
+            LenderGroupSeeder::class,
+        ]);
 
         $this
             ->organisation()
@@ -66,6 +72,7 @@ class TestingSeeder extends Seeder
     {
         $this->theme = Theme::firstOrCreate([
             'id' => 1,
+        ], [
             'name' => 'Testing',
             'slug' => 'testing',
             'organisation_id' => $this->organisation->id,

@@ -52,6 +52,9 @@ class KycLookup extends Model
         return new KycLookupBuilder($query);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

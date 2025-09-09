@@ -16,7 +16,7 @@ class QuoteSettingPolicy
             return true;
         }
 
-        if (! $user->userSetting->can_select_quote) {
+        if ($user->userSetting?->can_select_quote === 0) {
             return false;
         }
 

@@ -1,12 +1,7 @@
-<?php 
+<?php
 
-	$bgcolor = '';
+	$bgcolor = '#201547';
 
-	if(isset(tenant()->domains))
-		$bgcolor = '#f6f8fb';
-	else
-		$bgcolor = '#201547';
-	
 ?>
 <!DOCTYPE html>
 <html>

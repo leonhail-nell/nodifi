@@ -21,7 +21,7 @@ abstract class ApplicationSubmission extends Action
     ) {}
 
     /**
-     * @param  callable(\App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler)  $next
+     * @param  (callable(\App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler): mixed)  $next
      */
     public function __invoke(SubmissionTraveler $traveler, callable $next)
     {
@@ -36,9 +36,6 @@ abstract class ApplicationSubmission extends Action
 
     abstract public function execute(): void;
 
-    /**
-     * @throws \Throwable
-     */
     public function ensureValidAction(): self
     {
         return $this;

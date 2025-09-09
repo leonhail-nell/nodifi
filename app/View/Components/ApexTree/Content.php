@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Kinds;
 use App\Values\Abn;
 use App\Values\Acn;
 use App\Values\AustralianPhoneNumber;
-use InvalidArgumentException;
 
 readonly class Content
 {
@@ -43,7 +42,6 @@ readonly class Content
         return match (true) {
             $entity instanceof PersonEntityData => self::fromPerson($entity, $partKindName, $purpose),
             $entity instanceof BusinessEntityData => self::fromBusiness($entity, $partKindName, $purpose),
-            default => throw new InvalidArgumentException('Unhandled entity type')
         };
     }
 

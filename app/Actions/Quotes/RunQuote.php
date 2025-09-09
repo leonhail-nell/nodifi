@@ -94,7 +94,7 @@ class RunQuote
             'vendor_type' => $this->saleType($request->saleType()),
             'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())?->value,
             'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
-            'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
+            'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)->value ?? 'No',
             'electric_vehicle' => $request->electricVehicle()?->value ?: ElectricVehicle::No->value,
             'has_credit_score' => $request->hasCreditScore(),
             'use_defaults' => 'No',

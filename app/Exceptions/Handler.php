@@ -49,7 +49,6 @@ class Handler extends ExceptionHandler
     private function isInertia(Request $request): bool
     {
         return config('app.env') === 'production'
-            && tenancy()->initialized
             && ($request->acceptsHtml() || $request->inertia());
     }
 }

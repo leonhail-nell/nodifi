@@ -79,7 +79,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::TractorWheeled => 'Tractor - Wheeled',
             self::TractorFrontAttachments => 'Tractor Front Attachments',
             self::OtherAgricultural => 'Other',
-            default => $this->value
         };
     }
 }

@@ -45,6 +45,7 @@ class Liability extends Model
     // base `route`
     public $baseRoute = 'liabilities';
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'amount_financed',
@@ -119,6 +120,8 @@ class Liability extends Model
 
     /**
      * Return Application attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -127,6 +130,8 @@ class Liability extends Model
 
     /**
      * Return businesses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -135,6 +140,8 @@ class Liability extends Model
 
     /**
      * Return people attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -143,6 +150,8 @@ class Liability extends Model
 
     /**
      * Return assets attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -151,6 +160,8 @@ class Liability extends Model
 
     /**
      * Return expenses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -159,6 +170,8 @@ class Liability extends Model
 
     /**
      * Return kind attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     #[LodataRelationship(name: 'Kind')]
     public function kind(): BelongsTo
@@ -168,6 +181,8 @@ class Liability extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {

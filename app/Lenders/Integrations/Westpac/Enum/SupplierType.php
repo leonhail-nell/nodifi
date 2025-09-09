@@ -61,7 +61,6 @@ enum SupplierType: string implements HasLabel, Nodifiable
             self::Refinance => 'Refinance',
             self::Rollover => 'Rollover',
             self::OtherUnknown => 'Other/Unknown',
-            default => $this->value
         };
     }
 }

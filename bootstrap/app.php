@@ -2,7 +2,6 @@
 
 use App\Csp\NodifiPolicy;
 use App\Http\Middleware\IdentifyRequest;
-use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Application;
@@ -10,7 +9,6 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
 use Spatie\Csp\AddCspHeaders;
-use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withProviders([
@@ -22,17 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
+            // trigger CI, dangit
             Route::middleware([
-                'universal',
                 'web',
                 ResolvePlatformContext::class,
-                InitializeTenancyByPlatformContextOrDomain::class,
             ])->group(__DIR__.'/../routes/tenant.php');
 
             Route::middleware([
-                PreventAccessFromCentralDomains::class,
                 ResolvePlatformContext::class,
-                InitializeTenancyByPlatformContextOrDomain::class,
                 'throttle:tenant',
                 'auth.token',
                 'store.keys',
@@ -53,29 +48,20 @@ return Application::configure(basePath: dirname(__DIR__))
                 ] as $domain
             ) {
                 Route::domain($domain)->middleware([
-                    'universal',
-                    'tenant',
                     'web',
-                    'tenant',
                     ResolvePlatformContext::class,
                     IdentifyRequest::class,
                     AddCspHeaders::class.':'.NodifiPolicy::class,
                 ])->group(__DIR__.'/../routes/platform.php');
             }
 
-            if (isInertia($nodifiEnabled)) {
+            if (isInertia()) {
                 Route::middleware([
-                    'universal',
-                    'tenant',
                     'web',
                 ])->group(__DIR__.'/../routes/inertia.php');
             }
 
             Route::name('passport.')
-                ->middleware([
-                    InitializeTenancyByPlatformContextOrDomain::class,
-                    PreventAccessFromCentralDomains::class,
-                ])
                 ->namespace('Laravel\Passport\Http\Controllers')
                 ->prefix(config('passport.path', 'oauth'))
                 ->group(__DIR__.'/../vendor/laravel/passport/routes/web.php');
@@ -102,13 +88,6 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\HandleInertiaRequests::class,
         ]);
 
-        $middleware->group('universal', []);
-
-        $middleware->group('tenant', [
-            \App\Http\Middleware\ResolvePlatformContext::class,
-            \App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain::class,
-        ]);
-
         $middleware->replace(
             \Illuminate\Http\Middleware\TrustProxies::class,
             \App\Http\Middleware\TrustProxies::class
@@ -125,7 +104,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth.guest' => \App\Http\Middleware\AuthenticateWithGuest::class,
             'auth.token' => \App\Http\Middleware\AuthToken::class,
             'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
-            'debug' => \App\Http\Middleware\Debug::class,
             'feature' => \App\Http\Middleware\FeatureFlag::class,
             'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
             'headers' => \App\Http\Middleware\Headers::class,
@@ -154,7 +132,6 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withCommands([
         __DIR__.'/../app/OpenApi/Commands',
-        __DIR__.'/../app/Console/Commands/Tenants',
     ])
     ->withExceptions(function (Exceptions $exceptions) {
         //

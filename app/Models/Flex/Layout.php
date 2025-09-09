@@ -23,9 +23,11 @@ class Layout extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = ['name'];
+    protected $fillable = [
+        'name',
+    ];
 
     /**
      * @var array<string, string>
@@ -56,11 +58,17 @@ class Layout extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Step, $this>
+     */
     public function steps(): HasMany
     {
         return $this->hasMany(Step::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Space, $this>
+     */
     public function spaces(): BelongsToMany
     {
         return $this->belongsToMany(Space::class, 'flx1_layout_space');

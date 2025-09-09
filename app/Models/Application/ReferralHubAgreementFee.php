@@ -37,6 +37,9 @@ class ReferralHubAgreementFee extends Model
         'percentage_fees' => DataCollection::class.':'.PercentageFeeData::class,
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ReferralHubAgreement, $this>
+     */
     public function agreement(): BelongsTo
     {
         return $this->belongsTo(ReferralHubAgreement::class);
@@ -48,7 +51,6 @@ class ReferralHubAgreementFee extends Model
             get: fn () => match ($this->fee_type) {
                 ReferralHubFeeType::FlatFee => $this->flat_fees,
                 ReferralHubFeeType::Percentage => $this->percentage_fees,
-                default => null,
             }
         );
     }

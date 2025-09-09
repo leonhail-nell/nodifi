@@ -34,7 +34,7 @@ class NewReferralAgreementAcceptedMailable extends ReferralHubMailable
                 'groupName' => $this->group->name,
                 'groupEmail' => $this->group->email ?: '',
                 'groupPhone' => AustralianPhoneNumber::make($this->group->phone ?: '')->formatted(),
-                'executedBy' => $this->agreement->executedBy?->name ?? '',
+                'executedBy' => $this->agreement->executedBy->name ?? '',
                 'executedAt' => $this->agreement->executed_at?->format('d/m/Y') ?: Carbon::now()->format('d/m/Y'),
             ],
         );

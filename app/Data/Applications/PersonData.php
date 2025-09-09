@@ -79,7 +79,7 @@ class PersonData extends Data
         return new static(
             $person->id,
             KindData::tryFrom($person->kind),
-            KindData::tryFrom($person->parentParts()?->first()?->kind),
+            KindData::tryFrom($person->parentParts()->first()?->kind),
             $person->fullname() ?: '',
             $person->first_name ?: '',
             $person->last_name ?: '',

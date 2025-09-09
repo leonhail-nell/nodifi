@@ -43,7 +43,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::PhotocopierPrinter => 'Photocopier / Printer',
             self::TelephoneSystems => 'Telephone Systems',
             self::OtherOfficeEquipment => 'Other',
-            default => $this->value
         };
     }
 }

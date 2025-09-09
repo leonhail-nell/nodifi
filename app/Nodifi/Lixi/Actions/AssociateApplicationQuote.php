@@ -27,7 +27,7 @@ class AssociateApplicationQuote extends LixiAction
         $references = $this->getPackage()->securities()->pluck('x_Security');
 
         $securities = collect($this->getPackage()->application()->nonRealEstateAsset)
-            ->merge(collect($this->getPackage()->application()->realEstateAsset))
+            ->merge($this->getPackage()->application()->realEstateAsset ?: []) // @phpstan-ignore-line
             ->filter(fn (UniquelyIdentifiable $asset) => $references->contains($asset->identifier()))
             ->map->toSecurity()
             ->values();

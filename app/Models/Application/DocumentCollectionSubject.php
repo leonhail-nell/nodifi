@@ -32,6 +32,9 @@ class DocumentCollectionSubject extends Model
         'updated_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
     public function person(): BelongsTo
     {
         return $this->belongsTo(
@@ -39,6 +42,9 @@ class DocumentCollectionSubject extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Business, $this>
+     */
     public function business(): BelongsTo
     {
         return $this->belongsTo(
@@ -46,6 +52,9 @@ class DocumentCollectionSubject extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\DocumentCollectionRequest, $this>
+     */
     public function documentCollectionRequest(): BelongsTo
     {
         return $this->belongsTo(
@@ -53,6 +62,9 @@ class DocumentCollectionSubject extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionDocument, $this>
+     */
     public function documents(): HasMany
     {
         return $this->hasMany(

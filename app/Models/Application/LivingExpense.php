@@ -23,6 +23,7 @@ class LivingExpense extends Model
     use HasFactory;
     use HasSnowflakes;
 
+    /** @var list<string> */
     protected $fillable = [
         'type',
         'amount',
@@ -40,6 +41,9 @@ class LivingExpense extends Model
         'amount' => Casts\Money::class,
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Expense, $this>
+     */
     public function expense(): BelongsTo
     {
         return $this->belongsTo(Expense::class);

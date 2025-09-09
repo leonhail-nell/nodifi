@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -159,6 +160,7 @@ describe(AssociateLead::class, function () {
         $this->withoutDefer();
 
         Queue::fake([
+            CreateFoldersForApplication::class,
             PushApplicationToNodifiCrm::class,
             PushLeadToNodifiCrm::class,
         ]);
@@ -193,6 +195,7 @@ describe(AssociateLead::class, function () {
     it('will trigger a job to send to NodifiCRM as a lead when sent another Referral Hub using MyCRM', function () {
         $this->withoutDefer();
         Queue::fake([
+            CreateFoldersForApplication::class,
             PushApplicationToNodifiCrm::class,
             PushLeadToNodifiCrm::class,
         ]);
@@ -232,6 +235,7 @@ describe(AssociateLead::class, function () {
     it('will not trigger the job to send to NodifiCRM if form type is a co-pilot from MyCRM', function () {
         $this->withoutDefer();
         Queue::fake([
+            CreateFoldersForApplication::class,
             PushApplicationToNodifiCrm::class,
             PushLeadToNodifiCrm::class,
         ]);

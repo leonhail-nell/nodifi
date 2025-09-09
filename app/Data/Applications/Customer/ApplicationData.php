@@ -32,7 +32,7 @@ class ApplicationData extends Data
         return new self(
             id: $application->id,
             guid: $application->guid ?: '',
-            loanDescription: $application->loan?->description ?? '',
+            loanDescription: $application->loan->description ?? '',
             requiredLoanAmount: Money::make($application->loan?->actual_required_loan_amount),
             productType: $application->loan?->product_type ?: ProductType::defaultForApplication($application),
             locked: $application->fact_find_locked,

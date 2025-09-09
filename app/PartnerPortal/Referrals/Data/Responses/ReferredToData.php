@@ -27,7 +27,7 @@ class ReferredToData extends Data
         return new self(
             id: $referralHub->id,
             name: $referralHub->name,
-            loanTypes: $referralHub->loan_types,
+            loanTypes: $referralHub->loan_types ?: collect(),
         );
     }
 

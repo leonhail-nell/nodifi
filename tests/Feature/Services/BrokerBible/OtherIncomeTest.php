@@ -2,13 +2,18 @@
 
 declare(strict_types=1);
 
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use Database\Seeders\Tests\BrokerBibleOtherIncomeTestSeeder;
 use Laravel\Passport\Passport;
-use Tests\TenantedTestCase;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\ResolvesTestingActors;
+use Tests\KnowledgeTestCase;
 
-uses(TenantedTestCase::class)
-    ->group('BrokerBible');
+uses(
+    KnowledgeTestCase::class,
+    AuthenticatesApiUsers::class,
+    ResolvesTestingActors::class,
+)->group('Knowledge');
 
 beforeEach(function () {
     config(['features.broker_bible.enabled' => true]);

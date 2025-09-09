@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Arr;
 
@@ -147,6 +148,7 @@ class PurchaseFactory extends Factory
             'variant' => 'X3000',
             'nvic' => '06E719',
             'vendor_known' => 'Yes',
+            'vendor_type' => (string) Values\SaleType::dealer(),
             'vin' => 'LRWYHCEK4MCR00103',
             'engine_number' => '1029384756',
             'registration_number' => 'AA123Z',

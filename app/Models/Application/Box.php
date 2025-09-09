@@ -24,6 +24,7 @@ class Box extends Model
     // base `route`
     public $baseRoute = 'boxes';
 
+    /** @var list<string> */
     protected $fillable = [
         'folder',
         'iframe_url',
@@ -67,6 +68,9 @@ class Box extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -74,6 +78,8 @@ class Box extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {

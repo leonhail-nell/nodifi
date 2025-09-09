@@ -87,7 +87,6 @@ describe(CreateScenarioController::class, function () {
         $facility->commercialScenarioSecurities()->save(
             $security1 = CommercialScenarioSecurity::factory()->make([
                 'commercial_scenario_id' => $entity->commercial_scenario_id,
-                'id' => 100,
             ]),
         );
 
@@ -96,7 +95,6 @@ describe(CreateScenarioController::class, function () {
         $facility->commercialScenarioSecurities()->save(
             $security2 = CommercialScenarioSecurity::factory()->make([
                 'commercial_scenario_id' => $entity->commercial_scenario_id,
-                'id' => 101,
             ]),
         );
 
@@ -131,7 +129,6 @@ describe(CreateScenarioController::class, function () {
         $entity->commercialScenarioFacilities()->save(
             $facility1 = CommercialScenarioFacility::factory()->make([
                 'type' => FacilityType::Existing,
-                'id' => 100,
             ]),
         );
 
@@ -140,7 +137,6 @@ describe(CreateScenarioController::class, function () {
         $entity->commercialScenarioFacilities()->save(
             $facility2 = CommercialScenarioFacility::factory()->make([
                 'type' => FacilityType::Existing,
-                'id' => 101,
             ]),
         );
 

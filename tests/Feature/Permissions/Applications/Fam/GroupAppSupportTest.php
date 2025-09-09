@@ -24,8 +24,12 @@ final class GroupAppSupportTest extends GroupApp
      **/
     #[DataProvider('famResourceProvider')]
     #[Test]
-    public function can_create_a_resource(string $resource, string $relationship): void
-    {
+    public function can_create_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model,
+    ): void {
         parent::can_create_a_resource(...func_get_args());
     }
 

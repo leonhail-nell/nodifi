@@ -18,10 +18,6 @@ class NovaForceTwoFa
             return $next($request);
         }
 
-        if (tenancy()->initialized) {
-            return $next($request);
-        }
-
         if (! config('nova-two-factor.enabled') || in_array($request->path(), $this->except) || str_contains($request->url(), 'two-factor')) {
             return $next($request);
         }

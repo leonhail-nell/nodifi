@@ -9,7 +9,7 @@ class IndividualTaxReturn extends ProofOfIncome
 {
     public function isRequired(): bool
     {
-        if (! $this->owner->application->loan->isConsumer()) {
+        if (! $this->owner->application?->loan?->isConsumer()) {
             return false;
         }
 

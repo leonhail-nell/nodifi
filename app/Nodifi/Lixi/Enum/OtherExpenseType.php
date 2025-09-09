@@ -7,9 +7,9 @@ namespace App\Nodifi\Lixi\Enum;
 use App\Nodifi\Lixi\Enum;
 
 /**
- * @method static self additionalCar(s)Maintenance()
- * @method static self additionalCar(s)Petrol()
- * @method static self additionalCar(s)Registration()
+ * @method static self additionalCarsMaintenance()
+ * @method static self additionalCarsPetrol()
+ * @method static self additionalCarsRegistration()
  * @method static self board()
  * @method static self bodyCorporateLevies()
  * @method static self buildingOrContentsInsurance()
@@ -19,15 +19,15 @@ use App\Nodifi\Lixi\Enum;
  * @method static self gymMembership()
  * @method static self maintenanceFee()
  * @method static self medical()
- * @method static self mobilePhone(s)()
+ * @method static self mobilePhones()
  * @method static self nonGovernmentEducation()
  * @method static self other()
  * @method static self privateHealthMedical()
  * @method static self rent()
  * @method static self subscriptions()
- * @method static bool isAdditionalCar(s)Maintenance(int|string $value = null)
- * @method static bool isAdditionalCar(s)Petrol(int|string $value = null)
- * @method static bool isAdditionalCar(s)Registration(int|string $value = null)
+ * @method static bool isAdditionalCarsMaintenance(int|string $value = null)
+ * @method static bool isAdditionalCarsPetrol(int|string $value = null)
+ * @method static bool isAdditionalCarsRegistration(int|string $value = null)
  * @method static bool isBoard(int|string $value = null)
  * @method static bool isBodyCorporateLevies(int|string $value = null)
  * @method static bool isBuildingOrContentsInsurance(int|string $value = null)
@@ -37,7 +37,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isGymMembership(int|string $value = null)
  * @method static bool isMaintenanceFee(int|string $value = null)
  * @method static bool isMedical(int|string $value = null)
- * @method static bool isMobilePhone(s)(int|string $value = null)
+ * @method static bool isMobilePhones(int|string $value = null)
  * @method static bool isNonGovernmentEducation(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isPrivateHealthMedical(int|string $value = null)
@@ -49,9 +49,9 @@ class OtherExpenseType extends Enum
     protected static function values(): array
     {
         return [
-            'additionalCar(s)Maintenance' => 'Additional Car(s) Maintenance',
-            'additionalCar(s)Petrol' => 'Additional Car(s) Petrol',
-            'additionalCar(s)Registration' => 'Additional Car(s) Registration',
+            'additionalCarsMaintenance' => 'Additional Car(s) Maintenance',
+            'additionalCarsPetrol' => 'Additional Car(s) Petrol',
+            'additionalCarsRegistration' => 'Additional Car(s) Registration',
             'board' => 'Board',
             'bodyCorporateLevies' => 'Body Corporate Levies',
             'buildingOrContentsInsurance' => 'Building or Contents Insurance',
@@ -61,7 +61,7 @@ class OtherExpenseType extends Enum
             'gymMembership' => 'Gym Membership',
             'maintenanceFee' => 'Maintenance Fee',
             'medical' => 'Medical',
-            'mobilePhone(s)' => 'Mobile Phone(s)',
+            'mobilePhones' => 'Mobile Phone(s)',
             'nonGovernmentEducation' => 'Non Government Education',
             'other' => 'Other',
             'privateHealthMedical' => 'Private Health / Medical',

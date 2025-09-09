@@ -40,6 +40,7 @@ class Address extends Model
     // base `route`
     public $baseRoute = 'addresses';
 
+    /** @var list<string> */
     protected $fillable = [
         'street_number',
         'street_name',
@@ -103,41 +104,65 @@ class Address extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Location, $this>
+     */
     public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     */
     public function businesses(): MorphToMany
     {
-        return $this->morphedByMany(Business::class, 'addressable'); // dave note: businesses dont need the pivot data
+        return $this->morphedByMany(Business::class, 'addressable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Reference, $this>
+     */
     public function references(): HasMany
     {
         return $this->hasMany(Reference::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Asset, $this>
+     */
     public function assets(): HasMany
     {
         return $this->hasMany(Asset::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Expense, $this>
+     */
     public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Income, $this>
+     */
     public function incomes(): HasMany
     {
         return $this->hasMany(Income::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Occupancy, $this>
+     */
     public function occupancies(): HasMany
     {
         return $this->hasMany(Occupancy::class);
@@ -145,6 +170,8 @@ class Address extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {

@@ -174,13 +174,8 @@ class LoginController extends Controller
 
     private function setDefaultDb($request, $reset = true)
     {
-        $db = (! $reset && $this->isCentral($request)) ? 'central' : $this->defaultDb;
+        $db = $this->defaultDb;
 
         config(['database.default' => $db]);
-    }
-
-    private function isCentral($request)
-    {
-        return in_array($request->getHost(), config('tenancy.central_domains'));
     }
 }

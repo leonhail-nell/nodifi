@@ -20,7 +20,6 @@ class SuggestTarget
             BrokerageAndOriginationInvoiceType::Brokerage => $this->targetForBrokerageInvoice($lender, $application),
             BrokerageAndOriginationInvoiceType::Origination => $this->targetForOriginationInvoice($lender, $application),
             BrokerageAndOriginationInvoiceType::Rebate => $this->targetForOriginationInvoice($lender, $application),
-            default => BrokerageAndOriginationInvoiceTarget::Customer
         };
     }
 

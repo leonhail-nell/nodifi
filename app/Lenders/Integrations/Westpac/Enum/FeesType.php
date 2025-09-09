@@ -44,7 +44,6 @@ enum FeesType: string implements HasLabel
             self::OtherFees => 'Other Fees',
             self::RegistrationInterestSecurityFee => 'Registration of Interest on Security Fee',
             self::SearchFee => 'Search Fee',
-            default => $this->value
         };
     }
 }

@@ -1496,7 +1496,6 @@ enum Industry: string implements HasLabel
             self::FireBrigadeServices => 'Fire Brigade Services',
             self::WasteDisposalServices => 'Waste Disposal Services',
             self::PrivateHouseholdsEmployingStaff => 'Private Households Employing Staff',
-            default => $this->value
         };
     }
 }

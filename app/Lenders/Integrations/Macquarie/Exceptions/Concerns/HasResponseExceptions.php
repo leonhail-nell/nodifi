@@ -14,13 +14,18 @@ trait HasResponseExceptions
             return new self("{$message}. No response received.");
         }
 
-        return new static(vsprintf('%s: `%s` - %s[%s]', [
+        if (blank($message)) {
+            $message = $response->json('errors.0.message');
+        }
+
+        $code = $response->json('errors.0.code') ?: 'N/A';
+        $label = $response->json('errors.0.label') ?: 'N/A';
+
+        return new static(vsprintf('%s: `%s` - %s. %s', [
             $message,
             $response->status(),
             $response->json('status') !== $response->status() ? sprintf('%s ', $response->json('status') ?: 'Status not provided') : '',
-            $response->json('errors')[0]['code'] ?: $response->json('errors')[0]['code'] ?: json_encode($response->json('errors')) ?: ['submission' => ['Additional context not available']],
-            $response->json('errors')[0]['label'] ?: $response->json('errors')[0]['label'] ?: json_encode($response->json('errors')) ?: ['submission' => ['Additional context not available']],
-            $response->json('errors')[0]['message'] ?: $response->json('errors')[0]['message'] ?: json_encode($response->json('errors')) ?: ['submission' => ['Additional context not available']],
+            blank($code) && blank($label) ? json_encode($response->json('errors')) : sprintf('Code: %s, Label: %s', $code, $label),
         ]));
     }
 }

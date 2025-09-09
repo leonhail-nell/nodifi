@@ -21,9 +21,9 @@ class PurposeData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->purpose?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->purpose?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->purpose?->pageBreak ?? true,
+            enabled: $creditPaper->report_data->sections?->purpose->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->purpose->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->purpose->pageBreak ?? true,
             content: $creditPaper->report_data->introduction->text,
         );
     }

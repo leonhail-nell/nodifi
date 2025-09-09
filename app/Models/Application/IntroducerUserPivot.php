@@ -15,11 +15,17 @@ class IntroducerUserPivot extends Pivot
 {
     protected $table = 'group_user';
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -20,7 +20,6 @@ enum LiabilityStatus: string implements HasLabel
         return match ($this) {
             self::Ongoing => 'Ongoing',
             self::ToBeCleared => 'To be cleared',
-            default => $this->value
         };
     }
 }

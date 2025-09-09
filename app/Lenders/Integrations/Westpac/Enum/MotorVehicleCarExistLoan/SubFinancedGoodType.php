@@ -87,7 +87,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::Locomotive => 'Locomotive',
             self::RailCars => 'Rail Cars',
             self::OtherMotorVehicleAndTransport => 'Other',
-            default => $this->value
         };
     }
 }

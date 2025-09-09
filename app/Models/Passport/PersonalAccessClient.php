@@ -4,7 +4,4 @@ namespace App\Models\Passport;
 
 use Laravel\Passport\PersonalAccessClient as PassportPersonalAccessClient;
 
-class PersonalAccessClient extends PassportPersonalAccessClient
-{
-    protected $connection = 'central';
-}
+class PersonalAccessClient extends PassportPersonalAccessClient {}

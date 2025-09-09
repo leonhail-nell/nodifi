@@ -21,7 +21,7 @@ class Calculation extends Model
 
     public static $excludeFromSchemaAttributes = [];
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [];
 
     /**
@@ -68,6 +68,9 @@ class Calculation extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);

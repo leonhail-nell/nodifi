@@ -2,23 +2,16 @@
 
 namespace Tests\Unit\BrokerBible;
 
-use App\Models\Central\Lender;
-use App\Models\Central\LenderFacet;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Knowledge\Lender;
+use App\Models\Knowledge\LenderFacet;
 use Illuminate\Support\Collection;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCase;
+use Tests\KnowledgeTestCase;
 
-#[Group('BrokerBible')]
-class LenderFacetTest extends TestCase
+#[Group('Knowledge')]
+class LenderFacetTest extends KnowledgeTestCase
 {
-    use RefreshDatabase;
-
-    protected $connectionsToTransact = [
-        'central',
-    ];
-
     #[Test]
     public function a_lender_has_facets(): void
     {

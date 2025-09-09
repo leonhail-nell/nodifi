@@ -22,11 +22,11 @@ class CoverPageData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->coverPage?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->coverPage?->expanded ?? true,
-            title: $creditPaper->report_data->coverPage?->title ?? '',
-            subtitle: $creditPaper->report_data->coverPage?->subtitle ?? '',
-            documentColour: $creditPaper->report_data->coverPage?->colour ?? '',
+            enabled: $creditPaper->report_data->sections?->coverPage->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->coverPage->expanded ?? true,
+            title: $creditPaper->report_data->coverPage->title ?? '',
+            subtitle: $creditPaper->report_data->coverPage->subtitle ?? '',
+            documentColour: $creditPaper->report_data->coverPage->colour ?? '',
         );
     }
 }

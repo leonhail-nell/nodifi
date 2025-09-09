@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Enum;
 
 /**
  * @method static self 4WallsLtd()
- * @method static self acceleratedWealthSystems(Quantum)()
+ * @method static self acceleratedWealthSystemsQuantum()
  * @method static self affordableHousingConsultingPtyLtd()
  * @method static self affordableManagementCorporationPtyLtd()
  * @method static self aspireHousingGroup()
@@ -22,7 +22,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self urbanAffordableHousingCorporation()
  * @method static self yaranResidentialInvestmentsPtyLtd()
  * @method static bool is4WallsLtd(int|string $value = null)
- * @method static bool isAcceleratedWealthSystems(Quantum)(int|string $value = null)
+ * @method static bool isAcceleratedWealthSystemsQuantum(int|string $value = null)
  * @method static bool isAffordableHousingConsultingPtyLtd(int|string $value = null)
  * @method static bool isAffordableManagementCorporationPtyLtd(int|string $value = null)
  * @method static bool isAspireHousingGroup(int|string $value = null)
@@ -42,7 +42,7 @@ class NrasConsortium extends Enum
     {
         return [
             '4WallsLtd' => '4 Walls Ltd',
-            'acceleratedWealthSystems(Quantum)' => 'Accelerated Wealth Systems (Quantum)',
+            'acceleratedWealthSystemsQuantum' => 'Accelerated Wealth Systems (Quantum)',
             'affordableHousingConsultingPtyLtd' => 'Affordable Housing Consulting Pty Ltd',
             'affordableManagementCorporationPtyLtd' => 'Affordable Management Corporation Pty Ltd',
             'aspireHousingGroup' => 'Aspire Housing Group',

@@ -23,14 +23,12 @@ it('can hit the search by name endpoint', function () {
         SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
     ]);
 
-    $response = $this->client->searchByName(
+    expect($this->client->searchByName(
         searchTerm: 'nodifi',
         activeAbn: false,
         state: null,
         postcode: ''
-    );
-
-    $this->assertMatchesSnapshot($response);
+    ))->toMatchSnapshot();
 });
 
 it('can hit the search by abn endpoint', function () {
@@ -38,9 +36,7 @@ it('can hit the search by abn endpoint', function () {
         SearchByAbn::class => MockResponse::fixture('abr/abn-search-19619419028'),
     ]);
 
-    $response = $this->client->searchByAbn('19619419028');
-
-    $this->assertMatchesSnapshot($response);
+    expect($this->client->searchByAbn('19619419028'))->toMatchSnapshot();
 });
 
 it('can hit the search by acn endpoint', function () {
@@ -48,9 +44,7 @@ it('can hit the search by acn endpoint', function () {
         SearchByAcn::class => MockResponse::fixture('abr/acn-search-619419028'),
     ]);
 
-    $response = $this->client->searchByAcn('619419028');
-
-    $this->assertMatchesSnapshot($response);
+    expect($this->client->searchByAcn('619419028'))->toMatchSnapshot();
 });
 
 it('handles server errors', function () {

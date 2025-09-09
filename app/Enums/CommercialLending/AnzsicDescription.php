@@ -6,7 +6,6 @@ namespace App\Enums\CommercialLending;
 
 use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
-use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -1537,7 +1536,6 @@ enum AnzsicDescription: string
             self::PrivateHouseholdsEmployingStaff => AnzsicCode::Code9601,
             self::UndifferentiatedGoodsProducingActivitiesOfPrivateHouseholdsForOwnUse => AnzsicCode::Code9602,
             self::UndifferentiatedServiceProducingActivitiesOfPrivateHouseholdsForOwnUse => AnzsicCode::Code9603,
-            default => throw new RuntimeException('Unable to map ANZSIC description to code.')
         };
     }
 }

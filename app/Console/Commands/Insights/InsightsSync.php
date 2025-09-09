@@ -16,7 +16,6 @@ final class InsightsSync extends Command
     protected $signature = 'insights:sync {knowledgeBaseId       : The ID for the knowledge base, files will be stored in a folder with this ID.}
                                           {contentGenerator      : The class name for the content generator}
                                           {dataSourceId?         : The optional data source ID for ingestion jobs}
-                                          {--tenant=             : The tenant to run against if using tenant processing.}
                                           {--start-ingestion-job : Trigger AWS Bedrock StartIngestionJob after sync}';
 
     protected $description = 'Synchronizes insights knowledge base documents with changes table based on hash IDs';
@@ -32,14 +31,6 @@ final class InsightsSync extends Command
     {
         $this->bedrockAgentClient = $bedrockAgentClient;
         $this->contentGenerators = $contentGenerators;
-
-        if (filled($this->option('tenant'))) {
-            tenancy()
-                ->find($this->option('tenant'))
-                ?->run(fn () => $this->syncKnowledgeBase());
-
-            return self::SUCCESS;
-        }
 
         $this->syncKnowledgeBase();
 

@@ -89,6 +89,7 @@ class Business extends Model implements FamResource
     // base `route`
     public $baseRoute = 'businesses';
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'external_reference',
@@ -179,6 +180,8 @@ class Business extends Model implements FamResource
 
     /**
      * Return application this business belongs to.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     #[LodataRelationship('Application')]
     public function application(): BelongsTo
@@ -198,6 +201,8 @@ class Business extends Model implements FamResource
 
     /**
      * Return kind this business belongs to.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     #[LodataRelationship(name: 'Kind')]
     public function kind(): BelongsTo
@@ -207,26 +212,28 @@ class Business extends Model implements FamResource
 
     /**
      * Return addresses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Address, $this>
      */
     public function addresses(): MorphToMany
     {
         return $this->morphToMany(Address::class, 'addressable');
-        //            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
     /**
      * Return incomes attached.
      *
-     * @return MorphToMany<Income>
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Income, $this>
      */
     public function incomes(): MorphToMany
     {
         return $this->morphToMany(Income::class, 'incomeable');
-        //            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
     }
 
     /**
      * Return assets attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -235,6 +242,8 @@ class Business extends Model implements FamResource
 
     /**
      * Return liabilities attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -243,6 +252,8 @@ class Business extends Model implements FamResource
 
     /**
      * Return expenses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -251,12 +262,17 @@ class Business extends Model implements FamResource
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     */
     public function commitments(): MorphToMany
     {
         return $this->morphToMany(Commitment::class, 'commitmentable');
@@ -267,16 +283,25 @@ class Business extends Model implements FamResource
         return $this->calculators->first->isFinancialScorecard();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\FlowStatus, $this>
+     */
     public function flowStatuses(): MorphMany
     {
         return $this->morphMany(FlowStatus::class, 'entity');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     */
     public function parentParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'child_partable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     */
     public function childParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'parent_partable');
@@ -299,6 +324,9 @@ class Business extends Model implements FamResource
         return $this->childParts()->where('kind_id', Kinds\Part::trustee());
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Calculator, $this>
+     */
     public function calculators(): MorphToMany
     {
         return $this->morphToMany(Calculator::class, 'calculatable');

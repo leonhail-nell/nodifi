@@ -36,6 +36,7 @@ class Kind extends Model
     // base `route`
     public $baseRoute = 'kinds';
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'parent_kind_id',
@@ -108,72 +109,114 @@ class Kind extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Loan, $this>
+     */
     public function loans(): HasMany
     {
         return $this->hasMany(Loan::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Person, $this>
+     */
     public function people(): HasMany
     {
         return $this->hasMany(Person::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Business, $this>
+     */
     public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\FinancialLog, $this>
+     */
     #[LodataRelationship('FinancialLogs')]
     public function financialLogs(): HasMany
     {
         return $this->hasMany(FinancialLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Split, $this>
+     */
     public function splits(): HasMany
     {
         return $this->hasMany(Split::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
+     */
     public function purchases(): HasMany
     {
         return $this->hasMany(Purchase::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Asset, $this>
+     */
     public function assets(): HasMany
     {
         return $this->hasMany(Asset::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Liability, $this>
+     */
     public function liabilities(): HasMany
     {
         return $this->hasMany(Liability::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Income, $this>
+     */
     public function incomes(): HasMany
     {
         return $this->hasMany(Income::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Expense, $this>
+     */
     public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Reference, $this>
+     */
     public function references(): HasMany
     {
         return $this->hasMany(Reference::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Part, $this>
+     */
     public function parts(): HasMany
     {
         return $this->hasMany(Part::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Kind, $this>
+     */
     public function children(): HasMany
     {
         return $this->hasMany(Kind::class, 'parent_kind_id');

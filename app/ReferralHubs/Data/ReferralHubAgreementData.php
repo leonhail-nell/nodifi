@@ -36,6 +36,8 @@ class ReferralHubAgreementData extends Data
 
     public static function fromReferralHubAgreement(ReferralHubAgreement $agreement): static
     {
+        throw_if(is_null($agreement->createdBy), 'Agreement author is not specified.');
+
         return new static(
             id: $agreement->id,
             group: GroupListData::fromGroup($agreement->group),

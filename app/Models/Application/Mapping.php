@@ -11,6 +11,7 @@ class Mapping extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'mapping_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'method',
         'description',
@@ -50,11 +51,17 @@ class Mapping extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Software, $this>
+     */
     public function software(): BelongsTo
     {
         return $this->belongsTo(Software::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\MappingResult, $this>
+     */
     public function mappingResults(): HasMany
     {
         return $this->hasMany(MappingResult::class);

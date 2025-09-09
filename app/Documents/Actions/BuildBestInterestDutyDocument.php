@@ -82,9 +82,9 @@ final readonly class BuildBestInterestDutyDocument
                 ),
                 creditType: '',
                 legalEntityName: $application->group->legal_name ?: $application->group->name,
-                brandingColour: $application->group?->settings->theme->primaryColour ?: config('tenants.app.bid.primary_color'),
-                documentName: config('tenants.app.bid.document_name') ?? null,
-                logoUrl: $this->applicationLogoUrl($application) ?: config('tenants.app.bid.logo_url'),
+                brandingColour: $application->group?->settings->theme->primaryColour ?: config('tenants.bid.primary_color'),
+                documentName: config('tenants.bid.document_name') ?? null,
+                logoUrl: $this->applicationLogoUrl($application) ?: config('tenants.bid.logo_url'),
                 licensee: new Licensee(
                     name: $creditLicense->name,
                     fullAddress: $creditLicense->address,

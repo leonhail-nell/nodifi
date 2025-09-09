@@ -19,7 +19,7 @@ final class MotorBike extends Vehicle
         ]));
     }
 
-    public static function fromPurchase(Purchase $purchase): ?self
+    public static function fromPurchase(Purchase $purchase): self
     {
         return new self([
             'motorbikeType' => MotorBikeType::fromNodifi(PurchaseKind::tryFrom($purchase->kind_id)),

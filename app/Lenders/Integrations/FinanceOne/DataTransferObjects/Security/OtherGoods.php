@@ -13,7 +13,7 @@ final class OtherGoods extends DataTransferObject
 
     public bool $isUnderFinance;
 
-    public static function fromPurchase(Purchase $purchase): ?self
+    public static function fromPurchase(Purchase $purchase): self
     {
         return new self([
             'description' => $purchase->formatted_description,

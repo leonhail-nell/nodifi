@@ -29,6 +29,9 @@ class WebhookNotification extends Model
         'tags' => AsArrayObject::class,
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Webhooks\WebhookSubscription, $this>
+     */
     public function subscription(): HasMany
     {
         return $this->hasMany(WebhookSubscription::class);

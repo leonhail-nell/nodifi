@@ -27,11 +27,12 @@ spec:
           image: "ghcr.io/positivegroup/{{ .Chart.Name }}:{{ .Values.tag }}"
           command: [ "bash", "-c" ]
           args:
-            - "php artisan migrate --force --database=central &&
-               php artisan db:seed --force --database=central 'Database\\Seeders\\Central\\CentralUserSeeder' &&
+            - "php artisan migrate --force &&
                php artisan migrate --force --database=quotes --path=database/migrations/quotes &&
-               php artisan tenants:migrate --force{{ if .Values.nodifi.tenants }}{{ include "nodifi.tenants" . }}{{ end }} &&
-               php artisan tenants:seed --class='\\Database\\Seeders\\DatabaseSeeder' --force{{ if .Values.nodifi.tenants }}{{ include "nodifi.tenants" . }}{{ end }}"
+               php artisan migrate --force --database=knowledge --path=database/migrations/knowledge &&
+               php artisan db:seed --force --class='\\Database\\Seeders\\DatabaseSeeder' &&
+               php artisan db:seed --force --database=quotes --class='\\Database\\Seeders\\Quotes\\QuotesSystemSeeder' &&
+               php artisan db:seed --force --database=knowledge --class='\\Database\\Seeders\\Knowledge\\HemsTableSeeder'"
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}

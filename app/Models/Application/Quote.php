@@ -22,6 +22,7 @@ class Quote extends Model
         'quoteable_type',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'results',
     ];

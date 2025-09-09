@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self australianDriversLicence()
  * @method static self australianPassport()
  * @method static self australianPhotoFirearmsLicence()
- * @method static self australianTaxationOfficeCorrespondence(withTFN)()
+ * @method static self australianTaxationOfficeCorrespondencewithTFN()
  * @method static self australianVisaGrantNotice()
  * @method static self bankStatement()
  * @method static self centrelinkOrSocialSecurityCard()
@@ -58,7 +58,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isAustralianDriversLicence(int|string $value = null)
  * @method static bool isAustralianPassport(int|string $value = null)
  * @method static bool isAustralianPhotoFirearmsLicence(int|string $value = null)
- * @method static bool isAustralianTaxationOfficeCorrespondence(withTFN)(int|string $value = null)
+ * @method static bool isAustralianTaxationOfficeCorrespondencewithTFN(int|string $value = null)
  * @method static bool isAustralianVisaGrantNotice(int|string $value = null)
  * @method static bool isBankStatement(int|string $value = null)
  * @method static bool isCentrelinkOrSocialSecurityCard(int|string $value = null)
@@ -109,7 +109,7 @@ class DocumentType extends Enum
             'australianDriversLicence' => 'Australian Drivers Licence',
             'australianPassport' => 'Australian Passport',
             'australianPhotoFirearmsLicence' => 'Australian Photo Firearms Licence',
-            'australianTaxationOfficeCorrespondence(withTFN)' => 'Australian Taxation Office Correspondence (with TFN)',
+            'australianTaxationOfficeCorrespondencewithTFN' => 'Australian Taxation Office Correspondence (with TFN)',
             'australianVisaGrantNotice' => 'Australian Visa Grant Notice',
             'bankStatement' => 'Bank Statement',
             'centrelinkOrSocialSecurityCard' => 'Centrelink or Social Security Card',

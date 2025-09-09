@@ -23,8 +23,8 @@ class MetaData extends Data
     public static function fromPart(Part $part): self
     {
         return new static(
-            purpose: $part->metadata?->purpose ?? '',
-            consolidatedGroupName: $part->metadata?->consolidatedGroupName ?? '',
+            purpose: $part->metadata->purpose ?? '',
+            consolidatedGroupName: $part->metadata->consolidatedGroupName ?? '',
             applicationType: ApplicationType::tryFrom($part->application->applicationType()),
         );
     }

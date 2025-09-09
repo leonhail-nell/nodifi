@@ -18,6 +18,7 @@ class Split extends Model
 
     protected $guarded = [];
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'group_id',
@@ -33,11 +34,17 @@ class Split extends Model
         'split_percentage' => 'integer',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     */
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);

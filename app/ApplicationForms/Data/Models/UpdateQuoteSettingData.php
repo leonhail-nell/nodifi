@@ -228,7 +228,10 @@ final class UpdateQuoteSettingData extends Data
     public static function fromBusinessCommercialApplication(Application $application): self
     {
         $business = $application->primaryBusiness();
+
+        /** @var \App\Models\Application\Person|null $person */
         $person = $business?->directors->first()?->child;
+
         $purchase = $application->purchases
             ->sortBy->created_at
             ->first();
@@ -259,7 +262,7 @@ final class UpdateQuoteSettingData extends Data
                 ?: IncomeVerificationMethod::tryFromNull($currentEmployment?->income_verification_method)?->value
                 ?: IncomeVerificationMethod::fullDocumentation()->value),
             client_age: $person?->date_of_birth?->age ?: 0,
-            credit_history: $person?->credit_status ?: CreditStatus::noInfringements()->value,
+            credit_history: (string) ($person?->credit_status ?: CreditStatus::noInfringements()->value),
             credit_score_range: (string) ($person?->comprehensive_credit_score ?: 0),
             customer_discount_rate: (float) ($application->owner?->userSetting?->locked_discount ?: $application->loan?->customer_discount_rate),
             date_of_birth: $person?->date_of_birth?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
@@ -279,7 +282,7 @@ final class UpdateQuoteSettingData extends Data
             property_owner: YesNo::fromBooleanValue($person?->ownsProperty())?->value ?: YesNo::No->value,
             requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 1000),
             requested_writing_rate: number_format($application->loan?->actual_writing_rate ?: 30, 2, '.', ''),
-            residential_status: $person?->current_occupancy?->residential_situation ?: ResidentialSituation::mortgageOwnerOccupied()->value,
+            residential_status: (string) ($person?->current_occupancy?->residential_situation ?: ResidentialSituation::mortgageOwnerOccupied()->value),
             retail_value: (int) ($purchase?->retail_value ?: 0),
             sub_asset_type: self::subAssetType($purchase),
             template: false,

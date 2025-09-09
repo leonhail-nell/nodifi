@@ -10,7 +10,6 @@ use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-use Stancl\Tenancy\Tenancy;
 use Symfony\Component\HttpFoundation\Response;
 
 class HandleEmbedding
@@ -22,7 +21,6 @@ class HandleEmbedding
     public const SSO_PROVIDER = 'okta';
 
     public function __construct(
-        private Tenancy $tenancy,
         private Repository $config,
         private Guard $auth,
         private Request $request,
@@ -55,8 +53,7 @@ class HandleEmbedding
 
     private function requiresSsoAuth(): bool
     {
-        return $this->tenancy->initialized
-            && $this->config->get('features.login_with_mycrm.enabled')
+        return $this->config->get('features.login_with_mycrm.enabled')
             && $this->userIsNotAuthenticated();
     }
 }

@@ -45,7 +45,7 @@ it('does not create folders when the folder name is temporarily reserved', funct
 });
 
 it('throws the correct error when the request fails', function () {
-    $this->expectExceptionMessage('Unable to create Box hierarchy (nodifi/123456/applications/PARTNER FOLDER');
+    $this->expectExceptionMessage('Unable to create Box hierarchy (app/123456/applications/PARTNER FOLDER');
 
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),

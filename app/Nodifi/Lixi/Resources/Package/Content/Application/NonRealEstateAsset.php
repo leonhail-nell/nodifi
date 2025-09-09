@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Contracts\AsSecurity;
 use App\Nodifi\Enum\Kinds\Asset;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -43,7 +44,7 @@ use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
-class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
+class NonRealEstateAsset extends LixiDataTransferObject implements AsSecurity, IdentifiesOwnership
 {
     use HasOwners {
         ownership as baseOwnership;

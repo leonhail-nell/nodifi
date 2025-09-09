@@ -26,8 +26,8 @@ $quotes = [
         'function' => null,
     ],
     'vendor_type' => [
-        'resource' => 'loan',
-        'field' => 'sale_type',
+        'resource' => 'purchases',
+        'field' => 'vendor_type',
         'function' => null,
     ],
     'payment_terms' => [

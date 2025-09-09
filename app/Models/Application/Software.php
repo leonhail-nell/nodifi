@@ -12,6 +12,7 @@ class Software extends Model
 
     public $timestamps = false;
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'description',
@@ -51,6 +52,9 @@ class Software extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Mapping, $this>
+     */
     public function mappings(): HasMany
     {
         return $this->hasMany(Mapping::class);

@@ -98,7 +98,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::SolarDCInverters => 'Solar DC Inverters',
             self::OtherEnergyEfficientEquipment => 'Other Energy Efficient Equipment',
             self::OtherPlantEquipmentAndIndustrial => 'Other',
-            default => $this->value
         };
     }
 }

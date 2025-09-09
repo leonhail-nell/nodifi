@@ -77,6 +77,7 @@ class Group extends Model implements LodataReadonly
         'destination_group_id',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'group_type',
@@ -105,6 +106,7 @@ class Group extends Model implements LodataReadonly
         'aggregator_upfront_split',
     ];
 
+    /** @var list<string> */
     protected $hidden = [
         'settings',
         'crm',
@@ -173,82 +175,130 @@ class Group extends Model implements LodataReadonly
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this>
+     */
     #[LodataRelationship('Users')]
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'group_user');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Application, $this>
+     */
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function destinationGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Theme, $this>
+     */
     public function themes(): BelongsToMany
     {
         return $this->belongsToMany(Theme::class, 'group_theme');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Theme, $this>
+     */
     public function activeTheme(): BelongsTo
     {
         return $this->belongsTo(Theme::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Organisation, $this>
+     */
     public function organisation(): BelongsTo
     {
         return $this->belongsTo(Organisation::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
+     */
     public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     */
     public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Theme, $this>
+     */
     public function activeEmailTheme(): BelongsTo
     {
         return $this->belongsTo(Theme::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EquifaxReport, $this>
+     */
     public function equifaxReports(): HasMany
     {
         return $this->hasMany(EquifaxReport::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Split, $this>
+     */
     public function splits(): HasMany
     {
         return $this->hasMany(Split::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\ReferralHub, $this>
+     */
     public function referralHub(): HasOne
     {
         return $this->hasOne(ReferralHub::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreement, $this>
+     */
     public function agreements(): HasMany
     {
         return $this->hasMany(ReferralHubAgreement::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Passport\Client, $this>
+     */
     public function clients(): BelongsToMany
     {
         return $this->belongsToMany(Client::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this, \App\Models\Application\IntroducerUserPivot>
+     */
     public function introducerUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->using(IntroducerUserPivot::class);
@@ -405,6 +455,9 @@ class Group extends Model implements LodataReadonly
         return $this->credit_license_source !== CreditLicenseSource::Other;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Lender, $this>
+     */
     public function lenders(): BelongsToMany
     {
         return $this->belongsToMany(Lender::class);

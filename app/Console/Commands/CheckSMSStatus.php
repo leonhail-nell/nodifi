@@ -9,14 +9,10 @@ use App\Models\Application\SmsMessage;
 use App\SMS\Data\SaloonResponses\SmsMagicStatus;
 use App\SMS\SMSMagic;
 use Illuminate\Console\Command;
-use Stancl\Tenancy\Concerns\HasATenantArgument;
-use Stancl\Tenancy\Concerns\TenantAwareCommand;
 
 final class CheckSMSStatus extends Command
 {
-    use HasATenantArgument, TenantAwareCommand;
-
-    protected $signature = 'sms:check-status {tenant} {applicationId?}';
+    protected $signature = 'sms:check-status {applicationId?}';
 
     protected $description = 'Polls the SMS Magic API for the status of a pending SMS message';
 

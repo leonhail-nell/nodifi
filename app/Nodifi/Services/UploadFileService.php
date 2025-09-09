@@ -33,6 +33,7 @@ class UploadFileService extends Service
                 ->map(function (UploadedFile $file) use ($prefix, $application) {
                     return Storage::putFileAs($application->file_path, $file, "{$prefix}_{$file->getClientOriginalName()}");
                 })
+                ->filter()
                 ->map(fn ($path) => basename($path))
                 ->values()
                 ->toArray(),

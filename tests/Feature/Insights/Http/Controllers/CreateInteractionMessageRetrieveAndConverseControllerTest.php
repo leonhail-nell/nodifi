@@ -19,6 +19,8 @@ uses(TenantedTestCase::class);
 
 beforeEach(function () {
     Feature::define(NodifiInsights::class, true);
+
+    Str::createRandomStringsNormally();
 });
 
 describe(CreateInteractionMessageRetrieveAndConverseController::class, function () {
@@ -88,6 +90,8 @@ describe(CreateInteractionMessageRetrieveAndConverseController::class, function 
         expect($interaction->refresh())
             ->messages->get(0)->request->not->toBeNull()
             ->messages->get(1)->response->not->toBeNull();
+
+        Str::createRandomStringsNormally();
     });
 });
 

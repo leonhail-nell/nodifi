@@ -94,7 +94,6 @@ enum AssetType: string implements HasLabel, Nodifiable
             self::BusinessEquity => 'Business Equity',
             self::PlantAndEquipment => 'Plant and Equipment',
             self::Other => 'Other',
-            default => $this->value
         };
     }
 }

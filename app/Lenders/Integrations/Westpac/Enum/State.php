@@ -65,7 +65,6 @@ enum State: string implements HasLabel, Nodifiable
             self::ACT => 'ACT',
             self::NT => 'NT',
             self::Other => 'Other',
-            default => $this->value
         };
     }
 }

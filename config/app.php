@@ -3,7 +3,11 @@
 use Illuminate\Support\Facades\Facade;
 
 return [
-    'app_tenant_id' => env('APP_TENANT_ID'),
+    'tenant_key' => env('APP_TENANT_KEY'),
+
+    'tenant_domain' => env('APP_TENANT_DOMAIN', 'nodifi.cloud'),
+
+    'tenant_subdomain' => env('APP_TENANT_SUBDOMAIN', 'app.nodifi.cloud'),
 
     'processing_platform' => env('PROCESSING_PLATFORM', 'salesforce'),
 
@@ -13,7 +17,7 @@ return [
 
     'web_url' => env('APP_WEB_URL', 'https://nodifi.1nodifi.cloud'),
 
-    'nodifi_cloud_domain' => env('APP_NODIFI_CLOUD_DOMAIN', '1nodifi.cloud'),
+    'nodifi_cloud_domain' => env('APP_NODIFI_CLOUD_DOMAIN', 'nodifi.cloud'),
 
     'nodifi_cloud_protocol' => env('APP_NODIFI_CLOUD_PROTOCOL', 'https'),
 

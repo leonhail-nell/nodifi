@@ -29,9 +29,7 @@ class Role extends Model
     // base `route`
     public $baseRoute = 'roles';
 
-    /**
-     * @var array<int, string>
-     */
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'active',
@@ -86,21 +84,33 @@ class Role extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this>
+     */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Permission, $this>
+     */
     public function permissions(): BelongsToMany
     {
         return $this->belongsToMany(Permission::class, 'permission_role');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     */
     public function assignees(): BelongsToMany
     {
         return $this->belongsToMany(self::class, null, 'assignee_role_id', 'assigner_role_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     */
     public function assigners(): BelongsToMany
     {
         return $this->belongsToMany(self::class, null, 'assigner_role_id', 'assignee_role_id');

@@ -167,7 +167,7 @@ class SyncReportData
 
         return new Data\BrokerContactDetailsData(
             group: $creditPaper->application->group?->id,
-            users: collect($creditPaper->report_data->brokerContactDetails?->users ?? [])
+            users: collect($creditPaper->report_data->brokerContactDetails->users ?? [])
                 ->filter(fn (string $id) => in_array($id, $userIds))
                 ->values()
                 ->all(),
@@ -189,7 +189,7 @@ class SyncReportData
                 $parts
                     ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
                         id: $part->id,
-                        enabled: $structures->first(fn ($data) => $data->id === $part->id)?->enabled ?? true,
+                        enabled: $structures->first(fn ($data) => $data->id === $part->id)->enabled ?? true,
                     ))
                     ->all()
             )

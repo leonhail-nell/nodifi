@@ -40,7 +40,7 @@ final class SecuredAssetDetails extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(Purchase $purchase): ?self
+    public static function fromModel(Purchase $purchase): self
     {
         return new self([
             'approximateAge' => self::approximateAge($purchase->year_of_manufacture),

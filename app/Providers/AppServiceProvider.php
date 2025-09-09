@@ -74,10 +74,6 @@ class AppServiceProvider extends ServiceProvider
         LaravelJsonApi::defaultApi('v1');
 
         Queue::failing(function (JobFailed $event) {
-            if (is_null(tenant())) {
-                return;
-            }
-
             try {
                 $data = $this->getDataForQueueFailing($event);
                 $data['error'] = '';

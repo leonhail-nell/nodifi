@@ -24,6 +24,8 @@ class CreatePendingReferralHubAgreement
     ): ReferralHubAgreement {
         $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
+        throw_if(is_null($terms), 'Terms cannot be found for referral hub agreement.');
+
         $referralHubAgreement = $referralHub->agreements()->create([
             'group_id' => $group->id,
             'referral_hub_agreement_terms_id' => $terms->id,

@@ -19,7 +19,7 @@ final class InteractionMessageMetadataData extends Data
     public static function fromInteractionMessage(InsightsInteractionMessage $interactionMessage): self
     {
         return new self(
-            rating: $interactionMessage->feedback?->rating,
+            rating: $interactionMessage->feedback->rating ?? null,
         );
     }
 }

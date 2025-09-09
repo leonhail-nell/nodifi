@@ -35,6 +35,7 @@ return [
             'address' => env('MAIL_FROM_AFX_ADDRESS', 'noreply@assetfinanceexchange.com.au'),
             'name' => env('MAIL_FROM_AFX_NAME', 'Asset Finance Exchange'),
         ],
+
         'nodifi' => [
             'address' => env('MAIL_FROM_ADDRESS', 'system@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Nodifi'),

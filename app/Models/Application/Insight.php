@@ -43,7 +43,7 @@ class Insight extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, \App\Models\Application\Insight>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {

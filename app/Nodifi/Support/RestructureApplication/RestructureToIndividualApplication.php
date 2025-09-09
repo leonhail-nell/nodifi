@@ -22,7 +22,7 @@ final class RestructureToIndividualApplication
 
     private ?Person $secondPerson;
 
-    private ?Kinds\Part $secondPersonRole;
+    private Kinds\Part $secondPersonRole;
 
     public function __construct(
         private Application $application,
@@ -138,7 +138,7 @@ final class RestructureToIndividualApplication
             AddApplicationPart::make($this->application)
                 ->add($this->secondPerson)
                 ->toLoan()
-                ->as($this->secondPersonRole ?: Kinds\Part::applicant())
+                ->as($this->secondPersonRole)
                 ->save();
         }
 

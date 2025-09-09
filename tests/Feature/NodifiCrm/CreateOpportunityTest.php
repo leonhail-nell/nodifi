@@ -297,6 +297,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
         ->withLoan([
             'finance_for_business_purposes' => 'Yes',
             'actual_required_loan_amount' => 10_000,
+            'actual_total_amount_financed' => 10_000,
             'actual_balloon' => 5_000,
             'actual_term_months' => 12,
             'actual_broker_commission_inc_gst' => 3_000,
@@ -502,6 +503,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
         ->withLoan([
             'finance_for_business_purposes' => 'Yes',
             'actual_required_loan_amount' => 10_000,
+            'actual_total_amount_financed' => 10_000,
             'actual_balloon' => 5_000,
             'actual_term_months' => 12,
             'actual_broker_commission_inc_gst' => 3_000,

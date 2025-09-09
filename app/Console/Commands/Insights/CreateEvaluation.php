@@ -10,7 +10,6 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
-use App\Tenant;
 use App\User;
 use Exception;
 use Illuminate\Console\Command;
@@ -39,14 +38,6 @@ final class CreateEvaluation extends Command
 
     public function handle(): int
     {
-        $tenant = Tenant::find('app') ?? Tenant::first();
-
-        if (! $tenant) {
-            throw new Exception('Tenant not found');
-        }
-
-        tenancy()->initialize($tenant);
-
         $this->info('Starting evaluation processing...');
 
         $inputFile = $this->argument('input-file');

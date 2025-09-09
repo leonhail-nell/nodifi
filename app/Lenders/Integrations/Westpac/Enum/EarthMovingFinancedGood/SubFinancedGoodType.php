@@ -81,7 +81,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::Trenching => 'Trenching',
             self::SweepingCleaning => 'Sweeping / Cleaning',
             self::OtherEarthMovingMiningAndConstruction => 'Other',
-            default => $this->value
         };
     }
 }

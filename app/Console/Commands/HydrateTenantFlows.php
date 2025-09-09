@@ -3,22 +3,18 @@
 namespace App\Console\Commands;
 
 use App\Jobs\HydrateFlexConfig;
-use App\Tenant;
 use Illuminate\Console\Command;
 
 class HydrateTenantFlows extends Command
 {
-    protected $signature = 'tenants:hydrate-flows';
+    protected $signature = 'app:hydrate-flows';
 
-    protected $description = 'Hydrate flow configuration for all tenants.';
+    protected $description = 'Hydrate flow configurations.';
 
     public function handle(): void
     {
-        Tenant::all()
-            ->each(function (Tenant $tenant) {
-                $this->info("Dispatching job to hydrate flex config for tenant `{$tenant->id}` ({$tenant->name})");
+        $this->info('Dispatching job to hydrate flex config');
 
-                HydrateFlexConfig::dispatch($tenant);
-            });
+        HydrateFlexConfig::dispatch();
     }
 }

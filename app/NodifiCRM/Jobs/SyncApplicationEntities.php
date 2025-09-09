@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\NodifiCRM\Data\Contact;
 use App\NodifiCRM\Data\OpportunityContactRoleData;
@@ -49,6 +51,10 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
      */
     private function syncBusiness(Part $part, ?string $parentAccountId = null): void
     {
+        if (! $part->child instanceof Business) {
+            return;
+        }
+
         Log::info('Syncing Organisation Account from Application', [
             'data' => ($accountData = Organisation::fromBusiness($part->child))->toArray(),
         ]);
@@ -86,6 +92,10 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
      */
     private function syncPerson(Part $part, ?string $parentAccountId = null): void
     {
+        if (! $part->child instanceof Person) {
+            return;
+        }
+
         Log::info('Syncing Individual Account from Application', [
             'data' => $accountData = [
                 'RecordTypeId' => config('services.salesforce_nodificrm.record_types.account.individual'),

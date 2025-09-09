@@ -68,13 +68,11 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Spatie\Csp\AddCspHeaders;
-use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
 Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
 
 Route::middleware(
-    PreventAccessFromCentralDomains::class,
     'auth',
     'throttle:tenant',
     AddCspHeaders::class.':'.NodifiPolicy::class,

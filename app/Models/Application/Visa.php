@@ -27,6 +27,7 @@ class Visa extends Model
     // base `route`
     public $baseRoute = 'visas';
 
+    /** @var list<string> */
     protected $fillable = [
         'subclass',
         'name',

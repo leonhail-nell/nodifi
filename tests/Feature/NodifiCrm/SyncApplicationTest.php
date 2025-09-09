@@ -396,10 +396,11 @@ it('syncs the co-pilot relevant application data into NodifiCRM when referred by
         ->withLoan([
             'finance_for_business_purposes' => 'Yes',
             'actual_required_loan_amount' => 10_000,
+            'actual_total_amount_financed' => 10_000,
             'actual_balloon' => 5_000,
             'actual_term_months' => 12,
             'actual_broker_commission_inc_gst' => 3_000,
-        ])->create([
+        ])->createQuietly([
             'id' => '885042140821524480',
             'name' => 'Partner Industries',
             'owner_user_id' => $introducer->id,
@@ -430,7 +431,7 @@ it('syncs the co-pilot relevant application data into NodifiCRM when referred by
     SyncApplicationToNodifiCrm::dispatch($application->refresh());
 });
 
-it('syncs the a co-pilot application into NodifiCRM when both referrer and hub opportunity exists', function () {
+it('syncs a co-pilot application into NodifiCRM when both referrer and hub opportunity exists', function () {
     $this->mockForrest(function ($mock) {
         $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '885042140821524480'")->andReturn([
             'totalSize' => 2,
@@ -528,10 +529,11 @@ it('syncs the a co-pilot application into NodifiCRM when both referrer and hub o
         ->withLoan([
             'finance_for_business_purposes' => 'Yes',
             'actual_required_loan_amount' => 10_000,
+            'actual_total_amount_financed' => 10_000,
             'actual_balloon' => 5_000,
             'actual_term_months' => 12,
             'actual_broker_commission_inc_gst' => 3_000,
-        ])->create([
+        ])->createQuietly([
             'id' => '885042140821524480',
             'name' => 'Partner Industries',
             'owner_user_id' => $introducer->id,

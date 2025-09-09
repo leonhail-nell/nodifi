@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Macquarie;
 
+#[Group('Knowledge')]
 #[Group('Serviceability')]
 #[Group('ServiceabilityCalculator')]
 #[Group('HemsServiceabilityCalculator')]

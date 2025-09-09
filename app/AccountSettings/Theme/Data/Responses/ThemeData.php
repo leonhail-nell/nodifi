@@ -19,15 +19,15 @@ class ThemeData extends Data
 
     public static function fromUser(?User $user): self
     {
-        $tenant = tenant();
+        $theme = config('tenants.theme');
 
         return new self(
             primaryColour: $user?->defaultGroup->settings->theme->primaryColour
-                ?? data_get($tenant, 'theme.primary_colour') ?: '#327E73',
+                ?? $theme['primary_colour'],
             secondaryColour: $user?->defaultGroup->settings->theme->secondaryColour
-                ?? data_get($tenant, 'theme.secondary_colour') ?: '#416A9F',
+                ?? $theme['secondary_colour'],
             tertiaryColour: $user?->defaultGroup->settings->theme->tertiaryColour
-                ?? data_get($tenant, 'theme.tertiary_colour') ?: '#EA9B7B',
+                ?? $theme['tertiary_colour'],
         );
     }
 }

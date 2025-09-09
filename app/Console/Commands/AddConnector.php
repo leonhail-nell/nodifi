@@ -2,58 +2,42 @@
 
 namespace App\Console\Commands;
 
-use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Tenant;
 use App\User;
 use Illuminate\Console\Command;
 
 class AddConnector extends Command
 {
-    use InteractsWithTenants;
-
-    protected $signature = 'tenants:add-connector';
+    protected $signature = 'app:add-connector';
 
     protected $description = 'Add a new set of lender connector credentials';
 
-    protected Tenant $tenant;
-
     public function handle(): int
     {
-        $this->tenant = $this->askForTenant('Which tenant do you need to add a connector for?');
+        $user = $this->askForUser();
+        $connector = $this->askForConnectorType();
 
-        if (blank($this->tenant->tenant_key)) {
-            $this->error("The selected tenant `{$this->tenant->id}` does not have an encryption key. Run `php artisan tenants:set-key` first.");
+        // Resolve the credentials object for the selected connector type
+        $credentials = Credentials::forConnectorType($connector);
 
-            return 1;
+        $settings = [];
+
+        // Prompt the user for all the required fields for this credential type
+        foreach (call_user_func([$credentials, 'fields']) as $field) {
+            $settings[$field] = $this->ask("What is the {$field} value?");
         }
 
-        $this->tenant->run(function () {
-            $user = $this->askForUser();
-            $connector = $this->askForConnectorType();
+        // Create the connector
+        $user->ownedConnectors()->save(
+            Connector::make()->forceFill([
+                'connector_type_id' => $connector->id,
+                'settings' => call_user_func_array([$credentials, 'make'], [$settings]),
+            ])
+        );
 
-            // Resolve the credentials object for the selected connector type
-            $credentials = Credentials::forConnectorType($connector);
-
-            $settings = [];
-
-            // Prompt the user for all the required fields for this credential type
-            foreach (call_user_func([$credentials, 'fields']) as $field) {
-                $settings[$field] = $this->ask("What is the {$field} value?");
-            }
-
-            // Create the connector
-            $user->ownedConnectors()->save(
-                Connector::make()->forceFill([
-                    'connector_type_id' => $connector->id,
-                    'settings' => call_user_func_array([$credentials, 'make'], [$settings]),
-                ])
-            );
-
-            $this->info("Successfully added new `{$connector->name}` connector for `{$user->email}`");
-        });
+        $this->info("Successfully added new `{$connector->name}` connector for `{$user->email}`");
 
         return 0;
     }

@@ -40,7 +40,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::SmartPhone => 'Smart Phone',
             self::Tablet => 'Tablet',
             self::OtherMobileComputing => 'Other',
-            default => $this->value
         };
     }
 }

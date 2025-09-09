@@ -12,8 +12,10 @@ trait IdentifiesAddress
             return null;
         }
 
-        /** @var \App\Nodifi\Lixi\Resources\Types\Address\AddressDetails|null $address */
-        if (! $address = $this->getPackage()->resource($addressId)) {
+        /** @var \App\Nodifi\Lixi\Resources\Types\Address\AddressDetails&\App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable|null */
+        $address = $this->getPackage()->resource($addressId);
+
+        if (is_null($address)) {
             return null;
         }
 
@@ -21,6 +23,6 @@ trait IdentifiesAddress
             return null;
         }
 
-        return $address->uniqueID;
+        return $address->identifier();
     }
 }

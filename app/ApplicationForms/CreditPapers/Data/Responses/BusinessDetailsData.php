@@ -23,9 +23,9 @@ class BusinessDetailsData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->businessDetails?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->businessDetails?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->businessDetails?->pageBreak ?? true,
+            enabled: $creditPaper->report_data->sections?->businessDetails->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->businessDetails->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->businessDetails->pageBreak ?? true,
             businesses: collect($creditPaper->report_data->businessDetails->toCollection())
                 ->map(BusinessDetailsBusinessData::fromCreditPaperData(...))
                 ->all(),

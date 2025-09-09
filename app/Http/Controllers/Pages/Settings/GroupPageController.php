@@ -37,8 +37,7 @@ class GroupPageController extends Controller
                 Target::Invite->value => true,
                 Target::SubmitInvite->value => Feature::active(InternalUser::class),
             ])->filter()->keys()->toArray(),
-            'widgetScript' => $owner ? App::make(GenerateEmbedCode::class)
-                ->__invoke($owner, $group, tenant()) : '',
+            'widgetScript' => $owner ? App::make(GenerateEmbedCode::class)->__invoke($owner, $group) : '',
         ]);
     }
 
@@ -50,7 +49,7 @@ class GroupPageController extends Controller
     private function getInitialGroupId()
     {
         if (is_null(Auth::user()->default_group_id)) {
-            return Auth::user()->groups->first()?->id ?? abort(Response::HTTP_NOT_FOUND);
+            return Auth::user()->groups->first()->id ?? abort(Response::HTTP_NOT_FOUND);
         }
 
         return Auth::user()->default_group_id;

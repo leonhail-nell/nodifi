@@ -12,7 +12,6 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
-use Database\Seeders\PlatformsSeeder;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -239,8 +238,6 @@ it('can identify if a user can submit a co-pilot', function (
 ]);
 
 it('returns correct platform domain for nodifi user', function () {
-    $this->seed(PlatformsSeeder::class);
-
     $nodifiGroup = Group::factory()->nodifi()->create();
 
     $user = User::factory()->nodifi()->create([
@@ -251,8 +248,6 @@ it('returns correct platform domain for nodifi user', function () {
 });
 
 it('returns correct platform domain for afx user', function () {
-    $this->seed(PlatformsSeeder::class);
-
     $afxGroup = Group::factory()->afx()->create();
 
     $user = User::factory()->afx()->create([
@@ -263,8 +258,6 @@ it('returns correct platform domain for afx user', function () {
 });
 
 it('returns correct platform domain for introducer user', function () {
-    $this->seed(PlatformsSeeder::class);
-
     $introducerGroup = Group::factory()->introducer()->create();
 
     $user = User::factory()->introducer()->create([
@@ -275,8 +268,6 @@ it('returns correct platform domain for introducer user', function () {
 });
 
 it('returns correct platform domain for customer portal user', function () {
-    $this->seed(PlatformsSeeder::class);
-
     $customerGroup = Group::factory()->customer()->create();
 
     $user = User::factory()->customer()->create([

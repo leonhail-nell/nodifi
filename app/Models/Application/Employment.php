@@ -37,6 +37,9 @@ class Employment extends Income
         });
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     */
     public function people(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'incomeable', foreignPivotKey: 'income_id');

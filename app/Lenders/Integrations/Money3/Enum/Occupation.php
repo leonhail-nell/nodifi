@@ -363,7 +363,7 @@ use Spatie\Enum\Enum;
  * @method static self mechanic()
  * @method static self mechanicalFitter()
  * @method static self medicalOfficer()
- * @method static self medicalPractitioner(Doctor)()
+ * @method static self medicalPractitionerDoctor()
  * @method static self medicalTechnician()
  * @method static self medicalTheatreTechnician()
  * @method static self merchandiser()
@@ -860,7 +860,7 @@ use Spatie\Enum\Enum;
  * @method static bool isExcavatorOperator(int|string $value = null)
  * @method static bool isExecutiveAssistant(int|string $value = null)
  * @method static bool isExplosivesIndustry(int|string $value = null)
- * @method static bool isExportimport(ClericalOnly)(int|string $value = null)
+ * @method static bool isExportimportClericalOnly(int|string $value = null)
  * @method static bool isFacilitator(int|string $value = null)
  * @method static bool isFactoryWorker(int|string $value = null)
  * @method static bool isFarmHand(int|string $value = null)
@@ -982,7 +982,7 @@ use Spatie\Enum\Enum;
  * @method static bool isMaintenanceWorker(int|string $value = null)
  * @method static bool isMakeupArtist(int|string $value = null)
  * @method static bool isManagement(int|string $value = null)
- * @method static bool isManagementConsultant(Qualified)(int|string $value = null)
+ * @method static bool isManagementConsultantQualified(int|string $value = null)
  * @method static bool isManager(int|string $value = null)
  * @method static bool isManagerAdministration(int|string $value = null)
  * @method static bool isManagingDirector(int|string $value = null)
@@ -997,7 +997,7 @@ use Spatie\Enum\Enum;
  * @method static bool isMechanic(int|string $value = null)
  * @method static bool isMechanicalFitter(int|string $value = null)
  * @method static bool isMedicalOfficer(int|string $value = null)
- * @method static bool isMedicalPractitioner(Doctor)(int|string $value = null)
+ * @method static bool isMedicalPractitionerDoctor(int|string $value = null)
  * @method static bool isMedicalTechnician(int|string $value = null)
  * @method static bool isMedicalTheatreTechnician(int|string $value = null)
  * @method static bool isMerchandiser(int|string $value = null)
@@ -1026,7 +1026,7 @@ use Spatie\Enum\Enum;
  * @method static bool isNetworkAdministrator(int|string $value = null)
  * @method static bool isNetworkEngineer(int|string $value = null)
  * @method static bool isNightWatchman(int|string $value = null)
- * @method static bool isNonTrade(BlueCollarWorker)(int|string $value = null)
+ * @method static bool isNonTradeBlueCollarWorker(int|string $value = null)
  * @method static bool isNurse(int|string $value = null)
  * @method static bool isNurseryHand(int|string $value = null)
  * @method static bool isNursesAide(int|string $value = null)
@@ -1219,7 +1219,7 @@ use Spatie\Enum\Enum;
  * @method static bool isTelephonistswitchboardOperator(int|string $value = null)
  * @method static bool isTheatrecinemaIndustryActoractress(int|string $value = null)
  * @method static bool isTiler(int|string $value = null)
- * @method static bool isTimberIndustrySupervisor(UpTo10Manual)(int|string $value = null)
+ * @method static bool isTimberIndustrySupervisorUpTo10Manual(int|string $value = null)
  * @method static bool isTrackMaintainer(int|string $value = null)
  * @method static bool isTrade(int|string $value = null)
  * @method static bool isTradeAssistant(int|string $value = null)
@@ -1648,7 +1648,7 @@ class Occupation extends Enum
             'mechanic' => 'Mechanic',
             'mechanicalFitter' => 'Mechanical Fitter',
             'medicalOfficer' => 'Medical Officer',
-            'medicalPractitioner(Doctor)' => 'Medical Practitioner (Doctor)',
+            'medicalPractitionerDoctor' => 'Medical Practitioner (Doctor)',
             'medicalTechnician' => 'Medical Technician',
             'medicalTheatreTechnician' => 'Medical Theatre Technician',
             'merchandiser' => 'Merchandiser',

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
-use App\Models\Central\HemFamilySituation;
-use App\Models\Central\HemLenderFamilySituation;
-use App\Models\Central\HemLenderScaleCriteria;
-use App\Models\Central\HemScaleCategory;
-use App\Models\Central\HemServiceability;
-use App\Models\Central\Lender;
-use Database\Seeders\HemsLendersSeeder;
-use Database\Seeders\HemsTableSeeder;
+use App\Models\Knowledge\HemFamilySituation;
+use App\Models\Knowledge\HemLenderFamilySituation;
+use App\Models\Knowledge\HemLenderScaleCriteria;
+use App\Models\Knowledge\HemScaleCategory;
+use App\Models\Knowledge\HemServiceability;
+use App\Models\Knowledge\Lender;
+use Database\Seeders\Knowledge\HemsLendersSeeder;
+use Database\Seeders\Knowledge\HemsTableSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;

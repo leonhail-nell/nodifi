@@ -102,7 +102,7 @@ trait InteractsWithCreditPaperReports
 
     protected function shouldDisplayFormulasPage(CreditPaper $creditPaper): bool
     {
-        return $creditPaper->report_data->sections?->formulas?->enabled ?? true;
+        return $creditPaper->report_data->sections?->formulas->enabled ?? true;
     }
 
     protected function shouldDisplayAnnexures(CreditPaper $creditPaper): bool

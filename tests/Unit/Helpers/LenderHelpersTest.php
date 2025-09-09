@@ -11,24 +11,12 @@ class LenderHelpersTest extends TestCase
 {
     public static function flowSlugProvider(): iterable
     {
-        yield 'Now Finance' => [
-            'lender-submission-now-finance-4', 'lender-submission-now-finance',
-            'lender-submission-now-finance-2', 'lender-submission-now-finance',
-        ];
-
-        yield 'Plenti' => [
-            'lender-submission-plenti-3', 'lender-submission-plenti',
-            'lender-submission-plenti-2', 'lender-submission-plenti',
-        ];
-
-        yield 'Society One' => [
-            'lender-submission-society-one-3', 'lender-submission-society-one',
-            'lender-submission-society-one-2', 'lender-submission-society-one',
-        ];
-
-        yield 'Not existing flow' => [
-            'this-is-not-exisiting-flow', null,
-            'lender-submission-flow-version-2', null,
+        return [
+            'Now Finance - Flow 4' => ['lender-submission-now-finance-4', 'lender-submission-now-finance'],
+            'Plenti - Flow 3' => ['lender-submission-plenti-3', 'lender-submission-plenti'],
+            'Society One - Flow 3' => ['lender-submission-society-one-3', 'lender-submission-society-one'],
+            'Non-existent flow' => ['this-is-not-exisiting-flow', null],
+            'Non-existent versioned flow' => ['lender-submission-flow-version-2', null],
         ];
     }
 

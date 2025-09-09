@@ -30,26 +30,41 @@ class CommercialScenarioSecurity extends Model
         'comments' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenario, $this>
+     */
     public function commercialScenario(): BelongsTo
     {
         return $this->belongsTo(CommercialScenario::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenarioEntity, $this>
+     */
     public function commercialScenarioEntity(): BelongsTo
     {
         return $this->belongsTo(CommercialScenarioEntity::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     */
     public function businesses(): BelongsToMany
     {
         return $this->belongsToMany(Business::class, 'commercial_scenario_securities_owners_businesses');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     */
     public function people(): BelongsToMany
     {
         return $this->belongsToMany(Person::class, 'commercial_scenario_securities_owners_people');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\CommercialScenarioFacility, $this>
+     */
     public function facilities(): BelongsToMany
     {
         return $this->belongsToMany(

@@ -156,8 +156,8 @@ class IntroducerUser extends Resource
 
             Password::make('Password')
                 ->onlyOnForms()
-                ->creationRules(['nullable', Rules\Password::defaults()])
-                ->updateRules(['nullable', Rules\Password::defaults()]),
+                ->creationRules('nullable', Rules\Password::defaults())
+                ->updateRules('nullable', Rules\Password::defaults()),
 
             Avatar::make('Photo')->store(function (Request $request, $model) {
                 /** @var \App\User $user */

@@ -64,7 +64,7 @@ class AssociatePersonApplicants extends LixiAction
 
     private function createPerson(?array $attributes = []): Person
     {
-        return $this->getApplication()->people()->create($attributes);
+        return $this->getApplication()->people()->create($attributes ?: []);
     }
 
     private function applicantKind(int $key): ?PartKind

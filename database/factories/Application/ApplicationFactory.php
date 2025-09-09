@@ -167,6 +167,7 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->status = ApplicationStatus::review();
+            $application->stage = ApplicationStage::active();
             $application->save();
         });
     }
@@ -339,7 +340,7 @@ class ApplicationFactory extends Factory
     public function withLoan(array $attributes = [])
     {
         return $this->afterCreating(function (Application $application) use ($attributes) {
-            $application->loan()->create($attributes);
+            $application->loan()->createQuietly($attributes);
         });
     }
 

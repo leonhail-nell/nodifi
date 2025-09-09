@@ -10,7 +10,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 /**
  * @method static self partnered()
  * @method static self single()
- * @method static bool isPartnered(int_string $value = null)
+ * @method static bool isPartnered(int|string $value = null)
  * @method static bool isSingle(int|string $value = null)
  */
 #[TypeScript]

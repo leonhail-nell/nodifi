@@ -41,6 +41,7 @@ class CreditProposalDisclosure extends Model
 
     protected $guarded = [];
 
+    /** @var list<string> */
     protected $fillable = [
         'client_settlement',
         'client_additional_payments',
@@ -92,11 +93,17 @@ class CreditProposalDisclosure extends Model
         'changing_circumstances_details' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     */
     public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);

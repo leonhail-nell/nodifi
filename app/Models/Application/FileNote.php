@@ -21,6 +21,7 @@ class FileNote extends Model
     // base `route`
     public $baseRoute = 'messages';
 
+    /** @var list<string> */
     protected $fillable = [
         'sf_comment_body',
         'sf_file_note',
@@ -79,6 +80,9 @@ class FileNote extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);

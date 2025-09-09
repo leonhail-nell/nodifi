@@ -6,7 +6,6 @@ namespace App\Console\Commands;
 
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\PrivacyDisclosure;
-use App\Tenant;
 use Illuminate\Console\Command;
 
 use function Laravel\Prompts\info;
@@ -29,12 +28,10 @@ class ExpirePrivacyDisclosures extends Command
 
     public function handle(): void
     {
-        tenancy()->query()->each(function (Tenant $tenant) {
-            info("Expiring privacy disclosures for tenant {$tenant->name} [{$tenant->id}]");
+        info('Expiring privacy disclosures');
 
-            $tenant->run(fn () => PrivacyDisclosure::expiring()->update([
-                'status' => PrivacyDisclosureStatus::Expired->name,
-            ]));
-        });
+        PrivacyDisclosure::expiring()->update([
+            'status' => PrivacyDisclosureStatus::Expired->name,
+        ]);
     }
 }

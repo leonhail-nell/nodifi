@@ -50,11 +50,17 @@ class BrokerAcknowledgement extends Model
         'deleted_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(Person::class);

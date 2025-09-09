@@ -35,7 +35,7 @@
         window.appConfig = JSON.parse(document.getElementById('__APP_CONFIG__').textContent);
     </script>
 
-    @tenantVite('src/app.ts', 'nodifi-inertia')
+    @vite('src/app.ts', 'nodifi-inertia')
 
     @inertiaHead
 </head>

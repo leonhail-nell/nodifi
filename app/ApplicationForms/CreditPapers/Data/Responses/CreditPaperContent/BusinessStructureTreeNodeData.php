@@ -25,7 +25,7 @@ class BusinessStructureTreeNodeData extends Data
 
         return new self(
             id: $part->id,
-            name: $part->child?->display_name ?? '',
+            name: $part->child->display_name ?? '',
             enabled: $businessStructureTreeNode->enabled,
         );
     }

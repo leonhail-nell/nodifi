@@ -30,5 +30,5 @@ spec:
             - name: MYSQL_ROOT_PASSWORD
               value: root
             - name: MYSQL_DATABASE
-              value: dat_central
+              value: "tenant_d5a6d348-747c-4c65-83ea-fcda1b724486"
 {{- end }}

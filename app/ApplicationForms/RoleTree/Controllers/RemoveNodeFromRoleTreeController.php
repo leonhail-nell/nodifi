@@ -19,7 +19,7 @@ class RemoveNodeFromRoleTreeController extends Controller
         $this->authorize('update', $application);
 
         throw_if(
-            $part->parent->is($application->loan) && $part->isApplicant(),
+            $part->parent?->is($application->loan) && $part->isApplicant(),
             ValidationException::withMessages([
                 'node' => sprintf("Cannot remove part node {$part->kind->name} as it is the applicant node."),
             ])

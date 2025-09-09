@@ -2,27 +2,20 @@
 
 namespace Tests\Unit\BrokerBible;
 
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use App\Nodifi\BrokerBible\Enums\Category;
 use App\Nodifi\BrokerBible\Enums\Industry;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCase;
+use Tests\KnowledgeTestCase;
 
 #[Group('BrokerBible')]
-class LenderTest extends TestCase
+class LenderTest extends KnowledgeTestCase
 {
-    use RefreshDatabase;
-
-    protected $connectionsToTransact = [
-        'central',
-    ];
-
     public static function loanCategoryProvider(): iterable
     {
         yield 'prime' => ['prime', 'isPrime'];
@@ -240,7 +233,7 @@ class LenderTest extends TestCase
     #[Test]
     public function it_scopes_for_appendices(): void
     {
-        /** @var \App\Models\Central\Lender $lender */
+        /** @var \App\Models\Knowledge\Lender $lender */
         $lender = Lender::factory()->create();
 
         tap(Lender::forAppendices()->get(), function (Collection $queried) use ($lender) {
@@ -254,7 +247,7 @@ class LenderTest extends TestCase
     #[Test]
     public function it_scopes_for_other_income(): void
     {
-        /** @var \App\Models\Central\Lender $lender */
+        /** @var \App\Models\Knowledge\Lender $lender */
         $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             ['loan_type' => 'Other Income', 'type' => 'age-pension'],
@@ -274,7 +267,7 @@ class LenderTest extends TestCase
     #[Test]
     public function it_scopes_for_classification(): void
     {
-        /** @var \App\Models\Central\Lender $lender */
+        /** @var \App\Models\Knowledge\Lender $lender */
         $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             ['classification' => Category::Health],
@@ -294,7 +287,7 @@ class LenderTest extends TestCase
     #[Test]
     public function it_scopes_for_industry(): void
     {
-        /** @var \App\Models\Central\Lender $lender */
+        /** @var \App\Models\Knowledge\Lender $lender */
         $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             ['industry' => Industry::AlliedHealth],
@@ -315,7 +308,7 @@ class LenderTest extends TestCase
     #[Test]
     public function it_filters_for_knowledge(string $key, ?string $filter, bool $show, bool $expected): void
     {
-        /** @var \App\Models\Central\Lender */
+        /** @var \App\Models\Knowledge\Lender */
         $lender = Lender::factory()->create([
             $key => $show,
         ]);

@@ -42,6 +42,7 @@ class Occupancy extends Model
     // base `route`
     public $baseRoute = 'occupancies';
 
+    /** @var list<string> */
     protected $fillable = [
         'start_date',
         'end_date',
@@ -99,21 +100,33 @@ class Occupancy extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     */
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);

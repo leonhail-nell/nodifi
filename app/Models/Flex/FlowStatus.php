@@ -30,6 +30,7 @@ class FlowStatus extends Model
      */
     protected $table = 'flx1_flow_statuses';
 
+    /** @var list<string> */
     protected $fillable = [
         'entity_id',
         'entity_type',
@@ -86,21 +87,33 @@ class FlowStatus extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     */
     public function flow(): BelongsTo
     {
         return $this->belongsTo(Flow::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     */
     public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\StepStatus, $this>
+     */
     public function stepStatuses(): HasMany
     {
         return $this->hasMany(StepStatus::class);

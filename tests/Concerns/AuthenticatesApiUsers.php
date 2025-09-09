@@ -3,9 +3,9 @@
 namespace Tests\Concerns;
 
 use App\Enums\ClientApi\Scope;
+use App\Models\Passport\Client;
 use App\User;
 use Illuminate\Support\Facades\App;
-use Laravel\Passport\Client;
 use Laravel\Passport\ClientRepository;
 
 trait AuthenticatesApiUsers
@@ -32,7 +32,7 @@ trait AuthenticatesApiUsers
     /**
      * Generate a guest access token and return relevant authorisation header.
      *
-     * @param  \Laravel\Passport\Client  $client  If no client provided, a new one will be created
+     * @param  \App\Models\Passport\Client  $client  If no client provided, a new one will be created
      * @return array<string, string>
      */
     public function authenticateAsGuest(?Client $client = null, ?Scope $scope = null): array

@@ -108,7 +108,7 @@ trait NowFinance
             ])
                 ->values()
                 ->mapWithKeys(fn (Liability $liability, int $key) => [
-                    'debt_payee_'.($key + 1) => $liability->kind->name,
+                    'debt_payee_'.($key + 1) => $liability->kind?->name,
                     'debt_amount_'.($key + 1) => Money::make($liability->amount_owing)->toDecimal(),
                 ])
                 ->all();
@@ -155,13 +155,14 @@ trait NowFinance
         $details[$prefix.'other_income_after_tax'] = 0;
         $details[$prefix.'income_after_tax'] = 0;
 
+        /** @var \App\Models\Application\Income $income */
         foreach ($incomes as $income) {
             $employmentStatus = data_get($enums, "employment_status.{$income->employment_job_status}") ?? 'other';
             $situation = ($income->isPrevious() || $income->isSecondary()) ? 'previous_' : '';
             $incomePeriod = Frequency::monthly()->value;
 
             if ($employmentStatus == 'other') {
-                $details[$prefix.$situation.'other_employment_description'] = $income->kind->name;
+                $details[$prefix.$situation.'other_employment_description'] = $income->kind?->name;
             }
 
             if (is_null($income->net_monthly_amount) && ($income->income_kind?->isProperty() ?: false)) {
@@ -232,7 +233,7 @@ trait NowFinance
         });
 
         $monthlyRentalExpenses = (int) ceil($expenses
-            ->filter(fn ($expense) => in_array($expense->kind->name, $enums['monthly_rental_repayments']))
+            ->filter(fn ($expense) => in_array($expense->kind?->name, $enums['monthly_rental_repayments']))
             ->sum('payment_amount'));
 
         return $livingExpenses->merge(['monthly_rental_repayments' => $monthlyRentalExpenses])->toArray();
@@ -250,7 +251,7 @@ trait NowFinance
         ];
 
         foreach ($liabilities as $liability) {
-            if (in_array($liability->kind->name, $enums['mortgage_repayment_periodic_amount'])) {
+            if (in_array($liability->kind?->name, $enums['mortgage_repayment_periodic_amount'])) {
                 $details['mortgage_repayment_periodic_amount'] = $liability->expenses
                     ->map(fn (Expense $expense) => $this->getMonthlyPayment(
                         $expense->payment_frequency,
@@ -259,24 +260,24 @@ trait NowFinance
                     ->sum();
             }
 
-            if (in_array($liability->kind->name, $enums['credit_card_limit'])) {
+            if (in_array($liability->kind?->name, $enums['credit_card_limit'])) {
                 $details['credit_card_limit'] += $liability->credit_limit;
             }
 
-            if (in_array($liability->kind->name, $enums['credit_card_balance'])) {
+            if (in_array($liability->kind?->name, $enums['credit_card_balance'])) {
                 $details['credit_card_balance'] += $liability->amount_owing;
             }
 
-            if (in_array($liability->kind->name, $enums['other_loan_repayment_periodic_amount'])) {
+            if (in_array($liability->kind?->name, $enums['other_loan_repayment_periodic_amount'])) {
                 $expenses = $liability->expenses()->pluck('payment_amount')->toArray();
                 $details['other_loan_repayment_periodic_amount'] += array_sum($expenses);
             }
 
-            if (in_array($liability->kind->name, $enums['other_loan_current_balance'])) {
+            if (in_array($liability->kind?->name, $enums['other_loan_current_balance'])) {
                 $details['other_loan_current_balance'] += $liability->amount_owing;
             }
 
-            if (in_array($liability->kind->name, $enums['mortgage_current_balance'])) {
+            if (in_array($liability->kind?->name, $enums['mortgage_current_balance'])) {
                 $details['mortgage_current_balance'] += $liability->amount_owing;
             }
         }

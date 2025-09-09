@@ -13,6 +13,7 @@ trait AssociatesIncome
 {
     protected function associateIncome(array $income, ?string $model = Person::class): void
     {
+        $model ??= Person::class;
         $incomeableType = $this->identifyFamResourceType($income);
         $incomeableId = $this->identifyFamResourceId($income, 'incomeable_id');
         $incomeableForeignId = $this->identifyFamResourceId($income, $model::make()->getForeignKey());
@@ -22,21 +23,19 @@ trait AssociatesIncome
         }
 
         // Create the income record
-        tap($this->traveler->getApplication()->incomes()->save(
-            Income::make()->forceFill($income)
-        ), function (Income $income) use ($incomeableType, $incomeableId, $incomeableForeignId, $model) {
-            if ($incomeableType && $incomeableId) {
-                // Associate the income with the corresponding incomeable
-                Resources::getModel($incomeableType)->forceFill([
-                    'id' => $incomeableId,
-                ])->incomes()->attach($income);
-            }
+        $income = $this->traveler->getApplication()->incomes()->forceCreate($income);
 
-            // Associate the income with the corresponding person record
-            if ($related = $model::find($incomeableForeignId)) {
-                $related->incomes()->attach($income);
-            }
-        });
+        if ($incomeableType && $incomeableId) {
+            // Associate the income with the corresponding incomeable
+            Resources::getModel($incomeableType)->forceFill([
+                'id' => $incomeableId,
+            ])->incomes()->attach($income);
+        }
+
+        // Associate the income with the corresponding person record
+        if ($related = $model::find($incomeableForeignId)) {
+            $related->incomes()->attach($income);
+        }
     }
 
     /**

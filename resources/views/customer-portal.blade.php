@@ -31,7 +31,7 @@
 
     @viteReactRefresh
 
-    @tenantVite('src/main.tsx', 'customer-portal')
+    @vite('src/main.tsx', 'customer-portal')
 </head>
 
 <body>

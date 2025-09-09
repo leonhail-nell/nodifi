@@ -15,10 +15,10 @@ class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request): array
     {
-        return tenancy()->initialized ? collect(parent::share($request))
+        return collect(parent::share($request))
             ->merge([
                 'notification' => $request->session()->get('notification'),
-                'tenant' => TenantData::fromTenant(tenant()),
+                'tenant' => TenantData::default(),
                 'user' => Auth::check()
                     ? UserData::fromUser(Auth::user())
                     : UserData::empty(),
@@ -26,6 +26,6 @@ class HandleInertiaRequests extends Middleware
                 'afx' => isAfx(),
                 'nodifi' => isNodifi(),
             ])
-            ->toArray() : [];
+            ->toArray();
     }
 }

@@ -92,7 +92,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self 82()
  * @method static self 83()
  * @method static self 84()
- * @method static self 85()
+ * @method static self 86()
  * @method static self 86()
  * @method static self 87()
  * @method static self 88()

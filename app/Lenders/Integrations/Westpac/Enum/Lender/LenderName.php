@@ -9,7 +9,6 @@ use App\Contracts\Enum\HasLabel;
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
 use App\Nodifi\Enum\Values\FinancialInstitution;
-use Spatie\Enum\Enum;
 use UnitEnum;
 
 enum LenderName: string implements HasLabel, Nodifiable
@@ -45,7 +44,7 @@ enum LenderName: string implements HasLabel, Nodifiable
 
     case Other = 'Other';
 
-    public static function lenderDefault(): UnitEnum|Enum|null
+    public static function lenderDefault(): UnitEnum
     {
         return self::Other;
     }
@@ -90,7 +89,6 @@ enum LenderName: string implements HasLabel, Nodifiable
             self::BankSA => 'Bank SA',
             self::BankOfMelbourne => 'Bank Of Melbourne',
             self::Other => 'Other',
-            default => $this->value
         };
     }
 }

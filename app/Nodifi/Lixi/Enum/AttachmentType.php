@@ -25,7 +25,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self australianDriversLicence()
  * @method static self australianPassport()
  * @method static self australianPhotoFirearmsLicence()
- * @method static self australianTaxationOfficeCorrespondence(withTFN)()
+ * @method static self australianTaxationOfficeCorrespondencewithTFN()
  * @method static self BASStatement()
  * @method static self balanceSheet()
  * @method static self bankLetter()
@@ -204,7 +204,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isAustralianDriversLicence(int|string $value = null)
  * @method static bool isAustralianPassport(int|string $value = null)
  * @method static bool isAustralianPhotoFirearmsLicence(int|string $value = null)
- * @method static bool isAustralianTaxationOfficeCorrespondence(withTFN)(int|string $value = null)
+ * @method static bool isAustralianTaxationOfficeCorrespondencewithTFN(int|string $value = null)
  * @method static bool isBASStatement(int|string $value = null)
  * @method static bool isBalanceSheet(int|string $value = null)
  * @method static bool isBankLetter(int|string $value = null)
@@ -389,7 +389,7 @@ class AttachmentType extends Enum
             'australianDriversLicence' => 'Australian Drivers Licence',
             'australianPassport' => 'Australian Passport',
             'australianPhotoFirearmsLicence' => 'Australian Photo Firearms Licence',
-            'australianTaxationOfficeCorrespondence(withTFN)' => 'Australian Taxation Office Correspondence (with TFN)',
+            'australianTaxationOfficeCorrespondencewithTFN' => 'Australian Taxation Office Correspondence (with TFN)',
             'BASStatement' => 'BAS Statement',
             'balanceSheet' => 'Balance Sheet',
             'bankLetter' => 'Bank Letter',

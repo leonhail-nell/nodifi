@@ -23,9 +23,9 @@ class PeopleDetailsData extends Data
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
         return new self(
-            enabled: $creditPaper->report_data->sections?->peopleDetails?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->peopleDetails?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->peopleDetails?->pageBreak ?? true,
+            enabled: $creditPaper->report_data->sections?->peopleDetails->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->peopleDetails->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->peopleDetails->pageBreak ?? true,
             people: collect($creditPaper->report_data->personDetails->toCollection())
                 ->map(PeopleDetailsUserData::fromCreditPaperData(...))
                 ->all(),

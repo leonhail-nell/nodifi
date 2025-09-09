@@ -79,7 +79,7 @@ class UserSettingObserver
     private function shouldCreateDefaultAgreements(UserSetting $userSetting): bool
     {
         return $userSetting->isDirty('can_execute_referral_hub_agreement')
-            && filled($userSetting->owner?->defaultGroup)
+            && ! is_null($userSetting->owner?->defaultGroup)
             && $userSetting->owner->defaultGroup->platform !== Platform::Afx
             && $userSetting->owner->canExecuteReferralHubAgreement();
     }

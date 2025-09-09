@@ -62,7 +62,7 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
 
             'brokerageNetPercentage' => sprintf(
                 '%s %%',
-                $loan?->brokerage_net_percentage ?? '0',
+                $loan->brokerage_net_percentage ?? '0',
             ),
             'structuredPayments' => $this->formatStructuredPayments($loan?->scheduledPayments ?: collect()),
             'showPolicyFields' => $loan?->isPolicyProductType() ?: false,

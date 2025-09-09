@@ -33,20 +33,30 @@ class AcceptDocumentCollectionTerms
             exception: 'Terms of use have not been created for the Documents Collection feature in this environment.',
         );
 
+        $documentCollectionRequest->load('commitments.terms');
+
         $commitment = $documentCollectionRequest
             ->commitments
-            ->first->hasTerm($term);
+            ->filter(function ($commitment) use ($term) {
+                /** @var Commitment $commitment */
+                return $commitment->hasTerm($term);
+            })
+            ->first();
 
         if (filled($commitment)) {
             return;
         }
 
+        $newCommitment = Commitment::create([
+            'committer_user_id' => $documentCollectionRequest->application->owner?->id,
+            'application_id' => $documentCollectionRequest->application->id,
+        ]);
+
         $documentCollectionRequest
             ->commitments()
-            ->save(Commitment::create([
-                'committer_user_id' => $documentCollectionRequest->application->owner?->id,
-                'application_id' => $documentCollectionRequest->application->id,
-            ]))
+            ->save($newCommitment);
+
+        $newCommitment
             ->terms()
             ->attach($term);
     }

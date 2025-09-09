@@ -6,6 +6,7 @@ use App\Nodifi\Serviceability\Calculator\Pepper;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\HemsLookup;
 
+#[Group('Knowledge')]
 #[Group('Serviceability')]
 #[Group('ServiceabilityCalculator')]
 #[Group('HemsServiceabilityCalculator')]

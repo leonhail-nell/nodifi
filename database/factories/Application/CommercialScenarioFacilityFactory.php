@@ -16,7 +16,7 @@ class CommercialScenarioFacilityFactory extends Factory
     public function definition(): array
     {
         return [
-            'key' => $this->faker->regexify('[A-Za-z0-9]{8}'),
+            'key' => $this->faker->unique()->regexify('[A-Za-z0-9]{8}'),
             'type' => $this->faker->randomElement(FacilityType::cases()),
             'use_of_funds' => $this->faker->sentence(),
 

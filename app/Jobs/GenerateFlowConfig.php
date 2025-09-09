@@ -14,22 +14,12 @@ class GenerateFlowConfig implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public int $flow;
-
-    public string $tenant;
-
-    public function __construct(string $tenant, int $flow)
-    {
-        $this->tenant = $tenant;
-        $this->flow = $flow;
-    }
+    public function __construct(public int $flow) {}
 
     public function handle(): void
     {
-        tenancy()->find($this->tenant)->run(function () {
-            Flow::where('id', $this->flow)->update([
-                'config' => Flow::configuration($this->flow),
-            ]);
-        });
+        Flow::where('id', $this->flow)->update([
+            'config' => Flow::configuration($this->flow),
+        ]);
     }
 }

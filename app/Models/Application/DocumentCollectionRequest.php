@@ -59,6 +59,9 @@ class DocumentCollectionRequest extends Model
         'deleted_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(
@@ -67,6 +70,9 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(
@@ -75,6 +81,9 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionSubject, $this>
+     */
     public function subjects(): HasMany
     {
         return $this->hasMany(
@@ -82,6 +91,9 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     */
     public function businesses(): BelongsToMany
     {
         return $this
@@ -92,6 +104,9 @@ class DocumentCollectionRequest extends Model
             ->distinct();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     */
     public function people(): BelongsToMany
     {
         return $this
@@ -102,6 +117,9 @@ class DocumentCollectionRequest extends Model
             ->distinct();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\DocumentCollectionDocument, \App\Models\Application\DocumentCollectionSubject, $this>
+     */
     public function documents(): HasManyThrough
     {
         return $this->hasManyThrough(

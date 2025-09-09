@@ -33,7 +33,7 @@ class FinancialScorecard extends Component
         return collect($this->scorecard->collectedIncomeExpenseAdjustments->toCollection())->mapWithKeys(fn ($item) => [
             $item->description => $years->map(fn ($year) => new CollectedIncomeExpenseAdjustmentPeriod(
                 year: $year,
-                amount: Money::make($item->periods->toCollection()->firstWhere('year', $year)?->amount ?? 0)
+                amount: Money::make($item->periods->toCollection()->firstWhere('year', $year)->amount ?? 0)
             )),
         ]);
     }

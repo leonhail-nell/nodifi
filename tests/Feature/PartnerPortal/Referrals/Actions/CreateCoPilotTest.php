@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\ApplicantType;
 use App\PartnerPortal\Referrals\Actions\CreateCoPilot;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -28,7 +29,7 @@ describe(CreateCoPilot::class, function () {
 
     it('will throw an exception when trying to create a co-pilot application if no hub exists which supports co-pilots', function () {
         $this->action->__invoke(ApplicantType::person(), ProductType::BusinessFunding, User::factory()->withDefaultGroup()->create());
-    })->throws(\RuntimeException::class, 'At least one hub must support CoPilot applications.');
+    })->throws(RuntimeException::class, 'At least one hub must support CoPilot applications.');
 
     it('will throw an exception if trying to create a sole trader application without a last name', function () {
         ReferralHub::factory()
@@ -37,7 +38,7 @@ describe(CreateCoPilot::class, function () {
             ->create();
 
         $this->action->__invoke(ApplicantType::person(), ProductType::BusinessFunding, User::factory()->withDefaultGroup()->create(), 'John', null);
-    })->throws(\RuntimeException::class, 'Unsupported applicant name or type provided.');
+    })->throws(RuntimeException::class, 'Unsupported applicant name or type provided.');
 
     it('will throw an exception if trying to create a corporate entity application without a legal entity name', function () {
         ReferralHub::factory()
@@ -46,9 +47,11 @@ describe(CreateCoPilot::class, function () {
             ->create();
 
         $this->action->__invoke(ApplicantType::business(), ProductType::BusinessFunding, User::factory()->withDefaultGroup()->create(), legalEntityName: null);
-    })->throws(\RuntimeException::class, 'Unsupported applicant name or type provided.');
+    })->throws(RuntimeException::class, 'Unsupported applicant name or type provided.');
 
     it('will successfully create the correct application structure for a corporate entity co-pilot application to a NodifiCRM hub.', function (ProductType $productType) {
+        Queue::fake();
+
         $referralHub = ReferralHub::factory()
             ->for(($gam = User::factory()->withDefaultGroup(['crm' => Crm::NodifiCRM])->groupAppManager()->create())->defaultGroup)
             ->supportsCoPilots()
@@ -77,6 +80,8 @@ describe(CreateCoPilot::class, function () {
     })->with('productTypeProvider');
 
     it('will successfully create the correct application structure for a sole trader co-pilot application to a NodifiCRM hub.', function (ProductType $productType) {
+        Queue::fake();
+
         $referralHub = ReferralHub::factory()
             ->for(($gam = User::factory()->withDefaultGroup(['crm' => Crm::NodifiCRM])->groupAppManager()->create())->defaultGroup)
             ->supportsCoPilots()

@@ -12,20 +12,12 @@ use Illuminate\Support\Arr;
 
 final class InsightsLoad extends Command
 {
-    protected $signature = 'insights:load {--tenant= : The tenant to run against if using tenant processing.}';
+    protected $signature = 'insights:load';
 
     protected $description = 'Loads the product bible and generates rows into the staging table `insights_knowledge_base_changes`';
 
     public function handle(DownloadProductBibleSheets $downloadProductBibleSheets): int
     {
-        if (filled($this->option('tenant'))) {
-            tenancy()
-                ->find($this->option('tenant'))
-                ?->run(fn () => $this->processProductBibleSheets($downloadProductBibleSheets));
-
-            return self::SUCCESS;
-        }
-
         $this->processProductBibleSheets($downloadProductBibleSheets);
 
         return self::SUCCESS;

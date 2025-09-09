@@ -38,6 +38,7 @@ class Bid extends Model
         'changing_circumstances_details',
     ];
 
+    /** @var list<string> */
     protected $fillable = [
         'guid',
         'recommendation_cost',
@@ -140,11 +141,17 @@ class Bid extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BidLender, $this>
+     */
     public function bidLenders(): HasMany
     {
         return $this->hasMany(BidLender::class);
@@ -152,6 +159,8 @@ class Bid extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -199,7 +208,7 @@ class Bid extends Model
                 $borrowers = $this->borrowers()->first();
 
                 return vsprintf('%s-%s %s-%s.pdf', [
-                    config('tenants.'.getCurrentTenantSubDomain().'.bid.document_name'),
+                    config('tenants.bid.document_name'),
                     $borrowers->first_name,
                     $borrowers->last_name,
                     $this->updated_at->format('YmdHis'),

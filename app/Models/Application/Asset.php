@@ -41,6 +41,7 @@ class Asset extends Model implements Nameable
     // base `route`
     public $baseRoute = 'assets';
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'address_id',
@@ -118,6 +119,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return Application attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -126,6 +129,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return businesses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -134,6 +139,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return people attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -142,6 +149,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return addresses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -150,6 +159,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return incomes attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Income, $this>
      */
     public function incomes(): MorphToMany
     {
@@ -158,6 +169,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return liabilities attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -166,6 +179,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return expenses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -174,6 +189,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return kinds attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -182,6 +199,8 @@ class Asset extends Model implements Nameable
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {

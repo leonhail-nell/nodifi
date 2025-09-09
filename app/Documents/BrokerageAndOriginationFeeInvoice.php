@@ -76,9 +76,9 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'totalExGst' => $this->totalExGst(),
             'totalGst' => $this->totalGst(),
             'total' => $this->priceIncGst->toDollars(),
-            'accountName' => $this->application->group?->account_name ?? $this->accountName,
-            'accountBsb' => $this->application->group?->bsb_number ?? $this->accountBsb,
-            'accountNumber' => $this->application->group?->account_number ?? $this->accountNumber,
+            'accountName' => $this->application->group->account_name ?? $this->accountName,
+            'accountBsb' => $this->application->group->bsb_number ?? $this->accountBsb,
+            'accountNumber' => $this->application->group->account_number ?? $this->accountNumber,
             'businessName' => $this->application->group?->name,
             'businessAbn' => vsprintf('ABN: %s', [
                 $this->application->group?->abn,

@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property-read \App\Models\Application\Group $group
  * @property-read string $logo_path
+ * @property \Illuminate\Support\Collection<array-key, \App\Enums\ReferralHubs\ReferralHubLoanType>|null $loan_types
  */
 class ReferralHub extends Model
 {
@@ -47,21 +48,33 @@ class ReferralHub extends Model
         'priority' => 'integer',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreement, $this>
+     */
     public function agreements(): HasMany
     {
         return $this->hasMany(ReferralHubAgreement::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubFee, $this>
+     */
     public function fees(): HasMany
     {
         return $this->hasMany(ReferralHubFee::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreementTerms, $this>
+     */
     public function terms(): HasMany
     {
         return $this->hasMany(ReferralHubAgreementTerms::class);
@@ -115,9 +128,7 @@ class ReferralHub extends Model
     public function scopeWithActiveAgreementForGroup(Builder $query, Group $group): void
     {
         $query->whereHas('agreements', function (Builder $query) use ($group) {
-            /**
-             * @var \App\Models\Application\ReferralHubAgreement $query
-             */
+            /** @var \Illuminate\Database\Eloquent\Builder<\App\Models\Application\ReferralHubAgreement> $query */
             $query->whereHas('group', function (Builder $query) use ($group) {
                 $query->where('id', $group->id);
             })->active();

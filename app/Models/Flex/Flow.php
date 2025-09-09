@@ -42,9 +42,14 @@ class Flow extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = ['slug', 'description', 'controller', 'config'];
+    protected $fillable = [
+        'slug',
+        'description',
+        'controller',
+        'config',
+    ];
 
     /**
      * @var array<string, string>
@@ -289,46 +294,73 @@ class Flow extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     */
     public function parentFlow(): BelongsTo
     {
         return $this->belongsTo(Flow::class, 'parent_flow_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Step, $this>
+     */
     public function steps(): HasMany
     {
         return $this->hasMany(Step::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\FlowStatus, $this>
+     */
     public function statuses(): HasMany
     {
         return $this->hasMany(FlowStatus::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Flex\StepStatus, \App\Models\Flex\Step, $this>
+     */
     public function stepStatuses(): HasManyThrough
     {
         return $this->hasManyThrough(StepStatus::class, Step::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\ValidationRule, $this>
+     */
     public function validationRules(): BelongsToMany
     {
         return $this->belongsToMany(ValidationRule::class, 'flx1_flow_validation_rule');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Field, $this>
+     */
     public function fields(): BelongsToMany
     {
         return $this->belongsToMany(Field::class, 'field_flx1_flow');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     */
     public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Flex\Redirect, $this>
+     */
     public function redirect(): HasOne
     {
         return $this->hasOne(Redirect::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Tag, $this>
+     */
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, vsprintf('%s_%s', [

@@ -16,6 +16,7 @@ class SmsMessage extends Model
     use HasFactory;
     use HasSnowflakes;
 
+    /** @var list<string> */
     protected $fillable = [
         'message',
         'mobile_number',
@@ -42,11 +43,17 @@ class SmsMessage extends Model
         'updated_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(Person::class);

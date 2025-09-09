@@ -17,6 +17,7 @@ class Term extends Model
 
     protected const FOREIGN_KEY_NAME = 'term_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'slug',
         'description',
@@ -55,6 +56,9 @@ class Term extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\TermGroup, $this>
+     */
     public function termGroups(): BelongsToMany
     {
         return $this->belongsToMany(TermGroup::class, 'term_term_group');

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Enum\Lender;
 
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use App\Nodifi\Enum\LenderIdentifier;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;

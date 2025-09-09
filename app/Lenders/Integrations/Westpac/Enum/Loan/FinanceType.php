@@ -45,7 +45,6 @@ enum FinanceType: string implements HasLabel, Nodifiable
             self::FinanceLease => 'Finance Lease',
             self::NovatedLease => 'Novated Lease',
             self::Rental => 'Rental',
-            default => $this->value
         };
     }
 }

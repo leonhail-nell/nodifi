@@ -11,8 +11,6 @@ return [
      */
     'middleware' => [
         'api',
-        Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains::class,
-        Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
         'auth.basic',
     ],
 

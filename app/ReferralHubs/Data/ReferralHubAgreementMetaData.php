@@ -30,6 +30,9 @@ class ReferralHubAgreementMetaData extends Data
     ): self {
         $terms = $agreement?->terms ?: $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
+        throw_if(is_null($terms), 'Terms cannot be found for referral hub agreement.');
+        throw_if(is_null($user->defaultGroup), 'User is not associated with broker group.');
+
         return new self(
             canExecute: $user->canExecuteReferralHubAgreement(),
             canSend: ! $user->canExecuteReferralHubAgreement(),

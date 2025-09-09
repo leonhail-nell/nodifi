@@ -57,7 +57,7 @@ final class GetHubsResponse extends JsonResource
              *
              * @var array<App\Enums\ReferralHubs\ReferralLoanType>
              */
-            'loan_types' => $this->loan_types->except(ReferralHubLoanType::CommercialAssetCopilot->value)->toArray(),
+            'loan_types' => $this->loan_types?->except(ReferralHubLoanType::CommercialAssetCopilot->value)->toArray() ?: [],
 
             /**
              * The operating states the hub supports

@@ -103,7 +103,7 @@ abstract class Service
         $delimeter = CommonHelpers::isWindows() ? '\\' : '/';
         $path = CommonHelpers::isWindows() ? self::SERVICES_CLASS_PATH : self::SERVICES_FILE_PATH_LINUX;
 
-        $classFiles = glob(base_path().$path.'*');
+        $classFiles = glob(base_path().$path.'*') ?: [];
 
         $classes = array_map(function ($file) use ($delimeter) {
             $class = self::SERVICES_CLASS_PATH.Str::before(Str::afterLast($file, $delimeter), '.php');

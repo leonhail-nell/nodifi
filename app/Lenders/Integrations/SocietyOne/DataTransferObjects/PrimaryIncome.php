@@ -42,7 +42,7 @@ class PrimaryIncome extends SubmitApplicationRequest
 
         return new static([
             'type' => IncomeType::fromNodifi($currentIncome?->employment_job_status),
-            'name' => $currentIncome?->employer_name ?? 'N/A',
+            'name' => $currentIncome->employer_name ?? 'N/A',
             'amount' => $currentIncome?->net_monthly_amount,
             'frequency' => Frequency::monthly(),
             'partnerIncome' => static::spouseGrossAnnualIncome($application),

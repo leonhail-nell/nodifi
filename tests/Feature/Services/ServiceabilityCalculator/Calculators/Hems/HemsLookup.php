@@ -2,31 +2,17 @@
 
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 
-use Database\Seeders\HemsLendersSeeder;
-use Database\Seeders\HemsTableSeeder;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\App;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AssertsMoney;
 use Tests\Feature\Services\ServiceabilityCalculator\Concerns\HasServiceabilityInput;
-use Tests\TestCase;
+use Tests\KnowledgeTestCase;
 
-abstract class HemsLookup extends TestCase
+abstract class HemsLookup extends KnowledgeTestCase
 {
     use AssertsMoney;
-    use DatabaseTransactions;
     use HasServiceabilityInput;
-
-    protected $connectionsToTransact = ['central'];
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->seed(HemsLendersSeeder::class);
-        $this->seed(HemsTableSeeder::class);
-    }
 
     /**
      * @return class-string<\App\Nodifi\Serviceability\Calculator\Calculator>

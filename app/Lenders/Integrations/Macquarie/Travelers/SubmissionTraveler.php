@@ -74,7 +74,7 @@ final class SubmissionTraveler
         $this->lastRequest = $request;
         $this->lastResponse = $request->send();
 
-        return rescue(fn () => $this->lastResponse->dto());
+        return rescue(fn () => $this->lastResponse?->dto());
     }
 
     public function setMacquarieApplicationId(string $id): void

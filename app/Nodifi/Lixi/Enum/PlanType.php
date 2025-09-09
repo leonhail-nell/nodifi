@@ -31,7 +31,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self hundredPlan()
  * @method static self landTitlesOffice()
  * @method static self leaseholdBuildingUnitPlan()
- * @method static self leaseholdBuildingUnitPlan(SouthBank)()
+ * @method static self leaseholdBuildingUnitPlanSouthBank()
  * @method static self lodgedPlan()
  * @method static self lowerBuildingUnitPlan()
  * @method static self mixedCommunityPlan()
@@ -47,9 +47,9 @@ use App\Nodifi\Lixi\Enum;
  * @method static self roadPlan()
  * @method static self sealedPlan()
  * @method static self strataPlan()
- * @method static self stratumPlan(SouthBank)()
- * @method static self stratumPlanOfAmalgamation(SouthBank)()
- * @method static self stratumPlanOfSubdivision(SouthBank)()
+ * @method static self stratumPlanSouthBank()
+ * @method static self stratumPlanOfAmalgamationSouthBank()
+ * @method static self stratumPlanOfSubdivisionSouthBank()
  * @method static self subleasePlan()
  * @method static self survey()
  * @method static self surveyPlan()
@@ -84,7 +84,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isHundredPlan(int|string $value = null)
  * @method static bool isLandTitlesOffice(int|string $value = null)
  * @method static bool isLeaseholdBuildingUnitPlan(int|string $value = null)
- * @method static bool isLeaseholdBuildingUnitPlan(SouthBank)(int|string $value = null)
+ * @method static bool isLeaseholdBuildingUnitPlanSouthBank(int|string $value = null)
  * @method static bool isLodgedPlan(int|string $value = null)
  * @method static bool isLowerBuildingUnitPlan(int|string $value = null)
  * @method static bool isMixedCommunityPlan(int|string $value = null)
@@ -100,9 +100,9 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isRoadPlan(int|string $value = null)
  * @method static bool isSealedPlan(int|string $value = null)
  * @method static bool isStrataPlan(int|string $value = null)
- * @method static bool isStratumPlan(SouthBank)(int|string $value = null)
- * @method static bool isStratumPlanOfAmalgamation(SouthBank)(int|string $value = null)
- * @method static bool isStratumPlanOfSubdivision(SouthBank)(int|string $value = null)
+ * @method static bool isStratumPlanSouthBank(int|string $value = null)
+ * @method static bool isStratumPlanOfAmalgamationSouthBank(int|string $value = null)
+ * @method static bool isStratumPlanOfSubdivisionSouthBank(int|string $value = null)
  * @method static bool isSubleasePlan(int|string $value = null)
  * @method static bool isSurvey(int|string $value = null)
  * @method static bool isSurveyPlan(int|string $value = null)
@@ -143,7 +143,7 @@ class PlanType extends Enum
             'hundredPlan' => 'Hundred Plan',
             'landTitlesOffice' => 'Land Titles Office',
             'leaseholdBuildingUnitPlan' => 'Leasehold Building Unit Plan',
-            'leaseholdBuildingUnitPlan(SouthBank)' => 'Leasehold Building Unit Plan (South Bank)',
+            'leaseholdBuildingUnitPlanSouthBank' => 'Leasehold Building Unit Plan (South Bank)',
             'lodgedPlan' => 'Lodged Plan',
             'lowerBuildingUnitPlan' => 'Lower Building Unit Plan',
             'mixedCommunityPlan' => 'Mixed Community Plan',
@@ -159,9 +159,9 @@ class PlanType extends Enum
             'roadPlan' => 'Road Plan',
             'sealedPlan' => 'Sealed Plan',
             'strataPlan' => 'Strata Plan',
-            'stratumPlan(SouthBank)' => 'Stratum Plan (South Bank)',
-            'stratumPlanOfAmalgamation(SouthBank)' => 'Stratum Plan of Amalgamation (South Bank)',
-            'stratumPlanOfSubdivision(SouthBank)' => 'Stratum Plan of Subdivision (South Bank)',
+            'stratumPlanSouthBank' => 'Stratum Plan (South Bank)',
+            'stratumPlanOfAmalgamationSouthBank' => 'Stratum Plan of Amalgamation (South Bank)',
+            'stratumPlanOfSubdivisionSouthBank' => 'Stratum Plan of Subdivision (South Bank)',
             'subleasePlan' => 'Sublease Plan',
             'survey' => 'Survey',
             'surveyPlan' => 'Survey Plan',

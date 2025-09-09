@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Abr\Casts;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Casts\Cast;
@@ -39,6 +40,8 @@ class AbrDateCast implements Cast
             ]);
         }
 
-        return rescue(fn () => Date::createFromFormat($format, $value), report: false)?->startOfDay();
+        return ($date = rescue(fn (): CarbonImmutable|false => Date::createFromFormat($format, $value), report: false))
+            ? $date->startOfDay()
+            : null;
     }
 }

@@ -55,7 +55,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::StorageMaterialsHandlingAndLifting => 'Storage',
             self::TelescopicHandler => 'Telescopic Handler',
             self::OtherMaterialsHandlingAndLifting => 'Other',
-            default => $this->value
         };
     }
 }

@@ -76,8 +76,12 @@ abstract class FamResource extends TenantedTestCase
 
     #[DataProvider('famResourceProvider')]
     #[Test]
-    public function can_create_a_resource(string $resource, string $relationship): void
-    {
+    public function can_create_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model,
+    ): void {
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
 
@@ -95,7 +99,7 @@ abstract class FamResource extends TenantedTestCase
 
         $attributes = collect($payload->attributes)->asResource($resource);
 
-        $this->assertSame(1, $this->application->{$relationship}()->count());
+        $this->assertSame(1, $this->application->{$method}()->count());
 
         // Box resources have values set from the creation of the external resource
         if ($resource === 'boxes') {

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Enums\CommercialLending;
 
 use App\Enums\Concerns\TriesFromNull;
-use RuntimeException;
 
 enum AnzsicCode: string
 {
@@ -1532,7 +1531,6 @@ enum AnzsicCode: string
             self::Code9601 => AnzsicDescription::PrivateHouseholdsEmployingStaff,
             self::Code9602 => AnzsicDescription::UndifferentiatedGoodsProducingActivitiesOfPrivateHouseholdsForOwnUse,
             self::Code9603 => AnzsicDescription::UndifferentiatedServiceProducingActivitiesOfPrivateHouseholdsForOwnUse,
-            default => throw new RuntimeException('Unable to map ANZSIC code to description.')
         };
     }
 }

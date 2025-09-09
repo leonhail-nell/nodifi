@@ -18,10 +18,12 @@ class Connector extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
+    /** @var list<string> */
     protected $fillable = [
         'settings',
     ];
 
+    /** @var list<string> */
     protected $hidden = [
         'settings',
     ];
@@ -36,16 +38,25 @@ class Connector extends Model
         'deleted_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_user_id', 'id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderSubmission, $this>
+     */
     public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ConnectorType, $this>
+     */
     public function type(): BelongsTo
     {
         return $this->belongsTo(ConnectorType::class, 'connector_type_id', 'id');

@@ -4,7 +4,6 @@ namespace Tests;
 
 use App\MyCRM\MyCrm;
 use App\Nodifi\Facades\NodifiData;
-use App\User;
 use Faker\Generator;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\Request;
@@ -28,23 +27,6 @@ abstract class TestCase extends BaseTestCase
         app(Generator::class)->unique(reset: true);
 
         MockConfig::setFixturePath('tests/fixtures/saloon');
-    }
-
-    public function centralUser(): User
-    {
-        return tap(User::factory()->make(), function (User $user): void {
-            $user->setConnection('central');
-            $user->makeVisible('password');
-
-            // Central user does not use updated_at; disable timestamps and set created_at manually
-            $user->timestamps = false;
-            $user->created_at = now();
-
-            // Central user does not have email_verified_at
-            unset($user->email_verified_at);
-
-            $user->save();
-        });
     }
 
     public function assertSignedRoute(string $actual, ?string $name = null, array $parameters = []): self

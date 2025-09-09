@@ -36,6 +36,9 @@ class PpsrDetail extends Model
         'restriction_detail' => 'string',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\EquifaxReport, $this>
+     */
     public function equifaxReport(): BelongsTo
     {
         return $this->belongsTo(EquifaxReport::class);

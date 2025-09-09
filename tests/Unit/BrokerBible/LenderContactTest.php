@@ -2,22 +2,15 @@
 
 namespace Tests\Unit\BrokerBible;
 
-use App\Models\Central\Lender;
-use App\Models\Central\LenderContact;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Knowledge\Lender;
+use App\Models\Knowledge\LenderContact;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCase;
+use Tests\KnowledgeTestCase;
 
-#[Group('BrokerBible')]
-class LenderContactTest extends TestCase
+#[Group('Knowledge')]
+class LenderContactTest extends KnowledgeTestCase
 {
-    use RefreshDatabase;
-
-    protected $connectionsToTransact = [
-        'central',
-    ];
-
     #[Test]
     public function a_lender_has_contacts(): void
     {

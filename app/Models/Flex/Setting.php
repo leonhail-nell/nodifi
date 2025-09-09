@@ -23,9 +23,13 @@ class Setting extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = [/* 'block_id', */ 'name', 'value', 'context'];
+    protected $fillable = [
+        'name',
+        'value',
+        'context',
+    ];
 
     /**
      * @var array<string, string>
@@ -59,11 +63,17 @@ class Setting extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Block, $this>
+     */
     public function block(): BelongsTo
     {
         return $this->belongsTo(Block::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Listener, $this>
+     */
     public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');

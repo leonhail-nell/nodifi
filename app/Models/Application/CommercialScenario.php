@@ -33,6 +33,7 @@ class CommercialScenario extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'description',
@@ -54,21 +55,33 @@ class CommercialScenario extends Model
         'is_primary' => 'boolean',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioEntity, $this>
+     */
     public function commercialScenarioEntities(): HasMany
     {
         return $this->hasMany(CommercialScenarioEntity::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     */
     public function businesses(): BelongsToMany
     {
         return $this->belongsToMany(Business::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioSecurity, $this>
+     */
     public function commercialScenarioSecurities(): HasMany
     {
         return $this->hasMany(CommercialScenarioSecurity::class)->orderBy('created_at');

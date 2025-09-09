@@ -16,7 +16,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self allianzAustralia()
  * @method static self amazonUnderwritingPtyLtd()
  * @method static self ansvarInsuranceLimited()
- * @method static self asteronLife(Suncorp)()
+ * @method static self asteronLifeSuncorp()
  * @method static self atradius()
  * @method static self australianPensionersInsurance()
  * @method static self australianUnity()
@@ -64,7 +64,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self NIBHealthFunds()
  * @method static self NRMAInsurance()
  * @method static self NZI()
- * @method static self onePath(ANZ)()
+ * @method static self onePathANZ()
  * @method static self other()
  * @method static self QReportJewelleryInsurance()
  * @method static self QBE()
@@ -78,13 +78,13 @@ use App\Nodifi\Lixi\Enum;
  * @method static self SGIC()
  * @method static self SGIO()
  * @method static self shannons()
- * @method static self smartBusinessInsurancePtyLtd.()
+ * @method static self smartBusinessInsurancePtyLtd()
  * @method static self sunAlliance()
  * @method static self suncorp()
  * @method static self superCheapAutoGroup()
  * @method static self superannuationWarehouse()
  * @method static self swann()
- * @method static self TAL(TowerAustralia)()
+ * @method static self TALTowerAustralia()
  * @method static self TIO()
  * @method static self terriScheer()
  * @method static self tradeCover()
@@ -94,7 +94,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self westfarmers()
  * @method static self westpacInsuranceServices()
  * @method static self worldMarineAndGeneral()
- * @method static self you.insured()
+ * @method static self youInsured()
  * @method static self zurichAustralia()
  * @method static bool isAAMI(int|string $value = null)
  * @method static bool isAIAAustralia(int|string $value = null)
@@ -105,7 +105,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isAllianzAustralia(int|string $value = null)
  * @method static bool isAmazonUnderwritingPtyLtd(int|string $value = null)
  * @method static bool isAnsvarInsuranceLimited(int|string $value = null)
- * @method static bool isAsteronLife(Suncorp)(int|string $value = null)
+ * @method static bool isAsteronLifeSuncorp(int|string $value = null)
  * @method static bool isAtradius(int|string $value = null)
  * @method static bool isAustralianPensionersInsurance(int|string $value = null)
  * @method static bool isAustralianUnity(int|string $value = null)
@@ -153,7 +153,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isNIBHealthFunds(int|string $value = null)
  * @method static bool isNRMAInsurance(int|string $value = null)
  * @method static bool isNZI(int|string $value = null)
- * @method static bool isOnePath(ANZ)(int|string $value = null)
+ * @method static bool isOnePathANZ(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isQReportJewelleryInsurance(int|string $value = null)
  * @method static bool isQBE(int|string $value = null)
@@ -167,13 +167,13 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isSGIC(int|string $value = null)
  * @method static bool isSGIO(int|string $value = null)
  * @method static bool isShannons(int|string $value = null)
- * @method static bool isSmartBusinessInsurancePtyLtd.(int|string $value = null)
+ * @method static bool isSmartBusinessInsurancePtyLtd(int|string $value = null)
  * @method static bool isSunAlliance(int|string $value = null)
  * @method static bool isSuncorp(int|string $value = null)
  * @method static bool isSuperCheapAutoGroup(int|string $value = null)
  * @method static bool isSuperannuationWarehouse(int|string $value = null)
  * @method static bool isSwann(int|string $value = null)
- * @method static bool isTAL(TowerAustralia)(int|string $value = null)
+ * @method static bool isTALTowerAustralia(int|string $value = null)
  * @method static bool isTIO(int|string $value = null)
  * @method static bool isTerriScheer(int|string $value = null)
  * @method static bool isTradeCover(int|string $value = null)
@@ -183,7 +183,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isWestfarmers(int|string $value = null)
  * @method static bool isWestpacInsuranceServices(int|string $value = null)
  * @method static bool isWorldMarineAndGeneral(int|string $value = null)
- * @method static bool isYou.insured(int|string $value = null)
+ * @method static bool isYouInsured(int|string $value = null)
  * @method static bool isZurichAustralia(int|string $value = null)
  */
 class Insurer extends Enum
@@ -197,7 +197,7 @@ class Insurer extends Enum
             'allianzAustralia' => 'Allianz Australia',
             'amazonUnderwritingPtyLtd' => 'Amazon Underwriting Pty Ltd',
             'ansvarInsuranceLimited' => 'Ansvar Insurance Limited',
-            'asteronLife(Suncorp)' => 'Asteron Life (Suncorp)',
+            'asteronLifeSuncorp' => 'Asteron Life (Suncorp)',
             'atradius' => 'Atradius',
             'australianPensionersInsurance' => 'Australian Pensioners Insurance',
             'australianUnity' => 'Australian Unity',
@@ -234,7 +234,7 @@ class Insurer extends Enum
             'mutualCommunity' => 'Mutual Community',
             'NIBHealthFunds' => 'NIB Health Funds',
             'NRMAInsurance' => 'NRMA Insurance',
-            'onePath(ANZ)' => 'OnePath (ANZ)',
+            'onePathANZ' => 'OnePath (ANZ)',
             'other' => 'Other',
             'QReportJewelleryInsurance' => 'Q Report Jewellery Insurance',
             'QBEInsuranceMemberCare' => 'QBE Insurance - MemberCare',
@@ -242,13 +242,13 @@ class Insurer extends Enum
             'realInsurance' => 'Real Insurance',
             'redwoodAdvisory' => 'Redwood Advisory',
             'shannons' => 'Shannons',
-            'smartBusinessInsurancePtyLtd.' => 'Smart Business Insurance Pty Ltd.',
+            'smartBusinessInsurancePtyLtd' => 'Smart Business Insurance Pty Ltd.',
             'sunAlliance' => 'Sun Alliance',
             'suncorp' => 'Suncorp',
             'superCheapAutoGroup' => 'Super Cheap Auto Group',
             'superannuationWarehouse' => 'Superannuation Warehouse',
             'swann' => 'Swann',
-            'TAL(TowerAustralia)' => 'TAL (Tower Australia)',
+            'TALTowerAustralia' => 'TAL (Tower Australia)',
             'terriScheer' => 'Terri Scheer',
             'tradeCover' => 'TradeCover',
             'vero' => 'Vero',

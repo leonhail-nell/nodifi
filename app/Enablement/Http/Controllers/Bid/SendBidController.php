@@ -57,7 +57,7 @@ class SendBidController
         });
 
         return FileDownloadData::fromUri(
-            $application->refresh()->bid?->file_url ?? ''
+            $application->refresh()->bid->file_url ?? ''
         );
     }
 }

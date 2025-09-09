@@ -43,15 +43,14 @@ class SendAndSaveSmsMessage
             sender: $application->smsSender ?: 'Nodifi',
         );
 
-        return $application->smsMessages()->save(
-            SmsMessage::make([
-                'message' => $message,
-                'mobile_number' => $person?->mobile_phone ?: $mobileNumber,
-                'status' => SmsStatus::Sending,
-                'delivered_on' => null,
-                'sms_from_name' => $application->smsSender ?: 'Nodifi',
-                'external_id' => $smsMagicResponse->id,
-            ])->recipient()->associate($person)
-        );
+        return $application->smsMessages()->forceCreate([
+            'message' => $message,
+            'mobile_number' => $person?->mobile_phone ?: $mobileNumber,
+            'status' => SmsStatus::Sending,
+            'delivered_on' => null,
+            'sms_from_name' => $application->smsSender ?: 'Nodifi',
+            'external_id' => $smsMagicResponse->id,
+            'recipient_id' => $person?->id,
+        ]);
     }
 }

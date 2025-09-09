@@ -34,6 +34,9 @@ class AmortisationSchedule extends Model
         'additional_payment_includes_regular' => 'bool',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Calculator, $this>
+     */
     public function calculator(): BelongsTo
     {
         return $this->belongsTo(Calculator::class);

@@ -12,11 +12,14 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\LaravelData\DataCollection;
+use Tests\Concerns\HasNodifiKnowledge;
 use Tests\TenantedTestCase;
 
 #[Group('ServicingCalculator')]
 class CalculateServiceabilityTest extends TenantedTestCase
 {
+    use HasNodifiKnowledge;
+
     public static function itCalculatesFromRequestProvider(): iterable
     {
         yield 'Calculate for a single applicant' => [

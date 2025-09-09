@@ -31,7 +31,7 @@ class ApplicationPdf
 
         $parts = $application->parts;
         $loan = $application->loan;
-        $loanType = Helpers::getKindName('Loan', $loan->kind->id);
+        $loanType = Helpers::getKindName('Loan', $loan->kind?->id);
 
         $primaryApplicant = self::getPrimaryApplicant($application);
 

@@ -5,7 +5,7 @@ namespace App\Http\Resources\BrokerBible;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Central\LenderContact
+ * @mixin \App\Models\Knowledge\LenderContact
  */
 class LenderContact extends JsonResource
 {

@@ -32,7 +32,7 @@ class NotificationThemeData
             $platform->isAfx() => new self(
                 primaryColour: config('platforms.afx.primary_colour'),
                 accentColour: config('platforms.afx.tertiary_colour'),
-                logo: global_asset('assets/img/asset-finance-exchange-dark.svg'),
+                logo: asset('assets/img/asset-finance-exchange-dark.svg'),
             ),
             default => self::default(),
         };
@@ -44,12 +44,12 @@ class NotificationThemeData
             Crm::MyCRM => new self(
                 primaryColour: '#001166',
                 accentColour: '#001166',
-                logo: global_asset('assets/img/mycrm.png'),
+                logo: asset('assets/img/mycrm.png'),
             ),
             Crm::NodifiCRM => new self(
                 primaryColour: config('platforms.nodifi.primary_colour'),
                 accentColour: config('platforms.nodifi.tertiary_colour'),
-                logo: global_asset('assets/img/nodifi_crm.png'),
+                logo: asset('assets/img/nodifi_crm.png'),
             ),
             default => self::default(),
         };
@@ -60,7 +60,7 @@ class NotificationThemeData
         return new self(
             primaryColour: config('platforms.nodifi.primary_colour'),
             accentColour: config('platforms.nodifi.tertiary_colour'),
-            logo: global_asset('assets/img/defaults/nodifi-logo-dark.svg'),
+            logo: asset('assets/img/defaults/nodifi-logo-dark.svg'),
         );
     }
 

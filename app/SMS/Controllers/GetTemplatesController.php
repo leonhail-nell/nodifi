@@ -16,12 +16,12 @@ class GetTemplatesController
         GetTemplateRequest $request,
     ) {
         return TemplateCategory::collection(collect(__('sms.templates', [
-            'broker_name' => $request->user()->name,
-            'broker_group' => $request->user()->defaultGroup->name,
-            'broker_phone' => $request->user()->phone,
-            'broker_email' => $request->user()->email,
+            'broker_name' => (string) $request->user()->name,
+            'broker_group' => (string) $request->user()->defaultGroup?->name,
+            'broker_phone' => (string) $request->user()->phone,
+            'broker_email' => (string) $request->user()->email,
             'first_name' => $application->people->firstWhere('id', $request->validated('peopleId'))?->first_name ?: '{{NAME}}',
-            'review_link' => $request->user()?->defaultGroup?->review_link,
+            'review_link' => (string) $request->user()?->defaultGroup?->review_link,
         ]))->map(fn ($templates, $name) => new TemplateCategory(
             id: uniqid('category_'),
             name: $name,

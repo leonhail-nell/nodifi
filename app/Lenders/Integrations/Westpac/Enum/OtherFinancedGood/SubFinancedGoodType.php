@@ -49,7 +49,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::GoodWillOfBusiness => 'Good Will of Business',
             self::StockAndInventory => 'Stock and Inventory',
             self::OtherOther => 'Other',
-            default => $this->value
         };
     }
 }

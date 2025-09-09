@@ -25,14 +25,16 @@ final readonly class PartTree
 
     public function __construct(
         public readonly Application $application,
-    ) {}
+    ) {
+        throw_if(is_null($this->application->loan), 'Application does not have associated loan.');
+    }
 
     /**
      * Checks if this part tree requires a consolidated group.
      */
     public function hasConsolidatedGroup(): bool
     {
-        return $this->application->loan->hasConsolidatedGroup() ?: false;
+        return $this->application->loan?->hasConsolidatedGroup() ?: false;
     }
 
     /**
@@ -60,7 +62,7 @@ final readonly class PartTree
     {
         return $this->application
             ->loan
-            ->childParts
+            ?->childParts
             ->filter->isApplicant()
             ->first();
     }

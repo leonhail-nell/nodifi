@@ -34,7 +34,7 @@ class GetDashboard
     }
 
     /**
-     * @return \App\Data\Dashboard\Dashboard\[]
+     * @return \App\Data\Dashboard\Dashboard[]
      */
     public function __invoke()
     {

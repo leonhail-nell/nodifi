@@ -18,9 +18,10 @@ class Event extends Model
 
     public $incrementing = false;
 
+    /** @var list<string> */
     protected $fillable = [
-        'id' => 'string',
-        'name' => 'string',
+        'id',
+        'name',
     ];
 
     /**
@@ -52,11 +53,17 @@ class Event extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     */
     public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Listener, $this>
+     */
     public function listeners(): HasMany
     {
         return $this->hasMany(Listener::class);
@@ -67,6 +74,9 @@ class Event extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Webhooks\WebhookSubscription, $this>
+     */
     public function webhooks(): BelongsToMany
     {
         return $this->belongsToMany(WebhookSubscription::class);

@@ -8,7 +8,7 @@ class BankStatement extends BaseBankStatement
 {
     public function isRequired(): bool
     {
-        return $this->owner->application->loan->isUnsecured();
+        return $this->owner->application?->loan?->isUnsecured() ?: false;
     }
 
     public function key(): string

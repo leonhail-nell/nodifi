@@ -749,7 +749,6 @@ enum Country: string implements HasLabel
             self::YU => 'Yugoslavia',
             self::ZM => 'Zambia',
             self::ZW => 'Zimbabwe',
-            default => $this->value
         };
     }
 }

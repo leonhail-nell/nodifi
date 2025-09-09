@@ -46,7 +46,6 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             self::LaboratoryEquipment => 'Laboratory Equipment',
             self::ImagingEquipment => 'Imaging Equipment',
             self::OtherMedical => 'Other',
-            default => $this->value
         };
     }
 }

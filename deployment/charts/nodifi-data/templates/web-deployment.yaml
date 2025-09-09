@@ -33,6 +33,10 @@ spec:
               value: {{ include "nodifi.instanceName" . }}-db
             - name: CENTRAL_DB_HOST
               value: {{ include "nodifi.instanceName" . }}-db
+            - name: KNOWLEDGE_DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            - name: QUOTES_DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
             - name: REVIEW_TENANT_NAME
               value: {{ .Values.tenantName | default "app" }}
             - name: REVIEW_TENANT_DOMAIN
@@ -67,6 +71,10 @@ spec:
             - name: DB_HOST
               value: {{ include "nodifi.instanceName" . }}-db
             - name: CENTRAL_DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            - name: KNOWLEDGE_DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            - name: QUOTES_DB_HOST
               value: {{ include "nodifi.instanceName" . }}-db
             {{- end }}
             {{- if .Values.mailpitEnable }}

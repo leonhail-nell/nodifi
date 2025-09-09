@@ -37,6 +37,7 @@ class Lead extends Model implements FamResource
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lead_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'nodifi_crm_reference',
         'application_type',
@@ -169,6 +170,8 @@ class Lead extends Model implements FamResource
 
     /**
      * Return Application attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {

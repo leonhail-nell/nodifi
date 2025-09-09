@@ -6,7 +6,7 @@ namespace Tests\Unit\Rules;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use App\Rules\BelongsToApplication;
 use Illuminate\Support\Facades\Validator;
 use RuntimeException;

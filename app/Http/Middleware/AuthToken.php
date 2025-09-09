@@ -61,7 +61,7 @@ class AuthToken
 
         $token = new \Laravel\Passport\Token();
 
-        return $token->setConnection('tenant')->find($tokenId);
+        return $token->find($tokenId);
     }
 
     private function isTokenActive($expires_at)

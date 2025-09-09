@@ -3,18 +3,18 @@
 namespace Tests\Feature\BrokerBible;
 
 use App\Jobs\ParseProductBible;
-use App\Models\Central\Lender;
-use App\Models\Central\LenderFacet;
+use App\Models\Knowledge\Lender;
+use App\Models\Knowledge\LenderFacet;
 use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\App;
+use Tests\Concerns\HasNodifiKnowledge;
 use Tests\TestCase;
 
 uses(
     TestCase::class,
-    DatabaseMigrations::class,
-)->group('Central', 'BrokerBible');
+    HasNodifiKnowledge::class,
+)->group('Knowledge');
 
 it('creates lenders from the commercial secured sheet', function (
     string $name,

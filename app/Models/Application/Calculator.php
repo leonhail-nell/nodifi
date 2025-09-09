@@ -48,36 +48,57 @@ class Calculator extends Model
         'updated_at' => 'datetime',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AmortisationSchedule, $this>
+     */
     public function amortisationSchedule(): HasMany
     {
         return $this->hasMany(AmortisationSchedule::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\FinancialAnalysis, $this>
+     */
     public function analysis(): HasOne
     {
         return $this->hasOne(FinancialAnalysis::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\ApplicationQuote, $this>
+     */
     public function applicationQuote(): HasOne
     {
         return $this->hasOne(ApplicationQuote::class, 'loan_calculator_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     */
     public function businesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'calculatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     */
     public function people(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'calculatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -233,7 +254,7 @@ class Calculator extends Model
         return Attribute::make(
             get: fn () => $this->people
                 ->concat($this->businesses)
-                ->filter(fn ($entity) => ! empty($entity?->name))
+                ->filter(fn ($entity) => ! empty($entity->name))
                 ->map(fn ($entity) => $entity->name)
                 ->implode(', ')
         );

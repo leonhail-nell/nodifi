@@ -52,6 +52,7 @@ class Income extends Model
     // base `route`
     public $baseRoute = 'incomes';
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'abn',
@@ -198,6 +199,8 @@ class Income extends Model
 
     /**
      * Return Application attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -206,6 +209,8 @@ class Income extends Model
 
     /**
      * Return businesses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -214,6 +219,8 @@ class Income extends Model
 
     /**
      * Return people attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -222,6 +229,8 @@ class Income extends Model
 
     /**
      * Return addresses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -230,6 +239,8 @@ class Income extends Model
 
     /**
      * Return assets attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -238,6 +249,8 @@ class Income extends Model
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -246,6 +259,8 @@ class Income extends Model
 
     /**
      * Return kind attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     public function kind(): BelongsTo
     {

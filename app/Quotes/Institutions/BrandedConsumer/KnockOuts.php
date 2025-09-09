@@ -62,7 +62,7 @@ class KnockOuts implements Definitions
 
     public function assessRateNotApplicable(): bool
     {
-        return $this->calc->cardedRate() !== 0;
+        return $this->calc->cardedRate() !== 0.0;
     }
 
     public function assessMaxLoanSize(): bool

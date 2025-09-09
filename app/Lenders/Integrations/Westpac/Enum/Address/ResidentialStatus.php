@@ -57,7 +57,6 @@ enum ResidentialStatus: string implements HasLabel, Nodifiable
             self::LivesWithRelatives => 'Lives with Relatives',
             self::Other => 'Other',
             self::Unknown => 'Unknown',
-            default => $this->value
         };
     }
 }

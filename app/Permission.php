@@ -19,6 +19,7 @@ class Permission extends Model
 
     public $incrementing = false;
 
+    /** @var list<string> */
     protected $fillable = [
         'resource',
         'action',
@@ -69,6 +70,9 @@ class Permission extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     */
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'permission_role');

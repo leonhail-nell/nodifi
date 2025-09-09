@@ -54,12 +54,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         $leadSource = $this->lead->form->toLeadSource();
-        $loanAmount = $this->lead->application->loan?->amount ?? $this->lead->purchase_1_purchase_price;
+        $loanAmount = $this->lead->application->loan->amount ?? $this->lead->purchase_1_purchase_price;
 
         $data = array_filter([
             'NodifiLead__c' => $this->lead->id,
             'NodifiApplication__c' => $this->lead->application->id,
-            'BrokerGroupId__c' => $this->lead->application->group->id,
+            'BrokerGroupId__c' => $this->lead->application->group?->id,
             'LoanType__c' => $this->lead->loan_type,
             'Email' => $this->lead->person_1_email,
             'Company' => $this->lead->business_1_name,
@@ -94,7 +94,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             }
 
             $data['IntroducerAccount__c'] = $shouldSyncIntroducer
-                ? data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id, $ownerId)), 'records.0.Id')
+                ? data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup?->id, $ownerId)), 'records.0.Id')
                 : $introducer->defaultGroup?->nodificrm_id;
             $data['Introducer__c'] = $shouldSyncIntroducer
                 ? data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id')

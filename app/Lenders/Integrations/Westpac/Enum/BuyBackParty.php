@@ -20,7 +20,6 @@ enum BuyBackParty: string implements HasLabel
         return match ($this) {
             self::Customer => 'Customer',
             self::ThirdParty => 'Third Party',
-            default => $this->value
         };
     }
 }

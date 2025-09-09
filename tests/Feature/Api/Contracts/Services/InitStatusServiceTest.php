@@ -12,9 +12,10 @@ use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
+#[Group('Slow')]
 class InitStatusServiceTest extends TenantedTestCase
 {
-    protected array $seeders = [
+    protected $seeders = [
         FlexSeeder::class,
         FlowSeeder::class,
         FlowStepStatusSeeder::class,
@@ -32,7 +33,6 @@ class InitStatusServiceTest extends TenantedTestCase
     public function it_can_run_init_status_service_with_schema_assertion(): void
     {
         $application = Application::latest()->first();
-        $application->group()->associate(Group::factory()->create())->save();
 
         $this
             ->patchJson(route('api:v1:applications.update', [

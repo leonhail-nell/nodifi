@@ -15,6 +15,7 @@ class Assister extends Model
 
     protected const FOREIGN_KEY_NAME = 'assister_id';
 
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'slug',
@@ -41,6 +42,9 @@ class Assister extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AssisterSubmission, $this>
+     */
     public function assisterSubmissions(): HasMany
     {
         return $this->hasMany(AssisterSubmission::class);

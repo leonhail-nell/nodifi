@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Enums\LenderFeature;
 use App\Models\Application\Lender;
-use App\Tenant;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Validator;
@@ -19,8 +18,6 @@ class ListLenders extends Command
 
     public function handle(): void
     {
-        tenancy()->initialize(Tenant::first());
-
         Validator::validate([
             'slug' => $this->option('slug'),
             'type' => $this->option('type'),

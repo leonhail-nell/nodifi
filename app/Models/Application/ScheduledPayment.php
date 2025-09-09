@@ -27,6 +27,9 @@ class ScheduledPayment extends Model
         'plus_regular_payment' => 'boolean',
     ];
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Loan, $this>
+     */
     public function loan(): BelongsTo
     {
         return $this->belongsTo(Loan::class);

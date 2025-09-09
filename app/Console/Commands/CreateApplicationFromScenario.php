@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
-use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Enums\LenderSlug;
-use App\Tenant;
 use App\User;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use File;
@@ -20,13 +18,9 @@ use function Laravel\Prompts\select;
 
 class CreateApplicationFromScenario extends Command
 {
-    use InteractsWithTenants;
-
     protected $signature = 'seed:application-scenario';
 
     protected $description = 'Seed an application from a predefined scenario';
-
-    protected Tenant $tenant;
 
     protected ?LenderSlug $lender;
 
@@ -35,8 +29,6 @@ class CreateApplicationFromScenario extends Command
 
     public function handle(): void
     {
-        $this->tenant = $this->askForTenant('Which tenant do you want to seed an application for?');
-
         $this->scenario = select(
             label: 'Which scenario would you like to seed?',
             options: $this->availableScenarios()
@@ -47,21 +39,19 @@ class CreateApplicationFromScenario extends Command
             options: array_merge([null => 'None'], LenderSlug::options())
         ));
 
-        $this->tenant->run(function () {
-            $owner = search(
-                label: 'Who should be the application owner?',
-                options: fn (string $value) => strlen($value) > 2
-                    ? User::where('username', 'like', "%{$value}%")->orWhere('email', 'like', "%{$value}%")->pluck('email', 'id')->all()
-                    : []
-            );
+        $owner = search(
+            label: 'Who should be the application owner?',
+            options: fn (string $value) => strlen($value) > 2
+                ? User::where('username', 'like', "%{$value}%")->orWhere('email', 'like', "%{$value}%")->pluck('email', 'id')->all()
+                : []
+        );
 
-            $seeder = "\\Database\\Seeders\\Scenarios\\{$this->scenario}";
+        $seeder = "\\Database\\Seeders\\Scenarios\\{$this->scenario}";
 
-            tap(new $seeder(), function (SubmissionScenarioSeeder $seeder) use ($owner) {
-                $seeder->__invoke([$this->lender, User::find($owner)]);
+        tap(new $seeder(), function (SubmissionScenarioSeeder $seeder) use ($owner) {
+            $seeder->__invoke([$this->lender, User::find($owner)]);
 
-                $this->info("Created new application {$seeder->application()->guid} ({$seeder->application()->id})");
-            });
+            $this->info("Created new application {$seeder->application()->guid} ({$seeder->application()->id})");
         });
     }
 

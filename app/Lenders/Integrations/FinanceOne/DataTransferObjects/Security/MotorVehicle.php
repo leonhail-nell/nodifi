@@ -18,7 +18,7 @@ final class MotorVehicle extends Vehicle
         ]));
     }
 
-    public static function fromPurchase(Purchase $purchase): ?self
+    public static function fromPurchase(Purchase $purchase): self
     {
         return new self([
             'motorVehicleType' => MotorVehicleType::tryFrom($purchase->body_type),

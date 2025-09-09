@@ -50,8 +50,12 @@ abstract class LenderRequest extends Request
             [$payload, $contentType] = match (true) {
                 ! is_null($body = $request->config()->get('body')) => [$body, $request->headers()->get('content-type')],
                 ! is_null($json = $request->config()->get('json')) => [json_encode($json), 'application/json'],
-                default => null,
+                default => [null, null],
             };
+
+            if (is_null($payload)) {
+                return;
+            }
 
             $extension = match ($contentType) {
                 'text/xml', 'application/xml' => 'xml',

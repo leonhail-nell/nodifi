@@ -26,7 +26,6 @@ enum AddressPurposeType: string implements HasLabel
             self::Business => 'Business',
             self::Registered => 'Registered',
             self::Mailing => 'Mailing',
-            default => $this->value
         };
     }
 }

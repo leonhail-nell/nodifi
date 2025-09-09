@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Enum;
 
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use Spatie\Enum\Enum;
 
 /**

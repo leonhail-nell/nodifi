@@ -41,8 +41,7 @@ class Documents
 
     public function generatePdf(Document&CanGeneratePdf $document, ?PdfGenerator $pdfGenerator = null): static
     {
-        $pdfGenerator = collect($this->pdfGenerators)
-            ->firstOrFail(fn (PdfGeneratorInterface $generator) => $generator->supports() === ($pdfGenerator ?: $document->pdfGenerator()));
+        $pdfGenerator = collect($this->pdfGenerators)->firstOrFail();
 
         $this->contentType = 'application/pdf';
         $this->contentName = "{$document->name()}.pdf";

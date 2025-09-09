@@ -16,7 +16,7 @@ class Organisation extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'organisation_id';
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'slug',
@@ -52,16 +52,25 @@ class Organisation extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Theme, $this>
+     */
     public function themes(): HasMany
     {
         return $this->hasMany(Theme::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
+     */
     public function groups(): HasMany
     {
         return $this->hasMany(Group::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\Application, \App\Models\Application\Group, $this>
+     */
     public function applications(): HasManyThrough
     {
         return $this->hasManyThrough(Application::class, Group::class);

@@ -10,6 +10,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
+#[Group('Knowledge')]
 #[Group('Serviceability')]
 #[Group('ServiceabilityCalculator')]
 class Finance1Test extends CalculatorTestCase

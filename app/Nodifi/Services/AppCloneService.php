@@ -74,8 +74,8 @@ class AppCloneService extends Service
             $this->responseData = [
                 'message' => 'Application cloned successfully.',
                 'data' => [
-                    'source-application-id' => $this->app->id,
-                    'clone-application-id' => $this->clone->id,
+                    'source-application-id' => $this->app?->id,
+                    'clone-application-id' => $this->clone?->id,
                 ],
             ];
 
@@ -122,7 +122,7 @@ class AppCloneService extends Service
         $this->clone->forceFill([
             'guid' => Str::orderedUuid()->toString(),
             'clone' => 1,
-            'source_application_id' => $this->app->id,
+            'source_application_id' => $this->app?->id,
             'owner_user_id' => $this->clone->owner_user_id ?: $this->app->owner?->id,
             'group_id' => $this->clone->group_id ?: $this->app->group_id,
         ])->save();
@@ -201,7 +201,7 @@ class AppCloneService extends Service
 
                     $this->clonesContainer[] = [
                         'type' => $relModelClass,
-                        'parent_id' => $resource->id,
+                        'parent_id' => $resource?->id,
                         'clone' => $resourceClone,
                     ];
 
@@ -250,7 +250,7 @@ class AppCloneService extends Service
     {
         $data = collect($this->clonesContainer)
             ->where('type', get_class($resource))
-            ->where('parent_id', $resource->id)
+            ->where('parent_id', $resource?->id)
             ->first();
 
         return $data['clone'] ?? null;

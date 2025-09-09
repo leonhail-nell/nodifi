@@ -8,9 +8,9 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('Platform');
 
-it('returns_the_user', function () {
+it('returns the user', function () {
     $user = $this->resolveActor('user');
 
     $this

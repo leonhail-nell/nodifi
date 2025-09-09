@@ -30,7 +30,6 @@ enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContrac
             self::VacuumEquipment => 'Vacuum Equipment',
             self::WasteBins => 'Waste Bins',
             self::OtherCleaning => 'Other',
-            default => $this->value
         };
     }
 }

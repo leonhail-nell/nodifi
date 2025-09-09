@@ -104,6 +104,7 @@ class Person extends Model implements FamResource, Nameable
     // base `route`
     public $baseRoute = 'people';
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'external_reference',
@@ -331,6 +332,8 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return application this person belongs to.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
      */
     #[LodataRelationship('Application')]
     public function application(): BelongsTo
@@ -340,13 +343,17 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return incomes attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Income, $this>
      */
     public function incomes(): MorphToMany
     {
         return $this->morphToMany(Income::class, 'incomeable');
-        //            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Employment, $this>
+     */
     public function employments(): MorphToMany
     {
         return $this->morphToMany(Employment::class, 'incomeable', relatedPivotKey: 'income_id');
@@ -354,6 +361,8 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return assets attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -362,6 +371,8 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return liabilities attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -370,6 +381,8 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return expenses attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -378,17 +391,25 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return occupancies attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Occupancy, $this>
      */
     public function occupancies(): HasMany
     {
         return $this->hasMany(Occupancy::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\PrivacyDisclosure, $this>
+     */
     public function privacyDisclosure(): HasOne
     {
         return $this->hasOne(PrivacyDisclosure::class)->current()->latest();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PrivacyDisclosure, $this>
+     */
     public function privacyDisclosures(): HasMany
     {
         return $this->hasMany(PrivacyDisclosure::class);
@@ -396,6 +417,8 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -404,47 +427,73 @@ class Person extends Model implements FamResource, Nameable
 
     /**
      * Return kind attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     */
     public function parentParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'child_partable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     */
     public function commitments(): MorphToMany
     {
         return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\FlowStatus, $this>
+     */
     public function flowStatuses(): MorphMany
     {
         return $this->morphMany(FlowStatus::class, 'entity');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Calculator, $this>
+     */
     public function calculators(): MorphToMany
     {
         return $this->morphToMany(Calculator::class, 'calculatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\BrokerAcknowledgement, $this>
+     */
     public function brokerAcknowledgement(): HasOne
     {
         return $this->hasOne(BrokerAcknowledgement::class)->latest();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BrokerAcknowledgement, $this>
+     */
     public function brokerAcknowledgements(): HasMany
     {
         return $this->hasMany(BrokerAcknowledgement::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BankStatementRequest, $this>
+     */
     public function bankStatementRequests(): HasMany
     {
         return $this->hasMany(BankStatementRequest::class, 'recipient_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionRequest, $this>
+     */
     public function documentCollectionRequests(): HasMany
     {
         return $this->hasMany(DocumentCollectionRequest::class, 'recipient_id');
@@ -1052,8 +1101,7 @@ class Person extends Model implements FamResource, Nameable
             ->withPivot('fact_find_enabled')
             ->wherePivot('application_id', $this->application_id)
             ->first()
-            ?->pivot
-            ?->fact_find_enabled ?? false
+            ?->pivot->fact_find_enabled ?? false
         );
     }
 }

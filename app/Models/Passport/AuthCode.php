@@ -4,7 +4,4 @@ namespace App\Models\Passport;
 
 use Laravel\Passport\AuthCode as PassportAuthCode;
 
-class AuthCode extends PassportAuthCode
-{
-    protected $connection = 'central';
-}
+class AuthCode extends PassportAuthCode {}

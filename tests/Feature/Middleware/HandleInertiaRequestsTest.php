@@ -9,17 +9,11 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Tests\TenantedTestCase;
 
 #[Group('Inertia')]
 class HandleInertiaRequestsTest extends TenantedTestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-    }
-
     #[Test]
     public function it_should_contain_user_and_tenant_data(): void
     {
@@ -32,7 +26,6 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                     ->has(
                         'tenant',
                         fn (Assert $tenant) => $tenant
-                            ->has('id')
                             ->has('name')
                             ->has('subdomain')
                             ->has('nodifiCloudUrl')
@@ -98,8 +91,9 @@ class HandleInertiaRequestsTest extends TenantedTestCase
     #[Test]
     public function it_should_contain_notification_data_on_redirect(): void
     {
-        Route::get('/redirect-with-notification', fn () => redirect(route('inertia.home'))->withNotification(NotificationType::Warning, 'Foo', 'Bar'))
-            ->middleware(['universal', InitializeTenancyByDomain::class]);
+        Route::get('/redirect-with-notification', fn () => redirect(route('inertia.home'))
+            ->withNotification(NotificationType::Warning, 'Foo', 'Bar'))
+            ->middleware();
 
         $this
             ->actingAs($this->resolveActor('admin'))
@@ -129,7 +123,6 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                     ->has(
                         'tenant',
                         fn (Assert $tenant) => $tenant
-                            ->has('id')
                             ->has('name')
                             ->has('subdomain')
                             ->has('nodifiCloudUrl')

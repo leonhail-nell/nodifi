@@ -29,7 +29,6 @@ class GetSelectedRole
         return match (RoleType::from($request->input('selected.type'))) {
             RoleType::Person => static::fromPersonData($application, $request->integer('selected.id')),
             RoleType::Business => static::fromBusinessData($application, $request->integer('selected.id')),
-            default => null,
         };
     }
 
@@ -44,7 +43,7 @@ class GetSelectedRole
         return collect(PersonData::from($person))
             ->put('incomes', IncomeData::collection($person->incomes))
             ->put('occupancies', OccupancyData::collection($person->occupancies))
-            ->put('details', RoleData::from($person->parentParts()?->first()))
+            ->put('details', RoleData::from($person->parentParts()->first()))
             ->put('assets', $person->assets->map(fn ($asset) => collect(AssetData::from($asset))
                 ->put('people', PersonData::collection($asset->people))
                 ->put('liabilities', LiabilityData::collection($asset->liabilities))
@@ -70,7 +69,7 @@ class GetSelectedRole
 
         return collect(BusinessData::from($business))
             ->put('incomes', IncomeData::collection($business->incomes))
-            ->put('details', RoleData::from($business->parentParts()?->first()))
+            ->put('details', RoleData::from($business->parentParts()->first()))
             ->put('assets', $business->assets->map(fn ($asset) => collect(AssetData::from($asset))
                 ->put('people', PersonData::collection($asset->people))
                 ->put('liabilities', LiabilityData::collection($asset->liabilities))

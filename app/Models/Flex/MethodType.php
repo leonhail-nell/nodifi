@@ -19,9 +19,13 @@ class MethodType extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = ['client', 'side', 'name'];
+    protected $fillable = [
+        'client',
+        'side',
+        'name',
+    ];
 
     /**
      * @var array<string, string>
@@ -52,6 +56,9 @@ class MethodType extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Method, $this>
+     */
     public function methods(): HasMany
     {
         return $this->hasMany(Method::class);

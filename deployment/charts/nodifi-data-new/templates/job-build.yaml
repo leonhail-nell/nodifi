@@ -30,15 +30,21 @@ spec:
               value: mysql
             - name: CENTRAL_DB_HOST
               value: mysql
+            - name: KNOWLEDGE_DB_HOST
+              value: mysql
+            - name: QUOTES_DB_HOST
+              value: mysql
             - name: APP_DB_HOST
               value: mysql
             - name: APP_DB_DATABASE
               value: dat_d5a6d348-747c-4c65-83ea-fcda1b724486
-            - name: QUOTES_DB_HOST
-              value: mysql
             - name: QUOTES_DB_DATABASE
               value: dat_quotes
             - name: QUOTES_ROOT_PASSWORD
+              value: root
+            - name: KNOWLEDGE_DB_DATABASE
+              value: dat_knowledge
+            - name: KNOWLEDGE_ROOT_PASSWORD
               value: root
             - name: REVIEW_TENANT_NAME
               value: {{ .Values.release }}

@@ -36,7 +36,6 @@ enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContrac
             self::Helicopter => 'Helicopter',
             self::UltraLight => 'Ultra Light',
             self::OtherAircraft => 'Other',
-            default => $this->value
         };
     }
 }

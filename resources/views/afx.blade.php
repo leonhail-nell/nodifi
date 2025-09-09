@@ -28,7 +28,7 @@
 
     @viteReactRefresh
 
-    @tenantVite('src/main.tsx', 'asset-finance-exchange')
+    @vite('src/main.tsx', 'asset-finance-exchange')
 </head>
 
 <body>

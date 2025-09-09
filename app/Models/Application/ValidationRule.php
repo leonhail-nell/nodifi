@@ -18,7 +18,7 @@ class ValidationRule extends Model
 
     public $incrementing = false;
 
-    // No mass assignment.
+    /** @var list<string> */
     protected $fillable = [];
 
     /**
@@ -63,16 +63,25 @@ class ValidationRule extends Model
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Validation, $this>
+     */
     public function validations(): HasMany
     {
         return $this->hasMany(Validation::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Field, $this>
+     */
     public function field(): BelongsTo
     {
         return $this->belongsTo(Field::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Flow, $this>
+     */
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'flx1_flow_validation_rule');
@@ -90,7 +99,7 @@ class ValidationRule extends Model
 
     public function getValidationFieldNameAttribute(): ?string
     {
-        return str_replace('_', '-', $this->field->name ?? null);
+        return str_replace('_', '-', $this->field->name ?? '');
     }
 
     public function scopeStrictRules($query, $resourceType)

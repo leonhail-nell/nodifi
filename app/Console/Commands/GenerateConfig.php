@@ -13,7 +13,7 @@ class GenerateConfig extends Command
 
     public function handle(): void
     {
-        GenerateFlowConfig::dispatch($this->option('tenants'), $this->option('id'));
+        GenerateFlowConfig::dispatch((int) $this->option('id'));
 
         $this->info("Dispatched config {$this->option('id')} to be generated for tenant {$this->option('tenants')}");
     }

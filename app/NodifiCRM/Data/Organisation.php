@@ -22,7 +22,7 @@ final readonly class Organisation implements Arrayable
     {
         return new self(
             recordTypeId: config('services.salesforce_nodificrm.record_types.account.organisation'),
-            entityType: $business->kind_type?->label ?? BusinessKind::company()->label,
+            entityType: $business->kind_type->label ?? BusinessKind::company()->label,
             abn: $business->abn_number,
             acn: $business->acn_number,
             name: $business->display_name,

@@ -34,7 +34,7 @@ final readonly class ReferredByData implements Arrayable
             status: CoPilotStatus::fromApplicationStatus($application->status ?: ApplicationStatus::draft())->value,
             enquiryNumber: $application->getActiveAssisterSubmission()?->external_reference ?: '',
             referralOwner: $gam?->name ?: '',
-            referralHubName: $application->referredTo?->name ?? 'LMGAF',
+            referralHubName: $application->referredTo->name ?? 'LMGAF',
             brokerGroupId: $application->referredBy?->defaultGroup?->id ?: '',
             lender: $application->loan?->actualLender?->name,
             amount: $application->loan?->total_commissions->toFloat(),

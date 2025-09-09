@@ -69,7 +69,7 @@ class LixiDataTransferObjectError extends TypeError
             [$this->property, $this->expected, $this->actual, $this->type] = $matches->values();
         }
 
-        [$this->path, $this->element] = explode('::', $this->property);
+        [$this->path, $this->element] = explode('::', $this->property ?: '');
 
         $this->element = with(Str::studly($this->element), function (string $element): string {
             return $this->isPrimitive() ? "@{$element}" : ".{$element}";

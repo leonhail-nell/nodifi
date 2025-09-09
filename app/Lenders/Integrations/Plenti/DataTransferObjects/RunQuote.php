@@ -71,7 +71,7 @@ class RunQuote extends RunQuoteResponse
 
     private function bankFee($quote): float
     {
-        return (float) bcadd($this->getUpfrontFee($quote, 'CreditAssistanceFee'), $this->riskFee($quote), 2);
+        return (float) bcadd((string) $this->getUpfrontFee($quote, 'CreditAssistanceFee'), (string) $this->riskFee($quote), 2);
     }
 
     private function commissionIncGst($quote, $loanAmount): float
@@ -82,7 +82,7 @@ class RunQuote extends RunQuoteResponse
             return (float) $commissionIncGst;
         }
 
-        return (float) bcmul(($loanAmount - $this->bankFee($quote) - $this->originationFee($quote)), 0.02, 2);
+        return (float) bcmul((string) ($loanAmount - $this->bankFee($quote) - $this->originationFee($quote)), '0.02', 2);
     }
 
     private function getUpfrontFee($quote, string $type): float

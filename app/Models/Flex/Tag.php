@@ -22,9 +22,12 @@ class Tag extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id', */ 'name', 'order'];
+    protected $fillable = [
+        'name',
+        'order',
+    ];
 
     /**
      * @var array<string, string>
@@ -54,6 +57,9 @@ class Tag extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Flow, $this>
+     */
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, vsprintf('%s_%s', [

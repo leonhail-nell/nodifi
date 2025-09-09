@@ -34,9 +34,9 @@ class FeasibilityData extends Data
         $people = $tree->people();
 
         return new self(
-            enabled: $creditPaper->report_data->sections?->feasibility?->enabled ?? true,
-            expanded: $creditPaper->report_data->sections?->feasibility?->expanded ?? true,
-            pageBreak: $creditPaper->report_data->sections?->feasibility?->pageBreak ?? true,
+            enabled: $creditPaper->report_data->sections?->feasibility->enabled ?? true,
+            expanded: $creditPaper->report_data->sections?->feasibility->expanded ?? true,
+            pageBreak: $creditPaper->report_data->sections?->feasibility->pageBreak ?? true,
             businesses: $businesses
                 ->map(fn (Business $business) => FeasibilityBusinessData::fromBusiness(
                     business: $business,

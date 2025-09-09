@@ -25,6 +25,9 @@ class ReferralHubAgreementTerms extends Model
         return $this->belongsTo(ReferralHub::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreement, $this>
+     */
     public function agreements(): HasMany
     {
         return $this->hasMany(ReferralHubAgreement::class);

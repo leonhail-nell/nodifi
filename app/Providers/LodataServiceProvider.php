@@ -17,27 +17,27 @@ use App\Models\Application\Lender;
 use App\Models\Application\Note;
 use App\Models\Application\Person;
 use App\User;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
-use Stancl\Tenancy\Events\TenancyInitialized;
 
 class LodataServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        Event::listen(TenancyInitialized::class, function () {
-            (new EloquentEntitySet(Lender::class))->discover();
-            (new EloquentEntitySet(Application::class))->discover();
-            (new EloquentEntitySet(Lead::class))->discover();
-            (new EloquentEntitySet(Person::class))->discover();
-            (new EloquentEntitySet(Business::class))->discover();
-            (new EloquentEntitySet(User::class))->discover();
-            (new EloquentEntitySet(Group::class))->discover();
-            (new EloquentEntitySet(FinancialLog::class))->discover();
-            (new EloquentEntitySet(Kind::class))->discover();
-            (new EloquentEntitySet(Part::class))->discover();
-            (new EloquentEntitySet(Note::class))->discover();
-            (new EloquentEntitySet(Purchase::class))->discover();
-        });
+        if ($this->app->runningInConsole() && ! $this->app->runningUnitTests()) {
+            return;
+        }
+
+        (new EloquentEntitySet(Lender::class))->discover();
+        (new EloquentEntitySet(Application::class))->discover();
+        (new EloquentEntitySet(Lead::class))->discover();
+        (new EloquentEntitySet(Person::class))->discover();
+        (new EloquentEntitySet(Business::class))->discover();
+        (new EloquentEntitySet(User::class))->discover();
+        (new EloquentEntitySet(Group::class))->discover();
+        (new EloquentEntitySet(FinancialLog::class))->discover();
+        (new EloquentEntitySet(Kind::class))->discover();
+        (new EloquentEntitySet(Part::class))->discover();
+        (new EloquentEntitySet(Note::class))->discover();
+        (new EloquentEntitySet(Purchase::class))->discover();
     }
 }

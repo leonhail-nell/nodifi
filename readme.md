@@ -45,26 +45,15 @@ The Nodifi Codebase
 3. Generate app key
    `php artisan key:generate`
 4. Create database in your DB tool of choice or CLI
-   `mysqladmin create dat_central`
+   `mysqladmin create nodifi`
 5. Migrate central database
 6. Generate passport keys
    `php artisan passport:keys`
    `php artisan migrate`
-7. Create initial tenant
-
-```
-php artisan tinker
-
-$tenant = Tenant::create(['name' => 'app']);
-$tenant->createDomain([
-	'domain' => 'app.nodifi.local',
-]);
-```
-
-8. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
-   `php artisan tenants:migrate`
-   `php artisan tenants:seed`
-   `php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
+7. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
+   `php artisan migrate`
+   `php artisan db:seed`
+   `php artisan db:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
    `php artisan db:seed --database=app --class="Database\Seeders\PlatformsSeeder"`
     - In local development, this will seed configuration for Nodifi, AFX, and Introducer Portal platforms, along with a default set of domains that must be configured as your [separate herd sites](#separate-herd-sites).
 
@@ -188,7 +177,7 @@ bun --filter @nodifi/inertia run build
    `op item get .env.testing --fields label=notesPlain >> .env.testing`
 
 2. You can run the full test suite using parallel testing
-   `composer test`
+   `composer ptest`
 
 3. You can run specific tests for your feature passing standard PHPUnit arguments
    `composer test tests\Feature\MyTest.php`
@@ -226,37 +215,37 @@ LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
 Add these environment variables to your `.env` file and update values accordingly based on your local setup.
 
 ```
+# This key must be set in order for any credentials functionality to work as expected.
+# Generate with tinker: php artisan tinker --execute="print 'base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))"
+APP_TENANT_KEY=
+
 SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.introducer.test,*.customer.test,*.nodifi-inertia.test
 
 APP_AUTH_URL=https://nodifi.nodifi-inertia.test
 APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2
 APP_PLATFORM_NAME="Nodifi"
 
-# Set this to the ID of the app tenant, which is then used for initialising
-# the app tenant when accessing routes for a platform-related context.
-APP_TENANT_ID=
-
-# Default database credentials
-DB_CONNECTION=central
+# Default database credentials, which should point at the former app tenant.
+DB_CONNECTION=mysql
 DB_HOST=
 DB_PORT=
 DB_DATABASE=
 DB_USERNAME=
 DB_PASSWORD=
 
-# Database credentials for the app tenant, used for platform-context
-APP_DB_HOST=
-APP_DB_PORT=
-APP_DB_DATABASE=
-APP_DB_USERNAME=
-APP_DB_PASSWORD=
+# Database credentials for the knowldge database.
+KNOWLEDGE_DB_HOST=
+KNOWLEDGE_DB_PORT=
+KNOWLEDGE_DB_DATABASE=
+KNOWLEDGE_DB_USERNAME=
+KNOWLEDGE_DB_PASSWORD=
 
-# Central database credentials
-CENTRAL_DB_HOST=
-CENTRAL_DB_PORT=
-CENTRAL_DB_DATABASE=
-CENTRAL_DB_USERNAME=
-CENTRAL_DB_PASSWORD=
+# Database credentials for the quotes database.
+QUOTES_DB_HOST=
+QUOTES_DB_PORT=
+QUOTES_DB_DATABASE=
+QUOTES_DB_USERNAME=
+QUOTES_DB_PASSWORD=
 
 APP_AUTH_URL_AFX=https://react.asset-finance-exchange.test
 APP_API_URL_AFX=https://react.asset-finance-exchange.test/api/v2

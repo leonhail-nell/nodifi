@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Jobs\Concerns\TagsJobs;
-use App\Models\Central\Lender;
+use App\Models\Knowledge\Lender;
 use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Bus\Queueable;
@@ -35,7 +35,7 @@ class ParseProductBible implements ShouldQueue
 
     private function createLender(array $record): void
     {
-        $lender = Lender::firstOrCreate([
+        $lender = Lender::updateOrCreate([
             'name' => Arr::get($record, 'lender.name'),
         ], [
             'logo' => Arr::get($record, 'lender.logo'),

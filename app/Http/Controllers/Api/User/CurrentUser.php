@@ -14,7 +14,7 @@ class CurrentUser
     {
         return [
             'user' => UserData::from($request->user()),
-            'tenant' => TenantData::fromTenant(tenant()),
+            'tenant' => TenantData::default(),
         ];
     }
 }

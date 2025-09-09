@@ -19,9 +19,11 @@ class StateType extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $fillable = ['name'];
+    protected $fillable = [
+        'name',
+    ];
 
     /**
      * @var array<string, string>
@@ -51,6 +53,9 @@ class StateType extends Model
         ];
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\State, $this>
+     */
     public function states(): HasMany
     {
         return $this->hasMany(State::class);

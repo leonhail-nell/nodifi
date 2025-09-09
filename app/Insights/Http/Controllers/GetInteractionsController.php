@@ -18,6 +18,6 @@ final readonly class GetInteractionsController
             ->orderByDesc('created_at')
             ->get();
 
-        return $interactions->map(InteractionData::fromInteraction(...));
+        return $interactions->map(fn ($interaction) => InteractionData::fromInteraction($interaction));
     }
 }

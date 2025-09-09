@@ -24,13 +24,16 @@ uses(
 );
 
 beforeEach(function () {
-    URL::forceRootUrl(URL::formatScheme().'app.nodifi.testing.localhost/');
+    URL::useOrigin(URL::formatScheme().'app.nodifi.testing.localhost/');
 });
 
-it('it sends webooks in the old mycrm format when there is no group id linked to the webhook', function () {
+it('sends webhooks in the old mycrm format when there is no group id linked to the webhook', function () {
     Bus::fake();
 
-    WebhookSubscription::factory()->create(['events' => ['applications.updated']]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['applications.updated'],
+    ]);
 
     /** @var Application $application */
     $application = Application::factory()->create(['id' => 1031150455346032640]);
@@ -64,7 +67,11 @@ it('scopes webhooks to groups and sends the new style payload', function () {
             'referred_to_id' => ReferralHub::factory()->create(),
         ]);
 
-    WebhookSubscription::factory()->create(['events' => ['applications.updated'], 'group_id' => $referrerGroup->id]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['applications.updated'],
+        'group_id' => $referrerGroup->id,
+    ]);
 
     $application->update(['status' => 'Approved']);
 
@@ -115,7 +122,11 @@ it('sends webhooks for notes created', function () {
             'referred_to_id' => ReferralHub::factory()->create(),
         ]);
 
-    WebhookSubscription::factory()->create(['events' => ['notes.created'], 'group_id' => $referrerGroup->id]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['notes.created'],
+        'group_id' => $referrerGroup->id,
+    ]);
 
     $application->brokerNotes()->create([
         'id' => $noteId = \Illuminate\Support\Str::orderedUuid()->toString(),
@@ -170,7 +181,11 @@ it('does not send webhooks if this a private note', function () {
             'referred_to_id' => ReferralHub::factory()->create(),
         ]);
 
-    WebhookSubscription::factory()->create(['events' => ['notes.created'], 'group_id' => $referrerGroup->id]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['notes.created'],
+        'group_id' => $referrerGroup->id,
+    ]);
 
     $application->brokerNotes()->create([
         'created_by_id' => $hubUser->id,
@@ -201,7 +216,11 @@ it('does not send webhooks if this not a referral', function () {
             'group_id' => $referrerGroup->id,
         ]);
 
-    WebhookSubscription::factory()->create(['events' => ['notes.created'], 'group_id' => $referrerGroup->id]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['notes.created'],
+        'group_id' => $referrerGroup->id,
+    ]);
 
     $application->brokerNotes()->create([
         'created_by_id' => $hubUser->id,
@@ -244,7 +263,11 @@ it('does not send webhooks to mycrm if the default group is null', function () {
         ]);
 
     // Create a webhook with a `null` `group_id` to emulate MyCRM webhooks
-    WebhookSubscription::factory()->create(['events' => ['notes.created'], 'group_id' => null]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['notes.created'],
+        'group_id' => null,
+    ]);
 
     $application->brokerNotes()->create([
         'created_by_id' => $hubUser->id,
@@ -303,6 +326,7 @@ it('sends delayed webhooks for finance logs created', function () {
 
     // Create the webhook for both the create and update events
     WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
         'events' => ['financial_log.created', 'financial_log.updated'],
         'group_id' => $hubGroup->id,
     ]);
@@ -412,7 +436,11 @@ it('leaves the url as current if app tenant already present', function () {
             'referred_to_id' => ReferralHub::factory()->create(),
         ]);
 
-    WebhookSubscription::factory()->create(['events' => ['notes.created'], 'group_id' => $referrerGroup->id]);
+    WebhookSubscription::factory()->create([
+        'signing_key' => 'secret',
+        'events' => ['notes.created'],
+        'group_id' => $referrerGroup->id,
+    ]);
 
     $application->brokerNotes()->create([
         'id' => $noteId = \Illuminate\Support\Str::orderedUuid()->toString(),

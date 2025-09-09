@@ -100,12 +100,12 @@ class GetCreditGuideData
                     'address' => $creditLicense->address,
                     'idrPhone' => $creditLicense->idrPhone,
                     'idrEmail' => $creditLicense->idrEmail,
-                    'licenseeLender1' => $topSixLenders[0]?->name ?? null,
-                    'licenseeLender2' => $topSixLenders[1]?->name ?? null,
-                    'licenseeLender3' => $topSixLenders[2]?->name ?? null,
-                    'licenseeLender4' => $topSixLenders[3]?->name ?? null,
-                    'licenseeLender5' => $topSixLenders[4]?->name ?? null,
-                    'licenseeLender6' => $topSixLenders[5]?->name ?? null,
+                    'licenseeLender1' => $topSixLenders[0]->name ?? null,
+                    'licenseeLender2' => $topSixLenders[1]->name ?? null,
+                    'licenseeLender3' => $topSixLenders[2]->name ?? null,
+                    'licenseeLender4' => $topSixLenders[3]->name ?? null,
+                    'licenseeLender5' => $topSixLenders[4]->name ?? null,
+                    'licenseeLender6' => $topSixLenders[5]->name ?? null,
                 ],
             ]);
 

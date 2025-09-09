@@ -65,7 +65,6 @@ enum EmploymentType: string implements HasLabel, Nodifiable
             self::Retired => 'Retired',
             self::Student => 'Student',
             self::Other => 'Other',
-            default => $this->value
         };
     }
 }

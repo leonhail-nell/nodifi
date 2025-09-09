@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Jobs\ParseProductBible;
-use App\Models\Central\LenderFacet;
+use App\Models\Knowledge\LenderFacet;
 use App\Nodifi\BrokerBible\Actions\DownloadProductBibleSheets;
 use App\Nodifi\BrokerBible\DocumentConfig;
 use Illuminate\Console\Command;

@@ -50,6 +50,7 @@ class Purchase extends Model implements FamResource
 
     protected $touches = ['application'];
 
+    /** @var list<string> */
     protected $fillable = [
         'kind_id',
         'purchase_known',
@@ -179,6 +180,9 @@ class Purchase extends Model implements FamResource
         return $this->casts;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -186,6 +190,8 @@ class Purchase extends Model implements FamResource
 
     /**
      * Return kind attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -194,12 +200,17 @@ class Purchase extends Model implements FamResource
 
     /**
      * Return validations attached.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
      */
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
