@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Insights\Actions;
 
 use App\Insights\Enums\LlmModel;
+use App\Models\Application\InsightsInteraction;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\Result;
 use Exception;
@@ -18,12 +19,12 @@ final readonly class DecomposeQuery
         private BedrockRuntimeClient $bedrockRuntimeClient,
     ) {}
 
-    public function __invoke(string $userQuery): Collection
+    public function __invoke(string $userQuery, InsightsInteraction $interaction): Collection
     {
         try {
             Log::info('Decomposing user query', ['query' => $userQuery]);
 
-            $request = $this->buildConverseRequest($userQuery);
+            $request = $this->buildConverseRequest($userQuery, $interaction);
 
             Log::info('Sending request to converse', ['request' => $request]);
 
@@ -41,7 +42,7 @@ final readonly class DecomposeQuery
         }
     }
 
-    private function buildConverseRequest(string $userQuery): array
+    private function buildConverseRequest(string $userQuery, InsightsInteraction $interaction): array
     {
         return [
             'modelId' => LlmModel::ClaudeSonnet35->toBedrockModelId(),
@@ -50,7 +51,7 @@ final readonly class DecomposeQuery
                     'role' => 'user',
                     'content' => [
                         [
-                            'text' => $this->buildDecompositionPrompt($userQuery),
+                            'text' => $this->buildDecompositionPrompt($userQuery, $interaction),
                         ],
                     ],
                 ],
@@ -61,10 +62,11 @@ final readonly class DecomposeQuery
         ];
     }
 
-    private function buildDecompositionPrompt(string $userQuery): string
+    private function buildDecompositionPrompt(string $userQuery, InsightsInteraction $interaction): string
     {
         return view('prompts.query-decomposition', [
             'userQuery' => $userQuery,
+            'conversationHistory' => $interaction->messages()->orderBy('created_at')->get(),
         ])->render();
     }
 

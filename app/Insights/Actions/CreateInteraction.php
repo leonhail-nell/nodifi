@@ -17,12 +17,16 @@ final readonly class CreateInteraction
         Insight $insight,
         ?LlmModel $llmModel = null,
         ?KnowledgeBase $knowledgeBase = null,
+        ?string $systemRole = null,
+        ?string $taskPrompt = null,
     ): InsightsInteraction {
         return InsightsInteraction::create([
             'user_id' => $createdBy->id,
             'insight' => $insight,
             'llm_model' => $llmModel ?: LlmModel::default(),
             'knowledge_base' => $knowledgeBase ?: KnowledgeBase::default(),
+            'system_role' => $systemRole,
+            'task_prompt' => $taskPrompt,
         ]);
     }
 }

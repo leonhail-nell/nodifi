@@ -20,7 +20,9 @@ final class InteractionData extends Data
         public LlmModel $llmModel,
         public KnowledgeBase $knowledgeBase,
         /** @var \App\Insights\Data\Responses\InteractionMessageData[] */
-        public array $messages = [],
+        public array $messages,
+        public ?string $taskPrompt,
+        public ?string $systemRole,
     ) {}
 
     public static function fromInteraction(InsightsInteraction $interaction): self
@@ -37,6 +39,8 @@ final class InteractionData extends Data
                 ->map(InteractionMessageData::fromInteractionMessage(...))
                 ->values()
                 ->all(),
+            taskPrompt: $interaction->task_prompt,
+            systemRole: $interaction->system_role,
         );
     }
 }

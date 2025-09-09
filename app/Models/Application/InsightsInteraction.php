@@ -36,6 +36,8 @@ class InsightsInteraction extends Model
         'insight' => Insight::class,
         'llm_model' => LlmModel::class,
         'knowledge_base' => KnowledgeBase::class,
+        'system_role' => 'string',
+        'task_prompt' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',

@@ -52,6 +52,8 @@ describe(GetInteractionMessageController::class, function () {
                 ->where('insight', Insight::KnowledgeBase->value)
                 ->where('llmModel', LlmModel::default())
                 ->where('knowledgeBase', KnowledgeBase::default())
+                ->where('systemRole', null)
+                ->where('taskPrompt', null)
                 ->has('messages.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('role', Role::User)

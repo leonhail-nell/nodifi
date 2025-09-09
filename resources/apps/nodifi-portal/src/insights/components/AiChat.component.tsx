@@ -133,7 +133,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   }, [editingMessageId]);
 
   return (
-    <Stack spacing={2} height={'100%'} overflow={'hidden'}>
+    <Stack spacing={2} flexGrow={1} paddingBottom={2} overflow={'hidden'}>
       <Stack
         spacing={2}
         height={'100%'}

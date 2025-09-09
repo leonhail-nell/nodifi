@@ -1,5 +1,6 @@
 @props([
-  'userQuery'
+  'userQuery',
+  'conversationHistory' => null
 ])
 
 # Task
@@ -18,6 +19,33 @@ Output:
 <query>Can someone on Centrelink payments apply for a car loan</query>
 </generated_queries>
 </example>
+
+You should also pay attention to the conversation history between the user and the search engine in order to gain the context necessary to create the query.
+Here's an example that shows how you should reference the conversation history when generating a query:
+
+<example>
+<example_conversation_history>
+<example_conversation>
+<question>What are the minimum income requirements for a car loan with Pepper Money?</question>
+<answer>Pepper Money requires a minimum annual income of $35,000 for car loans</answer>
+</example_conversation>
+<example_conversation>
+<question>What about for business loans?</question>
+<answer>For business loans, Pepper Money requires a minimum annual business income of $100,000</answer>
+</example_conversation>
+</example_conversation_history>
+</example>
+
+@if($conversationHistory && $conversationHistory->count() > 0)
+Here is the current conversation history:
+@foreach($conversationHistory as $message)
+@if($message->role->value === 'User')
+<question>{{ $message->content }}</question>
+@elseif($message->role->value === 'Assistant')
+<answer>{{ $message->content }}</answer>
+@endif
+@endforeach
+@endif
 
 # Instructions
 

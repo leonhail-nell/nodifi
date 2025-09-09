@@ -7,7 +7,6 @@ namespace App\Insights\Http\Requests;
 use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,6 +24,16 @@ final class CreateInteractionRequest extends FormRequest
             ],
             'knowledgeBase' => [
                 Rule::enum(KnowledgeBase::class),
+            ],
+            'systemRole' => [
+                'nullable',
+                'string',
+                'max:1000',
+            ],
+            'taskPrompt' => [
+                'nullable',
+                'string',
+                'max:5000',
             ],
         ];
     }

@@ -28,7 +28,7 @@ final readonly class CreateInteractionMessageRetrieveAndConverseController
         CreateInteractionMessageRequest $request,
         StreamAwsBedrockConverse $streamAwsBedrockConverse,
     ): StreamedResponse {
-        $queries = $this->decomposeQuery->__invoke($request->input('content'));
+        $queries = $this->decomposeQuery->__invoke($request->input('content'), $interaction);
 
         $retrieveResults = $this->retrieveQueries->__invoke($queries, KnowledgeBase::LenderFacets);
 

@@ -40,6 +40,8 @@ describe(CreateInteractionController::class, function () {
                 ->where('llmModel', LlmModel::default())
                 ->where('knowledgeBase', KnowledgeBase::default())
                 ->where('messages', [])
+                ->has('taskPrompt')
+                ->has('systemRole')
             );
     });
 
@@ -61,6 +63,8 @@ describe(CreateInteractionController::class, function () {
                 ->where('llmModel', LlmModel::ClaudeSonnet4)
                 ->where('knowledgeBase', KnowledgeBase::LenderFacets)
                 ->where('messages', [])
+                ->has('taskPrompt')
+                ->has('systemRole')
             );
     });
 });

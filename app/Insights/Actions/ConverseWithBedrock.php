@@ -57,7 +57,7 @@ final class ConverseWithBedrock
             ],
             'system' => [
                 [
-                    'text' => 'You are a helpful assistant designed to help brokers analyse lender policies and answer product-specific questions.',
+                    'text' => $interaction->system_role ?? view('prompts.system-message')->render(),
                 ],
             ],
             'inferenceConfig' => [
@@ -74,14 +74,11 @@ final class ConverseWithBedrock
 
     private function constructMessage(string $content, Collection $retrieveResults, InsightsInteraction $interaction): array
     {
-        $template = $interaction->messages->isEmpty()
-            ? 'prompts.initial-prompt'
-            : 'prompts.conversation-prompt';
+        $isFirstMessage = $interaction->messages->isEmpty();
 
-        $prompt = view($template, [
-            'userInput' => $content,
-            'contextData' => $retrieveResults,
-        ])->render();
+        $prompt = $isFirstMessage
+            ? $this->renderInitialPrompt($content, $retrieveResults, $interaction)
+            : $this->renderConversationPrompt($content, $retrieveResults);
 
         return [
             'role' => strtolower(Role::User->value),
@@ -91,5 +88,22 @@ final class ConverseWithBedrock
                 ],
             ],
         ];
+    }
+
+    private function renderInitialPrompt(string $content, Collection $retrieveResults, InsightsInteraction $interaction): string
+    {
+        return view('prompts.initial-prompt', [
+            'userInput' => $content,
+            'contextData' => $retrieveResults,
+            'taskPrompt' => $interaction->task_prompt,
+        ])->render();
+    }
+
+    private function renderConversationPrompt(string $content, Collection $retrieveResults): string
+    {
+        return view('prompts.conversation-prompt', [
+            'userInput' => $content,
+            'contextData' => $retrieveResults,
+        ])->render();
     }
 }

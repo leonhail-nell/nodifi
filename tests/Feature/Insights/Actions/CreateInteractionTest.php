@@ -16,11 +16,28 @@ describe(CreateInteraction::class, function () {
     it('creates an interaction', function () {
         expect(app(CreateInteraction::class)->__invoke(
             createdBy: User::factory()->create(),
-            insight: Insight::KnowledgeBase
+            insight: Insight::KnowledgeBase,
+            systemRole: 'You are a helpful assistant.',
+            taskPrompt: 'Help the user with their tasks.',
         ))
             ->toBeInstanceOf(InsightsInteraction::class)
             ->user->toBeInstanceOf(User::class)
             ->llm_model->toBe(LlmModel::default())
-            ->knowledge_base->toBe(KnowledgeBase::default());
+            ->knowledge_base->toBe(KnowledgeBase::default())
+            ->system_role->toBe('You are a helpful assistant.')
+            ->task_prompt->toBe('Help the user with their tasks.');
+    });
+
+    it('sets system role and task prompt to null when not passed in', function () {
+        expect(app(CreateInteraction::class)->__invoke(
+            createdBy: User::factory()->create(),
+            insight: Insight::KnowledgeBase,
+        ))
+            ->toBeInstanceOf(InsightsInteraction::class)
+            ->user->toBeInstanceOf(User::class)
+            ->llm_model->toBe(LlmModel::default())
+            ->knowledge_base->toBe(KnowledgeBase::default())
+            ->system_role->toBe(null)
+            ->task_prompt->toBe(null);
     });
 });

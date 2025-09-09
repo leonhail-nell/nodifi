@@ -25,6 +25,8 @@ final readonly class CreateInteractionController
             insight: $insight,
             llmModel: $request->enum('llmModel', LlmModel::class),
             knowledgeBase: $request->enum('knowledgeBase', KnowledgeBase::class),
+            systemRole: $request->input('systemRole'),
+            taskPrompt: $request->input('taskPrompt'),
         ));
     }
 }

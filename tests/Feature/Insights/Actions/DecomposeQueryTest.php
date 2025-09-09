@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Insights\Actions\DecomposeQuery;
+use App\Models\Application\InsightsInteraction;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
@@ -54,11 +55,15 @@ describe(DecomposeQuery::class, function () {
         </generated_queries>
         XML;
 
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
         $bedrockClient = createBedrockClient([
             createBedrockResponse($structuredResponse),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('Can a 20 year old on Centrelink apply for a car loan?');
+        $result = new DecomposeQuery($bedrockClient)->__invoke('Can a 20 year old on Centrelink apply for a car loan?', $interaction);
 
         expect($result)
             ->toHaveCount(2)
@@ -74,11 +79,15 @@ describe(DecomposeQuery::class, function () {
         </generated_queries>
         XML;
 
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
         $bedrockClient = createBedrockClient([
             createBedrockResponse($structuredResponse),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('What are the car loan requirements?');
+        $result = new DecomposeQuery($bedrockClient)->__invoke('What are the car loan requirements?', $interaction);
 
         expect($result)
             ->toHaveCount(1)
@@ -90,7 +99,11 @@ describe(DecomposeQuery::class, function () {
             createBedrockResponse(''),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('fallback test query');
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
+        $result = new DecomposeQuery($bedrockClient)->__invoke('fallback test query', $interaction);
 
         expect($result)
             ->toHaveCount(1)
@@ -102,7 +115,11 @@ describe(DecomposeQuery::class, function () {
             createBedrockResponse('Invalid XML without generated_query tags'),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('invalid XML test');
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
+        $result = new DecomposeQuery($bedrockClient)->__invoke('invalid XML test', $interaction);
 
         expect($result)
             ->toHaveCount(1)
@@ -119,11 +136,15 @@ describe(DecomposeQuery::class, function () {
         </generated_queries>
         XML;
 
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
         $bedrockClient = createBedrockClient([
             createBedrockResponse($structuredResponse),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('multiline test query');
+        $result = new DecomposeQuery($bedrockClient)->__invoke('multiline test query', $interaction);
 
         expect($result)
             ->toHaveCount(3)
@@ -137,8 +158,12 @@ describe(DecomposeQuery::class, function () {
             new \Exception('Bedrock API error'),
         ]);
 
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
         $action = new DecomposeQuery($bedrockClient);
-        $result = $action->__invoke('exception test query');
+        $result = $action->__invoke('exception test query', $interaction);
 
         expect($result)
             ->toHaveCount(1)
@@ -156,11 +181,15 @@ describe(DecomposeQuery::class, function () {
         </generated_queries>
         XML;
 
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
         $bedrockClient = createBedrockClient([
             createBedrockResponse($structuredResponse),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('test with empty queries');
+        $result = new DecomposeQuery($bedrockClient)->__invoke('test with empty queries', $interaction);
 
         expect($result)
             ->toHaveCount(3)

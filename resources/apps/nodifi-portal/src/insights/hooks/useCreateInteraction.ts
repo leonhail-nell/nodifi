@@ -5,6 +5,8 @@ type CreateInteractionRequest = {
   insight: string;
   llmModel: string;
   knowledgeBase: string;
+  systemRole: string;
+  taskPrompt: string;
 };
 
 export const useCreateInteraction = () => {

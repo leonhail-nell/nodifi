@@ -835,6 +835,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {
             Route::get('/', Insights\GetInteractionsController::class)->name('index');
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
+            Route::get('/prompts', Insights\GetDefaultPromptsController::class)->name('prompts');
             Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
             Route::post('/{interaction}/messages/retrieve-and-converse', Insights\CreateInteractionMessageRetrieveAndConverseController::class)->name('messages.retrieve-and-converse');
             Route::prefix('message')->name('messages.')->group(function () {
