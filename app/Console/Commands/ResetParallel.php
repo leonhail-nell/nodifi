@@ -20,12 +20,7 @@ final class ResetParallel extends Command
         'knowledge',
     ];
 
-    public function __construct(private CpuCoreCounter $cpuCoreCounter)
-    {
-        parent::__construct();
-    }
-
-    public function handle(): int
+    public function handle(CpuCoreCounter $cpuCoreCounter): int
     {
         if (! app()->runningUnitTests()) {
             $this->error('Unable to run this command on any other environment but `testing`.');
@@ -34,14 +29,14 @@ final class ResetParallel extends Command
         }
 
         $this->dropTokenisedDatabases();
-        $this->createTokenisedDatabases();
+        $this->createTokenisedDatabases($cpuCoreCounter);
 
         return Command::SUCCESS;
     }
 
-    private function createTokenisedDatabases(): void
+    private function createTokenisedDatabases(CpuCoreCounter $cpuCoreCounter): void
     {
-        $cores = $this->cpuCoreCounter->getAvailableForParallelisation()->availableCpus;
+        $cores = $cpuCoreCounter->getAvailableForParallelisation()->availableCpus;
 
         foreach ($this->connections as $connection) {
             $this->info("Creating tokenised databases for {$connection}...");
