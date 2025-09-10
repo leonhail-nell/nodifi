@@ -1,6 +1,7 @@
 import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
 import { BankStatementNavButton } from '@/components/Application/BankStatementNavButton.component';
 import { useCustomerIndividualApplication } from '@/hooks/useCustomerIndividualApplication';
+import { useSubmitCustomerApplication } from '@/hooks/useSubmitCustomerApplication';
 import { paths } from '@/routes/paths';
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
@@ -9,13 +10,24 @@ import Portrait from '@mui/icons-material/Portrait';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography, useMediaQuery } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { LayoutGrid, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, StyledCard } from '@nodifi/ui';
+import {
+  LayoutGrid,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  StyledCard,
+  useNotifications,
+} from '@nodifi/ui';
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 export const IndividualApplicationHome = () => {
   const { application } = useParams();
   const { data: applicationData } = useCustomerIndividualApplication(application);
+  const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
+  const { addNotification } = useNotifications();
   const isSmallMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const formattedCreatedDate = useMemo(
@@ -28,6 +40,25 @@ export const IndividualApplicationHome = () => {
         : null,
     [applicationData?.createdAt]
   );
+
+  const handleSubmitApplication = () => {
+    if (!application) {
+      console.error('Application ID is missing. Cannot submit application.');
+      return;
+    }
+    submitApplication(application, {
+      onSuccess: () =>
+        addNotification({
+          severity: 'success',
+          title: 'Application submitted successfully.',
+        }),
+      onError: () =>
+        addNotification({
+          severity: 'error',
+          title: 'An error occurred while submitting your application. Please try again.',
+        }),
+    });
+  };
 
   if (!application || !applicationData) {
     return null;
@@ -177,7 +208,7 @@ export const IndividualApplicationHome = () => {
 
           {!applicationData.factFindLocked && (
             <Stack alignItems={'center'}>
-              <Button variant={'contained'} sx={{ width: '50%' }}>
+              <Button variant={'contained'} sx={{ width: '50%' }} onClick={handleSubmitApplication} loading={isPending}>
                 Submit Application
               </Button>
             </Stack>
