@@ -6,7 +6,6 @@ namespace App\Data\Applications;
 
 use App\Data\Data;
 use App\Enums\Applications\ApplicationFormType;
-use App\Features\DocumentCollection;
 use App\Models\Application\Application;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -35,8 +34,7 @@ class ApplicationUserContext extends Data
                 && $application->application_form_type !== ApplicationFormType::Commercial,
             isBankStatementsDisabled: blank($application->group?->mycrm_id) || $application->isClosed(),
             isDocumentCollectionAvailable: (! $application->isCoPilot())
-                && $application->application_form_type !== ApplicationFormType::Commercial
-                && $user->features()->active(DocumentCollection::class),
+                && $application->application_form_type !== ApplicationFormType::Commercial,
             isDocumentCollectionDisabled: $application->isClosed(),
             canUpdateApplicationOwner: is_null($application->group?->crm)
                 && User::query()
