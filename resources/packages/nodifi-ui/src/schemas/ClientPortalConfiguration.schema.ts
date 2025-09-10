@@ -12,6 +12,7 @@ export const bankStatementRequestRowSchema = z.object({
   statementPeriod: z.nativeEnum(BankStatementsEnumsStatementPeriod),
   subjects: z.array(bankStatementSubjectSchema),
   isCompleted: z.boolean().optional(),
+  updateRevokeStatus: z.boolean().optional(),
 });
 
 export const clientPortalConfigurationSchema = z.object({

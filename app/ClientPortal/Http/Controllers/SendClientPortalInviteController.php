@@ -5,20 +5,30 @@ declare(strict_types=1);
 namespace App\ClientPortal\Http\Controllers;
 
 use App\ClientPortal\Actions\ProvisionClientPortalUser;
-use App\Enablement\Http\Requests\SendClientPortalInviteRequest;
-use App\Http\Controllers\Controller;
+use App\ClientPortal\Actions\SaveBankStatementRequests;
+use App\ClientPortal\Http\Requests\SendOrUpdateClientPortalConfigurationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 
-class SendClientPortalInviteController extends Controller
+final readonly class SendClientPortalInviteController
 {
-    public function __invoke(SendClientPortalInviteRequest $request, Application $application, ProvisionClientPortalUser $provisionClientPortalUser)
-    {
+    public function __invoke(
+        SendOrUpdateClientPortalConfigurationRequest $request,
+        Application $application,
+        ProvisionClientPortalUser $provisionClientPortalUser,
+        SaveBankStatementRequests $saveBankStatementRequests,
+    ) {
         $provisionClientPortalUser->__invoke(
-            person: Person::where('id', $request->input('personId'))->firstOrFail(),
+            person: $person = Person::where('id', $request->input('personId'))->firstOrFail(),
             brokerUser: $request->authenticatedUser(),
             application: $application,
             factFindEnabled: $request->boolean('factFindEnabled'),
+        );
+
+        $saveBankStatementRequests->__invoke(
+            application: $application,
+            person: $person,
+            bankStatementRequests: $request->bankStatementRequests()
         );
 
         return response()->noContent();

@@ -113,6 +113,7 @@ export { useClientPortalConfiguration } from './ClientPortal/useClientPortalConf
 export { useClientPortalPeople } from './ClientPortal/useClientPortalPeople';
 export { useRevokeApplicationAccess } from './ClientPortal/useRevokeApplicationAccess';
 export { useSendClientPortalInvite } from './ClientPortal/useSendClientPortalInvite';
+export { useUpdateClientPortalConfiguration } from './ClientPortal/useUpdateClientPortalConfiguration';
 
 // Broker Hub
 export { useLenderResources } from './BrokerHub/useLenderResources';

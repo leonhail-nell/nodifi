@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\BankStatements\Enums\RequestType;
+use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Http\Controllers\SendClientPortalInviteController;
 use App\ClientPortal\Notifications\ClientPortalWelcomeNotification;
 use App\Features\ClientPortal;
@@ -9,6 +11,7 @@ use App\Models\Application\Application;
 use App\User;
 use Illuminate\Support\Facades\Notification;
 use Laravel\Passport\Passport;
+
 use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
@@ -290,6 +293,49 @@ describe(SendClientPortalInviteController::class, function () {
             'personId' => $this->person->id,
             'factFindEnabled' => false,
         ])->assertNoContent();
+
+        Notification::assertSentTo(
+            $this->person,
+            function (ClientPortalWelcomeNotification $notification) {
+                return $notification instanceof ClientPortalWelcomeNotification;
+            }
+        );
+
+        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
+
+        Notification::assertNotSentTo($this->actor, ClientPortalWelcomeNotification::class);
+    });
+
+    it('will create a new bank statement requests if within the request payload', function () {
+        Feature::define(ClientPortal::class, true);
+        Notification::fake();
+        Passport::actingAs($this->actor);
+
+        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'bankStatementRequests' => [
+                [
+                    'id' => null,
+                    'statementPeriod' => StatementPeriod::NinetyDays->value,
+                    'subjects' => [
+                        [
+                            'type' => RequestType::Individual,
+                            'id' => $this->person->id,
+                        ],
+                    ],
+                ],
+            ],
+        ])->assertNoContent();
+
+        expect($this->person->refresh()->bankStatementRequests)
+            ->toHaveCount(1)
+            ->and($this->person->bankStatementRequests->first())
+            ->statement_period->toBe(StatementPeriod::NinetyDays)
+            ->request_type->toBe(RequestType::Individual)
+            ->recipient_id->toBe((int) $this->person->id);
 
         Notification::assertSentTo(
             $this->person,

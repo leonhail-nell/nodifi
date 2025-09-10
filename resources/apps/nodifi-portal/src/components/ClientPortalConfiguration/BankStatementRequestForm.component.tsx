@@ -35,9 +35,10 @@ interface BankStatementRequestFormProps {
 }
 
 export const BankStatementRequestForm = ({ control, entities, recipient }: BankStatementRequestFormProps) => {
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, update } = useFieldArray({
     control,
     name: 'bankStatementRequests',
+    keyName: '_id',
   });
 
   const {
@@ -49,6 +50,7 @@ export const BankStatementRequestForm = ({ control, entities, recipient }: BankS
     defaultValues: {
       subjects: [],
       statementPeriod: BankStatementsEnumsStatementPeriod.NinetyDays,
+      updateRevokeStatus: false,
     },
   });
 
@@ -84,10 +86,15 @@ export const BankStatementRequestForm = ({ control, entities, recipient }: BankS
   };
 
   const handleRemoveBankStatementField = useCallback(
-    (index: number) => {
-      remove(index);
+    (index: number, field: BankStatementRequestRowSchemaType) => {
+      if (field.id === '') {
+        remove(index);
+        return;
+      }
+
+      update(index, { ...field, updateRevokeStatus: true });
     },
-    [remove]
+    [remove, update]
   );
 
   return (
@@ -107,9 +114,16 @@ export const BankStatementRequestForm = ({ control, entities, recipient }: BankS
       {recipient && (
         <LayoutGridItem breakPoints={{ xs: 9 }}>
           <Stack divider={<Divider />}>
-            {fields.map((field, index) => (
-              <BankStatementRow key={index} newRow={field} onRemove={() => handleRemoveBankStatementField(index)} />
-            ))}
+            {fields.map(
+              (field, index) =>
+                !field.updateRevokeStatus && (
+                  <BankStatementRow
+                    key={index}
+                    newRow={field}
+                    onRemove={() => handleRemoveBankStatementField(index, field)}
+                  />
+                )
+            )}
             <Table>
               <TableBody>
                 <StyledTableRow noHover noCursor noBorderBottom>

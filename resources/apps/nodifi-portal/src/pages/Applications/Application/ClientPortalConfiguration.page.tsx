@@ -35,6 +35,7 @@ import {
   useNotifications,
   useRevokeApplicationAccess,
   useSendClientPortalInvite,
+  useUpdateClientPortalConfiguration,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -44,13 +45,19 @@ const ClientPortalConfiguration = () => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { mutate, isPending } = useSendClientPortalInvite();
+  const { mutate: updateConfiguration } = useUpdateClientPortalConfiguration();
   const { mutate: revokeAccess } = useRevokeApplicationAccess();
   const [recipient, setRecipient] = useState<App.ClientPortal.Data.Responses.ClientPortalPeopleData | null>(null);
   const { data: peopleData } = useClientPortalPeople(application);
   const { addNotification } = useNotifications();
   const { data: configurationData } = useClientPortalConfiguration(application, recipient?.id);
 
-  const { control, handleSubmit, reset } = useForm<ClientPortalConfigurationSchemaType>({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty },
+  } = useForm<ClientPortalConfigurationSchemaType>({
     mode: 'onBlur',
     defaultValues: {
       factFindEnabled: [],
@@ -86,8 +93,9 @@ const ClientPortalConfiguration = () => {
       mutate(
         {
           application,
-          personId: recipient.id,
+          person: recipient.id,
           factFindEnabled: data.factFindEnabled.includes('enabled'),
+          bankStatementRequests: data.bankStatementRequests,
         },
         {
           onSuccess: () =>
@@ -99,6 +107,34 @@ const ClientPortalConfiguration = () => {
       );
     })();
   }, [addNotification, application, handleSubmit, mutate, recipient]);
+
+  const handleUpdateConfiguration = useCallback(() => {
+    if (!application || !recipient) {
+      return console.error(
+        'Application ID and recipient are required to update configuration.',
+        application,
+        recipient
+      );
+    }
+
+    handleSubmit((data) => {
+      updateConfiguration(
+        {
+          application,
+          person: recipient.id,
+          factFindEnabled: data.factFindEnabled.includes('enabled'),
+          bankStatementRequests: data.bankStatementRequests,
+        },
+        {
+          onSuccess: () =>
+            addNotification({
+              severity: 'success',
+              title: 'Client portal configuration updated successfully.',
+            }),
+        }
+      );
+    })();
+  }, [addNotification, application, handleSubmit, recipient, updateConfiguration]);
 
   const handleRevokeAccess = useCallback(() => {
     if (!application || !recipient?.id) {
@@ -208,9 +244,10 @@ const ClientPortalConfiguration = () => {
         {...(recipient?.clientPortalAccessSent && {
           primaryAction: {
             text: 'Save Changes',
-            onClick: () => console.log('Save Changes clicked'),
+            onClick: handleUpdateConfiguration,
             buttonProps: {
               variant: 'light',
+              disabled: !isDirty,
             },
           },
         })}
@@ -233,10 +270,10 @@ const ClientPortalConfiguration = () => {
           },
         }}
         quaternaryAction={{
-          text: 'Send Invite',
+          text: recipient?.clientPortalAccessSent ? 'Resend Invite' : 'Send Invite',
           onClick: handleSendInvite,
           buttonProps: {
-            disabled: !recipient,
+            disabled: !recipient || !isDirty,
             startIcon: <Send />,
             loading: isPending,
           },

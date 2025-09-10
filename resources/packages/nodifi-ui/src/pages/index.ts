@@ -24,7 +24,6 @@ export { Amortisation } from './Applications/Amortisation.page';
 export { ApiSubmissions } from './Applications/ApiSubmissions.page';
 export { ApplicationDetails } from './Applications/ApplicationDetails.page';
 export { ApplicationLayout } from './Applications/ApplicationLayout.page';
-export { ClientPortalConfiguration } from './Applications/ClientPortalConfiguration.page';
 export { CreditPapers } from './Applications/CreditPapers.page';
 export { Feasibility } from './Applications/Feasibility.page';
 export { LoanDetails } from './Applications/LoanDetails.page';

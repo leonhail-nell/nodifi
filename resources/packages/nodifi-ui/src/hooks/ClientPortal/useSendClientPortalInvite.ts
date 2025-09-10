@@ -1,24 +1,35 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { BankStatementRequestRowSchemaType } from '../../schemas';
 
-type UseSendClientPortalInviteType = {
+export type UseSendOrUpdateClientPortalConfigurationType = {
   application: string;
-  personId: string;
+  person: string;
   factFindEnabled: boolean;
+  bankStatementRequests: BankStatementRequestRowSchemaType[];
 };
 
 export const useSendClientPortalInvite = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ application, personId, factFindEnabled }: UseSendClientPortalInviteType) =>
+    mutationFn: ({
+      application,
+      person,
+      factFindEnabled,
+      bankStatementRequests,
+    }: UseSendOrUpdateClientPortalConfigurationType) =>
       clientApi.post(`applications/${application}/enablement/client-portal/send-invite`, {
-        personId,
+        personId: person,
         factFindEnabled,
+        bankStatementRequests,
       }),
-    onSuccess: (_, { application }) => {
+    onSuccess: (_, { application, person }) => {
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'client-portal', 'configuration', person],
       });
     },
   });
