@@ -1,7 +1,5 @@
 <?php
 
-use App\Http\Middleware\NovaForceTwoFa;
-use App\Http\Middleware\NovaTwoFa;
 use Laravel\Nova\Http\Middleware\Authenticate;
 use Laravel\Nova\Http\Middleware\Authorize;
 use Laravel\Nova\Http\Middleware\BootTools;
@@ -103,8 +101,6 @@ return [
         HandleInertiaRequests::class,
         DispatchServingNovaEvent::class,
         BootTools::class,
-        NovaTwoFa::class,
-        NovaForceTwoFa::class,
     ],
 
     'api_middleware' => [

@@ -48,7 +48,6 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Pennant\Concerns\HasFeatures;
 use RuntimeException;
-use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
 /**
  * @property-read string|null $name
@@ -73,7 +72,6 @@ class User extends Authenticatable implements LodataReadonly
     use HasFeatures;
     use HasSnowflakes;
     use Notifiable;
-    use ProtectWith2FA;
     use TwoFactorAuthenticatable;
 
     // default `type`

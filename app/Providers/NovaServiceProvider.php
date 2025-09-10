@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Http\Middleware\ResolvePlatformContext;
 use App\Nodifi\Enum\RoleName;
 use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Knowledge;
@@ -29,7 +28,6 @@ use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
-use Visanduma\NovaTwoFactor\NovaTwoFactor;
 
 class NovaServiceProvider extends NovaApplicationServiceProvider
 {
@@ -55,10 +53,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make('Admin', [
                     MenuItem::resource(User::class),
                 ])->icon('briefcase'),
-
-                MenuSection::make(config('nova-two-factor.menu_text'))
-                    ->path('/nova-two-factor')
-                    ->icon(config('nova-two-factor.menu_icon')),
 
                 MenuSection::make('Queues', [
                     MenuItem::resource(Job::class),
@@ -121,7 +115,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     public function tools(): array
     {
         return [
-            new NovaTwoFactor(),
             new \Kaiserkiwi\NovaQueueManagement\Tool(),
         ];
     }
@@ -140,12 +133,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function routes(): void
     {
         Nova::routes()
-            ->withAuthenticationRoutes([
-                ResolvePlatformContext::class,
-                'universal',
-                'web',
-                'nova',
-            ])
+            ->withoutAuthenticationRoutes()
             ->register();
     }
 

@@ -6193,12 +6193,6 @@ parameters:
 			path: app/Http/Middleware/NodifiServices.php
 
 		-
-			message: '#^Access to an undefined property App\\User\:\:\$twoFa\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Middleware/NovaForceTwoFa.php
-
-		-
 			message: '#^Cannot access property \$timestamp on Carbon\\CarbonImmutable\|null\.$#'
 			identifier: property.nonObject
 			count: 1
