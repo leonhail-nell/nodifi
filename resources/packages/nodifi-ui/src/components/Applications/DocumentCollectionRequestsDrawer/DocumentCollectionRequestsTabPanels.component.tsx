@@ -198,6 +198,12 @@ export const DocumentCollectionRequestsTabPanels = ({
         </Stack>
         <Stack spacing={1}>
           <Typography variant="body2">Statements</Typography>
+
+          <Typography variant="small">
+            If a client is unable to use the direct bank statements integration you are able to request a PDF copy of
+            the bank statements and Centrelink, we recommend only using this option as a backup.
+          </Typography>
+
           <LayoutGrid columnSpacing={1} breakPoints={{ xs: 12, sm: 6 }}>
             {StatementsOptions.map((option) => (
               <FieldWrapper

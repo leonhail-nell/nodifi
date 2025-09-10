@@ -190,7 +190,7 @@ it('fails when the file is not uploaded', function () {
 
 it('names the files that are uploaded to box', function () {
     Queue::fake(CreateFoldersForApplication::class);
-    
+
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -233,7 +233,7 @@ it('names the files that are uploaded to box', function () {
 
 it('names files with no extension', function () {
     Queue::fake(CreateFoldersForApplication::class);
-    
+
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -276,7 +276,7 @@ it('names files with no extension', function () {
 
 it('names files with multiple extensions', function () {
     Queue::fake(CreateFoldersForApplication::class);
-    
+
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -319,7 +319,7 @@ it('names files with multiple extensions', function () {
 
 it('names files with subjects with no name', function () {
     Queue::fake(CreateFoldersForApplication::class);
-    
+
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -363,7 +363,7 @@ it('names files with subjects with no name', function () {
 
 it('names files with subjects with long names', function () {
     Queue::fake(CreateFoldersForApplication::class);
-    
+
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -408,7 +408,7 @@ it('names files with subjects with long names', function () {
 
 it('names files with subjects with problematic names', function () {
     Queue::fake(CreateFoldersForApplication::class);
-    
+
     Date::setTestNow('2025-03-04 11:12:13');
 
     Saloon::fake([
@@ -438,6 +438,50 @@ it('names files with subjects with problematic names', function () {
         $mock
             ->shouldReceive('uploadFromContent')
             ->withSomeOfArgs('haydn-james-smith-centrelink-20250304111213.pdf')
+            ->andReturn(new File(['id' => '123', 'name' => '']));
+    });
+
+    UploadDocumentCollectionFileToBox::dispatchSync($file);
+
+    Saloon::assertSentCount(2);
+
+    expect($file->refresh())
+        ->box_id
+        ->toBe('123');
+});
+
+it('names the custom files that are uploaded to box', function () {
+    Queue::fake(CreateFoldersForApplication::class);
+
+    Date::setTestNow('2025-03-04 11:12:13');
+
+    Saloon::fake([
+        MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
+
+    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    $file = DocumentCollectionFile::factory()
+        ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
+        ->withPerson(Person::factory()->create([
+            'first_name' => 'Haydn',
+            'middle_name' => 'James',
+            'last_name' => 'Smith',
+        ]))
+        ->create([
+            'type' => DocumentType::Custom,
+            'custom_name' => 'BROKER - This is my really long custom name for my document',
+        ]);
+
+    $file->storeFile(
+        file: UploadedFile::fake()->create('test.pdf', 2048),
+        name: 'test.pdf',
+    );
+
+    test()->partialMock(BoxBox::class, function (MockInterface $mock) {
+        $mock
+            ->shouldReceive('uploadFromContent')
+            ->withSomeOfArgs('haydn-james-smith-broker-this-is-my-really-long-custom-name-for-my-document-20250304111213.pdf')
             ->andReturn(new File(['id' => '123', 'name' => '']));
     });
 

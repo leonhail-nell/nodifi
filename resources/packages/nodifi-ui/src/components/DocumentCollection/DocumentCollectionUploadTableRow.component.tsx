@@ -39,7 +39,10 @@ export const DocumentCollectionUploadTableRow = ({
   );
 
   const documentName = useMemo(
-    () => (document.type === DocumentCollectionEnumsDocumentType.Custom ? document.name : document.type),
+    () =>
+      document.type === DocumentCollectionEnumsDocumentType.Custom
+        ? document.name
+        : t(`label.${document.type}`, { ns: 'documentCollection' }),
     [document]
   );
 

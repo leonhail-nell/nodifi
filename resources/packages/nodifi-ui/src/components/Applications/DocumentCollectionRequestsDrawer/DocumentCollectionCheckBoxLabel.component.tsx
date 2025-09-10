@@ -16,7 +16,7 @@ export const DocumentCollectionCheckBoxLabel = ({
 }: DocumentCollectionCheckBoxLabelProps) => {
   return (
     <Stack>
-      <Typography>{option}</Typography>
+      <Typography>{t(`label.${option}`, { ns: 'documentCollection' })}</Typography>
       {showDescription && (
         <Motion type="slideAndFadeIn" animate={true} initial={{ translateY: 5, opacity: 0 }}>
           <Typography variant="small" whiteSpace={'pre-line'}>

@@ -6,6 +6,7 @@ namespace App\DocumentCollection\Jobs;
 
 use App\Box\Box;
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionFile;
@@ -128,13 +129,21 @@ class UploadDocumentCollectionFileToBox implements ShouldQueue
     ): string {
         $extension = pathinfo($file, PATHINFO_EXTENSION);
 
+        $name = $this->file->type !== DocumentType::Custom
+            ? $this->file->type->value
+            : Str::of($this->file->custom_name)
+                ->lower()
+                ->replace('-', ' ')
+                ->squish()
+                ->toString();
+
         return Str::of($subject->display_name)
             ->append(' ')
-            ->append($this->file->type->value)
+            ->append($name)
             ->append('-')
             ->append(now()->format('YmdHis'))
             ->append(filled($extension) ? ".{$extension}" : '')
-            ->remove(['\\', '/', '<', '>', ':', '`'])
+            ->remove(['\\', '/', '<', '>', ':', '`', ','])
             ->kebab()
             ->toString();
     }

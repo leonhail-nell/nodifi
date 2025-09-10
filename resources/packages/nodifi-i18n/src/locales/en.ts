@@ -496,6 +496,41 @@ export default {
     },
   },
   documentCollection: {
+    label: {
+      [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]:
+        "Certified Trust Deed",
+      [DocumentCollectionEnumsDocumentType.Custom]: "Custom",
+      [DocumentCollectionEnumsDocumentType.DriversLicence]: "Drivers Licence",
+      [DocumentCollectionEnumsDocumentType.Medicare]: "Medicare",
+      [DocumentCollectionEnumsDocumentType.NoticeOfAssessment]:
+        "Notice of Assessment",
+      [DocumentCollectionEnumsDocumentType.Passport]: "Passport",
+      [DocumentCollectionEnumsDocumentType.Payslips]: "Payslips",
+      [DocumentCollectionEnumsDocumentType.ProofOfAgeCard]: "Proof of Age Card",
+      [DocumentCollectionEnumsDocumentType.RentalIncome]: "Rental Income",
+      [DocumentCollectionEnumsDocumentType.SelfieID]: "Selfie ID",
+      [DocumentCollectionEnumsDocumentType.TaxReturn]: "Tax Return",
+      [DocumentCollectionEnumsDocumentType.VisaDocumentation]:
+        "Visa Documentation",
+      [DocumentCollectionEnumsDocumentType.CouncilRatesNotice]:
+        "Council Rates Notice",
+      [DocumentCollectionEnumsDocumentType.Centrelink]: "Centrelink",
+      [DocumentCollectionEnumsDocumentType.BankStatements3Months]:
+        "Bank - 3 Months",
+      [DocumentCollectionEnumsDocumentType.BankStatements6Months]:
+        "Bank - 6 Months",
+      [DocumentCollectionEnumsDocumentType.BankStatements12Months]:
+        "Bank - 12 Months",
+      [DocumentCollectionEnumsDocumentType.TrustDeed]: "Trust Deed",
+      [DocumentCollectionEnumsDocumentType.ProfitAndLossStatement]:
+        "Profit & Loss Statement",
+      [DocumentCollectionEnumsDocumentType.BalanceSheet]: "Balance Sheet",
+      [DocumentCollectionEnumsDocumentType.BasStatements]: "BAS Statements",
+      [DocumentCollectionEnumsDocumentType.AtoIntegratedClientAccount]:
+        "ATO Integrated Client Account",
+      [DocumentCollectionEnumsDocumentType.AtoIncomeTaxAccount]:
+        "ATO Income Tax Account",
+    },
     individual: {
       [DocumentCollectionEnumsDocumentType.DriversLicence]:
         "Include the front and back of the driver's licence, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",

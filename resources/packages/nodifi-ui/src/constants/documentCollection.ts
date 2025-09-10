@@ -64,6 +64,8 @@ export const DocumentCollectionEntityBankStatementsOptions = [
   DocumentCollectionEnumsDocumentType.BankStatements3Months,
   DocumentCollectionEnumsDocumentType.BankStatements6Months,
   DocumentCollectionEnumsDocumentType.BankStatements12Months,
+  DocumentCollectionEnumsDocumentType.AtoIntegratedClientAccount,
+  DocumentCollectionEnumsDocumentType.AtoIncomeTaxAccount,
 ] as const;
 
 export const DocumentCollectionEntityIncomeOptions = [
@@ -71,8 +73,6 @@ export const DocumentCollectionEntityIncomeOptions = [
   DocumentCollectionEnumsDocumentType.ProfitAndLossStatement,
   DocumentCollectionEnumsDocumentType.BalanceSheet,
   DocumentCollectionEnumsDocumentType.BasStatements,
-  DocumentCollectionEnumsDocumentType.AtoIntegratedClientAccount,
-  DocumentCollectionEnumsDocumentType.AtoIncomeTaxAccount,
 ] as const;
 
 export const DocumentCollectionFinishStates = {
