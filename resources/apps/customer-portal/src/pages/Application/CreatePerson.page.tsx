@@ -20,7 +20,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const CreatePerson = () => {
-  const { applicationId } = useParams();
+  const { application } = useParams();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const { mutate: addPersonConsumer } = useAddPersonConsumer();
@@ -45,33 +45,33 @@ const CreatePerson = () => {
   const { control, register, handleSubmit } = methods;
 
   const handleAddPerson = useCallback(() => {
-    if (!applicationId) return;
+    if (!application) return;
 
     handleSubmit(
       (data) =>
         addPersonConsumer(
           {
-            application: applicationId,
+            application,
             data,
           },
           {
             onSuccess: (data) =>
-              navigate(paths.applications.application.individual.people.person.href(applicationId, data.id)),
+              navigate(paths.applications.application.individual.people.person.href(application, data.id)),
             onError: () => addNotification({ title: 'Failed to add person', severity: 'error' }),
           }
         ),
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, addPersonConsumer, applicationId, handleSubmit, navigate]);
+  }, [addNotification, addPersonConsumer, application, handleSubmit, navigate]);
 
-  if (!applicationId) {
+  if (!application) {
     return null;
   }
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.href(applicationId)} />
+        <NavigationBack to={paths.applications.application.href(application)} />
 
         <PageTitle title={'Add Person'} />
       </PageHeader>

@@ -14,22 +14,22 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 export const IndividualApplicationHome = () => {
-  const { applicationId } = useParams();
-  const { data: application } = useCustomerIndividualApplication(applicationId);
+  const { application } = useParams();
+  const { data: applicationData } = useCustomerIndividualApplication(application);
   const isSmallMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const formattedCreatedDate = useMemo(
     () =>
-      application?.createdAt
-        ? new Date(application.createdAt).toLocaleDateString('en-US', {
+      applicationData?.createdAt
+        ? new Date(applicationData.createdAt).toLocaleDateString('en-US', {
             month: 'long',
             year: 'numeric',
           })
         : null,
-    [application?.createdAt]
+    [applicationData?.createdAt]
   );
 
-  if (!application || !applicationId) {
+  if (!application || !applicationData) {
     return null;
   }
 
@@ -43,17 +43,19 @@ export const IndividualApplicationHome = () => {
 
           <Stack direction={'row'} spacing={3} alignItems={'center'}>
             <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
-              {application.guid}
+              {applicationData.guid}
             </Typography>
 
-            {!isSmallMobile && <Chip label={t(`clientPortal.application.status`, application.status)} color={'info'} />}
+            {!isSmallMobile && (
+              <Chip label={t(`clientPortal.application.status`, applicationData.status)} color={'info'} />
+            )}
           </Stack>
         </Stack>
       </PageHeader>
 
       <PageContent>
         <Stack spacing={2}>
-          {application.factFindLocked && (
+          {applicationData.factFindLocked && (
             <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
               <Stack>
                 Application Locked
@@ -70,7 +72,7 @@ export const IndividualApplicationHome = () => {
             to your broker below.
           </Typography>
           <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={3} justifyItems={'stretch'}>
-            {application.applicants?.map((applicant, index) => (
+            {applicationData.applicants?.map((applicant, index) => (
               <StyledCard key={index}>
                 <Stack mb={2} spacing={2} direction={'row'} alignItems={'center'}>
                   <Typography variant="h6">{applicant.entity.name}</Typography>
@@ -88,31 +90,25 @@ export const IndividualApplicationHome = () => {
                   <ApplicationHomeNavButton
                     icon={<Portrait />}
                     label={'Personal Information'}
-                    to={paths.applications.application.individual.people.person.href(
-                      applicationId,
-                      applicant.entity.id
-                    )}
-                    disabled={application.factFindLocked}
+                    to={paths.applications.application.individual.people.person.href(application, applicant.entity.id)}
+                    disabled={applicationData.factFindLocked}
                   />
 
                   <ApplicationHomeNavButton
                     icon={<AttachMoney />}
                     label={'Income'}
-                    to={paths.applications.application.individual.income.person.href(
-                      applicationId,
-                      applicant.entity.id
-                    )}
-                    disabled={application.factFindLocked}
+                    to={paths.applications.application.individual.income.person.href(application, applicant.entity.id)}
+                    disabled={applicationData.factFindLocked}
                   />
                 </Stack>
               </StyledCard>
             ))}
 
-            {application.applicants?.length && application.applicants.length <= 1 && (
+            {applicationData.applicants?.length && applicationData.applicants.length <= 1 && (
               <ButtonBase
-                to={paths.applications.application.individual.people.create.href(applicationId)}
+                to={paths.applications.application.individual.people.create.href(application)}
                 component={Link}
-                disabled={application.factFindLocked}
+                disabled={applicationData.factFindLocked}
                 sx={(theme) => ({
                   width: '100%',
                   height: '100%',
@@ -141,15 +137,15 @@ export const IndividualApplicationHome = () => {
             <ApplicationHomeNavButton
               icon={<HouseOutlined />}
               label={'Assets & Liabilities'}
-              to={paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)}
-              disabled={application.factFindLocked}
+              to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
+              disabled={applicationData.factFindLocked}
             />
 
             <ApplicationHomeNavButton
               icon={<ReceiptOutlined />}
               label={'Monthly Expenses'}
-              to={paths.applications.application.individual.expenses.href(applicationId)}
-              disabled={application.factFindLocked}
+              to={paths.applications.application.individual.expenses.href(application)}
+              disabled={applicationData.factFindLocked}
             />
           </Stack>
 
@@ -173,13 +169,13 @@ export const IndividualApplicationHome = () => {
             </Stack>
 
             <Stack spacing={1} divider={<Divider />}>
-              {application.bankStatementRequests.map((request) => (
-                <BankStatementNavButton key={request.id} applicationId={applicationId} bankStatementRequest={request} />
+              {applicationData.bankStatementRequests.map((request) => (
+                <BankStatementNavButton key={request.id} applicationId={application} bankStatementRequest={request} />
               ))}
             </Stack>
           </LayoutGrid>
 
-          {!application.factFindLocked && (
+          {!applicationData.factFindLocked && (
             <Stack alignItems={'center'}>
               <Button variant={'contained'} sx={{ width: '50%' }}>
                 Submit Application

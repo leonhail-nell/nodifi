@@ -28,14 +28,14 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const EditIncome = () => {
-  const { applicationId, personId, incomeId } = useParams();
-  const { data } = useApplicant(applicationId, personId, { useErrorBoundary: true });
+  const { application, person, income } = useParams();
+  const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const {
-    data: income,
+    data: incomeData,
     isSuccess,
     isFetching,
-  } = useIncome(applicationId, personId, incomeId, { useErrorBoundary: true });
-  const { data: applicantIncomes } = useIncomes(applicationId, personId, { useErrorBoundary: true });
+  } = useIncome(application, person, income, { useErrorBoundary: true });
+  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: updateIncome, isPending: updateIncomeIsLoading } = useUpdateIncome();
   const { mutate: deleteIncome } = useDeleteIncome();
   const { addNotification } = useNotifications();
@@ -145,7 +145,7 @@ const EditIncome = () => {
         },
       },
     },
-    ...(isSuccess && { values: income }),
+    ...(isSuccess && { values: incomeData }),
     mode: 'onBlur',
   });
   const { control, watch, handleSubmit } = methods;
@@ -164,22 +164,22 @@ const EditIncome = () => {
       data?.currentIncomes &&
       data?.currentIncomes.filter(
         (data: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
-          incomeId !== data.id && data.situation === NodifiEnumValuesIncomeSituation.Current
+          income !== data.id && data.situation === NodifiEnumValuesIncomeSituation.Current
       ).length > 0,
-    [data?.currentIncomes, incomeId, situation]
+    [data?.currentIncomes, income, situation]
   );
 
   const handleSave = useCallback(() => {
-    if (!applicationId || !personId || !incomeId) return;
+    if (!application || !person || !income) return;
 
     handleSubmit(
       (data) => {
         updateIncome(
-          { application: applicationId, person: personId, income: incomeId, data },
+          { application, person, income, data },
           {
             onSuccess: () => {
               addNotification({ title: 'Successfully income updated', severity: 'success' });
-              navigate(paths.applications.application.individual.income.person.href(applicationId, personId));
+              navigate(paths.applications.application.individual.income.person.href(application, person));
             },
             onError: () => {
               addNotification({ title: 'Failed to edit employment', severity: 'error' });
@@ -189,33 +189,33 @@ const EditIncome = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [applicationId, personId, incomeId, handleSubmit, updateIncome, addNotification, navigate]);
+  }, [application, person, income, handleSubmit, updateIncome, addNotification, navigate]);
 
   const handleDeleteIncome = useCallback(() => {
-    if (!applicationId || !personId || !incomeId) return;
+    if (!application || !person || !income) return;
 
     deleteIncome(
-      { application: applicationId, person: personId, income: incomeId },
+      { application, person, income },
       {
         onSuccess: () => {
           close();
-          navigate(paths.applications.application.individual.income.person.href(applicationId, personId));
+          navigate(paths.applications.application.individual.income.person.href(application, person));
         },
         onError: () => {
           addNotification({ title: 'Failed to delete income', severity: 'error' });
         },
       }
     );
-  }, [addNotification, applicationId, close, deleteIncome, incomeId, navigate, personId]);
+  }, [addNotification, application, close, deleteIncome, income, navigate, person]);
 
-  if (!applicationId || !personId) {
+  if (!application || !person) {
     return null;
   }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.income.person.href(applicationId, personId)} />
+        <NavigationBack to={paths.applications.application.individual.income.person.href(application, person)} />
 
         <PageTitle title={title} subtitle={applicantIncomes?.name} />
       </PageHeader>
@@ -249,8 +249,7 @@ const EditIncome = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () =>
-            navigate(paths.applications.application.individual.income.person.href(applicationId, personId)),
+          onClick: () => navigate(paths.applications.application.individual.income.person.href(application, person)),
         }}
         tertiaryAction={{
           text: 'Delete',

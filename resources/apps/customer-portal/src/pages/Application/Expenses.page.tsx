@@ -20,11 +20,11 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const Expenses = () => {
-  const { applicationId } = useParams();
+  const { application } = useParams();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
-  const { data, isSuccess, isLoading: isMonthlyLivingExpensesLoading } = useMonthlyLivingExpenses(applicationId);
+  const { data, isSuccess, isLoading: isMonthlyLivingExpensesLoading } = useMonthlyLivingExpenses(application);
   const { mutate: editMonthlyLivingExpenses, isPending: updateLivingExpensesIsLoading } = useEditMonthlyLivingExpenses({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
@@ -92,7 +92,7 @@ const Expenses = () => {
   } = methods;
 
   const handleSave = useCallback(() => {
-    if (!applicationId) {
+    if (!application) {
       console.error('No application ID found');
       return;
     }
@@ -100,21 +100,21 @@ const Expenses = () => {
     if (isDirty) {
       handleSubmit(
         (data) => {
-          editMonthlyLivingExpenses({ application: applicationId, data });
+          editMonthlyLivingExpenses({ application, data });
         },
         (errors) => console.error('Form errors: ', errors)
       )();
     }
-  }, [applicationId, editMonthlyLivingExpenses, handleSubmit, isDirty]);
+  }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
 
-  if (!applicationId) {
+  if (!application) {
     return null;
   }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.href(applicationId)} />
+        <NavigationBack to={paths.applications.application.href(application)} />
 
         <PageTitle title={'Monthly Expenses'} />
       </PageHeader>
@@ -135,7 +135,7 @@ const Expenses = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.href(applicationId)),
+          onClick: () => navigate(paths.applications.application.href(application)),
         }}
       />
     </PageContainer>

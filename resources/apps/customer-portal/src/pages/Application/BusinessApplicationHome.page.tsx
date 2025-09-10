@@ -4,10 +4,10 @@ import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useA
 import { useParams } from 'react-router-dom';
 
 export const BusinessApplicationHome = () => {
-  const { applicationId } = useParams();
-  const { data: application } = useApplication(applicationId);
+  const { application } = useParams();
+  const { data: applicationData } = useApplication(application);
 
-  if (!application || !applicationId) {
+  if (!applicationData || !application) {
     return null;
   }
 
@@ -20,7 +20,7 @@ export const BusinessApplicationHome = () => {
           <PageTitle title={'Application'} />
 
           <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
-            {application.guid}
+            {applicationData.guid}
           </Typography>
         </Stack>
       </PageHeader>

@@ -25,8 +25,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 const AddIncome = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { applicationId, personId } = useParams();
-  const { data: applicantIncomes } = useIncomes(applicationId, personId, { useErrorBoundary: true });
+  const { application, person } = useParams();
+  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
 
   const shouldDefaultToSecondary = useMemo(
@@ -41,7 +41,7 @@ const AddIncome = () => {
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
-    defaultValues: AddIncomeFormDefaults(personId, shouldDefaultToSecondary),
+    defaultValues: AddIncomeFormDefaults(person, shouldDefaultToSecondary),
     mode: 'onBlur',
   });
   const { control, handleSubmit, setValue } = methods;
@@ -75,16 +75,16 @@ const AddIncome = () => {
   );
 
   const handleSave = useCallback(() => {
-    if (!applicationId || !personId) return;
+    if (!application || !person) return;
 
     handleSubmit(
       (data) => {
         createIncome(
-          { application: applicationId, person: personId, data },
+          { application, person, data },
           {
             onSuccess: () => {
               addNotification({ title: 'Successfully income added', severity: 'success' });
-              navigate(paths.applications.application.individual.income.person.href(applicationId, personId));
+              navigate(paths.applications.application.individual.income.person.href(application, person));
             },
             onError: () => {
               addNotification({ title: 'Failed to add income', severity: 'error' });
@@ -94,16 +94,16 @@ const AddIncome = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, applicationId, createIncome, handleSubmit, navigate, personId]);
+  }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
 
-  if (!applicationId || !personId) {
+  if (!application || !person) {
     return null;
   }
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.income.person.href(applicationId, personId)} />
+        <NavigationBack to={paths.applications.application.individual.income.person.href(application, person)} />
 
         <PageTitle title={'Add Income'} subtitle={applicantIncomes?.name} />
       </PageHeader>
@@ -132,8 +132,7 @@ const AddIncome = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () =>
-              navigate(paths.applications.application.individual.income.person.href(applicationId, personId)),
+            onClick: () => navigate(paths.applications.application.individual.income.person.href(application, person)),
           }}
         />
       )}

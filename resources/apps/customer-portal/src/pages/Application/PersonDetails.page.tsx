@@ -33,14 +33,14 @@ import { useNavigate, useParams } from 'react-router-dom';
 const PersonDetails = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { applicationId, personId } = useParams();
+  const { application, person } = useParams();
 
-  const { data: person, isSuccess, isFetching } = usePerson(applicationId, personId);
+  const { data: personData, isSuccess, isFetching } = usePerson(application, person);
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save person details' }),
   });
-  const { data: applicants, isSuccess: isApplicantsSuccess } = useApplicants(applicationId);
+  const { data: applicants, isSuccess: isApplicantsSuccess } = useApplicants(application);
   const { mutate: changePersonRole } = useChangePersonRole();
   const { mutate: removePerson } = useRemovePerson();
   const [openRemoveFromApplication, closeRemoveFromApplication, isOpenRemoveFromApplication] = useModal(
@@ -53,8 +53,8 @@ const PersonDetails = () => {
   const [openApplicantDialog, closeApplicantDialog, isOpenApplicantDialog] = useModal(Modal.ChangeToApplicantDialog);
 
   const activePersonNode = useMemo(
-    () => applicants?.find((applicant) => applicant.entity.id === personId),
-    [applicants, personId]
+    () => applicants?.find((applicant) => applicant.entity.id === person),
+    [applicants, person]
   );
 
   const methods = useForm<EditPersonDetailsSchemaType>({
@@ -93,7 +93,7 @@ const PersonDetails = () => {
         bankruptcyDischargedDate: null,
       },
     },
-    ...(isSuccess ? { values: person } : {}),
+    ...(isSuccess ? { values: personData } : {}),
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
@@ -108,7 +108,7 @@ const PersonDetails = () => {
       return;
     }
 
-    if (!applicationId || !person?.id) {
+    if (!application || !personData?.id) {
       return addNotification({
         title: 'Application or person ID is missing',
         severity: 'error',
@@ -118,8 +118,8 @@ const PersonDetails = () => {
     handleSubmit(
       (data) => {
         updatePerson({
-          application: applicationId,
-          person: person?.id || '',
+          application,
+          person: personData?.id || '',
           data: {
             ...data,
           },
@@ -130,12 +130,12 @@ const PersonDetails = () => {
   };
 
   const handleChangeToApplicant = useCallback(() => {
-    if (!applicationId || !personId) {
+    if (!application || !person) {
       return;
     }
 
     changePersonRole(
-      { application: applicationId, person: personId, partKind: NodifiEnumKindsPart.Applicant },
+      { application, person, partKind: NodifiEnumKindsPart.Applicant },
       {
         onSuccess: () => {
           addNotification({ title: 'Successfully changed to applicant', severity: 'success' });
@@ -144,34 +144,34 @@ const PersonDetails = () => {
         onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
       }
     );
-  }, [applicationId, personId, changePersonRole, addNotification, closeApplicantDialog]);
+  }, [application, person, changePersonRole, addNotification, closeApplicantDialog]);
 
   const handleRemoveFromApplication = useCallback(() => {
-    if (!applicationId || !personId) {
+    if (!application || !person) {
       return;
     }
 
     removePerson(
-      { application: applicationId, person: personId },
+      { application, person },
       {
         onSuccess: () => {
-          navigate(paths.applications.application.href(applicationId));
+          navigate(paths.applications.application.href(application));
           closeRemoveFromApplication();
         },
         onError: () => addNotification({ title: 'Failed to remove person from application', severity: 'error' }),
       }
     );
-  }, [applicationId, personId, removePerson, navigate, closeRemoveFromApplication, addNotification]);
+  }, [application, person, removePerson, navigate, closeRemoveFromApplication, addNotification]);
 
   const handleChangeToNonBorrowingSpouse = useCallback(() => {
-    if (!applicationId || !personId) {
+    if (!application || !person) {
       return;
     }
 
     changePersonRole(
       {
-        application: applicationId,
-        person: personId,
+        application,
+        person,
         partKind: NodifiEnumKindsPart.NonBorrowingSpouse,
       },
       {
@@ -182,11 +182,11 @@ const PersonDetails = () => {
         onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
       }
     );
-  }, [applicationId, personId, changePersonRole, addNotification, closeNonBorrowingSpouseDialog]);
+  }, [application, person, changePersonRole, addNotification, closeNonBorrowingSpouseDialog]);
 
   const selectedApplicant = useMemo(
-    () => applicants?.find((applicant) => applicant.entity.id === personId),
-    [applicants, personId]
+    () => applicants?.find((applicant) => applicant.entity.id === person),
+    [applicants, person]
   );
 
   const greaterThanOneApplicant = useMemo(
@@ -220,14 +220,14 @@ const PersonDetails = () => {
     [isApplicantsSuccess, greaterThanOneApplicant, allPeopleAreApplicants, applicantIsNonBorrowingSpouse]
   );
 
-  if (!applicationId || !activePersonNode || !personId) {
+  if (!application || !activePersonNode || !person) {
     return null;
   }
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.href(applicationId)} label={'Application'} />
+        <NavigationBack to={paths.applications.application.href(application)} label={'Application'} />
 
         <PageTitle title={activePersonNode?.entity.name} subtitle={activePersonNode?.kind.name} />
       </PageHeader>
@@ -238,10 +238,10 @@ const PersonDetails = () => {
         <FormProvider {...methods}>
           <Stack spacing={2}>
             <CustomerPersonalDetails
-              applicationId={applicationId}
-              personId={personId}
-              driversLicenceState={person?.idInformation.driversLicence.state || undefined}
-              passportCountryOfIssue={person?.idInformation.passport.countryOfIssue || undefined}
+              applicationId={application}
+              personId={person}
+              driversLicenceState={personData?.idInformation.driversLicence.state || undefined}
+              passportCountryOfIssue={personData?.idInformation.passport.countryOfIssue || undefined}
             />
 
             <PeopleActions
@@ -322,7 +322,7 @@ const PersonDetails = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.href(applicationId)),
+          onClick: () => navigate(paths.applications.application.href(application)),
         }}
       />
     </PageContainer>

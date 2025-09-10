@@ -47,14 +47,14 @@ export const paths = {
     path: 'applications',
     href: () => `/applications` as const,
     application: {
-      path: ':applicationId',
+      path: ':application',
       href: (applicationId: string) => `/applications/${applicationId}` as const,
       individual: {
         path: 'individual',
         people: {
           path: 'people',
           person: {
-            path: ':personId',
+            path: ':person',
             href: (applicationId: string, personId: string) =>
               `/applications/${applicationId}/individual/people/${personId}` as const,
           },
@@ -66,7 +66,7 @@ export const paths = {
         income: {
           path: 'income',
           person: {
-            path: ':personId',
+            path: ':person',
             href: (applicationId: string, personId: string) =>
               `/applications/${applicationId}/individual/income/${personId}` as const,
           },
@@ -76,7 +76,7 @@ export const paths = {
               `/applications/${applicationId}/individual/income/${personId}/create` as const,
           },
           edit: {
-            path: ':incomeId',
+            path: ':income',
             href: (applicationId: string, personId: string, incomeId: string) =>
               `/applications/${applicationId}/individual/income/${personId}/${incomeId}` as const,
           },
@@ -94,7 +94,7 @@ export const paths = {
               `/applications/${applicationId}/individual/assets-and-liabilities/household/create` as const,
           },
           edit: {
-            path: ':assetOrLiabilityId/:kindId/edit',
+            path: ':assetOrLiability/:kind/edit',
             href: (applicationId: string, assetOrLiabilityId: string, kindId: string) =>
               `/applications/${applicationId}/individual/assets-and-liabilities/household/${assetOrLiabilityId}/${kindId}/edit` as const,
           },
@@ -104,7 +104,7 @@ export const paths = {
           href: (applicationId: string) => `/applications/${applicationId}/individual/expenses` as const,
         },
         bankStatements: {
-          path: 'bank-statements/:hashId',
+          path: 'bank-statements/:hash',
           href: (applicationId: string, hashId: string) =>
             `/applications/${applicationId}/individual/bank-statements/${hashId}` as const,
         },

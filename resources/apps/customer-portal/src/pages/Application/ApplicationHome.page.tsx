@@ -5,22 +5,22 @@ import { BusinessApplicationHome } from './BusinessApplicationHome.page';
 import { IndividualApplicationHome } from './IndividualApplicationHome.page';
 
 const ApplicationHome = () => {
-  const { applicationId } = useParams();
-  const { data: application } = useApplication(applicationId);
+  const { application } = useParams();
+  const { data: applicationData } = useApplication(application);
 
-  if (!application || !applicationId) {
+  if (!applicationData || !application) {
     return null;
   }
 
-  if (application.applicationFormType === EnumsApplicationsApplicationFormType.Individual) {
+  if (applicationData.applicationFormType === EnumsApplicationsApplicationFormType.Individual) {
     return <IndividualApplicationHome />;
   }
 
-  if (application.applicationFormType === EnumsApplicationsApplicationFormType.Business) {
+  if (applicationData.applicationFormType === EnumsApplicationsApplicationFormType.Business) {
     return <BusinessApplicationHome />;
   }
 
-  throw new Error(`Unsupported application form type: ${application.applicationFormType}`);
+  throw new Error(`Unsupported application form type: ${applicationData.applicationFormType}`);
 };
 
 export default ApplicationHome;

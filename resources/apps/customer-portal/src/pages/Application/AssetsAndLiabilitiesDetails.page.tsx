@@ -6,8 +6,8 @@ import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 const AssetsAndLiabilitiesDetails = () => {
-  const { applicationId } = useParams();
-  const { data: assetsLiabilities } = useAssetsAndLiabilities(applicationId);
+  const { application } = useParams();
+  const { data: assetsLiabilities } = useAssetsAndLiabilities(application);
 
   const hasNoAssetsAndLiabilities = useMemo(
     () =>
@@ -16,23 +16,23 @@ const AssetsAndLiabilitiesDetails = () => {
     [assetsLiabilities]
   );
 
-  if (!applicationId) {
+  if (!application) {
     return null;
   }
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.href(applicationId)} label={'Application'} />
+        <NavigationBack to={paths.applications.application.href(application)} label={'Application'} />
 
         <PageTitle title={'Assets & Liabilities'} />
       </PageHeader>
 
       <PageContent>
         {hasNoAssetsAndLiabilities ? (
-          <AssetsAndLiabilitiesEmpty applicationId={applicationId} />
+          <AssetsAndLiabilitiesEmpty applicationId={application} />
         ) : (
-          <AssetsAndLiabilitiesIndex applicationId={applicationId} assetsAndLiabilities={assetsLiabilities} />
+          <AssetsAndLiabilitiesIndex applicationId={application} assetsAndLiabilities={assetsLiabilities} />
         )}
       </PageContent>
     </PageContainer>

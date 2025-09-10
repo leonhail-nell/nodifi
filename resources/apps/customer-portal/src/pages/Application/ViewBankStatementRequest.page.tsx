@@ -11,13 +11,13 @@ import {
 import { useParams } from 'react-router-dom';
 
 const ViewBankStatementRequest = () => {
-  const { applicationId, hashId } = useParams();
+  const { application, hash } = useParams();
 
-  const { data: clientExperienceDetails, isSuccess } = useBankStatementClientExperienceDetails(hashId, {
+  const { data: clientExperienceDetails, isSuccess } = useBankStatementClientExperienceDetails(hash, {
     useErrorBoundary: true,
   });
 
-  if (!isSuccess || !hashId || !applicationId) {
+  if (!isSuccess || !hash || !application) {
     console.error('Missing hashId or applicationId when expected');
     return;
   }
@@ -25,7 +25,7 @@ const ViewBankStatementRequest = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.href(applicationId)} label={'Application'} />
+        <NavigationBack to={paths.applications.application.href(application)} label={'Application'} />
         <Typography variant={'h2'}>{'Bank Statement Request'}</Typography>
       </PageHeader>
 

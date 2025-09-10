@@ -5,9 +5,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const CreateAssetsAndLiabilities = () => {
   const navigate = useNavigate();
-  const { applicationId } = useParams();
+  const { application } = useParams();
 
-  if (!applicationId) {
+  if (!application) {
     return null;
   }
 
@@ -15,7 +15,7 @@ const CreateAssetsAndLiabilities = () => {
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
       <PageHeader marginBottom={4}>
         <NavigationBack
-          to={paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)}
+          to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
           label={'Assets & Liabilities'}
         />
 
@@ -37,7 +37,7 @@ const CreateAssetsAndLiabilities = () => {
         secondaryAction={{
           text: 'Cancel',
           onClick: () =>
-            navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)),
+            navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(application)),
         }}
       />
     </PageContainer>

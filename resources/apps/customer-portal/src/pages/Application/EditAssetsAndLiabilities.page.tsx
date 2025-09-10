@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const EditAssetsAndLiabilities = () => {
   const navigate = useNavigate();
-  const { applicationId } = useParams();
+  const { application: applicationId } = useParams();
 
   if (!applicationId) {
     return null;

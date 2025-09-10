@@ -6,31 +6,31 @@ import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 const IncomeDetails = () => {
-  const { applicationId, personId } = useParams();
-  const { data: incomeData, isFetching } = useIncomes(applicationId, personId, { useErrorBoundary: true });
+  const { application, person } = useParams();
+  const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
 
   const hasIncome = useMemo(
     () => (incomeData?.currentIncomes?.length ?? 0) > 0 || (incomeData?.previousIncomes?.length ?? 0) > 0,
     [incomeData]
   );
 
-  if (!applicationId || !personId) {
+  if (!application || !person) {
     return null;
   }
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.href(applicationId)} />
+        <NavigationBack to={paths.applications.application.href(application)} />
 
         <PageTitle title={'Income & Employment History'} subtitle={incomeData?.name} />
       </PageHeader>
 
       <PageContent isLoading={isFetching}>
         {hasIncome ? (
-          <IncomesIndex applicationId={applicationId} personId={personId} incomeData={incomeData} />
+          <IncomesIndex applicationId={application} personId={person} incomeData={incomeData} />
         ) : (
-          <IncomesEmpty applicationId={applicationId} personId={personId} />
+          <IncomesEmpty applicationId={application} personId={person} />
         )}
       </PageContent>
     </PageContainer>
