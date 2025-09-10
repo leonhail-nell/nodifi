@@ -39,7 +39,7 @@ final readonly class CreateInteractionMessageRetrieveAndConverseController
 
                 DB::transaction(function () use ($interaction, $request, $streamAwsBedrockConverse, $response) {
                     $message = $interaction->messages()->create([
-                        'role' => Role::User,
+                        'role' => Role::Assistant,
                         'content' => $request->input('content'),
                     ]);
 
