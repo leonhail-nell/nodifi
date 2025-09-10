@@ -45,20 +45,23 @@ describe(CreateInteractionMessageRetrieveAndConverseController::class, function 
 
         Str::createRandomStringsUsingSequence([
             '',
-            'some_message_id',
             'some_text_part_id',
         ]);
 
-        postJson(
+        $res = postJson(
             uri: route('api.v2.insights.interactions.messages.retrieve-and-converse', [
                 'interaction' => $interaction->id,
             ]),
             data: [
                 'content' => 'I want a loan for a motorcycle, please suggest some lenders.',
             ]
-        )
+        );
+
+        $id = Str::betweenFirst($res->streamedContent(), '"messageId":"', '"');
+
+        $res
             ->assertCreated()
-            ->assertStreamedContent(createStreamResponseContent('Based on the retrieved documents, here are some motorcycle loan options.'));
+            ->assertStreamedContent(createStreamResponseContent('Based on the retrieved documents, here are some motorcycle loan options.', $id));
     });
 
     it('saves the request and response to and from the llm', function () {
@@ -72,20 +75,23 @@ describe(CreateInteractionMessageRetrieveAndConverseController::class, function 
 
         Str::createRandomStringsUsingSequence([
             '',
-            'some_message_id',
             'some_text_part_id',
         ]);
 
-        postJson(
+        $res = postJson(
             uri: route('api.v2.insights.interactions.messages.retrieve-and-converse', [
                 'interaction' => $interaction->id,
             ]),
             data: [
                 'content' => 'I want a loan for a motorcycle, please suggest some lenders.',
             ]
-        )
+        );
+
+        $id = Str::betweenFirst($res->streamedContent(), '"messageId":"', '"');
+
+        $res
             ->assertCreated()
-            ->assertStreamedContent(createStreamResponseContent('Based on the retrieved documents, here are some motorcycle loan options.'));
+            ->assertStreamedContent(createStreamResponseContent('Based on the retrieved documents, here are some motorcycle loan options.', $id));
 
         expect($interaction->refresh())
             ->messages->get(0)->request->not->toBeNull()
@@ -182,10 +188,10 @@ function mockBedrockRetrieveAndConverseResponse(string $output): void
     app()->instance('aws.streaming-bedrock-runtime-client', $bedrockRuntimeClient);
 }
 
-function createStreamResponseContent(string $response): string
+function createStreamResponseContent(string $response, string $id): string
 {
     return <<<STREAMED
-data: {"type":"start","messageId":"message_some_message_id"}
+data: {"type":"start","messageId":"{$id}"}
 
 data: {"type":"text-start","id":"id_some_text_part_id"}
 

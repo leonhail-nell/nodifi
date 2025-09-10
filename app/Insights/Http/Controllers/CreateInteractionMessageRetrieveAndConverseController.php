@@ -12,6 +12,7 @@ use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\Role;
 use App\Insights\Http\Requests\CreateInteractionMessageRequest;
 use App\Models\Application\InsightsInteraction;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -36,13 +37,19 @@ final readonly class CreateInteractionMessageRetrieveAndConverseController
             function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {
                 $response = $this->converseWithBedrock->converseStream($interaction, $retrieveResults, $request->input('content'));
 
-                $result = $streamAwsBedrockConverse->__invoke($response->get('stream'));
+                DB::transaction(function () use ($interaction, $request, $streamAwsBedrockConverse, $response) {
+                    $message = $interaction->messages()->create([
+                        'role' => Role::User,
+                        'content' => $request->input('content'),
+                    ]);
 
-                $interaction->messages()->create([
-                    'role' => Role::Assistant,
-                    'content' => implode('', $result->textChunks),
-                    'response' => $result->messageChunks,
-                ]);
+                    $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message->id);
+
+                    $message->update([
+                        'content' => implode('', $result->textChunks),
+                        'response' => $result->messageChunks,
+                    ]);
+                });
             },
             Response::HTTP_CREATED,
             [

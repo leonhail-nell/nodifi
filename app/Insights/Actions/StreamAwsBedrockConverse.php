@@ -16,15 +16,11 @@ use Illuminate\Support\Str;
 
 final readonly class StreamAwsBedrockConverse
 {
-    public function __invoke(iterable $generator): StreamAwsBedrockRetrieveAndGenerateResult
+    public function __invoke(iterable $generator, string $messageId): StreamAwsBedrockRetrieveAndGenerateResult
     {
         $messageChunks = [];
         $textChunks = [];
         $startedText = false;
-
-        $messageId = Str::of('message_')
-            ->append(Str::random(20))
-            ->toString();
 
         $textId = Str::of('id_')
             ->append(Str::random(20))

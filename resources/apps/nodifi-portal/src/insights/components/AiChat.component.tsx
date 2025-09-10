@@ -109,15 +109,19 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   );
 
   useEffect(() => {
-    if (contentRef.current && isFirstRender) {
+    if (
+      (contentRef.current && isFirstRender) ||
+      (contentRef.current && status === 'streaming') ||
+      (contentRef.current && status === 'submitted')
+    ) {
       setTimeout(() => {
         contentRef.current?.scrollTo({
           top: contentRef.current.scrollHeight,
           behavior: 'smooth',
         });
-      }, 500);
+      }, 250);
     }
-  }, [isFirstRender, messages]);
+  }, [isFirstRender, messages, status]);
 
   useEffect(() => {
     if (editPaneRef.current) {
