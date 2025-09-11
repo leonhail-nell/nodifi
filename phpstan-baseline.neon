@@ -661,12 +661,6 @@ parameters:
 			path: app/Actions/Fortify/UpdateUserProfileInformation.php
 
 		-
-			message: '#^Parameter \#1 \$slug of method App\\Actions\\Group\\UpdateGroupLogo\:\:storeLogo\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Group/UpdateGroupLogo.php
-
-		-
 			message: '#^Using nullsafe property access on non\-nullable type App\\Data\\Groups\\GroupSettingsData\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1

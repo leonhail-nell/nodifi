@@ -219,7 +219,7 @@ Add these environment variables to your `.env` file and update values accordingl
 # Generate with tinker: php artisan tinker --execute="print 'base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))"
 APP_TENANT_KEY=
 
-SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.introducer.test,*.customer.test,*.nodifi-inertia.test
+SANCTUM_STATEFUL_DOMAINS=nodifi-portal.test,*.asset-finance-exchange.test,*.introducer.test,*.customer.test,*.nodifi-inertia.test
 
 APP_AUTH_URL=https://nodifi.nodifi-inertia.test
 APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2

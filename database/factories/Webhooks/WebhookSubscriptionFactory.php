@@ -10,7 +10,7 @@ class WebhookSubscriptionFactory extends Factory
     {
         return [
             'url' => $this->faker->url(),
-            'signing_key' => $this->faker->randomAscii(),
+            'signing_key' => $this->faker->word(),
             'active' => true,
         ];
     }

@@ -19,16 +19,11 @@ class UpdateGroupLogo
             $this->deleteGroupImage->__invoke($group, BrandImageType::Crm);
         }
 
-        if ($result = $this->storeLogo($group->slug, $logo)) {
+        if ($result = Storage::putFileAs("groups/{$group->id}/logos", $logo, $logo->getFilename(), ['visibility' => 'public'])) {
             $group->settings->theme->logoPath = $result;
             $group->save();
         }
 
         return $result;
-    }
-
-    protected function storeLogo(string $slug, UploadedFile $logo): string|false
-    {
-        return Storage::putFileAs("groups/{$slug}/logos", $logo, $logo->getFilename(), ['visibility' => 'public']);
     }
 }

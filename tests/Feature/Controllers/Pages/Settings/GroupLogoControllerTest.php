@@ -147,8 +147,7 @@ it('fails to upload file and returns failed notification', function () {
     Storage::fake();
 
     $this->partialMock(UpdateGroupLogo::class, function (MockInterface $mock) {
-        $mock->shouldAllowMockingProtectedMethods();
-        $mock->shouldReceive('storeLogo')->once()->andReturnFalse();
+        $mock->shouldReceive('__invoke')->once()->andReturnFalse();
     });
 
     $file = UploadedFile::fake()->create('group_logo.png', 500);

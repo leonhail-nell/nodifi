@@ -30,13 +30,18 @@ it('returns a default asset image for a group when there is no logo', function (
     expect($group->logoPath())->toBe('/assets/img/no-image.png');
 });
 
-it('sets the default group slug to the group id', function () {
+it('sets the default group slug to a slugified string', function (string $name, string $slug) {
     $group = Group::create([
-        'name' => 'Testing',
+        'name' => $name,
     ]);
 
-    expect($group)->slug->toBe($group->id);
-});
+    expect($group)->slug->toBe($slug);
+})->with([
+    ['Testing', 'testing'],
+    ['Sims Transport Pty Ltd', 'sims-transport'],
+    ['Greenwood Finance ATF Greenwood Family Trust', 'greenwood-finance'],
+    ['Bob Jones. Finance 123.', 'bob-jones-finance-123'],
+]);
 
 it('uses the slug when specified', function () {
     // Slug is not fillable, so this would be an explicit execution
