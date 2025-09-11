@@ -35,10 +35,10 @@ const ReferencesBrokerIndex = () => {
       {
         label: 'Reference',
         icon: Add,
-        onClick: () => navigate(`./create`),
+        onClick: () => navigate(paths.applications.application.individual.references.create.href(application)),
       },
     ];
-  }, [navigate]);
+  }, [navigate, application]);
 
   const { back, next } = useMemo(() => {
     if (isBusiness) {
@@ -53,9 +53,9 @@ const ReferencesBrokerIndex = () => {
 
   const handleEdit = useCallback(
     (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => {
-      navigate(`./${row.id}`);
+      navigate(paths.applications.application.individual.references.reference.href(application, row.id));
     },
-    [navigate]
+    [navigate, application]
   );
 
   const handleDelete = useCallback(

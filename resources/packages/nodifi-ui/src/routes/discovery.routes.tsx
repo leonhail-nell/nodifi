@@ -27,7 +27,9 @@ import {
   RoleTreeIndex,
   RoleTreeLayout,
 } from '../pages';
-import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from './loaders';
+import { BusinessIncomeLoader } from './loaders/BusinessIncomeLoader.loader';
+import { DiscoveryLoader } from './loaders/DiscoveryLoader.loader';
+import { NodeLoader } from './loaders/NodeLoader.loader';
 
 export const discoveryRoutes = (): RouteObject[] => {
   return [

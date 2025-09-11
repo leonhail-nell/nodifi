@@ -150,7 +150,7 @@ export const NavigationSidebar = () => {
   const navigate = useNavigate();
   const { application, structure, node } = useNavigationContext();
   const { pathname } = useLocation();
-  const { isCommercial, isBusiness } = useApplicationType();
+  const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
 
   const nodeNavigation = useMemo(
     () =>
@@ -184,11 +184,13 @@ export const NavigationSidebar = () => {
     return `/v2/applications/${application?.guid}/loan-details`;
   }, [isCommercial, application?.guid]);
 
-  const backPathName = useMemo(
-    () =>
-      `/v2/applications/${application?.guid}/${isCommercial ? 'commercial/discovery' : 'business/entity-structure'}`,
-    [application?.guid, isCommercial]
-  );
+  const backPathName = useMemo(() => {
+    if (isIndividualForBusiness) {
+      return `/v2/applications/${application?.guid}/individual/guarantor`;
+    }
+
+    return `/v2/applications/${application?.guid}/${isCommercial ? 'commercial/discovery' : 'business/entity-structure'}`;
+  }, [application?.guid, isCommercial, isIndividualForBusiness]);
 
   const handleNodeClickBack = useCallback(() => navigate(backPathName), [navigate, backPathName]);
 

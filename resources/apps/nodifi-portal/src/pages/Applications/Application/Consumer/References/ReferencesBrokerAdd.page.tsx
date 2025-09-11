@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsReference } from '@nodifi/types';
@@ -60,8 +61,8 @@ const ReferencesBrokerAdd = () => {
       return reset(ReferenceFormDefaults);
     }
 
-    navigate('../');
-  }, [navigate, referenceType, reset]);
+    navigate(paths.applications.application.individual.references.href(application));
+  }, [navigate, referenceType, reset, application]);
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -79,7 +80,7 @@ const ReferencesBrokerAdd = () => {
                   reset();
                   setReferenceType(undefined);
                 } else {
-                  navigate('../');
+                  navigate(paths.applications.application.individual.references.href(application));
                 }
               },
               onError: () =>
@@ -125,7 +126,7 @@ const ReferencesBrokerAdd = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate(`../`),
+            onClick: () => navigate(paths.applications.application.individual.references.href(application)),
           }}
           quaternaryAction={{
             text: 'Save & New',

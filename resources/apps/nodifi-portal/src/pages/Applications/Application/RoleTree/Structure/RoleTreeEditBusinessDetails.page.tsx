@@ -2,7 +2,7 @@ import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, Typography } from '@mui/material';
-import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   CommercialEntityForm,
   CommercialEntitySchemaType,
@@ -35,7 +35,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const RoleTreeEditBusinessDetails = () => {
   const navigate = useNavigate();
-  const { isCommercial } = useApplicationType();
+  const { isCommercial, isIndividualForBusiness } = useApplicationType();
   const { application, structure, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
@@ -65,29 +65,33 @@ const RoleTreeEditBusinessDetails = () => {
 
   const { to } = useMemo(() => {
     if (isCommercial) {
-      if (node?.entity.kind.id === NodifiEnumKindsPerson.Individual)
-        return {
-          to: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
-            application,
-            structure,
-            nodeId
-          ),
-          label: 'Save',
-        };
-
       return {
         to: paths.applications.application.commercial.discovery.roleTree.structure.node.financialData.href(
           application,
           structure,
           nodeId
         ),
-        label: 'Financial Data',
       };
     }
 
-    // will update once the business application is done
-    return { to: '../../income' };
-  }, [isCommercial, node, application, structure, nodeId]);
+    if (isIndividualForBusiness) {
+      return {
+        to: paths.applications.application.individual.guarantor.roleTree.structure.node.income.href(
+          application,
+          structure,
+          nodeId
+        ),
+      };
+    }
+
+    return {
+      to: paths.applications.application.business.entityStructure.roleTree.structure.node.income.href(
+        application,
+        structure,
+        nodeId
+      ),
+    };
+  }, [isCommercial, application, structure, nodeId, isIndividualForBusiness]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 

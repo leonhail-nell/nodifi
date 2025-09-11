@@ -34,15 +34,13 @@ import {
   RoleTreeEditPersonDetails,
   RoleTreeIndex,
 } from '../pages';
-import {
-  AssetsAndLiabilitiesLoader,
-  BusinessIncomeLoader,
-  GuarantorLoader,
-  IncomeLoader,
-  IndividualApplicationLoader,
-  NodeLoader,
-  PeopleLoader,
-} from './loaders';
+import { AssetsAndLiabilitiesLoader } from './loaders/AssetsAndLiabilitiesLoader.loader';
+import { BusinessIncomeLoader } from './loaders/BusinessIncomeLoader.loader';
+import { GuarantorLoader } from './loaders/GuarantorLoader.loader';
+import { IncomeLoader } from './loaders/IncomeLoader.loader';
+import { IndividualApplicationLoader } from './loaders/IndividualApplicationLoader.loader';
+import { NodeLoader } from './loaders/NodeLoader.loader';
+import { PeopleLoader } from './loaders/PeopleLoader.loader';
 
 export const individualApplicationRoutes = (): RouteObject[] => {
   return [

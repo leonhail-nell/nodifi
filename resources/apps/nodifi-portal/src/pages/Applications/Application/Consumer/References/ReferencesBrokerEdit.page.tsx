@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import { t } from '@nodifi/i18n';
@@ -48,7 +49,7 @@ const ReferencesBrokerEdit = () => {
       {
         onSuccess: () => {
           close();
-          navigate('../');
+          navigate(paths.applications.application.individual.references.href(application));
         },
         onError: () =>
           addNotification({
@@ -72,9 +73,9 @@ const ReferencesBrokerEdit = () => {
                 addNotification({ title: 'Successfully reference updated', severity: 'success' });
 
                 if (resetForm) {
-                  navigate('../create');
+                  navigate(paths.applications.application.individual.references.create.href(application));
                 } else {
-                  navigate('../');
+                  navigate(paths.applications.application.individual.references.href(application));
                 }
               },
               onError: () =>
@@ -133,7 +134,7 @@ const ReferencesBrokerEdit = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate('../'),
+            onClick: () => navigate(paths.applications.application.individual.references.href(application)),
           }}
           tertiaryAction={{
             text: 'Delete',

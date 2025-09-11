@@ -30,6 +30,7 @@ export const AddPersonFormDefaults = {
   selectExisting: false,
   role: '',
   personId: '',
+  purpose: '',
   personalDetails: {
     firstName: '',
     middleName: '',

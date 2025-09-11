@@ -1,5 +1,11 @@
-import { ApplicationErrorBoundary, ErrorBoundary, RoleTreeEditDetailsLoader } from '@nodifi/ui';
-import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from '@nodifi/ui/src/routes/loaders';
+import {
+  ApplicationErrorBoundary,
+  BusinessIncomeLoader,
+  EntityStructureLoader,
+  ErrorBoundary,
+  NodeLoader,
+  RoleTreeEditDetailsLoader,
+} from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
 import { paths } from './paths';

@@ -8,7 +8,7 @@ import {
   SaveScenarioFacility,
   ScenariosIndex,
 } from '../pages';
-import { ScenariosLoader } from './loaders';
+import { ScenariosLoader } from './loaders/ScenariosLoader.loader';
 
 export const scenariosRoutes = (): RouteObject[] => {
   return [

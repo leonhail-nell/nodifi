@@ -1,7 +1,8 @@
 import { RouteObject } from 'react-router-dom';
 import { ErrorBoundary } from '../components';
 import { FeasibilityAddTool, FeasibilityIndex, FeasibilityTool, NoPrimaryEntity } from '../pages';
-import { FeasibilityLoader, FeasibilityToolLoader } from './loaders';
+import { FeasibilityLoader } from './loaders/FeasibilityLoader.loader';
+import { FeasibilityToolLoader } from './loaders/FeasibilityToolLoader.loader';
 
 export const feasibilityRoutes = (): RouteObject[] => {
   return [

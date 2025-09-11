@@ -10,19 +10,24 @@ import {
   PageHeader,
   PageTitle,
 } from '@nodifi/ui';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useMatch, useParams } from 'react-router-dom';
 
 const EntityStructureSelectEntity = () => {
   const { application } = useParams();
+  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={2}>
         <NavigationBack
           label={'Entity Structure'}
-          to={paths.applications.application.business.entityStructure.href(application)}
+          to={
+            isGuarantorRoutes
+              ? paths.applications.application.individual.guarantor.href(application)
+              : paths.applications.application.business.entityStructure.href(application)
+          }
         />
-        <PageTitle title={'Add Entity'} />
+        <PageTitle title={isGuarantorRoutes ? 'Add Guarantor' : 'Add Entity'} />
       </PageHeader>
       <PageContent paddingX={2}>
         <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 4 }} spacing={3}>

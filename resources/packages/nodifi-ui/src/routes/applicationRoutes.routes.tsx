@@ -36,13 +36,11 @@ import { BrokerHubProvider, NavigationProvider } from '../providers';
 import { businessApplicationRoutes } from './businessApplication.routes';
 import { commercialLendingRoutes } from './commercialLending.routes';
 import { individualApplicationRoutes } from './individualApplication.routes';
-import {
-  ApplicationLoader,
-  ApplicationQuoteLoader,
-  EntitiesLoader,
-  IndividualNodeLoader,
-  SubmissionAcknowledgementsLoader,
-} from './loaders';
+import { ApplicationLoader } from './loaders/ApplicationLoader.loader';
+import { ApplicationQuoteLoader } from './loaders/ApplicationQuoteLoader.loader';
+import { EntitiesLoader } from './loaders/EntitiesLoader.loader';
+import { IndividualNodeLoader } from './loaders/IndividualNodeLoader.loader';
+import { SubmissionAcknowledgementsLoader } from './loaders/SubmissionAcknowledgementsLoader.loader';
 
 export const applicationRoutes = (): RouteObject[] => [
   {

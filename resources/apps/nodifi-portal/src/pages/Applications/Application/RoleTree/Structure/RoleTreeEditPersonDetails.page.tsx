@@ -2,7 +2,7 @@ import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, Typography } from '@mui/material';
-import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   DeleteDialog,
   EditPersonDetails,
@@ -40,7 +40,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const RoleTreeEditPersonDetails = () => {
   const navigate = useNavigate();
-  const { isCommercial } = useApplicationType();
+  const { isCommercial, isIndividualForBusiness } = useApplicationType();
   const { addNotification } = useNotifications();
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
@@ -72,25 +72,24 @@ const RoleTreeEditPersonDetails = () => {
     formState: { isValid, isDirty },
   } = methods;
 
-  const { to, label } = useMemo(() => {
+  const { to } = useMemo(() => {
     if (isCommercial) {
-      if (node?.entity.kind.id === NodifiEnumKindsPerson.Individual)
-        return {
-          to: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
-            application,
-            structure,
-            nodeId
-          ),
-          label: 'Save',
-        };
-
       return {
-        to: paths.applications.application.commercial.discovery.roleTree.structure.node.financialData.href(
+        to: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
           application,
           structure,
           nodeId
         ),
-        label: 'Financial Data',
+      };
+    }
+
+    if (isIndividualForBusiness) {
+      return {
+        to: paths.applications.application.individual.guarantor.roleTree.structure.node.income.href(
+          application,
+          structure,
+          nodeId
+        ),
       };
     }
 
@@ -101,7 +100,7 @@ const RoleTreeEditPersonDetails = () => {
         nodeId
       ),
     };
-  }, [isCommercial, node, application, structure, nodeId]);
+  }, [isCommercial, application, structure, nodeId, isIndividualForBusiness]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 
@@ -268,7 +267,7 @@ const RoleTreeEditPersonDetails = () => {
 
       <PageActions
         primaryAction={{
-          text: label ?? 'Next',
+          text: 'Next',
           onClick: () => navigate(to),
         }}
         tertiaryAction={

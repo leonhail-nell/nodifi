@@ -24,7 +24,9 @@ import {
   RoleTreeEditPersonDetails,
   RoleTreeIndex,
 } from '../pages';
-import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from './loaders';
+import { BusinessIncomeLoader } from './loaders/BusinessIncomeLoader.loader';
+import { EntityStructureLoader } from './loaders/EntityStructureLoader.loader';
+import { NodeLoader } from './loaders/NodeLoader.loader';
 
 export const businessApplicationRoutes = (): RouteObject[] => {
   return [
