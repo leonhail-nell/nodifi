@@ -24,4 +24,5 @@ return [
     App\Providers\SMSServiceProvider::class,
     App\Providers\ScrambleServiceProvider::class,
     App\Providers\InsightsServiceProvider::class,
+    App\Providers\BladeDirectivesProvider::class,
 ];
