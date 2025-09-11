@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+NB: all codes and messages provided in these XML samples are for indicative purposes only and may differ to those used in the actual product.
+-->
+<vs:response response-type="report" xmlns:vs="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd vedascore-apply-v2-0-6.xsd">
+	<vs:product-header>
+		<vs:enquiry-id>141202-V1ND5-01FYB</vs:enquiry-id>
+		<vs:datetime-requested>2014-12-02T15:51:03.371+11:00</vs:datetime-requested>
+		<vs:datetime-generated>2014-12-02T15:51:05.519+11:00</vs:datetime-generated>
+		<vs:client-reference>my-ref-101</vs:client-reference>
+		<vs:operator-id>101</vs:operator-id>
+		<vs:operator-name>John Doe</vs:operator-name>
+		<vs:product-name>VedaScore Apply</vs:product-name>
+		<vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+		<vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+		<vs:product-version>2.0</vs:product-version>
+	</vs:product-header>
+	<vs:product-data>
+		<vs:enquiry-report>
+			<vs:primary-match></vs:primary-match>
+			<vs:addresses>
+				<vs:address first-reported-date="2014-12-02" last-reported-date="2014-12-02" type="C">
+					<vs:id-references>
+						<vs:id-reference>2</vs:id-reference>
+					</vs:id-references>
+					<vs:street-number>80</vs:street-number>
+					<vs:street-name>TENNYSON</vs:street-name>
+					<vs:street-type>ST</vs:street-type>
+					<vs:suburb>TE MARUA</vs:suburb>
+					<vs:state>NZ</vs:state>
+					<vs:postcode>5018</vs:postcode>
+					<vs:country-code>NZL</vs:country-code>
+				</vs:address>
+				<vs:address first-reported-date="2014-12-02" last-reported-date="2014-12-02" type="C">
+					<vs:id-references>
+						<vs:id-reference>2</vs:id-reference>
+					</vs:id-references>
+					<vs:street-number>123456</vs:street-number>
+					<vs:street-name>IMAGINARY</vs:street-name>
+					<vs:street-type>RD</vs:street-type>
+					<vs:state>OS</vs:state>
+					<vs:country-code>IND</vs:country-code>
+				</vs:address>
+				<vs:address first-reported-date="2014-12-02" last-reported-date="2014-12-02" type="C">
+					<vs:id-references>
+						<vs:id-reference>2</vs:id-reference>
+					</vs:id-references>
+					<vs:street-number>1</vs:street-number>
+					<vs:street-name>FAKE</vs:street-name>
+					<vs:street-type>ST</vs:street-type>
+					<vs:suburb>FAKE</vs:suburb>
+					<vs:state>OTH</vs:state>
+					<vs:postcode>5018</vs:postcode>
+					<vs:country-code>AFG</vs:country-code>
+				</vs:address>
+			</vs:addresses>
+		</vs:enquiry-report>
+	</vs:product-data>
+</vs:response>
