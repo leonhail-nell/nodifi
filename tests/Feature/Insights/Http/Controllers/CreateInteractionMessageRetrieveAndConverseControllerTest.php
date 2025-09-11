@@ -62,6 +62,11 @@ describe(CreateInteractionMessageRetrieveAndConverseController::class, function 
         $res
             ->assertCreated()
             ->assertStreamedContent(createStreamResponseContent('Based on the retrieved documents, here are some motorcycle loan options.', $id));
+
+        expect($interaction->refresh())
+            ->messages->toHaveCount(2)
+            ->messages->get(0)->content->toBe('I want a loan for a motorcycle, please suggest some lenders.')
+            ->messages->get(1)->content->toBe('Based on the retrieved documents, here are some motorcycle loan options.');
     });
 
     it('saves the request and response to and from the llm', function () {

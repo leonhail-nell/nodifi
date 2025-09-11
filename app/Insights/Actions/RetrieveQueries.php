@@ -116,6 +116,7 @@ final readonly class RetrieveQueries
             ],
             'retrievalConfiguration' => [
                 'vectorSearchConfiguration' => [
+                    'overrideSearchType' => 'HYBRID',
                     'numberOfResults' => 20,
                 ],
             ],

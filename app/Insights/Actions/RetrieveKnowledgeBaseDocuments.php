@@ -37,6 +37,7 @@ final readonly class RetrieveKnowledgeBaseDocuments
             ],
             'retrievalConfiguration' => [
                 'vectorSearchConfiguration' => [
+                    'overrideSearchType' => 'HYBRID',
                     'numberOfResults' => 20,
                 ],
             ],
