@@ -19,16 +19,16 @@
         "title": "Equifax Commercial Apply",
         "description": "In depth credit report optimised for commercial customers.",
         "price": {
-            "value": "14.99",
-            "currency": "$14.99"
+            "value": "11.74",
+            "currency": "$11.74"
         }
     },
     {
         "title": "Company File (Current)",
         "description": "Retrieve detailed company details to understand a company you are working with.",
         "price": {
-            "value": "21.29",
-            "currency": "$21.29"
+            "value": "19.16",
+            "currency": "$19.16"
         }
     },
     {
@@ -43,8 +43,8 @@
         "title": "Company Beneficial Ownership",
         "description": "Identify individuals and people with a > 25% ownership in a company.",
         "price": {
-            "value": "42.00",
-            "currency": "$42.00"
+            "value": "37.61",
+            "currency": "$37.61"
         }
     }
 ]
