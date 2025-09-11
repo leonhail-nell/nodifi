@@ -7,7 +7,9 @@ namespace App\Enablement\DirectIntegrations\Data\Responses;
 use App\Data\Data;
 use App\Models\Application\Application;
 use Illuminate\Support\Str;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class SupportedDirectIntegrationsData extends Data
 {
     public function __construct(

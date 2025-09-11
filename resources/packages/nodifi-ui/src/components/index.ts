@@ -61,6 +61,7 @@ export { CpdDocumentEditorForm } from './Applications/CpdDocumentEditorForm.comp
 export { CreateApplicationForm } from './Applications/CreateApplicationForm.component';
 export { CreditPapersTable } from './Applications/CreditPapersTable.component';
 export { CreditPaperTabs } from './Applications/CreditPaperTabs.component';
+export { DirectIntegrationsDrawer } from './Applications/DirectIntegrationsDrawer/DirectIntegrationsDrawer.component';
 export { DocumentCollectionRequestsDrawer } from './Applications/DocumentCollectionRequestsDrawer/DocumentCollectionRequestsDrawer.component';
 export { EditBidDocumentContent } from './Applications/EditBidDocumentContent.component';
 export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLenderDrawer.component';

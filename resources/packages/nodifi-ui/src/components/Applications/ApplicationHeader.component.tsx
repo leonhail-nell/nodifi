@@ -54,6 +54,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
   const [openChangeApplicationOwner] = useModal(Modal.ChangeApplicationOwnerDialog);
+  const [openDirectIntegrationDrawer] = useModal(Modal.DirectIntegrationsDrawer);
 
   const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
     e.stopPropagation();
@@ -84,14 +85,16 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       isAccessible('canSelectIntegrations') &&
       applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
       !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
-      currentUser?.user.features.newSubmitViaApi
+      isAccessible('newSubmitViaApi') &&
+      !isAccessible('directIntegrations')
     );
   }, [
     applicationData?.applicationFormType,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
-    currentUser?.user.features.newSubmitViaApi,
     isAccessible,
   ]);
+
+  const showDirectIntegrationsButton = useMemo(() => isAccessible('directIntegrations'), [isAccessible]);
 
   const showCoPilotButton = useMemo(() => {
     return (
@@ -146,6 +149,14 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     navigate(`/v2/applications/${applicationData?.guid}/submission-acknowledgements`);
   }, [navigate, applicationData?.guid]);
 
+  const handleDirectSubmit = useCallback(async () => {
+    if (applicationData?.isDirectSubmissionSupported) {
+      // Go to direct submission flow
+    } else {
+      openDirectIntegrationDrawer();
+    }
+  }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported]);
+
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       if (!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
@@ -198,6 +209,14 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const applicationActionsMap = useMemo(
     () => [
+      ...(showDirectIntegrationsButton
+        ? [
+            {
+              label: 'Submit via API',
+              onClick: handleDirectSubmit,
+            },
+          ]
+        : []),
       ...(showSubmitViaApiButton
         ? [
             {
@@ -244,6 +263,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     ],
     [
       showSubmitToLenderButton,
+      showDirectIntegrationsButton,
       handleSubmitToLender,
       handleSubmitViaApi,
       isLenderFlowFetching,
@@ -259,6 +279,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       applicationData?.applicationUserContext?.isEditApplicationDisabled,
       handleEditApplication,
       handleOpenMenu,
+      handleDirectSubmit,
       isSubmitApiStatusError,
       submitApiStatusError?.response?.data?.message,
     ]

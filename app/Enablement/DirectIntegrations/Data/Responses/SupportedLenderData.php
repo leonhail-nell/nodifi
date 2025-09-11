@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
 use App\Models\Application\Lender;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class SupportedLenderData extends Data
 {
     public function __construct(

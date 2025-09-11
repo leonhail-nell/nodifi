@@ -32,6 +32,7 @@ import { ChangeApplicationOwnerDialog } from './ChangeApplicationOwnerDialog.com
 import { ChangeApplicationStatusDialog } from './ChangeApplicationStatusDialog.component';
 import { ChangeApplicationTypeDialog } from './ChangeApplicationTypeDialog.component';
 import { ConfigurePrintApplicationForBusinessApplicant } from './ConfigurePrintApplicationForBusinessApplicantDialog.component';
+import { DirectIntegrationsDrawer } from './DirectIntegrationsDrawer/DirectIntegrationsDrawer.component';
 import { DocumentCollectionRequestsDrawer } from './DocumentCollectionRequestsDrawer/DocumentCollectionRequestsDrawer.component';
 import { GenerateBrokerAcknowledgementDialog } from './GenerateBrokerAcknowledgementDialog.component';
 import { SendBankStatementRequestDrawer } from './SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
@@ -398,6 +399,7 @@ export const ApplicationHeaderMenu = ({
       <ChangeApplicationStatusDialog />
       <ChangeApplicationOwnerDialog application={application} ownerId={applicationData?.ownerId} />
       <SendBankStatementRequestDrawer />
+      <DirectIntegrationsDrawer />
       <DocumentCollectionRequestsDrawer />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />

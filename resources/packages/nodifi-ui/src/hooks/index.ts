@@ -311,6 +311,9 @@ export { useRevokeDocumentCollectionRequests } from './DocumentCollection/useRev
 export { useSequentialDocumentCollectionFileUpload } from './DocumentCollection/useSequentialDocumentCollectionFileUpload';
 export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
 
+// Direct Integrations
+export { useGetSupportedDirectIntegrations } from './DirectIntegrations/useGetSupportedDirectIntegrations';
+
 // Equifax
 export { useCreateApplicationApplyReport } from './Equifax/useCreateApplicationApplyReport';
 export { useCreateApplicationBusinessReport } from './Equifax/useCreateApplicationBusinessReport';
