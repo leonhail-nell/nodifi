@@ -40,6 +40,11 @@ class Lender extends Resource
         'id', 'name',
     ];
 
+    public static function uriKey()
+    {
+        return 'knowledge-lenders';
+    }
+
     /**
      * Get the fields displayed by the resource.
      */

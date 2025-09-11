@@ -41,10 +41,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             $admin = [
                 MenuSection::dashboard(Main::class)->icon('chart-bar'),
 
-                MenuSection::make('Lenders', [
+                MenuSection::make('Knowledge', [
                     MenuItem::resource(Knowledge\Lender::class),
                     MenuItem::resource(Knowledge\LenderContact::class),
-                ])->icon('cash'),
+                ])->icon('bookmark-square'),
 
                 MenuSection::make('Admin', [
                     MenuItem::resource(User::class),
