@@ -151,11 +151,11 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const handleDirectSubmit = useCallback(async () => {
     if (applicationData?.isDirectSubmissionSupported) {
-      // Go to direct submission flow
+      navigate(`/v2/applications/${applicationData?.guid}/direct-integrations/validation`);
     } else {
       openDirectIntegrationDrawer();
     }
-  }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported]);
+  }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported, applicationData?.guid, navigate]);
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {

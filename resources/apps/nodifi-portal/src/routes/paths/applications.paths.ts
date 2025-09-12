@@ -176,6 +176,27 @@ export const applications = {
             `/v2/applications/${application}/submit-via-api/${submission}` as const,
         },
       },
+      directIntegrations: {
+        path: 'direct-integrations',
+        href: (application: string) => `/v2/applications/${application}/direct-integrations` as const,
+
+        validation: {
+          path: 'validation',
+          href: (application: string) => `/v2/applications/${application}/direct-integrations/validation` as const,
+        },
+
+        lenderSpecificData: {
+          path: 'lender-specific-data',
+          href: (application: string) =>
+            `/v2/applications/${application}/direct-integrations/lender-specific-data` as const,
+        },
+
+        lenderSubmission: {
+          path: 'lender-submission',
+          href: (application: string) =>
+            `/v2/applications/${application}/direct-integrations/lender-submission` as const,
+        },
+      },
     },
   },
 };

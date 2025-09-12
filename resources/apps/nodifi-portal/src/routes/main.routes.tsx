@@ -126,7 +126,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               ...toolsRoutes({ queryClient }),
               ...quotesRoutes(),
               ...marketplaceRoutes({ queryClient }),
-              ...applicationsRoutes(),
+              ...applicationsRoutes({ queryClient }),
             ],
           },
           ...nodifiCRMRedirectRoutes(),

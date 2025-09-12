@@ -8,13 +8,15 @@ import {
   SubmissionAcknowledgementsLoader,
 } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { RouteObject } from 'react-router-dom';
 import { businessRoutes } from './business.routes';
 import { commercialRoutes } from './commercial.routes';
+import { directIntegrationsRoutes } from './directIntegrations.routes';
 import { individualRoutes } from './individual.routes';
 import { paths } from './paths';
 
-export const applicationsRoutes = (): RouteObject[] => [
+export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: `v2/applications/:application`,
     children: [
@@ -223,6 +225,7 @@ export const applicationsRoutes = (): RouteObject[] => [
         path: paths.applications.application.smsWidget.path,
         lazy: async () => await import('@/pages/Applications/Application/SmsWidget.page').then(convertModule()),
       },
+      ...directIntegrationsRoutes({ queryClient }),
     ],
   },
 ];

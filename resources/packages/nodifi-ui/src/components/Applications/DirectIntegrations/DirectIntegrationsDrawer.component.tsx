@@ -3,10 +3,9 @@ import CloseIcon from '@mui/icons-material/Close';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { BaseDrawer, Logo, PageLoader } from '../../../components';
+import { BaseDrawer, Logo, PageLoader, StyledTableRow } from '../../../components';
 import { BaseDrawerSizes, LenderLogosFromSlug, Modal } from '../../../constants';
 import { useGetSupportedDirectIntegrations, useModal } from '../../../hooks';
-import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 export const DirectIntegrationsDrawerIcon = ({ check }: { check: boolean }) => {
   return check ? <CheckIcon fontSize="medium" color={'success'} /> : <CloseIcon fontSize="medium" color={'error'} />;
