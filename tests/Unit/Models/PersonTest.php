@@ -573,6 +573,30 @@ it('returns ', function (array $attributes, bool $expected) {
     ],
 ]);
 
+it('determines if a person is an adult', function (string $birthDate, bool $expectedIsAdult) {
+    Date::setTestNow('2023-06-15');
+
+    $person = Person::factory()->make([
+        'date_of_birth' => $birthDate,
+    ]);
+
+    expect($person->isAdult())->toBe($expectedIsAdult);
+})->with([
+    'day before 18th birthday' => ['2005-06-16', false],
+    'day of 18th birthday' => ['2005-06-15', true],
+    'day after 18th birthday' => ['2005-06-14', true],
+    'clearly adult' => ['1990-01-01', true],
+    'clearly minor' => ['2010-01-01', false],
+]);
+
+it('handles null date of birth for adult check', function () {
+    $person = Person::factory()->make([
+        'date_of_birth' => null,
+    ]);
+
+    expect($person->isAdult())->toBeFalse();
+});
+
 it('computes total employment history', function (array $employments, CarbonInterval $expected) {
     Date::setTestNow('2020-01-01');
 

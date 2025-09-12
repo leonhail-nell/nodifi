@@ -569,7 +569,7 @@ it('identifies if the application is not commercial individual', function (
     string $financeForBusinessPurposes,
     bool $expected,
 ) {
-     /** @var \App\Models\Application\Application */
+    /** @var \App\Models\Application\Application */
     $application = Application::factory()->create();
 
     $application->loan()->save(
@@ -1463,6 +1463,43 @@ it('scope the referrals only when a `referred_by_id` set', function () {
         ]);
 
     expect(Application::referrals($user)->get())->toHaveCount(2);
+});
+
+it('returns the primary purchase', function () {
+    $application = Application::factory()->create();
+
+    Date::setTestNow('2020-01-03');
+
+    $firstPurchase = Purchase::factory()->create([
+        'purchase_price' => 10000,
+    ]);
+
+    Date::setTestNow('2020-01-02');
+
+    $secondPurchase = Purchase::factory()->create([
+        'purchase_price' => 20000,
+    ]);
+
+    Date::setTestNow('2020-01-01');
+
+    // This purchase was created first, so it should be the primary purchase.
+    $thirdPurchase = Purchase::factory()->create([
+        'purchase_price' => 30000,
+    ]);
+
+    Date::setTestNow('2020-01-04');
+
+    $application->purchases()->save($firstPurchase);
+    $application->purchases()->save($secondPurchase);
+    $application->purchases()->save($thirdPurchase);
+
+    expect($application->primaryPurchase()->id)->toBe($thirdPurchase->id);
+});
+
+it('returns null when no primary purchase exists', function () {
+    $application = Application::factory()->create();
+
+    expect($application->primaryPurchase())->toBeNull();
 });
 
 dataset('applicationCoPilotProvider', [

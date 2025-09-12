@@ -971,6 +971,11 @@ class Application extends Model
         return ! is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (! is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
     }
 
+    public function primaryPurchase(): ?Purchase
+    {
+        return $this->purchases->first();
+    }
+
     public function applicationType(): ?string
     {
         if (($this->attributes['type'] ?? null) === ApplicationType::commercialLending()->value) {

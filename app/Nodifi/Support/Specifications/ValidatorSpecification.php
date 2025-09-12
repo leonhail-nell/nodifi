@@ -8,6 +8,7 @@ use App\Nodifi\Support\Specifications\Concerns\FailsIfErrorsArePresent;
 use App\Nodifi\Support\Specifications\Concerns\LogicalConjunction;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Validator as ValidationValidator;
 
 abstract class ValidatorSpecification implements Contracts\Specification
 {
@@ -22,12 +23,12 @@ abstract class ValidatorSpecification implements Contracts\Specification
 
     public function run(): array
     {
-        $validator = Validator::make(
+        $validator = $this->withValidator(Validator::make(
             $this->data(),
             $this->rules(),
             $this->messages(),
             $this->attributes(),
-        );
+        ));
 
         return collect($validator->errors()->toArray())
             ->map(fn ($errors, $field) => collect($errors)
@@ -67,5 +68,11 @@ abstract class ValidatorSpecification implements Contracts\Specification
         string $errorMessage,
     ): SpecificationMessage {
         return $message;
+    }
+
+    protected function withValidator(
+        ValidationValidator $validator,
+    ): ValidationValidator {
+        return $validator;
     }
 }

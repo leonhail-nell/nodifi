@@ -23,14 +23,14 @@ final class GroupSpecification extends Specification
         return $this->passes;
     }
 
-    public function or(Contracts\Specification|iterable|callable $validation): Contracts\Specification
+    public function or(Contracts\Specification|iterable|callable|null $validation): Contracts\Specification
     {
         $this->passes = false;
 
         return parent::or($validation);
     }
 
-    public function and(Contracts\Specification|iterable|callable $validation): Contracts\Specification
+    public function and(Contracts\Specification|iterable|callable|null $validation): Contracts\Specification
     {
         $this->passes = true;
 

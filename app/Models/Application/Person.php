@@ -551,6 +551,11 @@ class Person extends Model implements FamResource, Nameable
         return $this->parentParts->contains('kind_id', Kinds\Part::keyContact());
     }
 
+    public function isAdult(): bool
+    {
+        return ($this->date_of_birth->age ?? 0) >= 18;
+    }
+
     public function scopePrimaryApplicant($query)
     {
         $query->whereHas('parentParts', function ($query) {

@@ -199,3 +199,50 @@ it('can conditionally apply specifications', function () {
         ->passes()->toBeTrue()
         ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info);
 });
+
+it('handles null in "and" method', function () {
+    $specification = passingSpecification()
+        ->and(null)
+        ->and(passingSpecification());
+
+    expect($specification->passes())->toBeTrue();
+
+    expect($specification->run())
+        ->toHaveCount(2)
+        ->{0}->severity->toBe(SpecificationMessageSeverity::Info)
+        ->{1}->severity->toBe(SpecificationMessageSeverity::Info);
+});
+
+it('handles null in "or" method', function () {
+    $specification = failingSpecification()
+        ->or(null)
+        ->or(passingSpecification());
+
+    expect($specification->passes())->toBeTrue();
+
+    expect($specification->run())
+        ->toHaveCount(1)
+        ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
+});
+
+it('handles null as single parameter in "and" method', function () {
+    $specification = passingSpecification()
+        ->and(null);
+
+    expect($specification->passes())->toBeTrue();
+
+    expect($specification->run())
+        ->toHaveCount(1)
+        ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
+});
+
+it('handles null as single parameter in "or" method', function () {
+    $specification = passingSpecification()
+        ->or(null);
+
+    expect($specification->passes())->toBeTrue();
+
+    expect($specification->run())
+        ->toHaveCount(1)
+        ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
+});
