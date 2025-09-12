@@ -45,6 +45,10 @@ final class CreateEngagementForApplication implements ShouldQueue
             return;
         }
 
+        if (filled($this->application->engagement_external_reference)) {
+            return;
+        }
+
         $engagement = $this->createAssetFinanceEngagement();
 
         $this->application->update([

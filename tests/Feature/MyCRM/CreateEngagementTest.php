@@ -203,4 +203,26 @@ describe('Create engagement for application', function () {
 
         expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });
+
+    it('does not create an engagement if external reference is not empty', function () {
+        $application = Models\Application::factory()
+            ->withIndividualLead()
+            ->withPrimaryIndividualApplicant()
+            ->create([
+                'engagement_external_reference' => 'test-engagement-id',
+            ]);
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create([
+                'username' => 'test.broker',
+                'mycrm_id' => 'partner-reference',
+            ])
+        )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
+        )->save();
+
+        CreateEngagementForApplication::dispatch($application);
+
+        Saloon::assertNothingSent();
+    });
 });
