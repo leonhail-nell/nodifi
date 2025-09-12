@@ -108,13 +108,9 @@ const AssetsAndLiabilitiesIndex = () => {
     () =>
       isHouseholdRoutes
         ? assetsAndLiabilities?.household
-        : isSuccess && Object.values(assetsAndLiabilities).find((personData) => personData?.id === person),
+        : (isSuccess && Object.values(assetsAndLiabilities).find((personData) => personData?.id === person)) || null,
     [isHouseholdRoutes, isSuccess, assetsAndLiabilities, person]
   );
-
-  if (!data) {
-    throw new Error('No data found');
-  }
 
   if (isFetching && !isSuccess) {
     return <PageLoader isLoading />;
@@ -186,7 +182,7 @@ const AssetsAndLiabilitiesIndex = () => {
           </Tabs>
         </Stack>
         <AssetsAndLiabilitiesTable
-          key={data.id}
+          key={data?.id}
           assetsLiabilities={data}
           onClickRow={handleClickRow}
           onDownload={handleGeneratePdf}
