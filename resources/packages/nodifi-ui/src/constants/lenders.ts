@@ -18,7 +18,7 @@ export const LenderLogos = {
   BOQ: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-boq.png`,
   'BOQ Specialist': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-boqspecialist.svg`,
   'Bendigo Bank': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bendigobank.svg`,
-  'Branded Financial Services': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-lender-logo-branded-financial-services.png`,
+  'Branded Financial Services': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-branded-financial-services.png`,
   CAPITAL: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-capital.png`,
   CBA: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-cba.png`,
   'E-Motor': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-emotor.png`,
