@@ -28,12 +28,12 @@ final class CreateInteractionRequest extends FormRequest
             'systemRole' => [
                 'nullable',
                 'string',
-                'max:1000',
+                'max:65000',
             ],
             'taskPrompt' => [
                 'nullable',
                 'string',
-                'max:5000',
+                'max:65000',
             ],
         ];
     }

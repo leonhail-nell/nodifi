@@ -26,6 +26,7 @@ import { FieldWrapper, PageActions, PageContainer } from '@nodifi/ui';
 import { UIMessage } from 'ai';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { TextMaxLength } from '../constants';
 import { useDefaultPrompts } from '../hooks/useDefaultPrompts';
 
 const InteractionType = {
@@ -245,7 +246,14 @@ const Insights = () => {
                   {...register('systemRole')}
                   multiline
                   disabled={interactionType === InteractionType.UseExisting || !!interactionId}
-                  rows={2}
+                  rows={4}
+                  slotProps={{
+                    input: {
+                      inputProps: {
+                        maxLength: TextMaxLength,
+                      },
+                    },
+                  }}
                   placeholder={
                     'Define a role by adding a system prompt. E.g. You are a seasoned data scientist at a Fortune 500 company.'
                   }
@@ -264,11 +272,11 @@ const Insights = () => {
                   {...register('taskPrompt')}
                   multiline
                   disabled={interactionType === InteractionType.UseExisting || !!interactionId}
-                  rows={36}
+                  rows={38}
                   slotProps={{
                     input: {
                       inputProps: {
-                        maxLength: 5000,
+                        maxLength: TextMaxLength,
                       },
                     },
                   }}
