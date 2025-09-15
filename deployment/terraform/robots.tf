@@ -23,6 +23,8 @@ data "aws_iam_policy_document" "nodifi_data_s3_document_assets" {
     resources = [
       format("arn:aws:s3:::nodifi-%s-assets/*", var.environment),
       format("arn:aws:s3:::nodifi-%s-assets", var.environment),
+      format("arn:aws:s3:::nodifi-%s-files/*", var.environment),
+      format("arn:aws:s3:::nodifi-%s-files", var.environment),
     ]
   }
 }
