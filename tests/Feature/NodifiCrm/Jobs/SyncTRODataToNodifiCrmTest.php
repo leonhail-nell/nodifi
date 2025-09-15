@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\NodifiCrm\Jobs;
+
+use App\Enums\Crm;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use App\User;
+use Date;
+use Illuminate\Support\Facades\Log;
+use Mockery\MockInterface;
+use Tests\Concerns\MocksForrest;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class, MocksForrest::class)
+    ->group('SalesforceNodifiCrm', 'AmortisationCalculator');
+
+describe(SyncTRODataToNodifiCrm::class, function () {
+    it('will not proceed if application has no opportunity', function () {
+        $lender = Lender::firstWhere('slug', 'anz');
+
+        $application = Application::factory()->consumerIndividual()->create([
+            'id' => 25,
+            'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+            'settlement_date' => Date::create('2024-02-28'),
+            'approval_date' => Date::create('2024-04-19'),
+            'owner_user_id' => User::factory()->create([
+                'id' => 1234,
+            ]),
+        ]);
+
+        $application->loan->forceFill([
+            'actual_broker_commission_inc_gst' => 5673.23,
+            'actual_broker_fee' => 1000,
+            'actual_lender_id' => $lender->id,
+            'actual_term_months' => 72,
+            'actual_balloon' => 999.99,
+        ])->save();
+
+        $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
+
+        $this->mockNodifiCrm(function (MockInterface $mock) {
+            $mock->shouldReceive('query')->with("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '25'")->andReturn([
+                'totalSize' => 0,
+                'done' => true,
+                'records' => [],
+            ])->once();
+
+            $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '1234'")->never();
+            $mock->shouldReceive('sobjects')->withSomeOfArgs('TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/25')->never();
+        });
+
+        Log::shouldReceive('info')->never();
+        Log::shouldReceive('warning')->with('This application has no related Opportunity.', ['application' => '25'])->once();
+
+        SyncTRODataToNodifiCrm::dispatch($application);
+    });
+});

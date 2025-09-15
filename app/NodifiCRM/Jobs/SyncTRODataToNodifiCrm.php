@@ -17,14 +17,26 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function __construct(public Application $application) {}
 
-    public function handle(Client $salesforce, TROGenerator $troGenerator): void
+    public function handle(Client $salesforce): void
     {
+        $troGenerator = new TROGenerator($salesforce);
+
         if (! $this->application->group?->usesNodifiCrm()) {
             return;
         }
 
         if (is_null($this->application->loan)) {
             Log::warning('This application has no loan attached, it may be a Draft application and so may be an unexpanded.', [
+                'application' => $this->application->id,
+            ]);
+
+            return;
+        }
+
+        $opportunityId = data_get($salesforce->query(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id');
+
+        if (is_null($opportunityId)) {
+            Log::warning('This application has no related Opportunity.', [
                 'application' => $this->application->id,
             ]);
 
