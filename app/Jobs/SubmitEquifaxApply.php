@@ -58,7 +58,7 @@ class SubmitEquifaxApply implements ShouldQueue
                 $publishInsights->__invoke(
                     toApplication: $this->report->application,
                     from: DataSource::Equifax,
-                    for: collect([InsightType::Address]),
+                    for: collect([InsightType::Address, InsightType::DriversLicence]),
                     with: $this->report,
                 );
             }

@@ -16,8 +16,11 @@ use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Insights\Data\AddressInsight;
+use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Enums\CurrentPrevious;
+use App\Insights\Enums\InsightType;
 use App\Insights\Processors\EquifaxAddressInsightsProcessor;
+use App\Insights\Processors\EquifaxDriversLicenceInsightsProcessor;
 use App\Jobs\SubmitEquifaxApply;
 use App\Models\Application\EquifaxReport;
 use App\Nodifi\Enum\Values\State;
@@ -523,7 +526,7 @@ it('will create address insights after an equifax apply report has been complete
 
     SubmitEquifaxApply::dispatch($report);
 
-    expect($application->refresh()->insights)
+    expect($application->refresh()->insights()->type(InsightType::Address)->get())
         ->toHaveCount(3)
         ->sequence(
             $this->assertAddressInsight(new AddressInsight(
@@ -563,5 +566,75 @@ it('will create address insights after an equifax apply report has been complete
                 firstReportedAt: Date::createFromDate(2018, 8, 23),
                 lastReportedAt: Date::createFromDate(2018, 8, 23)
             ))
+        );
+});
+
+it('will create drivers licence insights after an equifax apply report has been completed', function () {
+    $this->availableInsightProcessors(EquifaxDriversLicenceInsightsProcessor::class);
+
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
+    ]);
+
+    $application = App\Models\Application\Application::factory()
+        ->owned($this->user)
+        ->commercialIndividual()
+        ->withPrimaryIndividualApplicant()
+        ->create();
+
+    $formRequest = new EquifaxApplyFormRequest([
+        'familyName' => 'JOHNSTON',
+        'firstGivenName' => 'SAMUEL',
+        'otherGivenName' => 'JOHN',
+        'currentAddress' => [
+            'streetNumber' => '145',
+            'streetName' => 'ANN',
+            'streetType' => 'ST',
+            'suburb' => 'BRISBANE CITY',
+            'postcode' => '4000',
+            'state' => 'QLD',
+        ],
+        'gender' => Gender::Male->value,
+        'dateOfBirth' => '1966-04-06',
+        'reportMethod' => ReportMethod::PersonalDetails->value,
+        'permissionType' => PermissionType::ConsumerCommercial->value,
+        'scorecardId' => [
+            InterfaceScoreCard::Comprehensive->value,
+            InterfaceScoreCard::OneScore->value,
+        ],
+        'consentAndReport' => [
+            ConsentAndReport::ConsumerCommercial->value,
+        ],
+        'enquiryAmount' => 1_500_000,
+        'accountTypeCode' => CommercialAccountTypeCode::RealEstateMortgage->value,
+    ]);
+
+    $report = $application->equifaxReports()->save(
+        EquifaxReport::factory()
+            ->create([
+                'user_id' => $this->user->id,
+                'group_id' => $this->user->default_group_id,
+                'equifax_id' => null,
+                'report_type' => ReportType::CommercialApply,
+                'description' => null,
+                'request' => null,
+                'response' => null,
+                'form_request' => $formRequest->all(),
+            ])
+    );
+
+    expect($application->insights)->toBeEmpty();
+
+    SubmitEquifaxApply::dispatch($report);
+
+    expect($application->refresh()->insights()->type(InsightType::DriversLicence)->get())
+        ->toHaveCount(1)
+        ->sequence(
+            $this->assertDriversLicenceInsight(new DriversLicenceInsight(
+                number: 'DL8723636',
+                firstReportedAt: Date::createFromDate(2018, 9, 8),
+                lastReportedAt: Date::createFromDate(2024, 7, 18)
+            )),
         );
 });

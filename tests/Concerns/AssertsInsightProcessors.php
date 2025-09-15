@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Concerns;
 
 use App\Insights\Data\AddressInsight;
+use App\Insights\Data\DriversLicenceInsight;
 use App\Models\Application as Models;
 use App\Providers\InsightsServiceProvider;
 
@@ -38,6 +39,23 @@ trait AssertsInsightProcessors
                 ->type->toBe($addressInsight->type)
                 ->firstReportedAt?->format('Y-m-d')->toEqual($addressInsight->firstReportedAt?->format('Y-m-d'))
                 ->lastReportedAt?->format('Y-m-d')->toEqual($addressInsight->lastReportedAt?->format('Y-m-d'));
+        };
+    }
+
+    public function assertDriversLicenceInsight(DriversLicenceInsight $driversLicenceInsight): callable
+    {
+        return function ($expectation) use ($driversLicenceInsight) {
+            $value = $expectation->value instanceof Models\Insight
+                ? $expectation->value->asDriversLicence()
+                : $expectation->value;
+
+            expect($value)
+                ->number->toBe($driversLicenceInsight->number)
+                ->state->toBe($driversLicenceInsight->state)
+                ->cardNumber->toBe($driversLicenceInsight->cardNumber)
+                ->when(filled($value->dateOfExpiry), fn () => expect($value->dateOfExpiry->format('Y-m-d'))->toEqual($driversLicenceInsight->dateOfExpiry?->format('Y-m-d')))
+                ->when(filled($value->firstReportedAt), fn () => expect($value->firstReportedAt->format('Y-m-d'))->toEqual($driversLicenceInsight->firstReportedAt?->format('Y-m-d')))
+                ->when(filled($value->lastReportedAt), fn () => expect($value->lastReportedAt->format('Y-m-d'))->toEqual($driversLicenceInsight->lastReportedAt?->format('Y-m-d')));
         };
     }
 }

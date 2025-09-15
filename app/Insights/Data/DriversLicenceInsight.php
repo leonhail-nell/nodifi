@@ -14,15 +14,15 @@ use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 final class DriversLicenceInsight extends Insight
 {
     public function __construct(
-        public string $number,
+        public ?string $number = null,
         #[WithCast(SpatieEnumCast::class)]
-        public ?State $state,
-        public ?string $cardNumber,
+        public ?State $state = null,
+        public ?string $cardNumber = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $dateOfExpiry,
+        public ?CarbonInterface $dateOfExpiry = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $firstReportedAt,
+        public ?CarbonInterface $firstReportedAt = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $lastReportedAt,
+        public ?CarbonInterface $lastReportedAt = null,
     ) {}
 }

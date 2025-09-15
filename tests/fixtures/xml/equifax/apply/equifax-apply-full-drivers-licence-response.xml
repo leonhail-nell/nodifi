@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+NB: all codes and messages provided in these XML samples are for indicative purposes only and may differ to those used in the actual product.
+-->
+<vs:response response-type="report" xmlns:vs="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd vedascore-apply-v2-0-6.xsd">
+	<vs:product-header>
+		<vs:enquiry-id>141202-V1ND5-01FYB</vs:enquiry-id>
+		<vs:datetime-requested>2014-12-02T15:51:03.371+11:00</vs:datetime-requested>
+		<vs:datetime-generated>2014-12-02T15:51:05.519+11:00</vs:datetime-generated>
+		<vs:client-reference>my-ref-101</vs:client-reference>
+		<vs:operator-id>101</vs:operator-id>
+		<vs:operator-name>John Doe</vs:operator-name>
+		<vs:product-name>VedaScore Apply</vs:product-name>
+		<vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+		<vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+		<vs:product-version>2.0</vs:product-version>
+	</vs:product-header>
+	<vs:product-data>
+		<vs:enquiry-report>
+			<vs:primary-match id-index="1" type="strong">
+				<vs:bureau-reference>204027075</vs:bureau-reference>
+				<vs:individual-name first-reported-date="2000-08-28" last-credit-enquiry-date="2014-06-17" last-reported-date="2014-10-31">
+					<vs:family-name>PETERSON</vs:family-name>
+					<vs:first-given-name>LOUISE</vs:first-given-name>
+					<vs:other-given-name>JULIE</vs:other-given-name>
+				</vs:individual-name>
+				<vs:gender code="F">Female</vs:gender>
+				<vs:date-of-birth first-reported-date="2014-12-02" last-reported-date="2014-12-02">1945-06-03</vs:date-of-birth>
+				<vs:drivers-licence first-reported-date="2010-07-13" last-reported-date="2014-09-25">
+					<vs:state>NZ</vs:state>
+					<vs:number>A20402707</vs:number>
+					<vs:date-of-expiry>2027-10-28</vs:date-of-expiry>
+					<vs:card-number>D0123456789</vs:card-number>
+				</vs:drivers-licence>
+			</vs:primary-match>
+		</vs:enquiry-report>
+	</vs:product-data>
+</vs:response>
