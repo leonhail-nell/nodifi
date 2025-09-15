@@ -69,6 +69,7 @@ export const initializeRum = async (): Promise<boolean> => {
       trackUserInteractions: config.trackUserInteractions,
       trackResources: config.trackResources,
       trackLongTasks: config.trackLongTasks,
+      trackViewsManually: false,
       usePartitionedCrossSiteSessionCookie: true,
       allowedTracingUrls: config.allowedTracingUrls,
       ...(config.proxy
