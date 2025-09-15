@@ -32,7 +32,9 @@ export const MortgageOwnerOccupiedLiabilityDetailsForm = ({
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'}>
-        <Typography variant={'h6'}>{t(NodifiEnumKindsLiability.MortgageOwnerOccupied, { ns: 'kinds' })}</Typography>
+        <Typography variant={'h6'} color={'textSecondary'}>
+          {t(NodifiEnumKindsLiability.MortgageOwnerOccupied, { ns: 'kinds' })}
+        </Typography>
 
         {!hideRemoveButton && (
           <Button variant={'text'} color={'error'} onClick={onRemoveLiability}>
@@ -41,7 +43,7 @@ export const MortgageOwnerOccupiedLiabilityDetailsForm = ({
         )}
       </Stack>
 
-      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <FieldWrapper
           label={'Amount Owing'}
           fieldId={'amountOwing'}

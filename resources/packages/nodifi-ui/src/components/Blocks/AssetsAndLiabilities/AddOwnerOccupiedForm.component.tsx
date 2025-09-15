@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateOwnerOccupiedProperty, useGetUnmappedLiabilities } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import {
   AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
   assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
@@ -29,6 +29,7 @@ export const AddOwnerOccupiedForm = ({
   const navigate = useNavigate();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { mutate: createOwnerOccupiedProperty, isLoading: createOwnerOccupiedPropertyIsLoading } =
     useCreateOwnerOccupiedProperty();
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.OwnerOccupied);
@@ -92,7 +93,7 @@ export const AddOwnerOccupiedForm = ({
                   navigate(backButtonProps.to);
                 }
 
-                addNotification({ title: 'Successfully asset added', severity: 'success' });
+                addNotification({ title: 'Successfully added asset', severity: 'success' });
               },
               onError: () =>
                 addNotification({
@@ -117,10 +118,19 @@ export const AddOwnerOccupiedForm = ({
     ]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <MortgageOwnerOccupiedForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
+        <MortgageOwnerOccupiedForm
+          applicants={applicants}
+          unmappedLiabilities={unmappedLiabilities}
+          isCustomerPortal={isCustomerPortal}
+        />
       </FormProvider>
 
       <PageActions
@@ -135,7 +145,7 @@ export const AddOwnerOccupiedForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

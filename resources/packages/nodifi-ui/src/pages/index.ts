@@ -148,7 +148,6 @@ export { AddAssetsAndLiabilities } from './ConsumerAsset/AssetsAndLiabilities/Ad
 export { AssetsAndLiabilitiesIndex } from './ConsumerAsset/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.page';
 export { AssetsAndLiabilitiesLayout } from './ConsumerAsset/AssetsAndLiabilities/AssetsAndLiabilitiesLayout.page';
 export { EditAssetsAndLiabilities } from './ConsumerAsset/AssetsAndLiabilities/EditAssetsAndLiabilities.page';
-export { HouseholdAssetsAndLiabilitiesIndex } from './ConsumerAsset/AssetsAndLiabilities/HouseholdAssetsAndLiabilitiesIndex.page';
 
 // Consumer Asset > Expenses
 export { ExpensesIndex } from './ConsumerAsset/Expenses/ExpensesIndex.page';

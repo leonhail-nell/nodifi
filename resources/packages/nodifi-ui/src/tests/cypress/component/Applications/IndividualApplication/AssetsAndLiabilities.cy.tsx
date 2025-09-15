@@ -47,7 +47,7 @@ describe('Assets and Liabilities', () => {
     ]);
 
     cy.clickByData('primaryAction');
-    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Successfully added asset').should('exist');
 
     cy.contains('Cash in Bank').should('exist');
     cy.contains('Cash in Bank').click();
@@ -101,7 +101,7 @@ describe('Assets and Liabilities', () => {
     ]);
 
     cy.clickByData('primaryAction');
-    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Successfully added asset').should('exist');
 
     cy.getByData('asset-liabilities-table').within(() => {
       cy.contains('td', 'Vehicles').should('exist');
@@ -157,7 +157,7 @@ describe('Assets and Liabilities', () => {
 
     cy.clickByData('primaryAction');
 
-    cy.contains('Successfully liability added').should('exist');
+    cy.contains('Successfully added liability').should('exist');
 
     cy.getByData('asset-liabilities-table').within(() => {
       cy.contains('td', 'Other Liabilities').should('exist');
@@ -338,7 +338,7 @@ describe('Assets and Liabilities', () => {
     ]);
 
     cy.clickByData('primaryAction');
-    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Successfully added asset').should('exist');
 
     cy.getByData('asset-liabilities-table').within(() => {
       cy.contains('td', 'Property').should('exist');
@@ -389,9 +389,9 @@ describe('Assets and Liabilities', () => {
     ]);
 
     cy.clickByData('quaternaryAction');
-    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Successfully added asset').should('exist');
 
-    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Successfully added asset').should('exist');
     cy.contains('Add Asset or Liability').should('exist');
   });
 
@@ -439,7 +439,7 @@ describe('Assets and Liabilities', () => {
     ]);
 
     cy.clickByData('quaternaryAction');
-    cy.contains('Successfully asset updated').should('exist');
+    cy.contains('Successfully updated asset').should('exist');
 
     cy.contains('Add Asset or Liability').should('exist');
   });

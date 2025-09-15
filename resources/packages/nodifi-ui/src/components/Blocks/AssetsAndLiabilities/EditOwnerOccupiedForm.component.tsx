@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset } from '@nodifi/types';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -11,7 +11,7 @@ import {
   useOwnerOccupiedProperty,
   useUpdateOwnerOccupiedProperty,
 } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import {
   AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
   assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
@@ -31,6 +31,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { useErrorBoundary: true });
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.OwnerOccupied);
   const { mutate: updateOwnerOccupiedProperty, isLoading: updateOwnerOccupiedPropertyIsLoading } =
@@ -91,7 +92,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
             },
             {
               onSuccess: () => {
-                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+                addNotification({ title: 'Successfully updated asset', severity: 'success' });
 
                 if (resetForm) {
                   navigate('../../../create');
@@ -113,10 +114,19 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
     [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateOwnerOccupiedProperty]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <MortgageOwnerOccupiedForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
+        <MortgageOwnerOccupiedForm
+          applicants={applicants}
+          unmappedLiabilities={unmappedLiabilities}
+          isCustomerPortal={isCustomerPortal}
+        />
       </FormProvider>
 
       <DeleteDialog
@@ -149,7 +159,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
           },
           onClick: () => setOpen(true),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

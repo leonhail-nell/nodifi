@@ -23,8 +23,7 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
   return (
     <Stack spacing={1}>
       <Typography variant={'h3'}>Asset Details</Typography>
-
-      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <FieldWrapper
           label={'Asset Value'}
           fieldId={'assetValue'}
@@ -34,15 +33,13 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
         />
 
         {itemExists([NodifiEnumKindsAsset.OtherVehicle], kind) && (
-          <LayoutGridItem breakPoints={{ xs: 12, sm: 9 }}>
+          <LayoutGridItem breakPoints={{ xs: 12, md: 9 }}>
             <FieldWrapper
               label={'Description'}
               fieldId={'description'}
               error={!!errors.description}
               errorMessage={errors.description?.message}
-              renderField={(error, id) => (
-                <TextField id={id} error={error} {...register('description', { shouldUnregister: true })} />
-              )}
+              renderField={(error, id) => <TextField id={id} error={error} {...register('description')} />}
             />
           </LayoutGridItem>
         )}

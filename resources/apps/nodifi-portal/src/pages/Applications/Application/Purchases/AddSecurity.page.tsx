@@ -96,7 +96,7 @@ const AddSecurity = () => {
             {
               onSuccess: () => {
                 addNotification({
-                  title: 'Successfully asset added',
+                  title: 'Successfully added asset',
                   severity: 'success',
                 });
 

@@ -30,16 +30,18 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
   const financialInstitution = watch(`liabilities.${index}.financialInstitution`);
 
   return (
-    <>
+    <Stack spacing={1}>
       <Stack direction={'row'} justifyContent={'space-between'}>
-        <Typography variant={'h6'}>{t(`kinds:${liability}`)}</Typography>
+        <Typography variant={'h6'} color={'textSecondary'}>
+          {t(`kinds:${liability}`)}
+        </Typography>
 
         <Button variant={'text'} color={'error'} onClick={onRemoveLiability}>
           Remove
         </Button>
       </Stack>
 
-      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 3 }}>
         <FieldWrapper
           label={'Amount Owing'}
           fieldId={'amountOwing'}
@@ -172,6 +174,6 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
           )}
         />
       </LayoutGrid>
-    </>
+    </Stack>
   );
 };

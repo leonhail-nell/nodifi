@@ -1,22 +1,24 @@
 import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import { KeyValue, Motion, StyledTableRow, TableRowCollapse } from '@nodifi/ui';
+import {
+  assetKinds,
+  AssetsAndLiabilitiesTableSections,
+  monthlyExpenseKinds,
+  owingKinds,
+} from '@nodifi/ui/src/constants';
+import { itemExists } from '@nodifi/ui/src/utils';
 import { useCallback, useMemo, useState } from 'react';
-import { assetKinds, AssetsAndLiabilitiesTableSections, monthlyExpenseKinds, owingKinds } from '../../../constants';
-import { itemExists } from '../../../utils';
-import { KeyValue } from '../../common/KeyValue.component';
-import { Motion } from '../../common/Motion';
-import { StyledTableRow } from '../../Tables/StyledTableRow.component';
-import { TableRowCollapse } from '../../Tables/TableRowCollapse.component';
 
-type CustomerAssetsAndLiabilitiesTableProps = {
+type AssetsAndLiabilitiesTableProps = {
   assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;
   onClickRow?: (id: string, kindId: string) => void;
 };
 
-export const CustomerAssetsAndLiabilitiesTable = ({
+export const AssetsAndLiabilitiesTable = ({
   assetsLiabilities,
   onClickRow = () => {},
-}: CustomerAssetsAndLiabilitiesTableProps) => {
+}: AssetsAndLiabilitiesTableProps) => {
   const sections = useMemo(
     () =>
       [
@@ -75,9 +77,8 @@ export const CustomerAssetsAndLiabilitiesTable = ({
                   tableCellProps={{ colSpan: 3, padding: 'none' }}
                 >
                   {section.data?.rows.map((row) => (
-                    <TableContainer>
+                    <TableContainer key={row.id}>
                       <Table
-                        key={row.id}
                         sx={{
                           tableLayout: 'fixed',
                         }}

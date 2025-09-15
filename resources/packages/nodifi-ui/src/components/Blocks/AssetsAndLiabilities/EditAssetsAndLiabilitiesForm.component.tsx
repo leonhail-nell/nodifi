@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -10,7 +10,7 @@ import {
   useGetUnmappedLiabilities,
   useUpdateAssetWithLiability,
 } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
   assetsAndLiabilitiesAssetAndLiabilityFormSchema,
@@ -35,6 +35,7 @@ export const EditAssetsAndLiabilitiesForm = ({
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, kind);
   const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAssetWithLiability();
@@ -44,18 +45,19 @@ export const EditAssetsAndLiabilitiesForm = ({
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
-    defaultValues: {
-      assignedTo: [],
-      kind,
-      value: '',
-      description: '',
-      year: null,
-      make: '',
-      model: '',
-      liability: null,
-    },
+    defaultValues: isSuccess
+      ? data
+      : {
+          assignedTo: [],
+          kind,
+          value: '',
+          description: '',
+          year: null,
+          make: '',
+          model: '',
+          liability: null,
+        },
     mode: 'onBlur',
-    ...(isSuccess && { values: data }),
   });
   const { handleSubmit, watch, setValue } = methods;
 
@@ -126,7 +128,7 @@ export const EditAssetsAndLiabilitiesForm = ({
             { application, asset, data },
             {
               onSuccess: () => {
-                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+                addNotification({ title: 'Successfully updated asset', severity: 'success' });
 
                 if (resetForm) {
                   navigate('../../../create');
@@ -148,6 +150,11 @@ export const EditAssetsAndLiabilitiesForm = ({
     [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
@@ -155,6 +162,7 @@ export const EditAssetsAndLiabilitiesForm = ({
           kind={kind}
           applicants={applicants}
           liability={liability?.kind}
+          isCustomerPortal={isCustomerPortal}
           unmappedLiabilities={unmappedLiabilities}
           onClickAddLiability={handleAddLiability}
           onClickMergeLiability={handleMergeLiability}
@@ -192,7 +200,7 @@ export const EditAssetsAndLiabilitiesForm = ({
           },
           onClick: () => setOpen(true),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

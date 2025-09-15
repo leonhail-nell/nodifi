@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace App\Enums;
 
 use App\Models\Application as Models;
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
 use InvalidArgumentException;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum Platform: string
 {
     use Options;

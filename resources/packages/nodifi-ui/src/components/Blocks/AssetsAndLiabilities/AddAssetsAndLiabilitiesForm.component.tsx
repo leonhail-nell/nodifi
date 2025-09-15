@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateAssetWithLiability, useGetUnmappedLiabilities } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
   assetsAndLiabilitiesAssetAndLiabilityFormSchema,
@@ -30,6 +30,7 @@ export const AddAssetsAndLiabilitiesForm = ({
   const navigate = useNavigate();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { mutate: createAssetWithLiability, isLoading: createAssetWithLiabilityIsLoading } =
     useCreateAssetWithLiability();
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, kind);
@@ -87,7 +88,7 @@ export const AddAssetsAndLiabilitiesForm = ({
                   navigate(backButtonProps.to);
                 }
 
-                addNotification({ title: 'Successfully asset added', severity: 'success' });
+                addNotification({ title: 'Successfully added asset', severity: 'success' });
               },
               onError: () =>
                 addNotification({
@@ -155,6 +156,11 @@ export const AddAssetsAndLiabilitiesForm = ({
     [setValue]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
@@ -163,6 +169,7 @@ export const AddAssetsAndLiabilitiesForm = ({
           applicants={applicants}
           liability={liabilityWatcher?.kind}
           unmappedLiabilities={unmappedLiabilities}
+          isCustomerPortal={isCustomerPortal}
           onClickAddLiability={handleAddLiability}
           onClickMergeLiability={handleMergeLiability}
           onClickRemoveLiability={handleRemoveLiability}
@@ -181,7 +188,7 @@ export const AddAssetsAndLiabilitiesForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

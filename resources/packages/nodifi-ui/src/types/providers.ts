@@ -2,6 +2,7 @@ import { Theme } from '@emotion/react';
 import { type SxProps } from '@mui/material';
 import { type ButtonProps } from '@mui/material/Button';
 import SvgIcon from '@mui/material/SvgIcon';
+import { TypeOfEnumsPlatform } from '@nodifi/types';
 import { ReactNode } from 'react';
 import { Modal } from '../constants';
 
@@ -41,3 +42,16 @@ export type ModalActions = {
   sx?: SxProps<Theme>;
   buttonProps?: ButtonProps;
 };
+
+export interface PlatformProviderContext {
+  platform: TypeOfEnumsPlatform;
+  isNodifi: boolean;
+  isIntroducerPortal: boolean;
+  isCustomerPortal: boolean;
+  isAfx: boolean;
+}
+
+export interface PlatformProviderProps {
+  children: ReactNode;
+  platform: TypeOfEnumsPlatform;
+}

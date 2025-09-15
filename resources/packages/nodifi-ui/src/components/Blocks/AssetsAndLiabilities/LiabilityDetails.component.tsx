@@ -13,9 +13,10 @@ import { AssetAndLiabilityFormProps } from './AssetAndLiabilityForm.component';
 type LiabilityDetailsProps = {
   liability: NonNullable<AssetAndLiabilityFormProps['liability']>;
   onRemoveLiability: () => void;
+  showRemove?: boolean;
 };
 
-export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDetailsProps) => {
+export const LiabilityDetails = ({ liability, onRemoveLiability, showRemove = true }: LiabilityDetailsProps) => {
   const {
     control,
     formState: { errors },
@@ -30,9 +31,11 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
       <Stack direction={'row'} justifyContent={'space-between'}>
         <Typography variant={'h6'}>{t(`kinds:${liability}`)}</Typography>
 
-        <Button variant={'text'} color={'error'} onClick={onRemoveLiability}>
-          Remove
-        </Button>
+        {showRemove && (
+          <Button variant={'text'} color={'error'} onClick={onRemoveLiability}>
+            Remove
+          </Button>
+        )}
       </Stack>
 
       <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>

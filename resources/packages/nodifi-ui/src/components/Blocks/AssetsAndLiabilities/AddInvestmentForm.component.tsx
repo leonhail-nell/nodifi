@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateInvestmentProperty, useGetUnmappedLiabilities } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import {
   AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
   assetsAndLiabilitiesPropertyInvestmentFormSchema,
@@ -29,6 +29,7 @@ export const AddInvestmentForm = ({
   const navigate = useNavigate();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { mutate: createInvestmentProperty, isLoading: createInvestmentPropertyIsLoading } =
     useCreateInvestmentProperty();
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.InvestmentProperty);
@@ -90,7 +91,7 @@ export const AddInvestmentForm = ({
                   navigate(backButtonProps.to);
                 }
 
-                addNotification({ title: 'Successfully asset added', severity: 'success' });
+                addNotification({ title: 'Successfully added asset', severity: 'success' });
               },
               onError: () =>
                 addNotification({
@@ -115,10 +116,19 @@ export const AddInvestmentForm = ({
     ]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <PropertyInvestmentForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
+        <PropertyInvestmentForm
+          applicants={applicants}
+          unmappedLiabilities={unmappedLiabilities}
+          isCustomerPortal={isCustomerPortal}
+        />
       </FormProvider>
 
       <PageActions
@@ -133,7 +143,7 @@ export const AddInvestmentForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

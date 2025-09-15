@@ -104,7 +104,7 @@ const EditSecurity = () => {
             { application, security, data },
             {
               onSuccess: () => {
-                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+                addNotification({ title: 'Successfully updated asset', severity: 'success' });
 
                 if (resetForm) {
                   navigate('../create');

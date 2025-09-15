@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateLiability } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '../../../schemas';
 import { AddAssetsAndLiabilitiesComponentMapperFormProps } from '../../../types';
 import { PageActions } from '../../common/Page/PageActions.component';
@@ -23,6 +23,7 @@ export const AddLiabilityForm = ({
   const navigate = useNavigate();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { mutate: addLiability, isLoading: addLiabilityIsLoading } = useCreateLiability();
   const { addNotification } = useNotifications();
 
@@ -66,7 +67,7 @@ export const AddLiabilityForm = ({
                   navigate(backButtonProps.to);
                 }
 
-                addNotification({ title: 'Successfully liability added', severity: 'success' });
+                addNotification({ title: 'Successfully added liability', severity: 'success' });
               },
               onError: () => addNotification({ title: 'Failed to create liability', severity: 'error' }),
             }
@@ -75,6 +76,11 @@ export const AddLiabilityForm = ({
       )();
     },
     [addLiability, addNotification, application, backButtonProps.to, handleSubmit, navigate, reset, onSuccess]
+  );
+
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
   );
 
   return (
@@ -95,7 +101,7 @@ export const AddLiabilityForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

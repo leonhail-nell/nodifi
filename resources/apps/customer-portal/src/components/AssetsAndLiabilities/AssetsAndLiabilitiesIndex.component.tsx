@@ -1,8 +1,9 @@
 import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
-import { CustomerAssetsAndLiabilitiesTable, KeyValue, LayoutGrid } from '@nodifi/ui';
+import { KeyValue, LayoutGrid } from '@nodifi/ui';
 import { Link, useNavigate } from 'react-router-dom';
+import { AssetsAndLiabilitiesTable } from './AssetsAndLiabilitiesTable.component';
 
 type AssetsAndLiabilitiesIndexProps = {
   applicationId: string;
@@ -41,6 +42,7 @@ export const AssetsAndLiabilitiesIndex = ({ applicationId, assetsAndLiabilities 
           />
           <KeyValue
             keyText={'Expense /mth'}
+            keyProps={{ noWrap: true }}
             valueText={
               assetsAndLiabilities?.household?.totals.monthlyExpense?.currency ??
               assetsAndLiabilities?.primary?.totals.monthlyExpense?.currency
@@ -60,7 +62,7 @@ export const AssetsAndLiabilitiesIndex = ({ applicationId, assetsAndLiabilities 
         </Stack>
       </LayoutGrid>
 
-      <CustomerAssetsAndLiabilitiesTable
+      <AssetsAndLiabilitiesTable
         assetsLiabilities={assetsAndLiabilities?.household ?? assetsAndLiabilities?.primary}
         onClickRow={handleOnClickRow}
       />

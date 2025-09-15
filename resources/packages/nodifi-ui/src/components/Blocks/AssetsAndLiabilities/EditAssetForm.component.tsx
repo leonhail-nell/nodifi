@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useAsset, useDeleteAsset, useUpdateAsset } from '../../../hooks';
-import { useNotifications } from '../../../providers/NotificationsProvider';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '../../../schemas';
 import { DeleteDialog } from '../../common/DeleteDialog.component';
 import { PageActions } from '../../common/Page/PageActions.component';
@@ -22,11 +22,12 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { data, isSuccess } = useAsset(application, asset, { useErrorBoundary: true });
-  const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAsset();
+  const { mutate: updateAsset, isPending: updateAssetIsPending } = useUpdateAsset();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
+  const { mutate: deleteAsset, isPending: deleteAssetIsPending } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
@@ -65,7 +66,7 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
             { application, asset, data },
             {
               onSuccess: () => {
-                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+                addNotification({ title: 'Successfully updated asset', severity: 'success' });
 
                 if (resetForm) {
                   navigate('../../../create');
@@ -87,6 +88,11 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
     [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
@@ -98,7 +104,7 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
         title={'Delete Asset?'}
         description="Are you sure you want to delete this asset from the application?"
         onDelete={handleDelete}
-        isLoading={deleteAssetIsLoading}
+        isLoading={deleteAssetIsPending}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -108,7 +114,7 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
           text: 'Save',
           onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
-            loading: updateAssetIsLoading,
+            loading: updateAssetIsPending,
           },
         }}
         secondaryAction={{
@@ -123,11 +129,11 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
           },
           onClick: () => setOpen(true),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),
-            buttonProps: { loading: updateAssetIsLoading },
+            buttonProps: { loading: updateAssetIsPending },
           },
         })}
       />

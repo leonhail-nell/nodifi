@@ -1,45 +1,87 @@
 import { paths } from '@/routes/paths';
-import { Stack, Typography } from '@mui/material';
-import { NavigationBack, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
+import {
+  AccordionSelectorItem,
+  AddAssetsAndLiabilitiesComponentMapperForm,
+  AssetsAndLiabilitiesTypeSelector,
+  AssetsAndLiabilitiesTypeSelectorValue,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useApplicants,
+} from '@nodifi/ui';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const CreateAssetsAndLiabilities = () => {
-  const navigate = useNavigate();
   const { application } = useParams();
+  const [label, setLabel] = useState<string | null>(null);
+  const [currentValue, setCurrentValue] = useState<AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>>();
+  const navigate = useNavigate();
+  const { data: applicants } = useApplicants(application);
+  const noChildren = useMemo(() => !currentValue?.children?.find((child) => child?.children), [currentValue?.children]);
+  const defaultApplicant = useMemo(() => (applicants?.length === 1 ? [applicants[0].id] : []), [applicants]);
+
+  const handleTypeSelected = useCallback(
+    (item: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>) => {
+      if (!item.value) return;
+
+      if (!currentValue) {
+        setLabel(item.label);
+      }
+
+      setCurrentValue(item);
+    },
+    [currentValue]
+  );
+
+  const handleOnSuccess = useCallback(() => {
+    if (!application) {
+      console.error('No application ID found');
+      return;
+    }
+
+    navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(application));
+  }, [navigate, application]);
 
   if (!application) {
     return null;
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
-      <PageHeader marginBottom={4}>
+    <PageContainer size={currentValue && !currentValue.children ? 'lg' : 'sm'} disableGutters={false}>
+      <PageHeader mt={8}>
         <NavigationBack
           to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
           label={'Assets & Liabilities'}
         />
 
-        <PageTitle title={'Add Asset or Liability'} />
+        <PageTitle
+          title={label ? `Add ${label}` : 'Add Asset or Liability'}
+          subtitle={
+            currentValue && !currentValue.children ? currentValue.value?.subtitle || currentValue.label : undefined
+          }
+        />
       </PageHeader>
 
       <PageContent>
-        <Stack spacing={2} marginTop={1}>
-          <Typography variant={'h3'}>Assets and Liabilities</Typography>
-          <Typography color={'textSecondary'}>Please provide your assets and liabilities information.</Typography>
-        </Stack>
+        {currentValue && !currentValue.children ? (
+          <AddAssetsAndLiabilitiesComponentMapperForm
+            option={currentValue.value}
+            applicants={applicants || []}
+            assignedTo={defaultApplicant}
+            assignedToKind={NodifiEnumKindsPerson.Person}
+            backButtonProps={{
+              to: paths.applications.application.individual.assetsAndLiabilities.household.href(application),
+            }}
+            onSuccess={handleOnSuccess}
+          />
+        ) : (
+          <AssetsAndLiabilitiesTypeSelector onSelected={handleTypeSelected} noChildren={noChildren} />
+        )}
       </PageContent>
-
-      <PageActions
-        primaryAction={{
-          text: 'Save',
-          onClick: () => console.log('Create Assets or Liabilities clicked'),
-        }}
-        secondaryAction={{
-          text: 'Cancel',
-          onClick: () =>
-            navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(application)),
-        }}
-      />
     </PageContainer>
   );
 };

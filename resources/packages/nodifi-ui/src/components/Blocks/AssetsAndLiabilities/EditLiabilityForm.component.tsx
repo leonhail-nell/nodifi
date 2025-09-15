@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useDeleteLiability, useLiability, useUpdateLiability } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '../../../schemas';
 import { DeleteDialog } from '../../common/DeleteDialog.component';
 import { PageActions } from '../../common/Page/PageActions.component';
@@ -22,6 +22,7 @@ type EditLiabilityFormProps = {
 export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLiabilityFormProps) => {
   const { application, asset: liability } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { data, isSuccess } = useLiability(application, liability, { useErrorBoundary: true });
   const { mutate: updateLiability, isLoading: updateLiabilityIsLoading } = useUpdateLiability();
   const { mutate: deleteLiability, isLoading: deleteLiabilityIsLoading } = useDeleteLiability();
@@ -70,7 +71,7 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
             { application, liability: liability, data },
             {
               onSuccess: () => {
-                addNotification({ title: 'Successfully liability updated', severity: 'success' });
+                addNotification({ title: 'Successfully updated liability', severity: 'success' });
 
                 if (resetForm) {
                   navigate('../../../create');
@@ -85,6 +86,11 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
       )();
     },
     [addNotification, application, backButtonProps.to, handleSubmit, liability, navigate, updateLiability]
+  );
+
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
   );
 
   return (
@@ -123,7 +129,7 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
           },
           onClick: () => setOpen(true),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),

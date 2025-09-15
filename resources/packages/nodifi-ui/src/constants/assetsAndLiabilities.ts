@@ -168,8 +168,9 @@ export const subtitleMap = (kind?: string) => {
       return t(NodifiEnumKindsAsset.HomeContents, { ns: 'kinds' });
     case NodifiEnumKindsAsset.PropertyOwnerOccupied:
     case NodifiEnumKindsLiability.MortgageOwnerOccupied:
-      return ['Property', t(NodifiEnumKindsAsset.PropertyOwnerOccupied, { ns: 'kinds' })].join(' - ');
+      return t(NodifiEnumKindsAsset.PropertyOwnerOccupied, { ns: 'kinds' });
     case NodifiEnumKindsAsset.PropertyInvestment:
+    case NodifiEnumKindsAsset.InvestmentProperty:
     case NodifiEnumKindsLiability.MortgageInvestment:
       return [t(NodifiEnumKindsAsset.PropertyInvestment, { ns: 'kinds' }), 'Investment Property'].join(' - ');
     case NodifiEnumKindsAsset.Stock:

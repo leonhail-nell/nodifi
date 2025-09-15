@@ -1,45 +1,63 @@
 import { paths } from '@/routes/paths';
-import { Stack, Typography } from '@mui/material';
-import { NavigationBack, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsAsset } from '@nodifi/types';
+import {
+  EditAssetsAndLiabilitiesComponentMapperForm,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+  subtitleMap,
+  useApplicants,
+} from '@nodifi/ui';
+import { useIsFetching } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { useParams } from 'react-router-dom';
 
 const EditAssetsAndLiabilities = () => {
-  const navigate = useNavigate();
-  const { application: applicationId } = useParams();
+  const { application, asset: assetOrLiability, kind } = useParams();
+  const { data: applicants, isFetching: isApplicantsFetching } = useApplicants(application);
 
-  if (!applicationId) {
+  const isAsset = useMemo(
+    () => Object.values(NodifiEnumKindsAsset).includes(kind as TypeOfNodifiEnumKindsAsset),
+    [kind]
+  );
+
+  const isAssetWithLiabilityFetching = Boolean(
+    useIsFetching({
+      queryKey: ['applications', application, 'forms', 'assets-liabilities'],
+    })
+  );
+
+  if (!application || !kind || !assetOrLiability) {
+    console.error('Missing application, kind, or asset or liability id');
     return null;
   }
-
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
-      <PageHeader marginBottom={4}>
+    <PageContainer size={'lg'} disableGutters={false}>
+      <PageHeader mt={8}>
         <NavigationBack
-          to={paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)}
+          to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
           label={'Assets & Liabilities'}
         />
 
-        <PageTitle title={'Edit Asset or Liability'} />
+        <PageTitle title={isAsset ? 'Edit Asset' : 'Edit Liability'} subtitle={subtitleMap(kind)} />
       </PageHeader>
 
       <PageContent>
-        <Stack spacing={2} marginTop={1}>
-          <Typography variant={'h3'}>Assets and Liabilities</Typography>
-          <Typography color={'textSecondary'}>Please update your assets and liabilities information.</Typography>
-        </Stack>
+        {isAssetWithLiabilityFetching || isApplicantsFetching ? (
+          <PageLoader isLoading />
+        ) : (
+          <EditAssetsAndLiabilitiesComponentMapperForm
+            kind={kind}
+            applicants={applicants || []}
+            backButtonProps={{
+              to: paths.applications.application.individual.assetsAndLiabilities.household.href(application),
+            }}
+          />
+        )}
       </PageContent>
-
-      <PageActions
-        primaryAction={{
-          text: 'Save',
-          onClick: () => console.log('Update Assets or Liabilities clicked'),
-        }}
-        secondaryAction={{
-          text: 'Cancel',
-          onClick: () =>
-            navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)),
-        }}
-      />
     </PageContainer>
   );
 };

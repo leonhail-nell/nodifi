@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset } from '@nodifi/types';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -11,7 +11,7 @@ import {
   useInvestmentProperty,
   useUpdateInvestmentProperty,
 } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import {
   AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
   assetsAndLiabilitiesPropertyInvestmentFormSchema,
@@ -31,34 +31,36 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
+  const { isCustomerPortal } = usePlatformContext();
   const { data, isSuccess } = useInvestmentProperty(application, asset, { useErrorBoundary: true });
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.InvestmentProperty);
-  const { mutate: updateInvestmentProperty, isLoading: updateInvestmentPropertyIsLoading } =
+  const { mutate: updateInvestmentProperty, isPending: updateInvestmentPropertyIsPending } =
     useUpdateInvestmentProperty();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
+  const { mutate: deleteAsset, isPending: deleteAssetIsPending } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesPropertyInvestmentFormSchema),
-    defaultValues: {
-      assignedTo: [],
-      value: '',
-      address: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      liabilities: [],
-      income: null,
-    },
+    defaultValues: isSuccess
+      ? data
+      : {
+          assignedTo: [],
+          value: '',
+          address: {
+            placeId: undefined,
+            streetNumber: '',
+            streetName: '',
+            streetType: '',
+            suburb: '',
+            state: '',
+            postcode: '',
+            fullAddress: undefined,
+          },
+          liabilities: [],
+          income: null,
+        },
     mode: 'onBlur',
-    ...(isSuccess && { values: data }),
   });
   const { handleSubmit } = methods;
 
@@ -92,7 +94,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
             },
             {
               onSuccess: () => {
-                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+                addNotification({ title: 'Successfully updated asset', severity: 'success' });
 
                 if (resetForm) {
                   navigate('../../../create');
@@ -114,10 +116,19 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
     [application, asset, handleSubmit, updateInvestmentProperty, navigate, backButtonProps.to, addNotification]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <PropertyInvestmentForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
+        <PropertyInvestmentForm
+          applicants={applicants}
+          unmappedLiabilities={unmappedLiabilities}
+          isCustomerPortal={isCustomerPortal}
+        />
       </FormProvider>
 
       <DeleteDialog
@@ -125,7 +136,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
         title={'Delete Asset?'}
         description="Are you sure you want to delete this asset from the application?"
         onDelete={handleDelete}
-        isLoading={deleteAssetIsLoading}
+        isLoading={deleteAssetIsPending}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -135,7 +146,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
           text: 'Save',
           onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
-            loading: updateInvestmentPropertyIsLoading,
+            loading: updateInvestmentPropertyIsPending,
           },
         }}
         secondaryAction={{
@@ -150,11 +161,11 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
           },
           onClick: () => setOpen(true),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),
-            buttonProps: { loading: updateInvestmentPropertyIsLoading },
+            buttonProps: { loading: updateInvestmentPropertyIsPending },
           },
         })}
       />

@@ -30,7 +30,7 @@ export const DefaultLayout = () => {
           <FloatingNavigation logos={theme.palette.branding.logos} items={navigationItems} onLogout={logout} />
         </Stack>
 
-        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
+        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'auto', maxHeight: '100vh' }} paddingInline={4}>
           <Outlet />
         </Stack>
       </Stack>

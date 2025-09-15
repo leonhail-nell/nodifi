@@ -94,7 +94,7 @@ export const paths = {
               `/applications/${applicationId}/individual/assets-and-liabilities/household/create` as const,
           },
           edit: {
-            path: ':assetOrLiability/:kind/edit',
+            path: ':asset/:kind/edit',
             href: (applicationId: string, assetOrLiabilityId: string, kindId: string) =>
               `/applications/${applicationId}/individual/assets-and-liabilities/household/${assetOrLiabilityId}/${kindId}/edit` as const,
           },

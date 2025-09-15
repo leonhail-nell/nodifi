@@ -131,7 +131,7 @@ describe('Purchases details ', () => {
 
     cy.clickButton('Save');
 
-    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Successfully added asset').should('exist');
 
     cy.contains('p', '$19,000.00').should('exist');
     cy.contains('p', '$23,233.00').should('exist');
@@ -254,7 +254,7 @@ describe('Purchases details ', () => {
     ]);
 
     cy.clickButton('Save');
-    cy.contains('Successfully asset updated').should('exist');
+    cy.contains('Successfully updated asset').should('exist');
 
     cy.contains('p', '$28,000.00').should('exist');
     cy.contains('p', '$23,233.00').should('exist');
@@ -377,7 +377,7 @@ describe('Purchases details ', () => {
     ]);
 
     cy.clickButton('Save & New');
-    cy.contains('Successfully asset updated').should('exist');
+    cy.contains('Successfully updated asset').should('exist');
 
     cy.contains('h2', 'Add Asset').should('exist');
   });

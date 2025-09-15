@@ -30,12 +30,12 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
   const showAssignTo = applicants && applicants.length > 1;
 
   return (
-    <Stack flex={1}>
+    <Stack flex={1} spacing={2}>
       {showAssignTo && (
-        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6 }}>
+        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 6 }}>
           <FieldWrapper
-            label="Assigned to"
-            fieldId="assignedTo"
+            label={'Assign to'}
+            fieldId={'assignedTo'}
             error={!!errors.assignedTo}
             errorMessage={errors.assignedTo?.message}
             renderField={() => (
@@ -58,7 +58,7 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
       <Stack spacing={1}>
         <Typography variant={'h3'}>Liability Details</Typography>
 
-        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
           {itemExists([NodifiEnumKindsLiability.OtherLoan, NodifiEnumKindsLiability.OtherLiability], kind) && (
             <FieldWrapper
               label={'Description'}
@@ -134,7 +134,6 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
               errorMessage={errors.financialInstitution?.message}
               renderField={(error) => (
                 <Controller
-                  shouldUnregister
                   control={control}
                   name={'financialInstitution'}
                   render={({ field: { ref, onChange, value, ...field } }) => (
@@ -195,7 +194,6 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
             errorMessage={errors.paymentFrequency?.message}
             renderField={(error) => (
               <Controller
-                shouldUnregister
                 control={control}
                 name={'paymentFrequency'}
                 render={({ field: { ref, onChange, value, ...field } }) => (

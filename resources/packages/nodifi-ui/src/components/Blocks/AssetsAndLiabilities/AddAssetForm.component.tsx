@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateAsset } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '../../../schemas';
 import { AddAssetsAndLiabilitiesComponentMapperFormProps } from '../../../types';
 import { PageActions } from '../../common/Page/PageActions.component';
@@ -23,7 +23,8 @@ export const AddAssetForm = ({
   const navigate = useNavigate();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
-  const { mutate: createAsset, isLoading: createAssetIsLoading } = useCreateAsset();
+  const { isCustomerPortal } = usePlatformContext();
+  const { mutate: createAsset, isPending: createAssetIsPending } = useCreateAsset();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
@@ -57,7 +58,7 @@ export const AddAssetForm = ({
                 } else {
                   navigate(backButtonProps.to);
                 }
-                addNotification({ title: 'Successfully asset added', severity: 'success' });
+                addNotification({ title: 'Successfully added asset', severity: 'success' });
               },
               onError: () =>
                 addNotification({
@@ -73,6 +74,11 @@ export const AddAssetForm = ({
     [addNotification, application, backButtonProps.to, createAsset, handleSubmit, navigate, reset, onSuccess]
   );
 
+  const showSaveAndNew = useMemo(
+    () => !isCommercialLending && !isCustomerPortal,
+    [isCommercialLending, isCustomerPortal]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
@@ -84,18 +90,18 @@ export const AddAssetForm = ({
           text: 'Save',
           onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
-            loading: createAssetIsLoading,
+            loading: createAssetIsPending,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
-        {...(!isCommercialLending && {
+        {...(showSaveAndNew && {
           quaternaryAction: {
             text: 'Save & New',
             onClick: () => handleSave({ resetForm: true }),
-            buttonProps: { loading: createAssetIsLoading },
+            buttonProps: { loading: createAssetIsPending },
           },
         })}
       />
