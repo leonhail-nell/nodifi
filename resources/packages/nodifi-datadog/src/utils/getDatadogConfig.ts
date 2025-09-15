@@ -35,6 +35,7 @@ export const getDatadogConfig = (): DatadogRumConfig => {
       new RegExp(`^${window.appConfig.apiUrl || ''}`),
       new RegExp(`^${window.appConfig.authUrl || ''}`),
     ].filter(Boolean),
+    proxy: window.appConfig.datadogProxyUrl ?? '',
   };
 
   if (!config.applicationId || !config.clientToken) {

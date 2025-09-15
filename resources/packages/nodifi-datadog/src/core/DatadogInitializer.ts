@@ -71,9 +71,9 @@ export const initializeRum = async (): Promise<boolean> => {
       trackLongTasks: config.trackLongTasks,
       usePartitionedCrossSiteSessionCookie: true,
       allowedTracingUrls: config.allowedTracingUrls,
-      ...(window.appConfig?.datadogProxyUrl
+      ...(config.proxy
         ? {
-            proxy: ({ path, parameters }) => `${window.appConfig.datadogProxyUrl}${path}?${parameters}`,
+            proxy: ({ path, parameters }) => `${config.proxy}${path}?${parameters}`,
           }
         : {}),
     });
@@ -127,6 +127,11 @@ export const initializeLogs = async (): Promise<boolean> => {
       forwardErrorsToLogs: true,
       forwardConsoleLogs: 'all',
       sessionSampleRate: config.sessionSampleRate,
+      ...(config.proxy
+        ? {
+            proxy: ({ path, parameters }) => `${config.proxy}${path}?${parameters}`,
+          }
+        : {}),
     });
 
     logsInitialized = true;

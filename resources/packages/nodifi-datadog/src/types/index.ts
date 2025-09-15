@@ -15,4 +15,5 @@ export interface DatadogRumConfig {
   trackResources: boolean;
   trackLongTasks: boolean;
   defaultPrivacyLevel?: DefaultPrivacyLevel;
+  proxy?: string;
 }
