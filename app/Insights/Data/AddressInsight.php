@@ -15,20 +15,20 @@ use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 final class AddressInsight extends Insight
 {
     public function __construct(
-        public ?string $property,
-        public ?string $unitNumber,
-        public ?string $streetNumber,
-        public ?string $streetName,
-        public ?string $streetType,
-        public ?string $suburb,
+        public ?string $property = null,
+        public ?string $unitNumber = null,
+        public ?string $streetNumber = null,
+        public ?string $streetName = null,
+        public ?string $streetType = null,
+        public ?string $suburb = null,
         #[WithCast(SpatieEnumCast::class)]
-        public ?State $state,
-        public ?string $postcode,
-        public ?string $countryCode,
-        public ?CurrentPrevious $type,
+        public ?State $state = null,
+        public ?string $postcode = null,
+        public ?string $countryCode = null,
+        public ?CurrentPrevious $type = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $firstReportedAt,
+        public ?CarbonInterface $firstReportedAt = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $lastReportedAt,
+        public ?CarbonInterface $lastReportedAt = null,
     ) {}
 }

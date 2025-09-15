@@ -9,6 +9,9 @@ use App\Equifax\Data\EquifaxApply\EquifaxApplyPersonData;
 use App\Equifax\Enums\Status;
 use App\Equifax\Exceptions\EquifaxClientException;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
+use App\Insights\Actions\PublishInsights;
+use App\Insights\Enums\DataSource;
+use App\Insights\Enums\InsightType;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Bus\Queueable;
@@ -26,7 +29,7 @@ class SubmitEquifaxApply implements ShouldQueue
         public EquifaxReport $report,
     ) {}
 
-    public function handle(): void
+    public function handle(PublishInsights $publishInsights): void
     {
         $request = $this->createEquifaxApplyRequest($this->report);
 
@@ -48,6 +51,16 @@ class SubmitEquifaxApply implements ShouldQueue
 
             if ($response->dto()->equifaxId) {
                 SubmitPreviousEnquiry::dispatch($this->report);
+            }
+
+            // Not all reports have an application, but all insights must be attached to an application
+            if ($this->report->application) {
+                $publishInsights->__invoke(
+                    toApplication: $this->report->application,
+                    from: DataSource::Equifax,
+                    for: collect([InsightType::Address]),
+                    with: $this->report,
+                );
             }
         } catch (RequestException $e) {
             /** @var \App\Equifax\Responses\EquifaxResponse */

@@ -15,20 +15,25 @@ use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
+use App\Insights\Data\AddressInsight;
+use App\Insights\Enums\CurrentPrevious;
+use App\Insights\Processors\EquifaxAddressInsightsProcessor;
 use App\Jobs\SubmitEquifaxApply;
 use App\Models\Application\EquifaxReport;
+use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 
 use Saloon\Laravel\Facades\Saloon;
+use Tests\Concerns\AssertsInsightProcessors;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class)
+uses(TenantedTestCase::class, AssertsInsightProcessors::class)
     ->group('Equifax', 'Equifax-Apply');
 
 beforeEach(function () {
@@ -457,4 +462,106 @@ it('will return a complete report when the details provided have no associated f
         ->status->toBe(Status::Complete)
         ->pdf_path->toBe('equifax/apply/240224-69E4F-C8248.pdf')
         ->response->not->toBeNull();
+});
+
+it('will create address insights after an equifax apply report has been completed', function () {
+    $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
+
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
+    ]);
+
+    $application = App\Models\Application\Application::factory()
+        ->owned($this->user)
+        ->commercialIndividual()
+        ->withPrimaryIndividualApplicant()
+        ->create();
+
+    $formRequest = new EquifaxApplyFormRequest([
+        'familyName' => 'JOHNSTON',
+        'firstGivenName' => 'SAMUEL',
+        'otherGivenName' => 'JOHN',
+        'currentAddress' => [
+            'streetNumber' => '145',
+            'streetName' => 'ANN',
+            'streetType' => 'ST',
+            'suburb' => 'BRISBANE CITY',
+            'postcode' => '4000',
+            'state' => 'QLD',
+        ],
+        'gender' => Gender::Male->value,
+        'dateOfBirth' => '1966-04-06',
+        'reportMethod' => ReportMethod::PersonalDetails->value,
+        'permissionType' => PermissionType::ConsumerCommercial->value,
+        'scorecardId' => [
+            InterfaceScoreCard::Comprehensive->value,
+            InterfaceScoreCard::OneScore->value,
+        ],
+        'consentAndReport' => [
+            ConsentAndReport::ConsumerCommercial->value,
+        ],
+        'enquiryAmount' => 1_500_000,
+        'accountTypeCode' => CommercialAccountTypeCode::RealEstateMortgage->value,
+    ]);
+
+    $report = $application->equifaxReports()->save(
+        EquifaxReport::factory()
+            ->create([
+                'user_id' => $this->user->id,
+                'group_id' => $this->user->default_group_id,
+                'equifax_id' => null,
+                'report_type' => ReportType::CommercialApply,
+                'description' => null,
+                'request' => null,
+                'response' => null,
+                'form_request' => $formRequest->all(),
+            ])
+    );
+
+    expect($application->insights)->toBeEmpty();
+
+    SubmitEquifaxApply::dispatch($report);
+
+    expect($application->refresh()->insights)
+        ->toHaveCount(3)
+        ->sequence(
+            $this->assertAddressInsight(new AddressInsight(
+                streetNumber: '145',
+                streetName: 'ANN',
+                streetType: 'ST',
+                suburb: 'BRISBANE CITY',
+                state: State::queensland(),
+                postcode: '4000',
+                countryCode: 'AUS',
+                type: CurrentPrevious::Current,
+                firstReportedAt: Date::createFromDate(2019, 3, 2),
+                lastReportedAt: Date::createFromDate(2024, 7, 18)
+            )),
+            $this->assertAddressInsight(new AddressInsight(
+                unitNumber: '5',
+                streetNumber: '20',
+                streetName: 'PACIFIC',
+                streetType: 'ST',
+                suburb: 'BRONTE',
+                state: State::newSouthWales(),
+                postcode: '2024',
+                countryCode: 'AUS',
+                type: CurrentPrevious::Previous,
+                firstReportedAt: Date::createFromDate(2018, 8, 24),
+                lastReportedAt: Date::createFromDate(2019, 3, 8)
+            )),
+            $this->assertAddressInsight(new AddressInsight(
+                streetNumber: '74',
+                streetName: 'SUN',
+                streetType: 'AVE',
+                suburb: 'BRISBANE',
+                state: State::queensland(),
+                postcode: '7455',
+                countryCode: 'AUS',
+                type: CurrentPrevious::Previous,
+                firstReportedAt: Date::createFromDate(2018, 8, 23),
+                lastReportedAt: Date::createFromDate(2018, 8, 23)
+            ))
+        );
 });

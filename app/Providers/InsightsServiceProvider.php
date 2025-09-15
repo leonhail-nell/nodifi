@@ -7,11 +7,14 @@ namespace App\Providers;
 use App\Console\Commands\Insights\InsightsSync;
 use App\Insights\ContentGenerators\ContentGenerator;
 use App\Insights\ContentGenerators\TemplateStringContentGenerator;
+use App\Insights\Processors\EquifaxAddressInsightsProcessor;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 
 class InsightsServiceProvider extends ServiceProvider
 {
+    public const string INSIGHT_PROCESSORS_TAG = 'insight-processors';
+
     public function register(): void
     {
         $this->app
@@ -22,5 +25,9 @@ class InsightsServiceProvider extends ServiceProvider
                     $app->make(TemplateStringContentGenerator::class),
                 ];
             });
+
+        $this->app->tag([
+            EquifaxAddressInsightsProcessor::class,
+        ], self::INSIGHT_PROCESSORS_TAG);
     }
 }

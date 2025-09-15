@@ -7,13 +7,24 @@ use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Processors\EquifaxAddressInsightsProcessor;
 use App\Models\Application\EquifaxReport;
 use App\Nodifi\Enum\Values\State;
-use Carbon\CarbonInterface;
+use Tests\Concerns\AssertsInsightProcessors;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-uses(TestCase::class, HasPayloads::class);
+uses(TestCase::class, AssertsInsightProcessors::class, HasPayloads::class);
 
 describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
+    it('does not create any insights if there is no equifax response', function () {
+        $equifaxReport = EquifaxReport::factory()
+            ->create([
+                'response' => null,
+            ]);
+
+        $result = new EquifaxAddressInsightsProcessor()->process($equifaxReport);
+
+        expect($result)->toBeCollection()->toBeEmpty();
+    });
+
     it('can create address insights from an equifax response', function () {
         $equifaxReport = EquifaxReport::factory()
             ->create([
@@ -24,51 +35,47 @@ describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
 
         expect($result)
             ->toBeCollection()
-            ->and($result->get(0))
-            ->toBeInstanceOf(AddressInsight::class)
-            ->unitNumber->toBe('41')
-            ->streetNumber->toBe('121')
-            ->streetName->toBe('HUNSTMANA')
-            ->streetType->toBe('CRES')
-            ->suburb->toBe('PYRMONT')
-            ->state->toBe(State::newSouthWales())
-            ->postcode->toBe('2009')
-            ->countryCode->toBe('AUS')
-            ->type->toBe(CurrentPrevious::Current)
-            ->firstReportedAt->toBeInstanceOf(CarbonInterface::class)
-            ->firstReportedAt->format('Y-m-d')->toBe('2014-12-02')
-            ->lastReportedAt->toBeInstanceOf(CarbonInterface::class)
-            ->lastReportedAt->format('Y-m-d')->toBe('2014-12-02')
-            ->and($result->get(1))
-            ->toBeInstanceOf(AddressInsight::class)
-            ->unitNumber->toBe('L')
-            ->streetNumber->toBe('90')
-            ->streetName->toBe('ARTHUR')
-            ->streetType->toBe('ST')
-            ->suburb->toBe('NORTH SYDNEY')
-            ->state->toBe(State::newSouthWales())
-            ->postcode->toBe('2055')
-            ->countryCode->toBe('AUS')
-            ->type->toBe(CurrentPrevious::Previous)
-            ->firstReportedAt->toBeInstanceOf(CarbonInterface::class)
-            ->firstReportedAt->format('Y-m-d')->toBe('2001-06-15')
-            ->lastReportedAt->toBeInstanceOf(CarbonInterface::class)
-            ->lastReportedAt->format('Y-m-d')->toBe('2014-09-25')
-            ->and($result->get(2))
-            ->toBeInstanceOf(AddressInsight::class)
-            ->unitNumber->toBe('1')
-            ->streetNumber->toBe('8')
-            ->streetName->toBe('BIRCHGROVE')
-            ->streetType->toBe('AVE')
-            ->suburb->toBe('CANLEY HEIGHTS')
-            ->state->toBe(State::newSouthWales())
-            ->postcode->toBe('2166')
-            ->countryCode->toBe('AUS')
-            ->type->toBe(CurrentPrevious::Previous)
-            ->firstReportedAt->toBeInstanceOf(CarbonInterface::class)
-            ->firstReportedAt->format('Y-m-d')->toBe('2014-06-11')
-            ->lastReportedAt->toBeInstanceOf(CarbonInterface::class)
-            ->lastReportedAt->format('Y-m-d')->toBe('2014-08-29');
+            ->sequence(
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: '41',
+                    streetNumber: '121',
+                    streetName: 'HUNSTMANA',
+                    streetType: 'CRES',
+                    suburb: 'PYRMONT',
+                    state: State::newSouthWales(),
+                    postcode: '2009',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Current,
+                    firstReportedAt: Date::createFromDate(2014, 12, 2),
+                    lastReportedAt: Date::createFromDate(2014, 12, 2),
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: 'L',
+                    streetNumber: '90',
+                    streetName: 'ARTHUR',
+                    streetType: 'ST',
+                    suburb: 'NORTH SYDNEY',
+                    state: State::newSouthWales(),
+                    postcode: '2055',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2001, 6, 15),
+                    lastReportedAt: Date::createFromDate(2014, 9, 25),
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: '1',
+                    streetNumber: '8',
+                    streetName: 'BIRCHGROVE',
+                    streetType: 'AVE',
+                    suburb: 'CANLEY HEIGHTS',
+                    state: State::newSouthWales(),
+                    postcode: '2166',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2014, 6, 11),
+                    lastReportedAt: Date::createFromDate(2014, 8, 29),
+                )),
+            );
     });
 
     it('maps overseas addresses', function () {
@@ -81,14 +88,10 @@ describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
 
         expect($result)
             ->toBeCollection()
-            ->and($result->get(0))
-            ->toBeInstanceOf(AddressInsight::class)
-            ->state->toBe(State::outsideAustralia())
-            ->and($result->get(1))
-            ->toBeInstanceOf(AddressInsight::class)
-            ->state->toBe(State::outsideAustralia())
-            ->and($result->get(2))
-            ->toBeInstanceOf(AddressInsight::class)
-            ->state->toBe(State::outsideAustralia());
+            ->sequence(
+                fn ($insight) => $insight->toBeInstanceOf(AddressInsight::class)->state->toBe(State::outsideAustralia()),
+                fn ($insight) => $insight->toBeInstanceOf(AddressInsight::class)->state->toBe(State::outsideAustralia()),
+                fn ($insight) => $insight->toBeInstanceOf(AddressInsight::class)->state->toBe(State::outsideAustralia()),
+            );
     });
 });

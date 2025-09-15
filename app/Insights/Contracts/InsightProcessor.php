@@ -15,17 +15,11 @@ use Illuminate\Support\Collection;
  */
 interface InsightProcessor
 {
-    public DataSource $dataSource {
-        get;
-    }
-
-    public InsightType $insightType {
-        get;
-    }
-
     /**
      * @param  TModel  $model
      * @return \Illuminate\Support\Collection<TInsight>
      */
     public function process(Model $model): Collection;
+
+    public function supports(DataSource $dataSource, InsightType $insightType): bool;
 }

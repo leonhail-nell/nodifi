@@ -79,4 +79,14 @@ class Insight extends Model
     {
         return $query->where('is_hidden', true);
     }
+
+    protected function scopeType(Builder $query, InsightType $type): Builder
+    {
+        return $query->where('type', $type);
+    }
+
+    protected function scopeDataSource(Builder $query, DataSource $dataSource): Builder
+    {
+        return $query->where('data_source', $dataSource);
+    }
 }

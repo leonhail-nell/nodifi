@@ -13,4 +13,6 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 enum DataSource: string
 {
     case Equifax = 'Equifax';
+
+    case BankStatements = 'BankStatements';
 }
