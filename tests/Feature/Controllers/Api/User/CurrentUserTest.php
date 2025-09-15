@@ -33,6 +33,7 @@ it('returns the user', function () {
                 'nodifiInsights' => false,
                 'clientPortal' => false,
                 'directIntegrations' => false,
+                'applicationInsights' => false,
             ],
         ]);
 });

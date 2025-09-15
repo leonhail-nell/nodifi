@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Features\ApplicationInsights;
 use App\Features\ClientPortal;
 use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
@@ -30,6 +31,7 @@ class UserFeatureData
         public bool $nodifiInsights,
         public bool $clientPortal,
         public bool $directIntegrations,
+        public bool $applicationInsights,
     ) {}
 
     public static function fromUser(User $user): self
@@ -49,6 +51,7 @@ class UserFeatureData
             nodifiInsights: $user->features()->active(NodifiInsights::class),
             clientPortal: $user->features()->active(ClientPortal::class),
             directIntegrations: $user->features()->active(DirectIntegrations::class),
+            applicationInsights: $user->features()->active(ApplicationInsights::class),
         );
     }
 }
