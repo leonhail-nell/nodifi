@@ -7,6 +7,7 @@ import { DefaultChatTransport, UIMessage } from 'ai';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { markdownComponents } from '../config/reactMarkdown';
+import { TextMaxLength } from '../constants';
 import { useCreateInteractionMessageFeedback } from '../hooks/useCreateInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../hooks/useUpdateInteractionMessageFeedback';
 import { getCsrfToken } from '../utils/getCsrfToken';
@@ -268,6 +269,13 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
               rows={3}
               sx={{
                 backgroundColor: 'white',
+              }}
+              slotProps={{
+                input: {
+                  inputProps: {
+                    maxLength: TextMaxLength,
+                  },
+                },
               }}
             />
 
