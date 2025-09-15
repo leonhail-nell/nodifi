@@ -205,19 +205,17 @@ describe('Create engagement for application', function () {
     });
 
     it('does not create an engagement if external reference is not empty', function () {
-        $application = Models\Application::factory()
-            ->withIndividualLead()
-            ->withPrimaryIndividualApplicant()
-            ->create([
-                'engagement_external_reference' => 'test-engagement-id',
-            ]);
+        Saloon::fake([]);
+        Queue::fake();
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create([
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
             ])
-        )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
+        )->withCompanyLead()->withCompanyApplicant()->create([
+            'engagement_external_reference' => 'test-engagement-id',
+        ]))->group()->associate(
             Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
