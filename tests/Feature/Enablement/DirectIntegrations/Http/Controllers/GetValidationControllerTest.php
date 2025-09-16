@@ -71,3 +71,56 @@ it('returns no messages if a validator was not found', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors('application');
 });
+
+it('returns the applicant compliance data', function () {
+    actingAs($actor = test()->resolveActor('user'));
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.validation', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json())
+            ->compliance->individuals->toHaveCount(1)
+            ->compliance->individuals->{0}->id->toBe($application->primaryApplicant()->id)
+        );
+});
+
+it('returns the applicant and nbs compliance data', function () {
+    actingAs($actor = test()->resolveActor('user'));
+
+    $application = Application::factory()
+        ->consumerIndividualNbs()
+        ->owned($actor)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.validation', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json())
+            ->compliance->individuals->toHaveCount(2)
+            ->compliance->individuals->{0}->id->toBe($application->primaryApplicant()->id)
+            ->compliance->individuals->{1}->id->toBe($application->secondaryPerson()->id)
+        );
+});

@@ -23,7 +23,9 @@ class ValidationData extends Data
         SpecificationResult $result,
     ): self {
         return new self(
-            compliance: new ComplianceData(),
+            compliance: ComplianceData::fromApplication(
+                application: $application
+            ),
             application: ApplicationData::fromSpecificationResult(
                 application: $application,
                 result: $result
