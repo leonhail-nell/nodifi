@@ -32,6 +32,8 @@ export const App = () => {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
+      <Datadog />
+
       <QueryClientProvider client={queryClient}>
         <ReactQueryDevtools position={'bottom-right'} />
         <AuthProvider>
@@ -41,7 +43,6 @@ export const App = () => {
                 <NotificationsProvider>
                   <LayoutProvider>
                     <MainRoutesProvider />
-                    <Datadog />
                   </LayoutProvider>
                 </NotificationsProvider>
               </PlatformProvider>

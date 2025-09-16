@@ -79,6 +79,9 @@ export const initializeRum = async (): Promise<boolean> => {
         : {}),
     });
 
+    // Fixes an issue where the initial view isn't started automatically
+    datadogRum.startView();
+
     rumInitialized = true;
     return true;
   } catch (error) {
