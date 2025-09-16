@@ -13,6 +13,7 @@ use App\Insights\Enums\InsightType;
 use App\Models\Application\EquifaxReport;
 use App\Models\Model;
 use Illuminate\Support\Collection;
+use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
@@ -24,7 +25,7 @@ final class EquifaxDriversLicenceInsightsProcessor implements InsightProcessor
     public function process(Model $model): Collection
     {
         if (is_null($model->response)) {
-            return collect();
+            throw new RuntimeException('Unable to process drivers licence insights without an Equifax response');
         }
 
         return XmlReader::fromString($model->response)

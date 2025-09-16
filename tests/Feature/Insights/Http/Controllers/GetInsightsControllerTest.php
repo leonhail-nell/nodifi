@@ -18,7 +18,6 @@ use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\State;
-use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -40,7 +39,8 @@ beforeEach(function () {
                 liability: Liability::creditCard(),
                 financialInstitution: FinancialInstitution::ANZ(),
                 otherFinancialInstitution: null,
-                amount: Money::make(100_000)
+                amount: 100_000.00,
+                currencyCode: 'AUD',
             ))->make(),
 
         Insight::factory()

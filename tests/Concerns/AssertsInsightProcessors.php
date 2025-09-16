@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Concerns;
 
+use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Models\Application as Models;
@@ -56,6 +57,22 @@ trait AssertsInsightProcessors
                 ->when(filled($value->dateOfExpiry), fn () => expect($value->dateOfExpiry->format('Y-m-d'))->toEqual($driversLicenceInsight->dateOfExpiry?->format('Y-m-d')))
                 ->when(filled($value->firstReportedAt), fn () => expect($value->firstReportedAt->format('Y-m-d'))->toEqual($driversLicenceInsight->firstReportedAt?->format('Y-m-d')))
                 ->when(filled($value->lastReportedAt), fn () => expect($value->lastReportedAt->format('Y-m-d'))->toEqual($driversLicenceInsight->lastReportedAt?->format('Y-m-d')));
+        };
+    }
+
+    public function assertAccountInsight(AccountInsight $accountInsight): callable
+    {
+        return function ($expectation) use ($accountInsight) {
+            $value = $expectation->value instanceof Models\Insight
+                ? $expectation->value->asAccount()
+                : $expectation->value;
+
+            expect($value)
+                ->liability->toBe($accountInsight->liability)
+                ->financialInstitution->toBe($accountInsight->financialInstitution)
+                ->otherFinancialInstitution->toBe($accountInsight->otherFinancialInstitution)
+                ->amount->toBe($accountInsight->amount)
+                ->currencyCode->toBe($accountInsight->currencyCode);
         };
     }
 }

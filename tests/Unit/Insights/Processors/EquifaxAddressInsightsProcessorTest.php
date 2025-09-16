@@ -14,15 +14,14 @@ use Tests\TestCase;
 uses(TestCase::class, AssertsInsightProcessors::class, HasPayloads::class);
 
 describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
-    it('does not create any insights if there is no equifax response', function () {
+    it('throws if there is no equifax response', function () {
         $equifaxReport = EquifaxReport::factory()
             ->create([
                 'response' => null,
             ]);
 
-        $result = new EquifaxAddressInsightsProcessor()->process($equifaxReport);
-
-        expect($result)->toBeCollection()->toBeEmpty();
+        expect(fn () => new EquifaxAddressInsightsProcessor()->process($equifaxReport))
+            ->toThrow(RuntimeException::class);
     });
 
     it('can create address insights from an equifax response', function () {

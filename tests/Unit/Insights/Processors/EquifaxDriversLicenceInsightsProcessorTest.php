@@ -12,6 +12,16 @@ use Tests\TestCase;
 
 uses(TestCase::class, HasPayloads::class, AssertsInsightProcessors::class);
 
+it('throws if there is no equifax response', function () {
+    $equifaxReport = EquifaxReport::factory()
+        ->create([
+            'response' => null,
+        ]);
+
+    expect(fn () => new EquifaxDriversLicenceInsightsProcessor()->process($equifaxReport))
+        ->toThrow(RuntimeException::class);
+});
+
 it('can create drivers licence insights from an equifax response', function () {
     $equifaxReport = EquifaxReport::factory()
         ->create([

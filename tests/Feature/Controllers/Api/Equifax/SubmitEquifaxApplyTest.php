@@ -15,14 +15,15 @@ use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
+use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\InsightType;
-use App\Insights\Processors\EquifaxAddressInsightsProcessor;
-use App\Insights\Processors\EquifaxDriversLicenceInsightsProcessor;
 use App\Jobs\SubmitEquifaxApply;
 use App\Models\Application\EquifaxReport;
+use App\Nodifi\Enum\Kinds\Liability;
+use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Bus;
@@ -467,174 +468,182 @@ it('will return a complete report when the details provided have no associated f
         ->response->not->toBeNull();
 });
 
-it('will create address insights after an equifax apply report has been completed', function () {
-    $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
+describe('insights', function () {
+    beforeEach(function () {
+        Saloon::fake([
+            EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
+            PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
+        ]);
 
-    Saloon::fake([
-        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
-        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
-    ]);
+        $this->application = App\Models\Application\Application::factory()
+            ->owned($this->user)
+            ->commercialIndividual()
+            ->withPrimaryIndividualApplicant()
+            ->create();
 
-    $application = App\Models\Application\Application::factory()
-        ->owned($this->user)
-        ->commercialIndividual()
-        ->withPrimaryIndividualApplicant()
-        ->create();
+        $formRequest = new EquifaxApplyFormRequest([
+            'familyName' => 'JOHNSTON',
+            'firstGivenName' => 'SAMUEL',
+            'otherGivenName' => 'JOHN',
+            'currentAddress' => [
+                'streetNumber' => '145',
+                'streetName' => 'ANN',
+                'streetType' => 'ST',
+                'suburb' => 'BRISBANE CITY',
+                'postcode' => '4000',
+                'state' => 'QLD',
+            ],
+            'gender' => Gender::Male->value,
+            'dateOfBirth' => '1966-04-06',
+            'reportMethod' => ReportMethod::PersonalDetails->value,
+            'permissionType' => PermissionType::ConsumerCommercial->value,
+            'scorecardId' => [
+                InterfaceScoreCard::Comprehensive->value,
+                InterfaceScoreCard::OneScore->value,
+            ],
+            'consentAndReport' => [
+                ConsentAndReport::ConsumerCommercial->value,
+            ],
+            'enquiryAmount' => 1_500_000,
+            'accountTypeCode' => CommercialAccountTypeCode::RealEstateMortgage->value,
+        ]);
 
-    $formRequest = new EquifaxApplyFormRequest([
-        'familyName' => 'JOHNSTON',
-        'firstGivenName' => 'SAMUEL',
-        'otherGivenName' => 'JOHN',
-        'currentAddress' => [
-            'streetNumber' => '145',
-            'streetName' => 'ANN',
-            'streetType' => 'ST',
-            'suburb' => 'BRISBANE CITY',
-            'postcode' => '4000',
-            'state' => 'QLD',
-        ],
-        'gender' => Gender::Male->value,
-        'dateOfBirth' => '1966-04-06',
-        'reportMethod' => ReportMethod::PersonalDetails->value,
-        'permissionType' => PermissionType::ConsumerCommercial->value,
-        'scorecardId' => [
-            InterfaceScoreCard::Comprehensive->value,
-            InterfaceScoreCard::OneScore->value,
-        ],
-        'consentAndReport' => [
-            ConsentAndReport::ConsumerCommercial->value,
-        ],
-        'enquiryAmount' => 1_500_000,
-        'accountTypeCode' => CommercialAccountTypeCode::RealEstateMortgage->value,
-    ]);
-
-    $report = $application->equifaxReports()->save(
-        EquifaxReport::factory()
-            ->create([
-                'user_id' => $this->user->id,
-                'group_id' => $this->user->default_group_id,
-                'equifax_id' => null,
-                'report_type' => ReportType::CommercialApply,
-                'description' => null,
-                'request' => null,
-                'response' => null,
-                'form_request' => $formRequest->all(),
-            ])
-    );
-
-    expect($application->insights)->toBeEmpty();
-
-    SubmitEquifaxApply::dispatch($report);
-
-    expect($application->refresh()->insights()->type(InsightType::Address)->get())
-        ->toHaveCount(3)
-        ->sequence(
-            $this->assertAddressInsight(new AddressInsight(
-                streetNumber: '145',
-                streetName: 'ANN',
-                streetType: 'ST',
-                suburb: 'BRISBANE CITY',
-                state: State::queensland(),
-                postcode: '4000',
-                countryCode: 'AUS',
-                type: CurrentPrevious::Current,
-                firstReportedAt: Date::createFromDate(2019, 3, 2),
-                lastReportedAt: Date::createFromDate(2024, 7, 18)
-            )),
-            $this->assertAddressInsight(new AddressInsight(
-                unitNumber: '5',
-                streetNumber: '20',
-                streetName: 'PACIFIC',
-                streetType: 'ST',
-                suburb: 'BRONTE',
-                state: State::newSouthWales(),
-                postcode: '2024',
-                countryCode: 'AUS',
-                type: CurrentPrevious::Previous,
-                firstReportedAt: Date::createFromDate(2018, 8, 24),
-                lastReportedAt: Date::createFromDate(2019, 3, 8)
-            )),
-            $this->assertAddressInsight(new AddressInsight(
-                streetNumber: '74',
-                streetName: 'SUN',
-                streetType: 'AVE',
-                suburb: 'BRISBANE',
-                state: State::queensland(),
-                postcode: '7455',
-                countryCode: 'AUS',
-                type: CurrentPrevious::Previous,
-                firstReportedAt: Date::createFromDate(2018, 8, 23),
-                lastReportedAt: Date::createFromDate(2018, 8, 23)
-            ))
+        $this->report = $this->application->equifaxReports()->save(
+            EquifaxReport::factory()
+                ->create([
+                    'user_id' => $this->user->id,
+                    'group_id' => $this->user->default_group_id,
+                    'equifax_id' => null,
+                    'report_type' => ReportType::CommercialApply,
+                    'description' => null,
+                    'request' => null,
+                    'response' => null,
+                    'form_request' => $formRequest->all(),
+                ])
         );
-});
+    });
 
-it('will create drivers licence insights after an equifax apply report has been completed', function () {
-    $this->availableInsightProcessors(EquifaxDriversLicenceInsightsProcessor::class);
+    it('will create address insights after an equifax apply report has been completed', function () {
+        expect($this->application->insights)->toBeEmpty();
 
-    Saloon::fake([
-        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
-        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
-    ]);
+        SubmitEquifaxApply::dispatch($this->report);
 
-    $application = App\Models\Application\Application::factory()
-        ->owned($this->user)
-        ->commercialIndividual()
-        ->withPrimaryIndividualApplicant()
-        ->create();
+        expect($this->application->refresh()->insights()->type(InsightType::Address)->get())
+            ->toHaveCount(3)
+            ->sequence(
+                $this->assertAddressInsight(new AddressInsight(
+                    streetNumber: '145',
+                    streetName: 'ANN',
+                    streetType: 'ST',
+                    suburb: 'BRISBANE CITY',
+                    state: State::queensland(),
+                    postcode: '4000',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Current,
+                    firstReportedAt: Date::createFromDate(2019, 3, 2),
+                    lastReportedAt: Date::createFromDate(2024, 7, 18)
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: '5',
+                    streetNumber: '20',
+                    streetName: 'PACIFIC',
+                    streetType: 'ST',
+                    suburb: 'BRONTE',
+                    state: State::newSouthWales(),
+                    postcode: '2024',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2018, 8, 24),
+                    lastReportedAt: Date::createFromDate(2019, 3, 8)
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    streetNumber: '74',
+                    streetName: 'SUN',
+                    streetType: 'AVE',
+                    suburb: 'BRISBANE',
+                    state: State::queensland(),
+                    postcode: '7455',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2018, 8, 23),
+                    lastReportedAt: Date::createFromDate(2018, 8, 23)
+                ))
+            );
+    });
 
-    $formRequest = new EquifaxApplyFormRequest([
-        'familyName' => 'JOHNSTON',
-        'firstGivenName' => 'SAMUEL',
-        'otherGivenName' => 'JOHN',
-        'currentAddress' => [
-            'streetNumber' => '145',
-            'streetName' => 'ANN',
-            'streetType' => 'ST',
-            'suburb' => 'BRISBANE CITY',
-            'postcode' => '4000',
-            'state' => 'QLD',
-        ],
-        'gender' => Gender::Male->value,
-        'dateOfBirth' => '1966-04-06',
-        'reportMethod' => ReportMethod::PersonalDetails->value,
-        'permissionType' => PermissionType::ConsumerCommercial->value,
-        'scorecardId' => [
-            InterfaceScoreCard::Comprehensive->value,
-            InterfaceScoreCard::OneScore->value,
-        ],
-        'consentAndReport' => [
-            ConsentAndReport::ConsumerCommercial->value,
-        ],
-        'enquiryAmount' => 1_500_000,
-        'accountTypeCode' => CommercialAccountTypeCode::RealEstateMortgage->value,
-    ]);
+    it('will create drivers licence insights after an equifax apply report has been completed', function () {
+        expect($this->application->insights)->toBeEmpty();
 
-    $report = $application->equifaxReports()->save(
-        EquifaxReport::factory()
-            ->create([
-                'user_id' => $this->user->id,
-                'group_id' => $this->user->default_group_id,
-                'equifax_id' => null,
-                'report_type' => ReportType::CommercialApply,
-                'description' => null,
-                'request' => null,
-                'response' => null,
-                'form_request' => $formRequest->all(),
-            ])
-    );
+        SubmitEquifaxApply::dispatch($this->report);
 
-    expect($application->insights)->toBeEmpty();
+        expect($this->application->refresh()->insights()->type(InsightType::DriversLicence)->get())
+            ->toHaveCount(1)
+            ->sequence(
+                $this->assertDriversLicenceInsight(new DriversLicenceInsight(
+                    number: 'DL8723636',
+                    firstReportedAt: Date::createFromDate(2018, 9, 8),
+                    lastReportedAt: Date::createFromDate(2024, 7, 18)
+                )),
+            );
+    });
 
-    SubmitEquifaxApply::dispatch($report);
+    it('will create account insights after an equifax apply report has been completed', function () {
+        expect($this->application->insights)->toBeEmpty();
 
-    expect($application->refresh()->insights()->type(InsightType::DriversLicence)->get())
-        ->toHaveCount(1)
-        ->sequence(
-            $this->assertDriversLicenceInsight(new DriversLicenceInsight(
-                number: 'DL8723636',
-                firstReportedAt: Date::createFromDate(2018, 9, 8),
-                lastReportedAt: Date::createFromDate(2024, 7, 18)
-            )),
-        );
+        SubmitEquifaxApply::dispatch($this->report);
+
+        expect($this->application->refresh()->insights()->type(InsightType::Account)->get())
+            ->toHaveCount(7)
+            ->sequence(
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: Liability::carLoan(),
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'AUTO FINANCE COMPANY',
+                    amount: 5_000.00,
+                    currencyCode: 'AUD'
+                )),
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: Liability::loanRealEstate(),
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'LARGE BANK',
+                    amount: 1_500_000.00,
+                    currencyCode: 'AUD'
+                )),
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: Liability::unsecuredPersonalLoan(),
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'LARGE BANK',
+                    amount: 16_000.00,
+                    currencyCode: 'AUD'
+                )),
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: Liability::unsecuredPersonalLoan(),
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'LARGE BANK',
+                    amount: 6_000.00,
+                    currencyCode: 'AUD'
+                )),
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: Liability::creditCard(),
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'INTERNATIONAL REGIONAL BANK',
+                    amount: 10_000.00,
+                    currencyCode: 'AUD'
+                )),
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: null,
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'TELCO PROVIDER',
+                    amount: 0.00,
+                    currencyCode: 'AUD'
+                )),
+                $this->assertAccountInsight(new AccountInsight(
+                    liability: null,
+                    financialInstitution: FinancialInstitution::other(),
+                    otherFinancialInstitution: 'INTERNATIONAL REGIONAL BANK',
+                    amount: null,
+                    currencyCode: null
+                )),
+            );
+    });
 });
