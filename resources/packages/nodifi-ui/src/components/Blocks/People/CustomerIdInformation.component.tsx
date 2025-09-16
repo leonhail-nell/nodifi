@@ -139,8 +139,8 @@ export const CustomerIdInformation = ({
   );
 
   return (
-    <Stack spacing={1}>
-      <Stack spacing={2} justifyContent={'space-between'} direction={'row'} alignItems={'start'}>
+    <Stack spacing={1.5}>
+      <Stack spacing={1} justifyContent={'space-between'} direction={{ xs: 'column', sm: 'row' }} alignItems={'start'}>
         <Stack spacing={1} marginBottom={1}>
           <Typography variant={'h3'}>ID Information</Typography>
           <Typography color={'textSecondary'}>Please add 2 or more types of identification documents.</Typography>
@@ -163,14 +163,14 @@ export const CustomerIdInformation = ({
                 ? `${t(`adjectives.${driversLicenceState}`, '', { ns: 'state' })} Drivers Licence`
                 : 'Drivers Licence'
             }
-            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.DriversLicence)}
+            onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.DriversLicence)}
             isLastRow={!hasPassportInformation && !hasProofOfAgeInformation && !hasMedicareInformation}
           />
         )}
         {hasMedicareInformation && (
           <StyledListItem
             title={'Medicare'}
-            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Medicare)}
+            onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Medicare)}
             isLastRow={!hasPassportInformation && !hasProofOfAgeInformation}
           />
         )}
@@ -181,14 +181,14 @@ export const CustomerIdInformation = ({
                 ? `${t(`adjectives.${passportCountryOfIssue}`, '', { ns: 'country' })} Passport`
                 : 'Passport'
             }
-            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Passport)}
+            onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Passport)}
             isLastRow={!hasProofOfAgeInformation}
           />
         )}
         {hasProofOfAgeInformation && (
           <StyledListItem
             title={'Proof of Age Card'}
-            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.ProofOfAge)}
+            onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.ProofOfAge)}
             isLastRow
           />
         )}

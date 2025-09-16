@@ -13,7 +13,7 @@ const ApplicationsIndex = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'md'} sx={{ paddingTop: 4, height: 'auto' }}>
+    <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader marginBottom={4}>
         <PageTitleWithIcon title={'My Applications'} icon={SummarizeOutlined} />
       </PageHeader>

@@ -69,6 +69,7 @@ export const CustomerAddressHistory = ({ addressHistory, onAddAddress, onEdit }:
             <StyledListItem
               key={address.id}
               title={`${address.address?.addressLine1}, ${address.address?.suburb}, ${address.address?.state} ${address.address?.postcode}`}
+              titleVariant={'body1'}
               subtitle={getDateText(address.endDate, address.startDate, true)}
               onClick={() => onEdit?.(address.id)}
               isLastRow={index === currentAddress?.length - 1}

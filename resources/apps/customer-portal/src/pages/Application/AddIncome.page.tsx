@@ -101,7 +101,7 @@ const AddIncome = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
+    <PageContainer size={kind ? 'xl' : 'sm'} disableGutters={false}>
       <PageHeader>
         <NavigationBack to={paths.applications.application.individual.income.person.href(application, person)} />
 

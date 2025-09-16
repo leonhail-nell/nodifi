@@ -213,7 +213,7 @@ const EditIncome = () => {
   }
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={kind ? 'xl' : 'sm'} disableGutters={false}>
       <PageHeader>
         <NavigationBack to={paths.applications.application.individual.income.person.href(application, person)} />
 

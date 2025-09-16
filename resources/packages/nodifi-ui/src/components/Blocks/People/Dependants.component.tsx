@@ -42,7 +42,7 @@ export const Dependants = ({ showDescription }: { showDescription?: boolean }) =
   }, [numberOfDependants, append, remove, fields.length]);
 
   return (
-    <Stack spacing={{ xs: 0, sm: 1 }}>
+    <Stack spacing={{ xs: 1 }}>
       <Typography variant="h3">Dependants</Typography>
       {showDescription && (
         <Typography color={'textSecondary'}>

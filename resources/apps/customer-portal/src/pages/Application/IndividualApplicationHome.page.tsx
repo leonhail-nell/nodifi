@@ -8,7 +8,7 @@ import HouseOutlined from '@mui/icons-material/HouseOutlined';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import Portrait from '@mui/icons-material/Portrait';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
-import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography, useMediaQuery } from '@mui/material';
+import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import {
   LayoutGrid,
@@ -28,7 +28,6 @@ export const IndividualApplicationHome = () => {
   const { data: applicationData } = useCustomerIndividualApplication(application);
   const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
   const { addNotification } = useNotifications();
-  const isSmallMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const formattedCreatedDate = useMemo(
     () =>
@@ -65,21 +64,24 @@ export const IndividualApplicationHome = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
+    <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader marginBottom={4}>
         <NavigationBack to={paths.applications.href()} />
 
-        <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          justifyContent={'space-between'}
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          spacing={1}
+        >
           <PageTitle title={'Application'} subtitle={formattedCreatedDate} />
 
           <Stack direction={'row'} spacing={3} alignItems={'center'}>
             <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
-              {applicationData.guid}
+              # {applicationData.id}
             </Typography>
 
-            {!isSmallMobile && (
-              <Chip label={t(`clientPortal.application.status`, applicationData.status)} color={'info'} />
-            )}
+            <Chip label={t(`clientPortal.application.status`, applicationData.status)} color={'info'} />
           </Stack>
         </Stack>
       </PageHeader>
@@ -164,7 +166,13 @@ export const IndividualApplicationHome = () => {
 
           <Typography variant={'h4'}>Household Details</Typography>
 
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} width={'100%'} justifyContent={'stretch'}>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 0, sm: 2 }}
+            width={'100%'}
+            justifyContent={'stretch'}
+            divider={<Divider />}
+          >
             <ApplicationHomeNavButton
               icon={<HouseOutlined />}
               label={'Assets & Liabilities'}
@@ -208,7 +216,15 @@ export const IndividualApplicationHome = () => {
 
           {!applicationData.factFindLocked && (
             <Stack alignItems={'center'}>
-              <Button variant={'contained'} sx={{ width: '50%' }} onClick={handleSubmitApplication} loading={isPending}>
+              <Button
+                variant={'contained'}
+                sx={{
+                  width: { xs: '100%' },
+                  maxWidth: 420,
+                }}
+                onClick={handleSubmitApplication}
+                loading={isPending}
+              >
                 Submit Application
               </Button>
             </Stack>

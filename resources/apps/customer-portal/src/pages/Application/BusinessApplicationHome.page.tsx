@@ -12,7 +12,7 @@ export const BusinessApplicationHome = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
+    <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader marginBottom={4}>
         <NavigationBack to={paths.applications.href()} />
 

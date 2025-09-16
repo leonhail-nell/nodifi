@@ -41,7 +41,7 @@ export const PageActions = ({
 
   return (
     <AppBar
-      position="sticky"
+      position={isMobile ? 'fixed' : 'sticky'}
       sx={(theme) => ({
         top: 'auto',
         bottom: 0,

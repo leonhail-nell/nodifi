@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Control, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { useApplicants } from '../../../hooks';
+import { usePlatformContext } from '../../../providers';
 import { EditIncomeFormSchemaType } from '../../../schemas';
 import { ContentSection } from '../../Applications/ContentSection.component';
 import { IncomeFormMapper } from '../../Blocks/Income/IncomeFormMapper.component';
@@ -26,6 +27,7 @@ export const AddIncomeContent = ({
   const { application } = useParams();
   const [expanded, setExpanded] = useState(true);
   const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
+  const { isCustomerPortal } = usePlatformContext();
 
   const kind = useWatch({ control, name: 'kind' });
   const situation = useWatch({ control, name: 'situation' });
@@ -37,13 +39,15 @@ export const AddIncomeContent = ({
         <IncomeTypeSelector onSelected={(item) => onSelect(item.value.kind)} />
       ) : (
         <>
-          <Box marginBottom={2}>
-            <ContentSection heading={'Income Summary'} expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
-              <IncomeSummaryTable
-                incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
-              />
-            </ContentSection>
-          </Box>
+          {!isCustomerPortal && (
+            <Box marginBottom={2}>
+              <ContentSection heading={'Income Summary'} expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
+                <IncomeSummaryTable
+                  incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
+                />
+              </ContentSection>
+            </Box>
+          )}
           {shouldDefaultToSecondary && situation === NodifiEnumValuesIncomeSituation.Current && (
             <Alert severity={'warning'} sx={{ width: '100%' }}>
               This will remove any existing primary income already set.

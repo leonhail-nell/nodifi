@@ -224,7 +224,7 @@ export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormPro
         )}
 
         {liabilities.length <= MAX_LIABILITIES && (
-          <Stack direction={'row'} spacing={2}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             {addLiabilityButtons.map((l) => (
               <Button key={l.value} variant="light" startIcon={<Add />} onClick={() => handleAddLiability(l.value)}>
                 {l.label}

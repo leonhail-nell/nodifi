@@ -32,7 +32,7 @@ export const ExpenseItem = <T extends FieldValues>({
     >
       <Typography variant={'body1'}>{title}</Typography>
 
-      <Stack maxWidth={144}>
+      <Stack minWidth={144} maxWidth={144}>
         {readonly ? (
           <Typography variant={'body1'}>{formatCurrency(value)}</Typography>
         ) : (

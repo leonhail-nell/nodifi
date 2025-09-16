@@ -19,7 +19,7 @@ const IncomeDetails = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
+    <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
         <NavigationBack to={paths.applications.application.href(application)} />
 

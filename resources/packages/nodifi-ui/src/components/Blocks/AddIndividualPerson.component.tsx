@@ -49,7 +49,7 @@ export const AddIndividualPerson = ({
         <FieldWrapper
           sx={{ marginBottom: 2 }}
           fieldId={'type'}
-          label={'Type'}
+          label={'Role'}
           error={!!errors.partKind}
           errorMessage={errors.partKind?.message}
           renderField={(error, id) => (
