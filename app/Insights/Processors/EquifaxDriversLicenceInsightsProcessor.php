@@ -13,8 +13,7 @@ use App\Insights\Enums\InsightType;
 use App\Models\Application\EquifaxReport;
 use App\Models\Model;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Log;
-use Saloon\XmlWrangler\Exceptions\MissingNodeException;
+use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
 /** @implements \App\Insights\Contracts\InsightProcessor<EquifaxReport, DriversLicenceInsight> */
@@ -28,36 +27,31 @@ final class EquifaxDriversLicenceInsightsProcessor implements InsightProcessor
             return collect();
         }
 
-        try {
-            $driversLicence = XmlReader::fromString($model->response)
-                ->removeNamespaces()
-                ->element('response.product-data.enquiry-report.primary-match.drivers-licence')
-                ->sole();
-        } catch (MissingNodeException) {
-            Log::warning('Drivers licence not found in Equifax response and so unable to create insight.', [
-                'report_id' => $model->id,
-            ]);
-
-            return collect();
-        }
-
-        $content = $driversLicence->getContent();
-        $attributes = $driversLicence->getAttributes();
-
-        return collect([
-            new DriversLicenceInsight(
-                number: $this->stringOrNull($content, 'number'),
-                state: State::tryFromNull($this->stringOrNull($content, 'state'))?->toNodifi(),
-                cardNumber: $this->stringOrNull($content, 'card-number'),
-                dateOfExpiry: $this->dateOrNull($content, 'date-of-expiry'),
-                firstReportedAt: $this->dateOrNull($attributes, 'first-reported-date'),
-                lastReportedAt: $this->dateOrNull($attributes, 'last-reported-date'),
-            ),
-        ]);
+        return XmlReader::fromString($model->response)
+            ->removeNamespaces()
+            ->element('response.product-data.enquiry-report.primary-match.drivers-licence')
+            ->collect()
+            ->map($this->elementToDriversLicenceInsight(...));
     }
 
     public function supports(DataSource $dataSource, InsightType $insightType): bool
     {
-        return $dataSource === DataSource::Equifax && $insightType === InsightType::DriversLicence;
+        return $dataSource === DataSource::Equifax
+            && $insightType === InsightType::DriversLicence;
+    }
+
+    private function elementToDriversLicenceInsight(Element $element): DriversLicenceInsight
+    {
+        $content = $element->getContent();
+        $attributes = $element->getAttributes();
+
+        return new DriversLicenceInsight(
+            number: $this->stringOrNull($content, 'number'),
+            state: State::tryFromNull($this->stringOrNull($content, 'state'))?->toNodifi(),
+            cardNumber: $this->stringOrNull($content, 'card-number'),
+            dateOfExpiry: $this->dateOrNull($content, 'date-of-expiry'),
+            firstReportedAt: $this->dateOrNull($attributes, 'first-reported-date'),
+            lastReportedAt: $this->dateOrNull($attributes, 'last-reported-date'),
+        );
     }
 }

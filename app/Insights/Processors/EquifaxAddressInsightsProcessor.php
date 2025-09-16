@@ -37,7 +37,8 @@ final class EquifaxAddressInsightsProcessor implements InsightProcessor
 
     public function supports(DataSource $dataSource, InsightType $insightType): bool
     {
-        return $dataSource === DataSource::Equifax && $insightType === InsightType::Address;
+        return $dataSource === DataSource::Equifax
+            && $insightType === InsightType::Address;
     }
 
     private function elementToAddressInsight(Element $element): AddressInsight

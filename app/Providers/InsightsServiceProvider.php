@@ -8,6 +8,7 @@ use App\Console\Commands\Insights\InsightsSync;
 use App\Insights\ContentGenerators\ContentGenerator;
 use App\Insights\ContentGenerators\TemplateStringContentGenerator;
 use App\Insights\Processors\EquifaxAddressInsightsProcessor;
+use App\Insights\Processors\EquifaxDriversLicenceInsightsProcessor;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,6 +29,7 @@ class InsightsServiceProvider extends ServiceProvider
 
         $this->app->tag([
             EquifaxAddressInsightsProcessor::class,
+            EquifaxDriversLicenceInsightsProcessor::class,
         ], self::INSIGHT_PROCESSORS_TAG);
     }
 }
