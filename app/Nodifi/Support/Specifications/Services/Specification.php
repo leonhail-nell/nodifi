@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Support\Specifications\Services;
 
 use App\Nodifi\Support\Specifications\Contracts;
+use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\Data\SpecificationResult;
 
 class Specification
@@ -15,14 +16,16 @@ class Specification
 
     private bool $shouldAlwaysFail = false;
 
+    private array $fakedMessages = [];
+
     public function run(Contracts\Specification $specification)
     {
         if ($this->isFaked && $this->shouldAlwaysFail) {
-            return SpecificationResult::fail();
+            return SpecificationResult::fail($this->fakedMessages);
         }
 
         if ($this->isFaked && $this->shouldAlwaysPass) {
-            return SpecificationResult::pass();
+            return SpecificationResult::pass($this->fakedMessages);
         }
 
         return new SpecificationResult(
@@ -50,6 +53,13 @@ class Specification
     {
         $this->shouldAlwaysFail = true;
         $this->shouldAlwaysPass = false;
+
+        return $this;
+    }
+
+    public function withMessages(SpecificationMessage ...$messages): self
+    {
+        $this->fakedMessages = $messages;
 
         return $this;
     }

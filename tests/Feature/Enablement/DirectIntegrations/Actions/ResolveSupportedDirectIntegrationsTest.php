@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\DirectIntegrations\Actions\ResolveSupportedDirectIntegrations;
-use App\Enablement\DirectIntegrations\Data\SupportedDirectIntegrationData;
+use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
 use Tests\TenantedTestCase;
@@ -12,7 +12,7 @@ uses(TenantedTestCase::class);
 
 it('populates from config', function () {
     expect(app(ResolveSupportedDirectIntegrations::class)->__invoke())
-        ->toContainOnlyInstancesOf(SupportedDirectIntegrationData::class);
+        ->toContainOnlyInstancesOf(SupportedDirectIntegration::class);
 });
 
 it('returns a list of lenders, and the supported application types they may submit.', function () {
@@ -27,7 +27,7 @@ it('returns a list of lenders, and the supported application types they may subm
 
     expect(app(ResolveSupportedDirectIntegrations::class)->__invoke())
         ->toEqual([
-            new SupportedDirectIntegrationData(LenderSlug::Westpac, LenderFeature::CommercialSecured),
-            new SupportedDirectIntegrationData(LenderSlug::Westpac, LenderFeature::CommercialUnsecured),
+            new SupportedDirectIntegration(LenderSlug::Westpac, LenderFeature::CommercialSecured),
+            new SupportedDirectIntegration(LenderSlug::Westpac, LenderFeature::CommercialUnsecured),
         ]);
 });

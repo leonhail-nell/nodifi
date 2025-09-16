@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 use App\Rules\AcceptedEnum;
 
@@ -41,5 +42,14 @@ class AssetSpecification extends ValidatorSpecification
             'Value' => $this->asset->asset_value,
             'Owner' => $this->asset->people->count(),
         ];
+    }
+
+    public function transform(
+        SpecificationMessage $message,
+        string $field,
+        string $errorName,
+        string $errorMessage,
+    ): SpecificationMessage {
+        return $message->model($this->asset);
     }
 }

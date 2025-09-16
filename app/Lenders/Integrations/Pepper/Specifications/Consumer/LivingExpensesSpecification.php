@@ -45,6 +45,9 @@ class LivingExpensesSpecification extends ValidatorSpecification
         string $errorName,
         string $errorMessage,
     ): SpecificationMessage {
-        return $message->model($this->application);
+        return $message->model($this
+            ->application
+            ->expenses
+            ->first(fn ($expense) => $expense->isLivingExpenses()));
     }
 }

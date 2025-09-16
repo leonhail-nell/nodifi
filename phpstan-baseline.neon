@@ -4033,12 +4033,6 @@ parameters:
 			path: app/Enablement/Data/Responses/FundingInsuranceData.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\:\:\$display_name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Enablement/Data/Responses/PrintConfig/IdentifierData.php
-
-		-
 			message: '#^Parameter \$primaryPerson of callable App\\Enablement\\Actions\\ChangeApplicationType expects App\\Models\\Application\\Person\|null, App\\Models\\Application\\Person\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Person\>\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -21313,7 +21307,8 @@ parameters:
 			path: app/Quotes/Institutions/AlexBank.php
 
 		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
+			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Quotes/Institutions/AlexBank/Calculations.php
 

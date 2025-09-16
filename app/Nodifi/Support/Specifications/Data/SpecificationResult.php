@@ -16,14 +16,14 @@ class SpecificationResult
         private array $messages = [],
     ) {}
 
-    public static function pass(): self
+    public static function pass(array $messages): self
     {
-        return new self(true);
+        return new self(true, $messages);
     }
 
-    public static function fail(): self
+    public static function fail(array $messages): self
     {
-        return new self(false);
+        return new self(false, $messages);
     }
 
     public function passes(): bool

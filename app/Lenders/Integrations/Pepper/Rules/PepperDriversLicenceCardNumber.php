@@ -105,6 +105,8 @@ class PepperDriversLicenceCardNumber implements ValidationRule
                 $this->state?->value,
                 $min,
             ]));
+
+            return;
         }
 
         if ($min > strlen($value)) {

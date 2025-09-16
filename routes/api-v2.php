@@ -606,6 +606,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::prefix('direct-integrations')->name('direct-integrations.')->group(function () {
                     Route::get('supported', DirectIntegrations\GetSupportedDirectIntegrationsController::class)
                         ->name('supported');
+
+                    Route::get('validation', DirectIntegrations\GetValidationController::class)
+                        ->name('validation');
                 });
             });
         });

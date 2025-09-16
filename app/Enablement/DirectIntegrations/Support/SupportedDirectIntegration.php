@@ -2,13 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Enablement\DirectIntegrations\Data;
+namespace App\Enablement\DirectIntegrations\Support;
 
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\Pepper\Specifications\PepperConsumerSpecification;
 use App\Models\Application\Application;
+use App\Nodifi\Support\Specifications\Contracts\Specification;
 
-class SupportedDirectIntegrationData
+class SupportedDirectIntegration
 {
     public function __construct(
         public LenderSlug $lender,
@@ -26,5 +28,13 @@ class SupportedDirectIntegrationData
         }
 
         return $this->lender === $lender && $this->feature === $feature;
+    }
+
+    public function specification(Application $application): ?Specification
+    {
+        return match ([$this->lender, $this->feature]) {
+            [LenderSlug::Pepper, LenderFeature::ConsumerSecured] => new PepperConsumerSpecification($application),
+            default => null,
+        };
     }
 }

@@ -2,13 +2,18 @@
 
 namespace App\Models\Application;
 
+use App\Enums\YesNo;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Reference as ReferenceKind;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+/**
+ * @property-read string $display_name
+ */
 class Reference extends Model
 {
     use HasFactory;
@@ -137,5 +142,14 @@ class Reference extends Model
     public function isLandlord(): bool
     {
         return ReferenceKind::tryFrom($this->kind_id)?->equals(ReferenceKind::landlord()) ?: false;
+    }
+
+    public function displayName(): Attribute
+    {
+        return Attribute::get(fn () => trim(match (true) {
+            YesNo::tryFromNull($this->is_business)?->toBoolean() && filled($this->business_name) => $this->business_name,
+            (! YesNo::tryFromNull($this->is_business)?->toBoolean()) && filled($this->name) => $this->name,
+            default => "Reference {$this->getKey()}",
+        }));
     }
 }

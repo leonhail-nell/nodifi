@@ -36,6 +36,15 @@ final readonly class FinancialObject
         return new self();
     }
 
+    public static function tryFrom(Asset|Liability|Expense|Income|null $entity): ?self
+    {
+        if (is_null($entity)) {
+            return null;
+        }
+
+        return self::from($entity);
+    }
+
     public static function from(Asset|Liability|Expense|Income $entity): self
     {
         return match (true) {

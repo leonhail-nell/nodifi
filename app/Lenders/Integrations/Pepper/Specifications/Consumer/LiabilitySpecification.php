@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 use App\Rules\AcceptedEnum;
 
@@ -78,5 +79,14 @@ class LiabilitySpecification extends ValidatorSpecification
                 'regex' => 'The :attribute cannot contain the "|" character.',
             ],
         ];
+    }
+
+    public function transform(
+        SpecificationMessage $message,
+        string $field,
+        string $errorName,
+        string $errorMessage,
+    ): SpecificationMessage {
+        return $message->model($this->liability);
     }
 }

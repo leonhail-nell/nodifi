@@ -23,7 +23,7 @@ class SupportedLenderData extends Data
     ) {}
 
     /**
-     * @param  \App\Enablement\DirectIntegrations\Data\SupportedDirectIntegrationData[]  $supportedDirectIntegrations
+     * @param  \App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration[]  $supportedDirectIntegrations
      */
     public static function fromSupportedDirectIntegrations(array $supportedDirectIntegrations): array
     {
