@@ -320,6 +320,24 @@ it('maps a stage to valid substages', function (
         'Review',
         'Lender Submission Failed',
     ],
+    'Final Modifications - Approved' => [
+        fn () => ApplicationStatus::approved(),
+        fn () => ApplicationStage::finalModificationsApproved(),
+        'Approved',
+        'Final Approval',
+    ],
+    'Final Modifications - WOAA' => [
+        fn () => ApplicationStatus::approved(),
+        fn () => ApplicationStage::finalModificationsWOAA(),
+        'Approved',
+        'Resubmitted for Approval',
+    ],
+    'Final Modifications - RFS' => [
+        fn () => ApplicationStatus::approved(),
+        fn () => ApplicationStage::finalModificationsRFS(),
+        'Approved',
+        'Resubmission Requested',
+    ],
 ]);
 
 it('syncs the co-pilot relevant application data into NodifiCRM when referred by matches opportunity ID', function () {
