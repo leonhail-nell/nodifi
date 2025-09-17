@@ -111,7 +111,7 @@ class AssisterSubmitService extends ApplicationSubmitService
 
         $this->application->forceFill([
             'target' => ApplicationTarget::assister(),
-            'status' => ApplicationStatus::draft(),
+            'status' => ApplicationStatus::review(),
             'stage' => ApplicationStage::submittingToTarget(),
         ]);
 
@@ -119,16 +119,16 @@ class AssisterSubmitService extends ApplicationSubmitService
 
         if (! $this->isPushApplication()) {
             if ($this->application->leads->contains('form', Form::scenario()->value)) {
-                $this->application->fill([
+                $this->application->update([
+                    'status' => ApplicationStatus::draft(),
                     'stage' => ApplicationStage::active(),
                 ]);
             } else {
-                $this->application->fill([
+                $this->application->update([
+                    'status' => ApplicationStatus::review(),
                     'stage' => ApplicationStage::applicationReview(),
                 ]);
             }
-
-            $this->application->save();
 
             return;
         }
