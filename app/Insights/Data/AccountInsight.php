@@ -7,6 +7,7 @@ namespace App\Insights\Data;
 use App\Data\Casts\SpatieEnumCast;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\WithCast;
 
 final class AccountInsight extends Insight
@@ -17,7 +18,6 @@ final class AccountInsight extends Insight
         #[WithCast(SpatieEnumCast::class)]
         public ?FinancialInstitution $financialInstitution = null,
         public ?string $otherFinancialInstitution = null,
-        public ?float $amount = null,
-        public ?string $currencyCode = null,
+        public ?Money $amount = null,
     ) {}
 }

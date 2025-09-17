@@ -7,6 +7,7 @@ use App\Insights\Processors\EquifaxAccountInsightsProcessor;
 use App\Models\Application\EquifaxReport;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Money\Money;
 use Tests\Concerns\AssertsInsightProcessors;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
@@ -38,43 +39,58 @@ it('can create account insights from an equifax response', function () {
                 liability: Liability::creditCard(),
                 financialInstitution: FinancialInstitution::other(),
                 otherFinancialInstitution: 'AGC TEST P/L',
-                amount: 5_000.00,
-                currencyCode: 'AUD',
+                amount: Money::make(5_000.00),
             )),
             $this->assertAccountInsight(new AccountInsight(
                 liability: Liability::unsecuredPersonalLoan(),
                 financialInstitution: FinancialInstitution::other(),
                 otherFinancialInstitution: 'BLUEDIO',
-                amount: 12_000.00,
-                currencyCode: 'AUD',
+                amount: Money::make(12_000.00),
             )),
             $this->assertAccountInsight(new AccountInsight(
                 liability: null,
                 financialInstitution: FinancialInstitution::other(),
                 otherFinancialInstitution: 'AGC TEST P/L',
                 amount: null,
-                currencyCode: null,
             )),
             $this->assertAccountInsight(new AccountInsight(
                 liability: Liability::carLoan(),
                 financialInstitution: FinancialInstitution::other(),
                 otherFinancialInstitution: 'ITIG TCPIP 003 ACTIVE BRANCH',
                 amount: null,
-                currencyCode: null,
             )),
             $this->assertAccountInsight(new AccountInsight(
                 liability: Liability::unsecuredPersonalLoan(),
                 financialInstitution: FinancialInstitution::other(),
                 otherFinancialInstitution: 'AGC TEST P/L',
                 amount: null,
-                currencyCode: null,
             )),
             $this->assertAccountInsight(new AccountInsight(
                 liability: null,
                 financialInstitution: FinancialInstitution::other(),
                 otherFinancialInstitution: 'AGC LIMITED',
                 amount: null,
-                currencyCode: null,
+            ))
+        );
+});
+
+it('does not create insights for non AUD currencies', function () {
+    $equifaxReport = EquifaxReport::factory()
+        ->create([
+            'response' => $this->xmlFixture('equifax/apply/equifax-apply-non-aud-account'),
+        ]);
+
+    $result = new EquifaxAccountInsightsProcessor()->process($equifaxReport);
+
+    expect($result)
+        ->toBeCollection()
+        ->toHaveCount(1)
+        ->sequence(
+            $this->assertAccountInsight(new AccountInsight(
+                liability: Liability::creditCard(),
+                financialInstitution: FinancialInstitution::other(),
+                otherFinancialInstitution: 'AGC TEST P/L',
+                amount: Money::make(5_000.00),
             ))
         );
 });

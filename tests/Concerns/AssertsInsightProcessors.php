@@ -72,8 +72,7 @@ trait AssertsInsightProcessors
                 ->liability->toBe($accountInsight->liability)
                 ->financialInstitution->toBe($accountInsight->financialInstitution)
                 ->otherFinancialInstitution->toBe($accountInsight->otherFinancialInstitution)
-                ->amount->toBe($accountInsight->amount)
-                ->currencyCode->toBe($accountInsight->currencyCode);
+                ->amount->toEqual($accountInsight->amount);
         };
     }
 

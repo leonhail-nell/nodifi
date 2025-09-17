@@ -26,6 +26,7 @@ use App\Models\Application\EquifaxReport;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
@@ -600,50 +601,43 @@ describe('insights', function () {
                     liability: Liability::carLoan(),
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'AUTO FINANCE COMPANY',
-                    amount: 5_000.00,
-                    currencyCode: 'AUD'
+                    amount: Money::make(5_000.00),
                 )),
                 $this->assertAccountInsight(new AccountInsight(
                     liability: Liability::loanRealEstate(),
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'LARGE BANK',
-                    amount: 1_500_000.00,
-                    currencyCode: 'AUD'
+                    amount: Money::make(1_500_000.00),
                 )),
                 $this->assertAccountInsight(new AccountInsight(
                     liability: Liability::unsecuredPersonalLoan(),
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'LARGE BANK',
-                    amount: 16_000.00,
-                    currencyCode: 'AUD'
+                    amount: Money::make(16_000.00),
                 )),
                 $this->assertAccountInsight(new AccountInsight(
                     liability: Liability::unsecuredPersonalLoan(),
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'LARGE BANK',
-                    amount: 6_000.00,
-                    currencyCode: 'AUD'
+                    amount: Money::make(6_000.00),
                 )),
                 $this->assertAccountInsight(new AccountInsight(
                     liability: Liability::creditCard(),
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'INTERNATIONAL REGIONAL BANK',
-                    amount: 10_000.00,
-                    currencyCode: 'AUD'
+                    amount: Money::make(10_000.00),
                 )),
                 $this->assertAccountInsight(new AccountInsight(
                     liability: null,
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'TELCO PROVIDER',
-                    amount: 0.00,
-                    currencyCode: 'AUD'
+                    amount: Money::make(0.00),
                 )),
                 $this->assertAccountInsight(new AccountInsight(
                     liability: null,
                     financialInstitution: FinancialInstitution::other(),
                     otherFinancialInstitution: 'INTERNATIONAL REGIONAL BANK',
                     amount: null,
-                    currencyCode: null
                 )),
             );
     });

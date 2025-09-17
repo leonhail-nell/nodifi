@@ -18,6 +18,7 @@ use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -59,8 +60,7 @@ class InsightFactory extends Factory
                     liability: Liability::creditCard(),
                     financialInstitution: FinancialInstitution::ANZ(),
                     otherFinancialInstitution: null,
-                    amount: $this->faker->randomFloat(2, 0, 100000),
-                    currencyCode: 'AUD',
+                    amount: Money::make($this->faker->randomFloat(2, 0, 100_000)),
                 ),
             ]);
     }

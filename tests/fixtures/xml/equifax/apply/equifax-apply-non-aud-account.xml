@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+NB: all codes and messages provided in these XML samples are for indicative purposes only and may differ to those used in the actual product.
+-->
+<vs:response response-type="report" xmlns:vs="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd vedascore-apply-v2-0-8.xsd">
+	<vs:product-header>
+		<vs:enquiry-id>141202-V1ND5-01FYB</vs:enquiry-id>
+		<vs:datetime-requested>2014-12-02T15:51:03.371+11:00</vs:datetime-requested>
+		<vs:datetime-generated>2014-12-02T15:51:05.519+11:00</vs:datetime-generated>
+		<vs:client-reference>my-ref-101</vs:client-reference>
+		<vs:operator-id>101</vs:operator-id>
+		<vs:operator-name>John Doe</vs:operator-name>
+		<vs:product-name>VedaScore Apply</vs:product-name>
+		<vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+		<vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+		<vs:product-version>2.0</vs:product-version>
+	</vs:product-header>
+	<vs:product-data>
+		<vs:enquiry-report>
+			<vs:primary-match id-index="1" type="strong"/>
+			<vs:consumer-credit-file>
+				<vs:accounts>
+					<vs:account account-data-level="5" latest-update-date="2014-12-02">
+						<vs:id-references>
+							<vs:id-reference>1</vs:id-reference>
+						</vs:id-references>
+						<vs:account-id>487454DV454</vs:account-id>
+						<vs:original-credit-provider>
+							<vs:name>CRED - 003 ACTIVE BRANCH</vs:name>
+						</vs:original-credit-provider>
+						<vs:latest-credit-provider>
+							<vs:name>AGC TEST P/L</vs:name>
+							<vs:transfer-date>2014-11-05</vs:transfer-date>
+						</vs:latest-credit-provider>
+						<vs:account-type code="CC">Credit Card</vs:account-type>
+						<vs:relationship code="1">Principal's Account (sole)</vs:relationship>
+						<vs:account-holder-count>1</vs:account-holder-count>
+						<vs:account-open-date>2013-12-20</vs:account-open-date>
+						<vs:account-closed-date>2014-11-20</vs:account-closed-date>
+						<vs:loan-payment-method code="P">Principal and Interest in full</vs:loan-payment-method>
+						<vs:term-type code="R">Revolving</vs:term-type>
+						<vs:secured-credit code="S">Secured or Partially Secured</vs:secured-credit>
+						<vs:term-of-loan>120</vs:term-of-loan>
+						<vs:original-maximum-amount-credit currency-code="AUD">5000</vs:original-maximum-amount-credit>
+						<vs:latest-maximum-amount-credit currency-code="AUD">5000</vs:latest-maximum-amount-credit>
+						<vs:is-unlimited-credit>false</vs:is-unlimited-credit>
+						<vs:association-information>
+							<vs:latest-start-date>2013-12-20</vs:latest-start-date>
+							<vs:is-serious-credit-infringement>false</vs:is-serious-credit-infringement>
+						</vs:association-information>
+					</vs:account>
+					<vs:account account-data-level="4" latest-update-date="2014-12-02">
+						<vs:id-references>
+							<vs:id-reference>1</vs:id-reference>
+						</vs:id-references>
+						<vs:account-id>54854SF454</vs:account-id>
+						<vs:original-credit-provider>
+							<vs:name>BLUEDIO</vs:name>
+						</vs:original-credit-provider>
+						<vs:latest-credit-provider>
+							<vs:name>BLUEDIO</vs:name>
+						</vs:latest-credit-provider>
+						<vs:account-type code="PF">Personal Loan (fixed term)</vs:account-type>
+						<vs:relationship code="1">Principal's Account (sole)</vs:relationship>
+						<vs:account-holder-count>1</vs:account-holder-count>
+						<vs:account-open-date>2009-03-02</vs:account-open-date>
+						<vs:account-closed-date>2011-11-22</vs:account-closed-date>
+						<vs:account-reopen-date>2012-01-20</vs:account-reopen-date>
+						<vs:loan-payment-method code="I">Interest only</vs:loan-payment-method>
+						<vs:term-type code="F">Fixed</vs:term-type>
+						<vs:secured-credit code="S">Secured or Partially Secured</vs:secured-credit>
+						<vs:term-of-loan>060</vs:term-of-loan>
+						<vs:original-maximum-amount-credit currency-code="USD">12000</vs:original-maximum-amount-credit>
+						<vs:latest-maximum-amount-credit currency-code="USD">12000</vs:latest-maximum-amount-credit>
+						<vs:is-unlimited-credit>false</vs:is-unlimited-credit>
+						<vs:association-information>
+							<vs:latest-start-date>2009-03-02</vs:latest-start-date>
+							<vs:is-serious-credit-infringement>false</vs:is-serious-credit-infringement>
+						</vs:association-information>
+					</vs:account>
+				</vs:accounts>
+			</vs:consumer-credit-file>
+		</vs:enquiry-report>
+	</vs:product-data>
+</vs:response>

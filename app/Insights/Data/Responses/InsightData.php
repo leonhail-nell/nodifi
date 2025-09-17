@@ -45,11 +45,7 @@ final class InsightData extends Data
                 new InsightFieldData(field: 'liability', value: $insight->asAccount()->liability?->label),
                 new InsightFieldData(field: 'financialInstitution', value: (string) $insight->asAccount()->financialInstitution?->value),
                 new InsightFieldData(field: 'otherFinancialInstitution', value: $insight->asAccount()->otherFinancialInstitution),
-                new InsightFieldData(field: 'amount', value: $insight->asAccount()->amount
-                    ? number_format($insight->asAccount()->amount, 2, thousands_separator: '')
-                    : null
-                ),
-                new InsightFieldData(field: 'currencyCode', value: $insight->asAccount()->currencyCode),
+                new InsightFieldData(field: 'amount', value: $insight->asAccount()->amount?->toDollars()),
             ],
         );
     }

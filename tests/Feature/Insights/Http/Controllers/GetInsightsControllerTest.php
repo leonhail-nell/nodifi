@@ -18,6 +18,7 @@ use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -39,8 +40,7 @@ beforeEach(function () {
                 liability: Liability::creditCard(),
                 financialInstitution: FinancialInstitution::ANZ(),
                 otherFinancialInstitution: null,
-                amount: 100_000.00,
-                currencyCode: 'AUD',
+                amount: Money::make(100_000.00),
             ))->make(),
 
         Insight::factory()
@@ -126,7 +126,7 @@ describe(GetInsightsController::class, function () {
                         ->where('value', null))
                     ->has('data.3', fn (AssertableJson $json) => $json
                         ->where('field', 'amount')
-                        ->where('value', '100000.00'))
+                        ->where('value', '$100,000.00'))
                 )
                 ->has('1', fn (AssertableJson $json) => $json
                     ->has('id')

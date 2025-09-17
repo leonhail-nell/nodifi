@@ -15,6 +15,7 @@ use App\Models\Application\EquifaxReport;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
@@ -43,7 +44,10 @@ final class EquifaxAccountInsightsProcessor implements InsightProcessor
             ->collect()
             ->map(fn ($element) => $this->elementToAccountInsight($element, true));
 
-        return $consumerAccounts->merge($commercialAccounts);
+        return $consumerAccounts
+            ->merge($commercialAccounts)
+            ->filter()
+            ->values();
     }
 
     public function supports(DataSource $dataSource, InsightType $insightType): bool
@@ -52,7 +56,7 @@ final class EquifaxAccountInsightsProcessor implements InsightProcessor
             && $insightType === InsightType::Account;
     }
 
-    private function elementToAccountInsight(Element $element, bool $isCommercial = false): AccountInsight
+    private function elementToAccountInsight(Element $element, bool $isCommercial = false): ?AccountInsight
     {
         $content = $element->getContent();
 
@@ -62,12 +66,15 @@ final class EquifaxAccountInsightsProcessor implements InsightProcessor
         $latestMaximumAmountCredit = $this->elementOrNull($content, 'latest-maximum-amount-credit');
         $currencyCode = $this->elementOrNull($content, 'latest-maximum-amount-credit')?->getAttributes()['currency-code'] ?? null;
 
+        if (filled($currencyCode) && $currencyCode !== 'AUD') {
+            return null;
+        }
+
         return new AccountInsight(
             liability: $this->liability($content, $isCommercial),
             financialInstitution: $financialInstitution,
             otherFinancialInstitution: $financialInstitution === FinancialInstitution::other() ? $equifaxFinancialInstitution : null,
-            amount: filled($latestMaximumAmountCredit?->getContent()) ? (float) $latestMaximumAmountCredit->getContent() : null,
-            currencyCode: $currencyCode,
+            amount: filled($latestMaximumAmountCredit?->getContent()) ? Money::make((float) $latestMaximumAmountCredit->getContent()) : null,
         );
     }
 
