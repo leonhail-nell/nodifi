@@ -18,6 +18,7 @@ use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\DriversLicenceInsight;
+use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\InsightType;
 use App\Jobs\SubmitEquifaxApply;
@@ -644,6 +645,23 @@ describe('insights', function () {
                     amount: null,
                     currencyCode: null
                 )),
+            );
+    });
+
+    it('will create employment insights after an equifax apply report has been completed', function () {
+        expect($this->application->insights)->toBeEmpty();
+
+        SubmitEquifaxApply::dispatch($this->report);
+
+        expect($this->application->refresh()->insights()->type(InsightType::Employment)->get())
+            ->toHaveCount(1)
+            ->sequence(
+                $this->assertEmploymentInsight(new EmploymentInsight(
+                    name: 'TEST EMPLOYER NAME',
+                    status: CurrentPrevious::Current,
+                    firstReportedAt: Date::createFromDate(2020, 9, 14),
+                    lastReportedAt: Date::createFromDate(2020, 9, 14),
+                ))
             );
     });
 });

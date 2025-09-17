@@ -7,6 +7,7 @@ namespace Tests\Concerns;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\DriversLicenceInsight;
+use App\Insights\Data\EmploymentInsight;
 use App\Models\Application as Models;
 use App\Providers\InsightsServiceProvider;
 
@@ -73,6 +74,22 @@ trait AssertsInsightProcessors
                 ->otherFinancialInstitution->toBe($accountInsight->otherFinancialInstitution)
                 ->amount->toBe($accountInsight->amount)
                 ->currencyCode->toBe($accountInsight->currencyCode);
+        };
+    }
+
+    public function assertEmploymentInsight(EmploymentInsight $employmentInsight): callable
+    {
+        return function ($expectation) use ($employmentInsight) {
+            $value = $expectation->value instanceof Models\Insight
+                ? $expectation->value->asEmployment()
+                : $expectation->value;
+
+            expect($value)
+                ->name->toBe($employmentInsight->name)
+                ->occupation->toBe($employmentInsight->occupation)
+                ->status->toBe($employmentInsight->status)
+                ->when(filled($value->firstReportedAt), fn () => expect($value->firstReportedAt->format('Y-m-d'))->toEqual($employmentInsight->firstReportedAt?->format('Y-m-d')))
+                ->when(filled($value->lastReportedAt), fn () => expect($value->lastReportedAt->format('Y-m-d'))->toEqual($employmentInsight->lastReportedAt?->format('Y-m-d')));
         };
     }
 }

@@ -13,12 +13,12 @@ use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
 final class EmploymentInsight extends Insight
 {
     public function __construct(
-        public ?string $name,
-        public ?string $occupation,
-        public CurrentPrevious $status,
+        public ?string $name = null,
+        public ?string $occupation = null,
+        public ?CurrentPrevious $status = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $firstReportedAt,
+        public ?CarbonInterface $firstReportedAt = null,
         #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d', type: CarbonImmutable::class)]
-        public ?CarbonInterface $lastReportedAt,
+        public ?CarbonInterface $lastReportedAt = null,
     ) {}
 }
