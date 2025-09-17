@@ -20,6 +20,7 @@ export interface CustomMotion {
   value: string | number;
   direction?: MotionDirection;
   ease?: TypeOfEasingValue;
+  index?: number;
 }
 
 export const createFadeMotion = (custom: CustomMotion, duration = 0.1) => ({
@@ -69,6 +70,16 @@ export const createSlideAndFadeIn = () => ({
   },
 });
 
+export const pulseAnimation = (custom: CustomMotion) => ({
+  opacity: [0.2, 1, 0.2],
+  scale: [0.3, 1, 0.3],
+  transition: {
+    duration: 1,
+    repeat: Infinity,
+    delay: custom.index ? custom.index * 0.2 : 0,
+  },
+});
+
 export const MotionVariants = {
   fade: (custom: CustomMotion) => createFadeMotion(custom, 0.1),
   slide: (custom: CustomMotion) => createSlideMotion(custom, 0.2),
@@ -77,4 +88,5 @@ export const MotionVariants = {
   grow: (custom: CustomMotion) => createGrowMotion(custom, 0.2),
   spin: (custom: CustomMotion) => createSpinMotion(custom, 1),
   slideAndFadeIn: createSlideAndFadeIn,
+  pulse: pulseAnimation,
 };

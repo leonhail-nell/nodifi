@@ -4,17 +4,17 @@ import { Components } from 'react-markdown';
 
 export const markdownComponents: Components = {
   h1: ({ children }) => (
-    <Typography variant="h4" component="h1" sx={{ mt: 2, mb: 2, fontFamily: 'Rubik' }}>
+    <Typography variant="h4" component="h1" sx={{ mt: 2, mb: 2 }}>
       {children}
     </Typography>
   ),
   h2: ({ children }) => (
-    <Typography variant="h5" component="h2" sx={{ mt: 1.5, mb: 1.5, fontFamily: 'Rubik' }}>
+    <Typography variant="h5" component="h2" sx={{ mt: 1.5, mb: 1.5 }}>
       {children}
     </Typography>
   ),
   h3: ({ children }) => (
-    <Typography variant="h6" component="h3" sx={{ mt: 1, mb: 1, fontFamily: 'Rubik' }}>
+    <Typography variant="h6" component="h3" sx={{ mt: 1, mb: 1 }}>
       {children}
     </Typography>
   ),

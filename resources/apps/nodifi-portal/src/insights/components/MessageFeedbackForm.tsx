@@ -21,6 +21,7 @@ export const MessageFeedbackForm = ({ editPaneRef, onClose, onSubmit, isSubmitti
       padding={1}
       sx={(theme) => ({
         borderRadius: 2,
+        marginTop: 0.5,
         borderColor: theme.palette.grey[300],
         borderWidth: 1,
         borderStyle: 'solid',
@@ -28,8 +29,8 @@ export const MessageFeedbackForm = ({ editPaneRef, onClose, onSubmit, isSubmitti
       })}
     >
       <Stack justifyContent={'space-between'} alignItems={'center'} direction={'row'}>
-        <Typography color={'textSecondary'} variant={'small'}>
-          Tell us more:
+        <Typography color={'textPrimary'} variant={'small'}>
+          Help us improve this response:
         </Typography>
 
         <IconButton size={'small'} onClick={onClose} disabled={isSubmitting}>
@@ -43,12 +44,12 @@ export const MessageFeedbackForm = ({ editPaneRef, onClose, onSubmit, isSubmitti
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         disabled={isSubmitting}
-        placeholder="Add your feedback comments..."
+        placeholder="Your feedback..."
       />
 
       <Stack direction={'row-reverse'}>
         <Button variant={'light'} size={'small'} onClick={handleSubmit} loading={isSubmitting}>
-          Submit
+          Submit Feedback
         </Button>
       </Stack>
     </Stack>

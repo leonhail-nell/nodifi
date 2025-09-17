@@ -1,60 +1,65 @@
-import ThumbDown from '@mui/icons-material/ThumbDown';
-import ThumbUp from '@mui/icons-material/ThumbUp';
-import { IconButton, Stack } from '@mui/material';
+import ContentCopy from '@mui/icons-material/ContentCopy';
+import { IconButton, Stack, Tooltip } from '@mui/material';
 import { InsightsEnumsFeedbackRating, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
 import { UIMessage } from 'ai';
+import { FeedbackButton } from './FeedbackButton.component';
 
 export type MessageFeedbackActionsProps = {
   message: UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>;
-  editingMessageId?: string;
-  feedbackType?: TypeOfInsightsEnumsFeedbackRating | null;
-  onClickFeedback: (messageId: string, rating: TypeOfInsightsEnumsFeedbackRating) => void;
+  onClickFeedback: (rating: TypeOfInsightsEnumsFeedbackRating) => void;
+  onClickCopyResponse: () => void;
   isSubmittingFeedback?: boolean;
 };
 
 export const MessageFeedbackActions = ({
   message,
-  feedbackType,
   onClickFeedback,
+  onClickCopyResponse,
   isSubmittingFeedback,
 }: MessageFeedbackActionsProps) => {
-  if (message.metadata?.rating) {
+  const currentRating = message.metadata?.rating;
+
+  if (currentRating) {
     return (
-      <Stack padding={1}>
-        {message.metadata.rating === InsightsEnumsFeedbackRating.Helpful ? (
-          <ThumbUp fontSize={'small'} />
-        ) : (
-          <ThumbDown fontSize={'small'} />
-        )}
+      <Stack direction="row">
+        <Tooltip
+          title={currentRating === InsightsEnumsFeedbackRating.Helpful ? 'Good Response' : 'Bad Response'}
+          placement={'top'}
+        >
+          <FeedbackButton
+            rating={currentRating}
+            selected
+            onClick={() => onClickFeedback(currentRating)}
+            disabled={isSubmittingFeedback}
+          />
+        </Tooltip>
       </Stack>
     );
   }
 
   return (
-    <Stack direction={'row'} spacing={0.5} padding={0.5}>
-      <IconButton
-        size={'small'}
-        disabled={isSubmittingFeedback}
-        sx={(theme) => ({
-          backgroundColor:
-            feedbackType === InsightsEnumsFeedbackRating.Helpful ? theme.palette.grey[400] : 'transparent',
-        })}
-        onClick={() => onClickFeedback(message.id, InsightsEnumsFeedbackRating.Helpful)}
-      >
-        <ThumbUp fontSize={'small'} />
-      </IconButton>
+    <Stack direction="row">
+      <Tooltip title="Good Response" placement={'top'}>
+        <FeedbackButton
+          rating={InsightsEnumsFeedbackRating.Helpful}
+          onClick={() => onClickFeedback(InsightsEnumsFeedbackRating.Helpful)}
+          disabled={isSubmittingFeedback}
+        />
+      </Tooltip>
 
-      <IconButton
-        size={'small'}
-        disabled={isSubmittingFeedback}
-        sx={(theme) => ({
-          backgroundColor:
-            feedbackType === InsightsEnumsFeedbackRating.NotHelpful ? theme.palette.grey[400] : 'transparent',
-        })}
-        onClick={() => onClickFeedback(message.id, InsightsEnumsFeedbackRating.NotHelpful)}
-      >
-        <ThumbDown fontSize={'small'} />
-      </IconButton>
+      <Tooltip title="Bad Response" placement={'top'}>
+        <FeedbackButton
+          rating={InsightsEnumsFeedbackRating.NotHelpful}
+          onClick={() => onClickFeedback(InsightsEnumsFeedbackRating.NotHelpful)}
+          disabled={isSubmittingFeedback}
+        />
+      </Tooltip>
+
+      <Tooltip title="Copy Response" placement={'top'}>
+        <IconButton size={'small'} onClick={onClickCopyResponse}>
+          <ContentCopy fontSize={'small'} />
+        </IconButton>
+      </Tooltip>
     </Stack>
   );
 };

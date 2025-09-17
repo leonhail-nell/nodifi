@@ -850,6 +850,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::prefix('message')->name('messages.')->group(function () {
                 Route::post('/{interactionMessage}/feedback', Insights\CreateInteractionMessageFeedbackController::class)->name('feedback.store');
                 Route::put('/{interactionMessage}/feedback', Insights\UpdateInteractionMessageFeedbackController::class)->name('feedback.update');
+                Route::delete('/{interactionMessage}/feedback', Insights\DeleteInteractionMessageFeedbackController::class)->name('feedback.destroy');
             });
         });
     });
