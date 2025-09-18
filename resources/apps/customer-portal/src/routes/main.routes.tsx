@@ -1,12 +1,22 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
-import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
-import { createBrowserRouter, Navigate, RouteObject, RouterProvider } from 'react-router-dom';
+import { ApplicationErrorBoundary, AuthLayout, PageLoader, RoleTreeViewModeProvider } from '@nodifi/ui';
+import { QueryClient } from '@tanstack/react-query';
+import {
+  createBrowserRouter,
+  LoaderFunctionArgs,
+  Navigate,
+  redirect,
+  RouteObject,
+  RouterProvider,
+} from 'react-router-dom';
+import { applicationLoader } from './loaders/applicationLoader';
+import { businessApplicationLoader } from './loaders/businessApplicationLoader';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 import { paths } from './paths';
 
-export const mainRoutes = (): RouteObject[] => [
+export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.home.path,
     element: <Navigate to={paths.applications.path} />,
@@ -70,11 +80,17 @@ export const mainRoutes = (): RouteObject[] => [
                 children: [
                   {
                     index: true,
-                    lazy: async () => await import('@/pages/Application/ApplicationHome.page').then(convertModule()),
+                    loader: async ({ params: { application } }) =>
+                      await applicationLoader({ queryClient, application: application }),
                   },
                   {
                     path: paths.applications.application.individual.path,
                     children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/Application/IndividualApplicationHome.page').then(convertModule()),
+                      },
                       {
                         path: paths.applications.application.individual.people.path,
                         children: [
@@ -157,6 +173,64 @@ export const mainRoutes = (): RouteObject[] => [
                       },
                     ],
                   },
+                  {
+                    path: paths.applications.application.business.path,
+                    element: <RoleTreeViewModeProvider />,
+                    children: [
+                      {
+                        index: true,
+                        loader: async ({ params: { application } }) =>
+                          await businessApplicationLoader({ queryClient, application: application }),
+                      },
+                      {
+                        path: paths.applications.application.business.entities.path,
+                        children: [
+                          {
+                            path: paths.applications.application.business.entities.structure.path,
+                            children: [
+                              {
+                                index: true,
+                                lazy: async () =>
+                                  await import(
+                                    '@/pages/Application/BusinessApplication/BusinessApplicationHome.page'
+                                  ).then(convertModule()),
+                              },
+                              {
+                                path: paths.applications.application.business.entities.structure.node.path,
+                                children: [
+                                  {
+                                    index: true,
+                                    loader: async ({
+                                      params: { application, structure, node },
+                                    }: LoaderFunctionArgs) => {
+                                      if (!application || !structure || !node) {
+                                        throw new Response('Missing parameters', { status: 400 });
+                                      }
+
+                                      redirect(
+                                        paths.applications.application.business.entities.structure.node.details.href(
+                                          application,
+                                          structure,
+                                          node
+                                        )
+                                      );
+                                    },
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.node.details.path,
+                                    lazy: async () =>
+                                      await import('@/pages/Application/BusinessApplication/NodeIndex.page').then(
+                                        convertModule()
+                                      ),
+                                  },
+                                ],
+                              },
+                            ],
+                          },
+                        ],
+                      },
+                    ],
+                  },
                 ],
               },
             ],
@@ -180,4 +254,6 @@ export const mainRoutes = (): RouteObject[] => [
   },
 ];
 
-export const MainRoutesProvider = () => <RouterProvider router={createBrowserRouter(mainRoutes())} />;
+export const MainRoutesProvider = ({ queryClient }: { queryClient: QueryClient }) => (
+  <RouterProvider router={createBrowserRouter(mainRoutes({ queryClient }))} />
+);

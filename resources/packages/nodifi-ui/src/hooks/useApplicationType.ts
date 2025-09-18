@@ -4,9 +4,10 @@ import { useApplication } from './useApplication';
 
 export const useApplicationType = () => {
   const { application } = useParams();
-  const { data: applicationData } = useApplication(application);
+  const { data: applicationData, isLoading } = useApplication(application);
 
   return {
+    isLoading,
     isIndividualForBusiness:
       applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === true,
     isIndividualNotForBusiness:

@@ -1,0 +1,92 @@
+import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
+import { paths } from '@/routes/paths';
+import AttachMoney from '@mui/icons-material/AttachMoney';
+import HouseOutlined from '@mui/icons-material/HouseOutlined';
+import PortraitOutlined from '@mui/icons-material/PortraitOutlined';
+import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
+import { Divider, Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
+import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useNode } from '@nodifi/ui';
+import { useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+
+const NodeIndex = () => {
+  const { application, structure, node } = useParams();
+  const { data: nodeData } = useNode(application, node);
+
+  const isPersonEntity = useMemo(() => nodeData?.entity.kind.id === NodifiEnumKindsPerson.Individual, [nodeData]);
+
+  if (!application || !node || !structure || !nodeData) {
+    return null;
+  }
+
+  return (
+    <PageContainer disableGutters={false} size={'md'}>
+      <PageHeader>
+        <NavigationBack
+          to={paths.applications.application.business.entities.structure.href(application, structure)}
+          label={'Application'}
+        />
+        <PageTitle title={nodeData?.entity.name} />
+      </PageHeader>
+
+      <PageContent>
+        <Stack>
+          <Typography variant={'small'} fontWeight={600}>
+            Application Details
+          </Typography>
+
+          {isPersonEntity ? (
+            <Stack divider={<Divider />}>
+              <ApplicationHomeNavButton
+                icon={<PortraitOutlined />}
+                label={'Personal Information'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+
+              <ApplicationHomeNavButton
+                icon={<AttachMoney />}
+                label={'Income'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+
+              <ApplicationHomeNavButton
+                icon={<HouseOutlined />}
+                label={'Assets & Liabilities'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+
+              <ApplicationHomeNavButton
+                icon={<ReceiptOutlined />}
+                label={'Expenses'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+            </Stack>
+          ) : (
+            <Stack divider={<Divider />}>
+              <ApplicationHomeNavButton
+                icon={<PortraitOutlined />}
+                label={'Details'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+
+              <ApplicationHomeNavButton
+                icon={<AttachMoney />}
+                label={'Income'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+
+              <ApplicationHomeNavButton
+                icon={<HouseOutlined />}
+                label={'Assets & Liabilities'}
+                to={paths.applications.application.business.entities.structure.href(application, structure)}
+              />
+            </Stack>
+          )}
+        </Stack>
+      </PageContent>
+    </PageContainer>
+  );
+};
+
+export default NodeIndex;

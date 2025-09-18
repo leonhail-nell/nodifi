@@ -97,6 +97,7 @@ use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\GetAvailableOwnersController;
 use App\Http\Controllers\Api\Application\GetCustomerApplicationsController;
+use App\Http\Controllers\Api\Application\GetCustomerBusinessApplicationController;
 use App\Http\Controllers\Api\Application\GetCustomerIndividualApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\Application\SubmitCustomerApplicationController;
@@ -237,6 +238,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
             Route::prefix('{application:guid}/customer')->name('customer.')->group(function () {
+                Route::get('business', GetCustomerBusinessApplicationController::class)->name('business-application');
                 Route::get('individual', GetCustomerIndividualApplicationController::class)->name('individual-application');
                 Route::post('submit-application', SubmitCustomerApplicationController::class)->name('submit-application');
             });

@@ -10,7 +10,7 @@ export const useUpdateSpv = () => {
     mutationFn: ({ application, spv, purpose }: UpdateSpecialPurposeVehicleParams) =>
       clientApi.patch(`applications/${application}/forms/role-tree/spv/${spv}`, { purpose }),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

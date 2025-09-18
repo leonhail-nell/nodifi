@@ -114,7 +114,7 @@ const Expenses = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.href(application)} />
+        <NavigationBack to={paths.applications.application.individual.href(application)} />
 
         <PageTitle title={'Monthly Expenses'} />
       </PageHeader>
@@ -135,7 +135,7 @@ const Expenses = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.href(application)),
+          onClick: () => navigate(paths.applications.application.individual.href(application)),
         }}
       />
     </PageContainer>

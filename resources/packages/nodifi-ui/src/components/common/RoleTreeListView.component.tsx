@@ -1,0 +1,129 @@
+import Add from '@mui/icons-material/Add';
+import LanOutlined from '@mui/icons-material/LanOutlined';
+import TableRowsIcon from '@mui/icons-material/TableRows';
+import { Button, List, Stack, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { useRoleTreeViewModeContext } from '../../providers';
+import { RoleTreeListNode } from './RoleTreeListNode.component';
+
+export interface RoleTreeListViewProps {
+  roleTree?: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData;
+  currentStructureId: string;
+  handleChangePrimaryEntity?: () => void;
+  handleNodeClick?: (structureId?: string, childId?: string) => void;
+  handleNodeDelete?: (childId?: string) => void;
+}
+
+export const RoleTreeListView = ({
+  roleTree,
+  currentStructureId,
+  handleNodeClick,
+  handleNodeDelete,
+}: RoleTreeListViewProps) => {
+  const { setViewMode } = useRoleTreeViewModeContext();
+
+  const tabLabel = useCallback((node: App.ApplicationForms.RoleTree.Data.Responses.NodeData, isActive: boolean) => {
+    return (
+      <Stack direction={'column'} alignItems={'center'}>
+        <Typography variant={'body2'} color={isActive ? 'primary.main' : 'textSecondary'}>
+          {node.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Entity' : node.meta.purpose}
+        </Typography>
+        <Typography color={isActive ? 'primary.main' : 'textSecondary'}>{node.entity.name}</Typography>
+      </Stack>
+    );
+  }, []);
+
+  const currentStructure = useMemo(() => {
+    return roleTree?.structures.find((structure) => structure.id === currentStructureId);
+  }, [roleTree?.structures, currentStructureId]);
+
+  const renderTreeNodes = useCallback(
+    (nodes: App.ApplicationForms.RoleTree.Data.Responses.NodeData[], depth = 0): React.ReactElement[] => {
+      return nodes.map((node, index) => (
+        <RoleTreeListNode
+          key={node.id}
+          node={node}
+          depth={depth}
+          isPrimaryStructure={nodes.at(0)?.kind.id === NodifiEnumKindsPart.Applicant}
+          hasSiblings={nodes.length > 1 && index < nodes.length - 1}
+          handleNodeClick={() => handleNodeClick?.(node.id)}
+          handleOnDeleteNode={() => handleNodeDelete?.(node.id)}
+          renderChildren={(children) => renderTreeNodes(children, depth + 1)}
+        />
+      ));
+    },
+    [handleNodeClick, handleNodeDelete]
+  );
+
+  if (!roleTree) {
+    console.error('No role tree data provided to RoleTreeListView');
+    return null;
+  }
+
+  return (
+    <Stack spacing={2} alignItems={'center'}>
+      <ToggleButtonGroup
+        exclusive
+        sx={{
+          display: { xs: 'flex', md: 'none' },
+          alignSelf: 'flex-end',
+        }}
+      >
+        <ToggleButton value={'tree'} onClick={() => setViewMode('tree')}>
+          <LanOutlined />
+        </ToggleButton>
+        <ToggleButton value={'table'} selected>
+          <TableRowsIcon />
+        </ToggleButton>
+      </ToggleButtonGroup>
+
+      {currentStructure && (
+        <>
+          <Stack
+            direction={'row'}
+            justifyContent={'space-between'}
+            sx={{ borderBottom: 1, borderColor: 'divider', width: '100%' }}
+          >
+            <Tabs variant={'scrollable'} scrollButtons={'auto'} value={currentStructureId}>
+              {roleTree?.structures?.map((rootStructure, index) => (
+                <Tab
+                  id={`${rootStructure.entity.name}-${index}`}
+                  key={index}
+                  component={Link}
+                  to={`../${rootStructure.id}`}
+                  sx={{ maxWidth: '250px' }}
+                  label={tabLabel(rootStructure, currentStructureId === rootStructure.id)}
+                  value={rootStructure.id}
+                />
+              ))}
+            </Tabs>
+
+            <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
+              <Link to={`./`}>
+                <Button variant={'text'} startIcon={<Add />}>
+                  Entity
+                </Button>
+              </Link>
+            </Stack>
+          </Stack>
+
+          <List disablePadding sx={{ width: '100%' }}>
+            {renderTreeNodes([currentStructure])}
+          </List>
+        </>
+      )}
+
+      <Button
+        variant={'light'}
+        color={'primary'}
+        startIcon={<LanOutlined />}
+        sx={{ display: { xs: 'none', md: 'inline-flex' } }}
+        onClick={() => setViewMode('tree')}
+      >
+        Show Tree View
+      </Button>
+    </Stack>
+  );
+};

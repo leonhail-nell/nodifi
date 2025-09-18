@@ -55,3 +55,16 @@ export interface PlatformProviderProps {
   children: ReactNode;
   platform: TypeOfEnumsPlatform;
 }
+
+export type RoleTreeViewMode = 'list' | 'tree';
+
+export interface RoleTreeViewModeProviderContext {
+  viewMode: RoleTreeViewMode;
+  setViewMode: (mode: RoleTreeViewMode) => void;
+  isListView: boolean;
+  isTreeView: boolean;
+}
+
+export interface RoleTreeViewModeProviderProps {
+  children: ReactNode;
+}

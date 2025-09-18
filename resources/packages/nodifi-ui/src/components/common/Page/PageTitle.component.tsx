@@ -142,10 +142,6 @@ export const PageTitle = ({
                   <Stack>{subtitle}</Stack>
                 ) : (
                   <Typography
-                    mt={{
-                      xs: 2,
-                      md: 0,
-                    }}
                     {...subtitleProps}
                     variant="h3"
                     alignSelf={'start'}

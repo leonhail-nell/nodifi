@@ -39,7 +39,7 @@ class ClientPortalWelcomeNotification extends Notification
         return (new ClientPortalWelcomeMailable(
             client: $this->client,
             url: $this->url(),
-            theme: $this->systemTheme($this->broker)
+            theme: $this->clientTheme($this->broker)
         ))
             ->from(config('mail.from.nodifi.address'), 'Nodifi')
             ->subject('Welcome')
@@ -50,7 +50,7 @@ class ClientPortalWelcomeNotification extends Notification
     {
         return [
             'url' => $this->url(),
-            ...$this->systemTheme($this->broker)->toArray(),
+            ...$this->clientTheme($this->broker)->toArray(),
         ];
     }
 

@@ -155,7 +155,7 @@ const PersonDetails = () => {
       { application, person },
       {
         onSuccess: () => {
-          navigate(paths.applications.application.href(application));
+          navigate(paths.applications.application.individual.href(application));
           closeRemoveFromApplication();
         },
         onError: () => addNotification({ title: 'Failed to remove person from application', severity: 'error' }),
@@ -227,7 +227,7 @@ const PersonDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.href(application)} label={'Application'} />
+        <NavigationBack to={paths.applications.application.individual.href(application)} label={'Application'} />
 
         <PageTitle title={activePersonNode?.entity.name} subtitle={activePersonNode?.kind.name} />
       </PageHeader>
@@ -322,7 +322,7 @@ const PersonDetails = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.href(application)),
+          onClick: () => navigate(paths.applications.application.individual.href(application)),
         }}
       />
     </PageContainer>

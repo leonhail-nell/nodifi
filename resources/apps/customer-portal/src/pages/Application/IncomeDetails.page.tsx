@@ -21,7 +21,7 @@ const IncomeDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.href(application)} />
+        <NavigationBack to={paths.applications.application.individual.href(application)} />
 
         <PageTitle title={'Income & Employment History'} subtitle={incomeData?.name} />
       </PageHeader>

@@ -14,6 +14,7 @@ export const useDeleteNode = () => {
       queryClient.invalidateQueries({
         queryKey: QueryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),
       });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application ?? '') });
     },
   });
 };

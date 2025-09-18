@@ -54,7 +54,7 @@ export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
 
       {!!filterEntities.length &&
         filterEntities.map((entity) => (
-          <ListItemButton onClick={() => onClick(entity)}>
+          <ListItemButton key={entity.id} onClick={() => onClick(entity)}>
             <EntityRow row={entity} />
           </ListItemButton>
         ))}

@@ -23,7 +23,7 @@ import {
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-export const IndividualApplicationHome = () => {
+const IndividualApplicationHome = () => {
   const { application } = useParams();
   const { data: applicationData } = useCustomerIndividualApplication(application);
   const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
@@ -234,3 +234,5 @@ export const IndividualApplicationHome = () => {
     </PageContainer>
   );
 };
+
+export default IndividualApplicationHome;

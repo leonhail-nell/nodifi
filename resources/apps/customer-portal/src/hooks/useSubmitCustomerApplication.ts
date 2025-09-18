@@ -8,7 +8,7 @@ export const useSubmitCustomerApplication = () => {
     mutationFn: (application: string) => clientApi.post(`applications/${application}/customer/submit-application`),
     onSuccess: (_, application) => {
       queryClient.invalidateQueries({
-        queryKey: ['application', application, 'customer', 'individual'],
+        queryKey: ['application', application, 'details', 'customer'],
       });
     },
   });

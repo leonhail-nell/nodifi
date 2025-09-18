@@ -71,7 +71,7 @@ const CreatePerson = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.href(application)} />
+        <NavigationBack to={paths.applications.application.individual.href(application)} />
 
         <PageTitle title={'Add Person'} />
       </PageHeader>

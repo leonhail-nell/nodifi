@@ -170,7 +170,7 @@ const ClientPortalConfiguration = () => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack
           to={paths.applications.application.loanDetails.href(application)}
@@ -273,7 +273,7 @@ const ClientPortalConfiguration = () => {
           text: recipient?.clientPortalAccessSent ? 'Resend Invite' : 'Send Invite',
           onClick: handleSendInvite,
           buttonProps: {
-            disabled: !recipient || !isDirty,
+            disabled: !recipient,
             startIcon: <Send />,
             loading: isPending,
           },

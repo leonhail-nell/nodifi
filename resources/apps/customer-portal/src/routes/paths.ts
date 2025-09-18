@@ -51,6 +51,7 @@ export const paths = {
       href: (applicationId: string) => `/applications/${applicationId}` as const,
       individual: {
         path: 'individual',
+        href: (applicationId: string) => `/applications/${applicationId}/individual` as const,
         people: {
           path: 'people',
           person: {
@@ -107,6 +108,26 @@ export const paths = {
           path: 'bank-statements/:hash',
           href: (applicationId: string, hashId: string) =>
             `/applications/${applicationId}/individual/bank-statements/${hashId}` as const,
+        },
+      },
+      business: {
+        path: 'business',
+        href: (applicationId: string) => `/applications/${applicationId}/business` as const,
+        entities: {
+          path: 'entities',
+          structure: {
+            path: ':structure',
+            href: (application: string, structure: string) =>
+              `/applications/${application}/business/entities/${structure}` as const,
+            node: {
+              path: ':node',
+              details: {
+                path: 'details',
+                href: (application: string, structure: string, node: string) =>
+                  `/applications/${application}/business/entities/${structure}/${node}/details` as const,
+              },
+            },
+          },
         },
       },
     },

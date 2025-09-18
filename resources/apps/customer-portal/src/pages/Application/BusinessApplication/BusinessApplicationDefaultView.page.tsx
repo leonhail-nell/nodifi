@@ -1,0 +1,221 @@
+import { BankStatementNavButton } from '@/components/Application/BankStatementNavButton.component';
+import { useCustomerBusinessApplication } from '@/hooks/useCustomerBusinessApplication';
+import { useSubmitCustomerApplication } from '@/hooks/useSubmitCustomerApplication';
+import { paths } from '@/routes/paths';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
+import { Alert, Button, Chip, Divider, Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import {
+  EntitySearchDrawer,
+  LayoutGrid,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  RoleTreeListView,
+  useDeleteNode,
+  useNotifications,
+} from '@nodifi/ui';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+
+export const BusinessApplicationDefaultView = () => {
+  const navigate = useNavigate();
+  const { application, structure } = useParams();
+  const { addNotification } = useNotifications();
+  const { mutate: deleteNode } = useDeleteNode();
+  const { data: applicationData } = useCustomerBusinessApplication(application);
+  const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
+
+  const handleNodeClick = useCallback(
+    (childId?: string) => {
+      if (!application || !structure || !childId) {
+        console.error('Missing required parameters to navigate to node');
+        return;
+      }
+
+      navigate(
+        paths.applications.application.business.entities.structure.node.details.href(application, structure, childId)
+      );
+    },
+    [application, navigate, structure]
+  );
+
+  const handleNodeDelete = useCallback(
+    (childId?: string) => {
+      if (!application || !childId) {
+        console.error('Missing required parameters to delete a node');
+        return;
+      }
+
+      deleteNode(
+        { application, node: childId },
+        {
+          onSuccess: () => addNotification({ title: 'Node deleted successfully', severity: 'success' }),
+          onError: () => addNotification({ title: 'Error deleting node', severity: 'error' }),
+        }
+      );
+    },
+    [addNotification, application, deleteNode]
+  );
+
+  const formattedCreatedDate = useMemo(
+    () =>
+      applicationData?.createdAt
+        ? new Date(applicationData.createdAt).toLocaleDateString('en-US', {
+            month: 'long',
+            year: 'numeric',
+          })
+        : null,
+    [applicationData?.createdAt]
+  );
+
+  const handleSubmitApplication = () => {
+    if (!application) {
+      console.error('Application ID is missing. Cannot submit application.');
+      return;
+    }
+    submitApplication(application, {
+      onSuccess: () =>
+        addNotification({
+          severity: 'success',
+          title: 'Application submitted successfully.',
+        }),
+      onError: () =>
+        addNotification({
+          severity: 'error',
+          title: 'An error occurred while submitting your application. Please try again.',
+        }),
+    });
+  };
+
+  if (!application || !structure || !applicationData) {
+    return null;
+  }
+
+  return (
+    <PageContainer disableGutters={false} size={'md'}>
+      <PageHeader marginBottom={4}>
+        <NavigationBack to={paths.applications.href()} />
+
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          justifyContent={'space-between'}
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          spacing={1}
+        >
+          <PageTitle title={'Application'} subtitle={formattedCreatedDate} />
+
+          <Stack direction={'row'} spacing={3} alignItems={'center'}>
+            <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
+              # {applicationData.id}
+            </Typography>
+
+            <Chip
+              label={t(`clientPortal.application.status`, applicationData.status)}
+              variant={'light'}
+              color={'info'}
+            />
+          </Stack>
+        </Stack>
+      </PageHeader>
+
+      <PageContent>
+        <Stack spacing={2}>
+          {applicationData.factFindLocked && (
+            <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
+              <Stack>
+                Application Locked
+                <Typography color={'inherit'}>
+                  This application is locked and can not be edited at this time. Please contact your broker if you need
+                  to make edits.
+                </Typography>
+              </Stack>
+            </Alert>
+          )}
+
+          <Typography variant={'h3'}>Entities and Individuals</Typography>
+
+          <Stack>
+            <Stack direction={'row'} alignItems={'flex-start'}>
+              <Typography color={'textSecondary'} variant={'body2'} sx={{ minWidth: 24 }} component={'span'}>
+                1.
+              </Typography>
+              <Typography color={'textSecondary'} component={'span'}>
+                <Typography color={'textSecondary'} variant={'body2'} component={'span'}>
+                  Build The Ownership Tree:
+                </Typography>{' '}
+                Start by mapping out all the different entities and individuals who form the ownership tree. Any other
+                businesses not part of the ownership can be added via the + Entity function.
+              </Typography>
+            </Stack>
+            <Stack direction={'row'} alignItems={'flex-start'}>
+              <Typography color={'textSecondary'} variant={'body2'} sx={{ minWidth: 24 }} component={'span'}>
+                2.
+              </Typography>
+              <Typography color={'textSecondary'} component={'span'}>
+                <Typography color={'textSecondary'} variant={'body2'} component={'span'}>
+                  Select an entity or business to edit:
+                </Typography>{' '}
+                Each item added to the tree has a selection of data which can be added to it. Select a row to start
+                adding details and relevant data.
+              </Typography>
+            </Stack>
+          </Stack>
+
+          <RoleTreeListView
+            roleTree={applicationData.roleTree}
+            currentStructureId={structure}
+            handleNodeClick={handleNodeClick}
+            handleNodeDelete={handleNodeDelete}
+          />
+
+          <Typography variant={'h3'}>Bank Statements</Typography>
+
+          <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
+            <Stack spacing={1}>
+              <Typography color={'textSecondary'} variant={'small'}>
+                As part of the application process we need to collect bank statements as supporting documents in order
+                to assess your loan application and gain a full picture of your recent finances.
+              </Typography>
+
+              <Typography color={'textSecondary'} variant={'small'}>
+                To upload your statements please select who’s statements you are uploading from the options shown.
+              </Typography>
+
+              <Typography color={'textSecondary'} variant={'small'}>
+                Bank statements are collected through our online portal with this service provided in partnership with
+                Illion Open Banking solutions at no cost to you.
+              </Typography>
+            </Stack>
+
+            <Stack spacing={1} divider={<Divider />}>
+              {applicationData.bankStatementRequests.map((request) => (
+                <BankStatementNavButton key={request.id} applicationId={application} bankStatementRequest={request} />
+              ))}
+            </Stack>
+          </LayoutGrid>
+
+          {!applicationData.factFindLocked && (
+            <Stack alignItems={'center'}>
+              <Button
+                variant={'contained'}
+                sx={{
+                  width: { xs: '100%' },
+                  maxWidth: 420,
+                }}
+                onClick={handleSubmitApplication}
+                loading={isPending}
+              >
+                Submit Application
+              </Button>
+            </Stack>
+          )}
+        </Stack>
+      </PageContent>
+
+      <EntitySearchDrawer onSuccess={() => navigate(paths.applications.application.business.href(application))} />
+    </PageContainer>
+  );
+};

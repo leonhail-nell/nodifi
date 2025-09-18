@@ -18,6 +18,7 @@ export const useChangePrimaryEntity = () => {
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'enquiry'] });
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'role-tree'] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'details'] });
     },
   });
 };

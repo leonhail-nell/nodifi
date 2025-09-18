@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Applications\Customer;
 
 use App\Data\Data;
+use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -20,6 +21,7 @@ class ApplicationData extends Data
         public string $guid,
         public string $loanDescription,
         public Money $requiredLoanAmount,
+        public ?ApplicationFormType $formType,
         public ?ProductType $productType,
         public bool $locked,
         public ApplicationStatus $status,
@@ -32,7 +34,8 @@ class ApplicationData extends Data
         return new self(
             id: $application->id,
             guid: $application->guid ?: '',
-            loanDescription: $application->loan->description ?? '',
+            formType: $application->application_form_type,
+            loanDescription: filled($application->loan?->description) ? $application->loan->description : $application->name ?? '',
             requiredLoanAmount: Money::make($application->loan?->actual_required_loan_amount),
             productType: $application->loan?->product_type ?: ProductType::defaultForApplication($application),
             locked: $application->fact_find_locked,

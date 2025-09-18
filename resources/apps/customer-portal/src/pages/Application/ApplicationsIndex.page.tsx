@@ -2,6 +2,7 @@ import { ApplicationCard } from '@/components/Application/ApplicationCard.compon
 import { useCustomerApplications } from '@/hooks/useCustomerApplications';
 import { paths } from '@/routes/paths';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
+import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { LayoutGrid, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
 import { Link } from 'react-router-dom';
 
@@ -13,15 +14,22 @@ const ApplicationsIndex = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'}>
+    <PageContainer disableGutters={false} size={'md'}>
       <PageHeader marginBottom={4}>
         <PageTitleWithIcon title={'My Applications'} icon={SummarizeOutlined} />
       </PageHeader>
 
-      <PageContent width={'100%'}>
-        <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={4}>
+      <PageContent>
+        <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={4}>
           {applications.map((application) => (
-            <Link key={application.guid} to={paths.applications.application.href(application.guid)}>
+            <Link
+              key={application.guid}
+              to={
+                application.formType === EnumsApplicationsApplicationFormType.Individual
+                  ? paths.applications.application.individual.href(application.guid)
+                  : paths.applications.application.business.href(application.guid)
+              }
+            >
               <ApplicationCard
                 productType={application.productType}
                 loanDescription={application.loanDescription.split(',')}

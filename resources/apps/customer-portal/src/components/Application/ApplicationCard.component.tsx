@@ -13,13 +13,13 @@ type ApplicationCardProps = {
 
 export const ApplicationCard = ({ productType, loanDescription, loanAmount, status, locked }: ApplicationCardProps) => {
   return (
-    <Card elevation={8} sx={{ minHeight: '270px', width: '100%', height: '100%' }}>
+    <Card elevation={8} sx={{ maxWidth: '412px', width: '100%', height: '100%' }}>
       <CardActionArea sx={{ height: '100%' }}>
         <Stack sx={{ height: '100%' }}>
           <Stack
             direction={'row'}
             alignItems={'center'}
-            justifyContent={'center'}
+            justifyContent={'start'}
             spacing={1}
             sx={{
               borderTopLeftRadius: 2,
@@ -74,7 +74,7 @@ export const ApplicationCard = ({ productType, loanDescription, loanAmount, stat
                 {loanAmount ?? '$0'}
               </Typography>
 
-              <Chip variant={'light'} label={status} />
+              <Chip variant={'light'} color={'info'} label={status} />
             </Stack>
           </Stack>
 

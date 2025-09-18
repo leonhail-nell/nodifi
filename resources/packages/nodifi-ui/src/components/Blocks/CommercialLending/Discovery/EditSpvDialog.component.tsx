@@ -10,11 +10,12 @@ export interface EditSpvDialogProps extends BaseDialogProps {
   title: string;
   purpose: string;
   description?: string;
+  spvId?: string;
   onClose: () => void;
   onDelete?: () => void;
 }
 
-export const EditSpvDialog = ({ title, purpose, actions, onClose, onDelete, ...rest }: EditSpvDialogProps) => {
+export const EditSpvDialog = ({ title, purpose, actions, spvId, onClose, onDelete, ...rest }: EditSpvDialogProps) => {
   const { register, handleSubmit } = useForm<{ purpose: string }>({
     defaultValues: {
       purpose,
@@ -32,7 +33,7 @@ export const EditSpvDialog = ({ title, purpose, actions, onClose, onDelete, ...r
     handleSubmit(
       (data) => {
         updateSpv(
-          { application, spv: structure, purpose: data.purpose },
+          { application, spv: spvId ?? structure, purpose: data.purpose },
           {
             onSuccess: () => {
               revalidator.revalidate();

@@ -42,7 +42,7 @@ export const App = () => {
               <PlatformProvider platform={EnumsPlatform.CustomerPortal}>
                 <NotificationsProvider>
                   <LayoutProvider>
-                    <MainRoutesProvider />
+                    <MainRoutesProvider queryClient={queryClient} />
                   </LayoutProvider>
                 </NotificationsProvider>
               </PlatformProvider>

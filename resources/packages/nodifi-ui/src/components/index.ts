@@ -11,6 +11,8 @@ export { AbnLookupFilters } from './AbnLookup/AbnLookupFilters.component';
 export type { FilterType } from './AbnLookup/AbnLookupFilters.component';
 export { AbnLookupTable } from './AbnLookup/AbnLookupTable.component';
 export { PageTitleMeta } from './common/Page/PageTitleMeta.component';
+export { RoleTreeListNode } from './common/RoleTreeListNode.component';
+export { RoleTreeListView } from './common/RoleTreeListView.component';
 
 // Root components
 export { AddScenarioForm } from './AddScenarioForm.component';
