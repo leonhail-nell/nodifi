@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import {
@@ -207,6 +208,7 @@ const QuoteResultsPage = () => {
               isForBusiness={data.type === EnumsApplicationsProductType.ChattelMortgageSSA}
               error={getServerError(runQuoteError)}
               generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
+              onClickBack={() => navigate(paths.quotes.href())}
             />
           )}
         </FormProvider>

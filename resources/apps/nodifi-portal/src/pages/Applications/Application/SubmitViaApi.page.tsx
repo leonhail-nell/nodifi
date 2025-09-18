@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { CircularProgress, Stack, Typography } from '@mui/material';
 import { getAccessToken } from '@nodifi/auth';
 import {
@@ -91,10 +92,7 @@ const SubmitViaApi = (): ReactElement => {
   return (
     <Stack sx={{ height: '100%' }}>
       <Stack p={2}>
-        <NavigationBack
-          label="Application Summary"
-          buttonProps={{ onClick: () => navigate(`/v2/applications/${application}/loan-details`) }}
-        />
+        <NavigationBack label="Application Summary" to={paths.applications.application.loanDetails.href(application)} />
       </Stack>
       {loading && (
         <Stack spacing={2} justifyContent="center" alignItems="center" flexGrow={1} alignSelf="center">

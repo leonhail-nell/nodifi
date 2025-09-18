@@ -1,19 +1,14 @@
-import {
-  ApplicationLoader,
-  ApplicationQuoteLoader,
-  BrokerHubProvider,
-  EntitiesLoader,
-  IndividualNodeLoader,
-  NavigationProvider,
-  SubmissionAcknowledgementsLoader,
-} from '@nodifi/ui';
+import { BrokerHubProvider, NavigationProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
 import { businessRoutes } from './business.routes';
 import { commercialRoutes } from './commercial.routes';
 import { directIntegrationsRoutes } from './directIntegrations.routes';
 import { individualRoutes } from './individual.routes';
+import { applicationLoader } from './loaders/applicationLoader';
+import { applicationQuoteLoader } from './loaders/applicationQuoteLoader';
+import { entitiesLoader } from './loaders/entitiesLoader';
 import { paths } from './paths';
 
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
@@ -22,7 +17,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
     children: [
       {
         index: true,
-        element: <ApplicationLoader />,
+        loader: async ({ params: { application } }) => await applicationLoader({ queryClient, application }),
       },
       {
         element: <NavigationProvider />,
@@ -68,7 +63,8 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           },
           {
             path: paths.applications.application.entities.path,
-            element: <EntitiesLoader />,
+            loader: async ({ params: { application, structure } }: LoaderFunctionArgs) =>
+              await entitiesLoader({ queryClient, application, structure }),
             children: [
               {
                 path: paths.applications.application.entities.structure.path,
@@ -84,8 +80,12 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
                     path: paths.applications.application.entities.structure.node.path,
                     children: [
                       {
-                        path: 'details',
-                        element: <IndividualNodeLoader />,
+                        index: true,
+                        path: paths.applications.application.entities.structure.node.details.path,
+                        lazy: async () =>
+                          await import('@/pages/Applications/Application/Entities/NodeDetails.page').then(
+                            convertModule()
+                          ),
                       },
                     ],
                   },
@@ -195,7 +195,23 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           },
           {
             path: paths.applications.application.quotes.quote.path,
-            element: <ApplicationQuoteLoader />,
+            children: [
+              {
+                index: true,
+                loader: async ({ params: { application, quote } }: LoaderFunctionArgs) =>
+                  await applicationQuoteLoader({ queryClient, application, quote }),
+              },
+              {
+                path: paths.applications.application.quotes.quote.lenderComparison.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/EditLenderComparison.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.quotes.quote.loanCalculator.path,
+                lazy: async () =>
+                  await import('@/pages/Applications/Application/EditLoanCalculator.page').then(convertModule()),
+              },
+            ],
           },
         ],
       },
@@ -205,7 +221,8 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
       },
       {
         path: paths.applications.application.submissionAcknowledgements.path,
-        element: <SubmissionAcknowledgementsLoader />,
+        lazy: async () =>
+          await import('@/pages/Applications/Application/SubmissionAcknowledgements.page').then(convertModule()),
       },
       {
         path: paths.applications.application.submitViaApi.path,
@@ -214,6 +231,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
             index: true,
             lazy: async () => await import('@/pages/Applications/Application/SubmitViaApi.page').then(convertModule()),
           },
+
           {
             path: paths.applications.application.submitViaApi.submission.path,
             lazy: async () =>

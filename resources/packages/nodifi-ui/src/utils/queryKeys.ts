@@ -47,6 +47,12 @@ export const QueryKeys = {
           all: (application: string) =>
             [...QueryKeys.applications.show(application), 'forms', 'role-tree', 'guarantors'] as const,
         },
+        node: (application: string, node: string) =>
+          [...QueryKeys.applications.forms.roleTree.all(application), 'forms', 'role-tree', node] as const,
+      },
+      commercialScenarios: {
+        primary: (application: string) =>
+          [...QueryKeys.applications.show(application), 'forms', 'commercial-scenarios', 'primary'] as const,
       },
     },
     enablement: {
@@ -62,6 +68,8 @@ export const QueryKeys = {
         [...QueryKeys.applications.enablement.all(application), 'document-collection'] as const,
       clientPortal: (application: string) =>
         [...QueryKeys.applications.enablement.all(application), 'client-portal'] as const,
+      quote: (application: string, quote: string) =>
+        [...QueryKeys.applications.enablement.all(application), 'quotes', quote] as const,
     },
   },
   documentCollection: {

@@ -82,7 +82,12 @@ const PeopleIndex = () => {
             backgroundColor: 'white',
           }}
         >
-          <Tabs value={checkApplicantExists(tabValue)} onChange={(_, value) => setCurrentTab(value)}>
+          <Tabs
+            value={checkApplicantExists(tabValue)}
+            onChange={(_, value) =>
+              paths.applications.application.individual.people.create.path !== value ? setCurrentTab(value) : true
+            }
+          >
             {applicants?.map((applicant) => (
               <Tab
                 key={applicant.id}
@@ -103,6 +108,7 @@ const PeopleIndex = () => {
               <Tab
                 component={Link}
                 to={paths.applications.application.individual.people.create.href(application)}
+                value={paths.applications.application.individual.people.create.path}
                 label={
                   <Stack spacing={0.5} direction={'row'}>
                     <Add />

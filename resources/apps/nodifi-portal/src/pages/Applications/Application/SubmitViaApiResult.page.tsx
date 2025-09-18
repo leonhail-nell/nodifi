@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { NodifiEnumValuesLenderSubmissionStatus } from '@nodifi/types';
 import {
   NavigationBack,
@@ -23,7 +24,7 @@ const SubmitViaApiResult = (): ReactElement => {
   const navigate = useNavigate();
 
   const gotoApplicationSummary = useCallback(() => {
-    navigate(`/v2/applications/${application}/api-submissions`);
+    navigate(paths.applications.application.apiSubmissions.href(application));
   }, [navigate, application]);
 
   useEffect(() => {

@@ -18,7 +18,10 @@ export { useDownloadAmortisationCalculator } from './AmortisationCalculator/useD
 export { useDownloadRepaymentSchedule } from './AmortisationCalculator/useDownloadRepaymentSchedule';
 export { useGetAmortisationCalculator } from './AmortisationCalculator/useGetAmortisationCalculator';
 export { useStoreAmortisationCalculator } from './AmortisationCalculator/useStoreAmortisationCalculator';
-export { useStructuredPaymentPeriods } from './AmortisationCalculator/useStructuredPaymentPeriods';
+export {
+  useStructuredPaymentPeriods,
+  type StructuredPaymentPeriodsRequest,
+} from './AmortisationCalculator/useStructuredPaymentPeriods';
 export { useUpdateLoanDetails } from './AmortisationCalculator/useUpdateLoanDetails';
 
 // Applications

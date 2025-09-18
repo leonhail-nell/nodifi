@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EnumsApplicationsProductType,
@@ -309,6 +310,7 @@ const QuoteWizardPage = () => {
                 isWizard
                 isForBusiness={isForBusiness}
                 generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
+                onClickBack={() => navigate(paths.quotes.href())}
               />
             )
           )}

@@ -11,7 +11,7 @@ export const discovery = {
           `/v2/applications/${application}/commercial/discovery/role-tree/${structure}` as const,
         node: {
           path: ':node',
-          href: (application: string, structure: string, node: string) =>
+          href: (application?: string, structure?: string, node?: string) =>
             `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}` as const,
           details: {
             path: 'details',
@@ -164,7 +164,7 @@ export const discovery = {
           },
           expenses: {
             path: 'expenses',
-            href: (application: string, structure: string, node: string) =>
+            href: (application?: string, structure?: string, node?: string) =>
               `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/expenses` as const,
           },
         },

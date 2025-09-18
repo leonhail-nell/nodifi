@@ -7,11 +7,11 @@ import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
 import { BusinessPartTable } from './BusinessPartTable.component';
 
 interface BusinessDetailsProps {
-  children: App.Enablement.Data.Responses.BusinessChildrenData;
+  businessChildrenData: App.Enablement.Data.Responses.BusinessChildrenData;
   details: App.Enablement.Data.Responses.BusinessDetailsData;
 }
 
-export const BusinessDetails = ({ children, details }: BusinessDetailsProps) => {
+export const BusinessDetails = ({ businessChildrenData, details }: BusinessDetailsProps) => {
   return (
     <Stack spacing={2} data-testid={'business-details-section'}>
       <LayoutGrid breakPoints={{ xs: 12, sm: 4, md: 3 }} spacing={2}>
@@ -38,13 +38,13 @@ export const BusinessDetails = ({ children, details }: BusinessDetailsProps) => 
         </LayoutGridItem>
       </LayoutGrid>
 
-      <BusinessPartTable data={children.partners} />
+      <BusinessPartTable data={businessChildrenData.partners} />
 
-      <BusinessPartTable data={children.trustees} />
+      <BusinessPartTable data={businessChildrenData.trustees} />
 
-      <BusinessPartTable data={children.beneficialOwners} />
+      <BusinessPartTable data={businessChildrenData.beneficialOwners} />
 
-      <BusinessPartTable data={children.directors} />
+      <BusinessPartTable data={businessChildrenData.directors} />
     </Stack>
   );
 };

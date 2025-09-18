@@ -97,7 +97,7 @@ export const IndividualBusinessDetails = ({
 
                 <BusinessDetails
                   details={individualBusinessData!.businessDetails}
-                  children={individualBusinessData!.businessChildren}
+                  businessChildrenData={individualBusinessData!.businessChildren}
                 />
               </Stack>
 

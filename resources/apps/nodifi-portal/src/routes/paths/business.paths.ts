@@ -127,7 +127,7 @@ export const business = {
             },
             expenses: {
               path: 'expenses',
-              href: (application: string, structure: string, node: string) =>
+              href: (application?: string, structure?: string, node?: string) =>
                 `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/expenses`,
               edit: {
                 path: 'edit',

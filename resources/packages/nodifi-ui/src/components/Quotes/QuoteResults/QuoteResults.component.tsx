@@ -13,6 +13,7 @@ import {
 import { debounce } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import { Modal } from '../../../constants';
 import { useLenderResources, useModal } from '../../../hooks';
 import { QuoteFormSchemaType } from '../../../schemas';
@@ -41,6 +42,7 @@ interface QuoteResultsProps {
   error?: string;
   onChange: (quote: QuoteFormSchemaType) => void;
   onClickResult?: (row: QuoteResultsTableData) => void;
+  onClickBack?: () => void;
 }
 
 export const QuoteResults = ({
@@ -52,6 +54,7 @@ export const QuoteResults = ({
   onClickResult,
   isLoading = false,
   isApplicationQuote = false,
+  onClickBack,
 }: QuoteResultsProps) => {
   const {
     control,
@@ -71,6 +74,7 @@ export const QuoteResults = ({
   const [openGenerateQuotePdf] = useModal(Modal.QuoteResultsGenerateQuotePdf);
   const [openEditQuoteSetupDrawer, closeEditQuoteSetupDrawer] = useModal(Modal.EditQuoteSetupDrawer);
   const [openLenderKnowledgeComparison] = useModal(Modal.LenderKnowledgeComparisonDrawer);
+  const navigate = useNavigate();
 
   const isCommercial = useMemo(() => quote?.type === EnumsApplicationsProductType.ChattelMortgageSSA, [quote?.type]);
 
@@ -220,7 +224,7 @@ export const QuoteResults = ({
       <LenderKnowledgeComparisonDrawer quoteResults={results} parsedLenders={parsedLenders} />
 
       <PageHeader>
-        <NavigationBack label="Quotes" to={'../'} />
+        <NavigationBack onClick={() => (onClickBack ? onClickBack() : navigate('../'))} label={'Quotes'} />
         <PageTitle
           title="Lender Comparison"
           subtitle={quote?.type ? t(quote?.type, { ns: 'applicationProductTypes' }) : ''}

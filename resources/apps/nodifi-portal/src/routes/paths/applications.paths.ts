@@ -26,7 +26,7 @@ export const applications = {
 
       loanDetails: {
         path: 'loan-details',
-        href: (application: string) => `/v2/applications/${application}/loan-details` as const,
+        href: (application?: string) => `/v2/applications/${application}/loan-details` as const,
       },
       servicing: {
         path: 'servicing',
@@ -46,15 +46,15 @@ export const applications = {
       },
       apiSubmissions: {
         path: 'api-submissions',
-        href: (application: string) => `/v2/applications/${application}/api-submissions` as const,
+        href: (application?: string) => `/v2/applications/${application}/api-submissions` as const,
       },
       entities: {
         path: 'entities',
-        href: (application: string) => `/v2/applications/${application}/entities` as const,
+        href: (application?: string) => `/v2/applications/${application}/entities` as const,
 
         structure: {
           path: ':structure',
-          href: (application: string, structure: string) =>
+          href: (application?: string, structure?: string) =>
             `/v2/applications/${application}/entities/${structure}` as const,
 
           node: {
@@ -66,6 +66,26 @@ export const applications = {
               path: 'details',
               href: (application: string, structure: string, node: string) =>
                 `/v2/applications/${application}/entities/${structure}/${node}/details` as const,
+              business: {
+                path: 'business',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/v2/applications/${application}/entities/${structure}/${node}/details/business` as const,
+              },
+              businessIndividual: {
+                path: 'business-individual',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/v2/applications/${application}/entities/${structure}/${node}/details/business/business-individual` as const,
+              },
+              commercial: {
+                path: 'commercial',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/v2/applications/${application}/entities/${structure}/${node}/details/commercial` as const,
+              },
+              CommercialIndividual: {
+                path: 'commercial-individual',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/v2/applications/${application}/entities/${structure}/${node}/details/commercial-individual` as const,
+              },
             },
           },
         },
@@ -84,7 +104,7 @@ export const applications = {
       },
       primaryScenarioDetails: {
         path: 'primary-scenario-details',
-        href: (application: string) => `/v2/applications/${application}/primary-scenario-details` as const,
+        href: (application?: string) => `/v2/applications/${application}/primary-scenario-details` as const,
       },
       ClientPortalConfiguration: {
         path: 'client-portal-configuration',
@@ -147,7 +167,7 @@ export const applications = {
       },
       quotes: {
         path: 'quotes',
-        href: (application: string) => `/v2/applications/${application}/quotes` as const,
+        href: (application?: string) => `/v2/applications/${application}/quotes` as const,
 
         new: {
           path: 'new',
@@ -156,6 +176,16 @@ export const applications = {
         quote: {
           path: ':quote',
           href: (application: string, quote: string) => `/v2/applications/${application}/quotes/${quote}` as const,
+          loanCalculator: {
+            path: 'loan-calculator',
+            href: (application?: string, quote?: string) =>
+              `/v2/applications/${application}/quotes/${quote}/loan-calculator` as const,
+          },
+          lenderComparison: {
+            path: 'lender-comparison',
+            href: (application?: string, quote?: string) =>
+              `/v2/applications/${application}/quotes/${quote}/lender-comparison` as const,
+          },
         },
       },
       submitToLender: {
@@ -168,7 +198,7 @@ export const applications = {
       },
       submitViaApi: {
         path: 'submit-via-api',
-        href: (application: string) => `/v2/applications/${application}/submit-via-api` as const,
+        href: (application?: string) => `/v2/applications/${application}/submit-via-api` as const,
 
         submission: {
           path: ':submission',
