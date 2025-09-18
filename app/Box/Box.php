@@ -17,6 +17,7 @@ use App\Documents\Exceptions\DocumentGenerationFailed;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Throwable;
 
 class Box
@@ -50,7 +51,7 @@ class Box
     public function createFolder(string $folderName, int $parentFolderId): ?Folder
     {
         return rescue(
-            fn () => CreateFolder::make($folderName, $parentFolderId)->send()->dto(),
+            fn () => CreateFolder::make($folderName = $this->sanitiseFolderName($folderName), $parentFolderId)->send()->dto(),
             report: fn (Throwable $e) => Log::error('Unable to create Box folder `{folder}` in `{parent}` - {exception}', [
                 'folder' => $folderName,
                 'parent' => $parentFolderId,
@@ -134,5 +135,16 @@ class Box
                 'exception' => $e->getMessage(),
             ])
         );
+    }
+
+    private function sanitiseFolderName(string $title): string
+    {
+        return Str::of($title)
+            ->replaceMatches('/[[:cntrl:]]/', '-')
+            ->replaceMatches('/[\/\\\\]/', '-')
+            ->replaceMatches('/[\x{10000}-\x{10FFFF}]/u', '-')
+            ->trim()
+            ->replaceMatches('/^\.+$/', '-') 
+            ->value();
     }
 }

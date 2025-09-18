@@ -18,232 +18,213 @@ use App\User;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Testing\TestResponse;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
-use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-class BoxTest extends TenantedTestCase
-{
-    use AuthenticatesApiUsers;
-    use MatchesSnapshots;
+use function Pest\Laravel\getJson;
 
-    const BOX_SIGN_TEST_FILE = 1226356990681;
+uses(
+    TenantedTestCase::class,
+    AuthenticatesApiUsers::class,
+    MatchesSnapshots::class,
+)->group('Box');
 
-    const BOX_TEST_FOLDER = 203635431518;
+beforeEach(function () {
+    Queue::fake()->except([CreateFoldersForApplication::class]);
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+    $this->app->singleton(Configuration::class, fn () => Configuration::forSymmetricSigner(
+        new Blake2b(),
+        InMemory::base64Encoded('MXQwTUJIMTdnTzBsRGpVcHhDVmpNcE1JSnB4VkJkMjg=') // This was generated with base64_encode(Str::random(32))
+    ));
+});
 
-        Queue::fake()->except([CreateFoldersForApplication::class]);
+it('returns a list of files', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        ListItemsInFolderRequest::class => MockResponse::fixture('it_returns_a_list_of_files'),
+    ]);
 
-        $this->app->singleton(Configuration::class, fn () => Configuration::forSymmetricSigner(
-            new Blake2b(),
-            InMemory::base64Encoded('MXQwTUJIMTdnTzBsRGpVcHhDVmpNcE1JSnB4VkJkMjg=') // This was generated with base64_encode(Str::random(32))
-        ));
-    }
+    $box = app(Box::class);
 
-    #[Test]
-    public function it_returns_a_list_of_files(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            ListItemsInFolderRequest::class => MockResponse::fixture('it_returns_a_list_of_files'),
-        ]);
+    $files = $box->getFilesInFolder(203635431518);
 
-        /** @var Box $box */
-        $box = app(Box::class);
+    expect($files->count())->toBeGreaterThanOrEqual(1)
+        ->and($files->pluck('name'))->toContain('decree.md');
+});
 
-        $files = $box->getFilesInFolder(self::BOX_TEST_FOLDER);
+it('can create a box folder', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_nodifi_cloud'),
+        MockResponse::fixture('create_box_folder_tenant'),
+        MockResponse::fixture('create_box_folder_applications'),
+        MockResponse::fixture('create_box_folder_partner'),
+        MockResponse::fixture('create_box_folder_group'),
+        MockResponse::fixture('create_box_folder_client'),
+    ]);
 
-        $this->assertTrue($files->count() >= 1, 'Count of files in folder not > 1');
-        $this->assertTrue($files->pluck('name')->contains('decree.md'), 'decree.md does not exist');
-    }
+    $application = Application::factory()->targetAssister()->consumerIndividual()->create();
+    $application->box()->delete();
 
-    #[Test]
-    public function it_can_create_box_folder(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            MockResponse::fixture('create_box_folder_nodifi_cloud'),
-            MockResponse::fixture('create_box_folder_tenant'),
-            MockResponse::fixture('create_box_folder_applications'),
-            MockResponse::fixture('create_box_folder_partner'),
-            MockResponse::fixture('create_box_folder_group'),
-            MockResponse::fixture('create_box_folder_client'),
-        ]);
+    CreateFoldersForApplication::dispatchSync($application);
+    $application->refresh();
 
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->consumerIndividual()->create();
-        $application->box()->delete();
+    expect($application->box)->not->toBeNull()
+        ->and($application->box->folder)->toBeNumeric()
+        ->and($application->box->b2c_folder)->toBeNumeric();
+});
 
-        CreateFoldersForApplication::dispatchSync($application);
+it('uploads a file to box', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_nodifi_cloud'),
+        MockResponse::fixture('create_box_folder_tenant'),
+        MockResponse::fixture('create_box_folder_applications'),
+        MockResponse::fixture('create_box_folder_partner'),
+        MockResponse::fixture('create_box_folder_group'),
+        MockResponse::fixture('create_box_folder_client'),
+        UploadFile::class => MockResponse::fixture('upload_testfile'),
+    ]);
 
-        $application->refresh();
+    $application = Application::factory()->targetAssister()->withBox()->consumerIndividual()->create();
+    $application->box()->delete();
 
-        $this->assertNotNull($application->box);
-        $this->assertIsNumeric($application->box->folder);
-        $this->assertIsNumeric($application->box->b2c_folder);
-    }
+    CreateFoldersForApplication::dispatch($application);
+    $application->refresh();
 
-    #[Test]
-    public function it_uploads_a_file_to_box(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            MockResponse::fixture('create_box_folder_nodifi_cloud'),
-            MockResponse::fixture('create_box_folder_tenant'),
-            MockResponse::fixture('create_box_folder_applications'),
-            MockResponse::fixture('create_box_folder_partner'),
-            MockResponse::fixture('create_box_folder_group'),
-            MockResponse::fixture('create_box_folder_client'),
-            UploadFile::class => MockResponse::fixture('upload_testfile'),
-        ]);
+    Storage::put('testfile.txt', Str::random(512));
 
-        $application = Application::factory()->targetAssister()->withBox()->consumerIndividual()->create();
-        $application->box()->delete();
+    $box = app(Box::class);
+    $file = $box->uploadFromStorage('testfile.txt', $application->box->folder);
 
-        CreateFoldersForApplication::dispatch($application);
+    expect($file)->not->toBeNull();
+});
 
-        $application->refresh();
+it('returns a box token', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+    ]);
 
-        Storage::put('testfile.txt', Str::random(512));
+    $response = getJson(
+        route('box-token'),
+        $this->authenticateAs(User::firstWhere('username', 'testing.admin'))
+    );
 
-        /** @var Box $box */
-        $box = app(Box::class);
+    $response->assertOk();
+    expect($response->json('token'))->not->toBeNull();
+});
 
-        $file = $box->uploadFromStorage('testfile.txt', $application->box->folder);
+it('creates an esign request', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        CreateSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_create_sign_request'),
+        CancelSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_cancel_sign_request'),
+    ]);
 
-        $this->assertNotNull($file);
-    }
+    $response = CreateSignRequest::make(['sam@samgreenwood.me'], [1226356990681], 203635431518)->send();
 
-    #[Test]
-    public function it_returns_box_token(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-        ]);
+    expect($response->successful())->toBeTrue();
 
-        $this
-            ->getJson(route('box-token'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
-            ->assertOk()
-            ->tap(function (TestResponse $response) {
-                $this->assertNotNull($response->json('token'));
-            });
-    }
+    $cancelResponse = CancelSignRequest::make($response->dto()->id)->send();
 
-    #[Test]
-    public function it_creates_an_esign_request(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            CreateSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_create_sign_request'),
-            CancelSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_cancel_sign_request'),
-        ]);
+    expect($cancelResponse->successful())->toBeTrue()
+        ->and($cancelResponse->dto()->status)->toBe('cancelled');
+});
 
-        $response = CreateSignRequest::make(['sam@samgreenwood.me'], [self::BOX_SIGN_TEST_FILE], self::BOX_TEST_FOLDER)->send();
+it('downscopes a token', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token'),
+    ]);
 
-        $this->assertTrue($response->successful());
+    $box = app(Box::class);
 
-        $cancelResponse = CancelSignRequest::make($response->dto()->id)->send();
+    $token = $box->scopedToken(203635431518, [
+        BoxScope::BaseExplorer,
+        BoxScope::ItemUpload,
+        BoxScope::ItemDownload,
+    ]);
 
-        $this->assertTrue($cancelResponse->successful());
-        $this->assertEquals('cancelled', $cancelResponse->dto()->status);
-    }
+    expect($token)->not->toBeNull();
+});
 
-    #[Test]
-    public function it_downscopes_a_token(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token'),
-        ]);
+it('downscopes a token with empty values', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token_with_empty_values'),
+    ]);
 
-        /** @var Box $box */
-        $box = app(Box::class);
+    $box = app(Box::class);
+    $token = $box->scopedToken();
 
-        $token = $box->scopedToken(self::BOX_TEST_FOLDER, [
-            BoxScope::BaseExplorer,
-            BoxScope::ItemUpload,
-            BoxScope::ItemDownload,
-        ]);
+    expect($token)->not->toBeNull();
+});
 
-        $this->assertNotNull($token);
-    }
+it('errors if unable to upload', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        Box::class => MockResponse::fixture('box-response-error'),
+    ]);
 
-    #[Test]
-    public function it_downscopes_a_token_with_empty_values(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token_with_empty_values'),
-        ]);
+    Storage::put('testfile.txt', Str::random(512));
 
-        /** @var Box $box */
-        $box = app(Box::class);
+    $box = app(Box::class);
 
-        $token = $box->scopedToken();
+    expect(fn () => $box->uploadFromContent('testfile.txt', 'test content ignore', 12345678))
+        ->toThrow(DocumentGenerationFailed::class);
+});
 
-        $this->assertNotNull($token);
-    }
+it('returns folder id of zero when folder name is reserved', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_name_temporarily_reserved'),
+    ]);
 
-    #[Test]
-    public function it_will_error_if_unable_to_upload(): void
-    {
-        $this->expectException(DocumentGenerationFailed::class);
+    $box = app(Box::class);
+    $folder = $box->createFolder('BoxConflict-NameTemporarilyReserved', 203635431518);
 
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            Box::class => MockResponse::fixture('box-response-error'),
-        ]);
+    expect($folder->id)->toBe(0);
+});
 
-        Storage::put('testfile.txt', Str::random(512));
+it('returns the folder when it already exists', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_item_in_use'),
+    ]);
 
-        /** @var Box $box */
-        $box = app(Box::class);
+    $box = app(Box::class);
+    $response = $box->createFolder('BoxConflict-ItemInUse', 203635431518);
 
-        $box->uploadFromContent(
-            'testfile.txt',
-            'test content ignore',
-            12345678
-        );
-    }
+    expect($response->id)->toBe(145342170946)
+        ->and($response->name)->toBe('BoxConflict-ItemInUse');
+});
 
-    #[Test]
-    public function returns_a_folder_id_of_zero_when_folder_name_is_reserved(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_name_temporarily_reserved'),
-        ]);
+it('sanitises folder name', function (string $folderName, string $expected) {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        CreateFolder::class => MockResponse::make([
+            'id' => 123456,
+            'name' => $expected,
+        ], 200),
+    ]);
 
-        $box = app(Box::class);
+    $box = app(Box::class);
+    $box->createFolder($folderName, 203635431518);
 
-        $folder = $box->createFolder('BoxConflict-NameTemporarilyReserved', self::BOX_TEST_FOLDER);
-
-        $this->assertEquals(0, $folder->id);
-    }
-
-    #[Test]
-    public function it_returns_the_folder_when_it_already_exists(): void
-    {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_item_in_use'),
-        ]);
-
-        $box = app(Box::class);
-
-        $response = $box->createFolder('BoxConflict-ItemInUse', self::BOX_TEST_FOLDER);
-
-        $this->assertEquals(145342170946, $response->id);
-        $this->assertEquals('BoxConflict-ItemInUse', $response->name);
-    }
-}
+    Saloon::mockClient()->assertSent(CreateFolder::class, function (CreateFolder $request) use ($expected) {
+        return $request->body()->all()['name'] === $expected;
+    });
+})->with([
+    'Valid folder name' => ['Bank Statements-John Doe and Jane Doe-001', 'Bank Statements-John Doe and Jane Doe-001'],
+    'Leading/Trailing whitespace' => ['    Bank Statements-John Doe and Jane Doe-001   ', 'Bank Statements-John Doe and Jane Doe-001'],
+    'Special names' => ['Bank Statements-John Doe..and.Jane Doe-001', 'Bank Statements-John Doe-and-Jane Doe-001'],
+    'Slashes' => ['Bank Statements-John Doe/and\\Jane Doe-001', 'Bank Statements-John Doe-and-Jane Doe-001'],
+    'Non-printable ASCII' => ["Bank Statements\x07John Doe and Jane Doe0x00001", 'Bank Statements-John Doe and Jane Doe-001'],
+    'Unicode outside BMP' => ["Bank Statements\u{1F600}John Doe and Jane Doe-001", 'Bank Statements-John Doe and Jane Doe-001'],
+]);
