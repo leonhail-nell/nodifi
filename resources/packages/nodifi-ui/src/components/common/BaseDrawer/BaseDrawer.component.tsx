@@ -66,7 +66,7 @@ export const BaseDrawer = ({
         <BaseDrawerHeader title={title} onClose={onClose} />
 
         {description && (
-          <Stack paddingX={3} paddingBottom={3}>
+          <Stack paddingX={{ xs: 2, md: 3 }} paddingBottom={{ xs: 2, md: 3 }}>
             <Typography>{description}</Typography>
           </Stack>
         )}
@@ -77,7 +77,7 @@ export const BaseDrawer = ({
           <Box
             flex={1}
             overflow={'auto'}
-            paddingX={disableContentPadding ? 0 : 3}
+            paddingX={disableContentPadding ? { xs: 0 } : { xs: 2, md: 3 }}
             sx={{
               containerType: 'inline-size',
             }}
@@ -87,14 +87,14 @@ export const BaseDrawer = ({
         )}
 
         {alertProps && (
-          <Box paddingX={disableContentPadding ? 0 : 3}>
+          <Box paddingX={disableContentPadding ? { xs: 0 } : { xs: 2, md: 3 }}>
             <Alert severity={alertProps.severity}>{alertProps.children}</Alert>
           </Box>
         )}
 
         {hasAction && (
           <Stack
-            padding={3}
+            padding={{ xs: 2, md: 3 }}
             gap={2}
             sx={{ flexDirection: 'row', justifyContent: 'flex-end' }}
             data-testid={'base-drawer-actions'}

@@ -22,7 +22,7 @@ const AssetsAndLiabilitiesDetails = () => {
 
   return (
     <PageContainer disableGutters={false} size={'lg'}>
-      <PageHeader marginBottom={4}>
+      <PageHeader>
         <NavigationBack to={paths.applications.application.individual.href(application)} label={'Application'} />
 
         <PageTitle title={'Assets & Liabilities'} />

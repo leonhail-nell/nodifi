@@ -10,6 +10,7 @@ import {
   TextField,
   ToggleButton,
   Typography,
+  useMediaQuery,
 } from '@mui/material';
 import currency from 'currency.js';
 import { useCallback, useMemo } from 'react';
@@ -30,6 +31,8 @@ export type CustomerInvestmentPropertyIncomeFormProps = {
 };
 
 export const CustomerInvestmentPropertyIncomeForm = ({ applicants }: CustomerInvestmentPropertyIncomeFormProps) => {
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+
   const {
     formState: { errors },
     control,
@@ -190,21 +193,13 @@ export const CustomerInvestmentPropertyIncomeForm = ({ applicants }: CustomerInv
 
           {splitRentalIncome && (
             <Stack spacing={1}>
-              <TableContainer>
-                <Table>
-                  <TableHead>
-                    <StyledTableRow noCursor>
-                      <TableCell>Individual</TableCell>
-                      <TableCell width={250}>Dollar</TableCell>
-                      <TableCell width={250}>Percentage</TableCell>
-                    </StyledTableRow>
-                  </TableHead>
-                  <TableBody>
-                    <StyledTableRow noCursor noHover>
-                      <TableCell>
-                        <Typography variant={'body2'}>{applicantOneName}</Typography>
-                      </TableCell>
-                      <TableCell>
+              {isMobile ? (
+                <Stack spacing={1.5}>
+                  <FieldWrapper
+                    label={applicantOneName}
+                    fieldId={'applicantOneIncomeDollar'}
+                    renderField={() => (
+                      <LayoutGrid breakPoints={{ xs: 6 }} spacing={3}>
                         <CurrencyField
                           fullWidth
                           control={control}
@@ -213,21 +208,22 @@ export const CustomerInvestmentPropertyIncomeForm = ({ applicants }: CustomerInv
                           maxValue={Number(incomeAmount)}
                           onChange={handlePrimaryApplicantAmountChange}
                         />
-                      </TableCell>
-                      <TableCell>
+
                         <PercentageField
                           fullWidth
                           control={control}
                           name={'income.split.primary.percentage'}
                           onChange={handlePrimaryApplicantPercentageChange}
                         />
-                      </TableCell>
-                    </StyledTableRow>
-                    <StyledTableRow noCursor noHover>
-                      <TableCell>
-                        <Typography variant={'body2'}>{applicantTwoName}</Typography>
-                      </TableCell>
-                      <TableCell>
+                      </LayoutGrid>
+                    )}
+                  />
+
+                  <FieldWrapper
+                    label={applicantTwoName}
+                    fieldId={'applicantTwoIncomeDollar'}
+                    renderField={() => (
+                      <LayoutGrid breakPoints={{ xs: 6 }} spacing={3}>
                         <NumericFormat
                           fullWidth
                           customInput={TextField}
@@ -243,8 +239,6 @@ export const CustomerInvestmentPropertyIncomeForm = ({ applicants }: CustomerInv
                           thousandSeparator={','}
                           value={secondaryApplicantAmount}
                         />
-                      </TableCell>
-                      <TableCell align={'right'}>
                         <NumericFormat
                           allowNegative={false}
                           customInput={TextField}
@@ -257,22 +251,95 @@ export const CustomerInvestmentPropertyIncomeForm = ({ applicants }: CustomerInv
                           }}
                           value={secondaryApplicantPercentage}
                         />
-                      </TableCell>
-                    </StyledTableRow>
-                    <StyledTableRow noCursor noBorderBottom>
-                      <TableCell>
-                        <Typography variant={'body2'}>Total</Typography>
-                      </TableCell>
-                      <TableCell align={'right'}>
-                        <Typography variant={'body2'}>{currency(incomeAmount || '0').format()}</Typography>
-                      </TableCell>
-                      <TableCell align={'right'}>
-                        <Typography variant={'body2'}>100%</Typography>
-                      </TableCell>
-                    </StyledTableRow>
-                  </TableBody>
-                </Table>
-              </TableContainer>
+                      </LayoutGrid>
+                    )}
+                  />
+                </Stack>
+              ) : (
+                <TableContainer>
+                  <Table>
+                    <TableHead>
+                      <StyledTableRow noCursor>
+                        <TableCell>Individual</TableCell>
+                        <TableCell width={250}>Dollar</TableCell>
+                        <TableCell width={250}>Percentage</TableCell>
+                      </StyledTableRow>
+                    </TableHead>
+                    <TableBody>
+                      <StyledTableRow noCursor noHover>
+                        <TableCell>
+                          <Typography variant={'body2'}>{applicantOneName}</Typography>
+                        </TableCell>
+                        <TableCell>
+                          <CurrencyField
+                            fullWidth
+                            control={control}
+                            placeholder={'0'}
+                            name={'income.split.primary.amount'}
+                            maxValue={Number(incomeAmount)}
+                            onChange={handlePrimaryApplicantAmountChange}
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <PercentageField
+                            fullWidth
+                            control={control}
+                            name={'income.split.primary.percentage'}
+                            onChange={handlePrimaryApplicantPercentageChange}
+                          />
+                        </TableCell>
+                      </StyledTableRow>
+                      <StyledTableRow noCursor noHover>
+                        <TableCell>
+                          <Typography variant={'body2'}>{applicantTwoName}</Typography>
+                        </TableCell>
+                        <TableCell>
+                          <NumericFormat
+                            fullWidth
+                            customInput={TextField}
+                            disabled
+                            slotProps={{
+                              htmlInput: {
+                                style: { textAlign: 'right' },
+                              },
+                              input: {
+                                startAdornment: <InputAdornment position={'start'}>$</InputAdornment>,
+                              },
+                            }}
+                            thousandSeparator={','}
+                            value={secondaryApplicantAmount}
+                          />
+                        </TableCell>
+                        <TableCell align={'right'}>
+                          <NumericFormat
+                            allowNegative={false}
+                            customInput={TextField}
+                            disabled
+                            slotProps={{
+                              input: {
+                                endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
+                                inputProps: { style: { textAlign: 'right' } },
+                              },
+                            }}
+                            value={secondaryApplicantPercentage}
+                          />
+                        </TableCell>
+                      </StyledTableRow>
+                      <StyledTableRow noCursor noBorderBottom>
+                        <TableCell>
+                          <Typography variant={'body2'}>Total</Typography>
+                        </TableCell>
+                        <TableCell align={'right'}>
+                          <Typography variant={'body2'}>{currency(incomeAmount || '0').format()}</Typography>
+                        </TableCell>
+                        <TableCell align={'right'}>
+                          <Typography variant={'body2'}>100%</Typography>
+                        </TableCell>
+                      </StyledTableRow>
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              )}
 
               {incomeSplitError && (
                 <Typography variant={'small'} color={'error'}>

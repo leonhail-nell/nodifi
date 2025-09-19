@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Typography } from '@mui/material';
+import { Typography, useMediaQuery } from '@mui/material';
 import {
   DOCUMENT_UPLOAD_MAX_FILE_SIZE,
   DocumentCollectionFinish,
@@ -29,6 +29,7 @@ const ViewDocumentCollectionRequest = () => {
     useErrorBoundary: true,
   });
   const { beginUpload, subjects, state, progress } = useSequentialDocumentCollectionFileUpload();
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const stepper = useStepper<DocumentCollectionStepper>({
     privacy: {
@@ -194,6 +195,7 @@ const ViewDocumentCollectionRequest = () => {
 
       {!!stepper.current.nextButtonText.length && (
         <PageActions
+          isFullWidth={isMobile}
           primaryAction={{
             text: stepper.current.nextButtonText,
             onClick: handleNextStep,

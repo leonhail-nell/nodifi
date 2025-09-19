@@ -66,7 +66,7 @@ export const CustomerOwnerOccupied = ({ control, errors }: CustomerOwnerOccupied
             <AddressField fieldId={'address'} />
           </LayoutGridItem>
 
-          <LayoutGridItem breakPoints={{ xs: 12, md: 4 }}>
+          <LayoutGridItem breakPoints={{ xs: 12, md: 3 }}>
             <FieldWrapper
               fieldId={'isOwnedOutright'}
               label={'Is this property owned outright?'}

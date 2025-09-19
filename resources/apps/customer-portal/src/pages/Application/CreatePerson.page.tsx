@@ -69,7 +69,7 @@ const CreatePerson = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'}>
+    <PageContainer disableGutters={false} size={'md'}>
       <PageHeader marginBottom={4}>
         <NavigationBack to={paths.applications.application.individual.href(application)} />
 

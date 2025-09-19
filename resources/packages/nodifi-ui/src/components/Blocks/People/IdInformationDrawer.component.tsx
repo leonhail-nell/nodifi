@@ -81,12 +81,13 @@ export const IdInformationDrawer = ({
             }
           : undefined
       }
+      slotProps={{ paper: { sx: { maxWidth: '460px', overflow: 'hidden', width: '100%' } } }}
     >
       {selectedIdType ? (
         <IdFormMapper idType={selectedIdType} />
       ) : (
         <Stack spacing={2}>
-          <Typography color={'textSecondary'} paddingX={3}>
+          <Typography color={'textSecondary'} paddingX={{ xs: 2, md: 3 }}>
             Select a document type to add.
           </Typography>
           <ItemSelector

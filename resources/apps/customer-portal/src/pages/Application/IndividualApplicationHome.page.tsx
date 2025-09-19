@@ -64,7 +64,7 @@ const IndividualApplicationHome = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'lg'}>
+    <PageContainer disableGutters={false} size={'md'}>
       <PageHeader marginBottom={4}>
         <NavigationBack to={paths.applications.href()} />
 
@@ -81,7 +81,11 @@ const IndividualApplicationHome = () => {
               # {applicationData.id}
             </Typography>
 
-            <Chip label={t(`clientPortal.application.status`, applicationData.status)} color={'info'} />
+            <Chip
+              label={t(`clientPortal.application.status`, applicationData.status)}
+              color={'info'}
+              variant={'light'}
+            />
           </Stack>
         </Stack>
       </PageHeader>

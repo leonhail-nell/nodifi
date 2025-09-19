@@ -49,47 +49,51 @@ export const IncomesIndex = ({ applicationId, personId, incomeData }: IncomesInd
         </LayoutGridItem>
       </LayoutGrid>
 
-      <LayoutGrid container spacing={3} breakPoints={{ xs: 12, md: 6 }}>
-        <Stack spacing={2} flex={1}>
+      <LayoutGrid container rowSpacing={1.5} columnSpacing={3} breakPoints={{ xs: 12, md: 6 }}>
+        <Stack flex={1} spacing={1.5}>
           <Typography variant={'h4'}>Current Income</Typography>
 
-          {hasCurrentIncome ? (
-            incomeData?.currentIncomes?.map((income, index) => (
-              <StyledListItem
-                key={income.id}
-                title={income.kind?.name || 'Unknown Income'}
-                subtitle={income.dateRange ?? 'No Start Date'}
-                secondaryTitle={`${income.monthlyAmount?.currency || '$0.00'} /mth`}
-                onClick={() => {
-                  navigate(
-                    paths.applications.application.individual.income.edit.href(applicationId, personId, income.id)
-                  );
-                }}
-                isLastRow={index === incomeData.currentIncomes.length - 1}
-              />
-            ))
-          ) : (
-            <Typography color={'textSecondary'}>No current income available.</Typography>
-          )}
+          <Stack>
+            {hasCurrentIncome ? (
+              incomeData?.currentIncomes?.map((income, index) => (
+                <StyledListItem
+                  key={income.id}
+                  title={income.kind?.name || 'Unknown Income'}
+                  subtitle={income.dateRange ?? 'No Start Date'}
+                  secondaryTitle={`${income.monthlyAmount?.currency || '$0.00'} /mth`}
+                  onClick={() => {
+                    navigate(
+                      paths.applications.application.individual.income.edit.href(applicationId, personId, income.id)
+                    );
+                  }}
+                  isLastRow={index === incomeData.currentIncomes.length - 1}
+                />
+              ))
+            ) : (
+              <Typography color={'textSecondary'}>No current income available.</Typography>
+            )}
+          </Stack>
         </Stack>
 
         {hasPreviousIncome && (
-          <Stack spacing={2}>
+          <Stack flex={1} spacing={1.5}>
             <Typography variant={'h4'}>Employment History</Typography>
 
-            {incomeData?.previousIncomes?.map((income, index) => (
-              <StyledListItem
-                key={income.id}
-                title={income.kind?.name || 'Unknown Income'}
-                subtitle={income.dateRange ?? 'No Start Date'}
-                onClick={() =>
-                  navigate(
-                    paths.applications.application.individual.income.edit.href(applicationId, personId, income.id)
-                  )
-                }
-                isLastRow={index === incomeData.previousIncomes.length - 1}
-              />
-            ))}
+            <Stack>
+              {incomeData?.previousIncomes?.map((income, index) => (
+                <StyledListItem
+                  key={income.id}
+                  title={income.kind?.name || 'Unknown Income'}
+                  subtitle={income.dateRange ?? 'No Start Date'}
+                  onClick={() =>
+                    navigate(
+                      paths.applications.application.individual.income.edit.href(applicationId, personId, income.id)
+                    )
+                  }
+                  isLastRow={index === incomeData.previousIncomes.length - 1}
+                />
+              ))}
+            </Stack>
           </Stack>
         )}
       </LayoutGrid>

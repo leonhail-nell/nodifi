@@ -168,7 +168,7 @@ export const AssetAndLiabilityForm = ({
   return (
     <Stack flex={1} spacing={2}>
       {showAssignTo && (
-        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6 }}>
+        <LayoutGrid columnSpacing={3} rowSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
           <FieldWrapper
             label={'Assign to'}
             fieldId={'assignedTo'}

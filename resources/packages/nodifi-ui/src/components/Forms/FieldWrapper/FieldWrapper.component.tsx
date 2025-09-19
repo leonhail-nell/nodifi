@@ -1,5 +1,14 @@
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import { FormControl, FormControlProps, FormHelperText, FormLabel, Stack, Tooltip, TooltipProps } from '@mui/material';
+import {
+  FormControl,
+  FormControlProps,
+  FormHelperText,
+  FormLabel,
+  FormLabelProps,
+  Stack,
+  Tooltip,
+  TooltipProps,
+} from '@mui/material';
 import { ReactNode } from 'react';
 import { Counter } from './FieldWrapperCounter.component';
 
@@ -15,6 +24,7 @@ export interface FieldWrapperProps extends FormControlProps {
   maxLength?: number;
   tooltip?: TooltipProps['title'];
   disableHelperText?: boolean;
+  labelProps?: FormLabelProps;
 }
 
 export const FieldWrapper = ({
@@ -29,12 +39,13 @@ export const FieldWrapper = ({
   counter = false,
   maxLength = 0,
   length,
+  labelProps,
   ...rest
 }: FieldWrapperProps) => {
   return (
     <FormControl fullWidth {...rest} data-testid={`${fieldId}-container`}>
       <Stack display={'flex'} flexDirection={'row'} justifyContent={'space-between'}>
-        <FormLabel htmlFor={fieldId} sx={{ marginBottom: 0.5 }}>
+        <FormLabel htmlFor={fieldId} sx={{ marginBottom: 0.5 }} {...labelProps}>
           {label}
         </FormLabel>
         {!tooltip && counter && <Counter length={length} maxLength={maxLength} />}

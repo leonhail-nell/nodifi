@@ -102,7 +102,7 @@ export const CustomerPropertyInvestment = ({
           <AddressField fieldId={'address'} />
         </LayoutGridItem>
 
-        <LayoutGridItem breakPoints={{ xs: 12, md: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12, md: 3 }}>
           <FieldWrapper
             label={'Do you have a loan against this asset?'}
             fieldId={'hasLoan'}
@@ -171,6 +171,7 @@ export const CustomerPropertyInvestment = ({
         <FieldWrapper
           label={'Do you currently receive rental income from this property?'}
           fieldId={'hasLoan'}
+          labelProps={{ sx: { textWrap: { xs: 'wrap', md: 'nowrap' } } }}
           renderField={() => (
             <ToggleButtonGroup fullWidth exclusive size={'medium'} value={Boolean(income)}>
               <ToggleButton value={true} onChange={handleAddIncome}>

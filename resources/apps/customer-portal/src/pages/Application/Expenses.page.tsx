@@ -112,7 +112,7 @@ const Expenses = () => {
   }
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
         <NavigationBack to={paths.applications.application.individual.href(application)} />
 

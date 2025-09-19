@@ -164,6 +164,7 @@ export const CustomerIdInformation = ({
                 : 'Drivers Licence'
             }
             onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.DriversLicence)}
+            sx={{ padding: 2 }}
             isLastRow={!hasPassportInformation && !hasProofOfAgeInformation && !hasMedicareInformation}
           />
         )}
@@ -171,6 +172,7 @@ export const CustomerIdInformation = ({
           <StyledListItem
             title={'Medicare'}
             onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Medicare)}
+            sx={{ padding: 2 }}
             isLastRow={!hasPassportInformation && !hasProofOfAgeInformation}
           />
         )}
@@ -183,12 +185,14 @@ export const CustomerIdInformation = ({
             }
             onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Passport)}
             isLastRow={!hasProofOfAgeInformation}
+            sx={{ padding: 2 }}
           />
         )}
         {hasProofOfAgeInformation && (
           <StyledListItem
             title={'Proof of Age Card'}
             onClick={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.ProofOfAge)}
+            sx={{ padding: 2 }}
             isLastRow
           />
         )}

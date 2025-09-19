@@ -23,7 +23,7 @@ export const StyledListItem = ({
   ...rest
 }: StyledListItemProps): ReactElement => {
   return (
-    <ListItem divider={!isLastRow} disablePadding sx={{ gap: 2 }} {...rest}>
+    <ListItem divider={!isLastRow} sx={{ py: 1.5, px: 0 }} {...rest}>
       <ListItemText>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} spacing={1}>
           <Typography variant={titleVariant}>{title}</Typography>

@@ -22,7 +22,7 @@ const CreateAssetsAndLiabilities = () => {
   const navigate = useNavigate();
   const { data: applicants } = useApplicants(application);
   const noChildren = useMemo(() => !currentValue?.children?.find((child) => child?.children), [currentValue?.children]);
-  const defaultApplicant = useMemo(() => (applicants?.length === 1 ? [applicants[0].id] : []), [applicants]);
+  const defaultApplicant = useMemo(() => (applicants?.length === 1 ? [applicants[0].entity.id] : []), [applicants]);
 
   const handleTypeSelected = useCallback(
     (item: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>) => {
@@ -52,7 +52,7 @@ const CreateAssetsAndLiabilities = () => {
 
   return (
     <PageContainer size={currentValue && !currentValue.children ? 'lg' : 'sm'} disableGutters={false}>
-      <PageHeader mt={8}>
+      <PageHeader>
         <NavigationBack
           to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
           label={'Assets & Liabilities'}

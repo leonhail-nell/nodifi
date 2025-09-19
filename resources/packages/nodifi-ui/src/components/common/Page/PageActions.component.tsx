@@ -28,6 +28,7 @@ export interface PageActionsProps extends AppBarProps {
   secondaryAction?: ActionProps & { buttonProps?: ButtonProps };
   tertiaryAction?: ActionProps & { buttonProps?: ButtonProps };
   quaternaryAction?: ActionProps & { buttonProps?: ButtonProps };
+  isFullWidth?: boolean;
 }
 
 export const PageActions = ({
@@ -35,6 +36,7 @@ export const PageActions = ({
   secondaryAction,
   tertiaryAction,
   quaternaryAction,
+  isFullWidth = false,
   ...rest
 }: PageActionsProps) => {
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
@@ -59,7 +61,7 @@ export const PageActions = ({
             variant={'light'}
             {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
             onClick={tertiaryAction.onClick}
-            fullWidth={isMobile}
+            fullWidth={isFullWidth}
             {...tertiaryAction.buttonProps}
             sx={{ marginRight: 'auto' }}
             data-testid="tertiaryAction"
@@ -73,7 +75,7 @@ export const PageActions = ({
             variant={'light'}
             {...(secondaryAction.icon && { startIcon: <secondaryAction.icon /> })}
             onClick={secondaryAction.onClick}
-            fullWidth={isMobile}
+            fullWidth={isFullWidth}
             {...secondaryAction.buttonProps}
             data-testid="secondaryAction"
           >
@@ -86,7 +88,7 @@ export const PageActions = ({
             variant={'contained'}
             {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
             onClick={primaryAction.onClick}
-            fullWidth={isMobile}
+            fullWidth={isFullWidth}
             {...primaryAction.buttonProps}
             data-testid="primaryAction"
           >

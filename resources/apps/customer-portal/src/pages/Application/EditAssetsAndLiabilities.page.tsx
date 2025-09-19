@@ -36,7 +36,7 @@ const EditAssetsAndLiabilities = () => {
   }
   return (
     <PageContainer size={'lg'} disableGutters={false}>
-      <PageHeader mt={8}>
+      <PageHeader>
         <NavigationBack
           to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
           label={'Assets & Liabilities'}

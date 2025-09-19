@@ -30,7 +30,7 @@ export const MortgageOwnerOccupiedForm = ({
   return (
     <Stack flex={1} spacing={2} mb={3}>
       {showAssignTo && (
-        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 6 }}>
+        <LayoutGrid columnSpacing={3} rowGap={2} breakPoints={{ xs: 12, md: 6 }}>
           <FieldWrapper
             label={'Assign to'}
             fieldId={'assignedTo'}

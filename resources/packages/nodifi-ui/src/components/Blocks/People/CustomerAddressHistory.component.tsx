@@ -40,7 +40,7 @@ export const CustomerAddressHistory = ({ addressHistory, onAddAddress, onEdit }:
   const hasPreviousAddress = useMemo(() => previousAddresses && previousAddresses.length > 0, [previousAddresses]);
 
   return (
-    <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={2}>
+    <LayoutGrid breakPoints={{ xs: 12, md: 6 }} rowSpacing={2} columnSpacing={3}>
       <Stack spacing={0.5}>
         <Typography variant={'h4'}>Address History</Typography>
 
