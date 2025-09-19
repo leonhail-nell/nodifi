@@ -51,3 +51,21 @@ variable "onepassword_operator_token" {
   description = "The token 1Password Connect server access"
   sensitive   = true
 }
+
+variable "metabase_database_host" {
+  type        = string
+  description = "The database host for the metabase application database"
+  default     = ""
+}
+
+variable "metabase_database_name" {
+  type        = string
+  description = "The database name for the metabase application database"
+  default     = ""
+}
+
+variable "metabase_site_domain" {
+  type        = string
+  description = "The domain at which the metabase instance will be hosted, useful for reverse proxies. i.e. metabase.nodifi.cloud (no protocol)"
+  default     = ""
+}
