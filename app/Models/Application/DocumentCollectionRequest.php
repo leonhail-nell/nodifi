@@ -135,6 +135,9 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     */
     public function commitments(): MorphToMany
     {
         return $this->morphToMany(

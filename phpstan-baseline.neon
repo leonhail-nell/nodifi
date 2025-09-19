@@ -3985,24 +3985,6 @@ parameters:
 			path: app/Documents/Jobs/SendPrivacyAndCreditGuideNotification.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Person\:\:\$displayName\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Enablement/Data/IndividualDetailsData.php
-
-		-
-			message: '#^Cannot access property \$bid_status on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Enablement/Data/IndividualDetailsData.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/Enablement/Data/IndividualDetailsData.php
-
-		-
 			message: '#^Cannot access property \$current_address on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
 			identifier: property.nonObject
 			count: 2

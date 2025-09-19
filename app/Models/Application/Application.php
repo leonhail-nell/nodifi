@@ -56,6 +56,7 @@ use Illuminate\Support\Str;
  * @property-read \App\User|null $loan_writer
  * @property-read string|null $sms_sender
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpd_status
  * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
  * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
  * @property-read \App\Models\Application\ReferralHubAgreement|null $associated_referral_hub_agreement
@@ -1806,13 +1807,32 @@ class Application extends Model
     protected function bidStatus(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->requiresBid()
-                ? match (true) {
-                    $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
-                    $this->bid?->isSent() => IndividualDetailsStatus::Sent,
-                    default => IndividualDetailsStatus::NotSent,
-                }
-            : null,
+            get: fn () => match (true) {
+                ! $this->requiresBid() => null,
+                $this
+                    ->commitments
+                    ->filter->hasTerm(Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG)
+                    ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
+                $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
+                $this->bid?->isSent() => IndividualDetailsStatus::Sent,
+                default => IndividualDetailsStatus::NotSent,
+            },
+        );
+    }
+
+    protected function cpdStatus(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->requiresBid() => null,
+                filled($this->creditProposalDisclosure) => IndividualDetailsStatus::Sent,
+                $this
+                    ->creditProposalDisclosures
+                    ->sortByDesc->created_at
+                    ->first()
+                    ?->isVoid() => IndividualDetailsStatus::Void,
+                default => IndividualDetailsStatus::NotSent,
+            },
         );
     }
 

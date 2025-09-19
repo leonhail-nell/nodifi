@@ -15,6 +15,7 @@ use App\Models\Application\Bid;
 use App\Models\Application\Business;
 use App\Models\Application\Calculation;
 use App\Models\Application\Calculator;
+use App\Models\Application\Commitment;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
@@ -28,6 +29,7 @@ use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Models\Application\Purchase;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\Term;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -1580,6 +1582,70 @@ it('resolves the sent status of a bid document', function (
         fn () => Bid::factory()->sentAndSigned(),
         '1',
         fn () => IndividualDetailsStatus::Signed,
+    ],
+]);
+
+it('resolves the status of a manually signed bid document', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => true,
+    ]);
+
+    $application = Application::factory()
+        ->owned($actor)
+        ->create();
+
+    $term = Term::where('slug', Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG)->first();
+
+    $commitment = Commitment::factory()->create([
+        'id' => '123',
+    ]);
+
+    $commitment->terms()->attach($term);
+
+    $application->commitments()->save($commitment);
+
+    expect($application->bid_status)->toBe(IndividualDetailsStatus::ManuallySigned);
+});
+
+it('resolves the cpd status when application requires cpd', function (
+    Factory $creditProposalDisclosure,
+    string $isBidUser,
+    ?IndividualDetailsStatus $expected,
+) {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => $isBidUser,
+    ]);
+
+    $application = Application::factory()
+        ->owned($actor)
+        ->has($creditProposalDisclosure)
+        ->create();
+
+    expect($application->cpd_status)->toBe($expected);
+})->with([
+    'bid user - returns null' => [
+        fn () => CreditProposalDisclosure::factory(),
+        '1',
+        fn () => null,
+    ],
+    'non-bid user with cpd' => [
+        fn () => CreditProposalDisclosure::factory()->current(),
+        '0',
+        fn () => IndividualDetailsStatus::Sent,
+    ],
+    'non-bid user with void cpd' => [
+        fn () => CreditProposalDisclosure::factory()->void(),
+        '0',
+        fn () => IndividualDetailsStatus::Void,
+    ],
+    'non-bid user with no cpd' => [
+        fn () => CreditProposalDisclosure::factory()->count(0),
+        '0',
+        fn () => IndividualDetailsStatus::NotSent,
     ],
 ]);
 

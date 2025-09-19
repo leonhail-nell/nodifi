@@ -25,7 +25,8 @@ class AcceptDocumentCollectionTerms
             return;
         }
 
-        $term = Term::where('slug', Term::DOCUMENTS_COLLECTION_TERM_SLUG)
+        $term = Term::query()
+            ->where('slug', Term::DOCUMENTS_COLLECTION_TERM_SLUG)
             ->first();
 
         throw_if(
@@ -37,10 +38,7 @@ class AcceptDocumentCollectionTerms
 
         $commitment = $documentCollectionRequest
             ->commitments
-            ->filter(function ($commitment) use ($term) {
-                /** @var Commitment $commitment */
-                return $commitment->hasTerm($term);
-            })
+            ->filter->hasTerm(Term::DOCUMENTS_COLLECTION_TERM_SLUG)
             ->first();
 
         if (filled($commitment)) {

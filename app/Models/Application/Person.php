@@ -56,7 +56,7 @@ use Illuminate\Support\Str;
  * @property-read \Illuminate\Support\Collection<\App\Models\Application\Income> $secondary_incomes
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
  * @property-read string $display_name
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $privacy_disclosure_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $fact_find_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $broker_acknowledgement_status
@@ -1036,6 +1036,13 @@ class Person extends Model implements FamResource, Nameable
     {
         return Attribute::make(
             get: fn () => match (true) {
+                $this
+                    ->commitments
+                    ->filter->hasTerm(
+                        Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
+                        Term::PRIVACY_MANUALLY_SIGNED_SLUG,
+                    )
+                    ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 $this->privacyDisclosure?->isExpiring(),
                 $this->privacyDisclosures()->latest()->first()?->isExpired() => IndividualDetailsStatus::Expired,
@@ -1051,9 +1058,13 @@ class Person extends Model implements FamResource, Nameable
         return Attribute::get(
             fn () => match (true) {
                 $this->application?->isCommercial() => null,
-                $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
+                $this
+                    ->commitments
+                    ->filter->hasTerm(Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG)
+                    ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
+                $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 default => IndividualDetailsStatus::NotSigned
             }
         );

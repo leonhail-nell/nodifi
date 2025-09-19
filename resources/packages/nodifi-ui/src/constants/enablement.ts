@@ -31,6 +31,7 @@ export const IndividualDetailsStatusVariant: Record<
   [EnablementEnumsIndividualDetailsStatus.NotSent]: 'warning',
   [EnablementEnumsIndividualDetailsStatus.Sent]: 'info',
   [EnablementEnumsIndividualDetailsStatus.Signed]: 'success',
+  [EnablementEnumsIndividualDetailsStatus.ManuallySigned]: 'success',
   [EnablementEnumsIndividualDetailsStatus.NotSigned]: 'warning',
   [EnablementEnumsIndividualDetailsStatus.Active]: 'success',
   [EnablementEnumsIndividualDetailsStatus.Disabled]: 'warning',

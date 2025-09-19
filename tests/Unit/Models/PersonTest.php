@@ -12,6 +12,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Commitment;
 use App\Models\Application\Employment;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
@@ -21,6 +22,7 @@ use App\Models\Application\Occupancy;
 use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
+use App\Models\Application\Term;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
@@ -1253,6 +1255,23 @@ it('resolves the sent status of a privacy policy', function (Person $person, ?In
     ],
 ]);
 
+it('resolves the status of a manually signed privacy disclosure', function (string $slug) {
+    $person = Person::factory()->create();
+
+    $term = Term::where('slug', $slug)->first();
+
+    $commitment = Commitment::factory()->create();
+
+    $commitment->terms()->attach($term);
+
+    $person->commitments()->save($commitment);
+
+    expect($person->privacy_disclosure_status)->toBe(IndividualDetailsStatus::ManuallySigned);
+})->with([
+    'just privacy' => Term::PRIVACY_MANUALLY_SIGNED_SLUG,
+    'privacy and cgq' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
+]);
+
 it('resolves the sent status of a fact find', function (Person $person, ?IndividualDetailsStatus $expected) {
     expect($person->fact_find_status)
         ->toBe($expected);
@@ -1270,6 +1289,20 @@ it('resolves the sent status of a fact find', function (Person $person, ?Individ
         fn () => null,
     ],
 ]);
+
+it('resolves the status of a manually signed credit guide and quote', function () {
+    $person = Person::factory()->create();
+
+    $term = Term::where('slug', Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG)->first();
+
+    $commitment = Commitment::factory()->create();
+
+    $commitment->terms()->attach($term);
+
+    $person->commitments()->save($commitment);
+
+    expect($person->credit_guide_and_quote_status)->toBe(IndividualDetailsStatus::ManuallySigned);
+});
 
 it('resolves the sent status of a credit guide and quote', function (Person $person, ?IndividualDetailsStatus $expected) {
     expect($person->credit_guide_and_quote_status)

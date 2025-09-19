@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Actions\Applications;
 
 use App\Enablement\Data\TermData;
-use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Models\Application\Application;
 use App\Models\Application\Term;
 use App\Models\Application\TermGroup;
@@ -35,8 +34,8 @@ final readonly class GetSubmissionAcknowledgements
 
         $acknowledgements = $termGroup->terms->filter(function (Term $term) use ($application, $entities) {
             return match ($term->slug) {
-                'privacy-disclosure-and-credit-guide-and-quote' => ! $entities->contains(fn ($entity) => $entity->privacyDisclosureStatus === IndividualDetailsStatus::Signed),
-                'cpd' => $application->requiresCpdd() && ! $entities->contains(fn ($entity) => $entity->factFindStatus === IndividualDetailsStatus::Sent),
+                'privacy-disclosure-and-credit-guide-and-quote' => ! $entities->contains(fn ($entity) => $entity->privacy_disclosure_status?->isSigned()),
+                'cpd' => $application->requiresCpdd() && ! $entities->contains(fn ($entity) => $entity->fact_find_status?->isSigned()),
                 'bid' => $application->requiresBid(),
                 default => false
             };

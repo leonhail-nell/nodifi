@@ -15,6 +15,12 @@ class Term extends Model
 
     public const string DOCUMENTS_COLLECTION_TERM_SLUG = 'document-collection-terms-of-use-and-privacy-policy';
 
+    public const string BID_DOCUMENT_MANUALLY_SIGNED_SLUG = 'bid-document-manually-signed';
+
+    public const string PRIVACY_MANUALLY_SIGNED_SLUG = 'privacy-manually-signed';
+
+    public const string PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG = 'privacy-and-credit-guide-quote-manually-signed';
+
     protected const FOREIGN_KEY_NAME = 'term_id';
 
     /** @var list<string> */

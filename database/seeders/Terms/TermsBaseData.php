@@ -280,5 +280,23 @@ class TermsBaseData
             'description' => 'Acknowledgement of the documents collection terms of use and privacy policy.',
             'content' => Term::DOCUMENTS_COLLECTION_TERM_SLUG.'.jsonc',
         ],
+
+        // Compliance terms.
+
+        [
+            'slug' => Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG,
+            'description' => 'BID document has manually been signed and filed against the application.',
+            'content' => Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG.'.jsonc',
+        ],
+        [
+            'slug' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
+            'description' => 'Privacy disclosure and credit guide and quote has manually been signed and filed against the application.',
+            'content' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG.'.jsonc',
+        ],
+        [
+            'slug' => Term::PRIVACY_MANUALLY_SIGNED_SLUG,
+            'description' => 'Privacy disclosure has manually been signed and filed against the application.',
+            'content' => Term::PRIVACY_MANUALLY_SIGNED_SLUG.'.jsonc',
+        ],
     ];
 }

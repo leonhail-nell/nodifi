@@ -130,10 +130,10 @@ class Commitment extends Model
         return $this->casts;
     }
 
-    public function hasTerm(Term $term): bool
+    public function hasTerm(string ...$slugs): bool
     {
         return $this
             ->terms
-            ->contains($term);
+            ->contains(fn ($term) => in_array($term->slug, $slugs));
     }
 }

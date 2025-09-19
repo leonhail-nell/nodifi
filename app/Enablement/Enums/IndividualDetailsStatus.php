@@ -18,6 +18,8 @@ enum IndividualDetailsStatus: string
 
     case Signed = 'Signed';
 
+    case ManuallySigned = 'Manually Signed';
+
     case NotSigned = 'Not Signed';
 
     case Active = 'Active';
@@ -27,4 +29,12 @@ enum IndividualDetailsStatus: string
     case Expired = 'Expired';
 
     case Void = 'Void';
+
+    public function isSigned(): bool
+    {
+        return in_array($this, [
+            self::Signed,
+            self::ManuallySigned,
+        ]);
+    }
 }

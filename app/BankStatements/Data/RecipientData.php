@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\BankStatements\Data;
 
 use App\Data\Data;
-use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Models\Application\Person;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -33,7 +32,7 @@ final class RecipientData extends Data
             name: $person->display_name,
             phone: $person->mobile_phone ?: '',
             email: $person->email ?: '',
-            hasValidPrivacyStatement: $person->privacy_disclosure_status === IndividualDetailsStatus::Signed,
+            hasValidPrivacyStatement: $person->privacy_disclosure_status->isSigned(),
             existingRequests: $person->bankStatementRequests->map(ExistingRequestData::fromBankStatementRequest(...)),
         );
     }

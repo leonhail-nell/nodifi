@@ -23,6 +23,7 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
  * @property string $formatted_referral_fee
  * @property-read  string $referral_partner_name
+ * @property \Carbon\CarbonImmutable $created_at
  */
 #[ObservedBy(CreditProposalDisclosureObserver::class)]
 class CreditProposalDisclosure extends Model

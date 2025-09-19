@@ -24,21 +24,23 @@ class IndividualDetailsData extends Data
         public ?IndividualDetailsStatus $creditGuideStatus,
         public ?IndividualDetailsStatus $factFindStatus,
         public ?IndividualDetailsStatus $bidStatus,
+        public ?IndividualDetailsStatus $cpdStatus,
         public ?IndividualDetailsStatus $brokerAcknowledgementStatus,
     ) {}
 
     public static function fromPerson(Person $person, Part $part): self
     {
-        return new static(
+        return new self(
             id: $person->id,
-            name: $person->displayName,
+            name: $person->display_name,
             email: $person->email ?: '',
             mobileNumber: $person->mobile_phone ?: '',
             role: KindData::from($part->kind)->name,
             privacyStatementStatus: $person->privacy_disclosure_status,
             creditGuideStatus: $person->credit_guide_and_quote_status,
             factFindStatus: $person->fact_find_status,
-            bidStatus: $person->application->bid_status,
+            bidStatus: $person->application?->bid_status,
+            cpdStatus: $person->application?->cpd_status,
             brokerAcknowledgementStatus: $person->broker_acknowledgement_status,
         );
     }
