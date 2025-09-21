@@ -6,6 +6,7 @@ namespace Tests\Feature\NodifiCrm\Jobs;
 
 use App\Enums\Crm;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
@@ -21,15 +22,16 @@ uses(TenantedTestCase::class, MocksForrest::class)
 describe(SyncTRODataToNodifiCrm::class, function () {
     it('will not proceed if application has no opportunity', function () {
         $lender = Lender::firstWhere('slug', 'anz');
+        $user = User::factory()->create(['id' => 1234]);
+
+        $user->defaultGroup()->associate(Group::factory()->create(['crm' => Crm::NodifiCRM]))->save();
 
         $application = Application::factory()->consumerIndividual()->create([
             'id' => 25,
             'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
             'settlement_date' => Date::create('2024-02-28'),
             'approval_date' => Date::create('2024-04-19'),
-            'owner_user_id' => User::factory()->create([
-                'id' => 1234,
-            ]),
+            'owner_user_id' => $user,
         ]);
 
         $application->loan->forceFill([
@@ -39,8 +41,6 @@ describe(SyncTRODataToNodifiCrm::class, function () {
             'actual_term_months' => 72,
             'actual_balloon' => 999.99,
         ])->save();
-
-        $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
 
         $this->mockNodifiCrm(function (MockInterface $mock) {
             $mock->shouldReceive('query')->with("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '25'")->andReturn([
@@ -55,6 +55,27 @@ describe(SyncTRODataToNodifiCrm::class, function () {
 
         Log::shouldReceive('info')->never();
         Log::shouldReceive('warning')->with('This application has no related Opportunity.', ['application' => '25'])->once();
+
+        SyncTRODataToNodifiCrm::dispatch($application);
+    });
+
+    it('will not proceed if application owner doesnt use nodificrm', function () {
+        $user = User::factory()->create(['id' => 1234]);
+
+        $user->defaultGroup()->associate(Group::factory()->create(['crm' => Crm::MyCRM]))->save();
+
+        $application = Application::factory()->consumerIndividual()->create([
+            'id' => 25,
+            'owner_user_id' => $user,
+        ]);
+
+        $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
+
+        $this->mockForrest(function (MockInterface $mock) {
+            $mock->shouldNotHaveBeenCalled();
+        });
+
+        Log::shouldReceive('info')->never();
 
         SyncTRODataToNodifiCrm::dispatch($application);
     });
