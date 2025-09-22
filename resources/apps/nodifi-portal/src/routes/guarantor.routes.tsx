@@ -1,21 +1,20 @@
-import {
-  BusinessIncomeLoader,
-  GuarantorLoader,
-  GuarantorRoleTreeLayout,
-  NodeLoader,
-  RoleTreeEditDetailsLoader,
-} from '@nodifi/ui';
+import { GuarantorRoleTreeLayout } from '@/components/Layout/GuarantorRoleTreeLayout.component';
 import { convertModule } from '@nodifi/utils';
-import { RouteObject } from 'react-router-dom';
+import { QueryClient } from '@tanstack/react-query';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { businessIncomeLoader } from './loaders/businessIncomeLoader';
+import { guarantorLoader } from './loaders/guarantorLoader';
+import { roleTreeEditDetailsLoader } from './loaders/roleTreeEditDetailsLoader';
 import { paths } from './paths';
 
-export const guarantorRoutes = (): RouteObject[] => [
+export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.applications.application.individual.guarantor.path,
     children: [
       {
         index: true,
-        element: <GuarantorLoader />,
+        loader: async ({ params: { application, structure } }: LoaderFunctionArgs) =>
+          await guarantorLoader({ queryClient, application, structure }),
       },
       {
         path: paths.applications.application.individual.guarantor.roleTree.path,
@@ -33,21 +32,16 @@ export const guarantorRoutes = (): RouteObject[] => [
               },
               {
                 path: paths.applications.application.individual.guarantor.roleTree.structure.node.path,
-                element: <NodeLoader />,
                 children: [
                   {
-                    path: paths.applications.application.individual.guarantor.roleTree.structure.node.personCreate.path,
-                    lazy: async () =>
-                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page').then(
-                        convertModule()
-                      ),
-                  },
-                  {
-                    path: paths.applications.application.individual.guarantor.roleTree.structure.node.businessCreate
-                      .path,
-                    lazy: async () =>
-                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page').then(
-                        convertModule()
+                    index: true,
+                    loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                      redirect(
+                        paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                          application,
+                          structure,
+                          node
+                        )
                       ),
                   },
                   {
@@ -55,7 +49,8 @@ export const guarantorRoutes = (): RouteObject[] => [
                     children: [
                       {
                         index: true,
-                        element: <RoleTreeEditDetailsLoader />,
+                        loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                          await roleTreeEditDetailsLoader({ queryClient, application, structure, node }),
                       },
                       {
                         path: paths.applications.application.individual.guarantor.roleTree.structure.node.details.person
@@ -80,7 +75,16 @@ export const guarantorRoutes = (): RouteObject[] => [
                     children: [
                       {
                         index: true,
-                        element: <BusinessIncomeLoader />,
+                        loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                          await businessIncomeLoader({ queryClient, application, structure, node }),
+                      },
+                      {
+                        path: paths.applications.application.individual.guarantor.roleTree.structure.node.income
+                          .business.path,
+                        lazy: async () =>
+                          await import(
+                            '@/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page'
+                          ).then(convertModule()),
                       },
                       {
                         path: paths.applications.application.individual.guarantor.roleTree.structure.node.income.person
@@ -211,6 +215,21 @@ export const guarantorRoutes = (): RouteObject[] => [
                           ).then(convertModule()),
                       },
                     ],
+                  },
+                  {
+                    path: paths.applications.application.individual.guarantor.roleTree.structure.node.personCreate.path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.individual.guarantor.roleTree.structure.node.businessCreate
+                      .path,
+                    lazy: async () =>
+                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page').then(
+                        convertModule()
+                      ),
                   },
                 ],
               },

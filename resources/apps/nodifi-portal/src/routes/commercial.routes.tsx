@@ -1,4 +1,5 @@
 import { ApplicationErrorBoundary } from '@nodifi/ui';
+import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
 import { creditPapersRoutes } from './creditPapers.routes';
 import { discoveryRoutes } from './discovery.routes';
@@ -7,7 +8,7 @@ import { feasibilityRoutes } from './feasibility.routes';
 import { paths } from './paths';
 import { scenariosRoutes } from './scenarios.routes';
 
-export const commercialRoutes = (): RouteObject[] => [
+export const commercialRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.applications.application.commercial.path,
     errorElement: <ApplicationErrorBoundary />,
@@ -18,7 +19,7 @@ export const commercialRoutes = (): RouteObject[] => [
           redirect(paths.applications.application.commercial.enquiry.href(application)),
       },
       ...enquiryRoutes(),
-      ...discoveryRoutes(),
+      ...discoveryRoutes({ queryClient }),
       ...feasibilityRoutes(),
       ...scenariosRoutes(),
       ...creditPapersRoutes(),

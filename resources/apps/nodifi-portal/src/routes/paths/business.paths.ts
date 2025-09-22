@@ -32,12 +32,12 @@ export const business = {
                 `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/details`,
               person: {
                 path: 'person',
-                href: (application: string, structure: string, node: string) =>
+                href: (application?: string, structure?: string, node?: string) =>
                   `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/details/person`,
               },
               business: {
                 path: 'business',
-                href: (application: string, structure: string, node: string) =>
+                href: (application?: string, structure?: string, node?: string) =>
                   `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/details/business`,
               },
             },

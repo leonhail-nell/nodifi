@@ -29,13 +29,13 @@ export const guarantor = {
               `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/details` as const,
             person: {
               path: 'person',
-              href: (application: string, structure: string, node: string) =>
-                `/v2/applications/${application}/commercial/guarantor/role-tree/${structure}/${node}/details/person` as const,
+              href: (application?: string, structure?: string, node?: string) =>
+                `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/details/person` as const,
             },
             business: {
               path: 'business',
-              href: (application: string, structure: string, node: string) =>
-                `/v2/applications/${application}/commercial/guarantor/role-tree/${structure}/${node}/details/business` as const,
+              href: (application?: string, structure?: string, node?: string) =>
+                `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/details/business` as const,
             },
           },
           income: {
@@ -44,7 +44,7 @@ export const guarantor = {
               `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/income` as const,
             person: {
               path: ':person',
-              href: (application: string, structure: string, node: string, person: string) =>
+              href: (application?: string, structure?: string, node?: string, person?: string) =>
                 `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/income/${person}` as const,
               create: {
                 path: 'create',
@@ -71,6 +71,11 @@ export const guarantor = {
                 href: (application: string, structure: string, node: string, person: string, income: string) =>
                   `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/income/${person}/${income}` as const,
               },
+            },
+            business: {
+              path: 'business',
+              href: (application?: string, structure?: string, node?: string) =>
+                `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/income/business` as const,
             },
           },
           assetsAndLiabilities: {
@@ -145,7 +150,7 @@ export const guarantor = {
     },
     noGuarantor: {
       path: 'no-guarantor',
-      href: (application: string) => `/v2/applications/${application}/individual/guarantor/no-guarantor` as const,
+      href: (application?: string) => `/v2/applications/${application}/individual/guarantor/no-guarantor` as const,
     },
   },
 };

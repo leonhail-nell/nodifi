@@ -1,23 +1,23 @@
-import {
-  ApplicationErrorBoundary,
-  AssetsAndLiabilitiesLoader,
-  IncomeLoader,
-  IndividualApplicationLoader,
-  PeopleLoader,
-} from '@nodifi/ui';
+import { ApplicationErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
-import { RouteObject } from 'react-router-dom';
+import { QueryClient } from '@tanstack/react-query';
+import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
 import { guarantorRoutes } from './guarantor.routes';
+import { individualApplicationLoader } from './loaders/individualApplicationLoader';
+import { individualAssetsAndLiabilitiesLoader } from './loaders/individualAssetsAndLiabilitiesLoader';
+import { individualIncomeLoader } from './loaders/individualIncomeLoader';
+import { individualPeopleLoader } from './loaders/individualPeopleLoader';
 import { paths } from './paths';
 
-export const individualRoutes = (): RouteObject[] => [
+export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.applications.application.individual.path,
     errorElement: <ApplicationErrorBoundary />,
     children: [
       {
         index: true,
-        element: <IndividualApplicationLoader />,
+        loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+          await individualApplicationLoader({ queryClient, application }),
       },
       {
         path: paths.applications.application.individual.preferencesAndPriorities.path,
@@ -32,7 +32,8 @@ export const individualRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            element: <PeopleLoader />,
+            loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+              await individualPeopleLoader({ queryClient, application }),
           },
           {
             path: paths.applications.application.individual.people.person.path,
@@ -53,7 +54,8 @@ export const individualRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            element: <IncomeLoader />,
+            loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+              await individualIncomeLoader({ queryClient, application }),
           },
           {
             path: paths.applications.application.individual.income.person.path,
@@ -107,7 +109,8 @@ export const individualRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            element: <AssetsAndLiabilitiesLoader />,
+            loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+              await individualAssetsAndLiabilitiesLoader({ queryClient, application }),
           },
           {
             path: paths.applications.application.individual.assetsAndLiabilities.household.path,
@@ -230,7 +233,7 @@ export const individualRoutes = (): RouteObject[] => [
           },
         ],
       },
-      ...guarantorRoutes(),
+      ...guarantorRoutes({ queryClient }),
     ],
   },
 ];

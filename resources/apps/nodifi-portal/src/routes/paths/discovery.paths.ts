@@ -19,12 +19,12 @@ export const discovery = {
               `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/details` as const,
             person: {
               path: 'person',
-              href: (application: string, structure: string, node: string) =>
+              href: (application?: string, structure?: string, node?: string) =>
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/details/person` as const,
             },
             business: {
               path: 'business',
-              href: (application: string, structure: string, node: string) =>
+              href: (application?: string, structure?: string, node?: string) =>
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/details/business` as const,
             },
           },

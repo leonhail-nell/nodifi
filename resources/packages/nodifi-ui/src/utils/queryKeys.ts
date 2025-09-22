@@ -47,8 +47,10 @@ export const QueryKeys = {
           all: (application: string) =>
             [...QueryKeys.applications.show(application), 'forms', 'role-tree', 'guarantors'] as const,
         },
-        node: (application: string, node: string) =>
-          [...QueryKeys.applications.forms.roleTree.all(application), 'forms', 'role-tree', node] as const,
+        node: {
+          show: (application: string, node: string) =>
+            [...QueryKeys.applications.forms.roleTree.all(application), 'forms', 'role-tree', node] as const,
+        },
       },
       commercialScenarios: {
         primary: (application: string) =>

@@ -1,22 +1,21 @@
-import {
-  BusinessIncomeLoader,
-  DiscoveryLoader,
-  ErrorBoundary,
-  NodeLoader,
-  RoleTreeEditDetailsLoader,
-} from '@nodifi/ui';
+import { ErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { businessIncomeLoader } from './loaders/businessIncomeLoader';
+import { discoveryLoader } from './loaders/discoveryLoader';
+import { roleTreeEditDetailsLoader } from './loaders/roleTreeEditDetailsLoader';
 import { paths } from './paths';
 
-export const discoveryRoutes = (): RouteObject[] => [
+export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.applications.application.commercial.discovery.path,
     errorElement: <ErrorBoundary />,
     children: [
       {
         index: true,
-        element: <DiscoveryLoader />,
+        loader: async ({ params: { application, structure } }: LoaderFunctionArgs) =>
+          await discoveryLoader({ queryClient, application, structure }),
       },
       {
         path: paths.applications.application.commercial.discovery.roleTree.path,
@@ -37,7 +36,6 @@ export const discoveryRoutes = (): RouteObject[] => [
               },
               {
                 path: paths.applications.application.commercial.discovery.roleTree.structure.node.path,
-                element: <NodeLoader />,
                 children: [
                   {
                     index: true,
@@ -55,7 +53,8 @@ export const discoveryRoutes = (): RouteObject[] => [
                     children: [
                       {
                         index: true,
-                        element: <RoleTreeEditDetailsLoader />,
+                        loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                          await roleTreeEditDetailsLoader({ queryClient, application, structure, node }),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.details.person
@@ -172,7 +171,8 @@ export const discoveryRoutes = (): RouteObject[] => [
                     children: [
                       {
                         index: true,
-                        element: <BusinessIncomeLoader />,
+                        loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                          await businessIncomeLoader({ queryClient, application, structure, node }),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.income

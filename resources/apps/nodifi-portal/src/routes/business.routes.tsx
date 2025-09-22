@@ -1,16 +1,13 @@
-import {
-  ApplicationErrorBoundary,
-  BusinessIncomeLoader,
-  EntityStructureLoader,
-  ErrorBoundary,
-  NodeLoader,
-  RoleTreeEditDetailsLoader,
-} from '@nodifi/ui';
+import { ApplicationErrorBoundary, ErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { businessIncomeLoader } from './loaders/businessIncomeLoader';
+import { entityStructureLoader } from './loaders/entityStructureLoader';
+import { roleTreeEditDetailsLoader } from './loaders/roleTreeEditDetailsLoader';
 import { paths } from './paths';
 
-export const businessRoutes = (): RouteObject[] => [
+export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.applications.application.business.path,
     errorElement: <ApplicationErrorBoundary />,
@@ -26,7 +23,8 @@ export const businessRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            element: <EntityStructureLoader />,
+            loader: async ({ params: { application, structure } }: LoaderFunctionArgs) =>
+              await entityStructureLoader({ queryClient, application, structure }),
           },
           {
             path: paths.applications.application.business.entityStructure.roleTree.path,
@@ -47,7 +45,6 @@ export const businessRoutes = (): RouteObject[] => [
                   },
                   {
                     path: paths.applications.application.business.entityStructure.roleTree.structure.node.path,
-                    element: <NodeLoader />,
                     children: [
                       {
                         index: true,
@@ -66,7 +63,8 @@ export const businessRoutes = (): RouteObject[] => [
                         children: [
                           {
                             index: true,
-                            element: <RoleTreeEditDetailsLoader />,
+                            loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                              await roleTreeEditDetailsLoader({ queryClient, application, structure, node }),
                           },
                           {
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node
@@ -108,7 +106,8 @@ export const businessRoutes = (): RouteObject[] => [
                         children: [
                           {
                             index: true,
-                            element: <BusinessIncomeLoader />,
+                            loader: async ({ params: { application, structure, node } }: LoaderFunctionArgs) =>
+                              await businessIncomeLoader({ queryClient, application, structure, node }),
                           },
                           {
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node.income

@@ -21,7 +21,11 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
       },
       {
         element: <NavigationProvider />,
-        children: [...commercialRoutes(), ...individualRoutes(), ...businessRoutes()],
+        children: [
+          ...commercialRoutes({ queryClient }),
+          ...individualRoutes({ queryClient }),
+          ...businessRoutes({ queryClient }),
+        ],
       },
       {
         lazy: async () => await import('@/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),
