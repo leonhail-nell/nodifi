@@ -611,6 +611,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                     Route::get('validation', DirectIntegrations\GetValidationController::class)
                         ->name('validation');
+
+                    Route::post('update-compliance-status', DirectIntegrations\UpdateComplianceStatusController::class)
+                        ->name('update-compliance-status');
                 });
             });
         });

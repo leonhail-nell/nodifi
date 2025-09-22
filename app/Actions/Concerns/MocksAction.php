@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Concerns;
 
 use Mockery;
+use Mockery\Expectation;
 use Mockery\ExpectationInterface;
 use Mockery\HigherOrderMessage;
 use Mockery\MockInterface;
@@ -24,7 +25,7 @@ trait MocksAction
         });
     }
 
-    public static function shouldBeInvoked(): ExpectationInterface|HigherOrderMessage
+    public static function shouldBeInvoked(): Expectation|ExpectationInterface|HigherOrderMessage
     {
         return self::mock()->shouldReceive('__invoke');
     }
