@@ -9,6 +9,7 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\Person\Title;
+use App\Enums\TermSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
@@ -1039,8 +1040,8 @@ class Person extends Model implements FamResource, Nameable
                 $this
                     ->commitments
                     ->filter->hasTerm(
-                        Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
-                        Term::PRIVACY_MANUALLY_SIGNED_SLUG,
+                        TermSlug::PrivacyAndCreditGuideQuoteManuallySigned,
+                        TermSlug::PrivacyManuallySigned,
                     )
                     ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
@@ -1060,7 +1061,7 @@ class Person extends Model implements FamResource, Nameable
                 $this->application?->isCommercial() => null,
                 $this
                     ->commitments
-                    ->filter->hasTerm(Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG)
+                    ->filter->hasTerm(TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)
                     ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,

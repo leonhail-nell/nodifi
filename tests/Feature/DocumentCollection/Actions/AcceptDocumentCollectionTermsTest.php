@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\DocumentCollection\Actions\AcceptDocumentCollectionTerms;
+use App\Enums\TermSlug;
 use App\Models\Application\Business;
 use App\Models\Application\Commitment;
 use App\Models\Application\DocumentCollectionRequest;
@@ -42,7 +43,7 @@ it('does not accept terms if there are no people on the request', function () {
 });
 
 it('does not change anything if the terms are already accepted', function () {
-    $term = Term::where('slug', Term::DOCUMENTS_COLLECTION_TERM_SLUG)->first();
+    $term = Term::forSlug(TermSlug::DocumentCollection)->first();
 
     $commitment = Commitment::factory()->create([
         'id' => '123',
@@ -70,7 +71,7 @@ it('does not change anything if the terms are already accepted', function () {
 });
 
 it('fails if the terms have not been seeded', function () {
-    $term = Term::where('slug', Term::DOCUMENTS_COLLECTION_TERM_SLUG)->first();
+    $term = Term::forSlug(TermSlug::DocumentCollection)->first();
     $term->delete();
 
     $request = DocumentCollectionRequest::factory()
@@ -108,5 +109,5 @@ it('creates the commitment to the terms for the documents collection request', f
         ->toHaveCount(1)
         ->get(0)->committer_user_id->toBe($request->application->owner_id)
         ->get(0)->application_id->toBe($request->application->id)
-        ->get(0)->terms->first()->slug->toBe(Term::DOCUMENTS_COLLECTION_TERM_SLUG);
+        ->get(0)->terms->first()->slug->toBe(TermSlug::DocumentCollection->value);
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\TermSlug;
 use App\Http\Controllers\Auth\Request\AccountSetupRequest;
 use App\Models\Application\Commitment;
 use App\Models\Application\Term;
@@ -57,7 +58,10 @@ class AccountSetupController
         ]);
 
         $commitment->terms()->attach(
-            Term::where('slug', 'portal-terms-of-use-and-privacy-policy')->firstOrFail()->id,
+            Term::query()
+                ->forSlug(TermSlug::PortalTermsOfUseAndPrivacyPolicy)
+                ->firstOrFail()
+                ->id,
         );
 
         return ['status' => $status];

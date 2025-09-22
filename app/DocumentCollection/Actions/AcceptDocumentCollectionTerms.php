@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DocumentCollection\Actions;
 
 use App\Actions\Concerns\MocksAction;
+use App\Enums\TermSlug;
 use App\Models\Application\Commitment;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Term;
@@ -26,7 +27,7 @@ class AcceptDocumentCollectionTerms
         }
 
         $term = Term::query()
-            ->where('slug', Term::DOCUMENTS_COLLECTION_TERM_SLUG)
+            ->forSlug(TermSlug::DocumentCollection)
             ->first();
 
         throw_if(
@@ -38,7 +39,7 @@ class AcceptDocumentCollectionTerms
 
         $commitment = $documentCollectionRequest
             ->commitments
-            ->filter->hasTerm(Term::DOCUMENTS_COLLECTION_TERM_SLUG)
+            ->filter->hasTerm(TermSlug::DocumentCollection)
             ->first();
 
         if (filled($commitment)) {

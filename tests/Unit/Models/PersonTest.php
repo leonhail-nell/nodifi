@@ -8,6 +8,7 @@ use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\AuState;
 use App\Enums\Crm;
 use App\Enums\Person\Title;
+use App\Enums\TermSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -1255,10 +1256,10 @@ it('resolves the sent status of a privacy policy', function (Person $person, ?In
     ],
 ]);
 
-it('resolves the status of a manually signed privacy disclosure', function (string $slug) {
+it('resolves the status of a manually signed privacy disclosure', function (TermSlug $slug) {
     $person = Person::factory()->create();
 
-    $term = Term::where('slug', $slug)->first();
+    $term = Term::forSlug($slug)->first();
 
     $commitment = Commitment::factory()->create();
 
@@ -1268,8 +1269,8 @@ it('resolves the status of a manually signed privacy disclosure', function (stri
 
     expect($person->privacy_disclosure_status)->toBe(IndividualDetailsStatus::ManuallySigned);
 })->with([
-    'just privacy' => Term::PRIVACY_MANUALLY_SIGNED_SLUG,
-    'privacy and cgq' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
+    'just privacy' => TermSlug::PrivacyManuallySigned,
+    'privacy and cgq' => TermSlug::PrivacyAndCreditGuideQuoteManuallySigned,
 ]);
 
 it('resolves the sent status of a fact find', function (Person $person, ?IndividualDetailsStatus $expected) {
@@ -1293,7 +1294,7 @@ it('resolves the sent status of a fact find', function (Person $person, ?Individ
 it('resolves the status of a manually signed credit guide and quote', function () {
     $person = Person::factory()->create();
 
-    $term = Term::where('slug', Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG)->first();
+    $term = Term::forSlug(TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)->first();
 
     $commitment = Commitment::factory()->create();
 

@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\TermSlug;
 use App\Models\Model;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -130,10 +131,10 @@ class Commitment extends Model
         return $this->casts;
     }
 
-    public function hasTerm(string ...$slugs): bool
+    public function hasTerm(TermSlug ...$slugs): bool
     {
         return $this
             ->terms
-            ->contains(fn ($term) => in_array($term->slug, $slugs));
+            ->contains(fn ($term) => in_array($term->slug, array_column($slugs, 'value')));
     }
 }

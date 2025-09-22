@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\TermSlug;
 use App\Models\Application\Commitment;
 use App\Models\Application\Term;
 use Tests\TenantedTestCase;
@@ -11,39 +12,39 @@ uses(TenantedTestCase::class);
 it('can identify when a term is missing', function () {
     $commitment = Commitment::factory()->create();
 
-    $term = Term::firstWhere(['slug' => Term::DOCUMENTS_COLLECTION_TERM_SLUG]);
+    $term = Term::forSlug(TermSlug::BidDocumentManuallySigned)->first();
 
     $commitment->terms()->attach($term);
 
     expect($commitment->hasTerm(
-        Term::PRIVACY_MANUALLY_SIGNED_SLUG
+        TermSlug::PrivacyAndCreditGuideQuoteManuallySigned,
     ))->toBeFalse();
 });
 
 it('can identify one term out of many', function () {
     $commitment = Commitment::factory()->create();
 
-    $term1 = Term::firstWhere(['slug' => Term::DOCUMENTS_COLLECTION_TERM_SLUG]);
-    $term2 = Term::firstWhere(['slug' => Term::PRIVACY_MANUALLY_SIGNED_SLUG]);
-    $term3 = Term::firstWhere(['slug' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG]);
+    $term1 = Term::forSlug(TermSlug::BidDocumentManuallySigned)->first();
+    $term2 = Term::forSlug(TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)->first();
+    $term3 = Term::forSlug(TermSlug::PrivacyManuallySigned)->first();
 
     $commitment->terms()->attach([$term1->id, $term2->id, $term3->id]);
 
     expect($commitment->hasTerm(
-        Term::PRIVACY_MANUALLY_SIGNED_SLUG
+        TermSlug::PrivacyManuallySigned,
     ))->toBeTrue();
 });
 
 it('can identify many terms', function () {
     $commitment = Commitment::factory()->create();
 
-    $term = Term::firstWhere(['slug' => Term::PRIVACY_MANUALLY_SIGNED_SLUG]);
+    $term = Term::forSlug(TermSlug::DocumentCollection)->first();
 
     $commitment->terms()->attach($term);
 
     expect($commitment->hasTerm(
-        Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
-        Term::PRIVACY_MANUALLY_SIGNED_SLUG,
-        Term::DOCUMENTS_COLLECTION_TERM_SLUG
+        TermSlug::BidDocumentManuallySigned,
+        TermSlug::DocumentCollection,
+        TermSlug::PrivacyManuallySigned,
     ))->toBeTrue();
 });

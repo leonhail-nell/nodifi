@@ -9,6 +9,7 @@ use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
+use App\Enums\TermSlug;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -1811,7 +1812,7 @@ class Application extends Model
                 ! $this->requiresBid() => null,
                 $this
                     ->commitments
-                    ->filter->hasTerm(Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG)
+                    ->filter->hasTerm(TermSlug::BidDocumentManuallySigned)
                     ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->bid?->isSent() => IndividualDetailsStatus::Sent,

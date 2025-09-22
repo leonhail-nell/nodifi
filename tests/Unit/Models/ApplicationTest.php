@@ -8,6 +8,7 @@ use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Enums\ReferralType;
+use App\Enums\TermSlug;
 use App\Enums\YesNo;
 use App\Lodata\Models as LodataModels;
 use App\Models\Application\Application;
@@ -1596,7 +1597,7 @@ it('resolves the status of a manually signed bid document', function () {
         ->owned($actor)
         ->create();
 
-    $term = Term::where('slug', Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG)->first();
+    $term = Term::forSlug(TermSlug::BidDocumentManuallySigned)->first();
 
     $commitment = Commitment::factory()->create([
         'id' => '123',

@@ -17,7 +17,7 @@
 
 namespace Database\Seeders\Terms;
 
-use App\Models\Application\Term;
+use App\Enums\TermSlug;
 
 class TermsBaseData
 {
@@ -29,17 +29,17 @@ class TermsBaseData
          */
 
         [
-            'slug' => 'test-1',
+            'slug' => TermSlug::Test1->value,
             'description' => 'Test term 1',
             'content' => 'test/test-term-1.jsonc',
         ],
         [
-            'slug' => 'test-2',
+            'slug' => TermSlug::Test2->value,
             'description' => 'Test term 2',
             'content' => 'test/test-term-2.jsonc',
         ],
         [
-            'slug' => 'test-3',
+            'slug' => TermSlug::Test3->value,
             'description' => 'Test term 3',
             'content' => 'test/test-term-3.jsonc',
         ],
@@ -53,22 +53,22 @@ class TermsBaseData
         // plenti - individual
 
         [
-            'slug' => 'plenti-privacy-001',
+            'slug' => TermSlug::PlentiPrivacy001->value,
             'description' => null,
             'content' => 'plenti/plenti-privacy-001.jsonc',
         ],
         [
-            'slug' => 'plenti-credit-reporting-001',
+            'slug' => TermSlug::PlentiCreditReporting001->value,
             'description' => null,
             'content' => 'plenti/plenti-credit-reporting-001.jsonc',
         ],
         [
-            'slug' => 'plenti-credit-guide-001',
+            'slug' => TermSlug::PlentiCreditGuide001->value,
             'description' => null,
             'content' => 'plenti/plenti-credit-guide-001.jsonc',
         ],
         [
-            'slug' => 'plenti-balloon-001',
+            'slug' => TermSlug::PlentiBalloon001->value,
             'description' => 'Plenti Asset where there is a balloon',
             'content' => 'plenti/plenti-balloon-001.jsonc',
         ],
@@ -82,32 +82,32 @@ class TermsBaseData
         // now - individual
 
         [
-            'slug' => 'now-accuracy-001',
+            'slug' => TermSlug::NowAccuracy001->value,
             'description' => '*single application',
             'content' => 'now/now-accuracy-001.jsonc',
         ],
         [
-            'slug' => 'now-privacy-001',
+            'slug' => TermSlug::NowPrivacy001->value,
             'description' => '*single application',
             'content' => 'now/now-privacy-001.jsonc',
         ],
         [
-            'slug' => 'now-discretionary-expenses-001',
+            'slug' => TermSlug::NowDiscretionaryExpenses001->value,
             'description' => '*single application',
             'content' => 'now/now-discretionary-expenses-001.jsonc',
         ],
         [
-            'slug' => 'now-electronic-communication-001',
+            'slug' => TermSlug::NowElectronicCommunication001->value,
             'description' => '*single application',
             'content' => 'now/now-electronic-communication-001.jsonc',
         ],
         [
-            'slug' => 'now-equifax-verification-exchange-001',
+            'slug' => TermSlug::NowEquifaxVerificationExchange001->value,
             'description' => '*single application',
             'content' => 'now/now-equifax-verification-exchange-001.jsonc',
         ],
         [
-            'slug' => 'now-access-001',
+            'slug' => TermSlug::NowAccess001->value,
             'description' => '*single application',
             'content' => 'now/now-access-001.jsonc',
         ],
@@ -115,129 +115,119 @@ class TermsBaseData
         // now - joint
 
         [
-            'slug' => 'now-accuracy-002',
+            'slug' => TermSlug::NowAccuracy002->value,
             'description' => '*joint application',
             'content' => 'now/now-accuracy-002.jsonc',
         ],
         [
-            'slug' => 'now-privacy-002',
+            'slug' => TermSlug::NowPrivacy002->value,
             'description' => '*joint application',
             'content' => 'now/now-privacy-002.jsonc',
         ],
         [
-            'slug' => 'now-discretionary-expenses-002',
+            'slug' => TermSlug::NowDiscretionaryExpenses002->value,
             'description' => '*joint application',
             'content' => 'now/now-discretionary-expenses-002.jsonc',
         ],
         [
-            'slug' => 'now-electronic-communication-002',
+            'slug' => TermSlug::NowElectronicCommunication002->value,
             'description' => '*joint application',
             'content' => 'now/now-electronic-communication-002.jsonc',
         ],
         [
-            'slug' => 'now-equifax-verification-exchange-002',
+            'slug' => TermSlug::NowEquifaxVerificationExchange002->value,
             'description' => '*joint application',
             'content' => 'now/now-equifax-verification-exchange-002.jsonc',
         ],
         [
-            'slug' => 'now-access-002',
+            'slug' => TermSlug::NowAccess002->value,
             'description' => '*joint application',
             'content' => 'now/now-access-002.jsonc',
         ],
 
         // society one pl-submission
         [
-            'slug' => 'society-privacy-disclosure-001',
+            'slug' => TermSlug::SocietyPrivacyDisclosure001->value,
             'description' => '',
             'content' => 'society/society-privacy-disclosure-001.jsonc',
         ],
         [
-            'slug' => 'society-credit-check-001',
+            'slug' => TermSlug::SocietyCreditCheck001->value,
             'description' => '',
             'content' => 'society/society-credit-check-001.jsonc',
         ],
 
         // b2c summary
         [
-            'slug' => 'b2c-summary-accuracy-001',
+            'slug' => TermSlug::B2cSummaryAccuracy001->value,
             'description' => 'Single. Used on b2c applications on the summary page',
             'content' => 'b2c-summary/b2c-summary-accuracy-001.jsonc',
         ],
         [
-            'slug' => 'b2c-summary-accuracy-002',
+            'slug' => TermSlug::B2cSummaryAccuracy002->value,
             'description' => 'Joint. Used on b2c applications on the summary page',
             'content' => 'b2c-summary/b2c-summary-accuracy-002.jsonc',
         ],
         [
-            'slug' => 'b2c-summary-equifax-001',
+            'slug' => TermSlug::B2cSummaryEquifax001->value,
             'description' => 'Single. Used on b2c applications on the summary page',
             'content' => 'b2c-summary/b2c-summary-equifax-001.jsonc',
         ],
         [
-            'slug' => 'b2c-summary-equifax-002',
+            'slug' => TermSlug::B2cSummaryEquifax002->value,
             'description' => 'Joint. Used on b2c applications on the summary page',
             'content' => 'b2c-summary/b2c-summary-equifax-002.jsonc',
         ],
 
         // Pepper
         [
-            'slug' => 'pepper-broker-declaration-001',
+            'slug' => TermSlug::PepperBrokerDeclaration001->value,
             'description' => '',
             'content' => 'pepper/pepper-broker-declaration-001.jsonc',
         ],
         [
-            'slug' => 'pepper-privacy-001',
+            'slug' => TermSlug::PepperPrivacy001->value,
             'description' => 'Single and Joint Application',
             'content' => 'pepper/pepper-privacy-001.jsonc',
         ],
         // Wisr
         [
-            'slug' => 'wisr-meets-eligibility-001',
+            'slug' => TermSlug::WisrMeetsEligibility001->value,
             'description' => '',
             'content' => 'wisr/wisr-meets-eligibility-001.jsonc',
         ],
         [
-            'slug' => 'wisr-privacy-consent-001',
+            'slug' => TermSlug::WisrPrivacyConsent001->value,
             'description' => '',
             'content' => 'wisr/wisr-privacy-consent-001.jsonc',
         ],
         [
-            'slug' => 'wisr-access-seeker-001',
+            'slug' => TermSlug::WisrAccessSeeker001->value,
             'description' => '',
             'content' => 'wisr/wisr-access-seeker-001.jsonc',
         ],
         [
-            'slug' => 'wisr-legal-authority-001',
+            'slug' => TermSlug::WisrLegalAuthority001->value,
             'description' => '',
             'content' => 'wisr/wisr-legal-authority-001.jsonc',
         ],
         [
-            'slug' => 'wisr-identity-check-001',
+            'slug' => TermSlug::WisrIdentityCheck001->value,
             'description' => '',
             'content' => 'wisr/wisr-identity-check-001.jsonc',
         ],
         [
-            'slug' => 'wisr-electronic-communication-001',
+            'slug' => TermSlug::WisrElectronicCommunication001->value,
             'description' => '',
             'content' => 'wisr/wisr-electronic-communication-001.jsonc',
         ],
         [
-            'slug' => 'wisr-hard-credit-enquiry-001',
+            'slug' => TermSlug::WisrHardCreditEnquiry001->value,
             'description' => '',
             'content' => 'wisr/wisr-hard-credit-enquiry-001.jsonc',
         ],
         [
-            'slug' => 'wisr-acknowledge-wisr-criteria-001',
-            'description' => '',
-            'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
-        ],
-        [
-            'slug' => 'wisr-acknowledge-wisr-criteria-001',
-            'description' => '',
-            'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
-        ],
-        [
-            'slug' => 'wisr-acknowledge-wisr-criteria-001',
+            'slug' => TermSlug::WisrAcknowledgeWisrCriteria001->value,
             'description' => '',
             'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
         ],
@@ -245,22 +235,22 @@ class TermsBaseData
         // Submit to Lender via API  Submission Acknowledgements
 
         [
-            'slug' => 'privacy-disclosure-statements',
+            'slug' => TermSlug::PrivacyDisclosureStatements->value,
             'description' => '',
             'content' => 'submission-acknowledgements/privacy-disclosure-statements.jsonc',
         ],
         [
-            'slug' => 'privacy-disclosure-and-credit-guide-and-quote',
+            'slug' => TermSlug::PrivacyDisclosureAndCreditGuideAndQuote->value,
             'description' => '',
             'content' => 'submission-acknowledgements/privacy-disclosure-and-credit-guide-and-quote.jsonc',
         ],
         [
-            'slug' => 'cpd',
+            'slug' => TermSlug::Cpd->value,
             'description' => '',
             'content' => 'submission-acknowledgements/cpd.jsonc',
         ],
         [
-            'slug' => 'bid',
+            'slug' => TermSlug::Bid->value,
             'description' => '',
             'content' => 'submission-acknowledgements/bid.jsonc',
         ],
@@ -268,7 +258,7 @@ class TermsBaseData
         // Generic portal terms
 
         [
-            'slug' => 'portal-terms-of-use-and-privacy-policy',
+            'slug' => TermSlug::PortalTermsOfUseAndPrivacyPolicy->value,
             'description' => 'Acknowledgement of the portal terms of use and privacy policy',
             'content' => 'portal/terms-of-use-and-privacy-policy.jsonc',
         ],
@@ -276,27 +266,27 @@ class TermsBaseData
         // Documents collection terms.
 
         [
-            'slug' => Term::DOCUMENTS_COLLECTION_TERM_SLUG,
+            'slug' => TermSlug::DocumentCollection->value,
             'description' => 'Acknowledgement of the documents collection terms of use and privacy policy.',
-            'content' => Term::DOCUMENTS_COLLECTION_TERM_SLUG.'.jsonc',
+            'content' => 'document-collection-terms-of-use-and-privacy-policy.jsonc',
         ],
 
         // Compliance terms.
 
         [
-            'slug' => Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG,
+            'slug' => TermSlug::BidDocumentManuallySigned->value,
             'description' => 'BID document has manually been signed and filed against the application.',
-            'content' => Term::BID_DOCUMENT_MANUALLY_SIGNED_SLUG.'.jsonc',
+            'content' => 'bid-document-manually-signed.jsonc',
         ],
         [
-            'slug' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG,
+            'slug' => TermSlug::PrivacyAndCreditGuideQuoteManuallySigned->value,
             'description' => 'Privacy disclosure and credit guide and quote has manually been signed and filed against the application.',
-            'content' => Term::PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG.'.jsonc',
+            'content' => 'privacy-and-credit-guide-quote-manually-signed.jsonc',
         ],
         [
-            'slug' => Term::PRIVACY_MANUALLY_SIGNED_SLUG,
+            'slug' => TermSlug::PrivacyManuallySigned->value,
             'description' => 'Privacy disclosure has manually been signed and filed against the application.',
-            'content' => Term::PRIVACY_MANUALLY_SIGNED_SLUG.'.jsonc',
+            'content' => 'privacy-manually-signed.jsonc',
         ],
     ];
 }

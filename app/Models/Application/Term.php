@@ -2,8 +2,10 @@
 
 namespace App\Models\Application;
 
+use App\Enums\TermSlug;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
@@ -12,14 +14,6 @@ class Term extends Model
 {
     use HasFactory;
     use HasSnowflakes;
-
-    public const string DOCUMENTS_COLLECTION_TERM_SLUG = 'document-collection-terms-of-use-and-privacy-policy';
-
-    public const string BID_DOCUMENT_MANUALLY_SIGNED_SLUG = 'bid-document-manually-signed';
-
-    public const string PRIVACY_MANUALLY_SIGNED_SLUG = 'privacy-manually-signed';
-
-    public const string PRIVACY_AND_CREDIT_GUIDE_QUOTE_MANUALLY_SIGNED_SLUG = 'privacy-and-credit-guide-quote-manually-signed';
 
     protected const FOREIGN_KEY_NAME = 'term_id';
 
@@ -68,5 +62,10 @@ class Term extends Model
     public function termGroups(): BelongsToMany
     {
         return $this->belongsToMany(TermGroup::class, 'term_term_group');
+    }
+
+    public function scopeForSlug(Builder $query, TermSlug $slug): void
+    {
+        $query->where('slug', $slug->value);
     }
 }
