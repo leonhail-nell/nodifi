@@ -30,32 +30,40 @@ const ReferencesBrokerIndex = () => {
 
   const navigate = useNavigate();
 
-  const pageActions = useMemo(() => {
-    return [
-      {
-        label: 'Reference',
-        icon: Add,
-        onClick: () => navigate(paths.applications.application.individual.references.create.href(application)),
-      },
-    ];
-  }, [navigate, application]);
-
-  const { back, next } = useMemo(() => {
+  const { back, next, create } = useMemo(() => {
     if (isBusiness) {
-      return { back: paths.applications.application.business.entityStructure.href(application) };
+      return {
+        back: paths.applications.application.business.entityStructure.href(application),
+        create: paths.applications.application.business.references.create.href(application),
+      };
     }
 
     return {
       back: paths.applications.application.individual.expenses.href(application),
       next: paths.applications.application.individual.guarantor.href(application),
+      create: paths.applications.application.individual.references.create.href(application),
     };
   }, [isBusiness, application]);
 
+  const pageActions = useMemo(() => {
+    return [
+      {
+        label: 'Reference',
+        icon: Add,
+        onClick: () => navigate(create),
+      },
+    ];
+  }, [navigate, create]);
+
   const handleEdit = useCallback(
     (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => {
-      navigate(paths.applications.application.individual.references.reference.href(application, row.id));
+      if (isBusiness) {
+        return navigate(paths.applications.application.business.references.reference.href(application, row.id));
+      }
+
+      return navigate(paths.applications.application.individual.references.reference.href(application, row.id));
     },
-    [navigate, application]
+    [navigate, application, isBusiness]
   );
 
   const handleDelete = useCallback(

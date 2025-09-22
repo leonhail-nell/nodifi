@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import { Stack, TextField, Typography } from '@mui/material';
@@ -55,7 +56,10 @@ const EditKeyContact = () => {
   const { mutate: editKeyContact, isLoading: editKeyContactIsLoading } = useEditKeyContact();
   const deleteKeyContact = useDeleteKeyContact();
 
-  const handleBack = useCallback(() => navigate('../../../../enquiry', { relative: 'path' }), [navigate]);
+  const handleBack = useCallback(
+    () => navigate(paths.applications.application.commercial.enquiry.href(application)),
+    [navigate, application]
+  );
 
   const handleDelete = useCallback(() => {
     if (!keyContact?.personId || !application) {

@@ -21,7 +21,7 @@ const EditAssetsAndLiabilities = () => {
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants, isSuccess } = useApplicants(application);
   const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
-  const { isIndividualNotForBusiness, isBusiness, isIndividualForBusiness } = useApplicationType();
+  const { isIndividualNotForBusiness, isCommercial, isIndividualForBusiness } = useApplicationType();
   const navigate = useNavigate();
   const isAssetFetching = Boolean(
     useIsFetching({ queryKey: ['applications', application, 'forms', 'assets-liabilities', 'assets'] })
@@ -56,9 +56,9 @@ const EditAssetsAndLiabilities = () => {
       };
     }
 
-    if (isBusiness) {
+    if (isCommercial) {
       return {
-        to: paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.href(
+        to: paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.href(
           application,
           structure,
           nodeId
@@ -68,7 +68,7 @@ const EditAssetsAndLiabilities = () => {
     }
 
     return {
-      to: paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.href(
+      to: paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.href(
         application,
         structure,
         nodeId
@@ -76,7 +76,7 @@ const EditAssetsAndLiabilities = () => {
       isCommercialApp: true,
     };
   }, [
-    isBusiness,
+    isCommercial,
     isGuarantorRoutes,
     isIndividualForBusiness,
     isIndividualNotForBusiness,

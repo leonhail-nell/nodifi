@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import {
   ContentLoader,
@@ -63,7 +64,10 @@ const CreditPaperExport = (): ReactElement => {
   return (
     <PageContainer sx={{ width: '100%', height: '100%' }} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'../edit'} label="Content" />
+        <NavigationBack
+          to={paths.applications.application.commercial.creditPapers.creditPaper.edit.href(application, creditPaperId)}
+          label="Content"
+        />
         <PageTitle title={creditPaperData?.name || 'Credit Paper'} {...(pageActions && { actions: pageActions })} />
       </PageHeader>
 

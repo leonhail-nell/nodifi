@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxEnumsAddressType,
@@ -28,7 +29,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 
 const newScoreSeekerReportSchema = z.object({
@@ -92,7 +93,7 @@ const EquifaxNewScoreSeeker = () => {
         previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
       })
       .then((response) => {
-        navigate(`../score-seeker/${response.id}`);
+        navigate(paths.tools.equifax.scoreSeeker.report.href(response.id));
       })
       .catch((error) => {
         setRequestError(error.response);
@@ -130,16 +131,14 @@ const EquifaxNewScoreSeeker = () => {
     if (params?.id) setFormValues();
   }, [params?.id, setFormValues]);
 
-  useEffect(() => {
-    if (isUserSuccess && !userData.user.userSettings.internal) {
-      navigate(`/equifax`);
-    }
-  }, [userData, isUserSuccess, navigate]);
+  if (isUserSuccess && !userData.user.userSettings.internal) {
+    return <Navigate to={paths.tools.equifax.href()} />;
+  }
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
         <PageTitle title={`${loading ? '' : 'New '}Score Seeker Report`} />
       </PageHeader>
       {loading ? (

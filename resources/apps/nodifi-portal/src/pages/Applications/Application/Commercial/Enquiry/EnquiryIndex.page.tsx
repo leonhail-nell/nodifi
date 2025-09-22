@@ -1,7 +1,9 @@
+import { paths } from '@/routes/paths';
 import { EditEnquiryForm, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const EnquiryIndex = () => {
+  const { application } = useParams();
   const navigate = useNavigate();
 
   return (
@@ -17,7 +19,7 @@ const EnquiryIndex = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../discovery'),
+          onClick: () => navigate(paths.applications.application.commercial.discovery.href(application)),
         }}
       />
     </PageContainer>

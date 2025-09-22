@@ -1,18 +1,18 @@
 export const scenarios = {
   scenarios: {
     path: 'scenarios',
-    href: (application: string) => `/v2/applications/${application}/commercial/scenarios` as const,
+    href: (application?: string) => `/v2/applications/${application}/commercial/scenarios` as const,
     scenario: {
       path: ':scenario',
-      href: (application: string, scenario: string) =>
+      href: (application?: string, scenario?: string) =>
         `/v2/applications/${application}/commercial/scenarios/${scenario}` as const,
       entity: {
         path: ':entity',
-        href: (application: string, scenario: string, entity: string) =>
+        href: (application?: string, scenario?: string, entity?: string) =>
           `/v2/applications/${application}/commercial/scenarios/${scenario}/${entity}` as const,
         facilities: {
           path: 'facilities',
-          href: (application: string, scenario: string, entity: string) =>
+          href: (application?: string, scenario?: string, entity?: string) =>
             `/v2/applications/${application}/commercial/scenarios/${scenario}/${entity}/facilities` as const,
           facility: {
             path: ':facility',
@@ -23,7 +23,7 @@ export const scenarios = {
       },
       create: {
         path: 'create',
-        href: (application: string, scenario: string) =>
+        href: (application?: string, scenario?: string) =>
           `/v2/applications/${application}/commercial/scenarios/${scenario}/create` as const,
       },
     },

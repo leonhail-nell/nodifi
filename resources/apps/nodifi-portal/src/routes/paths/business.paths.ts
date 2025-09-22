@@ -56,7 +56,7 @@ export const business = {
                   `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/income/${person}`,
                 create: {
                   path: 'create',
-                  href: (application: string, structure: string, node: string, person: string) =>
+                  href: (application?: string, structure?: string, node?: string, person?: string) =>
                     `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/income/${person}/create`,
                 },
                 employment: {
@@ -91,7 +91,7 @@ export const business = {
                   `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/assets-and-liabilities/${entity}`,
                 create: {
                   path: 'create',
-                  href: (application: string, structure: string, node: string, entity: string) =>
+                  href: (application?: string, structure?: string, node?: string, entity?: string) =>
                     `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/create`,
                 },
                 asset: {
@@ -112,12 +112,12 @@ export const business = {
                     edit: {
                       path: 'edit',
                       href: (
-                        application: string,
-                        structure: string,
-                        node: string,
-                        entity: string,
-                        asset: string,
-                        kind: string
+                        application?: string,
+                        structure?: string,
+                        node?: string,
+                        entity?: string,
+                        asset?: string,
+                        kind?: string
                       ) =>
                         `/v2/applications/${application}/business/entity-structure/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/${asset}/${kind}/edit`,
                     },
@@ -140,7 +140,7 @@ export const business = {
       },
       create: {
         path: 'create',
-        href: (application: string) => `/v2/applications/${application}/business/entity-structure/create`,
+        href: (application?: string) => `/v2/applications/${application}/business/entity-structure/create`,
         business: {
           path: 'business',
           href: (application: string) => `/v2/applications/${application}/business/entity-structure/create/business`,
@@ -158,14 +158,14 @@ export const business = {
     },
     references: {
       path: 'references',
-      href: (application: string) => `/v2/applications/${application}/business/references`,
+      href: (application?: string) => `/v2/applications/${application}/business/references`,
       create: {
         path: 'create',
-        href: (application: string) => `/v2/applications/${application}/business/references/create`,
+        href: (application?: string) => `/v2/applications/${application}/business/references/create`,
       },
       reference: {
         path: ':reference',
-        href: (application: string, reference: string) =>
+        href: (application?: string, reference?: string) =>
           `/v2/applications/${application}/business/references/${reference}`,
       },
     },

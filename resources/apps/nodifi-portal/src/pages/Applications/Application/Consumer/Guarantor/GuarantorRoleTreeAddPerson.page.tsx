@@ -51,7 +51,8 @@ const GuarantorRoleTreeAddPerson = () => {
           },
         },
         {
-          onSuccess: (data) => navigate(`../../role-tree/${data.id}`),
+          onSuccess: (data) =>
+            navigate(paths.applications.application.individual.guarantor.roleTree.structure.href(application, data.id)),
           onError: handleError,
         }
       );
@@ -70,7 +71,8 @@ const GuarantorRoleTreeAddPerson = () => {
           },
         },
         {
-          onSuccess: (data) => navigate(`../../role-tree/${data.id}`),
+          onSuccess: (data) =>
+            navigate(paths.applications.application.individual.guarantor.roleTree.structure.href(application, data.id)),
           onError: handleError,
         }
       );

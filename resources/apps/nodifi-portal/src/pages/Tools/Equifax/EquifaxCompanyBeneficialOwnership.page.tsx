@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxBeneficialOwnershipForm,
@@ -41,7 +42,7 @@ const EquifaxCompanyBeneficialOwnership = () => {
     (values: EquifaxBeneficialOwnershipFormSchemaType) => {
       mutate(values, {
         onSuccess: (response) => {
-          navigate(`../beneficial-owner/${response.id}`);
+          navigate(paths.tools.equifax.beneficialOwner.report.href(response.id));
         },
       });
     },
@@ -55,7 +56,7 @@ const EquifaxCompanyBeneficialOwnership = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
         <PageTitle title={`Company Beneficial Ownership`} />
       </PageHeader>
 

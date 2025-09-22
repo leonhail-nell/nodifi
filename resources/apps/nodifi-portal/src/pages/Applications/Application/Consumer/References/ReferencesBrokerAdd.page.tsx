@@ -17,6 +17,7 @@ import {
   ReferencesTypeSelector,
   referenceEditorFormSchema,
   useAddReference,
+  useApplicationType,
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
@@ -26,6 +27,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 const ReferencesBrokerAdd = () => {
   const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();
   const { application } = useParams();
+  const { isBusiness } = useApplicationType();
   const { mutate: addReference, isLoading: addReferenceIsLoading } = useAddReference();
   const { addNotification } = useNotifications();
 
@@ -42,6 +44,14 @@ const ReferencesBrokerAdd = () => {
     () => (referenceType ? `Add ${t(referenceType, { ns: 'kinds' })} Reference` : 'Add Reference'),
     [referenceType]
   );
+
+  const { back } = useMemo(() => {
+    if (isBusiness) {
+      return { back: paths.applications.application.business.references.href(application) };
+    }
+
+    return { back: paths.applications.application.individual.references.href(application) };
+  }, [isBusiness, application]);
 
   const handleSelectReferenceType = useCallback(
     (item: AccordionSelectorItem<NodifiEnumKindsReferenceType>) => {
@@ -61,8 +71,8 @@ const ReferencesBrokerAdd = () => {
       return reset(ReferenceFormDefaults);
     }
 
-    navigate(paths.applications.application.individual.references.href(application));
-  }, [navigate, referenceType, reset, application]);
+    navigate(back);
+  }, [navigate, referenceType, reset, back]);
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -80,7 +90,7 @@ const ReferencesBrokerAdd = () => {
                   reset();
                   setReferenceType(undefined);
                 } else {
-                  navigate(paths.applications.application.individual.references.href(application));
+                  navigate(back);
                 }
               },
               onError: () =>
@@ -94,7 +104,7 @@ const ReferencesBrokerAdd = () => {
         (errors) => console.error('Form errors: ', errors)
       )();
     },
-    [addNotification, addReference, application, handleSubmit, navigate, reset, setReferenceType]
+    [addNotification, addReference, application, handleSubmit, navigate, reset, setReferenceType, back]
   );
 
   return (
@@ -126,7 +136,7 @@ const ReferencesBrokerAdd = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate(paths.applications.application.individual.references.href(application)),
+            onClick: () => navigate(back),
           }}
           quaternaryAction={{
             text: 'Save & New',

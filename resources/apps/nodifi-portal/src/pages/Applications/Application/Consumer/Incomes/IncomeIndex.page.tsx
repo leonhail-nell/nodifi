@@ -9,16 +9,71 @@ import {
   PageLoader,
   PageTitle,
   useApplicants,
+  useApplicationType,
 } from '@nodifi/ui';
 import { startCase } from 'lodash';
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useMatch, useNavigate, useParams } from 'react-router-dom';
 
 const IncomeIndex = () => {
   const navigate = useNavigate();
-  const { person, application } = useParams();
+  const { person, application, structure, node } = useParams();
+  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
+  const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
   const { data: applicants, isLoading } = useApplicants(application, { useErrorBoundary: true });
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
+
+  const { back, next } = useMemo(() => {
+    if (isCommercial) {
+      return {
+        back: paths.applications.application.commercial.discovery.roleTree.structure.node.details.href(
+          application,
+          structure,
+          node
+        ),
+        next: paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          node
+        ),
+      };
+    }
+
+    if (isBusiness) {
+      return {
+        back: paths.applications.application.business.entityStructure.roleTree.structure.node.details.href(
+          application,
+          structure,
+          node
+        ),
+        next: paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          node
+        ),
+      };
+    }
+
+    if (isIndividualForBusiness && isGuarantorRoutes) {
+      return {
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+          application,
+          structure,
+          node
+        ),
+        next: paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          node
+        ),
+      };
+    }
+
+    return {
+      back: paths.applications.application.individual.people.href(application),
+      next: paths.applications.application.individual.assetsAndLiabilities.href(application),
+    };
+  }, [application, structure, node, isCommercial, isBusiness, isGuarantorRoutes, isIndividualForBusiness]);
 
   const checkApplicantExists = useCallback(
     (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
@@ -77,11 +132,11 @@ const IncomeIndex = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate(paths.applications.application.individual.assetsAndLiabilities.href(application)),
+          onClick: () => navigate(next),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate(paths.applications.application.individual.people.href(application)),
+          onClick: () => navigate(back),
         }}
       />
     </PageContainer>

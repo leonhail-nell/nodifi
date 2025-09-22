@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
@@ -79,7 +80,7 @@ const ReferralHubAgreementUpdate = () => {
                 title: 'Successfully Sent an Agreement',
                 severity: 'success',
               });
-              navigate('..');
+              navigate(paths.marketplace.owned.agreement.href(id));
             },
             onError: () => {
               addNotification({
@@ -109,7 +110,7 @@ const ReferralHubAgreementUpdate = () => {
           alignItems={'center'}
           spacing={1}
         >
-          <NavigationBack buttonProps={{ onClick: () => navigate(`../${id}`) }} />
+          <NavigationBack buttonProps={{ onClick: () => navigate(paths.marketplace.owned.agreement.href(id)) }} />
         </Stack>
         <PageTitle title={'Manage Referral Agreement Fee Structure'} subtitle={data?.hub.name} />
       </PageHeader>

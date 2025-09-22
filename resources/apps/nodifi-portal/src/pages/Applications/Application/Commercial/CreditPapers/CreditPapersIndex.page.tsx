@@ -35,7 +35,13 @@ const CreditPapersIndex = (): ReactElement => {
               application,
             },
             {
-              onSuccess: (creditPaper) => navigate(`./${creditPaper.id}/edit`),
+              onSuccess: (creditPaper) =>
+                navigate(
+                  paths.applications.application.commercial.creditPapers.creditPaper.edit.href(
+                    application,
+                    creditPaper.id
+                  )
+                ),
               onError: () =>
                 notification.addNotification({
                   title: 'Failed to create credit paper',
@@ -73,7 +79,7 @@ const CreditPapersIndex = (): ReactElement => {
           buttonProps: {
             variant: 'light',
           },
-          onClick: () => navigate('../scenarios'),
+          onClick: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
         }}
       />
     </PageContainer>

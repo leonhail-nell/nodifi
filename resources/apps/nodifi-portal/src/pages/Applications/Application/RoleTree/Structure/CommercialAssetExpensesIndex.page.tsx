@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CommercialAssetExpensesFormDefaults,
@@ -12,18 +13,20 @@ import {
   UnsavedChangesDialog,
   expensesSchema,
   useAccommodationExpensesForPerson,
+  useApplicationType,
   useEditMonthlyLivingExpensesForPerson,
   useModal,
   useMonthlyLivingExpensesForPerson,
   useNode,
   useNotifications,
 } from '@nodifi/ui';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const CommercialAssetExpensesIndex = () => {
-  const { application, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useParams();
+  const { isCommercial, isIndividualForBusiness } = useApplicationType();
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.EditAccommodationExpenses);
@@ -54,6 +57,36 @@ const CommercialAssetExpensesIndex = () => {
   } = methods;
 
   const monthlyLivingExpenses = methods.watch();
+
+  const { back } = useMemo(() => {
+    if (isCommercial) {
+      return {
+        back: paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          nodeId
+        ),
+      };
+    }
+
+    if (isIndividualForBusiness) {
+      return {
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          nodeId
+        ),
+      };
+    }
+
+    return {
+      back: paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.href(
+        application,
+        structure,
+        nodeId
+      ),
+    };
+  }, [structure, application, nodeId, isCommercial, isIndividualForBusiness]);
 
   const handleEditAccommodationExpense = useCallback(
     (data: App.ApplicationForms.Expenses.Data.Responses.ExpenseData) => {
@@ -101,7 +134,7 @@ const CommercialAssetExpensesIndex = () => {
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../assets-and-liabilities'),
+          onClick: () => navigate(back),
         }}
       />
     </PageContainer>

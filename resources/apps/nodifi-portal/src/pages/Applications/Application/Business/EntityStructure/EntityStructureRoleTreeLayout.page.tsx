@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
@@ -25,7 +26,10 @@ const EntityStructureRoleTreeLayout = () => {
                 id={`${structure.entity.name}-${index}`}
                 key={index}
                 component={Link}
-                to={`./${structure.id}`}
+                to={paths.applications.application.business.entityStructure.roleTree.structure.href(
+                  application,
+                  structure.id
+                )}
                 sx={{ maxWidth: '250px' }}
                 label={
                   <Stack alignItems={'self-start'} width={'100%'}>
@@ -46,7 +50,7 @@ const EntityStructureRoleTreeLayout = () => {
 
           <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
             <Link
-              to={`../create`}
+              to={paths.applications.application.business.entityStructure.create.href(application)}
               relative="path"
               state={
                 {

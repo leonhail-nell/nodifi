@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { Stack } from '@mui/material';
 import {
   AgreementExecuted,
@@ -33,7 +34,7 @@ const ReferralHubAgreementExecuted = () => {
           alignItems={'center'}
           spacing={1}
         >
-          <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
+          <NavigationBack buttonProps={{ onClick: () => navigate(paths.marketplace.href()) }} />
           <AgreementStatusChip />
         </Stack>
         <PageTitle title={'Referral Agreement'} subtitle={data?.hub.name} />
@@ -43,7 +44,7 @@ const ReferralHubAgreementExecuted = () => {
         <AgreementExecuted
           logoPath={data?.hub?.logoPath ?? ''}
           hubName={data?.hub.name}
-          onViewAgreement={() => navigate('../agreement')}
+          onViewAgreement={() => navigate(paths.marketplace.owned.agreement.href(id))}
         />
       </PageContent>
     </PageContainer>

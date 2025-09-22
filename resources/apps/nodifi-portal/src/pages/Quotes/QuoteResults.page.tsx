@@ -179,7 +179,7 @@ const QuoteResultsPage = () => {
 
     deleteQuote(id, {
       onSuccess: () => {
-        navigate('../');
+        navigate(paths.quotes.href());
         addNotification({
           severity: 'success',
           description: 'Lender comparison deleted.',
@@ -224,7 +224,7 @@ const QuoteResultsPage = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(paths.quotes.href()),
           buttonProps: {
             disabled: saveQuoteLoading || isGeneratingPdf,
           },

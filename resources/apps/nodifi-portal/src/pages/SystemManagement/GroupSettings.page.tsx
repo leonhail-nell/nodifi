@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Divider, Typography } from '@mui/material';
 import {
@@ -17,10 +18,8 @@ import {
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 
 const GroupSettingsPage = () => {
-  const navigate = useNavigate();
   const { addNotification } = useNotifications();
 
   const { data: lenders } = useLenders();
@@ -64,7 +63,7 @@ const GroupSettingsPage = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
+        <NavigationBack label={'Back'} to={paths.systemManagement.href()} />
 
         <PageTitle title={'Group Settings'} />
       </PageHeader>

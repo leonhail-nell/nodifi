@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import {
   AccordionSelector,
   AccordionSelectorItem,
@@ -36,7 +37,14 @@ const CreateScenarioEntity = () => {
           businessId: item.id,
         },
         {
-          onSuccess: (scenarioEntity) => navigate(`../${scenarioEntity.id}/facilities`),
+          onSuccess: (scenarioEntity) =>
+            navigate(
+              paths.applications.application.commercial.scenarios.scenario.entity.facilities.href(
+                application,
+                scenario,
+                scenarioEntity.id
+              )
+            ),
           onError: () => {
             addNotification({
               title: 'Failed to create scenario business entity.',
@@ -56,7 +64,7 @@ const CreateScenarioEntity = () => {
   return (
     <PageContainer size="xs" disableGutters={false}>
       <PageHeader>
-        <NavigationBack to=".." label="Back" />
+        <NavigationBack to={paths.applications.application.commercial.scenarios.href(application)} label="Back" />
 
         <PageTitle title="Add Borrowing Entity" />
       </PageHeader>

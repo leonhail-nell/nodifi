@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import {
@@ -9,6 +10,7 @@ import {
   PageLoader,
   PageTitle,
   PageTitleProps,
+  useApplicationType,
   useBusinessAssetsAndLiabilities,
   useDownloadBusinessStatementOfPosition,
   useDownloadPersonStatementOfPosition,
@@ -20,31 +22,133 @@ import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const AssetsAndLiabilitiesOverview = () => {
-  const { application, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useParams();
   const navigate = useNavigate();
+  const { isIndividualForBusiness, isCommercial } = useApplicationType();
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
   const { mutate: downloadBusinessPdf } = useDownloadBusinessStatementOfPosition();
   const { mutate: downloadPersonPdf } = useDownloadPersonStatementOfPosition();
 
+  const { back, next, createRedirect } = useMemo(() => {
+    if (isIndividualForBusiness) {
+      return {
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.income.href(
+          application,
+          structure,
+          nodeId
+        ),
+        next: paths.applications.application.individual.guarantor.roleTree.structure.node.expenses.href(
+          application,
+          structure,
+          nodeId
+        ),
+        createRedirect:
+          paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.entity.create.href(
+            application,
+            structure,
+            nodeId,
+            node?.id
+          ),
+      };
+    }
+
+    if (isCommercial) {
+      return {
+        back: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
+          application,
+          structure,
+          nodeId
+        ),
+        next: paths.applications.application.commercial.discovery.roleTree.structure.node.expenses.href(
+          application,
+          structure,
+          nodeId
+        ),
+        createRedirect:
+          paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.entity.create.href(
+            application,
+            structure,
+            nodeId,
+            node?.id
+          ),
+      };
+    }
+
+    return {
+      back: paths.applications.application.business.entityStructure.roleTree.structure.node.income.href(
+        application,
+        structure,
+        nodeId
+      ),
+      next: paths.applications.application.business.entityStructure.roleTree.structure.node.expenses.href(
+        application,
+        structure,
+        nodeId
+      ),
+      createRedirect:
+        paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.entity.create.href(
+          application,
+          structure,
+          nodeId,
+          node?.id
+        ),
+    };
+  }, [isIndividualForBusiness, application, structure, nodeId, node?.id, isCommercial]);
+
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
         label: 'Add',
-        onClick: () => navigate(`./${node?.id}/create`),
+        onClick: () => navigate(createRedirect),
         icon: Add,
         variant: 'contained',
       },
     ];
-  }, [navigate, node?.id]);
+  }, [navigate, createRedirect]);
 
   const isPerson = useMemo(() => node?.entity.parentKind.id === NodifiEnumKindsPerson.Person, [node]);
 
   const handleClickRow = useCallback(
     (id: string, kind: string) => {
-      navigate(`./${node?.id}/${id}/${kind}/edit`);
+      if (isIndividualForBusiness) {
+        return navigate(
+          paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.entity.asset.kind.edit.href(
+            application,
+            structure,
+            nodeId,
+            node?.id,
+            id,
+            kind
+          )
+        );
+      }
+
+      if (isCommercial) {
+        return navigate(
+          paths.applications.application.commercial.discovery.roleTree.structure.node.assetsAndLiabilities.entity.asset.kind.edit.href(
+            application,
+            structure,
+            nodeId,
+            node?.id,
+            id,
+            kind
+          )
+        );
+      }
+
+      return navigate(
+        paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.entity.asset.kind.edit.href(
+          application,
+          structure,
+          nodeId,
+          node?.id,
+          id,
+          kind
+        )
+      );
     },
-    [navigate, node?.id]
+    [navigate, node?.id, application, structure, nodeId, isCommercial, isIndividualForBusiness]
   );
 
   const {
@@ -111,10 +215,10 @@ const AssetsAndLiabilitiesOverview = () => {
       </PageContent>
 
       <PageActions
-        primaryAction={isPerson ? { text: 'Next', onClick: () => navigate('../expenses') } : undefined}
+        primaryAction={isPerson ? { text: 'Next', onClick: () => navigate(next) } : undefined}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../income'),
+          onClick: () => navigate(back),
         }}
       />
     </PageContainer>

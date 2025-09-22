@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Typography } from '@mui/material';
 import {
@@ -63,7 +64,7 @@ const CreditPaperContent = (): ReactElement => {
                 severity: 'success',
               });
 
-              return navigate('../../');
+              return navigate(paths.applications.application.commercial.creditPapers.href(application));
             },
             onError: () => addNotification({ title: 'Failed to save credit paper content', severity: 'error' }),
           }
@@ -107,7 +108,10 @@ const CreditPaperContent = (): ReactElement => {
         <PageActions
           primaryAction={{
             text: 'Generate PDF',
-            onClick: () => navigate('../export'),
+            onClick: () =>
+              navigate(
+                paths.applications.application.commercial.creditPapers.creditPaper.export.href(application, creditPaper)
+              ),
             buttonProps: {
               loading: isUpdatingCreditPaper,
             },

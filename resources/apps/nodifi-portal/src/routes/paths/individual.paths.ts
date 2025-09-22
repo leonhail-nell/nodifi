@@ -30,7 +30,7 @@ export const individual = {
           `/v2/applications/${application}/individual/income/${person}` as const,
         create: {
           path: 'create',
-          href: (application: string, person: string) =>
+          href: (application?: string, person?: string) =>
             `/v2/applications/${application}/individual/income/${person}/create` as const,
         },
         employment: {

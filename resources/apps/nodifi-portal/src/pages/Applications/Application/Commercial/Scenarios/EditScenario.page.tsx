@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
@@ -127,7 +128,7 @@ const EditScenario = () => {
             data,
           },
           {
-            onSuccess: () => navigate('../'),
+            onSuccess: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
             onError: (errors) => {
               setError(getServerError(errors));
               openUpdatePrimaryScenarioDialog();
@@ -145,7 +146,7 @@ const EditScenario = () => {
     deleteScenario(
       { application, scenario: scenarioId },
       {
-        onSuccess: () => navigate('../'),
+        onSuccess: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
         onError: () => {
           addNotification({
             title: 'Failed to delete scenario',
@@ -168,7 +169,7 @@ const EditScenario = () => {
         onError: () => addNotification({ title: 'Failed to update scenario', severity: 'error' }),
       }
     );
-    navigate(`./create`);
+    navigate(paths.applications.application.commercial.scenarios.scenario.create.href(application, scenarioId));
   }, [updateScenario, application, scenarioId, getValues, navigate, addNotification]);
 
   const handleAddEditSecurity = useCallback(
@@ -239,7 +240,7 @@ const EditScenario = () => {
         onSuccess: () => {
           closeSetPrimaryScenarioDialog();
           addNotification({ title: 'Primary scenario updated', severity: 'success' });
-          navigate('../');
+          navigate(paths.applications.application.commercial.scenarios.href(application));
         },
         onError: (errors) => {
           closeSetPrimaryScenarioDialog();
@@ -294,7 +295,12 @@ const EditScenario = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Scenarios'} buttonProps={{ onClick: () => navigate('../') }} />
+        <NavigationBack
+          label={'Scenarios'}
+          buttonProps={{
+            onClick: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
+          }}
+        />
 
         <PageTitle
           title={'Edit Scenario'}
@@ -339,7 +345,7 @@ const EditScenario = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
         }}
         tertiaryAction={{
           text: 'Delete',

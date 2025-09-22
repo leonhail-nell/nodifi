@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { Stack } from '@mui/material';
 import {
   AgreementCreate,
@@ -39,7 +40,7 @@ const ReferralHubAgreementCreate = () => {
           alignItems={'center'}
           spacing={1}
         >
-          <NavigationBack to={'../../'} />
+          <NavigationBack to={paths.marketplace.href()} />
           {data?.agreement?.status && (
             <AgreementStatusChip agreementStatus={data.agreement.status} hideTerminatedStatus />
           )}

@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import {
@@ -51,7 +52,9 @@ const EquifaxCompanyBeneficialOwnershipReport = () => {
       <PageHeader>
         <NavigationBack
           label="Equifax Reports"
-          buttonProps={{ onClick: () => navigate(`../../`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
+          buttonProps={{
+            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+          }}
         />
         <PageTitle title={'Company Beneficial Ownership'} actions={pageActions} />
       </PageHeader>

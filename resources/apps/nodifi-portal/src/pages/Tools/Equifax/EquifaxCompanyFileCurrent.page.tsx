@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxCompanyFileCurrentForm,
@@ -41,7 +42,7 @@ const EquifaxCompanyFileCurrent = () => {
     (values: EquifaxCompanyFileCurrentFormSchemaType) => {
       mutate(values, {
         onSuccess: (response) => {
-          navigate(`../company-file-current/${response.id}`);
+          navigate(paths.tools.equifax.companyFileCurrent.report.href(response.id));
         },
       });
     },
@@ -55,7 +56,7 @@ const EquifaxCompanyFileCurrent = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
         <PageTitle title={`Company File Current`} />
       </PageHeader>
 

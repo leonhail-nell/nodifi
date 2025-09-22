@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EditBusinessIncomeForm,
@@ -9,13 +10,14 @@ import {
   PageTitle,
   UnsavedChangesDialog,
   editBusinessIncomeFormSchema,
+  useApplicationType,
   useBusiness,
   useCreateOrUpdateBusinessIncome,
   useEntityStructureBusinessIncome,
   useNode,
   useNotifications,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -28,7 +30,8 @@ export type EditBusinessIncomeType = {
 };
 
 const EditBusinessIncome = () => {
-  const { application, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useParams();
+  const { isIndividualForBusiness } = useApplicationType();
   const node = useNode(application, nodeId);
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
@@ -55,6 +58,36 @@ const EditBusinessIncome = () => {
     control,
     formState: { isValid, isDirty },
   } = methods;
+
+  const { back, next } = useMemo(() => {
+    if (isIndividualForBusiness) {
+      return {
+        next: paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          nodeId
+        ),
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+          application,
+          structure,
+          nodeId
+        ),
+      };
+    }
+
+    return {
+      next: paths.applications.application.business.entityStructure.roleTree.structure.node.assetsAndLiabilities.href(
+        application,
+        structure,
+        nodeId
+      ),
+      back: paths.applications.application.business.entityStructure.roleTree.structure.node.details.href(
+        application,
+        structure,
+        nodeId
+      ),
+    };
+  }, [application, structure, nodeId, isIndividualForBusiness]);
 
   const handleSave = useCallback(() => {
     if (!application || !isDirty) {
@@ -90,11 +123,11 @@ const EditBusinessIncome = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../assets-and-liabilities'),
+          onClick: () => navigate(next),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../details'),
+          onClick: () => navigate(back),
         }}
       />
     </PageContainer>

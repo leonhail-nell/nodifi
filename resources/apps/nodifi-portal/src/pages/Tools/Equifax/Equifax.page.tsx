@@ -9,16 +9,14 @@ import {
   PageTitle,
   useRouteLoaderData,
 } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
 
 const Equifax = () => {
-  const navigate = useNavigate();
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
+        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
         <PageTitle
           logo={{
             src: LenderResultsLogo.equifax,

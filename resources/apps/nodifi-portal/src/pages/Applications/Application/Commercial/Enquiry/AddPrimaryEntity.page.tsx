@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
@@ -19,7 +20,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const AddPrimaryEntity = () => {
   const { application, id } = useParams();
@@ -44,8 +45,8 @@ const AddPrimaryEntity = () => {
   const { handleSubmit } = methods;
 
   const handleSuccess = useCallback(() => {
-    navigate('../../');
-  }, [navigate]);
+    navigate(paths.applications.application.commercial.enquiry.href(application));
+  }, [navigate, application]);
 
   const handleError = useCallback(() => {
     addNotification({
@@ -144,9 +145,7 @@ const AddPrimaryEntity = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={'../../'}>
-          <NavigationBack label={'Enquiry'} />
-        </Link>
+        <NavigationBack label={'Enquiry'} to={paths.applications.application.commercial.enquiry.href(application)} />
 
         <PageTitle title={isExisting ? 'Edit Primary Entity' : 'Add Primary Entity'} />
       </PageHeader>
@@ -167,7 +166,7 @@ const AddPrimaryEntity = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../'),
+          onClick: () => navigate(paths.applications.application.commercial.enquiry.href(application)),
         }}
       />
     </PageContainer>

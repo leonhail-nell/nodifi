@@ -40,7 +40,7 @@ const AddSpv = () => {
     () =>
       isCommercial
         ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
-        : { to: paths.applications.application.business.entityStructure.href(application), label: 'Add Entity' },
+        : { to: paths.applications.application.business.entityStructure.create.href(application), label: 'Add Entity' },
     [isCommercial, application]
   );
 
@@ -52,7 +52,17 @@ const AddSpv = () => {
             addSpvMutation,
             data,
             application,
-            onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
+            onSuccess: (data) => {
+              if (isCommercial) {
+                navigate(
+                  paths.applications.application.commercial.discovery.roleTree.structure.href(application, data.id)
+                );
+              } else {
+                navigate(
+                  paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+                );
+              }
+            },
             onError: () =>
               addNotification({
                 description: 'Something went wrong. Please try again',
@@ -65,7 +75,17 @@ const AddSpv = () => {
           addSpvMutation,
           data,
           application,
-          onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
+          onSuccess: (data) => {
+            if (isCommercial) {
+              navigate(
+                paths.applications.application.commercial.discovery.roleTree.structure.href(application, data.id)
+              );
+            } else {
+              navigate(
+                paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+              );
+            }
+          },
           onError: () =>
             addNotification({
               description: 'Something went wrong. Please try again',
@@ -75,7 +95,7 @@ const AddSpv = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [handleSubmit, application, addNotification, navigate, addSpvMutation]);
+  }, [handleSubmit, application, addNotification, navigate, addSpvMutation, isCommercial]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import {
   FinancialScorecardForm,
@@ -14,9 +15,10 @@ import {
 } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const FinancialData = () => {
+  const { application } = useParams();
   const { methods, store, isLoading } = useFinancialScorecardForm();
 
   const navigate = useNavigate();
@@ -53,7 +55,11 @@ const FinancialData = () => {
 
       <PageActions
         primaryAction={{ text: 'Save', onClick: store, buttonProps: { disabled: isLoading } }}
-        secondaryAction={{ text: 'Cancel', onClick: () => navigate(-1) }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () =>
+            navigate(paths.applications.application.commercial.discovery.roleTree.consolidatedGroup.href(application)),
+        }}
       />
     </PageContainer>
   );

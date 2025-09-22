@@ -185,7 +185,7 @@ const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
         <NavigationBack
           buttonProps={{
-            onClick: () => navigate(paths.applications.application.individual.assetsAndLiabilities.href(application)),
+            onClick: () => navigate(paths.applications.application.individual.expenses.href(application)),
           }}
         />
 

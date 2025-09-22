@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import {
   ContentExplorer,
   LENDER_RESOURCES_FOLDER_ID,
@@ -35,7 +36,7 @@ const BrokerResources = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate('/broker-hub') }} />
+        <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
 
         <PageTitle title="Broker Resources" />
       </PageHeader>

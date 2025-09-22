@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { t } from '@nodifi/i18n';
@@ -29,16 +30,9 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useMatch, useNavigate, useParams } from 'react-router-dom';
 
 const EditIncome = () => {
-  const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
-  const isBusinessIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
-  const isCommercialIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
-
-  const isEmploymentHistory = useMemo(
-    () => isIndividualIncomeHistory || isBusinessIncomeHistory || isCommercialIncomeHistory,
-    [isIndividualIncomeHistory, isBusinessIncomeHistory, isCommercialIncomeHistory]
-  );
-
-  const { application, person, income: incomeId } = useParams();
+  const { application, structure, node, person, income: incomeId } = useParams();
+  const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
+  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { useErrorBoundary: true });
@@ -60,13 +54,6 @@ const EditIncome = () => {
   const kind = watch('kind');
   const situation = watch('situation');
 
-  const navigationRoute = useCallback(
-    (route: string = '') => {
-      return isEmploymentHistory ? `../../${route}` : `../${route}`;
-    },
-    [isEmploymentHistory]
-  );
-
   const title = useMemo(() => {
     const kindName = t(`kinds:${kind}`);
     return situation === NodifiEnumValuesIncomeSituation.Previous ? `Edit ${kindName} History` : `Edit ${kindName}`;
@@ -83,6 +70,62 @@ const EditIncome = () => {
     [data?.currentIncomes, incomeId, situation]
   );
 
+  const { back, create } = useMemo(() => {
+    if (isCommercial) {
+      return {
+        back: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
+          application,
+          structure,
+          node
+        ),
+        create: paths.applications.application.commercial.discovery.roleTree.structure.node.income.person.create.href(
+          application,
+          structure,
+          node,
+          person
+        ),
+      };
+    }
+
+    if (isBusiness) {
+      return {
+        back: paths.applications.application.business.entityStructure.roleTree.structure.node.income.href(
+          application,
+          structure,
+          node
+        ),
+        create:
+          paths.applications.application.business.entityStructure.roleTree.structure.node.income.person.create.href(
+            application,
+            structure,
+            node,
+            person
+          ),
+      };
+    }
+
+    if (isIndividualForBusiness && isGuarantorRoutes) {
+      return {
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.income.href(
+          application,
+          structure,
+          node
+        ),
+        create: paths.applications.application.individual.guarantor.roleTree.structure.node.income.person.create.href(
+          application,
+          structure,
+          node,
+          person
+        ),
+      };
+    }
+
+    return {
+      back: paths.applications.application.individual.income.href(application),
+      create: paths.applications.application.individual.income.person.create.href(application, person),
+    };
+  }, [application, structure, node, isCommercial, isBusiness, isGuarantorRoutes, isIndividualForBusiness, person]);
+
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
       if (!application || !person || !incomeId) return;
@@ -96,9 +139,9 @@ const EditIncome = () => {
                 addNotification({ title: 'Successfully income updated', severity: 'success' });
 
                 if (resetForm) {
-                  navigate(navigationRoute('create'));
+                  navigate(create);
                 } else {
-                  navigate(navigationRoute());
+                  navigate(back);
                 }
               },
               onError: () => {
@@ -110,7 +153,7 @@ const EditIncome = () => {
         (errors) => console.error('Form errors: ', errors)
       )();
     },
-    [application, person, incomeId, handleSubmit, updateIncome, addNotification, navigate, navigationRoute]
+    [application, person, incomeId, handleSubmit, updateIncome, addNotification, navigate, create, back]
   );
 
   const handleDeleteIncome = useCallback(() => {
@@ -121,19 +164,19 @@ const EditIncome = () => {
       {
         onSuccess: () => {
           close();
-          navigate(navigationRoute());
+          navigate(back);
         },
         onError: () => {
           addNotification({ title: 'Failed to delete income', severity: 'error' });
         },
       }
     );
-  }, [addNotification, application, close, deleteIncome, incomeId, navigate, navigationRoute, person]);
+  }, [addNotification, application, close, deleteIncome, incomeId, navigate, person, back]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={navigationRoute()} />
+        <NavigationBack to={back} />
 
         <PageTitle title={title} subtitle={applicantIncomes?.name} subtitleProps={{ textTransform: 'capitalize' }} />
       </PageHeader>
@@ -165,7 +208,10 @@ const EditIncome = () => {
             loading: updateIncomeIsLoading,
           },
         }}
-        secondaryAction={{ text: 'Cancel', onClick: () => navigate(navigationRoute()) }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate(back),
+        }}
         tertiaryAction={{
           text: 'Delete',
           buttonProps: { variant: 'text', color: 'error', startIcon: <DeleteOutlined /> },

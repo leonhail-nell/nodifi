@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import Settings from '@mui/icons-material/Settings';
@@ -69,7 +70,17 @@ const SaveScenarioFacility = () => {
   const [open, close, isOpen] = useModal(Modal.CommercialScenarioFacilityDeleteDialog);
   const [openFacilitySetup] = useModal(Modal.FacilitySetupDrawer);
 
-  const backRoute = useMemo(() => (scenarioFacilityId ? '../..' : '../'), [scenarioFacilityId]);
+  const backRoute = useMemo(
+    () =>
+      scenarioFacilityId
+        ? paths.applications.application.commercial.scenarios.scenario.href(applicationId, scenarioId)
+        : paths.applications.application.commercial.scenarios.scenario.entity.href(
+            applicationId,
+            scenarioId,
+            scenarioEntityId
+          ),
+    [scenarioFacilityId, scenarioId, scenarioEntityId, applicationId]
+  );
 
   const navigate = useNavigate();
   const { addNotification } = useNotifications();

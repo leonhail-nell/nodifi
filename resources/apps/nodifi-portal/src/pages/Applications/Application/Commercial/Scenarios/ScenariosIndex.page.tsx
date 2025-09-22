@@ -30,7 +30,7 @@ const ScenariosIndex = (): ReactElement => {
       { application },
       {
         onSuccess: (scenario) => {
-          navigate(`./${scenario.id}`);
+          navigate(paths.applications.application.commercial.scenarios.scenario.href(application, scenario.id));
         },
         onError: () =>
           notification.addNotification({
@@ -72,11 +72,11 @@ const ScenariosIndex = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../credit-papers'),
+          onClick: () => navigate(paths.applications.application.commercial.creditPapers.href(application)),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../feasibility'),
+          onClick: () => navigate(paths.applications.application.commercial.feasibility.href(application)),
         }}
       />
     </PageContainer>

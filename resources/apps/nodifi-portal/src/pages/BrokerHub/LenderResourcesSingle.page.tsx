@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import {
   BrokerHubLenderResourcesSinglePageContent,
   LenderResource,
@@ -53,7 +54,7 @@ const LenderResourcesSingle = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(-1) }} />
+        <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
 
         <PageTitle title={`${lender?.name ?? ''} Resources`} />
       </PageHeader>

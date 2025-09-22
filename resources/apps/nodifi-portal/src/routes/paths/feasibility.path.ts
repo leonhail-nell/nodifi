@@ -1,17 +1,17 @@
 export const feasibility = {
   feasibility: {
     path: 'feasibility',
-    href: (application: string) => `/v2/applications/${application}/commercial/feasibility` as const,
+    href: (application?: string) => `/v2/applications/${application}/commercial/feasibility` as const,
     tools: {
       path: 'tools',
-      href: (application: string) => `/v2/applications/${application}/commercial/feasibility/tools` as const,
+      href: (application?: string) => `/v2/applications/${application}/commercial/feasibility/tools` as const,
       toolType: {
         path: ':toolType',
         href: (application: string, toolType: string) =>
           `/v2/applications/${application}/commercial/feasibility/tools/${toolType}` as const,
         create: {
           path: 'create',
-          href: (application: string, toolType: string) =>
+          href: (application?: string, toolType?: string) =>
             `/v2/applications/${application}/commercial/feasibility/tools/${toolType}/create` as const,
         },
         edit: {

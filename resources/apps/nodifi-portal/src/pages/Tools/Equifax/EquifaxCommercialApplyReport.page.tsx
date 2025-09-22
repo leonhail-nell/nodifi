@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import {
   EquifaxCommercialApplyReportContent,
@@ -37,7 +38,9 @@ const EquifaxCommercialApplyReport = () => {
       <PageHeader>
         <NavigationBack
           label="Equifax Reports"
-          buttonProps={{ onClick: () => navigate(`../../`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
+          buttonProps={{
+            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+          }}
         />
         <PageTitle title={'Equifax Commercial Apply Report'} actions={pageActions} />
       </PageHeader>

@@ -399,8 +399,7 @@ export const discoveryRoutes = (): RouteObject[] => [
       },
       {
         path: paths.applications.application.commercial.discovery.spvCreate.path,
-        lazy: async () =>
-          await import('@/pages/Applications/Application/Commercial/Discovery/AddSpv.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Applications/Application/RoleTree/AddSpv.page').then(convertModule()),
       },
       {
         path: paths.applications.application.commercial.discovery.noPrimaryEntity.path,

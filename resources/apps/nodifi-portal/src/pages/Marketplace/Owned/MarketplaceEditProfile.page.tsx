@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, TextField, Typography } from '@mui/material';
 import { EnumsCrm } from '@nodifi/types';
@@ -88,7 +89,7 @@ const MarketplaceEditProfile = () => {
       <PageHeader>
         <NavigationBack
           label="Back"
-          buttonProps={{ onClick: () => navigate(-1) }}
+          buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
           hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
         <PageTitle title={'Marketplace Profile'} />

@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EquifaxEnumsCollateralClass, EquifaxEnumsSerialNumberType } from '@nodifi/types';
 import {
@@ -55,7 +56,7 @@ const EquifaxNewPPSRReport = () => {
           },
           {
             onSuccess: (response) => {
-              navigate(`../ppsr/${response?.id}`);
+              navigate(paths.tools.equifax.ppsr.report.href(response.id));
             },
             onError: (error) => setRequestError(error?.response),
           }
@@ -69,7 +70,7 @@ const EquifaxNewPPSRReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
         <PageTitle title={`PPSR Search`} />
       </PageHeader>
 

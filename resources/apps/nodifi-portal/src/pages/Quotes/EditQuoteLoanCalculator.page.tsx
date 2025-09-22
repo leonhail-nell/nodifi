@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoadingButton } from '@mui/lab';
 import { Stack } from '@mui/material';
@@ -97,7 +98,7 @@ const EditQuoteLoanCalculator = () => {
         },
         {
           onSuccess: (data) => {
-            navigate(`../loan-calculators/${data.id}`);
+            navigate(paths.quotes.loanCalculators.calculator.href(data.id));
             addNotification({
               title: 'Saved loan calculator',
               severity: 'success',
@@ -148,7 +149,7 @@ const EditQuoteLoanCalculator = () => {
                 onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
               }
             );
-            navigate(`../loan-calculators/${data.id}`);
+            navigate(paths.quotes.loanCalculators.calculator.href(data.id));
           },
           onError: () =>
             addNotification({
@@ -172,7 +173,7 @@ const EditQuoteLoanCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack onClick={() => navigate('../')} label={'Quotes'} />
+        <NavigationBack to={paths.quotes.href()} label={'Quotes'} />
 
         <PageTitle
           title={'Loan Calculator'}
@@ -217,7 +218,7 @@ const EditQuoteLoanCalculator = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(paths.quotes.href()),
         }}
       />
     </PageContainer>

@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { Stack } from '@mui/material';
 import {
   BrokerHubAssetFinancePageContent,
@@ -18,7 +19,9 @@ const AssetFinanceKnowledge = () => {
     <PageContainer size={loanType ? 'xl' : 'sm'} disableGutters={false}>
       <Stack sx={{ height: '100%' }}>
         <PageHeader>
-          {loanType && <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />}
+          {loanType && (
+            <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
+          )}
           <PageTitle title="LMG Asset Finance Knowledge" />
         </PageHeader>
 

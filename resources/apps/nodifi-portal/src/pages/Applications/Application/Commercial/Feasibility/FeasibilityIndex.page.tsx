@@ -27,10 +27,10 @@ const FeasibilityIndex = (): ReactElement => {
       {
         label: 'Tool',
         icon: Add,
-        onClick: () => navigate('./tools'),
+        onClick: () => navigate(paths.applications.application.commercial.feasibility.tools.href(application)),
       },
     ];
-  }, [navigate]);
+  }, [navigate, application]);
 
   if (isFetching) {
     return <PageLoader isLoading={true} />;
@@ -53,11 +53,11 @@ const FeasibilityIndex = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../scenarios'),
+          onClick: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../discovery'),
+          onClick: () => navigate(paths.applications.application.commercial.discovery.href(application)),
         }}
       />
     </PageContainer>

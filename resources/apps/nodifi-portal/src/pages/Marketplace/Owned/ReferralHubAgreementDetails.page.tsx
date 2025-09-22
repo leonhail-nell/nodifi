@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
@@ -44,7 +45,7 @@ const ReferralHubAgreementDetails = () => {
             description: 'Agreement terminated successfully',
             severity: 'success',
           });
-          navigate('../');
+          navigate(paths.marketplace.owned.href());
         },
         onError: () =>
           addNotification({
@@ -70,7 +71,7 @@ const ReferralHubAgreementDetails = () => {
           alignItems={'center'}
           spacing={1}
         >
-          <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
+          <NavigationBack buttonProps={{ onClick: () => navigate(paths.marketplace.owned.href()) }} />
           {data?.agreement?.executedAt && <AgreementStatusChip agreementStatus={data.agreement.status} />}
         </Stack>
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />

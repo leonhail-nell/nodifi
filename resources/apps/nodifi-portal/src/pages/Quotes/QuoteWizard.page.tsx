@@ -148,7 +148,7 @@ const QuoteWizardPage = () => {
       name: 'Loan Purpose',
       description: 'What type of loan are you looking for?',
       isValid: () => true,
-      back: () => navigate('/quotes/create'),
+      back: () => navigate(paths.quotes.create.href()),
     },
     assetInformation: {
       name: 'Asset Information',
@@ -244,7 +244,7 @@ const QuoteWizardPage = () => {
                 },
               }
             );
-            navigate(`../${quoteSetting.id}`);
+            navigate(paths.quotes.quote.href(quoteSetting.id));
           },
         });
       }
@@ -268,7 +268,7 @@ const QuoteWizardPage = () => {
           }),
           {
             onSuccess: (quoteSetting) => {
-              navigate(`../${quoteSetting.id}`);
+              navigate(paths.quotes.quote.href(quoteSetting.id));
               addNotification({
                 severity: 'success',
                 description: 'Lender comparison created.',
@@ -328,7 +328,7 @@ const QuoteWizardPage = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate('../'),
+            onClick: () => navigate(paths.quotes.href()),
             buttonProps: {
               disabled: createQuoteIsLoading || generateQuotePdfIsLoading,
             },

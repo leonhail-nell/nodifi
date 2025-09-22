@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
 import { EnumsCrm, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
@@ -90,7 +91,7 @@ const MarketplaceSettings = () => {
       <PageHeader>
         <NavigationBack
           label="Back"
-          buttonProps={{ onClick: () => navigate(-1) }}
+          buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
           hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
         <PageTitle title={'Marketplace Settings'} />

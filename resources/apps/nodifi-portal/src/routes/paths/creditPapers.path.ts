@@ -1,10 +1,10 @@
 export const creditPapers = {
   creditPapers: {
     path: 'credit-papers',
-    href: (application: string) => `/v2/applications/${application}/commercial/credit-papers` as const,
+    href: (application?: string) => `/v2/applications/${application}/commercial/credit-papers` as const,
     creditPaper: {
       path: ':creditPaper',
-      href: (application: string, creditPaper: string) =>
+      href: (application?: string, creditPaper?: string) =>
         `/v2/applications/${application}/commercial/credit-papers/${creditPaper}` as const,
       existing: {
         path: 'existing',
@@ -13,12 +13,12 @@ export const creditPapers = {
       },
       edit: {
         path: 'edit',
-        href: (application: string, creditPaper: string) =>
+        href: (application?: string, creditPaper?: string) =>
           `/v2/applications/${application}/commercial/credit-papers/${creditPaper}/edit` as const,
       },
       export: {
         path: 'export',
-        href: (application: string, creditPaper: string) =>
+        href: (application?: string, creditPaper?: string) =>
           `/v2/applications/${application}/commercial/credit-papers/${creditPaper}/export` as const,
       },
     },

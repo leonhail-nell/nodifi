@@ -93,7 +93,7 @@ export const discovery = {
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/income/${person}` as const,
               create: {
                 path: 'create',
-                href: (application: string, structure: string, node: string, person: string) =>
+                href: (application?: string, structure?: string, node?: string, person?: string) =>
                   `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/income/${person}/create` as const,
               },
               employment: {
@@ -128,7 +128,7 @@ export const discovery = {
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/assets-and-liabilities/${entity}` as const,
               create: {
                 path: 'create',
-                href: (application: string, structure: string, node: string, entity: string) =>
+                href: (application?: string, structure?: string, node?: string, entity?: string) =>
                   `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/create` as const,
               },
               asset: {
@@ -149,12 +149,12 @@ export const discovery = {
                   edit: {
                     path: 'edit',
                     href: (
-                      application: string,
-                      structure: string,
-                      node: string,
-                      entity: string,
-                      asset: string,
-                      kind: string
+                      application?: string,
+                      structure?: string,
+                      node?: string,
+                      entity?: string,
+                      asset?: string,
+                      kind?: string
                     ) =>
                       `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/${asset}/${kind}/edit` as const,
                   },
@@ -166,12 +166,17 @@ export const discovery = {
             path: 'expenses',
             href: (application?: string, structure?: string, node?: string) =>
               `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/expenses` as const,
+            edit: {
+              path: 'edit',
+              href: (application?: string, structure?: string, node?: string) =>
+                `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/expenses/edit` as const,
+            },
           },
         },
       },
       consolidatedGroup: {
         path: 'consolidated-group',
-        href: (application: string) =>
+        href: (application?: string) =>
           `/v2/applications/${application}/commercial/discovery/role-tree/consolidated-group` as const,
         financialData: {
           path: 'financial-data',
@@ -217,7 +222,7 @@ export const discovery = {
     },
     spvCreate: {
       path: 'spv/create',
-      href: (application: string) => `/v2/applications/${application}/commercial/discovery/spv/create` as const,
+      href: (application?: string) => `/v2/applications/${application}/commercial/discovery/spv/create` as const,
     },
     noPrimaryEntity: {
       path: 'no-primary-entity',

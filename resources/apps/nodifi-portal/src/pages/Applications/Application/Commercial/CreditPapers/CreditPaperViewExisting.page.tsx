@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box } from '@mui/material';
 import {
@@ -36,7 +37,7 @@ const CreditPaperViewExisting = () => {
   return (
     <Box height={'100%'} width={'100%'}>
       <PageHeader paddingLeft={3} paddingRight={3}>
-        <NavigationBack label="Papers" to={'../'} />
+        <NavigationBack label="Papers" to={paths.applications.application.commercial.creditPapers.href(application)} />
 
         <PageTitle title={'Credit Paper'} actions={pageActions} />
       </PageHeader>

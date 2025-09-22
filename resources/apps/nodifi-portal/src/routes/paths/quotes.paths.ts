@@ -31,7 +31,7 @@ export const quotes = {
 
     quote: {
       path: ':id',
-      href: (id: string) => `/quotes/${id}` as const,
+      href: (id?: string) => `/quotes/${id}` as const,
 
       edit: {
         path: 'edit',

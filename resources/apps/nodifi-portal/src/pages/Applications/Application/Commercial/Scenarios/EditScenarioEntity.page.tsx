@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import {
@@ -32,7 +33,8 @@ const EditScenarioEntity = () => {
     deleteScenarioEntity.mutate(
       { application, scenario, entity },
       {
-        onSuccess: () => navigate('../'),
+        onSuccess: () =>
+          navigate(paths.applications.application.commercial.scenarios.scenario.href(application, scenario)),
         onError: () => {
           notification.addNotification({
             title: 'Failed to delete scenario entity',
@@ -49,13 +51,19 @@ const EditScenarioEntity = () => {
       {
         label: 'Facility',
         onClick: () => {
-          navigate('./facilities');
+          navigate(
+            paths.applications.application.commercial.scenarios.scenario.entity.facilities.href(
+              application,
+              scenario,
+              entity
+            )
+          );
         },
         icon: Add,
         variant: 'light',
       },
     ];
-  }, [navigate]);
+  }, [navigate, application, scenario, entity]);
 
   if (!isSuccess) {
     return <PageLoader isLoading />;
@@ -64,7 +72,10 @@ const EditScenarioEntity = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} onClick={() => navigate('../')} />
+        <NavigationBack
+          label={'Back'}
+          to={paths.applications.application.commercial.scenarios.scenario.href(application, scenario)}
+        />
 
         <PageTitle
           title={'Business Lending Facilities'}

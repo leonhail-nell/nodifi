@@ -46,7 +46,8 @@ const GuarantorRoleTreeAddBusiness = () => {
         },
       },
       {
-        onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
+        onSuccess: (data) =>
+          navigate(paths.applications.application.individual.guarantor.roleTree.structure.href(application, data.id)),
         onError: () => {
           notifications.addNotification({
             description: 'Something went wrong. Please try again',
@@ -69,7 +70,8 @@ const GuarantorRoleTreeAddBusiness = () => {
         },
       },
       {
-        onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
+        onSuccess: (data) =>
+          navigate(paths.applications.application.individual.guarantor.roleTree.structure.href(application, data.id)),
         onError: () => {
           notifications.addNotification({
             description: 'Something went wrong. Please try again',

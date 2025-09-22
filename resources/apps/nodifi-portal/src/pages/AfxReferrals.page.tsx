@@ -1,4 +1,5 @@
 import { defaults } from '@/constants';
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Stack } from '@mui/material';
 import {
@@ -23,7 +24,7 @@ const DashboardPage = () => {
       {
         label: 'Referral',
         icon: Add,
-        onClick: () => navigate('/new-referral'),
+        onClick: () => navigate(paths.newReferral.href()),
       },
     ];
   }, [navigate]);

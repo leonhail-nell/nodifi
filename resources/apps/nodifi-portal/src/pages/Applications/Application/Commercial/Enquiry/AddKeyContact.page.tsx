@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   AddPerson,
@@ -61,7 +62,10 @@ const AddKeyContact = () => {
     [addKeyContact, application]
   );
 
-  const handleBack = useCallback(() => navigate('../../../enquiry', { relative: 'path' }), [navigate]);
+  const handleBack = useCallback(
+    () => navigate(paths.applications.application.commercial.enquiry.href(application)),
+    [navigate, application]
+  );
 
   const handleSave = useCallback(() => {
     handleSubmit(

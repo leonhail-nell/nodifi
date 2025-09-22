@@ -207,7 +207,7 @@ export const guarantorRoutes = (): RouteObject[] => [
                           .path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page'
+                            '@/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesWizard.page'
                           ).then(convertModule()),
                       },
                     ],

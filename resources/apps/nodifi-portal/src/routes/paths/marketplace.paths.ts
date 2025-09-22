@@ -19,7 +19,7 @@ export const marketplace = {
       href: () => '/marketplace/owned' as const,
       agreement: {
         path: ':id',
-        href: (id: string) => `/marketplace/owned/${id}` as const,
+        href: (id?: string) => `/marketplace/owned/${id}` as const,
       },
       agreementUpdate: {
         path: ':id/agreement-update',

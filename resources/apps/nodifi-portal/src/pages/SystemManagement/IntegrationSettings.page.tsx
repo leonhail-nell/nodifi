@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { EnumsCrm } from '@nodifi/types';
 import {
   IntegrationTable,
@@ -8,16 +9,14 @@ import {
   PageTitle,
   useCurrentUser,
 } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
 
 const IntegrationSettingsPage = () => {
-  const navigate = useNavigate();
   const { data: currentUser } = useCurrentUser();
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
+        <NavigationBack label={'Back'} to={paths.systemManagement.href()} />
         <PageTitle
           title={
             currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM

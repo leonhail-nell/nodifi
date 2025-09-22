@@ -19,7 +19,7 @@ export const Marketplace = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'/system-management'} label={'Back'} hide={isMyCRM} />
+        <NavigationBack to={paths.systemManagement.href()} label={'Back'} hide={isMyCRM} />
         {isMyCRM ? (
           <Box component={'img'} width={150} src={AssetFinanceExchangeLogo} loading={'lazy'} />
         ) : (

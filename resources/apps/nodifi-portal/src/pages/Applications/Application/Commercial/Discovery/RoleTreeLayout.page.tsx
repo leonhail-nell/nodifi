@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
@@ -35,7 +36,7 @@ const RoleTreeLayout = () => {
                 }
                 disabled={!data?.hasConsolidatedGroup}
                 component={Link}
-                to={'./consolidated-group'}
+                to={paths.applications.application.commercial.discovery.roleTree.consolidatedGroup.href(application)}
                 value={'consolidated-group'}
               />
             )}
@@ -44,7 +45,10 @@ const RoleTreeLayout = () => {
                 id={`${structure.entity.name}-${index}`}
                 key={index}
                 component={Link}
-                to={`./${structure.id}`}
+                to={paths.applications.application.commercial.discovery.roleTree.structure.href(
+                  application,
+                  structure.id
+                )}
                 sx={{ maxWidth: '250px' }}
                 label={
                   <Stack alignItems={'self-start'} width={'100%'}>
@@ -65,7 +69,7 @@ const RoleTreeLayout = () => {
 
           <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
             <Link
-              to={`../spv/create`}
+              to={paths.applications.application.commercial.discovery.spvCreate.href(application)}
               relative="path"
               state={
                 {
@@ -88,11 +92,11 @@ const RoleTreeLayout = () => {
           <PageActions
             primaryAction={{
               text: 'Next',
-              onClick: () => navigate('../../feasibility', { relative: 'path' }),
+              onClick: () => navigate(paths.applications.application.commercial.feasibility.href(application)),
             }}
             tertiaryAction={{
               text: 'Back',
-              onClick: () => navigate('../../enquiry', { relative: 'path' }),
+              onClick: () => navigate(paths.applications.application.commercial.enquiry.href(application)),
             }}
           />
         </Container>

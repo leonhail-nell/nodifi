@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
@@ -26,6 +27,9 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useMatch, useNavigate, useParams } from 'react-router-dom';
 
 const AddIncome = () => {
+  const { application, structure, node, person } = useParams();
+  const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
+  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
   const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
   const isBusinessIncomeHistory = useMatch(
     '/v2/applications/:application/business/entity-structure/role-tree/:structure/:node/income/:income/employment/*'
@@ -39,7 +43,42 @@ const AddIncome = () => {
     [isIndividualIncomeHistory, isBusinessIncomeHistory, isCommercialIncomeHistory]
   );
 
-  const { application, person } = useParams();
+  const { back } = useMemo(() => {
+    if (isCommercial) {
+      return {
+        back: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
+          application,
+          structure,
+          node
+        ),
+      };
+    }
+
+    if (isBusiness) {
+      return {
+        back: paths.applications.application.business.entityStructure.roleTree.structure.node.income.href(
+          application,
+          structure,
+          node
+        ),
+      };
+    }
+
+    if (isIndividualForBusiness && isGuarantorRoutes) {
+      return {
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.income.href(
+          application,
+          structure,
+          node
+        ),
+      };
+    }
+
+    return {
+      back: paths.applications.application.individual.income.href(application),
+    };
+  }, [application, structure, node, isCommercial, isBusiness, isGuarantorRoutes, isIndividualForBusiness]);
+
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
@@ -95,13 +134,6 @@ const AddIncome = () => {
     [earliestIncomeStartDate, setValue]
   );
 
-  const navigationRoute = useCallback(
-    (route: string = '') => {
-      return isEmploymentHistory ? `../../${route}` : `../${route}`;
-    },
-    [isEmploymentHistory]
-  );
-
   const title = useMemo(() => {
     if (isEmploymentHistory) {
       return kind ? `Add ${t(`kinds:${kind}`)} History` : 'Add Employment History';
@@ -115,8 +147,8 @@ const AddIncome = () => {
       return reset(isEmploymentHistory ? AddEmploymentFormDefaults : AddIncomeFormDefaults(person));
     }
 
-    navigate(navigationRoute());
-  }, [getValues, isEmploymentHistory, navigate, navigationRoute, person, reset]);
+    navigate(back);
+  }, [getValues, isEmploymentHistory, navigate, person, reset, back]);
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -133,7 +165,7 @@ const AddIncome = () => {
                 if (resetForm) {
                   reset();
                 } else {
-                  navigate(navigationRoute());
+                  navigate(back);
                 }
               },
               onError: () => {
@@ -145,7 +177,7 @@ const AddIncome = () => {
         (errors) => console.error('Form errors: ', errors)
       )();
     },
-    [addNotification, application, createIncome, handleSubmit, navigate, navigationRoute, person, reset]
+    [addNotification, application, createIncome, handleSubmit, navigate, person, reset, back]
   );
 
   return (
@@ -180,7 +212,7 @@ const AddIncome = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate(navigationRoute()),
+            onClick: () => navigate(back),
           }}
           {...(!isCommercialLending && {
             quaternaryAction: {

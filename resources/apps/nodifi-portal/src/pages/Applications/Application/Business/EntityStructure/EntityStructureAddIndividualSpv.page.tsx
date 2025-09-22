@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import {
@@ -19,14 +20,7 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-type EntityStructureAddIndividualSpvProps = {
-  backButtonProps: {
-    label: string;
-    to?: string;
-  };
-};
-
-const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAddIndividualSpvProps) => {
+const EntityStructureAddIndividualSpv = () => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { mutate, isLoading } = useAddIndividualSpv();
@@ -57,7 +51,10 @@ const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAdd
           },
         },
         {
-          onSuccess: (data) => navigate(`../../role-tree/${data.id}`),
+          onSuccess: (data) =>
+            navigate(
+              paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+            ),
           onError: handleError,
         }
       );
@@ -76,7 +73,10 @@ const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAdd
           },
         },
         {
-          onSuccess: (data) => navigate(`../../role-tree/${data.id}`),
+          onSuccess: (data) =>
+            navigate(
+              paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+            ),
           onError: handleError,
         }
       );
@@ -100,7 +100,10 @@ const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAdd
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={3}>
-        <NavigationBack label={'Add Entity'} to={`../`} />
+        <NavigationBack
+          label={'Add Entity'}
+          to={paths.applications.application.business.entityStructure.create.href(application)}
+        />
 
         <PageTitle title={'Add Entity'} />
       </PageHeader>
@@ -123,7 +126,7 @@ const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAdd
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(backButtonProps?.to ?? `../`),
+          onClick: () => navigate(paths.applications.application.business.entityStructure.href(application)),
         }}
       />
     </PageContainer>

@@ -1,17 +1,16 @@
+import { paths } from '@/routes/paths';
 import { EnumsCrm } from '@nodifi/types';
 import { NavigationBack, PageContainer, PageContent, PageHeader, useCurrentUser } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
 
 const SecurityIncidentReport = () => {
   const { data: currentUser } = useCurrentUser();
-  const navigate = useNavigate();
 
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
         <NavigationBack
           label={'Back'}
-          buttonProps={{ onClick: () => navigate(-1) }}
+          to={paths.systemManagement.href()}
           hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
       </PageHeader>

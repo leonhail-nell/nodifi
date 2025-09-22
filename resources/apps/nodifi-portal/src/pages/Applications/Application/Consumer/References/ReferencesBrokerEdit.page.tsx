@@ -15,6 +15,7 @@ import {
   ReferenceEditorSchemaType,
   ReferencesBrokerEditFormDefaults,
   referenceEditorFormSchema,
+  useApplicationType,
   useDeleteReference,
   useModal,
   useNotifications,
@@ -27,6 +28,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const ReferencesBrokerEdit = () => {
   const { application, reference: referenceId } = useParams();
+  const { isBusiness } = useApplicationType();
   const { data: reference, isSuccess: isReferenceSuccess } = useReference(application, referenceId);
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const navigate = useNavigate();
@@ -41,6 +43,20 @@ const ReferencesBrokerEdit = () => {
     mode: 'onBlur',
   });
 
+  const { back, create } = useMemo(() => {
+    if (isBusiness) {
+      return {
+        back: paths.applications.application.business.references.href(application),
+        create: paths.applications.application.business.references.create.href(application),
+      };
+    }
+
+    return {
+      back: paths.applications.application.individual.references.href(application),
+      create: paths.applications.application.individual.references.create.href(application),
+    };
+  }, [isBusiness, application]);
+
   const handleDelete = useCallback(() => {
     if (!application || !referenceId) return;
 
@@ -49,7 +65,7 @@ const ReferencesBrokerEdit = () => {
       {
         onSuccess: () => {
           close();
-          navigate(paths.applications.application.individual.references.href(application));
+          navigate(back);
         },
         onError: () =>
           addNotification({
@@ -58,7 +74,7 @@ const ReferencesBrokerEdit = () => {
           }),
       }
     );
-  }, [addNotification, application, close, deleteReference, navigate, referenceId]);
+  }, [addNotification, application, close, deleteReference, navigate, referenceId, back]);
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -73,9 +89,9 @@ const ReferencesBrokerEdit = () => {
                 addNotification({ title: 'Successfully reference updated', severity: 'success' });
 
                 if (resetForm) {
-                  navigate(paths.applications.application.individual.references.create.href(application));
+                  navigate(create);
                 } else {
-                  navigate(paths.applications.application.individual.references.href(application));
+                  navigate(back);
                 }
               },
               onError: () =>
@@ -89,7 +105,7 @@ const ReferencesBrokerEdit = () => {
         (errors) => console.error('Form errors: ', errors)
       )();
     },
-    [application, referenceId, methods, updateReference, navigate, addNotification]
+    [application, referenceId, methods, updateReference, navigate, addNotification, create, back]
   );
 
   const pageTitle = useMemo(
@@ -114,7 +130,7 @@ const ReferencesBrokerEdit = () => {
 
       <PageContainer size="sm" disableGutters={false}>
         <PageHeader>
-          <NavigationBack label="References" to={'../'} />
+          <NavigationBack label="References" to={back} />
           <PageTitle title={pageTitle} />
         </PageHeader>
 
@@ -134,7 +150,7 @@ const ReferencesBrokerEdit = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate(paths.applications.application.individual.references.href(application)),
+            onClick: () => navigate(back),
           }}
           tertiaryAction={{
             text: 'Delete',

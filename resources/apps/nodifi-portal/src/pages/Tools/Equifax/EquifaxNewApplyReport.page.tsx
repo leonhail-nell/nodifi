@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxEnumsAddressType,
@@ -126,7 +127,7 @@ const EquifaxNewApplyReport = () => {
         previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
       })
       .then((response) => {
-        navigate(`../apply/${response.id}`);
+        navigate(paths.tools.equifax.apply.report.href(response.id));
       })
       .catch((error) => {
         setRequestError(error.response);
@@ -136,7 +137,7 @@ const EquifaxNewApplyReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
         <PageTitle title={`${loading ? '' : 'New '}Equifax Apply Report`} />
       </PageHeader>
       {loading ? (

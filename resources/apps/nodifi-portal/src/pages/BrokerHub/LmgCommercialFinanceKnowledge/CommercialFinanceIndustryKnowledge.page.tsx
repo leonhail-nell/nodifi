@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import {
   BrokerHubCommercialFinanceIndustryPageContent,
   NavigationBack,
@@ -8,23 +9,23 @@ import {
   useBrokerHubContext,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 const CommercialFinanceIndustryKnowledge = () => {
   const navigate = useNavigate();
   const { industry: industryParam } = useParams();
   const { classification, industry, setLoanType, setIndustry, setClassification } = useBrokerHubContext();
 
-  if (!classification) {
-    navigate('/broker-hub/lmg-commercial-finance-knowledge');
-  }
-
   const handleNavigateBack = useCallback(() => {
     setLoanType(null);
     setIndustry(null);
     setClassification(null);
-    navigate(`/broker-hub`);
+    navigate(paths.brokerHub.href());
   }, [setLoanType, setIndustry, setClassification, navigate]);
+
+  if (!classification) {
+    return <Navigate to={paths.brokerHub.lmgCommercialFinanceKnowledge.href()} />;
+  }
 
   return (
     <PageContainer size={industry ? 'xl' : 'sm'} disableGutters={false}>

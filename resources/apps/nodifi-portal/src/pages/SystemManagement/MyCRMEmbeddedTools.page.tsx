@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import GroupsOutlined from '@mui/icons-material/GroupsOutlined';
 import IntegrationInstructionsOutlined from '@mui/icons-material/IntegrationInstructionsOutlined';
 import { Stack } from '@mui/material';
@@ -16,7 +17,7 @@ export const MyCRMEmbeddedToolsPage = () => {
       <Stack spacing={4}>
         <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
           {isAccessible('canViewGroups') && (
-            <Link to={'/system-management/group-settings'} data-testid={'group-settings'}>
+            <Link to={paths.systemManagement.groupSettings.href()} data-testid={'group-settings'}>
               <NavigationCard
                 id={'groupSettings'}
                 icon={GroupsOutlined}
@@ -27,7 +28,7 @@ export const MyCRMEmbeddedToolsPage = () => {
               />
             </Link>
           )}
-          <Link to={'/system-management/integrations'} data-testid={'lender-integrations'}>
+          <Link to={paths.systemManagement.integrations.href()} data-testid={'lender-integrations'}>
             <NavigationCard
               id={'lenderIntegrationSettings'}
               icon={IntegrationInstructionsOutlined}

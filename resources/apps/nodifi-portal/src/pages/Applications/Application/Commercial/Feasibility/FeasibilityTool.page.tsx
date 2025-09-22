@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Delete from '@mui/icons-material/Delete';
 import { Stack, Typography } from '@mui/material';
 import { CalculatorsEnumsCalculatorType, KeyOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
@@ -201,6 +202,14 @@ const FeasibilityTool = () => {
     ];
   }, [handleExport, exportDisabled, isLoading]);
 
+  const backRedirect = useMemo(
+    () =>
+      calculator
+        ? paths.applications.application.commercial.feasibility.href(application)
+        : paths.applications.application.commercial.feasibility.tools.href(application),
+    [application, calculator]
+  );
+
   const handleDelete = useCallback(() => {
     deleteCalculator(
       { application, calculator },
@@ -213,7 +222,7 @@ const FeasibilityTool = () => {
         },
         onSettled: () => {
           setDeleteDialogOpen(false);
-          navigate('../../../');
+          navigate(paths.applications.application.commercial.feasibility.href(application));
         },
       }
     );
@@ -226,10 +235,7 @@ const FeasibilityTool = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Feasibility'}
-          buttonProps={{ onClick: () => navigate(calculator ? '../../../' : '../../') }}
-        />
+        <NavigationBack label={'Feasibility'} to={backRedirect} />
         <PageTitle title={title} actions={pageTitleActions} />
       </PageHeader>
 
@@ -244,7 +250,7 @@ const FeasibilityTool = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(calculator ? '../../../' : '../../'),
+          onClick: () => navigate(backRedirect),
         }}
         tertiaryAction={
           (calculator && {

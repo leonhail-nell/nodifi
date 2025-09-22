@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, Typography } from '@mui/material';
 import {
@@ -19,13 +20,14 @@ import {
   UtilitiesAndCommunicationExpenses,
   VehicleRunningCostExpenses,
   expensesSchema,
+  useApplicationType,
   useEditMonthlyLivingExpensesForPerson,
   useMonthlyLivingExpensesForPerson,
   useNode,
   useNotifications,
   useStepper,
 } from '@nodifi/ui';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -50,7 +52,8 @@ export type ExpensesWizardStepper = {
 };
 
 const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
-  const { application, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useParams();
+  const { isIndividualForBusiness } = useApplicationType();
   const { data: node } = useNode(application, nodeId);
   const { data, isSuccess } = useMonthlyLivingExpensesForPerson(application, node?.entity.id);
   const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpensesForPerson({
@@ -99,6 +102,25 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
     },
   });
 
+  const { back } = useMemo(() => {
+    if (isIndividualForBusiness) {
+      return {
+        back: paths.applications.application.individual.guarantor.roleTree.structure.node.expenses.href(
+          application,
+          structure,
+          nodeId
+        ),
+      };
+    }
+    return {
+      back: paths.applications.application.business.entityStructure.roleTree.structure.node.expenses.href(
+        application,
+        structure,
+        nodeId
+      ),
+    };
+  }, [application, isIndividualForBusiness, structure, nodeId]);
+
   const handleFocusFirstInput = useCallback(
     (step: Step) => {
       if (step.stepName === ExpensesWizardSteps.propertyExpenses) {
@@ -142,13 +164,13 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
 
   const handleNextStep = useCallback(() => {
     if (stepper.isLast) {
-      navigate('../');
+      navigate(back);
 
       return;
     }
 
     stepper.goToNext(handleFocusFirstInput);
-  }, [handleFocusFirstInput, navigate, stepper]);
+  }, [handleFocusFirstInput, navigate, stepper, back]);
 
   const handleNext = useCallback(async () => {
     if (!application || !node?.entity.id) return;
@@ -191,7 +213,7 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
   return (
     <PageContainer size={consumer ? 'md' : 'xl'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
+        <NavigationBack to={back} />
 
         <PageTitle
           title="Living Expenses"

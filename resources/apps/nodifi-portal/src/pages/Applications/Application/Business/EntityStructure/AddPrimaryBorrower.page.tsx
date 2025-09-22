@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
@@ -53,7 +54,7 @@ const AddPrimaryBorrower = () => {
       {
         onSuccess: () => {
           addNotification({ title: 'Primary Entity saved successfully', severity: 'success' });
-          navigate('../');
+          navigate(paths.applications.application.business.entityStructure.href(application));
         },
         onError: () => addNotification({ title: 'Primary Entity failed to be saved', severity: 'error' }),
       }
@@ -79,7 +80,7 @@ const AddPrimaryBorrower = () => {
       {
         onSuccess: () => {
           addNotification({ title: 'Primary Entity saved successfully', severity: 'success' });
-          navigate('../../entity-structure');
+          navigate(paths.applications.application.business.entityStructure.href(application));
         },
         onError: () => addNotification({ title: 'Primary Entity failed to be saved', severity: 'error' }),
       }
@@ -104,7 +105,7 @@ const AddPrimaryBorrower = () => {
   }
 
   if (isSuccess && primaryBorrower) {
-    return <Navigate to={'../../entity-structure'} />;
+    return <Navigate to={paths.applications.application.business.entityStructure.href(application)} />;
   }
 
   return (

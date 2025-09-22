@@ -14,12 +14,10 @@ import {
 } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { FormProvider, useWatch } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 
 const StatementOfPosition = () => {
   const { methods } = useStatementOfPositionForm();
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
-  const navigate = useNavigate();
 
   const { handleSubmit } = methods;
 
@@ -45,7 +43,7 @@ const StatementOfPosition = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
+        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
         <PageTitle title="Statement of Position" actions={pageActions} />
       </PageHeader>
       <PageContent>

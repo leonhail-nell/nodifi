@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { PageContainer, PageContent, PageHeader, PageTitle, QuotesContent } from '@nodifi/ui';
 import { useMemo } from 'react';
@@ -11,7 +12,7 @@ const QuotesIndex = () => {
       {
         label: 'Quote',
         icon: Add,
-        onClick: () => navigate('/quotes/add-quote'),
+        onClick: () => navigate(paths.quotes.addQuote.href()),
       },
     ];
   }, [navigate]);

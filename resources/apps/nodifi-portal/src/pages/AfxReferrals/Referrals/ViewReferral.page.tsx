@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { Box, Divider, Stack, Typography, useMediaQuery } from '@mui/material';
 import { EnumsReferralType } from '@nodifi/types';
 import { DesktopApplicationNotes, PageContainer, PageLoader, ReferralDetails, useGetReferral } from '@nodifi/ui';
@@ -14,7 +15,7 @@ const ViewReferralPage = (): ReactElement => {
   }
 
   if (referral?.referralType === EnumsReferralType.CoPilot) {
-    return <Navigate to={`/v2/applications/${id}/loan-details`} />;
+    return <Navigate to={paths.applications.application.loanDetails.href(id)} />;
   }
 
   return (

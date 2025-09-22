@@ -24,7 +24,7 @@ import { Link, Location, useLocation, useNavigate, useParams } from 'react-route
 
 const RoleTreeAddBusiness = () => {
   const { application, node } = useParams();
-  const { isCommercial } = useApplicationType();
+  const { isCommercial, isIndividualForBusiness } = useApplicationType();
   const navigate = useNavigate();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const { mutate: addBusiness, isPending } = useAddBusiness();
@@ -38,13 +38,17 @@ const RoleTreeAddBusiness = () => {
   });
   const { handleSubmit } = methods;
 
-  const { to, label } = useMemo(
-    () =>
-      isCommercial
-        ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
-        : { to: paths.applications.application.business.entityStructure.href(application), label: 'Entity Structure' },
-    [isCommercial, application]
-  );
+  const { to, label } = useMemo(() => {
+    if (isIndividualForBusiness) {
+      return { to: paths.applications.application.individual.guarantor.href(application), label: 'Entity Structure' };
+    }
+
+    if (isCommercial) {
+      return { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' };
+    }
+
+    return { to: paths.applications.application.business.entityStructure.href(application), label: 'Entity Structure' };
+  }, [isCommercial, application, isIndividualForBusiness]);
 
   const handleSuccess = useCallback(() => {
     navigate(to);

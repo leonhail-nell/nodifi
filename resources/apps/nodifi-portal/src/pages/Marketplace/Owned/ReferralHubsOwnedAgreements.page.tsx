@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import {
   Stack,
   Table,
@@ -54,7 +55,7 @@ const ReferralHubsOwnedAgreements = () => {
       <PageHeader>
         <NavigationBack
           label="Back"
-          buttonProps={{ onClick: () => navigate('../../system-management') }}
+          buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
           hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
         <PageTitle title={`Referral Agreements`} />
@@ -88,7 +89,7 @@ const ReferralHubsOwnedAgreements = () => {
                 agreements?.data.map((agreement, index) => (
                   <TableRow
                     key={`${agreement.group.name}-${index}`}
-                    onClick={() => navigate(`/marketplace/owned/${agreement.id}`)}
+                    onClick={() => navigate(paths.marketplace.owned.agreement.href(agreement.id))}
                   >
                     <TableCell>{agreement.group.name}</TableCell>
                     <TableCell>

@@ -244,7 +244,7 @@ export const businessRoutes = (): RouteObject[] => [
                               .expenses.edit.path,
                             lazy: async () =>
                               await import(
-                                '@/pages/Applications/Application/Business/EntityStructure/CommercialAssetExpensesWizard.page'
+                                '@/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesWizard.page'
                               ).then(convertModule()),
                           },
                         ],
@@ -268,9 +268,7 @@ export const businessRoutes = (): RouteObject[] => [
               {
                 path: paths.applications.application.business.entityStructure.create.business.path,
                 lazy: async () =>
-                  await import('@/pages/Applications/Application/Commercial/Discovery/AddSpv.page').then(
-                    convertModule()
-                  ),
+                  await import('@/pages/Applications/Application/RoleTree/AddSpv.page').then(convertModule()),
               },
               {
                 path: paths.applications.application.business.entityStructure.create.individual.path,
