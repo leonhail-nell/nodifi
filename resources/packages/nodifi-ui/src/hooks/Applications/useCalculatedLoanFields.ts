@@ -87,6 +87,7 @@ export const useCalculatedLoanFields = (
         'estimatedSettlement',
         'isCarLoan',
         'lctApplies',
+        'itcApplies',
         'gstFreeAmount',
       ].includes(name ?? '');
 
