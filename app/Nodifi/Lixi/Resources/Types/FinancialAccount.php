@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Types;
 
+use App\Nodifi\Enum\Values\FinancialInstitution as NodifiFinancialInstitution;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FinancialInstitution;
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -39,8 +40,8 @@ class FinancialAccount extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'financial_institution' => $this->financialInstitution?->toNodifi(),
-            'other_institution' => $this->otherFIName ?: null,
+            'financial_institution' => $this->financialInstitutionName(),
+            'other_institution' => $this->otherFinancialInstitutionName(),
             'bank_account_name' => $this->accountName,
             'bank_account_number' => $this->accountNumber,
             'bsb_number' => $this->BSB,
@@ -49,6 +50,21 @@ class FinancialAccount extends LixiDataTransferObject
 
     public function financialInstitutionName(): ?string
     {
-        return $this->financialInstitution?->toNodifi();
+        $financialInstitution = $this->financialInstitution?->toNodifi();
+
+        return filled($financialInstitution)
+            ? (string) (NodifiFinancialInstitution::tryFromNull($financialInstitution)?->value ?: NodifiFinancialInstitution::other()->value)
+            : null;
+    }
+
+    public function otherFinancialInstitutionName(): ?string
+    {
+        $otherInstitution = filled($this->otherFIName)
+            && ($this->otherFIName !== $this->financialInstitution?->value)
+            && ! $this->financialInstitution?->isOther()
+                ? "{$this->otherFIName} ({$this->financialInstitution})"
+                : $this->otherFIName;
+
+        return $otherInstitution ?: null;
     }
 }

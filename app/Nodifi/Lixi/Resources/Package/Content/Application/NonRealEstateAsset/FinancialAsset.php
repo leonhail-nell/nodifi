@@ -43,8 +43,8 @@ class FinancialAsset extends LixiDataTransferObject implements AssetDescriptor
     public function toNodifi(): array
     {
         return [
-            'financial_institution' => optional(data_get($this->accountNumber, 'financialInstitution'))->toNodifi(),
-            'other_institution' => $this->accountNumber?->otherFIName ?: null,
+            'financial_institution' => $this->accountNumber?->financialInstitutionName(),
+            'other_institution' => $this->accountNumber?->otherFinancialInstitutionName(),
             'bank_account_name' => $this->accountNumber?->accountName ?: null,
             'bank_account_number' => $this->accountNumber?->accountNumber ?: null,
             'bsb_number' => $this->accountNumber?->BSB ?: null,

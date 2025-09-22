@@ -266,7 +266,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
             'amount_owing' => $this->clearingFromThisLoanAmount ?: $this->outstandingBalance,
             'to_be_paid_out' => $this->clearingFromThisLoan?->toNodifi(),
             'financial_institution' => $this->accountNumber?->financialInstitutionName(),
-            'other_institution' => $this->accountNumber?->otherFIName,
+            'other_institution' => $this->accountNumber?->otherFinancialInstitutionName(),
             'loan_account_number' => $this->accountNumber?->accountNumber,
         ])->when(
             $this->type?->equals(

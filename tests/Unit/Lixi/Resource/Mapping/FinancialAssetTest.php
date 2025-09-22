@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Nodifi\Enum\Values\FinancialInstitution as NodifiFinancialInstitution;
+use App\Nodifi\Lixi\Enum\FinancialInstitution;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
 use Illuminate\Support\Arr;
 use Tests\Unit\Lixi\Resource\Mapping;
@@ -21,21 +23,80 @@ it('correctly maps a financial asset', function () {
     ]);
 });
 
-it('correctly maps a financial asset with known institution', function () {
-    $fixture = with($this->fixture('financial-asset'), function ($fixture) {
-        Arr::set($fixture, 'AccountNumber.@FinancialInstitution', 'Westpac Bank');
+it('correctly maps a financial asset with known institution', function (
+    string $lixiFin,
+    string $expected,
+) {
+    $fixture = with($this->fixture('financial-asset'), function ($fixture) use ($lixiFin) {
+        Arr::set($fixture, 'AccountNumber.@FinancialInstitution', $lixiFin);
         Arr::set($fixture, 'AccountNumber.@OtherFIName', '');
 
         return $fixture;
     });
 
-    $asset = new FinancialAsset($fixture);
-
-    expect($asset->toNodifi())->toBe([
-        'financial_institution' => 'Westpac',
+    expect((new FinancialAsset($fixture))->toNodifi())->toBe([
+        'financial_institution' => $expected,
         'other_institution' => null,
         'bank_account_name' => 'Savings',
         'bank_account_number' => '987654321',
         'bsb_number' => '123456',
     ]);
-});
+})->with([
+    'Westpac Institution' => [
+        'Westpac Bank',
+        'Westpac',
+    ],
+    'Suncorp' => [
+        'Suncorp',
+        'Suncorp Metway',
+    ],
+]);
+
+it('correctly maps the financial and other institution', function (
+    ?FinancialInstitution $lixiFin,
+    ?string $lixiOtherFin,
+    ?NodifiFinancialInstitution $expectedFin,
+    ?string $expectedOtherFin,
+) {
+    $fixture = with($this->fixture('financial-asset'), function ($fixture) use ($lixiFin, $lixiOtherFin) {
+        Arr::set($fixture, 'AccountNumber.@FinancialInstitution', $lixiFin);
+        Arr::set($fixture, 'AccountNumber.@OtherFIName', $lixiOtherFin);
+
+        return $fixture;
+    });
+
+    expect((new FinancialAsset($fixture))->toNodifi())
+        ->financial_institution->toBe($expectedFin?->value)
+        ->other_institution->toBe($expectedOtherFin);
+})->with([
+    'Has Nodifi Enum' => [
+        FinancialInstitution::suncorp(),
+        'Suncorp',
+        fn () => NodifiFinancialInstitution::suncorpMetway(),
+        'Suncorp',
+    ],
+    'Non-Nodifi Enum' => [
+        FinancialInstitution::zagga(),
+        'Zagga',
+        fn () => NodifiFinancialInstitution::other(),
+        'Zagga',
+    ],
+    'Financial Institution is different from Other Institution' => [
+        FinancialInstitution::zagga(),
+        'This is other inst',
+        fn () => NodifiFinancialInstitution::other(),
+        'This is other inst (Zagga)',
+    ],
+    'Financial Institution is Other' => [
+        FinancialInstitution::other(),
+        'Zagga',
+        fn () => NodifiFinancialInstitution::other(),
+        'Zagga',
+    ],
+    'Null Financial Institution' => [
+        null,
+        '',
+        null,
+        null,
+    ],
+]);

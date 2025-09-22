@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Nodifi\Enum\Values\FinancialInstitution as NodifiFinancialInstitution;
+use App\Nodifi\Lixi\Enum\FinancialInstitution;
 use App\Nodifi\Lixi\Enum\LiabilityType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
+use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\Mapping;
 
@@ -77,6 +80,67 @@ it('identifies a secured mortgage liability', function () {
 
     expect($liability->isSecuredMortgage())->toBeTrue();
 });
+
+it('maps the financial and other institution correctly', function (
+    ?FinancialInstitution $financialInstitution,
+    ?string $otherFinancialInstitution,
+    ?NodifiFinancialInstitution $expectedFin,
+    ?string $expectedOtherFin,
+) {
+    $fixture = with($this->fixture('secured-liability'), function ($fixture) use ($financialInstitution, $otherFinancialInstitution) {
+        Arr::set($fixture, 'AccountNumber.@FinancialInstitution', $financialInstitution);
+        Arr::set($fixture, 'AccountNumber.@OtherFIName', $otherFinancialInstitution);
+
+        return $fixture;
+    });
+
+    expect((new Liability($fixture))->toNodifi())
+        ->financial_institution->toBe($expectedFin?->value)
+        ->other_institution->toBe($expectedOtherFin);
+})->with([
+    'Same Nodifi and Lixi value' => [
+        FinancialInstitution::pepper(),
+        'Pepper',
+        fn () => NodifiFinancialInstitution::pepper(),
+        'Pepper',
+    ],
+    'Other value' => [
+        FinancialInstitution::other(),
+        'Suncorp',
+        fn () => NodifiFinancialInstitution::other(),
+        'Suncorp',
+    ],
+    'Transformed Lixi value' => [
+        FinancialInstitution::suncorp(),
+        'Suncorp',
+        fn () => NodifiFinancialInstitution::suncorpMetway(),
+        'Suncorp',
+    ],
+    'Non-nodifi enum' => [
+        FinancialInstitution::zagga(),
+        'Zagga',
+        fn () => NodifiFinancialInstitution::other(),
+        'Zagga',
+    ],
+    'Financial institution is not empty' => [
+        FinancialInstitution::pepper(),
+        null,
+        fn () => NodifiFinancialInstitution::pepper(),
+        null,
+    ],
+    'Different Financial institution to Other institution' => [
+        FinancialInstitution::zagga(),
+        'Other Fin',
+        fn () => NodifiFinancialInstitution::other(),
+        'Other Fin (Zagga)',
+    ],
+    'Empty values' => [
+        null,
+        null,
+        null,
+        null,
+    ],
+]);
 
 dataset('liabilityTypeProvider', function () {
     yield 'Credit Card' => [LiabilityType::creditCard(), 'credit_limit'];

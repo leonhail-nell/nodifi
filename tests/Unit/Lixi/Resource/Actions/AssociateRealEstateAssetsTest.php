@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -157,5 +158,33 @@ describe(AssociateRealEstateAssets::class, function () {
         $this->invokeAction(AssociateRealEstateAssets::class, $traveler);
 
         expect($application->fresh()->assets)->isEmpty()->toBeTrue();
+    });
+
+    it('maps the financial and other institution correctly', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->create()
+        )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-financial-and-other-institution')));
+
+        $traveler->setFamResource(
+            'Family_5163101',
+            ($application->people()->create())->getKey()
+        );
+
+        $this->invokeAction(AssociateRealEstateAssets::class, $traveler);
+
+        expect($financialObject = FinancialObject::from($application->assets()->firstWhere([
+            'kind_id' => Kinds\Asset::ownerOccupied()->value,
+            'asset_description' => 'Owner Primary',
+            'asset_value' => 500000.00,
+        ])))
+            ->and($financialObject->expenses->first())
+            ->financial_institution->toBe(FinancialInstitution::suncorpMetway()->value)
+            ->other_institution->toBe('Suncorp')
+            ->and($financialObject->liabilities->first())
+            ->financial_institution->toBe(FinancialInstitution::suncorpMetway()->value)
+            ->other_institution->toBe('Suncorp')
+            ->and($financialObject->liabilities->last())
+            ->financial_institution->toBe(FinancialInstitution::other()->value)
+            ->other_institution->toBe('Zagga');
     });
 });

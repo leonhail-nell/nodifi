@@ -34,6 +34,62 @@ it('handles other financial institution not set', function () {
     ]))->financialInstitutionName())->toBe('Other');
 });
 
+it('handles transformed lixi financial institution', function () {
+    expect((new FinancialAccount([
+        '@FinancialInstitution' => 'Suncorp',
+        '@OtherFIName' => 'Suncorp',
+    ]))->financialInstitutionName())->toBe('Suncorp Metway');
+});
+
+it('handles non-nodifi enum financial institution', function () {
+    expect((new FinancialAccount([
+        '@FinancialInstitution' => 'Zagga',
+        '@OtherFIName' => 'Zagga',
+    ]))->financialInstitutionName())->toBe('Other');
+});
+
+it('sets other financial instution correctly', function (
+    ?string $lixiFin,
+    ?string $otherFin,
+    ?string $expected,
+) {
+    expect((new FinancialAccount([
+        '@FinancialInstitution' => $lixiFin,
+        '@OtherFIName' => $otherFin,
+    ]))->otherFinancialInstitutionName())->toBe($expected);
+})->with([
+    'Same Nodifi and Lixi value' => [
+        'Pepper',
+        'Pepper',
+        'Pepper',
+    ],
+    'Different Financial Ins to Other Ins' => [
+        'Zagga',
+        'This is other fin',
+        'This is other fin (Zagga)',
+    ],
+    'Has Nodifi Enum' => [
+        'Suncorp',
+        'Suncorp',
+        'Suncorp',
+    ],
+    'Other value' => [
+        'Other',
+        'Suncorp',
+        'Suncorp',
+    ],
+    'Non-Nodifi Enum' => [
+        'Other',
+        'Zagga',
+        'Zagga',
+    ],
+    'Empty values' => [
+        null,
+        '',
+        null,
+    ],
+]);
+
 it('sets bank account details when set', function () {
     Assert::assertArraySubset([
         'bank_account_name' => 'Testing',

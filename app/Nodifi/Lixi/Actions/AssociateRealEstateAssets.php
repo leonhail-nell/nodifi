@@ -84,7 +84,7 @@ class AssociateRealEstateAssets extends LixiAction
             'payment_amount' => $lixiLiability->monthlyRepaymentAmount(),
             'payment_frequency' => Frequency::monthly()->value,
             'financial_institution' => $lixiLiability->accountNumber?->financialInstitutionName(),
-            'other_institution' => $lixiLiability->accountNumber?->otherFIName,
+            'other_institution' => $lixiLiability->accountNumber?->otherFinancialInstitutionName(),
         ]);
     }
 

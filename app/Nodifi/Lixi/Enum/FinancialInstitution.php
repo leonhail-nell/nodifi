@@ -1400,6 +1400,7 @@ class FinancialInstitution extends Enum
             self::ANZBank() => (string) Nodifi\FinancialInstitution::ANZ()->value,
             self::commonwealthBank() => (string) Nodifi\FinancialInstitution::CBA()->value,
             self::westpacBank() => (string) Nodifi\FinancialInstitution::westpac()->value,
+            self::suncorp() => (string) Nodifi\FinancialInstitution::suncorpMetway()->value,
             default => parent::toNodifi()
         };
     }
