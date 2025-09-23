@@ -11,7 +11,10 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote')->hourly();
 
-Schedule::command(SynchroniseProductBible::class)->dailyAt('00:07')->timezone('Australia/Adelaide');
+Schedule::command(SynchroniseProductBible::class)
+    ->environments(['production'])
+    ->dailyAt('00:07')
+    ->timezone('Australia/Adelaide');
 
 Schedule::command(ExpirePrivacyDisclosures::class)->dailyAt('00:11')->timezone('Australia/Adelaide');
 
