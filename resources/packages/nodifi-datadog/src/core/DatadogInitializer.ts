@@ -66,21 +66,20 @@ export const initializeRum = async (): Promise<boolean> => {
       sessionReplaySampleRate: config.sessionReplaySampleRate,
       defaultPrivacyLevel: config.defaultPrivacyLevel || 'mask-user-input',
       plugins: [reactPlugin({ router: true })],
+      allowedTracingUrls: config.allowedTracingUrls,
       trackUserInteractions: config.trackUserInteractions,
       trackResources: config.trackResources,
       trackLongTasks: config.trackLongTasks,
       trackViewsManually: false,
+      trackSessionAcrossSubdomains: true,
+      useSecureSessionCookie: true,
       usePartitionedCrossSiteSessionCookie: true,
-      allowedTracingUrls: config.allowedTracingUrls,
       ...(config.proxy
         ? {
             proxy: ({ path, parameters }) => `${config.proxy}${path}?${parameters}`,
           }
         : {}),
     });
-
-    // Fixes an issue where the initial view isn't started automatically
-    datadogRum.startView();
 
     rumInitialized = true;
     return true;
@@ -131,6 +130,9 @@ export const initializeLogs = async (): Promise<boolean> => {
       forwardErrorsToLogs: true,
       forwardConsoleLogs: 'all',
       sessionSampleRate: config.sessionSampleRate,
+      trackSessionAcrossSubdomains: true,
+      useSecureSessionCookie: true,
+      usePartitionedCrossSiteSessionCookie: true,
       ...(config.proxy
         ? {
             proxy: ({ path, parameters }) => `${config.proxy}${path}?${parameters}`,
