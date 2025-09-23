@@ -1,16 +1,10 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils/convertModule';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, AuthLayout, PageLoader, RoleTreeViewModeProvider } from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
-import {
-  createBrowserRouter,
-  LoaderFunctionArgs,
-  Navigate,
-  redirect,
-  RouteObject,
-  RouterProvider,
-} from 'react-router-dom';
+import { LoaderFunctionArgs, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { applicationLoader } from './loaders/applicationLoader';
 import { businessApplicationLoader } from './loaders/businessApplicationLoader';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';

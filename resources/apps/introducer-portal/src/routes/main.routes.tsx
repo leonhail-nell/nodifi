@@ -1,8 +1,9 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
 import { convertModule, validateResetPasswordTokenLoader } from '@nodifi/utils';
-import { createBrowserRouter, LoaderFunctionArgs, Navigate, RouteObject, RouterProvider } from 'react-router-dom';
+import { LoaderFunctionArgs, Navigate, RouteObject, RouterProvider } from 'react-router-dom';
 import { paths } from './paths';
 
 export const mainRoutes = (): RouteObject[] => [
