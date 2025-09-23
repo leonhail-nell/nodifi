@@ -7,7 +7,7 @@ export const additionalInformationSchema = z.object({
   vin: z.string().length(17, { message: 'VIN must be 17 characters long' }).or(z.literal('')),
   serialNumber: z.string(),
   engineNumber: z.string(),
-  hin: z.string(),
+  hin: z.string().max(14, { message: 'HIN must contain at most 14 digits' }),
   registrationNumber: z.string(),
   registrationState: z.nativeEnum(NodifiEnumValuesState).nullable(),
   buildDate: z
