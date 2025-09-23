@@ -28,7 +28,7 @@ class PayoutData extends Data
             actualPayoutAmount: Money::makeWhen($loan->actual_payout_amount),
             payoutQuote: Money::makeWhen($loan->payout_quote),
             payoutExpiry: $loan->payout_expiry,
-            actualPayoutDate: $loan->application?->actual_early_payout_date,
+            actualPayoutDate: $loan->final_date,
         );
     }
 
