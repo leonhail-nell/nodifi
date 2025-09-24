@@ -84,9 +84,7 @@ describe(SubmitCustomerApplicationController::class, function () {
                 expect($response->json())
                     ->id->toBe($application->id)
                     ->guid->toBe($application->guid)
-                    ->factFindLocked->toBeTrue()
-                    ->applicants->toBeArray()
-                    ->bankStatementRequests->toBeArray();
+                    ->locked->toBeTrue();
             });
     });
 });

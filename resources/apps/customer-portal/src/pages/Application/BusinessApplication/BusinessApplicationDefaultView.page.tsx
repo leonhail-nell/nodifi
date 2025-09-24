@@ -165,7 +165,9 @@ export const BusinessApplicationDefaultView = () => {
           </Stack>
 
           <RoleTreeListView
+            isReadOnly={applicationData.factFindLocked}
             roleTree={applicationData.roleTree}
+            createSpvRoute={paths.applications.application.business.entities.create.href(application)}
             currentStructureId={structure}
             handleNodeClick={handleNodeClick}
             handleNodeDelete={handleNodeDelete}

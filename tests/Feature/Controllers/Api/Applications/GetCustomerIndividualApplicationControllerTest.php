@@ -43,7 +43,7 @@ describe(GetCustomerIndividualApplicationController::class, function () {
         ]);
 
         $person = Person::factory()->create();
-        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+        $application->users()->attach($this->actor, ['person_id' => $person->id, 'fact_find_enabled' => true]);
 
         getJson(
             uri: route('api.v2.applications.customer.individual-application', ['application' => $application->guid]),
@@ -56,7 +56,7 @@ describe(GetCustomerIndividualApplicationController::class, function () {
                     ->status->toBe($application->status?->value)
                     ->applicants->toBeArray()
                     ->bankStatementRequests->toBeArray()
-                    ->factFindLocked->toBe($application->fact_find_locked)
+                    ->factFindLocked->toBeFalse()
                     ->createdAt->toBeString();
             });
     });

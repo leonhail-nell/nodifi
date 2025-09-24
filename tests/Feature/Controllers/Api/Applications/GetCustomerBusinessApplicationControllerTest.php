@@ -34,7 +34,7 @@ describe(GetCustomerBusinessApplicationController::class, function () {
         )->assertForbidden();
     });
 
-    it('returns correct data structure for linked user', function () {
+    it('returns correct data structure for linked user with fact find enabled', function () {
         $this->actor = $this->resolveActor('user');
 
         $application = Application::factory()->withLoan()->create([
@@ -42,7 +42,7 @@ describe(GetCustomerBusinessApplicationController::class, function () {
         ]);
 
         $person = Person::factory()->create();
-        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+        $application->users()->attach($this->actor, ['person_id' => $person->id, 'fact_find_enabled' => true]);
 
         getJson(
             uri: route('api.v2.applications.customer.business-application', ['application' => $application->guid]),
@@ -59,7 +59,37 @@ describe(GetCustomerBusinessApplicationController::class, function () {
                     ->roleTree->financialScorecardId->toBeString()
                     ->roleTree->structures->toBeArray()
                     ->bankStatementRequests->toBeArray()
-                    ->factFindLocked->toBe($application->fact_find_locked)
+                    ->factFindLocked->toBeFalse()
+                    ->createdAt->toBeString();
+            });
+    });
+
+    it('returns correct data structure for linked user with fact find not enabled', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $person = Person::factory()->create();
+        $application->users()->attach($this->actor, ['person_id' => $person->id, 'fact_find_enabled' => false]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.business-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) use ($application) {
+                expect($response->json())
+                    ->id->toBe($application->id)
+                    ->guid->toBe($application->guid)
+                    ->status->toBe($application->status?->value)
+                    ->roleTree->toBeArray()
+                    ->roleTree->hasConsolidatedGroup->toBeBool()
+                    ->roleTree->consolidatedGroupName->toBeString()
+                    ->roleTree->financialScorecardId->toBeString()
+                    ->roleTree->structures->toBeArray()
+                    ->bankStatementRequests->toBeArray()
+                    ->factFindLocked->toBeTrue()
                     ->createdAt->toBeString();
             });
     });

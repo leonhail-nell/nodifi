@@ -8,7 +8,7 @@ use App\ApplicationForms\RoleTree\Data\Responses\RoleTreeData;
 use App\BankStatements\Data\Responses\ClientExistingRequestRowData;
 use App\Data\Data;
 use App\Models\Application\Application;
-use App\Models\Application\Person;
+use App\Models\Application\ApplicationUser;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -27,19 +27,23 @@ final class BusinessApplicationData extends Data
         public ?DateTimeImmutable $createdAt,
     ) {}
 
-    public static function fromApplicationAndPerson(Application $application, Person $person): self
+    public static function fromApplicationAndUserPivot(Application $application, ApplicationUser $applicationUser): self
     {
+        /** @var \App\Models\Application\Person|null $person */
+        $person = $applicationUser->person;
+
         return new self(
             id: $application->id,
             guid: $application->guid,
             status: $application->status ?: ApplicationStatus::draft(),
             roleTree: RoleTreeData::fromApplication($application),
-            bankStatementRequests: $person->bankStatementRequests
+            bankStatementRequests: $person?->bankStatementRequests
                 ->reject(fn ($request) => $request->is_expired || $request->is_revoked)
                 ->map(ClientExistingRequestRowData::fromBankStatementRequest(...))
                 ->values()
-                ->all(),
-            factFindLocked: $application->fact_find_locked,
+                ->all()
+                ?: [],
+            factFindLocked: $application->fact_find_locked || ! $applicationUser->fact_find_enabled,
             createdAt: $application->created_at,
         );
     }

@@ -2,10 +2,11 @@ import { AssetsAndLiabilitiesEmpty } from '@/components/AssetsAndLiabilities/Ass
 import { AssetsAndLiabilitiesIndex } from '@/components/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.component';
 import { paths } from '@/routes/paths';
 import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useAssetsAndLiabilities } from '@nodifi/ui';
-import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const AssetsAndLiabilitiesDetails = () => {
+  const navigate = useNavigate();
   const { application } = useParams();
   const { data: assetsLiabilities } = useAssetsAndLiabilities(application);
 
@@ -15,6 +16,27 @@ const AssetsAndLiabilitiesDetails = () => {
       (assetsLiabilities?.primary?.hasNoAssetsOrLiabilities && !assetsLiabilities?.household),
     [assetsLiabilities]
   );
+
+  const handleClickRow = useCallback(
+    (id: string, kindId: string) => {
+      if (!application) {
+        console.error('Missing application id');
+        return;
+      }
+
+      navigate(paths.applications.application.individual.assetsAndLiabilities.edit.href(application, id, kindId));
+    },
+    [application, navigate]
+  );
+
+  const handleAddClick = useCallback(() => {
+    if (!application) {
+      console.error('Missing application id');
+      return;
+    }
+
+    navigate(paths.applications.application.individual.assetsAndLiabilities.create.href(application));
+  }, [application, navigate]);
 
   if (!application) {
     return null;
@@ -30,9 +52,13 @@ const AssetsAndLiabilitiesDetails = () => {
 
       <PageContent>
         {hasNoAssetsAndLiabilities ? (
-          <AssetsAndLiabilitiesEmpty applicationId={application} />
+          <AssetsAndLiabilitiesEmpty onAddAssetOrLiabilityClick={handleAddClick} />
         ) : (
-          <AssetsAndLiabilitiesIndex applicationId={application} assetsAndLiabilities={assetsLiabilities} />
+          <AssetsAndLiabilitiesIndex
+            assetsAndLiabilities={assetsLiabilities?.household ?? assetsLiabilities?.primary}
+            onClickRow={handleClickRow}
+            onAddClick={handleAddClick}
+          />
         )}
       </PageContent>
     </PageContainer>

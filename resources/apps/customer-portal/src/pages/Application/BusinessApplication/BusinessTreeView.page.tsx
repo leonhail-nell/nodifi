@@ -1,3 +1,4 @@
+import { useCustomerBusinessApplication } from '@/hooks/useCustomerBusinessApplication';
 import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
@@ -9,7 +10,6 @@ import {
   PageHeader,
   PageTitle,
   RoleTreeFlow,
-  useRoleTree,
   useRoleTreeViewModeContext,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
@@ -17,15 +17,15 @@ import { Link, useParams } from 'react-router-dom';
 
 export const BusinessTreeView = () => {
   const { application, structure } = useParams();
-  const { data, isLoading } = useRoleTree(application, { useErrorBoundary: true });
+  const { data: applicationData, isLoading } = useCustomerBusinessApplication(application);
   const { setViewMode } = useRoleTreeViewModeContext();
 
   const currentStructure = useMemo(
-    () => data?.structures?.find((s) => s.id === structure),
-    [data?.structures, structure]
+    () => applicationData?.roleTree.structures?.find((s) => s.id === structure),
+    [applicationData?.roleTree.structures, structure]
   );
 
-  if (!application || !structure) {
+  if (!application || !structure || !applicationData?.roleTree.structures) {
     console.error('Missing required parameters to view role tree');
     return null;
   }
@@ -40,7 +40,7 @@ export const BusinessTreeView = () => {
       <PageContent isLoading={isLoading} height={'100vh'}>
         <Stack direction={'row'} justifyContent={'space-between'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <Tabs variant={'scrollable'} scrollButtons={'auto'} value={structure}>
-            {data?.structures?.map((rootStructure, index) => (
+            {applicationData.roleTree.structures.map((rootStructure, index) => (
               <Tab
                 id={`${rootStructure.entity.name}-${index}`}
                 key={index}
@@ -65,22 +65,21 @@ export const BusinessTreeView = () => {
           </Tabs>
 
           <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-            <Link
-              to={paths.applications.application.business.entities.structure.href(application, structure)}
-              state={
-                {
-                  partKind: { name: 'Special Purpose Vehicle', id: NodifiEnumKindsPart.SpecialPurposeVehicle },
-                } satisfies { partKind: App.Data.KindData }
-              }
+            <Button
+              variant={'text'}
+              startIcon={<Add />}
+              component={Link}
+              to={paths.applications.application.business.entities.create.href(application)}
+              disabled={applicationData?.factFindLocked}
             >
-              <Button variant={'text'} startIcon={<Add />}>
-                Entity
-              </Button>
-            </Link>
+              Entity
+            </Button>
           </Stack>
         </Stack>
 
-        {currentStructure && <RoleTreeFlow data={currentStructure} />}
+        {currentStructure && (
+          <RoleTreeFlow data={currentStructure} isCustomerAccessDisabled={applicationData?.factFindLocked} />
+        )}
       </PageContent>
     </PageContainer>
   );

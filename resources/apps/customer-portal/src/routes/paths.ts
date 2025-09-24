@@ -115,16 +115,122 @@ export const paths = {
         href: (applicationId: string) => `/applications/${applicationId}/business` as const,
         entities: {
           path: 'entities',
+          create: {
+            path: 'create',
+            href: (application: string) => `/applications/${application}/business/entities/create`,
+            business: {
+              path: 'business',
+              href: (application: string) => `/applications/${application}/business/entities/create/business`,
+            },
+            individual: {
+              path: 'individual',
+              href: (application: string) => `/applications/${application}/business/entities/create/individual`,
+            },
+          },
           structure: {
             path: ':structure',
             href: (application: string, structure: string) =>
               `/applications/${application}/business/entities/${structure}` as const,
             node: {
               path: ':node',
+              personCreate: {
+                path: 'person/create',
+                href: (application: string, structure: string, node: string) =>
+                  `/applications/${application}/business/entities/${structure}/${node}/person/create`,
+              },
+              businessCreate: {
+                path: 'business/create',
+                href: (application: string, structure: string, node: string) =>
+                  `/applications/${application}/business/entities/${structure}/${node}/business/create`,
+              },
               details: {
                 path: 'details',
                 href: (application: string, structure: string, node: string) =>
                   `/applications/${application}/business/entities/${structure}/${node}/details` as const,
+                person: {
+                  path: 'person',
+                  href: (application: string, structure: string, node: string) =>
+                    `/applications/${application}/business/entities/${structure}/${node}/details/person`,
+                },
+                business: {
+                  path: 'business',
+                  href: (application: string, structure: string, node: string) =>
+                    `/applications/${application}/business/entities/${structure}/${node}/details/business`,
+                },
+              },
+              income: {
+                path: 'income',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/applications/${application}/business/entities/${structure}/${node}/income`,
+                business: {
+                  path: 'business',
+                  href: (application?: string, structure?: string, node?: string) =>
+                    `/applications/${application}/business/entities/${structure}/${node}/income/business`,
+                },
+                person: {
+                  path: ':person',
+                  href: (application?: string, structure?: string, node?: string, person?: string) =>
+                    `/applications/${application}/business/entities/${structure}/${node}/income/${person}`,
+                  create: {
+                    path: 'create',
+                    href: (application: string, structure: string, node: string, person: string) =>
+                      `/applications/${application}/business/entities/${structure}/${node}/income/${person}/create`,
+                  },
+                  edit: {
+                    path: ':income',
+                    href: (application: string, structure: string, node: string, person: string, income: string) =>
+                      `/applications/${application}/business/entities/${structure}/${node}/income/${person}/${income}`,
+                  },
+                },
+              },
+              assetsAndLiabilities: {
+                path: 'assets-and-liabilities',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/applications/${application}/business/entities/${structure}/${node}/assets-and-liabilities`,
+                entity: {
+                  path: ':entity',
+                  href: (application: string, structure: string, node: string, entity: string) =>
+                    `/applications/${application}/business/entities/${structure}/${node}/assets-and-liabilities/${entity}`,
+                  create: {
+                    path: 'create',
+                    href: (application: string, structure: string, node: string, entity: string) =>
+                      `/applications/${application}/business/entities/${structure}/${node}/assets-and-liabilities/${entity}/create`,
+                  },
+                  asset: {
+                    path: ':asset',
+                    href: (application: string, structure: string, node: string, entity: string, asset: string) =>
+                      `/applications/${application}/business/entities/${structure}/${node}/assets-and-liabilities/${entity}/${asset}`,
+                    kind: {
+                      path: ':kind',
+                      href: (
+                        application: string,
+                        structure: string,
+                        node: string,
+                        entity: string,
+                        asset: string,
+                        kind: string
+                      ) =>
+                        `/applications/${application}/business/entities/${structure}/${node}/assets-and-liabilities/${entity}/${asset}/${kind}`,
+                      edit: {
+                        path: 'edit',
+                        href: (
+                          application: string,
+                          structure: string,
+                          node: string,
+                          entity: string,
+                          asset: string,
+                          kind: string
+                        ) =>
+                          `/applications/${application}/business/entities/${structure}/${node}/assets-and-liabilities/${entity}/${asset}/${kind}/edit`,
+                      },
+                    },
+                  },
+                },
+              },
+              expenses: {
+                path: 'expenses',
+                href: (application?: string, structure?: string, node?: string) =>
+                  `/applications/${application}/business/entities/${structure}/${node}/expenses`,
               },
             },
           },

@@ -67,19 +67,31 @@ const NodeIndex = () => {
               <ApplicationHomeNavButton
                 icon={<PortraitOutlined />}
                 label={'Details'}
-                to={paths.applications.application.business.entities.structure.href(application, structure)}
+                to={paths.applications.application.business.entities.structure.node.details.business.href(
+                  application,
+                  structure,
+                  node
+                )}
               />
 
               <ApplicationHomeNavButton
                 icon={<AttachMoney />}
                 label={'Income'}
-                to={paths.applications.application.business.entities.structure.href(application, structure)}
+                to={paths.applications.application.business.entities.structure.node.income.business.href(
+                  application,
+                  structure,
+                  node
+                )}
               />
 
               <ApplicationHomeNavButton
                 icon={<HouseOutlined />}
                 label={'Assets & Liabilities'}
-                to={paths.applications.application.business.entities.structure.href(application, structure)}
+                to={paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+                  application,
+                  structure,
+                  node
+                )}
               />
             </Stack>
           )}

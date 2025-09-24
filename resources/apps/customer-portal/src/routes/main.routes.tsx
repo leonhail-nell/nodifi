@@ -212,12 +212,127 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                                   },
                                   {
                                     path: paths.applications.application.business.entities.structure.node.details.path,
+                                    children: [
+                                      {
+                                        index: true,
+                                        lazy: async () =>
+                                          await import('@/pages/Application/BusinessApplication/NodeIndex.page').then(
+                                            convertModule()
+                                          ),
+                                      },
+                                      {
+                                        path: paths.applications.application.business.entities.structure.node.details
+                                          .business.path,
+                                        lazy: async () =>
+                                          await import(
+                                            '@/pages/Application/BusinessApplication/NodeBusinessDetails.page'
+                                          ).then(convertModule()),
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.node.income.path,
+                                    children: [
+                                      {
+                                        path: paths.applications.application.business.entities.structure.node.income
+                                          .business.path,
+                                        lazy: async () =>
+                                          await import(
+                                            '@/pages/Application/BusinessApplication/NodeBusinessIncome.page'
+                                          ).then(convertModule()),
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.node
+                                      .assetsAndLiabilities.path,
+                                    children: [
+                                      {
+                                        index: true,
+                                        lazy: async () =>
+                                          await import(
+                                            '@/pages/Application/BusinessApplication/NodeAssetsAndLiabilities.page'
+                                          ).then(convertModule()),
+                                      },
+                                      {
+                                        path: paths.applications.application.business.entities.structure.node
+                                          .assetsAndLiabilities.entity.path,
+                                        children: [
+                                          {
+                                            path: paths.applications.application.business.entities.structure.node
+                                              .assetsAndLiabilities.entity.create.path,
+                                            lazy: async () =>
+                                              await import('@/pages/Application/CreateAssetsAndLiabilities.page').then(
+                                                convertModule()
+                                              ),
+                                          },
+                                          {
+                                            path: paths.applications.application.business.entities.structure.node
+                                              .assetsAndLiabilities.entity.asset.path,
+                                            children: [
+                                              {
+                                                path: paths.applications.application.business.entities.structure.node
+                                                  .assetsAndLiabilities.entity.asset.kind.path,
+                                                children: [
+                                                  {
+                                                    path: paths.applications.application.business.entities.structure
+                                                      .node.assetsAndLiabilities.entity.asset.kind.edit.path,
+                                                    lazy: async () =>
+                                                      await import(
+                                                        '@/pages/Application/EditAssetsAndLiabilities.page'
+                                                      ).then(convertModule()),
+                                                  },
+                                                ],
+                                              },
+                                            ],
+                                          },
+                                        ],
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.node.businessCreate
+                                      .path,
                                     lazy: async () =>
-                                      await import('@/pages/Application/BusinessApplication/NodeIndex.page').then(
+                                      await import('@/pages/Application/BusinessApplication/AddBusinessNode.page').then(
+                                        convertModule()
+                                      ),
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.node.personCreate
+                                      .path,
+                                    lazy: async () =>
+                                      await import('@/pages/Application/BusinessApplication/AddPersonNode.page').then(
                                         convertModule()
                                       ),
                                   },
                                 ],
+                              },
+                            ],
+                          },
+                          {
+                            path: paths.applications.application.business.entities.create.path,
+                            children: [
+                              {
+                                index: true,
+                                lazy: async () =>
+                                  await import('@/pages/Application/BusinessApplication/SelectSpvEntityType.page').then(
+                                    convertModule()
+                                  ),
+                              },
+                              {
+                                path: paths.applications.application.business.entities.create.business.path,
+                                lazy: async () =>
+                                  await import('@/pages/Application/BusinessApplication/AddBusinessSpv.page').then(
+                                    convertModule()
+                                  ),
+                              },
+                              {
+                                path: paths.applications.application.business.entities.create.individual.path,
+                                lazy: async () =>
+                                  await import('@/pages/Application/BusinessApplication/AddIndividualSpv.page').then(
+                                    convertModule()
+                                  ),
                               },
                             ],
                           },

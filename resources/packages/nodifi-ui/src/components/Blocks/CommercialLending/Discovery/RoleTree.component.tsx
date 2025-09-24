@@ -3,10 +3,11 @@ import ReactFlow, { Controls, NodeTypes, useEdgesState, useNodesState, useReactF
 import 'reactflow/dist/style.css';
 import { useWindowSize } from '../../../../hooks';
 import { getNodesAndEdgesFromStructure } from '../../../../utils';
+import { CustomerReadOnlyNode } from './CustomerReadOnlyNode.component';
 import { ReadOnlyNode } from './ReadOnlyNode.component';
 import { RoleTreeNode } from './RoleTreeNode.component';
 
-type RoleTreeNodeType = 'roleTreeNode' | 'readOnlyNode';
+export type RoleTreeNodeType = 'roleTreeNode' | 'readOnlyNode' | 'customerReadOnlyNode';
 
 interface RoleTreeProps {
   data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
@@ -17,9 +18,10 @@ interface RoleTreeProps {
 const nodeTypes: NodeTypes = {
   roleTreeNode: RoleTreeNode,
   readOnlyNode: ReadOnlyNode,
+  customerReadOnlyNode: CustomerReadOnlyNode,
 };
 
-export const RoleTree = ({ data, type = 'roleTreeNode', showBrokerAcknowledgement = false }: RoleTreeProps) => {
+export const RoleTree = ({ data, type = 'readOnlyNode', showBrokerAcknowledgement = false }: RoleTreeProps) => {
   const { fitView } = useReactFlow();
   const windowSize = useWindowSize();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);

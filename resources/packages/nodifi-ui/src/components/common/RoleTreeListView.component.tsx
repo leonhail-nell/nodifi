@@ -11,6 +11,8 @@ import { RoleTreeListNode } from './RoleTreeListNode.component';
 export interface RoleTreeListViewProps {
   roleTree?: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData;
   currentStructureId: string;
+  createSpvRoute: string;
+  isReadOnly?: boolean;
   handleChangePrimaryEntity?: () => void;
   handleNodeClick?: (structureId?: string, childId?: string) => void;
   handleNodeDelete?: (childId?: string) => void;
@@ -19,6 +21,8 @@ export interface RoleTreeListViewProps {
 export const RoleTreeListView = ({
   roleTree,
   currentStructureId,
+  createSpvRoute,
+  isReadOnly = false,
   handleNodeClick,
   handleNodeDelete,
 }: RoleTreeListViewProps) => {
@@ -51,10 +55,11 @@ export const RoleTreeListView = ({
           handleNodeClick={() => handleNodeClick?.(node.id)}
           handleOnDeleteNode={() => handleNodeDelete?.(node.id)}
           renderChildren={(children) => renderTreeNodes(children, depth + 1)}
+          isReadOnly={isReadOnly}
         />
       ));
     },
-    [handleNodeClick, handleNodeDelete]
+    [handleNodeClick, handleNodeDelete, isReadOnly]
   );
 
   if (!roleTree) {
@@ -101,11 +106,9 @@ export const RoleTreeListView = ({
             </Tabs>
 
             <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-              <Link to={`./`}>
-                <Button variant={'text'} startIcon={<Add />}>
-                  Entity
-                </Button>
-              </Link>
+              <Button variant={'text'} startIcon={<Add />} disabled={isReadOnly} component={Link} to={createSpvRoute}>
+                Entity
+              </Button>
             </Stack>
           </Stack>
 

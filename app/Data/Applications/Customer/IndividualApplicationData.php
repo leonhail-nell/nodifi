@@ -8,7 +8,7 @@ use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\BankStatements\Data\Responses\ClientExistingRequestRowData;
 use App\Data\Data;
 use App\Models\Application\Application;
-use App\Models\Application\Person;
+use App\Models\Application\ApplicationUser;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -28,10 +28,13 @@ final class IndividualApplicationData extends Data
         public ?DateTimeImmutable $createdAt,
     ) {}
 
-    public static function fromApplicationAndPerson(Application $application, Person $person): self
+    public static function fromApplicationAndUserPivot(Application $application, ApplicationUser $applicationUser): self
     {
         /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Part> $applicants */
         $applicants = $application->applicants;
+
+        /** @var \App\Models\Application\Person|null $person */
+        $person = $applicationUser->person;
 
         return new self(
             id: $application->id,
@@ -40,12 +43,13 @@ final class IndividualApplicationData extends Data
             applicants: $applicants
                 ->map(NodeData::fromPart(...))
                 ->toArray(),
-            bankStatementRequests: $person->bankStatementRequests
+            bankStatementRequests: $person?->bankStatementRequests
                 ->reject(fn ($request) => $request->is_expired || $request->is_revoked)
                 ->map(ClientExistingRequestRowData::fromBankStatementRequest(...))
                 ->values()
-                ->toArray(),
-            factFindLocked: $application->fact_find_locked,
+                ->toArray()
+                ?: [],
+            factFindLocked: $application->fact_find_locked || ! $applicationUser->fact_find_enabled,
             createdAt: $application->created_at,
         );
     }

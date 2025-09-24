@@ -1,0 +1,116 @@
+import { paths } from '@/routes/paths';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  AddBusiness,
+  AddSPVFormDefaults,
+  commercialEntityFormSchema,
+  CommercialEntitySchemaType,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useAddSpv,
+  useExistingBusinesses,
+  useNotifications,
+} from '@nodifi/ui';
+import { addExistingSpv, addSpv } from '@nodifi/utils';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+
+const AddBusinessSpv = () => {
+  const { application } = useParams();
+  const { addNotification } = useNotifications();
+  const { mutate: addSpvMutation, isPending } = useAddSpv();
+  const navigate = useNavigate();
+  const existingBusinesses = useExistingBusinesses(application);
+
+  const methods = useForm<CommercialEntitySchemaType>({
+    defaultValues: AddSPVFormDefaults,
+    resolver: zodResolver(commercialEntityFormSchema),
+    mode: 'onBlur',
+  });
+  const { handleSubmit } = methods;
+
+  const handleAdd = useCallback(() => {
+    if (!application) {
+      console.error('Application ID is missing in the URL parameters.');
+      return;
+    }
+
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          return addExistingSpv({
+            addSpvMutation,
+            data,
+            application,
+            onSuccess: (data) =>
+              navigate(paths.applications.application.business.entities.structure.href(application, data.id)),
+            onError: () =>
+              addNotification({
+                description: 'Something went wrong. Please try again',
+                severity: 'error',
+              }),
+          });
+        }
+
+        return addSpv({
+          addSpvMutation,
+          data,
+          application,
+          onSuccess: (data) =>
+            navigate(paths.applications.application.business.entities.structure.href(application, data.id)),
+          onError: () =>
+            addNotification({
+              description: 'Something went wrong. Please try again',
+              severity: 'error',
+            }),
+        });
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [handleSubmit, application, addNotification, navigate, addSpvMutation]);
+
+  if (!application) {
+    console.error('Application ID is missing in the URL parameters.');
+    return;
+  }
+
+  return (
+    <PageContainer size={'lg'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack
+          label={'Add Entity'}
+          to={paths.applications.application.business.entities.create.href(application)}
+        />
+
+        <PageTitle title={'Add Entity'} />
+      </PageHeader>
+
+      <PageContent>
+        <FormProvider {...methods}>
+          <AddBusiness existingBusinessOptions={existingBusinesses.data} isSpv />
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Add',
+          onClick: handleAdd,
+          buttonProps: {
+            loading: isPending,
+          },
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate(paths.applications.application.business.entities.create.href(application)),
+        }}
+      />
+    </PageContainer>
+  );
+};
+
+export default AddBusinessSpv;

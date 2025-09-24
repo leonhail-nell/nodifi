@@ -15,15 +15,13 @@ final readonly class GetCustomerBusinessApplicationController
         Request $request,
         Application $application,
     ) {
-        /** @var \App\Models\Application\Person|null $clientPerson */
-        $clientPerson = ApplicationUser::with('person')
+        $applicationUser = ApplicationUser::with('person')
             ->where('application_id', $application->id)
             ->where('user_id', $request->authenticatedUser()->id)
-            ->first()
-            ?->person;
+            ->first();
 
-        abort_if(is_null($clientPerson), 403);
+        abort_if(is_null($applicationUser?->person), 403);
 
-        return BusinessApplicationData::fromApplicationAndPerson($application, $clientPerson);
+        return BusinessApplicationData::fromApplicationAndUserPivot($application, $applicationUser);
     }
 }

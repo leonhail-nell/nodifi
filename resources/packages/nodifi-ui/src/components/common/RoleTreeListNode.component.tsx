@@ -19,6 +19,7 @@ export interface RoleTreeListNodeProps {
   depth: number;
   isPrimaryStructure: boolean;
   hasSiblings: boolean;
+  isReadOnly: boolean;
   renderChildren: (children: App.ApplicationForms.RoleTree.Data.Responses.NodeData[]) => ReactNode;
   handleNodeClick: () => void;
   handleOnDeleteNode: () => void;
@@ -70,6 +71,7 @@ export const RoleTreeListNode = ({
   depth,
   hasSiblings,
   isPrimaryStructure,
+  isReadOnly,
   renderChildren,
   handleNodeClick,
   handleOnDeleteNode,
@@ -190,7 +192,7 @@ export const RoleTreeListNode = ({
             spacing={1.5}
           >
             <Box
-              onClick={handleNodeClick}
+              onClick={isReadOnly ? undefined : handleNodeClick}
               sx={{
                 border: '1px solid',
                 borderColor: 'divider',
@@ -236,12 +238,13 @@ export const RoleTreeListNode = ({
                   </Stack>
                 </Box>
 
-                <ChevronRight />
+                <ChevronRight sx={{ visibility: isReadOnly ? 'hidden' : 'visible' }} />
               </Stack>
             </Box>
 
             <Stack spacing={1} direction={'row'} alignSelf={{ xs: 'flex-end', md: 'center' }} sx={{ zIndex: 3 }}>
               <IconButton
+                disabled={isReadOnly}
                 onClick={handleClick}
                 sx={{
                   backgroundColor: 'success.lighter',
@@ -264,6 +267,7 @@ export const RoleTreeListNode = ({
 
               {isRootNode ? (
                 <IconButton
+                  disabled={isReadOnly}
                   onClick={onRootNodeChange}
                   sx={{
                     backgroundColor: 'info.lighter',
@@ -279,6 +283,7 @@ export const RoleTreeListNode = ({
                 </IconButton>
               ) : (
                 <IconButton
+                  disabled={isReadOnly}
                   onClick={() => setOpenDeleteDialog(true)}
                   sx={{
                     backgroundColor: 'error.lighter',

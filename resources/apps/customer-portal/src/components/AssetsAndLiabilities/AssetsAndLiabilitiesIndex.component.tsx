@@ -1,21 +1,26 @@
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { KeyValue, LayoutGrid } from '@nodifi/ui';
-import { Link, useNavigate } from 'react-router-dom';
+import { useCallback } from 'react';
 import { AssetsAndLiabilitiesTable } from './AssetsAndLiabilitiesTable.component';
 
 type AssetsAndLiabilitiesIndexProps = {
-  applicationId: string;
-  assetsAndLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexData;
+  assetsAndLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData;
+  onClickRow: (id: string, kindId: string) => void;
+  onAddClick: () => void;
 };
 
-export const AssetsAndLiabilitiesIndex = ({ applicationId, assetsAndLiabilities }: AssetsAndLiabilitiesIndexProps) => {
-  const navigate = useNavigate();
-
-  const handleOnClickRow = (id: string, kindId: string) => {
-    navigate(paths.applications.application.individual.assetsAndLiabilities.edit.href(applicationId, id, kindId));
-  };
+export const AssetsAndLiabilitiesIndex = ({
+  assetsAndLiabilities,
+  onClickRow,
+  onAddClick,
+}: AssetsAndLiabilitiesIndexProps) => {
+  const handleOnClickRow = useCallback(
+    (id: string, kindId: string) => {
+      onClickRow(id, kindId);
+    },
+    [onClickRow]
+  );
 
   return (
     <Stack spacing={2}>
@@ -26,46 +31,23 @@ export const AssetsAndLiabilitiesIndex = ({ applicationId, assetsAndLiabilities 
 
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
         <Stack direction={'row'} spacing={3} alignItems={'center'}>
-          <KeyValue
-            keyText={'Assets'}
-            valueText={
-              assetsAndLiabilities?.household?.totals.assetValue?.currency ??
-              assetsAndLiabilities?.primary?.totals.assetValue?.currency
-            }
-          />
-          <KeyValue
-            keyText={'Borrowed'}
-            valueText={
-              assetsAndLiabilities?.household?.totals.borrowed?.currency ??
-              assetsAndLiabilities?.primary?.totals.borrowed?.currency
-            }
-          />
+          <KeyValue keyText={'Assets'} valueText={assetsAndLiabilities?.totals.assetValue?.currency} />
+          <KeyValue keyText={'Borrowed'} valueText={assetsAndLiabilities?.totals.borrowed?.currency} />
           <KeyValue
             keyText={'Expense /mth'}
             keyProps={{ noWrap: true }}
-            valueText={
-              assetsAndLiabilities?.household?.totals.monthlyExpense?.currency ??
-              assetsAndLiabilities?.primary?.totals.monthlyExpense?.currency
-            }
+            valueText={assetsAndLiabilities?.totals.monthlyExpense?.currency}
           />
         </Stack>
 
         <Stack alignItems={{ xs: 'flex-start', sm: 'flex-end' }} justifyContent={'center'}>
-          <Button
-            to={paths.applications.application.individual.assetsAndLiabilities.create.href(applicationId)}
-            startIcon={<Add />}
-            variant={'contained'}
-            component={Link}
-          >
+          <Button onClick={onAddClick} startIcon={<Add />} variant={'contained'}>
             Add
           </Button>
         </Stack>
       </LayoutGrid>
 
-      <AssetsAndLiabilitiesTable
-        assetsLiabilities={assetsAndLiabilities?.household ?? assetsAndLiabilities?.primary}
-        onClickRow={handleOnClickRow}
-      />
+      <AssetsAndLiabilitiesTable assetsLiabilities={assetsAndLiabilities} onClickRow={handleOnClickRow} />
     </Stack>
   );
 };

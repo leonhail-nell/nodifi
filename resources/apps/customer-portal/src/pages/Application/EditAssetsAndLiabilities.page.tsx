@@ -10,19 +10,44 @@ import {
   PageTitle,
   subtitleMap,
   useApplicants,
+  useApplicationType,
 } from '@nodifi/ui';
 import { useIsFetching } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 const EditAssetsAndLiabilities = () => {
-  const { application, asset: assetOrLiability, kind } = useParams();
+  const { application, structure, node: nodeId, entity, asset: assetOrLiability, kind } = useParams();
+  const { isBusiness } = useApplicationType();
   const { data: applicants, isFetching: isApplicantsFetching } = useApplicants(application);
+
+  const selectableApplicants = useMemo(() => {
+    if (isBusiness && entity) {
+      return [];
+    }
+
+    return applicants || [];
+  }, [applicants, entity, isBusiness]);
 
   const isAsset = useMemo(
     () => Object.values(NodifiEnumKindsAsset).includes(kind as TypeOfNodifiEnumKindsAsset),
     [kind]
   );
+
+  const backRoutePath = useMemo(() => {
+    if (!application) {
+      console.error('No application ID found');
+      return '';
+    }
+
+    return isBusiness
+      ? paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          nodeId
+        )
+      : paths.applications.application.individual.assetsAndLiabilities.household.href(application);
+  }, [application, isBusiness, nodeId, structure]);
 
   const isAssetWithLiabilityFetching = Boolean(
     useIsFetching({
@@ -37,10 +62,7 @@ const EditAssetsAndLiabilities = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.individual.assetsAndLiabilities.household.href(application)}
-          label={'Assets & Liabilities'}
-        />
+        <NavigationBack to={backRoutePath} label={'Assets & Liabilities'} />
 
         <PageTitle title={isAsset ? 'Edit Asset' : 'Edit Liability'} subtitle={subtitleMap(kind)} />
       </PageHeader>
@@ -51,9 +73,9 @@ const EditAssetsAndLiabilities = () => {
         ) : (
           <EditAssetsAndLiabilitiesComponentMapperForm
             kind={kind}
-            applicants={applicants || []}
+            applicants={selectableApplicants}
             backButtonProps={{
-              to: paths.applications.application.individual.assetsAndLiabilities.household.href(application),
+              to: backRoutePath,
             }}
           />
         )}

@@ -21,9 +21,10 @@ import { getNodeTitle } from '../../../utils';
 type RoleTreeFlowProps = {
   allowDeleteNode?: boolean;
   data: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+  isCustomerAccessDisabled?: boolean;
 };
 
-export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps) => {
+export const RoleTreeFlow = ({ allowDeleteNode = true, data, isCustomerAccessDisabled = false }: RoleTreeFlowProps) => {
   const { application } = useParams();
   const notifications = useNotifications();
   const deleteNode = useDeleteNode();
@@ -31,6 +32,11 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
   const [open] = useModal(Modal.ExistingEntitiesDrawer);
   const [openGuarantorUpdateDialog, closeGuarantorUpdateDialog, isGuarantorDialogOpen] = useModal(
     Modal.GuarantorUpdateDialog
+  );
+
+  const activeNodeType = useMemo(
+    () => (isCustomerAccessDisabled ? 'customerReadOnlyNode' : 'roleTreeNode'),
+    [isCustomerAccessDisabled]
   );
 
   const [openEditSpvDialog, setOpenEditSpvDialog] = useState(false);
@@ -42,8 +48,8 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
   const isGuarantor = data?.kind.id === NodifiEnumKindsPart.Guarantor;
 
   const isEditablePurpose = useMemo(() => {
-    return isSpv || isGuarantor;
-  }, [isSpv, isGuarantor]);
+    return (isSpv || isGuarantor) && !isCustomerAccessDisabled;
+  }, [isSpv, isGuarantor, isCustomerAccessDisabled]);
 
   const handleDelete = useCallback(() => {
     deleteNode.mutate(
@@ -59,12 +65,15 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
   }, [deleteNode, notifications, application, data, setOpenDeleteDialog, navigate]);
 
   const handleEditPurpose = useCallback(() => {
+    if (!isEditablePurpose) return;
+
     if (isSpv) {
       setOpenEditSpvDialog(true);
-    } else if (isGuarantor) {
-      openGuarantorUpdateDialog();
+      return;
     }
-  }, [isSpv, isGuarantor, openGuarantorUpdateDialog]);
+
+    openGuarantorUpdateDialog();
+  }, [isEditablePurpose, isSpv, openGuarantorUpdateDialog]);
 
   // Note: ReactFlowProvider needs to be a parent of RoleTree as per: https://reactflow.dev/learn/troubleshooting#001
   return (
@@ -99,13 +108,18 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
           {title}
         </Typography>
         {isEditablePurpose && (
-          <IconButton data-testid={'editSPVPurposeIcon'} color={'info'} onClick={handleEditPurpose}>
+          <IconButton
+            data-testid={'editSPVPurposeIcon'}
+            color={'info'}
+            onClick={handleEditPurpose}
+            disabled={isCustomerAccessDisabled}
+          >
             <EditOutlined fontSize={'small'} />
           </IconButton>
         )}
         {data?.kind.id === NodifiEnumKindsPart.Applicant && (
           <Tooltip title={'Change Primary Entity'} placement={'top'}>
-            <IconButton color={'primary'} onClick={() => open()}>
+            <IconButton color={'primary'} onClick={() => open()} disabled={isCustomerAccessDisabled}>
               <Shuffle fontSize={'small'} />
             </IconButton>
           </Tooltip>
@@ -122,7 +136,7 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps
           alignItems: 'center',
         }}
       >
-        <RoleTreeBlock data={data} />
+        <RoleTreeBlock data={data} type={activeNodeType} />
       </Box>
     </ReactFlowProvider>
   );

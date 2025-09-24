@@ -1,13 +1,11 @@
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
 
 type AssetsAndLiabilitiesEmptyProps = {
-  applicationId: string;
+  onAddAssetOrLiabilityClick: () => void;
 };
 
-export const AssetsAndLiabilitiesEmpty = ({ applicationId }: AssetsAndLiabilitiesEmptyProps) => {
+export const AssetsAndLiabilitiesEmpty = ({ onAddAssetOrLiabilityClick }: AssetsAndLiabilitiesEmptyProps) => {
   return (
     <Stack spacing={2} alignItems={'flex-start'} justifyContent={'center'}>
       <Typography variant={'h3'} color={'textSecondary'}>
@@ -19,12 +17,7 @@ export const AssetsAndLiabilitiesEmpty = ({ applicationId }: AssetsAndLiabilitie
         your application.
       </Typography>
 
-      <Button
-        to={paths.applications.application.individual.assetsAndLiabilities.create.href(applicationId)}
-        startIcon={<Add />}
-        variant={'contained'}
-        component={Link}
-      >
+      <Button startIcon={<Add />} variant={'contained'} onClick={onAddAssetOrLiabilityClick}>
         Add
       </Button>
     </Stack>

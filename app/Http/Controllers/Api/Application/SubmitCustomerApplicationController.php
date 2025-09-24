@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\Application;
 
 use App\Actions\Applications\SubmitCustomerApplication;
-use App\Data\Applications\Customer\IndividualApplicationData;
+use App\Data\Applications\Customer\ApplicationData;
 use App\Models\Application\Application;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -28,6 +28,6 @@ final readonly class SubmitCustomerApplicationController
 
         $updatedApplication = $submitCustomerApplication->__invoke($application, $clientPerson);
 
-        return IndividualApplicationData::fromApplicationAndPerson($updatedApplication, $clientPerson);
+        return ApplicationData::fromApplication($updatedApplication);
     }
 }
