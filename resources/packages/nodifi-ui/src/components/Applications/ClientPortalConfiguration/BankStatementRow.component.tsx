@@ -1,7 +1,7 @@
 import Delete from '@mui/icons-material/Delete';
 import { Chip, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import { BankStatementRequestRowSchemaType } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
+import { BankStatementRequestRowSchemaType } from '../../../schemas';
 
 interface BankStatementRowProps {
   newRow?: BankStatementRequestRowSchemaType;

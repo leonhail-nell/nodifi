@@ -1,0 +1,25 @@
+import { clientApi } from '@nodifi/client-api';
+import { QueryKeys } from '@nodifi/ui';
+import { QueryClient } from '@tanstack/react-query';
+import { redirect } from 'react-router-dom';
+import { paths } from '../paths';
+
+interface IndividualPeopleLoaderProps {
+  queryClient: QueryClient;
+  application?: string;
+}
+
+export const individualPeopleLoader = async ({ queryClient, application }: IndividualPeopleLoaderProps) => {
+  const applicants = await queryClient.fetchQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData[]>({
+    queryKey: QueryKeys.applications.forms.people.applicants(application ?? ''),
+    queryFn: () => clientApi.get(`applications/${application}/forms/people/applicants`),
+  });
+
+  if (applicants.length > 0 && applicants.at(0)?.entity.id) {
+    return redirect(
+      paths.applications.application.individual.people.person.href(application, applicants.at(0)?.entity.id)
+    );
+  }
+
+  return redirect(paths.applications.application.individual.people.create.href(application));
+};

@@ -57,6 +57,8 @@ export { BusinessFinancials } from './Applications/BusinessFinancials.component'
 export { ChangeApplicationOwnerDialog } from './Applications/ChangeApplicationOwnerDialog.component';
 export { ChangeApplicationStatusDialog } from './Applications/ChangeApplicationStatusDialog.component';
 export { ChangeApplicationTypeDialog } from './Applications/ChangeApplicationTypeDialog.component';
+export { BankStatementRequestForm } from './Applications/ClientPortalConfiguration/BankStatementRequestForm.component';
+export { BankStatementRow } from './Applications/ClientPortalConfiguration/BankStatementRow.component';
 export { ConfigurePrintApplicationForBusinessApplicant } from './Applications/ConfigurePrintApplicationForBusinessApplicantDialog.component';
 export { ContentSection } from './Applications/ContentSection.component';
 export { CpdDocumentEditorForm } from './Applications/CpdDocumentEditorForm.component';
@@ -74,7 +76,6 @@ export { EditBidDocumentContent } from './Applications/EditBidDocumentContent.co
 export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLenderDrawer.component';
 export { EditCpdDocumentContent } from './Applications/EditCpdDocumentContent.component';
 export { EditLenderSubmissionNotesDrawer } from './Applications/EditLenderSubmissionNotesDrawer/EditLenderSubmissionNotesDrawer.component';
-export { EmbeddedLoanDetailsDrawer } from './Applications/EditLoanDetailsDrawer/EmbeddedLoanDetailsDrawer.component';
 export { GenerateBrokerAcknowledgementDialog } from './Applications/GenerateBrokerAcknowledgementDialog.component';
 export { IllionInsightsDrawer } from './Applications/IllionInsightsDrawer/IllionInsightsDrawer.component';
 export { IndividualDetails } from './Applications/IndividualDetails.component';

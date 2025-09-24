@@ -3,10 +3,11 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
-import { applicationRoutes, ErrorBoundary, PageLoader, ReferralHubAgreementCreateErrorBoundary } from '@nodifi/ui';
+import { ErrorBoundary, PageLoader, ReferralHubAgreementCreateErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { applicationsRoutes } from './applications.routes';
 import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
@@ -146,7 +147,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             path: paths.dataRequest.path,
             lazy: async () => await import('@/pages/DataRequest.page').then(convertModule()),
           },
-          ...applicationRoutes(),
+          ...applicationsRoutes({ queryClient }),
         ],
       },
     ],

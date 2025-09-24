@@ -14,18 +14,17 @@ import {
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { BankStatementsEnumsRequestType, BankStatementsEnumsStatementPeriod } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { Control, Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
+import { BankStatementPeriodOptions, defaultBankStatementRowRequest } from '../../../constants';
 import {
-  BankStatementPeriodOptions,
   BankStatementRequestRowSchemaType,
   BankStatementSubjectSchemaType,
   ClientPortalConfigurationSchemaType,
-  defaultBankStatementRowRequest,
-  LayoutGrid,
-  LayoutGridItem,
-  StyledTableRow,
-} from '@nodifi/ui';
-import { useCallback, useMemo } from 'react';
-import { Control, Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
+} from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 import { BankStatementRow } from './BankStatementRow.component';
 
 interface BankStatementRequestFormProps {

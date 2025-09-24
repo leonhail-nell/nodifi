@@ -1,0 +1,133 @@
+import { paths } from '@/routes/paths';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  AddBusiness as AddBusinessBlock,
+  AddSPVFormDefaults,
+  commercialEntityFormSchema,
+  CommercialEntitySchemaType,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useAddSpv,
+  useApplicationType,
+  useExistingBusinesses,
+  useNotifications,
+} from '@nodifi/ui';
+import { addExistingSpv, addSpv } from '@nodifi/utils';
+import { useCallback, useMemo } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+
+const AddSpv = () => {
+  const { application } = useParams();
+  const { isCommercial } = useApplicationType();
+  const { addNotification } = useNotifications();
+  const { mutate: addSpvMutation, isPending } = useAddSpv();
+  const navigate = useNavigate();
+  const existingBusinesses = useExistingBusinesses(application);
+
+  const methods = useForm<CommercialEntitySchemaType>({
+    defaultValues: AddSPVFormDefaults,
+    resolver: zodResolver(commercialEntityFormSchema),
+    mode: 'onChange',
+  });
+  const { handleSubmit } = methods;
+
+  const { to, label } = useMemo(
+    () =>
+      isCommercial
+        ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
+        : { to: paths.applications.application.business.entityStructure.create.href(application), label: 'Add Entity' },
+    [isCommercial, application]
+  );
+
+  const handleAdd = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          return addExistingSpv({
+            addSpvMutation,
+            data,
+            application,
+            onSuccess: (data) => {
+              if (isCommercial) {
+                navigate(
+                  paths.applications.application.commercial.discovery.roleTree.structure.href(application, data.id)
+                );
+              } else {
+                navigate(
+                  paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+                );
+              }
+            },
+            onError: () =>
+              addNotification({
+                description: 'Something went wrong. Please try again',
+                severity: 'error',
+              }),
+          });
+        }
+
+        return addSpv({
+          addSpvMutation,
+          data,
+          application,
+          onSuccess: (data) => {
+            if (isCommercial) {
+              navigate(
+                paths.applications.application.commercial.discovery.roleTree.structure.href(application, data.id)
+              );
+            } else {
+              navigate(
+                paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+              );
+            }
+          },
+          onError: () =>
+            addNotification({
+              description: 'Something went wrong. Please try again',
+              severity: 'error',
+            }),
+        });
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [handleSubmit, application, addNotification, navigate, addSpvMutation, isCommercial]);
+
+  return (
+    <PageContainer size={'xl'} disableGutters={false}>
+      <PageHeader paddingX={2}>
+        <Link to={to}>
+          <NavigationBack label={label} />
+        </Link>
+
+        <PageTitle title={'Add Entity'} />
+      </PageHeader>
+
+      <PageContent paddingX={2}>
+        <FormProvider {...methods}>
+          <AddBusinessBlock existingBusinessOptions={existingBusinesses.data} isSpv />
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Add',
+          onClick: handleAdd,
+          buttonProps: {
+            loading: isPending,
+          },
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate(to),
+        }}
+      />
+    </PageContainer>
+  );
+};
+
+export default AddSpv;

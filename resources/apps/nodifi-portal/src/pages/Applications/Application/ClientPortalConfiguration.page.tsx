@@ -1,4 +1,3 @@
-import { BankStatementRequestForm } from '@/components/ClientPortalConfiguration/BankStatementRequestForm.component';
 import { paths } from '@/routes/paths';
 import Delete from '@mui/icons-material/Delete';
 import Link from '@mui/icons-material/Link';
@@ -18,6 +17,7 @@ import {
   Typography,
 } from '@mui/material';
 import {
+  BankStatementRequestForm,
   CheckButton,
   CheckButtonField,
   ClientPortalConfigurationSchemaType,

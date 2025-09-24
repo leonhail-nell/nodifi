@@ -1,3 +1,5 @@
+import { applications } from './paths/applications.paths';
+
 export const paths = {
   home: {
     path: '/',
@@ -129,4 +131,5 @@ export const paths = {
     path: 'data-request',
     href: () => '/data-request',
   },
+  ...applications,
 } as const;
