@@ -84,7 +84,7 @@ const CashFlow = () => {
       </PageHeader>
 
       <PageContent>
-        <CashFlowContent control={control} />
+        <CashFlowContent control={control} calculator={calculator} />
       </PageContent>
 
       <FormulaDrawer />
