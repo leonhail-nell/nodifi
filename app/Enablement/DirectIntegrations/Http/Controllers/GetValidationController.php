@@ -30,6 +30,22 @@ class GetValidationController
             ]),
         );
 
+        // The specification will traverse much of the application model. Here
+        // we eager load as much as possible to prevent extraneous
+        // database queries.
+        $application->load([
+            'loan.childParts.child',
+            'purchases',
+            'people.kind',
+            'people.parentParts',
+            'people.incomes.address',
+            'people.occupancies.address',
+            'people.employments.address',
+            'people.assets.people',
+            'people.liabilities.people',
+            'people.liabilities.expenses',
+        ]);
+
         return ValidationData::fromSpecificationResult(
             application: $application,
             result: $specification->run($spec),

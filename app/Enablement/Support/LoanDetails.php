@@ -20,6 +20,7 @@ use App\Nodifi\Support\NormalisePaymentTerm;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
+use Illuminate\Database\RecordNotFoundException;
 use Illuminate\Support\Collection;
 
 /**
@@ -80,9 +81,9 @@ final class LoanDetails
                 ->purchases
                 ->filter->is_financed
                 ->sum('purchase_price')),
-            cashDepositOfPurchases: new Money($application->purchases()->sum('cash_deposit')),
-            tradeInOfPurchases: new Money($application->purchases()->sum('trade_in_amount')),
-            payoutOfPurchases: new Money($application->purchases()->sum('payout_amount')),
+            cashDepositOfPurchases: new Money($application->purchases->sum('cash_deposit')),
+            tradeInOfPurchases: new Money($application->purchases->sum('trade_in_amount')),
+            payoutOfPurchases: new Money($application->purchases->sum('payout_amount')),
             priceOfFinancedPolicies: new Money($application
                 ->policies
                 ->filter->is_financed
@@ -135,7 +136,7 @@ final class LoanDetails
 
     public static function fromApplication(Application $application): self
     {
-        $loan = $application->loan()->firstOrFail();
+        $loan = $application->loan ?: throw new RecordNotFoundException('Application has no loan.');
 
         return new self(
             productType: $loan->product_type
@@ -145,9 +146,9 @@ final class LoanDetails
                 ->purchases
                 ->filter->is_financed
                 ->sum('purchase_price')),
-            cashDepositOfPurchases: new Money($application->purchases()->sum('cash_deposit')),
-            tradeInOfPurchases: new Money($application->purchases()->sum('trade_in_amount')),
-            payoutOfPurchases: new Money($application->purchases()->sum('payout_amount')),
+            cashDepositOfPurchases: new Money($application->purchases->sum('cash_deposit')),
+            tradeInOfPurchases: new Money($application->purchases->sum('trade_in_amount')),
+            payoutOfPurchases: new Money($application->purchases->sum('payout_amount')),
             priceOfFinancedPolicies: new Money($application
                 ->policies
                 ->filter->is_financed
