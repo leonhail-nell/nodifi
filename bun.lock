@@ -271,6 +271,17 @@
         "@nodifi/tsconfig": "*",
       },
     },
+    "resources/packages/nodifi-insights": {
+      "name": "@nodifi/insights",
+      "version": "1.0.0",
+      "dependencies": {
+        "@nodifi/types": "*",
+      },
+      "devDependencies": {
+        "@nodifi/eslint": "*",
+        "@nodifi/tsconfig": "*",
+      },
+    },
     "resources/packages/nodifi-tsconfig": {
       "name": "@nodifi/tsconfig",
       "version": "1.0.1",
@@ -301,6 +312,7 @@
         "@nodifi/auth": "*",
         "@nodifi/client-api": "*",
         "@nodifi/i18n": "*",
+        "@nodifi/insights": "*",
         "@nodifi/types": "*",
         "@nodifi/utils": "*",
         "@originjs/vite-plugin-federation": "1.3.8",
@@ -923,6 +935,8 @@
     "@nodifi/i18n": ["@nodifi/i18n@workspace:resources/packages/nodifi-i18n"],
 
     "@nodifi/inertia": ["@nodifi/inertia@workspace:resources/apps/nodifi-inertia"],
+
+    "@nodifi/insights": ["@nodifi/insights@workspace:resources/packages/nodifi-insights"],
 
     "@nodifi/introducer-portal": ["@nodifi/introducer-portal@workspace:resources/apps/introducer-portal"],
 

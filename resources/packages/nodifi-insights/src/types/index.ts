@@ -1,0 +1,59 @@
+import { TypeOfInsightsEnumsInsightType } from '@nodifi/types';
+import { ReactNode } from 'react';
+
+export type FieldValue = string;
+
+export interface InsightDataItem {
+  value: FieldValue;
+  label: string;
+  onAccept: (value: FieldValue) => void;
+}
+
+export interface NodifiInsightsItem {
+  id: string;
+  label: string;
+  type: string;
+  isHidden: boolean;
+  onAccept?: () => void;
+  items: InsightDataItem[];
+}
+
+export interface NodifiInsightsConfigItem {
+  label: string;
+  fieldId: string;
+  onAccept: (value: FieldValue) => void;
+}
+
+export interface NodifiInsightsFieldMapping {
+  type: TypeOfInsightsEnumsInsightType;
+  label: string;
+  items: NodifiInsightsConfigItem[];
+  onAccept: () => void;
+}
+
+export interface UseReportDataIntegrationProps {
+  application?: string;
+  config: NodifiInsightsFieldMapping[];
+}
+
+export interface UseReportDataIntegrationReturn {
+  insightsItems: NodifiInsightsItem[];
+  handleAcceptData: (data: NodifiInsightsItem) => void;
+  handleRejectData: (data: NodifiInsightsItem) => void;
+}
+
+export interface NodifiInsightsProps {
+  tooltip?: string;
+  application?: string;
+  config: NodifiInsightsFieldMapping[];
+}
+
+export interface NodifiInsightsCardProps {
+  title?: string;
+  subtitle?: string;
+  insight: NodifiInsightsItem;
+  onAccept: () => void;
+  onReject: () => void;
+  renderDataPreview?: (data: InsightDataItem) => ReactNode;
+  variant?: 'default' | 'compact';
+}

@@ -250,6 +250,12 @@ APP_TENANT_ID=1  # Set to your app tenant ID
 - **CSRF Protection**: Required for all state-changing operations
 - **Rate Limiting**: Per-tenant API rate limiting implemented
 
+## TypeScript Standards
+
+- **No `any` or `unknown` Types**: Never use `any` or `unknown` types in the codebase
+- **Explicit Typing**: Create proper interfaces and types for all data structures
+- **Type Safety**: All code must compile without type assertions or suppressions
+
 ## Performance Notes
 
 - **Queue System**: Use Laravel Horizon for background job processing

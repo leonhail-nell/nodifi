@@ -1,0 +1,13 @@
+{
+  "extends": "@nodifi/tsconfig/package-library.json",
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ],
+  "compilerOptions": {
+    "declaration": true
+  }
+}

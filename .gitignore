@@ -14,11 +14,7 @@ resources/apps/*/node_modules
 resources/apps/nodifi-inertia/routes.json
 resources/apps/nodifi-inertia/src/Types/routes.d.ts
 
-resources/packages/nodifi-ui/node_modules
-resources/packages/nodifi-ui/build
-resources/packages/nodifi-ui/storybook-static
-resources/packages/nodifi-ui/src/types/routes.d.ts
-
+resources/packages/*/node_modules
 resources/packages/nodifi-types/src/generated.d.ts
 resources/packages/nodifi-types/src/enums.ts
 
