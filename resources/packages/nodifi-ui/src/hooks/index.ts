@@ -315,7 +315,9 @@ export { useSequentialDocumentCollectionFileUpload } from './DocumentCollection/
 export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
 
 // Direct Integrations
+export { useGetDirectIntegrationsValidation } from './DirectIntegrations/useGetDirectIntegrationsValidation';
 export { useGetSupportedDirectIntegrations } from './DirectIntegrations/useGetSupportedDirectIntegrations';
+export { useUpdateComplianceStatus } from './DirectIntegrations/useUpdateComplianceStatus';
 
 // Equifax
 export { useCreateApplicationApplyReport } from './Equifax/useCreateApplicationApplyReport';

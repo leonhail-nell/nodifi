@@ -24,18 +24,21 @@ export const DirectIntegrationsSideNavigation = () => {
         to: './validation',
         value: 'validation',
         icon: RuleOutlinedIcon,
+        isValid: false,
       },
       {
         label: 'Lender Specific Data',
         to: './lender-specific-data',
         value: 'lender-specific-data',
         icon: QuizOutlinedIcon,
+        isValid: false,
       },
       {
         label: 'Lender Submission',
         to: './lender-submission',
         value: 'lender-submission',
         icon: SendOutlinedIcon,
+        isValid: false,
       },
     ],
     []
@@ -47,7 +50,7 @@ export const DirectIntegrationsSideNavigation = () => {
     }
   }, [setTabValue, tabValue, tabs, location]);
 
-  if (!isSuccess) {
+  if (!isSuccess || !tabValue) {
     return null;
   }
 
@@ -68,7 +71,9 @@ export const DirectIntegrationsSideNavigation = () => {
           <Stack direction={'row'}>
             <Logo
               src={
-                LenderLogosFromSlug[applicationData.activeLender] ?? `${import.meta.env.VITE_S3_URL}/img/no-image.png`
+                applicationData.loan?.lender?.slug
+                  ? LenderLogosFromSlug[applicationData.loan.lender.slug]
+                  : `${import.meta.env.VITE_S3_URL}/img/no-image.png`
               }
               alt={'Primary Lender Logo'}
               maxHeight={42}
@@ -109,7 +114,7 @@ export const DirectIntegrationsSideNavigation = () => {
                       {tab.label}
                     </Typography>
                     <Box width={21} height={21}>
-                      {index < 2 ? (
+                      {tab.isValid ? (
                         <CheckOutlined fontSize="small" color="success" />
                       ) : (
                         <WarningAmber fontSize="small" color="warning" />

@@ -1,5 +1,5 @@
 import { SimplePaletteColorOptions, alpha } from '@mui/material';
-import { red } from '@mui/material/colors';
+import { green, lightBlue, orange, red } from '@mui/material/colors';
 import { TypeOfEnumsBrandLogoPreference } from '@nodifi/types';
 import { getColorSwatches } from '@nodifi/utils';
 
@@ -62,10 +62,16 @@ declare module '@mui/material/styles' {
   interface PaletteOptions {
     tertiary: SimplePaletteColorOptions;
     red: typeof red;
+    green: typeof green;
+    lightBlue: typeof lightBlue;
+    orange: typeof orange;
   }
   interface Palette {
     tertiary: SimplePaletteColorOptions;
     red: typeof red;
+    green: typeof green;
+    lightBlue: typeof lightBlue;
+    orange: typeof orange;
   }
 }
 
@@ -131,6 +137,9 @@ const COMMON = {
     disabled: '#9E9E9E',
   },
   red,
+  green,
+  lightBlue,
+  orange,
 };
 
 export const palette = {

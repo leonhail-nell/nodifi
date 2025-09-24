@@ -10,6 +10,7 @@ export * from './basedrawer';
 export * from './businessActivityStatement';
 export * from './commercialLending';
 export * from './common';
+export * from './directIntegrations';
 export * from './discovery';
 export * from './documentCollection';
 export * from './enablement';
