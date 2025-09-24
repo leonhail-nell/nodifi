@@ -13,7 +13,7 @@ export const DefaultLayout = () => {
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
           <FloatingNavigation
-            logos={theme.palette.branding.logos}
+            logos={theme.palette.branding?.logos}
             pattern={`${import.meta.env.VITE_S3_URL}/img/x-graphic.svg`}
             gradient={{
               to: '#041817',

@@ -33,7 +33,7 @@ export const DefaultLayout = () => {
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
-          <FloatingNavigation logos={theme.palette.branding.logos} items={navigationItems} onLogout={logout} />
+          <FloatingNavigation logos={theme.palette.branding?.logos} items={navigationItems} onLogout={logout} />
         </Stack>
 
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>

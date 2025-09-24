@@ -37,7 +37,7 @@ export const AuthLayout = () => {
           sx={{
             height: '100%',
             width: '100%',
-            background: `url(${theme.palette.branding.introducerPortalHeroImage})`,
+            background: `url(${theme.palette.branding?.introducerPortalHeroImage})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}

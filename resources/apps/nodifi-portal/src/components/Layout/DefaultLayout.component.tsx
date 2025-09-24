@@ -18,7 +18,7 @@ export const DefaultLayout = () => {
         {!isCRM && (
           <Stack sx={{ zIndex: 5 }}>
             <BlockNavigation
-              logos={theme.palette.branding.logos}
+              logos={theme.palette.branding?.logos}
               items={navigationItems(user)}
               footer={
                 <Box

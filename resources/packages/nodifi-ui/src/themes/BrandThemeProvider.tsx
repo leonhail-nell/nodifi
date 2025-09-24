@@ -1,10 +1,11 @@
 import { useAuth } from '@nodifi/auth';
 import { createThemePalette } from '@nodifi/utils';
 import { ReactNode, useMemo } from 'react';
-import { mycrmPalette, salesforcePalette, ThemeProvider } from '.';
+import { mycrmPalette, salesforcePalette } from '.';
 import { PageLoader } from '../components';
 import { NodifiIntegrations } from '../constants';
 import { useEmbed, useGroupTheme, usePortalTheme } from '../hooks';
+import { ThemeProvider } from './ThemeProvider';
 
 type BrandThemeProviderProps = {
   resolveFromPortal?: boolean;
@@ -37,7 +38,7 @@ export const BrandThemeProvider = ({ resolveFromPortal = false, children }: Bran
   const brandTheme = useMemo(
     () =>
       createThemePalette({
-        theme: portalTheme ?? groupTheme,
+        theme: portalTheme || groupTheme,
         paletteOverride,
       }),
     [groupTheme, portalTheme, paletteOverride]
