@@ -13,12 +13,14 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class InteractionMessageMetadataData extends Data
 {
     public function __construct(
+        public string $interactionId,
         public ?FeedbackRating $rating,
     ) {}
 
     public static function fromInteractionMessage(InsightsInteractionMessage $interactionMessage): self
     {
         return new self(
+            interactionId: $interactionMessage->interaction_id,
             rating: $interactionMessage->feedback->rating ?? null,
         );
     }

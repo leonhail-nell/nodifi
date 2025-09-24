@@ -849,8 +849,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {
             Route::get('/', Insights\GetInteractionsController::class)->name('index');
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
+            Route::post('knowledge-base/chat', Insights\KnowledgeBaseChatController::class)->name('knowledge-base.chat');
             Route::get('/prompts', Insights\GetDefaultPromptsController::class)->name('prompts');
             Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
+            Route::delete('/{interaction}', Insights\DeleteInteractionController::class)->name('destroy');
             Route::post('/{interaction}/messages/retrieve-and-converse', Insights\CreateInteractionMessageRetrieveAndConverseController::class)->name('messages.retrieve-and-converse');
             Route::prefix('message')->name('messages.')->group(function () {
                 Route::post('/{interactionMessage}/feedback', Insights\CreateInteractionMessageFeedbackController::class)->name('feedback.store');

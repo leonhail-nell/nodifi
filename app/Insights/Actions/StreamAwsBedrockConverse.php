@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Insights\Actions;
 
+use App\Insights\Data\Responses\InteractionMessageMetadataData;
 use App\Insights\Data\StreamAwsBedrockRetrieveAndGenerateResult;
 use App\Insights\Protocol\Data\MessageFinish;
 use App\Insights\Protocol\Data\MessageStart;
@@ -12,11 +13,12 @@ use App\Insights\Protocol\Data\Terminate;
 use App\Insights\Protocol\Data\TextDelta;
 use App\Insights\Protocol\Data\TextEnd;
 use App\Insights\Protocol\Data\TextStart;
+use App\Models\Application\InsightsInteractionMessage;
 use Illuminate\Support\Str;
 
 final readonly class StreamAwsBedrockConverse
 {
-    public function __invoke(iterable $generator, string $messageId): StreamAwsBedrockRetrieveAndGenerateResult
+    public function __invoke(iterable $generator, InsightsInteractionMessage $message): StreamAwsBedrockRetrieveAndGenerateResult
     {
         $messageChunks = [];
         $textChunks = [];
@@ -30,7 +32,7 @@ final readonly class StreamAwsBedrockConverse
             $messageChunks[] = $event;
 
             if (isset($event['messageStart'])) {
-                $this->write(new MessageStart($messageId));
+                $this->write(new MessageStart($message->id, InteractionMessageMetadataData::fromInteractionMessage($message)));
             } elseif (isset($event['messageStop'])) {
                 $this->write(new MessageFinish());
             } elseif (isset($event['contentBlockStop'])) {

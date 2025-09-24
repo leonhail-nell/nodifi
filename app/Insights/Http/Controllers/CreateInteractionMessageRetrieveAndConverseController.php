@@ -43,7 +43,7 @@ final readonly class CreateInteractionMessageRetrieveAndConverseController
                         'content' => '',
                     ]);
 
-                    $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message->id);
+                    $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message);
 
                     $message->update([
                         'content' => implode('', $result->textChunks),

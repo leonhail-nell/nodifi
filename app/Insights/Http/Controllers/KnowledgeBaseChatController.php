@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Insights\Http\Controllers;
+
+use App\Insights\Actions\ConverseWithBedrock;
+use App\Insights\Actions\CreateInteraction;
+use App\Insights\Actions\DecomposeQuery;
+use App\Insights\Actions\RetrieveQueries;
+use App\Insights\Actions\StreamAwsBedrockConverse;
+use App\Insights\Enums\Insight;
+use App\Insights\Enums\KnowledgeBase;
+use App\Insights\Enums\LlmModel;
+use App\Insights\Enums\Role;
+use App\Insights\Http\Requests\KnowledgeBaseChatRequest;
+use App\Models\Application\InsightsInteraction;
+use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+final readonly class KnowledgeBaseChatController
+{
+    public function __construct(
+        private RetrieveQueries $retrieveQueries,
+        private DecomposeQuery $decomposeQuery,
+        private ConverseWithBedrock $converseWithBedrock,
+        private CreateInteraction $createInteraction,
+    ) {}
+
+    public function __invoke(
+        KnowledgeBaseChatRequest $request,
+        StreamAwsBedrockConverse $streamAwsBedrockConverse,
+    ): StreamedResponse {
+        $interaction = $request->has('interactionId')
+            ? InsightsInteraction::whereId($request->input('interactionId'))->firstOrFail()
+            : $this->createInteraction->__invoke(
+                createdBy: $request->authenticatedUser(),
+                insight: Insight::KnowledgeBase,
+                llmModel: LlmModel::ClaudeSonnet4,
+                knowledgeBase: KnowledgeBase::LenderFacets,
+                systemRole: $request->input('systemRole'),
+                taskPrompt: $request->input('taskPrompt'),
+            );
+
+        $queries = $this->decomposeQuery->__invoke($request->input('content'), $interaction);
+
+        $retrieveResults = $this->retrieveQueries->__invoke($queries, KnowledgeBase::LenderFacets);
+
+        return response()->stream(
+            function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {
+                DB::transaction(function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {
+                    $response = $this->converseWithBedrock->converseStream($interaction, $retrieveResults, $request->input('content'));
+
+                    $message = $interaction->messages()->create([
+                        'role' => Role::Assistant,
+                        'content' => '',
+                    ]);
+
+                    $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message);
+
+                    $message->update([
+                        'content' => implode('', $result->textChunks),
+                        'response' => $result->messageChunks,
+                    ]);
+                });
+            },
+            Response::HTTP_CREATED,
+            [
+                'Content-Type' => 'text/event-stream',
+                'Cache-Control' => 'no-cache',
+                'X-Accel-Buffering' => 'no',
+                'x-vercel-ai-ui-message-stream' => 'v1',
+            ]
+        );
+    }
+}
