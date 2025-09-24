@@ -38,7 +38,7 @@ trait ConfiguresTwoFactorAuthentication
     protected function enforcesTwoFactorForUser(User $user): bool
     {
         return config('features.enforce_2fa.enabled')
-            && $user->isB2b();
+            && ($user->isB2b() || $user->isCustomerPortalUser());
     }
 
     protected function enforcesTwoFactorForToken(Token $token): bool

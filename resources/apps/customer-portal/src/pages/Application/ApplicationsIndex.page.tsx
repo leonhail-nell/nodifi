@@ -7,7 +7,7 @@ import { LayoutGrid, PageContainer, PageContent, PageHeader, PageTitleWithIcon }
 import { Link } from 'react-router-dom';
 
 const ApplicationsIndex = () => {
-  const { data: applications } = useCustomerApplications();
+  const { data: applications, isLoading } = useCustomerApplications();
 
   if (!applications) {
     return null;
@@ -15,11 +15,11 @@ const ApplicationsIndex = () => {
 
   return (
     <PageContainer disableGutters={false} size={'md'}>
-      <PageHeader marginBottom={4}>
+      <PageHeader>
         <PageTitleWithIcon title={'My Applications'} icon={SummarizeOutlined} />
       </PageHeader>
 
-      <PageContent>
+      <PageContent isLoading={isLoading}>
         <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={4}>
           {applications.map((application) => (
             <Link

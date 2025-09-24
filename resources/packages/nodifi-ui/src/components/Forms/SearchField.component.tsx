@@ -27,23 +27,26 @@ export const SearchField = ({ defaultValue, onSearch, endInputAdornment, ...rest
           fullWidth
           defaultValue={defaultValue}
           onChange={handleSearch}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ width: '24px' }} />
-              </InputAdornment>
-            ),
-            endAdornment: <InputAdornment position="end">{endInputAdornment}</InputAdornment>,
-            sx: (theme) => ({
-              bgcolor: 'transparent',
-              paddingY: '8px',
-              ':before': { borderBottomColor: theme.palette.grey[300] },
-              input: {
-                '&::placeholder': {
-                  opacity: 0.6,
+          slotProps={{
+            input: {
+              inputMode: 'search',
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon sx={{ width: '24px' }} />
+                </InputAdornment>
+              ),
+              endAdornment: <InputAdornment position="end">{endInputAdornment}</InputAdornment>,
+              sx: (theme) => ({
+                bgcolor: 'transparent',
+                paddingY: '8px',
+                ':before': { borderBottomColor: theme.palette.grey[300] },
+                input: {
+                  '&::placeholder': {
+                    opacity: 0.6,
+                  },
                 },
-              },
-            }),
+              }),
+            },
           }}
           data-testid="searchField"
         />

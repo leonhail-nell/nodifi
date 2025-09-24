@@ -94,7 +94,9 @@ export const CitizenshipInformation = () => {
                   }}
                   value={value ?? null}
                   options={Object.values(NodifiEnumValuesCountry)}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  renderInput={(params) => (
+                    <TextField {...params} error={error} {...field} inputRef={ref} placeholder={'Optional'} />
+                  )}
                 />
               )}
             />

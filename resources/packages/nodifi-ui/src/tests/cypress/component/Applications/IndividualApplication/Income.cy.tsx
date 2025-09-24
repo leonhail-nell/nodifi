@@ -60,7 +60,7 @@ describe('Income Step', () => {
     cy.getByName('individualIncomeEmployerDetails.employerName').should('have.value', 'Pumpkin Farm');
 
     cy.getByName('individualIncomeEmployerDetails.abn').clear().type('12345678901');
-    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12345678901');
+    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12 345 678 901');
 
     cy.clickButton('Show Manual Address');
 
@@ -199,7 +199,7 @@ describe('Income Step', () => {
     cy.getByName('individualIncomeEmployerDetails.employerName').should('have.value', 'Pumpkin Farm');
 
     cy.getByName('individualIncomeEmployerDetails.abn').clear().type('12345678901');
-    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12345678901');
+    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12 345 678 901');
 
     cy.clickButton('Show Manual Address');
 
@@ -324,7 +324,7 @@ describe('Income Step', () => {
     cy.getByName('individualIncomeEmployerDetails.employerName').should('have.value', 'Pumpkin Farm');
 
     cy.getByName('individualIncomeEmployerDetails.abn').clear().type('12345678901');
-    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12345678901');
+    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12 345 678 901');
 
     cy.clickButton('Show Manual Address');
 

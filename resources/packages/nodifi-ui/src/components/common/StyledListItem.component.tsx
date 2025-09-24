@@ -23,8 +23,8 @@ export const StyledListItem = ({
   ...rest
 }: StyledListItemProps): ReactElement => {
   return (
-    <ListItem divider={!isLastRow} sx={{ py: 1.5, px: 0 }} {...rest}>
-      <ListItemText>
+    <ListItem divider={!isLastRow} sx={{ py: 1.5, px: 0 }} onClick={onClick} {...rest}>
+      <ListItemText sx={{ cursor: 'pointer' }}>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} spacing={1}>
           <Typography variant={titleVariant}>{title}</Typography>
           {secondaryTitle && <Typography variant={'small'}>{secondaryTitle}</Typography>}
@@ -35,7 +35,7 @@ export const StyledListItem = ({
           </Typography>
         )}
       </ListItemText>
-      {icon && onClick && (
+      {icon && (
         <IconButton size={'small'} onClick={onClick}>
           {icon}
         </IconButton>

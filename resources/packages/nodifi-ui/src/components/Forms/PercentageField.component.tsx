@@ -59,10 +59,13 @@ export const PercentageField = <
             setFormState(e.target.value);
           }}
           {...restField}
-          InputProps={{
-            endAdornment: <InputAdornment position="end">%</InputAdornment>,
-            inputProps: { style: { textAlign: 'right' } },
-            ref,
+          slotProps={{
+            htmlInput: { style: { textAlign: 'right' } },
+            input: {
+              ref,
+              inputMode: decimalScale ? 'decimal' : 'numeric',
+              endAdornment: <InputAdornment position="end">%</InputAdornment>,
+            },
           }}
           {...rest}
         />

@@ -55,4 +55,10 @@ export const typography = {
     color: 'rgba(0, 0, 0, 0.6)',
     fontSize: '0.86rem',
   },
+  buttonMedium: {
+    textTransform: 'capitalize',
+    fontSize: '14px',
+    lineHeight: '24px',
+    fontWeight: 500,
+  },
 } as const;

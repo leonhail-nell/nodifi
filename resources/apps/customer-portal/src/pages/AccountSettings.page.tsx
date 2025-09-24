@@ -2,22 +2,24 @@ import { paths } from '@/routes/paths';
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import { Divider, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { AccountDetails, AccountSecurity, PageContainer, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
+import { AccountDetails, AccountSecurity, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
 
 const AccountSettings = () => {
   const { user } = useAuth();
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4 }}>
+    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: { xs: 0, sm: 4 } }}>
       <PageHeader marginBottom={4}>
         <PageTitleWithIcon title={'My Account'} icon={AccountCircleOutlined}></PageTitleWithIcon>
       </PageHeader>
 
-      <Stack spacing={{ xs: 2, md: 4 }} divider={<Divider />}>
-        <AccountDetails firstName={user?.firstName} lastName={user?.lastName} email={user?.email} />
+      <PageContent>
+        <Stack spacing={{ xs: 2, md: 4 }} divider={<Divider />}>
+          <AccountDetails firstName={user?.firstName} lastName={user?.lastName} email={user?.email} />
 
-        <AccountSecurity onResetTwoFactorPath={paths.accountSettings.twoFactorSetup.href()} />
-      </Stack>
+          <AccountSecurity onResetTwoFactorPath={paths.accountSettings.twoFactorSetup.href()} />
+        </Stack>
+      </PageContent>
     </PageContainer>
   );
 };

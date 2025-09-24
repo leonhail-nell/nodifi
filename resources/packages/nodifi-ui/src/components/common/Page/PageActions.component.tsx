@@ -47,7 +47,7 @@ export const PageActions = ({
       sx={(theme) => ({
         top: 'auto',
         bottom: 0,
-        zIndex: 999,
+        zIndex: 4,
         boxShadow: isMobile ? theme.shadows[4] : '0px 5px 0px 5px white',
       })}
       color={rest?.color || 'default'}

@@ -34,6 +34,11 @@ export const MaskedPhoneField = <
             onChange?.(removeNonNumeric(e.target.value));
             setFormState(removeNonNumeric(e.target.value));
           }}
+          slotProps={{
+            input: {
+              inputMode: 'tel',
+            },
+          }}
           {...field}
           {...rest}
         />

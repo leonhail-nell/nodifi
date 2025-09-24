@@ -69,10 +69,13 @@ export const MaskedNumberField = <
           isAllowed={isAllowed}
           allowLeadingZeros={allowLeadingZeros}
           {...field}
-          inputProps={{ style: { textAlign: leftAligned ? 'left' : 'right' } }}
-          InputProps={{
-            ...(suffix && { endAdornment: <InputAdornment position={'end'}>{suffix}</InputAdornment> }),
-            inputRef: ref,
+          slotProps={{
+            htmlInput: { style: { textAlign: leftAligned ? 'left' : 'right' } },
+            input: {
+              ref,
+              inputMode: decimalScale > 0 ? 'decimal' : 'numeric',
+              ...(suffix && { endAdornment: <InputAdornment position={'end'}>{suffix}</InputAdornment> }),
+            },
           }}
           onChange={(e) => {
             onChange(removeNonNumeric(e.target.value));

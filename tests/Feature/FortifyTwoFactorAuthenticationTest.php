@@ -148,6 +148,22 @@ describe('Enforce two-factor using Fortify', function () {
             ->assertSessionHasErrors([Fortify::username()]);
     });
 
+    it('forces 2fa for customer portal users', function () {
+        config(['features.enforce_2fa.enabled' => true]);
+
+        User::factory()->customer()->create([
+            'username' => 'testing.2fa',
+            'active' => true,
+            'password' => Hash::make('secret'),
+        ]);
+
+        post('login', [
+            'email' => 'testing.2fa',
+            'password' => 'secret',
+        ])
+            ->assertRedirect(route('two-factor.setup'));
+    });
+
     function enable2fa(User $user): void
     {
         partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {

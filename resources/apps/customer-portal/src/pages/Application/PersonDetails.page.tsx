@@ -1,6 +1,6 @@
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   BaseDialog,
@@ -15,7 +15,6 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageLoader,
   PageTitle,
   PeopleActions,
   useApplicants,
@@ -226,35 +225,42 @@ const PersonDetails = () => {
 
   return (
     <PageContainer disableGutters={false} size={'lg'}>
-      <PageHeader marginBottom={4}>
+      <PageHeader>
         <NavigationBack to={paths.applications.application.individual.href(application)} label={'Application'} />
 
         <PageTitle title={activePersonNode?.entity.name} subtitle={activePersonNode?.kind.name} />
       </PageHeader>
 
-      <PageContent>
-        <PageLoader isLoading={!!isFetching} />
+      <FormProvider {...methods}>
+        <PageContent isLoading={!!isFetching} spacing={2} paddingBottom={{ xs: 10, sm: 4 }}>
+          <CustomerPersonalDetails
+            applicationId={application}
+            personId={person}
+            driversLicenceState={personData?.idInformation.driversLicence.state || undefined}
+            passportCountryOfIssue={personData?.idInformation.passport.countryOfIssue || undefined}
+          />
 
-        <FormProvider {...methods}>
-          <Stack spacing={2}>
-            <CustomerPersonalDetails
-              applicationId={application}
-              personId={person}
-              driversLicenceState={personData?.idInformation.driversLicence.state || undefined}
-              passportCountryOfIssue={personData?.idInformation.passport.countryOfIssue || undefined}
-            />
+          <PeopleActions
+            onClickRemoveFromApplication={openRemoveFromApplication}
+            onClickChangeToApplicant={openApplicantDialog}
+            onClickChangeToNonBorrowingSpouse={openNonBorrowingSpouseDialog}
+            changeToApplicant={canChangeToApplicant}
+            changeToNonBorrowingSpouse={canChangeToNonBorrowingSpouse}
+            removeFromApplication={canRemoveFromApplication}
+          />
+        </PageContent>
+      </FormProvider>
 
-            <PeopleActions
-              onClickRemoveFromApplication={openRemoveFromApplication}
-              onClickChangeToApplicant={openApplicantDialog}
-              onClickChangeToNonBorrowingSpouse={openNonBorrowingSpouseDialog}
-              changeToApplicant={canChangeToApplicant}
-              changeToNonBorrowingSpouse={canChangeToNonBorrowingSpouse}
-              removeFromApplication={canRemoveFromApplication}
-            />
-          </Stack>
-        </FormProvider>
-      </PageContent>
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleUpdate,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate(paths.applications.application.individual.href(application)),
+        }}
+      />
 
       <BaseDialog
         open={isOpenApplicantDialog}
@@ -314,17 +320,6 @@ const PersonDetails = () => {
       >
         <Typography>Are you sure you want to delete {selectedApplicant?.entity.name} from the application?</Typography>
       </DeleteDialog>
-
-      <PageActions
-        primaryAction={{
-          text: 'Save',
-          onClick: handleUpdate,
-        }}
-        secondaryAction={{
-          text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.individual.href(application)),
-        }}
-      />
     </PageContainer>
   );
 };

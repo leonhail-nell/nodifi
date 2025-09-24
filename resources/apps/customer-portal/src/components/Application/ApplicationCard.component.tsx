@@ -87,7 +87,7 @@ export const ApplicationCard = ({ productType, loanDescription, loanAmount, stat
               backgroundColor: (theme) => theme.palette.grey[300],
             }}
           >
-            {locked ? 'View Application' : 'Continue Application'}
+            <Typography variant={'buttonMedium'}>{locked ? 'View Application' : 'Continue Application'}</Typography>
           </Stack>
         </Stack>
       </CardActionArea>

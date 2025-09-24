@@ -126,7 +126,7 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
             </Stack>
           </Stack>
 
-          <Stack sx={{ paddingX: 4, paddingBottom: 3, overflowY: 'auto' }} flexGrow={1}>
+          <Stack sx={{ paddingX: 4, paddingBottom: 6, overflowY: 'auto' }} flexGrow={1}>
             <Stack spacing={2} flexGrow={1}>
               {items?.map((item) => (
                 <Link key={item.label} to={item.route} onClick={() => setIsOpen(false)}>

@@ -27,7 +27,7 @@ export const ExpenseItem = <T extends FieldValues>({
       justifyContent={'space-between'}
       alignItems={'center'}
       paddingY={1.5}
-      paddingLeft={indent ? 6 : 2}
+      paddingLeft={indent ? 4 : 2}
       paddingRight={2}
     >
       <Typography variant={'body1'}>{title}</Typography>

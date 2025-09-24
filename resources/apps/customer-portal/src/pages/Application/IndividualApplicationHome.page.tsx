@@ -59,6 +59,10 @@ const IndividualApplicationHome = () => {
     });
   };
 
+  const hasBankStatementRequests = useMemo(() => {
+    return applicationData?.bankStatementRequests && applicationData.bankStatementRequests.length > 0;
+  }, [applicationData?.bankStatementRequests]);
+
   if (!application || !applicationData) {
     return null;
   }
@@ -192,31 +196,39 @@ const IndividualApplicationHome = () => {
             />
           </Stack>
 
-          <Typography variant={'h4'}>Bank Statements</Typography>
+          {hasBankStatementRequests && (
+            <Stack spacing={2}>
+              <Typography variant={'h4'}>Bank Statements</Typography>
 
-          <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
-            <Stack spacing={1}>
-              <Typography color={'textSecondary'} variant={'small'}>
-                As part of the application process we need to collect bank statements as supporting documents in order
-                to assess your loan application and gain a full picture of your recent finances.
-              </Typography>
+              <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
+                <Stack spacing={1}>
+                  <Typography color={'textSecondary'} variant={'small'}>
+                    As part of the application process we need to collect bank statements as supporting documents in
+                    order to assess your loan application and gain a full picture of your recent finances.
+                  </Typography>
 
-              <Typography color={'textSecondary'} variant={'small'}>
-                To upload your statements please select who’s statements you are uploading from the options shown.
-              </Typography>
+                  <Typography color={'textSecondary'} variant={'small'}>
+                    To upload your statements please select who’s statements you are uploading from the options shown.
+                  </Typography>
 
-              <Typography color={'textSecondary'} variant={'small'}>
-                Bank statements are collected through our online portal with this service provided in partnership with
-                Illion Open Banking solutions at no cost to you.
-              </Typography>
+                  <Typography color={'textSecondary'} variant={'small'}>
+                    Bank statements are collected through our online portal with this service provided in partnership
+                    with Illion Open Banking solutions at no cost to you.
+                  </Typography>
+                </Stack>
+
+                <Stack spacing={1} divider={<Divider />}>
+                  {applicationData.bankStatementRequests.map((request) => (
+                    <BankStatementNavButton
+                      key={request.id}
+                      applicationId={application}
+                      bankStatementRequest={request}
+                    />
+                  ))}
+                </Stack>
+              </LayoutGrid>
             </Stack>
-
-            <Stack spacing={1} divider={<Divider />}>
-              {applicationData.bankStatementRequests.map((request) => (
-                <BankStatementNavButton key={request.id} applicationId={application} bankStatementRequest={request} />
-              ))}
-            </Stack>
-          </LayoutGrid>
+          )}
 
           {!applicationData.factFindLocked && (
             <Stack alignItems={'center'}>

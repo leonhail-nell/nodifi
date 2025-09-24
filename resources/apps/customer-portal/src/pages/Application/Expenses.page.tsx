@@ -1,6 +1,6 @@
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import {
   expensesSchema,
   ExpensesSchemaType,
@@ -113,7 +113,7 @@ const Expenses = () => {
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
-      <PageHeader>
+      <PageHeader spacing={2}>
         <NavigationBack to={paths.applications.application.individual.href(application)} />
 
         <PageTitle title={'Monthly Expenses'} />
@@ -122,9 +122,11 @@ const Expenses = () => {
       <PageContent isLoading={isMonthlyLivingExpensesLoading} spacing={2}>
         <Typography>Please enter your average monthly living expenses for your household.</Typography>
 
-        <FormProvider {...methods}>
-          <MonthlyLivingExpenses />
-        </FormProvider>
+        <Stack marginX={-2}>
+          <FormProvider {...methods}>
+            <MonthlyLivingExpenses />
+          </FormProvider>
+        </Stack>
       </PageContent>
 
       <PageActions

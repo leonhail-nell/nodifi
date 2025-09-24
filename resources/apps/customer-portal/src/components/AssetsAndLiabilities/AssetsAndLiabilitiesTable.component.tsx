@@ -41,91 +41,92 @@ export const AssetsAndLiabilitiesTable = ({
   }, []);
 
   return (
-    <Stack spacing={2} flex={1} marginTop={1}>
-      <TableContainer data-testid={'asset-liabilities-table'}>
-        <Table width={'100%'} sx={{ tableLayout: 'fixed' }}>
-          <TableBody>
-            {sections.map((section) => (
-              <>
-                <StyledTableRow onClick={() => toggleExpanded(section.name)}>
-                  <TableCell colSpan={2}>
-                    <Typography variant={'body2'} textTransform={'capitalize'}>
-                      {section.name}
-                    </Typography>
-                  </TableCell>
-                  <TableCell size={'small'}>
-                    <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'flex-end'} spacing={2}>
-                      <Chip label={section.data?.rows.length || 0} size={'small'} variant={'light'} />
-                      <IconButton
-                        size={'small'}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleExpanded(section.name);
-                        }}
-                      >
-                        <Motion key={section.name} type={'rotate'} animate={expanded.includes(section.name)}>
-                          <ExpandMoreOutlined fontSize={'small'} />
-                        </Motion>
-                      </IconButton>
-                    </Stack>
-                  </TableCell>
-                </StyledTableRow>
+    <>
+      <Stack spacing={2} flex={1} marginTop={1} marginX={-2}>
+        <TableContainer data-testid={'asset-liabilities-table'}>
+          <Table width={'100%'} sx={{ tableLayout: 'fixed' }}>
+            <TableBody>
+              {sections.map((section) => (
+                <>
+                  <StyledTableRow onClick={() => toggleExpanded(section.name)} sx={{ marginX: -2 }}>
+                    <TableCell colSpan={2}>
+                      <Typography variant={'body2'} textTransform={'capitalize'}>
+                        {section.name}
+                      </Typography>
+                    </TableCell>
+                    <TableCell size={'small'}>
+                      <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'flex-end'} spacing={2}>
+                        <Chip label={section.data?.rows.length || 0} size={'small'} variant={'light'} />
+                        <IconButton
+                          size={'small'}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleExpanded(section.name);
+                          }}
+                        >
+                          <Motion key={section.name} type={'rotate'} animate={expanded.includes(section.name)}>
+                            <ExpandMoreOutlined fontSize={'small'} />
+                          </Motion>
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </StyledTableRow>
 
-                <TableRowCollapse
-                  open={expanded.includes(section.name)}
-                  tableRowProps={{ sx: (theme) => ({ backgroundColor: theme.palette.grey[100] }) }}
-                  tableCellProps={{ colSpan: 3, padding: 'none' }}
-                >
-                  {section.data?.rows.map((row) => (
-                    <TableContainer key={row.id}>
-                      <Table
-                        sx={{
-                          tableLayout: 'fixed',
-                        }}
-                      >
-                        <TableBody onClick={() => onClickRow(row.id || '', row.kind || '')}>
-                          <StyledTableRow noBorderBottom>
-                            <TableCell>
-                              <Stack>
-                                <Typography variant={'body2'}>{row.details1}</Typography>
-                                {row.details3 !== '' && (
-                                  <Typography variant={'small'} color={'textSecondary'} noWrap>
-                                    {row.details3}
-                                  </Typography>
-                                )}
-                              </Stack>
-                            </TableCell>
-                          </StyledTableRow>
-                          <StyledTableRow>
-                            {itemExists(assetKinds, row.kind) && (
+                  <TableRowCollapse
+                    open={expanded.includes(section.name)}
+                    tableRowProps={{ sx: (theme) => ({ backgroundColor: theme.palette.grey[100] }) }}
+                    tableCellProps={{ colSpan: 3, padding: 'none' }}
+                  >
+                    {section.data?.rows.map((row) => (
+                      <TableContainer key={row.id}>
+                        <Table
+                          sx={{
+                            tableLayout: 'fixed',
+                          }}
+                        >
+                          <TableBody onClick={() => onClickRow(row.id || '', row.kind || '')}>
+                            <StyledTableRow noBorderBottom>
                               <TableCell>
-                                <KeyValue keyText={'Asset Value'} valueText={row.assetValue.currency} />
+                                <Stack>
+                                  <Typography variant={'body2'}>{row.details1}</Typography>
+                                  {row.details3 !== '' && (
+                                    <Typography variant={'small'} color={'textSecondary'} noWrap>
+                                      {row.details3}
+                                    </Typography>
+                                  )}
+                                </Stack>
                               </TableCell>
-                            )}
-                            {itemExists(owingKinds, row.kind) && (
-                              <TableCell colSpan={itemExists(monthlyExpenseKinds, row.kind) ? 1 : 2}>
-                                <KeyValue keyText={'Owing'} valueText={row.owing.currency} />
-                              </TableCell>
-                            )}
-                            {itemExists(monthlyExpenseKinds, row.kind) && (
-                              <TableCell
-                                colSpan={itemExists(owingKinds, row.kind) && itemExists(assetKinds, row.kind) ? 1 : 2}
-                              >
-                                <KeyValue keyText={'Monthly Expense'} valueText={row.monthlyExpense.currency} />
-                              </TableCell>
-                            )}
-                          </StyledTableRow>
-                        </TableBody>
-                      </Table>
-                    </TableContainer>
-                  ))}
-                </TableRowCollapse>
-              </>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-
+                            </StyledTableRow>
+                            <StyledTableRow>
+                              {itemExists(assetKinds, row.kind) && (
+                                <TableCell>
+                                  <KeyValue keyText={'Asset Value'} valueText={row.assetValue.currency} />
+                                </TableCell>
+                              )}
+                              {itemExists(owingKinds, row.kind) && (
+                                <TableCell colSpan={itemExists(monthlyExpenseKinds, row.kind) ? 1 : 2}>
+                                  <KeyValue keyText={'Owing'} valueText={row.owing.currency} />
+                                </TableCell>
+                              )}
+                              {itemExists(monthlyExpenseKinds, row.kind) && (
+                                <TableCell
+                                  colSpan={itemExists(owingKinds, row.kind) && itemExists(assetKinds, row.kind) ? 1 : 2}
+                                >
+                                  <KeyValue keyText={'Monthly Expense'} valueText={row.monthlyExpense.currency} />
+                                </TableCell>
+                              )}
+                            </StyledTableRow>
+                          </TableBody>
+                        </Table>
+                      </TableContainer>
+                    ))}
+                  </TableRowCollapse>
+                </>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Stack>
       <Stack
         direction={'row'}
         alignItems={'center'}
@@ -138,6 +139,6 @@ export const AssetsAndLiabilitiesTable = ({
         <Typography>Total Asset Value</Typography>
         <Typography variant={'body2'}>{assetsLiabilities?.totals.assetValue.currency || '$0.00'}</Typography>
       </Stack>
-    </Stack>
+    </>
   );
 };

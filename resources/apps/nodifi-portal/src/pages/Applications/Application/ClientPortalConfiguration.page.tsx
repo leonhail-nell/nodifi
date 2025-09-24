@@ -98,15 +98,22 @@ const ClientPortalConfiguration = () => {
           bankStatementRequests: data.bankStatementRequests,
         },
         {
-          onSuccess: () =>
+          onSuccess: () => {
             addNotification({
               severity: 'success',
               title: 'Client portal invite sent successfully.',
+            });
+            navigate(paths.applications.application.loanDetails.href(application));
+          },
+          onError: () =>
+            addNotification({
+              severity: 'error',
+              title: 'Failed to send client portal invite.',
             }),
         }
       );
     })();
-  }, [addNotification, application, handleSubmit, mutate, recipient]);
+  }, [addNotification, application, handleSubmit, mutate, navigate, recipient]);
 
   const handleUpdateConfiguration = useCallback(() => {
     if (!application || !recipient) {
@@ -126,15 +133,17 @@ const ClientPortalConfiguration = () => {
           bankStatementRequests: data.bankStatementRequests,
         },
         {
-          onSuccess: () =>
+          onSuccess: () => {
             addNotification({
               severity: 'success',
               title: 'Client portal configuration updated successfully.',
-            }),
+            });
+            navigate(paths.applications.application.loanDetails.href(application));
+          },
         }
       );
     })();
-  }, [addNotification, application, handleSubmit, recipient, updateConfiguration]);
+  }, [addNotification, application, handleSubmit, navigate, recipient, updateConfiguration]);
 
   const handleRevokeAccess = useCallback(() => {
     if (!application || !recipient?.id) {
@@ -180,10 +189,11 @@ const ClientPortalConfiguration = () => {
         <PageTitle title={'Configure Client Portal Access'} />
       </PageHeader>
 
-      <PageContent spacing={4}>
+      <PageContent spacing={2}>
+        <Typography variant={'body2'}>To manage portal access, please select a client.</Typography>
+
         <FieldWrapper
           fieldId={'recipient'}
-          label={'Send To'}
           renderField={(error, id) => (
             <Autocomplete
               id={id}
@@ -216,45 +226,50 @@ const ClientPortalConfiguration = () => {
             />
           )}
         />
-        <Divider />
-        <LayoutGrid breakPoints={{ xs: 3 }} columnSpacing={2} sx={{ width: '100%' }}>
-          <Stack spacing={2}>
-            <Typography variant={'h3'}>Fact Find</Typography>
 
-            <Typography color={'textSecondary'}>User can access the fact find portion of the portal.</Typography>
+        <Divider />
+
+        {recipient && (
+          <Stack spacing={4}>
+            <LayoutGrid breakPoints={{ xs: 3 }} columnSpacing={2} sx={{ width: '100%' }}>
+              <Stack spacing={2}>
+                <Typography variant={'h3'}>Fact Find</Typography>
+
+                <Typography color={'textSecondary'}>User can access the fact find portion of the portal.</Typography>
+              </Stack>
+
+              <LayoutGridItem breakPoints={{ xs: 9 }}>
+                <CheckButtonField control={control} name={'factFindEnabled'}>
+                  <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
+                </CheckButtonField>
+              </LayoutGridItem>
+            </LayoutGrid>
+
+            <Divider />
+
+            <BankStatementRequestForm
+              control={control}
+              entities={configurationData?.entities ?? []}
+              recipient={recipient}
+            />
           </Stack>
-
-          <LayoutGridItem breakPoints={{ xs: 9 }}>
-            <CheckButtonField control={control} name={'factFindEnabled'}>
-              <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
-            </CheckButtonField>
-          </LayoutGridItem>
-        </LayoutGrid>
-
-        <Divider />
-
-        <BankStatementRequestForm
-          control={control}
-          entities={configurationData?.entities ?? []}
-          recipient={recipient}
-        />
+        )}
       </PageContent>
 
       <PageActions
-        {...(recipient?.clientPortalAccessSent && {
-          primaryAction: {
-            text: 'Save Changes',
-            onClick: handleUpdateConfiguration,
-            buttonProps: {
-              variant: 'light',
-              disabled: !isDirty,
-            },
+        primaryAction={{
+          text: 'Save Changes',
+          onClick: handleUpdateConfiguration,
+          buttonProps: {
+            variant: 'light',
+            disabled: !isDirty || !recipient?.clientPortalAccessSent,
           },
-        })}
+        }}
         secondaryAction={{
           text: 'Cancel',
           onClick: () => navigate(paths.applications.application.loanDetails.href(application)),
           buttonProps: {
+            disabled: !recipient,
             variant: 'light',
             color: 'secondary',
           },
@@ -273,7 +288,7 @@ const ClientPortalConfiguration = () => {
           text: recipient?.clientPortalAccessSent ? 'Resend Invite' : 'Send Invite',
           onClick: handleSendInvite,
           buttonProps: {
-            disabled: !recipient,
+            disabled: !recipient || !isDirty,
             startIcon: <Send />,
             loading: isPending,
           },

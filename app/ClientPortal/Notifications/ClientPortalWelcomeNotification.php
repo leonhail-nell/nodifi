@@ -24,6 +24,7 @@ class ClientPortalWelcomeNotification extends Notification
         private User $broker,
         private Person $client,
         private string $token,
+        private bool $isReturningUser = false,
     ) {}
 
     public function via(): array
@@ -41,8 +42,8 @@ class ClientPortalWelcomeNotification extends Notification
             url: $this->url(),
             theme: $this->clientTheme($this->broker)
         ))
-            ->from(config('mail.from.nodifi.address'), 'Nodifi')
-            ->subject('Welcome')
+            ->from(config('mail.from.nodifi.address'), 'Client Portal')
+            ->subject("Welcome | {$this->broker->defaultGroup?->name}")
             ->to($this->client->email ?? '');
     }
 
@@ -60,10 +61,16 @@ class ClientPortalWelcomeNotification extends Notification
             ->whereGroupId($this->broker->defaultGroup?->id)
             ->firstOrFail();
 
-        return Uri::to("account-setup/{$this->token}")
-            ->withScheme('https')
-            ->withHost($platformDomain->domain)
-            ->withQuery(['email' => $this->client->email])
-            ->value();
+        return $this->isReturningUser
+            ? Uri::to('login')
+                ->withScheme('https')
+                ->withHost($platformDomain->domain)
+                ->withQuery(['email' => $this->client->email])
+                ->value()
+            : Uri::to("account-setup/{$this->token}")
+                ->withScheme('https')
+                ->withHost($platformDomain->domain)
+                ->withQuery(['email' => $this->client->email])
+                ->value();
     }
 }

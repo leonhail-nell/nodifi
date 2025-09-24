@@ -2,6 +2,7 @@ declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     label: true;
     small: true;
+    buttonMedium: true;
   }
 }
 

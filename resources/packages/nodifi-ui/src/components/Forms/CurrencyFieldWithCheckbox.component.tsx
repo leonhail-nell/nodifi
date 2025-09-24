@@ -38,6 +38,7 @@ export const CurrencyFieldWithCheckbox = <
         },
         input: {
           name: rest.name,
+          inputMode: 'numeric',
           sx: { paddingRight: 0 },
           startAdornment: <InputAdornment position="start">$</InputAdornment>,
           endAdornment: (

@@ -8,6 +8,7 @@ import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
 import { AddressField } from '../../Forms/AddressField/AddressField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedField } from '../../Forms/MaskedField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
 type AddSelfEmployedFormBusinessDetailsProps = {
@@ -45,7 +46,16 @@ export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmploye
             fieldId={'abn'}
             error={!!errors.individualIncomeBusinessDetails?.abn}
             errorMessage={errors.individualIncomeBusinessDetails?.abn?.message}
-            renderField={() => <TextField id={'abn'} {...register('individualIncomeBusinessDetails.abn')} />}
+            renderField={(error, id) => (
+              <MaskedField
+                id={id}
+                control={control}
+                name={'individualIncomeBusinessDetails.abn'}
+                error={error}
+                format={'## ### ### ###'}
+                fullWidth
+              />
+            )}
           />
         </LayoutGridItem>
 

@@ -6,6 +6,7 @@ import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
 import { AddressField } from '../../Forms/AddressField/AddressField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedField } from '../../Forms/MaskedField.component';
 import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 
 type AddPAYGFormEmployerDetailsProps = {
@@ -40,7 +41,16 @@ export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDet
             fieldId={'abn'}
             error={!!errors.individualIncomeEmployerDetails?.abn}
             errorMessage={errors.individualIncomeEmployerDetails?.abn?.message}
-            renderField={() => <TextField id={'abn'} {...register('individualIncomeEmployerDetails.abn')} />}
+            renderField={(error, id) => (
+              <MaskedField
+                id={id}
+                control={control}
+                name={'individualIncomeEmployerDetails.abn'}
+                error={error}
+                format={'## ### ### ###'}
+                fullWidth
+              />
+            )}
           />
         </LayoutGridItem>
 

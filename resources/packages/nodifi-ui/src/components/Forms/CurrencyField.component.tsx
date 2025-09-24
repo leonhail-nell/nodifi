@@ -95,6 +95,7 @@ export const CurrencyField = <
               name,
               endAdornment,
               startAdornment: <InputAdornment position="start">$</InputAdornment>,
+              inputMode: decimalScale > 0 ? 'decimal' : 'numeric',
             },
           }}
           {...rest}
