@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+NB: all codes and messages provided in these XML samples are for indicative purposes only and may differ to those used in the actual product.
+-->
+<vs:response response-type="report" xmlns:vs="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd vedascore-apply-v2-0-6.xsd">
+	<vs:product-header>
+		<vs:enquiry-id>141202-V1ND5-01FYB</vs:enquiry-id>
+		<vs:datetime-requested>2014-12-02T15:51:03.371+11:00</vs:datetime-requested>
+		<vs:datetime-generated>2014-12-02T15:51:05.519+11:00</vs:datetime-generated>
+		<vs:client-reference>my-ref-101</vs:client-reference>
+		<vs:operator-id>101</vs:operator-id>
+		<vs:operator-name>John Doe</vs:operator-name>
+		<vs:product-name>VedaScore Apply</vs:product-name>
+		<vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+		<vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+		<vs:product-version>2.0</vs:product-version>
+	</vs:product-header>
+	<vs:product-data>
+		<vs:enquiry-report>
+			<vs:primary-match/>
+		</vs:enquiry-report>
+		<vs:score-data>
+			<vs:score>
+				<vs:scorecard id="VSA_2.0_XY_CR">
+					<vs:name>VedaScore Apply</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>500</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="EA_2.0_XY_CR_SCSK">
+					<vs:name>Comprehensive</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>600</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="CCAI_2.0_YX_CR">
+					<vs:name>Comprehensive</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>610</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="ONE_1.0_XY_CR">
+					<vs:name>One</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>700</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="ONE_1.0_XY_CR_B2C">
+					<vs:name>One</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>710</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="EA_2.0_XY_NR_SCSK">
+					<vs:name>Negative</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>800</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="CCAI_2.0_YX_NR">
+					<vs:name>Negative</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>810</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="VS_1.1_XY_NR">
+					<vs:name>1.1</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>900</vs:score-masterscale>
+			</vs:score>
+			<vs:score>
+				<vs:scorecard id="VS_1.1_YX_NR">
+					<vs:name>1.1</vs:name>
+					<vs:version>2.0</vs:version>
+				</vs:scorecard>
+				<vs:score-masterscale>910</vs:score-masterscale>
+			</vs:score>
+		</vs:score-data>
+	</vs:product-data>
+</vs:response>

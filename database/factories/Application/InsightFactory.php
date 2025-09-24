@@ -7,8 +7,7 @@ namespace Database\Factories\Application;
 use App\Enums\CreditScoreType;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
-use App\Insights\Data\CreditInformationInsight;
-use App\Insights\Data\CreditScore;
+use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
@@ -87,18 +86,14 @@ class InsightFactory extends Factory
             ]);
     }
 
-    public function asCreditInformation(?CreditInformationInsight $creditInformation = null): self
+    public function asCreditScore(?CreditScoreInsight $creditScore = null): self
     {
         return $this
             ->state([
-                'type' => InsightType::CreditInformation,
-                'data' => $creditInformation ?: new CreditInformationInsight(
-                    scores: CreditScore::collection([
-                        new CreditScore(type: CreditScoreType::Comprehensive, score: $this->faker->numberBetween(600, 700)),
-                        new CreditScore(type: CreditScoreType::NegativeData, score: $this->faker->numberBetween(600, 700)),
-                        new CreditScore(type: CreditScoreType::One, score: $this->faker->numberBetween(600, 700)),
-                        new CreditScore(type: CreditScoreType::OnePointOne, score: $this->faker->numberBetween(600, 700)),
-                    ])
+                'type' => InsightType::CreditScore,
+                'data' => $creditScore ?: new CreditScoreInsight(
+                    type: $this->faker->randomElement(CreditScoreType::class),
+                    score: $this->faker->numberBetween(600, 700),
                 ),
             ]);
     }
@@ -140,7 +135,7 @@ class InsightFactory extends Factory
             match ($insight->type) {
                 InsightType::Account => $this->asAccount(),
                 InsightType::Address => $this->asAddress(),
-                InsightType::CreditInformation => $this->asCreditInformation(),
+                InsightType::CreditScore => $this->asCreditScore(),
                 InsightType::DriversLicence => $this->asDriversLicence(),
                 InsightType::Employment => $this->asEmployment(),
             };

@@ -17,7 +17,7 @@ enum InsightType: string
 
     case Address = 'Address';
 
-    case CreditInformation = 'CreditInformation';
+    case CreditScore = 'CreditScore';
 
     case DriversLicence = 'DriversLicence';
 

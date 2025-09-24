@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\CreditScoreType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
@@ -17,6 +18,7 @@ use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
+use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
@@ -655,6 +657,21 @@ describe('insights', function () {
                     status: CurrentPrevious::Current,
                     firstReportedAt: Date::createFromDate(2020, 9, 14),
                     lastReportedAt: Date::createFromDate(2020, 9, 14),
+                ))
+            );
+    });
+
+    it('will create credit score insights after an equifax apply report has been completed', function () {
+        expect($this->application->insights)->toBeEmpty();
+
+        SubmitEquifaxApply::dispatch($this->report);
+
+        expect($this->application->refresh()->insights()->type(InsightType::CreditScore)->get())
+            ->toHaveCount(1)
+            ->sequence(
+                $this->assertCreditScoreInsight(new CreditScoreInsight(
+                    type: CreditScoreType::One,
+                    score: 720,
                 ))
             );
     });

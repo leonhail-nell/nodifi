@@ -9,6 +9,7 @@ use App\Insights\ContentGenerators\ContentGenerator;
 use App\Insights\ContentGenerators\TemplateStringContentGenerator;
 use App\Insights\Processors\EquifaxAccountInsightsProcessor;
 use App\Insights\Processors\EquifaxAddressInsightsProcessor;
+use App\Insights\Processors\EquifaxCreditScoreInsightsProcessor;
 use App\Insights\Processors\EquifaxDriversLicenceInsightsProcessor;
 use App\Insights\Processors\EquifaxEmploymentInsightsProcessor;
 use Illuminate\Foundation\Application;
@@ -34,6 +35,7 @@ class InsightsServiceProvider extends ServiceProvider
             EquifaxDriversLicenceInsightsProcessor::class,
             EquifaxAccountInsightsProcessor::class,
             EquifaxEmploymentInsightsProcessor::class,
+            EquifaxCreditScoreInsightsProcessor::class,
         ], self::INSIGHT_PROCESSORS_TAG);
     }
 }

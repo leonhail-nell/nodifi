@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Insights\Data\Responses;
 
 use App\Data\Data;
-use App\Insights\Data\CreditScore;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Models\Application\Insight;
@@ -28,7 +27,7 @@ final class InsightData extends Data
         return match ($insight->type) {
             InsightType::Account => self::fromAccountInsight($insight),
             InsightType::Address => self::fromAddressInsight($insight),
-            InsightType::CreditInformation => self::fromCreditInformationInsight($insight),
+            InsightType::CreditScore => self::fromCreditScoreInsight($insight),
             InsightType::DriversLicence => self::fromDriversLicenceInsight($insight),
             InsightType::Employment => self::fromEmploymentInsight($insight),
         };
@@ -74,16 +73,17 @@ final class InsightData extends Data
         );
     }
 
-    public static function fromCreditInformationInsight(Insight $insight): self
+    public static function fromCreditScoreInsight(Insight $insight): self
     {
         return new self(
             id: $insight->id,
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
-            data: $insight->asCreditInformation()->scores->map(
-                fn (CreditScore $score) => new InsightFieldData(field: $score->type->value, value: (string) $score->score)
-            )->toArray()
+            data: [
+                new InsightFieldData(field: 'type', value: $insight->asCreditScore()->type->value),
+                new InsightFieldData(field: 'score', value: (string) $insight->asCreditScore()->score),
+            ]
         );
     }
 

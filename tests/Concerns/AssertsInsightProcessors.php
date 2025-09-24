@@ -6,6 +6,7 @@ namespace Tests\Concerns;
 
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
+use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Models\Application as Models;
@@ -89,6 +90,19 @@ trait AssertsInsightProcessors
                 ->status->toBe($employmentInsight->status)
                 ->when(filled($value->firstReportedAt), fn () => expect($value->firstReportedAt->format('Y-m-d'))->toEqual($employmentInsight->firstReportedAt?->format('Y-m-d')))
                 ->when(filled($value->lastReportedAt), fn () => expect($value->lastReportedAt->format('Y-m-d'))->toEqual($employmentInsight->lastReportedAt?->format('Y-m-d')));
+        };
+    }
+
+    public function assertCreditScoreInsight(CreditScoreInsight $creditScoreInsight): callable
+    {
+        return function ($expectation) use ($creditScoreInsight) {
+            $value = $expectation->value instanceof Models\Insight
+                ? $expectation->value->asCreditScore()
+                : $expectation->value;
+
+            expect($value)
+                ->type->toBe($creditScoreInsight->type)
+                ->score->toBe($creditScoreInsight->score);
         };
     }
 }

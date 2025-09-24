@@ -5,8 +5,7 @@ declare(strict_types=1);
 use App\Enums\CreditScoreType;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
-use App\Insights\Data\CreditInformationInsight;
-use App\Insights\Data\CreditScore;
+use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
@@ -62,13 +61,30 @@ beforeEach(function () {
 
         Insight::factory()
             ->fromEquifax()
-            ->asCreditInformation(new CreditInformationInsight(
-                scores: CreditScore::collection([
-                    new CreditScore(type: CreditScoreType::Comprehensive, score: 600),
-                    new CreditScore(type: CreditScoreType::NegativeData, score: 625),
-                    new CreditScore(type: CreditScoreType::One, score: 650),
-                    new CreditScore(type: CreditScoreType::OnePointOne, score: 675),
-                ])
+            ->asCreditScore(new CreditScoreInsight(
+                type: CreditScoreType::Comprehensive,
+                score: 600
+            ))->make(),
+
+        Insight::factory()
+            ->fromEquifax()
+            ->asCreditScore(new CreditScoreInsight(
+                type: CreditScoreType::NegativeData,
+                score: 700
+            ))->make(),
+
+        Insight::factory()
+            ->fromEquifax()
+            ->asCreditScore(new CreditScoreInsight(
+                type: CreditScoreType::One,
+                score: 800
+            ))->make(),
+
+        Insight::factory()
+            ->fromEquifax()
+            ->asCreditScore(new CreditScoreInsight(
+                type: CreditScoreType::OnePointOne,
+                score: 900
             ))->make(),
 
         Insight::factory()
@@ -109,7 +125,7 @@ describe(GetInsightsController::class, function () {
         ]))
             ->assertOk()
             ->assertJson(fn (AssertableJson $json) => $json
-                ->count(5)
+                ->count(8)
                 ->has('0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('dataSource', DataSource::Equifax->value)
@@ -161,22 +177,52 @@ describe(GetInsightsController::class, function () {
                 ->has('2', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::CreditInformation->value)
+                    ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
                     ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', CreditScoreType::Comprehensive->value)
-                        ->where('value', '600'))
+                        ->where('field', 'type')
+                        ->where('value', CreditScoreType::Comprehensive->value))
                     ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', CreditScoreType::NegativeData->value)
-                        ->where('value', '625'))
-                    ->has('data.2', fn (AssertableJson $json) => $json
-                        ->where('field', CreditScoreType::One->value)
-                        ->where('value', '650'))
-                    ->has('data.3', fn (AssertableJson $json) => $json
-                        ->where('field', CreditScoreType::OnePointOne->value)
-                        ->where('value', '675'))
+                        ->where('field', 'score')
+                        ->where('value', '600'))
                 )
                 ->has('3', fn (AssertableJson $json) => $json
+                    ->has('id')
+                    ->where('dataSource', DataSource::Equifax->value)
+                    ->where('type', InsightType::CreditScore->value)
+                    ->where('isHidden', false)
+                    ->has('data.0', fn (AssertableJson $json) => $json
+                        ->where('field', 'type')
+                        ->where('value', CreditScoreType::NegativeData->value))
+                    ->has('data.1', fn (AssertableJson $json) => $json
+                        ->where('field', 'score')
+                        ->where('value', '700'))
+                )
+                ->has('4', fn (AssertableJson $json) => $json
+                    ->has('id')
+                    ->where('dataSource', DataSource::Equifax->value)
+                    ->where('type', InsightType::CreditScore->value)
+                    ->where('isHidden', false)
+                    ->has('data.0', fn (AssertableJson $json) => $json
+                        ->where('field', 'type')
+                        ->where('value', CreditScoreType::One->value))
+                    ->has('data.1', fn (AssertableJson $json) => $json
+                        ->where('field', 'score')
+                        ->where('value', '800'))
+                )
+                ->has('5', fn (AssertableJson $json) => $json
+                    ->has('id')
+                    ->where('dataSource', DataSource::Equifax->value)
+                    ->where('type', InsightType::CreditScore->value)
+                    ->where('isHidden', false)
+                    ->has('data.0', fn (AssertableJson $json) => $json
+                        ->where('field', 'type')
+                        ->where('value', CreditScoreType::OnePointOne->value))
+                    ->has('data.1', fn (AssertableJson $json) => $json
+                        ->where('field', 'score')
+                        ->where('value', '900'))
+                )
+                ->has('6', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::DriversLicence->value)
@@ -194,7 +240,7 @@ describe(GetInsightsController::class, function () {
                         ->where('field', 'expiryDate')
                         ->where('value', '2024-01-01'))
                 )
-                ->has('4', fn (AssertableJson $json) => $json
+                ->has('7', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Employment->value)

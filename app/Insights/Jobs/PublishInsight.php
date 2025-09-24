@@ -9,7 +9,6 @@ use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
-use App\Models\Application as Models;
 use App\Models\Model;
 use App\Providers\InsightsServiceProvider;
 use Illuminate\Bus\Queueable;
@@ -45,9 +44,13 @@ final class PublishInsight implements ShouldQueue
         }
     }
 
-    private function createOrReplaceInsights(Collection $insights): void
+    /**
+     * @param  \Illuminate\Support\Collection<\App\Insights\Data\Insight>  $insights
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Insight>
+     */
+    private function createOrReplaceInsights(Collection $insights): Collection
     {
-        DB::transaction(function () use ($insights) {
+        return DB::transaction(function () use ($insights) {
             // Remove old insights
             $this
                 ->toApplication
@@ -57,15 +60,15 @@ final class PublishInsight implements ShouldQueue
                 ->delete();
 
             // Create new insights
-            $this
-                ->toApplication
-                ->insights()
-                ->saveMany($insights
-                    ->map(fn (Insight $insight) => Models\Insight::make([
+            return $insights
+                ->map(fn (Insight $insight) => $this
+                    ->toApplication
+                    ->insights()
+                    ->create([
                         'data_source' => $this->from,
                         'type' => $this->for,
                         'data' => $insight,
-                    ]))
+                    ])
                 );
         });
     }

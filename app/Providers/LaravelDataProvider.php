@@ -13,7 +13,7 @@ use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
-use App\Insights\Data\CreditInformationInsight;
+use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\InsightType;
@@ -33,7 +33,7 @@ class LaravelDataProvider extends ServiceProvider
             CalculatorType::AmortisationCalculator->value => AmortisationFormData::class,
             InsightType::Account->morphMapKey() => AccountInsight::class,
             InsightType::Address->morphMapKey() => AddressInsight::class,
-            InsightType::CreditInformation->morphMapKey() => CreditInformationInsight::class,
+            InsightType::CreditScore->morphMapKey() => CreditScoreInsight::class,
             InsightType::DriversLicence->morphMapKey() => DriversLicenceInsight::class,
             InsightType::Employment->morphMapKey() => EmploymentInsight::class,
         ]);

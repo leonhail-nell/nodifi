@@ -63,6 +63,7 @@ class SubmitEquifaxApply implements ShouldQueue
                         InsightType::DriversLicence,
                         InsightType::Account,
                         InsightType::Employment,
+                        InsightType::CreditScore,
                     ]),
                     with: $this->report,
                 );
