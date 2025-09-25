@@ -67,13 +67,11 @@ export const initializeRum = async (): Promise<boolean> => {
       defaultPrivacyLevel: config.defaultPrivacyLevel || 'mask-user-input',
       plugins: [reactPlugin({ router: true })],
       allowedTracingUrls: config.allowedTracingUrls,
+      sessionPersistence: 'local-storage',
       trackUserInteractions: config.trackUserInteractions,
       trackResources: config.trackResources,
       trackLongTasks: config.trackLongTasks,
       trackViewsManually: false,
-      trackSessionAcrossSubdomains: true,
-      useSecureSessionCookie: true,
-      usePartitionedCrossSiteSessionCookie: true,
       ...(config.proxy
         ? {
             proxy: ({ path, parameters }) => `${config.proxy}${path}?${parameters}`,
@@ -130,9 +128,7 @@ export const initializeLogs = async (): Promise<boolean> => {
       forwardErrorsToLogs: true,
       forwardConsoleLogs: 'all',
       sessionSampleRate: config.sessionSampleRate,
-      trackSessionAcrossSubdomains: true,
-      useSecureSessionCookie: true,
-      usePartitionedCrossSiteSessionCookie: true,
+      sessionPersistence: 'local-storage',
       ...(config.proxy
         ? {
             proxy: ({ path, parameters }) => `${config.proxy}${path}?${parameters}`,
