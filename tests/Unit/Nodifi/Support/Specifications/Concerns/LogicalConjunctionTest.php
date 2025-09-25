@@ -53,8 +53,6 @@ it('can "and" specifications', function () {
         ->and(passingSpecification())
         ->and(passingSpecification());
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(3)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info)
@@ -66,8 +64,6 @@ it('can "and" failing specifications', function () {
     $specification = passingSpecification()
         ->and(failingSpecification())
         ->and(passingSpecification());
-
-    expect($specification->passes())->toBeFalse();
 
     expect($specification->run())
         ->toHaveCount(3)
@@ -81,8 +77,6 @@ it('can "or" specifications', function () {
         ->or(passingSpecification())
         ->or(failingSpecification());
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(1)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
@@ -92,8 +86,6 @@ it('can "or" failing specifications', function () {
     $specification = failingSpecification()
         ->or(failingSpecification())
         ->or(failingSpecification());
-
-    expect($specification->passes())->toBeFalse();
 
     expect($specification->run())
         ->toHaveCount(3)
@@ -109,8 +101,6 @@ it('can "and" many specification', function () {
             passingSpecification(),
         ]);
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(3)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info)
@@ -125,8 +115,6 @@ it('can "or" many specifications', function () {
             failingSpecification(),
         ]);
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(1)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
@@ -139,33 +127,10 @@ it('returns the messages from all passing specifications in an "or" conjunction 
             passingSpecification(),
         ]);
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(2)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info)
         ->{1}->severity->toBe(SpecificationMessageSeverity::Info);
-});
-
-it('can group specifications', function () {
-    $specification = passingSpecification()
-        ->and(fn ($group) => $group
-            ->or(passingSpecification())
-            ->or(failingSpecification())
-        )
-        ->and(fn ($group) => $group
-            ->and(passingSpecification())
-            ->and(passingSpecification())
-        );
-
-    expect($specification->passes())->toBeTrue();
-
-    expect($specification->run())
-        ->toHaveCount(4)
-        ->{0}->severity->toBe(SpecificationMessageSeverity::Info)
-        ->{1}->severity->toBe(SpecificationMessageSeverity::Info)
-        ->{2}->severity->toBe(SpecificationMessageSeverity::Info)
-        ->{3}->severity->toBe(SpecificationMessageSeverity::Info);
 });
 
 it('can conditionally apply specifications', function () {
@@ -182,21 +147,45 @@ it('can conditionally apply specifications', function () {
         ->unless(true, failingSpecification());
 
     expect($failingIfSpecification)
-        ->passes()->toBeFalse()
         ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info)
         ->run()->{1}->severity->toBe(SpecificationMessageSeverity::Warning);
 
     expect($passingIfSpecification)
-        ->passes()->toBeTrue()
         ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info);
 
     expect($failingUnlessSpecification)
-        ->passes()->toBeFalse()
         ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info)
         ->run()->{1}->severity->toBe(SpecificationMessageSeverity::Warning);
 
     expect($passingUnlessSpecification)
-        ->passes()->toBeTrue()
+        ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info);
+});
+
+it('can conditionally apply specifications in a callback', function () {
+    $failingIfSpecification = passingSpecification()
+        ->if(true, fn () => failingSpecification());
+
+    $passingIfSpecification = passingSpecification()
+        ->if(false, fn () => failingSpecification());
+
+    $failingUnlessSpecification = passingSpecification()
+        ->unless(false, fn () => failingSpecification());
+
+    $passingUnlessSpecification = passingSpecification()
+        ->unless(true, fn () => failingSpecification());
+
+    expect($failingIfSpecification)
+        ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info)
+        ->run()->{1}->severity->toBe(SpecificationMessageSeverity::Warning);
+
+    expect($passingIfSpecification)
+        ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info);
+
+    expect($failingUnlessSpecification)
+        ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info)
+        ->run()->{1}->severity->toBe(SpecificationMessageSeverity::Warning);
+
+    expect($passingUnlessSpecification)
         ->run()->{0}->severity->toBe(SpecificationMessageSeverity::Info);
 });
 
@@ -204,8 +193,6 @@ it('handles null in "and" method', function () {
     $specification = passingSpecification()
         ->and(null)
         ->and(passingSpecification());
-
-    expect($specification->passes())->toBeTrue();
 
     expect($specification->run())
         ->toHaveCount(2)
@@ -218,8 +205,6 @@ it('handles null in "or" method', function () {
         ->or(null)
         ->or(passingSpecification());
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(1)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
@@ -229,8 +214,6 @@ it('handles null as single parameter in "and" method', function () {
     $specification = passingSpecification()
         ->and(null);
 
-    expect($specification->passes())->toBeTrue();
-
     expect($specification->run())
         ->toHaveCount(1)
         ->{0}->severity->toBe(SpecificationMessageSeverity::Info);
@@ -239,8 +222,6 @@ it('handles null as single parameter in "and" method', function () {
 it('handles null as single parameter in "or" method', function () {
     $specification = passingSpecification()
         ->or(null);
-
-    expect($specification->passes())->toBeTrue();
 
     expect($specification->run())
         ->toHaveCount(1)

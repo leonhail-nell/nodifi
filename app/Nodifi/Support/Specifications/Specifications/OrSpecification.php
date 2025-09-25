@@ -16,20 +16,23 @@ final class OrSpecification extends Specification
 
     public function run(): array
     {
-        $specificationPasses = $this->specification->passes();
-        $orSpecificationPasses = $this->orSpecification->passes();
+        $messages = collect($this->specification->run());
+        $orMessages = collect($this->orSpecification->run());
+
+        $specificationPasses = $messages->filter->isFailure()->isEmpty();
+        $orSpecificationPasses = $orMessages->filter->isFailure()->isEmpty();
 
         if ($specificationPasses || $orSpecificationPasses) {
             return [
-                ...($specificationPasses ? collect($this->specification->run())
+                ...($specificationPasses ? collect($messages)
                     ->filter->isNotFailure()
                     ->values() : []),
-                ...($orSpecificationPasses ? collect($this->orSpecification->run())
+                ...($orSpecificationPasses ? collect($orMessages)
                     ->filter->isNotFailure()
                     ->values() : []),
             ];
         }
 
-        return [...$this->specification->run(), ...$this->orSpecification->run()];
+        return [...$messages, ...$orMessages];
     }
 }

@@ -28,9 +28,13 @@ class Specification
             return SpecificationResult::pass($this->fakedMessages);
         }
 
+        $messages = $specification->run();
+
         return new SpecificationResult(
-            passes: $specification->passes(),
-            messages: $specification->run(),
+            passes: collect($messages)
+                ->filter->isFailure()
+                ->isEmpty(),
+            messages: $messages,
         );
     }
 

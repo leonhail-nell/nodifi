@@ -16,20 +16,23 @@ final class AndSpecification extends Specification
 
     public function run(): array
     {
-        if ($this->specification->passes() && $this->andSpecification->passes()) {
+        $messages = collect($this->specification->run());
+        $andMessages = collect($this->andSpecification->run());
+
+        if ($messages->filter->isFailure()->isEmpty() && $andMessages->filter->isFailure()->isEmpty()) {
             return [
-                ...collect($this->specification->run())
+                ...collect($messages)
                     ->filter->isNotFailure()
                     ->values(),
-                ...collect($this->andSpecification->run())
+                ...collect($andMessages)
                     ->filter->isNotFailure()
                     ->values(),
             ];
         }
 
         return [
-            ...$this->specification->run(),
-            ...$this->andSpecification->run(),
+            ...$messages,
+            ...$andMessages,
         ];
     }
 }

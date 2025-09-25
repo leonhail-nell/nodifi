@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Support\Specifications;
 
-use App\Nodifi\Support\Specifications\Concerns\FailsIfErrorsArePresent;
 use App\Nodifi\Support\Specifications\Concerns\LogicalConjunction;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use Illuminate\Support\Facades\Validator;
@@ -12,7 +11,6 @@ use Illuminate\Validation\Validator as ValidationValidator;
 
 abstract class ValidatorSpecification implements Contracts\Specification
 {
-    use FailsIfErrorsArePresent;
     use LogicalConjunction;
 
     private const string REQUIRED_RULE_NAME = 'Required';

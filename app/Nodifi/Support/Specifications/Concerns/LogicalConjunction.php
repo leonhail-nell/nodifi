@@ -6,19 +6,14 @@ namespace App\Nodifi\Support\Specifications\Concerns;
 
 use App\Nodifi\Support\Specifications\Contracts\Specification;
 use App\Nodifi\Support\Specifications\Specifications\AndSpecification;
-use App\Nodifi\Support\Specifications\Specifications\GroupSpecification;
 use App\Nodifi\Support\Specifications\Specifications\OrSpecification;
 
 trait LogicalConjunction
 {
-    public function and(Specification|iterable|callable|null $validation): Specification
+    public function and(Specification|iterable|null $validation): Specification
     {
         if (is_null($validation)) {
             return $this;
-        }
-
-        if (is_callable($validation)) {
-            return $this->and($validation(new GroupSpecification()));
         }
 
         if (is_iterable($validation)) {
@@ -32,14 +27,10 @@ trait LogicalConjunction
         return new AndSpecification($this, $validation);
     }
 
-    public function or(Specification|iterable|callable|null $validation): Specification
+    public function or(Specification|iterable|null $validation): Specification
     {
         if (is_null($validation)) {
             return $this;
-        }
-
-        if (is_callable($validation)) {
-            return $this->or($validation(new GroupSpecification()));
         }
 
         if (is_iterable($validation)) {
@@ -55,7 +46,7 @@ trait LogicalConjunction
 
     public function if(bool $value, Specification|iterable|callable|null $validation): Specification
     {
-        return $value ? $this->and($validation) : $this;
+        return $value ? $this->and(is_callable($validation) ? $validation() : $validation) : $this;
     }
 
     public function unless(bool $value, Specification|iterable|callable|null $validation): Specification
