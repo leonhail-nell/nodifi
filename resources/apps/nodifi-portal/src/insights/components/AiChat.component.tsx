@@ -6,12 +6,19 @@ import Tune from '@mui/icons-material/Tune';
 import { alpha, Box, Button, IconButton, Stack, TextField, Typography } from '@mui/material';
 import { InsightsEnumsFeedbackRating, InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
 import { useFeatureAccess, useIsFirstRender } from '@nodifi/ui';
+import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import { Streamdown } from 'streamdown';
 import { markdownComponents } from '../config/reactMarkdown';
-import { TextMaxLength } from '../constants';
-import { AiBoxShadow, AiGradient, AiPrimaryColour, ChatStatus, UiMessageRole } from '../constants/insights';
+import {
+  AiBoxShadow,
+  AiGradient,
+  AiPrimaryColour,
+  ChatStatus,
+  TextMaxLength,
+  UiMessageRole,
+} from '../constants/insights';
 import { useCreateInteractionMessageFeedback } from '../hooks/useCreateInteractionMessageFeedback';
 import { useDeleteInteractionMessageFeedback } from '../hooks/useDeleteInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../hooks/useUpdateInteractionMessageFeedback';
@@ -49,6 +56,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   const { mutate: createInteractionMessageFeedback } = useCreateInteractionMessageFeedback();
   const { mutate: updateInteractionMessageFeedback, isPending } = useUpdateInteractionMessageFeedback();
   const { mutate: deleteInteractionMessageFeedback } = useDeleteInteractionMessageFeedback();
+  const queryClient = useQueryClient();
 
   const { messages, sendMessage, status, setMessages, regenerate } = useChat({
     messages: messageHistory,
@@ -56,6 +64,8 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       if (message.metadata?.interactionId !== interactionIdRef.current) {
         interactionIdRef.current = message.metadata?.interactionId;
       }
+
+      queryClient.invalidateQueries({ queryKey: ['insights', 'interactions'] });
     },
     onError: (error) => {
       console.error('Error in AI chat:', error);
@@ -312,7 +322,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                           sx={(theme) => ({
                             backgroundColor: theme.palette.grey[200],
                             borderRadius: 1,
-                            marginLeft: 3,
+                            marginLeft: 2,
                             whiteSpace: 'pre-wrap',
                             wordBreak: 'break-word',
                           })}
@@ -330,7 +340,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                         (part, index) =>
                           part.type === 'text' && (
                             <Box key={index} marginRight={8} marginY={1}>
-                              <ReactMarkdown components={markdownComponents}>{part.text}</ReactMarkdown>
+                              <Streamdown components={markdownComponents}>{part.text}</Streamdown>
                             </Box>
                           )
                       )}
@@ -457,7 +467,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                     <History />
                   </IconButton>
 
-                  <IconButton onClick={handleClickOptions} disabled>
+                  <IconButton onClick={handleClickOptions}>
                     <Tune />
                   </IconButton>
                 </Stack>
@@ -480,6 +490,8 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
           isOpen={isPromptPanelOpen}
           onClose={() => setIsPromptPanelOpen(false)}
           onUpdate={handleUpdatePrompts}
+          systemRole={prompts.systemRole}
+          taskPrompt={prompts.taskPrompt}
         />
       </Panel>
     </Stack>

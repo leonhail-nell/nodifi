@@ -1,7 +1,31 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { KnowledgeBaseChatLayout } from '@/insights/constants/insights';
+import { KnowledgeBaseChatLayoutStorageKey } from '@/insights/utils/storageKeys';
+import AspectRatio from '@mui/icons-material/AspectRatio';
+import MenuOpen from '@mui/icons-material/MenuOpen';
+import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
+import { Stack, Typography } from '@mui/material';
+import { RadioButton, RadioButtonField } from '@nodifi/ui';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
 import { Overlay } from './Overlay.component';
 
-export const OptionsOverlay = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+type OptionsOverlayProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export const OptionsOverlay = ({ isOpen, onClose }: OptionsOverlayProps) => {
+  const { control } = useForm({
+    defaultValues: {
+      defaultState:
+        window.localStorage.getItem(KnowledgeBaseChatLayoutStorageKey('userId')) || KnowledgeBaseChatLayout.SideBySide,
+    },
+  });
+
+  const handleChange = useCallback((value: string) => {
+    window.localStorage.setItem(KnowledgeBaseChatLayoutStorageKey('userId'), value);
+  }, []);
+
   return (
     <Overlay isOpen={isOpen} onClose={onClose}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems="center" paddingX={2} marginBottom={2}>
@@ -14,15 +38,17 @@ export const OptionsOverlay = ({ isOpen, onClose }: { isOpen: boolean; onClose: 
         <Typography>Set the default state for the asset finance knowledge and Nodifi Insights panel.</Typography>
 
         <Stack spacing={1}>
-          <Box padding={2} sx={{ border: '1px solid black' }}>
-            Option 1
-          </Box>
-          <Box padding={2} sx={{ border: '1px solid black' }}>
-            Option 2
-          </Box>
-          <Box padding={2} sx={{ border: '1px solid black' }}>
-            Option 3
-          </Box>
+          <RadioButtonField control={control} name="defaultState" onChange={handleChange}>
+            <RadioButton value={KnowledgeBaseChatLayout.Fullscreen} title="Fullscreen Chat" endIcon={<AspectRatio />} />
+
+            <RadioButton
+              value={KnowledgeBaseChatLayout.SideBySide}
+              title="Side by Side"
+              endIcon={<ViewSidebarOutlined />}
+            />
+
+            <RadioButton value={KnowledgeBaseChatLayout.Minimised} title="Minimised Chat" endIcon={<MenuOpen />} />
+          </RadioButtonField>
         </Stack>
       </Stack>
     </Overlay>

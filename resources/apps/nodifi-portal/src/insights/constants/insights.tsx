@@ -4,6 +4,14 @@ import ThumbUp from '@mui/icons-material/ThumbUp';
 import ThumbUpOutlined from '@mui/icons-material/ThumbUpOutlined';
 import { InsightsEnumsFeedbackRating } from '@nodifi/types';
 
+export const TextMaxLength = 65000;
+
+export const KnowledgeBaseChatLayout = {
+  Fullscreen: 'fullscreen',
+  SideBySide: 'sideBySide',
+  Minimised: 'minimised',
+} as const;
+
 export const UiMessageRole = {
   User: 'user',
   Assistant: 'assistant',

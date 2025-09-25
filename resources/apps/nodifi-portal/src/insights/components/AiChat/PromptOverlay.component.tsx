@@ -1,4 +1,4 @@
-import { TextMaxLength } from '@/insights/constants';
+import { TextMaxLength } from '@/insights/constants/insights';
 import { useDefaultPrompts } from '@/insights/hooks/useDefaultPrompts';
 import { Button, Stack, TextField, Typography } from '@mui/material';
 import { FieldWrapper } from '@nodifi/ui';
@@ -11,9 +11,18 @@ type PromptOverlayProps = {
   onClose: () => void;
   onUpdate?: (prompts: { systemRole: string; taskPrompt: string }) => void;
   disabled?: boolean;
+  systemRole?: string | null;
+  taskPrompt?: string | null;
 };
 
-export const PromptOverlay = ({ disabled = false, isOpen, onClose, onUpdate }: PromptOverlayProps) => {
+export const PromptOverlay = ({
+  systemRole,
+  taskPrompt,
+  isOpen,
+  onClose,
+  onUpdate,
+  disabled = false,
+}: PromptOverlayProps) => {
   const { data: defaultPromptsData } = useDefaultPrompts();
 
   const {
@@ -26,6 +35,10 @@ export const PromptOverlay = ({ disabled = false, isOpen, onClose, onUpdate }: P
     defaultValues: {
       systemRole: '',
       taskPrompt: '',
+    },
+    values: {
+      systemRole: systemRole || defaultPromptsData?.systemRole || '',
+      taskPrompt: taskPrompt || defaultPromptsData?.taskPrompt || '',
     },
   });
 
@@ -55,7 +68,7 @@ export const PromptOverlay = ({ disabled = false, isOpen, onClose, onUpdate }: P
         <Typography variant="h6">Prompt Settings</Typography>
       </Stack>
 
-      <Stack paddingX={2}>
+      <Stack paddingX={2} height={'100%'}>
         <FieldWrapper
           fieldId={'systemRole'}
           label={'System Role'}
@@ -86,12 +99,24 @@ export const PromptOverlay = ({ disabled = false, isOpen, onClose, onUpdate }: P
           label={'Task Prompt'}
           error={!!errors.taskPrompt}
           errorMessage={errors.taskPrompt?.message}
+          sx={{
+            height: '100%',
+          }}
           renderField={() => (
             <TextField
               id={'taskPrompt'}
               {...register('taskPrompt')}
               multiline
-              rows={36}
+              sx={{
+                height: '100%',
+                '.MuiInputBase-root': {
+                  height: '100%',
+                },
+                '.MuiInputBase-input': {
+                  height: '100% !important',
+                  overflow: 'auto !important',
+                },
+              }}
               slotProps={{
                 input: {
                   inputProps: {

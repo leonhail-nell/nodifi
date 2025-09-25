@@ -15,7 +15,7 @@ export const Panel = ({ children }: { children: ReactNode }) => {
         borderStyle: 'solid',
         borderWidth: '3px',
         borderRadius: 1,
-        padding: 2,
+        padding: 3,
         overflow: 'hidden',
       })}
     >
