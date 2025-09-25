@@ -18,6 +18,7 @@ import {
   useNotifications,
 } from '@nodifi/ui';
 import { addExistingPerson, addNewPerson } from '@nodifi/utils';
+import { useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -80,11 +81,14 @@ const AddPersonNode = () => {
     )();
   };
 
-  const pageTitle =
-    location.state?.partKind.id === NodifiEnumKindsPart.Partner ||
-    location.state?.partKind.id === NodifiEnumKindsPart.Trustee
-      ? `Add ${location.state?.partKind.name} (Individual)`
-      : `Add ${location.state?.partKind.name}`;
+  const pageTitle = useMemo(
+    () =>
+      location.state?.partKind.id === NodifiEnumKindsPart.Partner ||
+      location.state?.partKind.id === NodifiEnumKindsPart.Trustee
+        ? `Add ${location.state?.partKind.name} (Individual)`
+        : `Add ${location.state?.partKind.name}`,
+    [location.state?.partKind.name, location.state?.partKind.id]
+  );
 
   if (!application || !node || !structure) {
     console.error('Missing required parameters: application, node, or structure');

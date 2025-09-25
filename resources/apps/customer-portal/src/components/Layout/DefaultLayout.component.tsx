@@ -4,7 +4,7 @@ import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation } from '@nodifi/ui';
-import { Outlet } from 'react-router-dom';
+import { Outlet, ScrollRestoration } from 'react-router-dom';
 
 export const DefaultLayout = () => {
   const { logout } = useAuth();
@@ -24,16 +24,23 @@ export const DefaultLayout = () => {
   ];
 
   return (
-    <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
+    <Stack
+      direction={'column'}
+      sx={{ display: 'flex', minHeight: ['100dvh', '-webkit-fill-available', '100vh'], width: '100%' }}
+    >
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
           <FloatingNavigation logos={theme.palette.branding?.logos} items={navigationItems} onLogout={logout} />
         </Stack>
 
-        <Stack sx={{ height: '100vh', width: '100%' }}>
+        <Stack
+          sx={{ height: ['100dvh', '-webkit-fill-available', '100vh'], width: '100%', paddingLeft: { xs: 0, sm: 4 } }}
+        >
           <Outlet />
         </Stack>
       </Stack>
+
+      <ScrollRestoration />
     </Stack>
   );
 };

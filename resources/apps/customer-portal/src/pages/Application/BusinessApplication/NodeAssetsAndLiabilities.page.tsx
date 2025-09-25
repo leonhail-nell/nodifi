@@ -102,7 +102,7 @@ const NodeAssetsAndLiabilities = () => {
             structure,
             nodeId
           )}
-          label={'Business Overview'}
+          label={isPerson ? 'Person Overview' : 'Business Overview'}
         />
 
         <PageTitle title={'Assets & Liabilities'} />
@@ -110,7 +110,7 @@ const NodeAssetsAndLiabilities = () => {
 
       <PageContent flexGrow={1} isLoading={pageLoading}>
         {hasNoAssetsAndLiabilities ? (
-          <AssetsAndLiabilitiesEmpty onAddAssetOrLiabilityClick={handleAddClick} />
+          <AssetsAndLiabilitiesEmpty onAddAssetOrLiability={handleAddClick} />
         ) : isPerson && personAssetsAndLiabilitiesIsSuccess ? (
           <AssetsAndLiabilitiesIndex
             assetsAndLiabilities={personAssetsAndLiabilities}

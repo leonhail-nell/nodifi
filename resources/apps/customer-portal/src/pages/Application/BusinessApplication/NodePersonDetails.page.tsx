@@ -1,0 +1,138 @@
+import { paths } from '@/routes/paths';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  CustomerPersonalDetails,
+  editPersonDetailsSchema,
+  EditPersonDetailsSchemaType,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  RoleTreeEditPersonFormDefaults,
+  useNode,
+  useNotifications,
+  usePerson,
+  useUpdatePerson,
+} from '@nodifi/ui';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+
+const NodePersonDetails = () => {
+  const { application, structure, node: nodeId } = useParams();
+  const navigate = useNavigate();
+  const { addNotification } = useNotifications();
+  const { data: node } = useNode(application, nodeId);
+  const { mutate: updatePerson, isPending } = useUpdatePerson();
+  const { data: person, isSuccess, isFetching } = usePerson(application, node?.entity.id);
+
+  const methods = useForm<EditPersonDetailsSchemaType>({
+    defaultValues: RoleTreeEditPersonFormDefaults,
+    ...(isSuccess ? { values: person } : {}),
+    mode: 'onBlur',
+    resolver: zodResolver(editPersonDetailsSchema),
+  });
+
+  const {
+    handleSubmit,
+    formState: { isDirty },
+  } = methods;
+
+  const handleUpdate = () => {
+    if (!isDirty) {
+      return;
+    }
+
+    if (!application || !node?.entity.id || !nodeId || !structure) {
+      return addNotification({
+        title: 'Application or person ID is missing',
+        severity: 'error',
+      });
+    }
+
+    handleSubmit(
+      (data) => {
+        updatePerson(
+          {
+            application,
+            person: node?.entity.id,
+            data,
+          },
+          {
+            onSuccess: () => {
+              addNotification({ title: 'Person details updated successfully', severity: 'success' });
+              navigate(
+                paths.applications.application.business.entities.structure.node.details.href(
+                  application,
+                  structure,
+                  nodeId
+                )
+              );
+            },
+            onError: () => {
+              addNotification({ title: 'Failed to update person details', severity: 'error' });
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  };
+
+  if (!application || !nodeId || !structure || !node?.entity?.id) {
+    console.error('Missing required parameters: application, node, or structure');
+
+    return null;
+  }
+
+  return (
+    <PageContainer disableGutters={false} size={'lg'}>
+      <PageHeader>
+        <NavigationBack
+          to={paths.applications.application.business.entities.structure.node.details.href(
+            application,
+            structure,
+            nodeId
+          )}
+          label={'Person Overview'}
+        />
+        <PageTitle title={'Edit Person Details'} />
+      </PageHeader>
+
+      <PageContent isLoading={!!isFetching}>
+        <FormProvider {...methods}>
+          <CustomerPersonalDetails
+            applicationId={application}
+            personId={node.entity.id}
+            driversLicenceState={person?.idInformation.driversLicence.state || undefined}
+            passportCountryOfIssue={person?.idInformation.passport.countryOfIssue || undefined}
+          />
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleUpdate,
+          buttonProps: {
+            loading: isPending,
+          },
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () =>
+            navigate(
+              paths.applications.application.business.entities.structure.node.details.href(
+                application,
+                structure,
+                nodeId
+              )
+            ),
+        }}
+      />
+    </PageContainer>
+  );
+};
+
+export default NodePersonDetails;

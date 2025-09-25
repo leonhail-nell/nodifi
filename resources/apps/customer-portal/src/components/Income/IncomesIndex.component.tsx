@@ -1,18 +1,15 @@
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { KeyValue, LayoutGrid, LayoutGridItem, StyledListItem } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 type IncomesIndexProps = {
-  applicationId: string;
-  personId: string;
   incomeData?: App.ApplicationForms.Incomes.Data.Responses.IncomeOverviewData;
+  onAddIncome: () => void;
+  onEditIncome: (incomeId: string) => void;
 };
 
-export const IncomesIndex = ({ applicationId, personId, incomeData }: IncomesIndexProps) => {
-  const navigate = useNavigate();
+export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesIndexProps) => {
   const hasCurrentIncome = useMemo(() => (incomeData?.currentIncomes?.length ?? 0) > 0, [incomeData]);
   const hasPreviousIncome = useMemo(() => (incomeData?.previousIncomes?.length ?? 0) > 0, [incomeData]);
 
@@ -37,13 +34,7 @@ export const IncomesIndex = ({ applicationId, personId, incomeData }: IncomesInd
           sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'flex-end' }, alignItems: 'center' }}
           breakPoints={{ xs: 12, sm: 4 }}
         >
-          <Button
-            startIcon={<Add />}
-            onClick={() =>
-              navigate(paths.applications.application.individual.income.create.href(applicationId, personId))
-            }
-            variant={'contained'}
-          >
+          <Button startIcon={<Add />} onClick={onAddIncome} variant={'contained'}>
             Add
           </Button>
         </LayoutGridItem>
@@ -61,11 +52,7 @@ export const IncomesIndex = ({ applicationId, personId, incomeData }: IncomesInd
                   title={income.kind?.name || 'Unknown Income'}
                   subtitle={income.dateRange ?? 'No Start Date'}
                   secondaryTitle={`${income.monthlyAmount?.currency || '$0.00'} /mth`}
-                  onClick={() => {
-                    navigate(
-                      paths.applications.application.individual.income.edit.href(applicationId, personId, income.id)
-                    );
-                  }}
+                  onClick={() => onEditIncome(income.id)}
                   isLastRow={index === incomeData.currentIncomes.length - 1}
                 />
               ))
@@ -85,11 +72,7 @@ export const IncomesIndex = ({ applicationId, personId, incomeData }: IncomesInd
                   key={income.id}
                   title={income.kind?.name || 'Unknown Income'}
                   subtitle={income.dateRange ?? 'No Start Date'}
-                  onClick={() =>
-                    navigate(
-                      paths.applications.application.individual.income.edit.href(applicationId, personId, income.id)
-                    )
-                  }
+                  onClick={() => onEditIncome(income.id)}
                   isLastRow={index === incomeData.previousIncomes.length - 1}
                 />
               ))}

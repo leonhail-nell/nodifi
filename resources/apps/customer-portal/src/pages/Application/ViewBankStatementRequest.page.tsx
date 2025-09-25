@@ -24,8 +24,8 @@ const ViewBankStatementRequest = () => {
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
-      <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.application.individual.href(application)} label={'Application'} />
+      <PageHeader>
+        <NavigationBack to={paths.applications.application.href(application)} label={'Application'} />
         <Typography variant={'h2'}>{'Bank Statement Request'}</Typography>
       </PageHeader>
 

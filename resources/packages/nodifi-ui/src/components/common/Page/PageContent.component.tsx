@@ -8,7 +8,7 @@ export interface PageContentProps extends ComponentProps<typeof Stack> {
 
 export const PageContent = ({ isLoading, children, ...rest }: PageContentProps) => {
   return (
-    <Stack flexGrow={1} pb={4} position={'relative'} {...rest}>
+    <Stack flexGrow={1} paddingBottom={{ xs: 8, sm: 4 }} position={'relative'} {...rest}>
       {isLoading && (
         <Box
           sx={{

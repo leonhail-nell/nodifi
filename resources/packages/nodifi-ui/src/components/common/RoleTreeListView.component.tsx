@@ -85,11 +85,11 @@ export const RoleTreeListView = ({
       </ToggleButtonGroup>
 
       {currentStructure && (
-        <>
+        <Stack width={'100%'}>
           <Stack
             direction={'row'}
             justifyContent={'space-between'}
-            sx={{ borderBottom: 1, borderColor: 'divider', width: '100%' }}
+            sx={{ position: 'relative', borderBottom: 1, borderColor: 'divider', marginX: -2 }}
           >
             <Tabs variant={'scrollable'} scrollButtons={'auto'} value={currentStructureId}>
               {roleTree?.structures?.map((rootStructure, index) => (
@@ -101,6 +101,7 @@ export const RoleTreeListView = ({
                   sx={{ maxWidth: '250px' }}
                   label={tabLabel(rootStructure, currentStructureId === rootStructure.id)}
                   value={rootStructure.id}
+                  preventScrollReset
                 />
               ))}
             </Tabs>
@@ -112,10 +113,8 @@ export const RoleTreeListView = ({
             </Stack>
           </Stack>
 
-          <List disablePadding sx={{ width: '100%' }}>
-            {renderTreeNodes([currentStructure])}
-          </List>
-        </>
+          <List disablePadding>{renderTreeNodes([currentStructure])}</List>
+        </Stack>
       )}
 
       <Button

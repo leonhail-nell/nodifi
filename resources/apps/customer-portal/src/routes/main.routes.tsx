@@ -228,6 +228,14 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                                             '@/pages/Application/BusinessApplication/NodeBusinessDetails.page'
                                           ).then(convertModule()),
                                       },
+                                      {
+                                        path: paths.applications.application.business.entities.structure.node.details
+                                          .person.path,
+                                        lazy: async () =>
+                                          await import(
+                                            '@/pages/Application/BusinessApplication/NodePersonDetails.page'
+                                          ).then(convertModule()),
+                                      },
                                     ],
                                   },
                                   {
@@ -239,6 +247,43 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                                         lazy: async () =>
                                           await import(
                                             '@/pages/Application/BusinessApplication/NodeBusinessIncome.page'
+                                          ).then(convertModule()),
+                                      },
+                                      {
+                                        path: paths.applications.application.business.entities.structure.node.income
+                                          .person.path,
+                                        children: [
+                                          {
+                                            index: true,
+                                            lazy: async () =>
+                                              await import('@/pages/Application/IncomeDetails.page').then(
+                                                convertModule()
+                                              ),
+                                          },
+                                          {
+                                            path: paths.applications.application.business.entities.structure.node.income
+                                              .person.create.path,
+                                            lazy: async () =>
+                                              await import('@/pages/Application/AddIncome.page').then(convertModule()),
+                                          },
+                                          {
+                                            path: paths.applications.application.business.entities.structure.node.income
+                                              .person.edit.path,
+                                            lazy: async () =>
+                                              await import('@/pages/Application/EditIncome.page').then(convertModule()),
+                                          },
+                                        ],
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.node.expenses.path,
+                                    children: [
+                                      {
+                                        index: true,
+                                        lazy: async () =>
+                                          await import(
+                                            '@/pages/Application/BusinessApplication/NodePersonExpenses.page'
                                           ).then(convertModule()),
                                       },
                                     ],

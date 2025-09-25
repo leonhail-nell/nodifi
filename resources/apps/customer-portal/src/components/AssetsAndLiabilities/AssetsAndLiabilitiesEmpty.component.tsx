@@ -2,10 +2,10 @@ import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 
 type AssetsAndLiabilitiesEmptyProps = {
-  onAddAssetOrLiabilityClick: () => void;
+  onAddAssetOrLiability: () => void;
 };
 
-export const AssetsAndLiabilitiesEmpty = ({ onAddAssetOrLiabilityClick }: AssetsAndLiabilitiesEmptyProps) => {
+export const AssetsAndLiabilitiesEmpty = ({ onAddAssetOrLiability }: AssetsAndLiabilitiesEmptyProps) => {
   return (
     <Stack spacing={2} alignItems={'flex-start'} justifyContent={'center'}>
       <Typography variant={'h3'} color={'textSecondary'}>
@@ -17,7 +17,7 @@ export const AssetsAndLiabilitiesEmpty = ({ onAddAssetOrLiabilityClick }: Assets
         your application.
       </Typography>
 
-      <Button startIcon={<Add />} variant={'contained'} onClick={onAddAssetOrLiabilityClick}>
+      <Button startIcon={<Add />} variant={'contained'} onClick={onAddAssetOrLiability}>
         Add
       </Button>
     </Stack>

@@ -232,7 +232,7 @@ const PersonDetails = () => {
       </PageHeader>
 
       <FormProvider {...methods}>
-        <PageContent isLoading={!!isFetching} spacing={2} paddingBottom={{ xs: 10, sm: 4 }}>
+        <PageContent isLoading={!!isFetching} spacing={2}>
           <CustomerPersonalDetails
             applicationId={application}
             personId={person}

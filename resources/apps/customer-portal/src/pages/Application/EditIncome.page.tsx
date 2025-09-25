@@ -24,11 +24,11 @@ import {
   useUpdateIncome,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const EditIncome = () => {
-  const { application, person, income } = useParams();
+  const { application, structure, node, person, income } = useParams();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const {
     data: incomeData,
@@ -148,10 +148,27 @@ const EditIncome = () => {
     ...(isSuccess && { values: incomeData }),
     mode: 'onBlur',
   });
-  const { control, watch, handleSubmit } = methods;
+  const { control, handleSubmit } = methods;
 
-  const kind = watch('kind');
-  const situation = watch('situation');
+  const [kind, situation] = useWatch({ control, name: ['kind', 'situation'] });
+
+  const navigateBack = useCallback(() => {
+    if (!application || !person) {
+      console.error('No application ID or person ID found');
+      return;
+    }
+    if (structure && node) {
+      return navigate(
+        paths.applications.application.business.entities.structure.node.income.person.href(
+          application,
+          structure,
+          node,
+          person
+        )
+      );
+    }
+    return navigate(paths.applications.application.individual.income.person.href(application, person));
+  }, [application, node, person, structure, navigate]);
 
   const title = useMemo(() => {
     const kindName = t(`kinds:${kind}`);
@@ -179,7 +196,7 @@ const EditIncome = () => {
           {
             onSuccess: () => {
               addNotification({ title: 'Successfully income updated', severity: 'success' });
-              navigate(paths.applications.application.individual.income.person.href(application, person));
+              navigateBack();
             },
             onError: () => {
               addNotification({ title: 'Failed to edit employment', severity: 'error' });
@@ -189,7 +206,7 @@ const EditIncome = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [application, person, income, handleSubmit, updateIncome, addNotification, navigate]);
+  }, [application, person, income, handleSubmit, updateIncome, addNotification, navigateBack]);
 
   const handleDeleteIncome = useCallback(() => {
     if (!application || !person || !income) return;
@@ -199,24 +216,23 @@ const EditIncome = () => {
       {
         onSuccess: () => {
           close();
-          navigate(paths.applications.application.individual.income.person.href(application, person));
+          navigateBack();
         },
         onError: () => {
           addNotification({ title: 'Failed to delete income', severity: 'error' });
         },
       }
     );
-  }, [addNotification, application, close, deleteIncome, income, navigate, person]);
+  }, [addNotification, application, close, deleteIncome, income, navigateBack, person]);
 
   if (!application || !person) {
     return null;
   }
 
   return (
-    <PageContainer size={kind ? 'xl' : 'sm'} disableGutters={false}>
+    <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.income.person.href(application, person)} />
-
+        <NavigationBack label={'Income Details'} buttonProps={{ onClick: navigateBack }} />
         <PageTitle title={title} subtitle={applicantIncomes?.name} />
       </PageHeader>
 
@@ -249,7 +265,7 @@ const EditIncome = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.individual.income.person.href(application, person)),
+          onClick: navigateBack,
         }}
         tertiaryAction={{
           text: 'Delete',

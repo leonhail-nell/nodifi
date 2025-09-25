@@ -57,7 +57,7 @@ const CreateAssetsAndLiabilities = () => {
   }, [applicants, isBusiness, entity]);
 
   const assignedToKind = useMemo(() => {
-    if (node?.entity?.kind.id !== NodifiEnumKindsPerson.Person) {
+    if (node?.entity?.parentKind.id !== NodifiEnumKindsPerson.Person) {
       return NodifiEnumKindsBusiness.Business;
     }
     return NodifiEnumKindsPerson.Person;

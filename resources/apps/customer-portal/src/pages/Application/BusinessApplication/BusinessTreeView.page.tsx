@@ -37,8 +37,12 @@ export const BusinessTreeView = () => {
         <PageTitle title={'Ownership Tree'} />
       </PageHeader>
 
-      <PageContent isLoading={isLoading} height={'100vh'}>
-        <Stack direction={'row'} justifyContent={'space-between'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+      <PageContent isLoading={isLoading} height={['100dvh', '100vh']}>
+        <Stack
+          direction={'row'}
+          justifyContent={'space-between'}
+          sx={{ borderBottom: 1, borderColor: 'divider', marginX: -2 }}
+        >
           <Tabs variant={'scrollable'} scrollButtons={'auto'} value={structure}>
             {applicationData.roleTree.structures.map((rootStructure, index) => (
               <Tab
@@ -46,6 +50,7 @@ export const BusinessTreeView = () => {
                 key={index}
                 component={Link}
                 to={paths.applications.application.business.entities.structure.href(application, rootStructure.id)}
+                preventScrollReset
                 sx={{ maxWidth: '250px' }}
                 label={
                   <Stack alignItems={'self-start'} width={'100%'}>

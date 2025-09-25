@@ -52,7 +52,7 @@ const AssetsAndLiabilitiesDetails = () => {
 
       <PageContent>
         {hasNoAssetsAndLiabilities ? (
-          <AssetsAndLiabilitiesEmpty onAddAssetOrLiabilityClick={handleAddClick} />
+          <AssetsAndLiabilitiesEmpty onAddAssetOrLiability={handleAddClick} />
         ) : (
           <AssetsAndLiabilitiesIndex
             assetsAndLiabilities={assetsLiabilities?.household ?? assetsLiabilities?.primary}

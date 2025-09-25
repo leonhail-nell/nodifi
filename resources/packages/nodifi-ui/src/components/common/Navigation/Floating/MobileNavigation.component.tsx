@@ -87,7 +87,7 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
       <Motion
         key={'sidebar-grow'}
         type={'grow'}
-        value={'100vh'}
+        value={'100dvh'}
         ease={EasingValue.Linear}
         animate={isOpen}
         initial={{
@@ -100,7 +100,12 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
           zIndex: 1050,
         }}
       >
-        <StyledMobileNavigation height={'100vh'} width={'100%'} pattern={pattern} gradient={gradient}>
+        <StyledMobileNavigation
+          height={['100dvh', '-webkit-fill-available', '100vh']}
+          width={'100%'}
+          pattern={pattern}
+          gradient={gradient}
+        >
           <Stack direction={'row'} alignItems={'center'} paddingY={4} paddingX={1.5}>
             <IconButton onClick={() => setIsOpen((prev) => !prev)}>
               <Close

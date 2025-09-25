@@ -1,16 +1,11 @@
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
 
 type IncomesEmptyProps = {
-  applicationId: string;
-  personId: string;
+  onAddIncome: () => void;
 };
 
-export const IncomesEmpty = ({ applicationId, personId }: IncomesEmptyProps) => {
-  const navigate = useNavigate();
-
+export const IncomesEmpty = ({ onAddIncome }: IncomesEmptyProps) => {
   return (
     <Stack spacing={2} alignItems={'flex-start'} justifyContent={'center'}>
       <Typography variant={'h3'} color={'textSecondary'}>
@@ -28,11 +23,7 @@ export const IncomesEmpty = ({ applicationId, personId }: IncomesEmptyProps) => 
         </Typography>
       </Typography>
 
-      <Button
-        startIcon={<Add />}
-        onClick={() => navigate(paths.applications.application.individual.income.create.href(applicationId, personId))}
-        variant={'contained'}
-      >
+      <Button startIcon={<Add />} onClick={onAddIncome} variant={'contained'}>
         Income
       </Button>
     </Stack>

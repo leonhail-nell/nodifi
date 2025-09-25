@@ -25,7 +25,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 const AddIncome = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { application, person } = useParams();
+  const { application, person, structure, node } = useParams();
   const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
 
@@ -38,6 +38,24 @@ const AddIncome = () => {
       ).length > 0,
     [applicantIncomes?.currentIncomes]
   );
+
+  const navigateBack = useCallback(() => {
+    if (!application || !person) {
+      console.error('No application ID or person ID found');
+      return;
+    }
+    if (structure && node) {
+      return navigate(
+        paths.applications.application.business.entities.structure.node.income.person.href(
+          application,
+          structure,
+          node,
+          person
+        )
+      );
+    }
+    return navigate(paths.applications.application.individual.income.person.href(application, person));
+  }, [application, node, person, structure, navigate]);
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -84,7 +102,7 @@ const AddIncome = () => {
           {
             onSuccess: () => {
               addNotification({ title: 'Successfully income added', severity: 'success' });
-              navigate(paths.applications.application.individual.income.person.href(application, person));
+              navigateBack();
             },
             onError: () => {
               addNotification({ title: 'Failed to add income', severity: 'error' });
@@ -94,16 +112,16 @@ const AddIncome = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
+  }, [addNotification, application, createIncome, handleSubmit, navigateBack, person]);
 
   if (!application || !person) {
     return null;
   }
 
   return (
-    <PageContainer size={kind ? 'xl' : 'sm'} disableGutters={false}>
+    <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.income.person.href(application, person)} />
+        <NavigationBack label={'Income Details'} buttonProps={{ onClick: navigateBack }} />
 
         <PageTitle title={'Add Income'} subtitle={applicantIncomes?.name} />
       </PageHeader>
@@ -132,7 +150,7 @@ const AddIncome = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate(paths.applications.application.individual.income.person.href(application, person)),
+            onClick: navigateBack,
           }}
         />
       )}
