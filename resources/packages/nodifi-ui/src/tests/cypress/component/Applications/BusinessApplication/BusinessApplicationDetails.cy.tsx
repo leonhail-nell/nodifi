@@ -102,7 +102,6 @@ describe('Business application details', () => {
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
     cy.contains('h6', NodifiEnumValuesApplicationStatus.Draft).should('exist');
-    cy.contains('button', 'Submit To Lender').should('not.exist');
     cy.clickButton('Submit Co-Pilot');
 
     cy.get('[role="dialog"]')
@@ -162,7 +161,6 @@ describe('Business application details', () => {
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
     cy.contains('h6', EnablementEnumsCoPilotStatus.Submitted).should('exist');
-    cy.contains('button', 'Submit To Lender').should('not.exist');
     cy.contains('button', 'Edit Application').should('be.disabled');
 
     cy.contains('This application is locked and can not been edited at this time.').should('exist');
@@ -230,7 +228,6 @@ describe('Business application details', () => {
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
     cy.contains('h6', NodifiEnumValuesApplicationStatus.Review).should('exist');
-    cy.contains('button', 'Submit To Lender').should('exist');
     cy.contains('button', 'Edit Application').should('not.be.disabled');
 
     cy.worker([
@@ -335,7 +332,6 @@ describe('Business application details', () => {
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
     cy.contains('h6', NodifiEnumValuesApplicationStatus.Draft).should('exist');
-    cy.contains('button', 'Submit To Lender').should('not.exist');
     cy.contains('Submit Co-Pilot').should('exist').click();
 
     cy.get('[role="dialog"]')

@@ -3,20 +3,17 @@ import { Stack } from '@mui/material';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LendersWithoutFlow, Modal } from '../../constants';
+import { Modal } from '../../constants';
 import {
   useApplication,
   useBusinessOrCommercialLayoutRoute,
   useCurrentUser,
   useFeatureAccess,
-  useGetLenderFlow,
   useModal,
   useRoleTree,
   useSubmitApiStatus,
   useSubmitCoPilotApplication,
-  useSubmitToLender,
 } from '../../hooks';
-import { useNotifications } from '../../providers';
 import { PageTitle } from '../common/Page/PageTitle.component';
 import { ApplicationHeaderMenu } from './ApplicationHeaderMenu.component';
 import { ApplicationStatusStage } from './ApplicationStatusStage.component';
@@ -33,11 +30,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
   const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
   const { isLoading: isSubmittingCoPilot } = useSubmitCoPilotApplication();
-  const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
-  const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(
-    application,
-    !applicationData?.applicationUserContext?.isCoPilotReferredBy
-  );
   const {
     isFetching: isSubmitApiStatusFetching,
     error: submitApiStatusError,
@@ -48,7 +40,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   );
 
   const { isAccessible, currentUser } = useFeatureAccess();
-  const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
@@ -67,18 +58,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, []);
 
   const showFactFindToggle = useMemo(() => applicationData?.showFactFind ?? false, [applicationData]);
-
-  const showSubmitToLenderButton = useMemo(() => {
-    return (
-      isAccessible('canSelectIntegrations') &&
-      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
-      !applicationData?.applicationUserContext?.isCoPilotReferredBy
-    );
-  }, [
-    applicationData?.applicationFormType,
-    applicationData?.applicationUserContext?.isCoPilotReferredBy,
-    isAccessible,
-  ]);
 
   const showSubmitViaApiButton = useMemo(() => {
     return (
@@ -114,36 +93,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     currentUser?.user?.defaultGroup?.canSubmitCoPilot,
     isSubmittingCoPilot,
   ]);
-
-  const shouldNotRedirectToLenderFlow = useMemo(() => {
-    return LendersWithoutFlow.includes(applicationData?.loan?.lender?.slug ?? '');
-  }, [applicationData?.loan?.lender?.slug]);
-
-  const handleSubmitToLender = useCallback(async () => {
-    if (shouldNotRedirectToLenderFlow) {
-      submitToLender(
-        {
-          application,
-        },
-        {
-          onSuccess: () => {
-            addNotification({
-              title: 'Details submitted to lender successfully!',
-              severity: 'success',
-            });
-          },
-          onError: () => {
-            addNotification({
-              title: 'Failed to submit details to lender.',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    } else {
-      navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
-    }
-  }, [shouldNotRedirectToLenderFlow, submitToLender, application, addNotification, navigate, applicationData?.guid]);
 
   const handleSubmitViaApi = useCallback(async () => {
     navigate(`/v2/applications/${applicationData?.guid}/submission-acknowledgements`);
@@ -228,17 +177,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             },
           ]
         : []),
-      ...(showSubmitToLenderButton
-        ? [
-            {
-              label: 'Submit To Lender',
-              onClick: handleSubmitToLender,
-              disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
-              loading: isLenderFlowFetching || isSubmittingToLender,
-              tooltip: lenderFlow?.message,
-            },
-          ]
-        : []),
       ...(showCoPilotButton
         ? [
             {
@@ -262,14 +200,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       },
     ],
     [
-      showSubmitToLenderButton,
       showDirectIntegrationsButton,
-      handleSubmitToLender,
       handleSubmitViaApi,
-      isLenderFlowFetching,
-      isSubmittingToLender,
-      lenderFlow?.flow,
-      lenderFlow?.message,
       showCoPilotButton,
       openSubmitCoPilotDialog,
       coPilotDisabled,
