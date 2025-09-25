@@ -10,6 +10,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -283,3 +284,31 @@ it('creates a formatted full address from the relevant group fields', function (
     'missing postcode' => ['123 Fake Street, Sydney, New South Wales', '123 Fake Street', 'Sydney', AuState::NSW, null],
     'missing all' => ['', null, null, null, null],
 ]);
+
+it('throws mysql error if group is active and not unique slug', function () {
+    $this->expectException(QueryException::class);
+
+    Group::factory()->create([
+        'active' => 1,
+        'slug' => 'not-unique-slug',
+    ]);
+
+    Group::factory()->create([
+        'active' => 1,
+        'slug' => 'not-unique-slug',
+    ]);
+});
+
+it('should create a group if other is not active', function () {
+    Group::factory()->create([
+        'active' => 0,
+        'slug' => 'not-unique-slug',
+    ]);
+
+    Group::factory()->create([
+        'active' => 1,
+        'slug' => 'not-unique-slug',
+    ]);
+
+    expect(Group::where('slug', 'not-unique-slug')->count())->toBe(2);
+});
