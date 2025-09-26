@@ -29,6 +29,7 @@ export interface NavigationProps {
   logos: {
     small: { light: string; dark: string };
     large: { light: string; dark: string };
+    crmLogo?: string;
   };
   pattern?: string;
   items: NavigationItem[];

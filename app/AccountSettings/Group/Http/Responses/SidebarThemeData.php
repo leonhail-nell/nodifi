@@ -26,7 +26,7 @@ class SidebarThemeData extends Data
             main: $groupThemeData->sidebarColour ?? '#201547',
             contrast: $groupThemeData->sidebarContrastColour ?? '#FFFFFF',
             contrastText: $groupThemeData->sidebarTextColour ?? '#FFFFFF',
-            logoPreference: BrandLogoPreference::tryFromNull($groupThemeData->sidebarLogoPreference) ?? BrandLogoPreference::Light,
+            logoPreference: BrandLogoPreference::tryFromNull($groupThemeData->sidebarLogoPreference) ?? BrandLogoPreference::Dark,
         );
     }
 }

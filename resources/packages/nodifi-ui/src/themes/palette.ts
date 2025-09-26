@@ -53,6 +53,7 @@ declare module '@mui/material/styles/createPalette' {
           light: string;
           dark: string;
         };
+        crmLogo?: string;
       };
     };
   }

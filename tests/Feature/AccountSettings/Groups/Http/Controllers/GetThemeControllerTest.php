@@ -86,7 +86,7 @@ describe(GetThemeController::class, function () {
                     ->sidebar->main->toEqual('#201547')
                     ->sidebar->contrast->toEqual('#FFFFFF')
                     ->sidebar->contrastText->toEqual('#FFFFFF')
-                    ->sidebar->logoPreference->toEqual(BrandLogoPreference::Light->value)
+                    ->sidebar->logoPreference->toEqual(BrandLogoPreference::Dark->value)
             );
     });
 });

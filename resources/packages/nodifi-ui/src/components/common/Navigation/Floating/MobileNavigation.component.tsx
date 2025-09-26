@@ -78,8 +78,14 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
         </IconButton>
 
         <Stack height={'32px'}>
-          {logos.large.dark && (
-            <Box component="img" src={logos.large.dark} alt={'sidebar-logo'} height={'auto'} maxHeight={'100%'} />
+          {(logos.large.dark || logos.crmLogo) && (
+            <Box
+              component="img"
+              src={logos.large.dark ?? logos.crmLogo}
+              alt={'sidebar-logo'}
+              height={'auto'}
+              maxHeight={'100%'}
+            />
           )}
         </Stack>
       </Stack>

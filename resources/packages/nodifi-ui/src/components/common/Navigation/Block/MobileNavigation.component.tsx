@@ -70,8 +70,15 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, footer }: Na
         <IconButton onClick={() => setIsOpen((prev) => !prev)}>
           <Menu fontSize={'medium'} color={'primary'} />
         </IconButton>
-
-        <Box component="img" src={logos.large.dark} alt={'sidebar-logo'} maxHeight={'32px'} />
+        {(logos.large.dark || logos.crmLogo) && (
+          <Box
+            component="img"
+            src={logos.large.dark ?? logos.crmLogo}
+            alt={'sidebar-logo'}
+            height={'auto'}
+            maxHeight={'100%'}
+          />
+        )}
       </Stack>
 
       <Motion

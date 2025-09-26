@@ -15,6 +15,6 @@ export const getThemeLogo = ({ logos, size, preference }: GetThemeLogo): string 
     case EnumsBrandLogoPreference.Light:
       return logos[size].light;
     default:
-      return null;
+      return logos.crmLogo ?? null;
   }
 };

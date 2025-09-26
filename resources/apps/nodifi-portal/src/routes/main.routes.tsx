@@ -3,7 +3,7 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
-import { ApplicationErrorBoundary, PageLoader, QueryKeys, systemManagementRoutes } from '@nodifi/ui';
+import { ApplicationErrorBoundary, PageLoader, QueryKeys } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
@@ -18,6 +18,7 @@ import { newReferralRoutes } from './newReferral.routes';
 import { nodifiCRMRedirectRoutes } from './nodifiCRMRedirect.routes';
 import { paths } from './paths';
 import { quotesRoutes } from './quotes.routes';
+import { systemManagementRoutes } from './systemManagement.routes';
 import { toolsRoutes } from './tools.routes';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
