@@ -12,15 +12,17 @@ const ADDRESS_FIELD_DEFAULT = 'address';
 export interface AddressFieldProps extends FieldWrapperProps {
   name?: string;
   breakPoints?: LayoutGridProps['breakPoints'];
+  showManualAddress?: boolean;
 }
 
 export const AddressField = ({
   name = ADDRESS_FIELD_DEFAULT,
   label = 'Address',
   breakPoints,
+  showManualAddress,
   ...rest
 }: AddressFieldProps) => {
-  const [manualEntry, setManualEntry] = useState(false);
+  const [manualEntry, setManualEntry] = useState(showManualAddress || false);
   const { watch, setValue } = useFormContext<{ [key: string]: AddressFieldFormSchemaType }>();
 
   const addressUpdate = useCallback(

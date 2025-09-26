@@ -1,9 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
-import { Box, Button, Stack } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { IdInformationDefaultValues, Modal } from '../../../constants';
@@ -28,7 +28,7 @@ import { CopyApplicantAddressHistoryDrawer } from '../../Blocks/People/CopyAppli
 import { CopyExistingAddressDrawer } from '../../Blocks/People/CopyExistingAddressDrawer.component';
 import { CreditInformation } from '../../Blocks/People/CreditInformation.component';
 import { Dependants } from '../../Blocks/People/Dependants.component';
-import { EditAddressDrawer } from '../../Blocks/People/EditAddressDrawer.component';
+import { AddressFormMethods, EditAddressDrawer } from '../../Blocks/People/EditAddressDrawer.component';
 import { IdInformation } from '../../Blocks/People/IdInformation.component';
 import { PeopleDetails } from '../../Blocks/People/PeopleDetails.component';
 import { PageLoader } from '../../common/Page/PageLoader';
@@ -161,6 +161,7 @@ export const PeopleContent = () => {
   } = methods;
 
   const addresses = useMemo(() => personOccupancyHistory?.addresses, [personOccupancyHistory]);
+  const addressFormRef = useRef<AddressFormMethods | null>(null);
 
   const handleOpenEditAddress = (id?: string | null) => {
     setEditAddressId(id ?? undefined);
@@ -349,26 +350,19 @@ export const PeopleContent = () => {
       <FormProvider {...methods}>
         <Stack spacing={1}>
           <PeopleDetails />
-
           <Dependants />
-
           <CitizenshipInformation />
-
           <IdInformation />
-
           <CreditInformation />
-
-          <Box marginBottom={2}>
-            <AddressHistory
-              addresses={addresses ?? []}
-              onEdit={handleOpenEditAddress}
-              onAddAddress={openAddAddress}
-              onCopyExistingAddress={openCopyExistingDrawer}
-              onCopyApplicantAddressHistory={openCopyApplicantDrawer}
-              onDelete={handleDeleteAddress}
-            />
-          </Box>
-
+          <AddressHistory
+            ref={addressFormRef}
+            addresses={addresses ?? []}
+            onEdit={handleOpenEditAddress}
+            onAddAddress={openAddAddress}
+            onCopyExistingAddress={openCopyExistingDrawer}
+            onCopyApplicantAddressHistory={openCopyApplicantDrawer}
+            onDelete={handleDeleteAddress}
+          />
           <PeopleActions
             onClickChangeToApplicant={handleChangeToApplicant}
             onClickRemoveFromApplication={handleRemoveFromApplication}
@@ -380,6 +374,7 @@ export const PeopleContent = () => {
         </Stack>
 
         <EditAddressDrawer
+          ref={addressFormRef}
           personId={personId}
           applicationId={applicationId}
           addressId={editAddressId}
@@ -387,6 +382,7 @@ export const PeopleContent = () => {
           onClose={() => setEditAddressId(undefined)}
         />
         <EditAddressDrawer
+          ref={addressFormRef}
           personId={personId}
           applicationId={applicationId}
           addAddress

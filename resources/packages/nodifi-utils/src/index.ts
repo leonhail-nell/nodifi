@@ -2,6 +2,7 @@ export { fetchApplicationType } from './application';
 export { convertModule } from './convertModule';
 export { createThemePalette } from './createThemePalette';
 export { crmDataFromUser } from './crmDataFromUser';
+export { fullAddressString } from './fullAddressString';
 export { getColorSwatches } from './getColorSwatches';
 export { getSearchParamsFromRequest } from './getSearchParams';
 export { getThemeLogo } from './getThemeLogo';

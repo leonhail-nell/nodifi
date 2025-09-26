@@ -50,15 +50,10 @@ export const EditPersonDetails = ({ addresses, onDeleteAddress }: EditPersonDeta
     <>
       <Stack spacing={1}>
         <PeopleDetails />
-
         <Dependants />
-
         <CitizenshipInformation />
-
         <IdInformation />
-
         <CreditInformation />
-
         <AddressHistory
           addresses={addresses}
           onEdit={handleOpenEditAddress}

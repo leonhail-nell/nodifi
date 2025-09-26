@@ -21,7 +21,7 @@ export interface NodifiInsightsItem {
 export interface NodifiInsightsConfigItem {
   label: string;
   fieldId: string;
-  onAccept: (value: FieldValue) => void;
+  onAccept?: (value: FieldValue) => void;
 }
 
 export interface NodifiInsightsFieldMapping {
@@ -38,6 +38,7 @@ export interface UseReportDataIntegrationProps {
 
 export interface UseReportDataIntegrationReturn {
   insightsItems: NodifiInsightsItem[];
+  hasInsightsItems: boolean;
   handleAcceptData: (data: NodifiInsightsItem) => void;
   handleRejectData: (data: NodifiInsightsItem) => void;
 }

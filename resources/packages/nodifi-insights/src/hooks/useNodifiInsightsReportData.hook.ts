@@ -1,9 +1,17 @@
 import { useCallback, useMemo } from 'react';
-import { FieldValue, NodifiInsightsItem, UseReportDataIntegrationProps } from '../types';
+import {
+  FieldValue,
+  NodifiInsightsItem,
+  UseReportDataIntegrationProps,
+  UseReportDataIntegrationReturn,
+} from '../types';
 import { useApplicationInsights } from './useApplicationInsights.hook';
 import { useHideApplicationInsights } from './useHideApplicationInsights.hook';
 
-export const useNodifiInsightsReportData = ({ application, config }: UseReportDataIntegrationProps) => {
+export const useNodifiInsightsReportData = ({
+  application,
+  config,
+}: UseReportDataIntegrationProps): UseReportDataIntegrationReturn => {
   const { data: insightsData } = useApplicationInsights(application);
   const { mutate: hideInsight } = useHideApplicationInsights();
 
@@ -28,7 +36,7 @@ export const useNodifiInsightsReportData = ({ application, config }: UseReportDa
             return {
               value: dataItem.value ?? '',
               label: matchedItem.label,
-              onAccept: (value: FieldValue) => matchedItem.onAccept(value),
+              onAccept: (value: FieldValue) => matchedItem.onAccept?.(value),
             };
           })
           .filter((item): item is NonNullable<typeof item> => item !== null);
@@ -43,6 +51,13 @@ export const useNodifiInsightsReportData = ({ application, config }: UseReportDa
         };
       });
   }, [insightsData, config]);
+
+  const flatInsightsItems = useMemo(() => insightsItems.flatMap((insight) => insight.items), [insightsItems]);
+
+  const hasInsightsItems = useMemo(
+    () => insightsItems && insightsItems.length > 0 && flatInsightsItems.length > 0,
+    [insightsItems, flatInsightsItems]
+  );
 
   const handleAcceptData = useCallback(
     (data: NodifiInsightsItem) => {
@@ -64,6 +79,7 @@ export const useNodifiInsightsReportData = ({ application, config }: UseReportDa
 
   return {
     insightsItems,
+    hasInsightsItems,
     handleAcceptData,
     handleRejectData,
   };

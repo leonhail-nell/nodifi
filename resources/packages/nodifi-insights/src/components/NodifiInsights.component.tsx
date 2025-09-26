@@ -5,14 +5,17 @@ import { NodifiInsightsProps } from '../types';
 import { NodifiInsightsCard } from './NodifiInsightsCard.component';
 
 export const NodifiInsights = ({ tooltip, application, config }: NodifiInsightsProps) => {
-  const { insightsItems, handleAcceptData, handleRejectData } = useNodifiInsightsReportData({
+  const { insightsItems, hasInsightsItems, handleAcceptData, handleRejectData } = useNodifiInsightsReportData({
     application,
     config,
   });
+
   const [showHidden, setShowHidden] = useState(false);
 
+  if (!hasInsightsItems) return null;
+
   return (
-    <Stack direction="row" spacing={1} flexWrap="wrap" mb={2} useFlexGap>
+    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
       <Stack>
         <Tooltip title={tooltip} placement="top">
           <Box
