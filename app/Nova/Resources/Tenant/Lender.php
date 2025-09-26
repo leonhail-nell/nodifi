@@ -7,16 +7,20 @@ namespace App\Nova\Resources\Tenant;
 use App\Nova\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\FormData;
 use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Storage;
 
+/**
+ * @mixin \App\Models\Application\Lender
+ */
 class Lender extends Resource
 {
     /**
@@ -42,6 +46,11 @@ class Lender extends Resource
         'name',
     ];
 
+    public function title()
+    {
+        return "{$this->name} ({$this->slug})";
+    }
+
     /**
      * Get the fields displayed by the resource.
      */
@@ -55,6 +64,13 @@ class Lender extends Resource
             Text::make('Name')
                 ->sortable()
                 ->required(),
+
+            Text::make('Slug')
+                ->sortable()
+                ->immutable()
+                ->dependsOnCreating('name', function (Text $field, NovaRequest $request, FormData $form) {
+                    $field->setValue($form->string('name')->slug());
+                }),
 
             Text::make('Business Name')
                 ->sortable(),
