@@ -175,4 +175,106 @@ describe(GetInteractionsController::class, function () {
         $responseData = $response->json();
         expect($responseData[0]['id'])->toBe($userInteraction->id);
     });
+
+    it('filters interactions by title when filter parameter is provided', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        $loanInteraction = InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'Personal Loan Application',
+                'created_at' => now()->subHours(2),
+            ]);
+
+        $carInteraction = InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'Car Finance Inquiry',
+                'created_at' => now()->subHour(),
+            ]);
+
+        $businessInteraction = InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'Business Loan Questions',
+                'created_at' => now(),
+            ]);
+
+        $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'loan']))
+            ->assertOk()
+            ->assertJsonCount(2)
+            ->assertJsonStructure([
+                '*' => InteractionData::structure(),
+            ]);
+
+        $responseData = $response->json();
+        $returnedIds = collect($responseData)->pluck('id')->toArray();
+        expect($returnedIds)->toContain($loanInteraction->id);
+        expect($returnedIds)->toContain($businessInteraction->id);
+        expect($returnedIds)->not->toContain($carInteraction->id);
+    });
+
+    it('returns empty array when filter does not match any interactions', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'Personal Loan Application',
+            ]);
+
+        InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'Car Finance Inquiry',
+            ]);
+
+        getJson(route('api.v2.insights.interactions.index', ['filter' => 'mortgage']))
+            ->assertOk()
+            ->assertJson([]);
+    });
+
+    it('performs case-insensitive filtering on interaction titles', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        $interaction = InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'BUSINESS LOAN APPLICATION',
+            ]);
+
+        $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'business']))
+            ->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonStructure([
+                '*' => InteractionData::structure(),
+            ]);
+
+        $responseData = $response->json();
+        expect($responseData[0]['id'])->toBe($interaction->id);
+    });
+
+    it('performs partial matching when filtering interaction titles', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        $personalLoanInteraction = InsightsInteraction::factory()
+            ->create([
+                'user_id' => $user->id,
+                'title' => 'Personal Loan Application',
+            ]);
+
+        $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'App']))
+            ->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonStructure([
+                '*' => InteractionData::structure(),
+            ]);
+
+        $responseData = $response->json();
+        expect($responseData[0]['id'])->toBe($personalLoanInteraction->id);
+    });
 });

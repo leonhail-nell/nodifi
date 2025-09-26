@@ -850,7 +850,7 @@ export type {
 export { AccordionSelectorSearch } from './common/AccordionSelector/AccordionSelectorSearch.component';
 
 // common > BaseDialog components
-export { BaseDialog } from './common/BaseDialog/BaseDialog.component';
+export { BaseDialog, type BaseDialogProps } from './common/BaseDialog/BaseDialog.component';
 export { BaseDialogHeader } from './common/BaseDialog/BaseDialogHeader.component';
 
 // common > BaseDrawer components

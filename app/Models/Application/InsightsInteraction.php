@@ -35,6 +35,8 @@ class InsightsInteraction extends Model
         'user_id' => 'string',
         'insight' => Insight::class,
         'llm_model' => LlmModel::class,
+        'pinned' => 'boolean',
+        'title' => 'string',
         'knowledge_base' => KnowledgeBase::class,
         'system_role' => 'string',
         'task_prompt' => 'string',

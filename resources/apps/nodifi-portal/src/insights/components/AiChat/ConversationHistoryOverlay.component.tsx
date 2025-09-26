@@ -1,10 +1,11 @@
 import { useArchiveInteraction } from '@/insights/hooks/useArchiveInteraction';
 import { useInteractions } from '@/insights/hooks/useInteractions';
+import { useUpdateInteraction } from '@/insights/hooks/useUpdateInteraction';
 import AddCommentOutlined from '@mui/icons-material/AddCommentOutlined';
 import DriveFileRenameOutline from '@mui/icons-material/DriveFileRenameOutline';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import MoreVert from '@mui/icons-material/MoreVert';
-import PushPinOutlined from '@mui/icons-material/PushPinOutlined';
+import PushPin from '@mui/icons-material/PushPin';
 import Search from '@mui/icons-material/Search';
 import {
   Box,
@@ -22,7 +23,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { Fragment, MouseEvent, useCallback, useMemo, useState } from 'react';
+import { Modal, useDebounce, useModal } from '@nodifi/ui';
+import { Fragment, MouseEvent, useCallback, useState } from 'react';
+import { EditConversationTitleDialog } from './EditConversationTitleDialog.component';
 import { Overlay } from './Overlay.component';
 
 type ConversationHistoryProps = {
@@ -38,9 +41,13 @@ export const ConversationHistoryOverlay = ({
   onSelectInteraction,
   onNewConversation,
 }: ConversationHistoryProps) => {
-  const { data: interactions } = useInteractions();
+  const [searchTerm, setSearchTerm] = useState<string>();
+  const debouncedInput = useDebounce(searchTerm, 250);
+  const { data: interactions } = useInteractions(debouncedInput);
+  const { mutate: updateInteraction } = useUpdateInteraction();
   const { mutate: archiveInteraction } = useArchiveInteraction();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [interactionToRename, setInteractionToRename] = useState<App.Insights.Data.Responses.InteractionData>();
+  const [open, close, editConversationTitleDialogIsOpen] = useModal(Modal.EditConversationTitleDialog);
 
   const handleNewConversation = useCallback(() => {
     onNewConversation();
@@ -59,13 +66,19 @@ export const ConversationHistoryOverlay = ({
     [archiveInteraction]
   );
 
-  const filteredInteractions = useMemo(
-    () =>
-      interactions?.filter((interaction) => {
-        const firstMessage = interaction.messages[0]?.content ?? '';
-        return firstMessage.toLowerCase().includes(searchTerm.toLowerCase());
-      }),
-    [interactions, searchTerm]
+  const handleUpdatePinned = useCallback(
+    (interaction: App.Insights.Data.Responses.InteractionData) => {
+      updateInteraction({ interaction: interaction.id, pinned: !interaction.pinned });
+    },
+    [updateInteraction]
+  );
+
+  const handleRename = useCallback(
+    (interaction: App.Insights.Data.Responses.InteractionData) => {
+      setInteractionToRename(interaction);
+      open();
+    },
+    [open]
   );
 
   return (
@@ -77,6 +90,12 @@ export const ConversationHistoryOverlay = ({
           New Conversation
         </Button>
       </Stack>
+
+      <EditConversationTitleDialog
+        interaction={interactionToRename}
+        open={editConversationTitleDialogIsOpen}
+        onClose={close}
+      />
 
       <Box paddingX={2} width={'100%'}>
         <TextField
@@ -95,7 +114,7 @@ export const ConversationHistoryOverlay = ({
       </Box>
 
       <List sx={{ overflow: 'auto' }}>
-        {filteredInteractions?.map((interaction, index) => (
+        {interactions?.map((interaction, index) => (
           <Fragment key={interaction.id}>
             <Stack direction={'row'} alignItems={'center'} key={interaction.id} spacing={2}>
               <ListItem
@@ -103,6 +122,17 @@ export const ConversationHistoryOverlay = ({
                 onClick={() => handleChangeInteraction(interaction)}
                 sx={{ paddingY: 1.5, paddingLeft: 2, paddingRight: 0, cursor: 'pointer' }}
               >
+                {interaction.pinned && (
+                  <ListItemIcon
+                    sx={{
+                      marginRight: 1,
+                      minWidth: 'unset',
+                    }}
+                  >
+                    <PushPin />
+                  </ListItemIcon>
+                )}
+
                 <Box>
                   <Typography
                     flexGrow={1}
@@ -114,7 +144,7 @@ export const ConversationHistoryOverlay = ({
                       WebkitBoxOrient: 'vertical',
                     }}
                   >
-                    {interaction.messages[0]?.content ?? 'No messages'}
+                    {interaction.title ?? 'Untitled Conversation'}
                   </Typography>
                 </Box>
               </ListItem>
@@ -125,7 +155,11 @@ export const ConversationHistoryOverlay = ({
                   paddingRight: 2,
                 }}
               >
-                <ConversationActionsMenu onArchive={() => handleArchive(interaction)} />
+                <ConversationActionsMenu
+                  onArchive={() => handleArchive(interaction)}
+                  onUpdatePinned={() => handleUpdatePinned(interaction)}
+                  onRename={() => handleRename(interaction)}
+                />
               </Box>
             </Stack>
 
@@ -139,9 +173,11 @@ export const ConversationHistoryOverlay = ({
 
 type ConversationActionsMenuProps = {
   onArchive?: () => void;
+  onUpdatePinned?: () => void;
+  onRename?: () => void;
 };
 
-const ConversationActionsMenu = ({ onArchive }: ConversationActionsMenuProps) => {
+const ConversationActionsMenu = ({ onArchive, onUpdatePinned, onRename }: ConversationActionsMenuProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -160,6 +196,16 @@ const ConversationActionsMenu = ({ onArchive }: ConversationActionsMenuProps) =>
     setAnchorEl(null);
   }, [onArchive]);
 
+  const handleUpdatePinned = useCallback(() => {
+    onUpdatePinned?.();
+    setAnchorEl(null);
+  }, [onUpdatePinned]);
+
+  const handleRename = useCallback(() => {
+    onRename?.();
+    setAnchorEl(null);
+  }, [onRename]);
+
   return (
     <>
       <IconButton size={'small'} onClick={handleClickOptions}>
@@ -167,17 +213,17 @@ const ConversationActionsMenu = ({ onArchive }: ConversationActionsMenuProps) =>
       </IconButton>
 
       <Menu id="conversation-history-actions-menu" anchorEl={anchorEl} open={open} onClose={handleClose}>
-        <MenuItem disabled>
-          <ListItemIcon>
+        <MenuItem onClick={handleRename}>
+          <ListItemIcon sx={{}}>
             <DriveFileRenameOutline fontSize="small" />
           </ListItemIcon>
 
           <ListItemText>Rename</ListItemText>
         </MenuItem>
 
-        <MenuItem disabled>
+        <MenuItem onClick={handleUpdatePinned}>
           <ListItemIcon>
-            <PushPinOutlined fontSize="small" />
+            <PushPin fontSize="small" />
           </ListItemIcon>
 
           <ListItemText>Pin / Unpin</ListItemText>

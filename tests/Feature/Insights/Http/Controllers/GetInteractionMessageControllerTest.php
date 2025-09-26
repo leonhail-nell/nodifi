@@ -49,6 +49,8 @@ describe(GetInteractionMessageController::class, function () {
             ->assertOk()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('pinned')
+                ->has('title')
                 ->where('insight', Insight::KnowledgeBase->value)
                 ->where('llmModel', LlmModel::default())
                 ->where('knowledgeBase', KnowledgeBase::default())

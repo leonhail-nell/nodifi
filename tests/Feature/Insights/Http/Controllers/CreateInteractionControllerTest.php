@@ -42,6 +42,8 @@ describe(CreateInteractionController::class, function () {
                 ->where('messages', [])
                 ->has('taskPrompt')
                 ->has('systemRole')
+                ->has('title')
+                ->has('pinned')
             );
     });
 
@@ -65,6 +67,8 @@ describe(CreateInteractionController::class, function () {
                 ->where('messages', [])
                 ->has('taskPrompt')
                 ->has('systemRole')
+                ->has('title')
+                ->has('pinned')
             );
     });
 });

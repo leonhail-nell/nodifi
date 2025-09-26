@@ -15,6 +15,7 @@ final readonly class CreateInteraction
     public function __invoke(
         User $createdBy,
         Insight $insight,
+        ?string $title = null,
         ?LlmModel $llmModel = null,
         ?KnowledgeBase $knowledgeBase = null,
         ?string $systemRole = null,
@@ -23,6 +24,7 @@ final readonly class CreateInteraction
         return InsightsInteraction::create([
             'user_id' => $createdBy->id,
             'insight' => $insight,
+            'title' => is_string($title) ? substr($title, 0, 450) : null,
             'llm_model' => $llmModel ?: LlmModel::default(),
             'knowledge_base' => $knowledgeBase ?: KnowledgeBase::default(),
             'system_role' => $systemRole,

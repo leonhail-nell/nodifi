@@ -37,6 +37,7 @@ final readonly class KnowledgeBaseChatController
             : $this->createInteraction->__invoke(
                 createdBy: $request->authenticatedUser(),
                 insight: Insight::KnowledgeBase,
+                title: $request->input('content'),
                 llmModel: LlmModel::ClaudeSonnet4,
                 knowledgeBase: KnowledgeBase::LenderFacets,
                 systemRole: $request->input('systemRole'),

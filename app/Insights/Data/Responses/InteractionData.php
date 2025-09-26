@@ -17,6 +17,8 @@ final class InteractionData extends Data
     public function __construct(
         public string $id,
         public Insight $insight,
+        public ?string $title,
+        public bool $pinned,
         public LlmModel $llmModel,
         public KnowledgeBase $knowledgeBase,
         /** @var \App\Insights\Data\Responses\InteractionMessageData[] */
@@ -30,6 +32,8 @@ final class InteractionData extends Data
         return new self(
             id: $interaction->id,
             insight: $interaction->insight,
+            title: $interaction->title,
+            pinned: (bool) ($interaction->pinned),
             llmModel: $interaction->llm_model,
             knowledgeBase: $interaction->knowledge_base,
             messages: $interaction
