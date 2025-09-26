@@ -28,8 +28,8 @@ export const SearchField = ({ defaultValue, onSearch, endInputAdornment, ...rest
           defaultValue={defaultValue}
           onChange={handleSearch}
           slotProps={{
+            htmlInput: { inputMode: 'search' },
             input: {
-              inputMode: 'search',
               startAdornment: (
                 <InputAdornment position="start">
                   <SearchIcon sx={{ width: '24px' }} />

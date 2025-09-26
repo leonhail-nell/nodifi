@@ -44,6 +44,10 @@ return [
             'address' => 'noreply@partner.broker',
         ],
 
+        'customer-portal' => [
+            'address' => 'noreply@portal.broker',
+        ],
+
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],

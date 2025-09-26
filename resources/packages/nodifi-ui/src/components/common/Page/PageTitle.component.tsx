@@ -11,6 +11,7 @@ import {
   Tooltip,
   Typography,
   TypographyProps,
+  useTheme,
 } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ElementType, MouseEvent, ReactElement, ReactNode, isValidElement } from 'react';
@@ -59,11 +60,16 @@ export const PageTitle = ({
   iconButton,
   statusChip,
 }: PageTitleProps): ReactElement => {
+  const theme = useTheme();
+
   return (
     <>
       <PageTitleMeta>
         <title>{title}</title>
         {description && <meta name="description" content={description} />}
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        {theme?.palette.sidebar.main && <meta name="theme-color" content={theme.palette.sidebar.main} />}
       </PageTitleMeta>
       <Stack>
         <Stack>

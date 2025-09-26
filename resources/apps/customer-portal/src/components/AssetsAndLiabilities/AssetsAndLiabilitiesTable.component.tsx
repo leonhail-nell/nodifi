@@ -133,8 +133,10 @@ export const AssetsAndLiabilitiesTable = ({
         justifyContent={'space-between'}
         sx={{
           backgroundColor: (theme) => theme.palette.primary.lighter,
+          borderRadius: 0.5,
         }}
-        padding={2}
+        paddingY={1.5}
+        paddingX={2}
       >
         <Typography>Total Asset Value</Typography>
         <Typography variant={'body2'}>{assetsLiabilities?.totals.assetValue.currency || '$0.00'}</Typography>

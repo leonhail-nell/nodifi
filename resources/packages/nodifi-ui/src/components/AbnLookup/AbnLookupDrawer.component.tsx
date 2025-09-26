@@ -1,10 +1,11 @@
-import { Button, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography, useMediaQuery } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DefaultAbnLookupFilter, Modal, PageRowDefault } from '../../constants';
 import { useAbnNameSearch, useAbnSearch, useModal } from '../../hooks';
 import { abnEntityDetails, isValidABN, parseAbrResults } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { SearchField } from '../Forms/SearchField.component';
+import { AbnLookupDrawerMobileList } from './AbnLookupDrawerMobileList.component';
 import { AbnLookupDrawerTable } from './AbnLookupDrawerTable.component';
 import { AbnLookupFilters, FilterType } from './AbnLookupFilters.component';
 
@@ -16,6 +17,7 @@ export type AbnLookupDrawerProps = {
 interface SearchState {
   field: string;
   term: string;
+  id?: string;
   abnTerm?: string;
   isSearching: boolean;
 }
@@ -25,9 +27,12 @@ interface PaginationState {
 }
 
 export const AbnLookupDrawer = ({ value, onSelected }: AbnLookupDrawerProps) => {
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+
   const [searchState, setSearchState] = useState<SearchState>({
     field: '',
     term: '',
+    id: undefined,
     abnTerm: undefined,
     isSearching: false,
   });
@@ -94,8 +99,8 @@ export const AbnLookupDrawer = ({ value, onSelected }: AbnLookupDrawerProps) => 
     setFilters(newFilters);
   }, []);
 
-  const handleAbnSelect = useCallback((value: string) => {
-    setSearchState((prev) => ({ ...prev, abnTerm: value }));
+  const handleAbnSelect = useCallback((id: string, value: string) => {
+    setSearchState((prev) => ({ ...prev, id, abnTerm: value }));
   }, []);
 
   useEffect(() => {
@@ -109,26 +114,40 @@ export const AbnLookupDrawer = ({ value, onSelected }: AbnLookupDrawerProps) => 
     }
   }, [value]);
 
-  const renderSearchAdornment = () => (
-    <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
-      {parsedResults && (
-        <Stack direction="row" spacing={1} alignItems="center">
-          <Typography variant="small" noWrap>
-            {totalResults} {totalResults === 1 ? 'Result' : 'Results'}
-          </Typography>
-          <AbnLookupFilters filters={filters} onChange={handleFiltersChange} />
-        </Stack>
-      )}
-      <Button variant="light" onClick={handleSearch} loading={nameResultsIsFetching}>
-        Search
-      </Button>
-    </Stack>
+  const resultsFilterSummary = useMemo(
+    () => (
+      <Stack
+        direction={'row'}
+        spacing={1}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+        paddingLeft={{ xs: 1, sm: 0 }}
+      >
+        <Typography variant={'small'} noWrap>
+          {totalResults} {totalResults === 1 ? 'Result' : 'Results'}
+        </Typography>
+        <AbnLookupFilters filters={filters} onChange={handleFiltersChange} />
+      </Stack>
+    ),
+    [filters, handleFiltersChange, totalResults]
+  );
+
+  const renderSearchAdornment = useMemo(
+    () => (
+      <Stack direction={'row'} spacing={1} alignItems={'center'} justifyContent={'space-between'}>
+        {parsedResults && !isMobile && resultsFilterSummary}
+        <Button variant={'light'} onClick={handleSearch} loading={nameResultsIsFetching}>
+          Search
+        </Button>
+      </Stack>
+    ),
+    [handleSearch, isMobile, nameResultsIsFetching, parsedResults, resultsFilterSummary]
   );
 
   return (
     <BaseDrawer
       open={isOpen}
-      title={'Select ABN'}
+      title={'ABN Search'}
       onClose={handleClose}
       disableContentPadding
       secondaryAction={{
@@ -151,19 +170,29 @@ export const AbnLookupDrawer = ({ value, onSelected }: AbnLookupDrawerProps) => 
           defaultValue={searchState.field}
           onSearch={handleSearchFieldChange}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-          endInputAdornment={renderSearchAdornment()}
+          endInputAdornment={renderSearchAdornment}
         />
-        <AbnLookupDrawerTable
-          isLoading={nameResultsIsFetching || businessEntityFetching}
-          nameResults={parsedResults ?? []}
-          onSelect={handleAbnSelect}
-          selected={searchState.abnTerm}
-          page={pagination.page}
-          total={totalResults}
-          rowsPerPage={pagination.rowsPerPage}
-          onPageChange={handlePagination}
-          onRowsPerPageChange={handleRowsPerPage}
-        />
+        {isMobile ? (
+          <AbnLookupDrawerMobileList
+            abnResults={parsedResults ?? []}
+            isLoading={nameResultsIsFetching}
+            selected={searchState.id}
+            handleAbnSelect={handleAbnSelect}
+            filterComponent={resultsFilterSummary}
+          />
+        ) : (
+          <AbnLookupDrawerTable
+            isLoading={nameResultsIsFetching}
+            nameResults={parsedResults ?? []}
+            onSelect={handleAbnSelect}
+            selected={searchState.id}
+            page={pagination.page}
+            total={totalResults}
+            rowsPerPage={pagination.rowsPerPage}
+            onPageChange={handlePagination}
+            onRowsPerPageChange={handleRowsPerPage}
+          />
+        )}
       </Stack>
     </BaseDrawer>
   );

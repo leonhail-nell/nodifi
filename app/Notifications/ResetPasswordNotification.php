@@ -46,7 +46,7 @@ class ResetPasswordNotification extends Notification
         return (new ResetPassword($notifiable, $url, $this->platformDomain))
             ->to($notifiable->email)
             ->from($this->fromEmailAddress(), $this->platformDomain->group?->name)
-            ->with($this->systemTheme($notifiable)->toArray())
+            ->with($this->resolveTheme($notifiable))
             ->subject('Reset Account Password');
     }
 
@@ -58,8 +58,17 @@ class ResetPasswordNotification extends Notification
     private function fromEmailAddress(): string
     {
         return match (true) {
+            $this->platformDomain->platform->isCustomerPortal() => config('mail.from.customer-portal.address') ?: '',
             $this->platformDomain->platform->isNodifi() => config('mail.from.nodifi.address') ?: '',
             default => config('mail.from.introducer-portal.address') ?: '',
+        };
+    }
+
+    private function resolveTheme(User $notifiable): array
+    {
+        return match (true) {
+            $this->platformDomain->platform->isCustomerPortal() => $this->clientTheme($notifiable)->toArray(),
+            default => $this->systemTheme($notifiable)->toArray(),
         };
     }
 }

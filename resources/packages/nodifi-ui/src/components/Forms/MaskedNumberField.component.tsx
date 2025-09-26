@@ -70,10 +70,12 @@ export const MaskedNumberField = <
           allowLeadingZeros={allowLeadingZeros}
           {...field}
           slotProps={{
-            htmlInput: { style: { textAlign: leftAligned ? 'left' : 'right' } },
+            htmlInput: {
+              style: { textAlign: leftAligned ? 'left' : 'right' },
+              inputMode: decimalScale > 0 ? 'decimal' : 'numeric',
+            },
             input: {
               ref,
-              inputMode: decimalScale > 0 ? 'decimal' : 'numeric',
               ...(suffix && { endAdornment: <InputAdornment position={'end'}>{suffix}</InputAdornment> }),
             },
           }}

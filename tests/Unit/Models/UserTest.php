@@ -143,39 +143,37 @@ it('correctly returns a users', function (
 })->with('usernameDataProvider');
 
 it('correctly returns whether a user has Nodifi access', function (
-    ?Group $group,
+    Platform $platform,
     bool $expected,
 ) {
     $user = User::factory()
-        ->hasAttached($group ?? Group::factory()->create())
         ->create([
-            'default_group_id' => $group?->id,
+            'platform' => (string) $platform->value,
         ]);
 
     expect($user->isNodifiUser())->toBe($expected);
 })->with([
-    'No Default Group' => [null, true],
-    'No Platform set' => [fn () => Group::factory()->create(['platform' => null]), true],
-    'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), true],
-    'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), false],
+    'Only Nodifi Access' => [fn () => Platform::Nodifi, true],
+    'Only Afx Access' => [fn () => Platform::Afx, false],
+    'Only Introducer Access' => [fn () => Platform::IntroducerPortal, false],
+    'Only Customer Access' => [fn () => Platform::CustomerPortal, false],
 ]);
 
 it('correctly returns whether a user has Afx access', function (
-    ?Group $group,
+    Platform $platform,
     bool $expected,
 ) {
     $user = User::factory()
-        ->hasAttached($group ?? Group::factory()->create())
         ->create([
-            'default_group_id' => $group?->id,
+            'platform' => (string) $platform->value,
         ]);
 
     expect($user->isAfxUser())->toBe($expected);
 })->with([
-    'No Default Group' => [null, true],
-    'No Platform set' => [fn () => Group::factory()->create(['platform' => null]), true],
-    'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), false],
-    'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), true],
+    'Only Nodifi Access' => [fn () => Platform::Nodifi, false],
+    'Only Afx Access' => [fn () => Platform::Afx, true],
+    'Only Introducer Access' => [fn () => Platform::IntroducerPortal, false],
+    'Only Customer Access' => [fn () => Platform::CustomerPortal, false],
 ]);
 
 it('can be retrieved from an application after being made inactive', function () {
@@ -232,8 +230,8 @@ it('can identify if a user can submit a co-pilot', function (
     'Inactive User with Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => true]])->create(), false],
     'Active User without Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => false]])->create(), false],
     'Inactive User without Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => false]])->create(), false],
-    'Active AFX User without Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['platform' => Platform::Afx, 'settings' => ['canSubmitCoPilot' => false]])->create(), true],
-    'Active User without Group Setting set and platform' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), true],
+    'Active AFX User without Group Setting set' => [fn () => User::factory()->afx()->active()->withDefaultGroup(['platform' => Platform::Afx, 'settings' => ['canSubmitCoPilot' => false]])->create(), true],
+    'Active User without Group Setting set and platform' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), false],
     'Active User without Default Group' => [fn () => User::factory()->active()->create(), false],
 ]);
 

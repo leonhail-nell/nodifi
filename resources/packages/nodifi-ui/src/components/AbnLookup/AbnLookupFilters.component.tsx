@@ -98,7 +98,7 @@ export const AbnLookupFilters = ({ filters, onChange }: ActiveFilterProps): Reac
         }}
       >
         <FormControl fullWidth>
-          <Stack direction="column" spacing={1} sx={{ p: 4, width: 400 }}>
+          <Stack direction="column" spacing={1} sx={{ p: 4, width: { xs: 300, sm: 400 } }}>
             <FieldWrapper
               fieldId="location"
               label={'Location Filter Method'}

@@ -1,6 +1,5 @@
-import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
-import { Alert, AlertTitle, Autocomplete, Button, Stack, TextField } from '@mui/material';
+import { Alert, AlertTitle, Autocomplete, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { useCallback } from 'react';
@@ -11,6 +10,7 @@ import { CommercialEntitySchemaType } from '../../../../schemas';
 import { AbnLookupDrawer, AbnLookupDrawerProps } from '../../../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
+import { AbnField } from '../../../Forms/AbnField.component';
 import { AddressField } from '../../../Forms/AddressField/AddressField.component';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedField } from '../../../Forms/MaskedField.component';
@@ -126,28 +126,15 @@ export const CommercialEntityForm = ({ isTrust, enableSearch = false }: Commerci
             label={'ABN'}
             error={!!errors.abn}
             errorMessage={errors.abn?.message}
-            renderField={(error) => (
-              <Stack direction={'row'} spacing={3}>
-                <MaskedField
-                  id={'abn'}
-                  control={control}
-                  name={'abn'}
-                  error={error}
-                  format={'## ### ### ###'}
-                  fullWidth
-                />
-
-                {enableSearch && (
-                  <Button
-                    variant={'light'}
-                    startIcon={<SearchOutlined />}
-                    sx={{ flexBasis: 140, flexShrink: 0 }}
-                    onClick={() => open()}
-                  >
-                    Search ABN
-                  </Button>
-                )}
-              </Stack>
+            renderField={(error, id) => (
+              <AbnField
+                id={id}
+                control={control}
+                name={'abn'}
+                error={error}
+                onSearch={open}
+                showSearchButton={enableSearch}
+              />
             )}
           />
         </LayoutGridItem>

@@ -1,12 +1,16 @@
 import { Stack, TextField, Typography } from '@mui/material';
 import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { useFormContext } from 'react-hook-form';
+import { useCallback } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
 import { IndividualIncomeEmployerDetailsFormSchemaType } from '../../../schemas';
+import { AbnLookupDrawer, AbnLookupDrawerProps } from '../../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
+import { AbnField } from '../../Forms/AbnField.component';
 import { AddressField } from '../../Forms/AddressField/AddressField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { MaskedField } from '../../Forms/MaskedField.component';
 import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 
 type AddPAYGFormEmployerDetailsProps = {
@@ -14,11 +18,24 @@ type AddPAYGFormEmployerDetailsProps = {
 };
 
 export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDetailsProps) => {
+  const [open, close] = useModal(Modal.SearchAbnDrawer);
   const {
     formState: { errors },
     control,
     register,
+    setValue,
   } = useFormContext<IndividualIncomeEmployerDetailsFormSchemaType>();
+
+  const abn = useWatch({ control, name: 'individualIncomeEmployerDetails.abn' });
+
+  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
+    (selected) => {
+      setValue('individualIncomeEmployerDetails.employerName', selected.legalEntityName ?? '');
+      setValue('individualIncomeEmployerDetails.abn', selected.abn ?? '');
+      close();
+    },
+    [close, setValue]
+  );
 
   return (
     <Stack spacing={2}>
@@ -35,20 +52,19 @@ export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDet
           )}
         />
 
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 3 }}>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             label={'ABN'}
             fieldId={'abn'}
             error={!!errors.individualIncomeEmployerDetails?.abn}
             errorMessage={errors.individualIncomeEmployerDetails?.abn?.message}
             renderField={(error, id) => (
-              <MaskedField
+              <AbnField
                 id={id}
-                control={control}
                 name={'individualIncomeEmployerDetails.abn'}
+                control={control}
                 error={error}
-                format={'## ### ### ###'}
-                fullWidth
+                onSearch={open}
               />
             )}
           />
@@ -106,6 +122,8 @@ export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDet
           </LayoutGrid>
         </Stack>
       )}
+
+      <AbnLookupDrawer onSelected={handleSelectAbn} value={abn} />
     </Stack>
   );
 };

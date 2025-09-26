@@ -1,14 +1,17 @@
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { Controller, useFormContext } from 'react-hook-form';
-import { DateFormat } from '../../../constants';
+import { useCallback } from 'react';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
+import { DateFormat, Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
 import { IndividualIncomeBusinessDetailsFormSchemaType } from '../../../schemas';
+import { AbnLookupDrawer, AbnLookupDrawerProps } from '../../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
+import { AbnField } from '../../Forms/AbnField.component';
 import { AddressField } from '../../Forms/AddressField/AddressField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { MaskedField } from '../../Forms/MaskedField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
 type AddSelfEmployedFormBusinessDetailsProps = {
@@ -16,14 +19,31 @@ type AddSelfEmployedFormBusinessDetailsProps = {
 };
 
 export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmployedFormBusinessDetailsProps) => {
+  const [open, close] = useModal(Modal.SearchAbnDrawer);
   const {
     formState: { errors },
     control,
     register,
-    watch,
+    setValue,
   } = useFormContext<IndividualIncomeBusinessDetailsFormSchemaType>();
 
-  const gstRegistered = watch('individualIncomeBusinessDetails.gstRegistered');
+  const [abn, gstRegistered] = useWatch({
+    control,
+    name: ['individualIncomeBusinessDetails.abn', 'individualIncomeBusinessDetails.gstRegistered'],
+  });
+
+  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
+    (selected) => {
+      setValue('individualIncomeBusinessDetails.abn', selected.abn ?? '');
+      setValue(
+        'individualIncomeBusinessDetails.gstDateRegistered',
+        selected.gstRegistered ? new Date(selected.gstRegistered) : null
+      );
+      setValue('individualIncomeBusinessDetails.businessName', selected.legalEntityName ?? '');
+      close();
+    },
+    [close, setValue]
+  );
 
   return (
     <Stack spacing={2}>
@@ -40,20 +60,19 @@ export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmploye
           )}
         />
 
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 3 }}>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             label={'ABN'}
             fieldId={'abn'}
             error={!!errors.individualIncomeBusinessDetails?.abn}
             errorMessage={errors.individualIncomeBusinessDetails?.abn?.message}
             renderField={(error, id) => (
-              <MaskedField
+              <AbnField
                 id={id}
-                control={control}
                 name={'individualIncomeBusinessDetails.abn'}
+                control={control}
                 error={error}
-                format={'## ### ### ###'}
-                fullWidth
+                onSearch={open}
               />
             )}
           />
@@ -128,6 +147,8 @@ export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmploye
           </LayoutGridItem>
         )}
       </LayoutGrid>
+
+      <AbnLookupDrawer onSelected={handleSelectAbn} value={abn} />
     </Stack>
   );
 };

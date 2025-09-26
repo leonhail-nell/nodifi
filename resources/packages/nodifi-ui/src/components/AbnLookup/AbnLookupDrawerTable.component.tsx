@@ -30,7 +30,7 @@ export interface SearchABNTableProps {
   nameResults: ParseNameSearchResultsInterface[];
   isLoading?: boolean;
   selected?: string;
-  onSelect: (value: string) => void;
+  onSelect: (id: string, value: string) => void;
   page: number;
   rowsPerPage: number;
   total: number;
@@ -86,11 +86,11 @@ export const AbnLookupDrawerTable = ({
                       tabIndex={-1}
                       sx={{ cursor: 'pointer' }}
                       onClick={() => {
-                        onSelect(result.abn);
+                        onSelect(result.id, result.abn);
                       }}
                     >
                       <TableCell width={40} align={'center'}>
-                        <Radio checked={selected === result.abn} />
+                        <Radio checked={selected === result.id} />
                       </TableCell>
                       <TableCell width={120} sx={{ textWrap: 'nowrap', paddingLeft: 0 }}>
                         <Typography>{result.abn}</Typography>
@@ -98,15 +98,9 @@ export const AbnLookupDrawerTable = ({
                       <TableCell sx={{ paddingLeft: 0 }}>
                         {result.status && (
                           <Chip
-                            size="small"
-                            sx={(theme) => ({
-                              backgroundColor:
-                                result.status === 'Cancelled'
-                                  ? theme.palette.error.lighter
-                                  : theme.palette.primary.lighter,
-                              color:
-                                result.status === 'Cancelled' ? theme.palette.error.main : theme.palette.primary.main,
-                            })}
+                            size={'small'}
+                            color={result.status === 'Cancelled' ? 'error' : 'success'}
+                            variant={'light'}
                             label={result.status}
                           />
                         )}

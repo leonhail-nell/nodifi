@@ -1,6 +1,16 @@
 import { createId } from './createId';
 import { formatAbnAcn } from './formatAbnAcn';
 
+export type ParsedAbrResult = {
+  id: string;
+  name: string;
+  abn: string;
+  type: string;
+  status: string;
+  state: string;
+  postcode: string;
+};
+
 export const parseAbrResults = (
   results?: (App.Nodifi.Abr.Data.SearchResult | App.Nodifi.Abr.Data.BusinessEntity)[]
 ) => {

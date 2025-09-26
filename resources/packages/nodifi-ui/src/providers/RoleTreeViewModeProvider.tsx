@@ -1,4 +1,4 @@
-import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
+import { ReactElement, createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { RoleTreeViewMode, RoleTreeViewModeProviderContext } from '../types';
 
@@ -14,14 +14,19 @@ export const RoleTreeViewModeContext = createContext<RoleTreeViewModeProviderCon
 export const RoleTreeViewModeProvider = (): ReactElement => {
   const [viewMode, setViewMode] = useState<RoleTreeViewMode>('list');
 
+  const handleSetViewMode = useCallback((value: RoleTreeViewMode) => {
+    setViewMode(value);
+    window.scrollTo(0, 0);
+  }, []);
+
   const contextValue = useMemo(
     () => ({
       viewMode,
-      setViewMode,
+      setViewMode: handleSetViewMode,
       isListView: viewMode === 'list',
       isTreeView: viewMode === 'tree',
     }),
-    [viewMode]
+    [viewMode, handleSetViewMode]
   );
 
   return (

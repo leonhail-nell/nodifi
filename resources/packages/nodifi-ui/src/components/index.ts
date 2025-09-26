@@ -535,6 +535,7 @@ export { IncomeAdjustmentDrawer } from './FinancialScorecard/IncomeAdjustmentDra
 export { UnsavedChangesDialog } from './FinancialScorecard/UnsavedChangesDialog.component';
 
 // Forms components
+export { AbnField } from './Forms/AbnField.component';
 export { AccessibleUsersField } from './Forms/AccessibleUsersField.component';
 export { AutocompleteField } from './Forms/AutocompleteField.component';
 export { CheckboxField } from './Forms/CheckboxField.component';

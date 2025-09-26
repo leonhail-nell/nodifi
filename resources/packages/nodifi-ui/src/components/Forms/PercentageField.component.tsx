@@ -60,10 +60,9 @@ export const PercentageField = <
           }}
           {...restField}
           slotProps={{
-            htmlInput: { style: { textAlign: 'right' } },
+            htmlInput: { style: { textAlign: 'right' }, inputMode: decimalScale ? 'decimal' : 'numeric' },
             input: {
               ref,
-              inputMode: decimalScale ? 'decimal' : 'numeric',
               endAdornment: <InputAdornment position="end">%</InputAdornment>,
             },
           }}

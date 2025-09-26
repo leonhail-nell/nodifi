@@ -35,7 +35,7 @@ export const MaskedPhoneField = <
             setFormState(removeNonNumeric(e.target.value));
           }}
           slotProps={{
-            input: {
+            htmlInput: {
               inputMode: 'tel',
             },
           }}
