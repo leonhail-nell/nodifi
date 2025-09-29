@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class Plenti extends Institution implements Definitions
 {
-    public static $commercial_lender_fee = 395;
+    public static $commercial_lender_fee = 599;
 
     public static $min_allowable_term = 36;
 
@@ -314,11 +314,9 @@ class Plenti extends Institution implements Definitions
     {
         return collect([
             '7 year term' => $this->sevenYearTermRateAddOn(),
-            'Caravan (non asset backed)' => $this->caravanRateAddOn(),
-            'MotorBike' => $this->motorbikeRateAddOn(),
             'Asset Age at EOT over 15 years' => $this->assetAgeEOTRateAddOn(),
             'Electric Vehicle Disount' => $this->electricVehicleRateAddOn(),
-        ])->merge($this->dependentRateLoadings())->toArray();
+        ])->toArray();
     }
 
     public function sevenYearTermRateAddOn(): float

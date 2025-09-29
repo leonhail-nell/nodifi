@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions\AlexBank;
 
+use App\Enums\Quote\ElectricVehicle;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Institutions\AlexBank\Enums\ComprehensiveCreditScoreRange;
@@ -54,7 +55,7 @@ class Calculations implements Definitions
     public function getRates()
     {
         $commissionIncGst = $this->getCommissionIncGst();
-        $baseRate = (float) $this->getBaseRate() + $this->greenVehicleDiscountAddOn();
+        $baseRate = (float) $this->getBaseRate() + $this->greenVehicleDiscountAddOn() + $this->propertyOwnerDiscount();
 
         return [
             'actual' => [
@@ -110,8 +111,15 @@ class Calculations implements Definitions
 
     public function greenVehicleDiscountAddOn(): float
     {
-        return $this->input['electric_vehicle'] === 'Full Electric'
-            ? static::RATE_ADD_ONS['green vehicle discount']
+        return $this->input->electricVehicle === ElectricVehicle::FullElectric->value
+            ? self::GREEN_VEHICLE_DISCOUNT
+            : 0.0;
+    }
+
+    public function propertyOwnerDiscount(): float
+    {
+        return $this->input->isPropertyOwner()
+            ? self::PROPERTY_OWNER_DISCOUNT
             : 0.0;
     }
 

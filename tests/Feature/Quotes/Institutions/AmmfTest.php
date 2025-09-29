@@ -40,7 +40,7 @@ describe(AMMF::class, function () {
             'credit_score_range' => $creditScoreRange,
         ]));
 
-        expect($ammf->getCriteriaRate())->toBe($criteria);
+        expect($ammf->getCriteriaRate()->value)->toBe($criteria);
     })->with([
         'No credit score' => [null, 'Standard'],
         'Zero credit score' => [0, 'Standard'],
@@ -50,14 +50,15 @@ describe(AMMF::class, function () {
         '1050 credit score' => [1050, 'Prime Plus'],
     ]);
 
-    it('correctly identifies criteria rate for commercial asset', function () {
+    it('correctly identifies criteria rate for jetski and new vehicle', function () {
         $ammf = new Ammf(Input::fromArray([
-            'has_credit_score' => true,
-            'credit_score_range' => 800,
-            'loan_product' => 'Commercial Asset',
+            'vehicle_condition' => 'New',
+            'credit_score_range' => null,
+            'asset_type' => 'Leisure Goods',
+            'sub_asset_type' => 'Jetski',
         ]));
 
-        expect($ammf->getCriteriaRate())->toBe('Standard');
+        expect($ammf->getCriteriaRate()->value)->toBe('Prime Plus');
     });
 
     it('correctly gets the adjusted acceptable age term', function (

@@ -44,9 +44,9 @@ describe('FirstMac consumer scenarios', function () {
                 'base-rate' => 7.09,
                 'customer-rate' => 8.09,
                 'term-in-months' => 60,
-                'monthly-payment' => 920.91,
-                'commission-inc-gst' => 1463.71,
-                'bank-fees' => 400.0,
+                'monthly-payment' => 922.92,
+                'commission-inc-gst' => 1466.17,
+                'bank-fees' => 499.0,
                 'broker-fee' => 1210.0,
             ])->etc());
     });
@@ -57,9 +57,9 @@ describe('FirstMac consumer scenarios', function () {
                 'base-rate' => 8.49,
                 'customer-rate' => 9.49,
                 'term-in-months' => 36,
-                'monthly-payment' => 1020.41,
-                'commission-inc-gst' => 503.68,
-                'bank-fees' => 400.0,
+                'monthly-payment' => 1023.58,
+                'commission-inc-gst' => 505.26,
+                'bank-fees' => 499.0,
                 'broker-fee' => 1210.0,
             ])->etc());
     });
@@ -75,9 +75,9 @@ describe('FirstMac consumer scenarios', function () {
                 'base-rate' => 9.29,
                 'customer-rate' => 9.29,
                 'term-in-months' => 84,
-                'monthly-payment' => 844.02,
+                'monthly-payment' => 845.63,
                 'commission-inc-gst' => 0.0,
-                'bank-fees' => 500.0,
+                'bank-fees' => 599.0,
                 'broker-fee' => 990.0,
             ])->etc());
     });

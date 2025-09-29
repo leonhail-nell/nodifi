@@ -8,7 +8,7 @@ interface Definitions
 {
     public const float COST_CAPITAL = 0.1;
 
-    public const float ESTABLISHMENT_FEE = 400;
+    public const float ESTABLISHMENT_FEE = 499;
 
     public const float MAXIMUM_BROKER_FEE = 1210;
 
@@ -22,7 +22,7 @@ interface Definitions
 
     public const float RISK_FEE = 0.0;
 
-    public const float PRIVATE_SALE_ESTABLISHMENT_FEE = 500;
+    public const float PRIVATE_SALE_ESTABLISHMENT_FEE = 599;
 
     public const float NON_HOMEOWNER_LOADING = 1.2;
 }

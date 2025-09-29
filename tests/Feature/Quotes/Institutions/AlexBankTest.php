@@ -61,4 +61,19 @@ describe(AlexBank::class, function () {
         'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
         'No input' => ['', 0.0],
     ]);
+
+    it('correctly gets property owner discount rate add on', function (
+        string $propertyOwner,
+        float $expected,
+    ) {
+        $alexBank = new Calculations(Input::fromArray([
+            'property_owner' => $propertyOwner,
+        ]));
+
+        expect($alexBank->propertyOwnerDiscount())->toBe($expected);
+    })->with([
+        'Property Owner' => ['Yes', -0.5],
+        'Non Property Owner' => ['No', 0.0],
+        'No input' => ['', 0.0],
+    ]);
 });

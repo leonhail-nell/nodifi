@@ -6,6 +6,8 @@ namespace App\Quotes\Institutions\AlexBank;
 
 interface Definitions
 {
+    public const float GREEN_VEHICLE_DISCOUNT = -1.0;
+
     public const float LENDER_FEE = 295.0;
 
     public const float MAX_ALLOWABLE_LTV = 120.0;
@@ -16,11 +18,7 @@ interface Definitions
 
     public const float PPSR = 0.0;
 
-    public const float RISK_FEE = 0.0;
+    public const float PROPERTY_OWNER_DISCOUNT = -0.5;
 
-    /** @var array<string, float> */
-    public const array RATE_ADD_ONS = [
-        'green vehicle discount' => -1.0,
-        '6 and 7 year term loading' => 2.5,
-    ];
+    public const float RISK_FEE = 0.0;
 }

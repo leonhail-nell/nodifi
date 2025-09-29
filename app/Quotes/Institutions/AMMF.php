@@ -2,9 +2,11 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Enums\Quote\AssetTypeLeisure;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\AMMF\Definitions;
+use App\Quotes\Institutions\AMMF\Enums\Criteria;
 use App\Quotes\Models\QuoteLenderVariable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -84,7 +86,7 @@ class AMMF extends Institution implements Definitions
         }
 
         $this->naf = $this->getNAF();
-        $this->criteria_rate = $this->getCriteriaRate();
+        $this->criteria_rate = $this->getCriteriaRate()->value;
         $this->table_rate = $this->getTableRate();
 
         $this->getCommisionPercentage();
@@ -226,18 +228,18 @@ class AMMF extends Institution implements Definitions
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
     }
 
-    public function getCriteriaRate(): string
+    public function getCriteriaRate(): Criteria
     {
-        if ($this->input['loan_product'] == 'Commercial Asset') {
-            return 'Standard';
+        if ($this->input->subAssetType === AssetTypeLeisure::Jetski->value && $this->input->vehicleCondition?->isNew()) {
+            return Criteria::PrimePlus;
         }
 
         return match (true) {
-            empty($this->input['credit_score_range']) => 'Standard',
-            $this->input['credit_score_range'] < 500 => 'Limited',
-            $this->input['credit_score_range'] < 675 => 'Standard',
-            $this->input['credit_score_range'] < 800 => 'Prime',
-            default => 'Prime Plus'
+            $this->input->creditScoreRange < 1 => Criteria::Standard,
+            $this->input->creditScoreRange < 500 => Criteria::Limited,
+            $this->input->creditScoreRange < 675 => Criteria::Standard,
+            $this->input->creditScoreRange < 800 => Criteria::Prime,
+            default => Criteria::PrimePlus
         };
     }
 

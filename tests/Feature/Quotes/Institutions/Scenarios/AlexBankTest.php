@@ -16,10 +16,10 @@ describe('Alex Bank scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_1'))['lenders'])
             ->has('nod-asset-alex-bank.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.24,
-                'customer-rate' => 9.24,
+                'base-rate' => 8.74,
+                'customer-rate' => 8.74,
                 'term-in-months' => 36,
-                'monthly-payment' => 2_897.41,
+                'monthly-payment' => 2_876.28,
                 'commission-inc-gst' => 2_250.0,
                 'bank-fees' => 295.0,
                 'broker-fee' => 500.0,
@@ -49,10 +49,10 @@ describe('Alex Bank scenarios', function () {
     it('returns correct data for scenario 6', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_6'))['lenders'])
             ->has('nod-asset-alex-bank.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 8.49,
-                'customer-rate' => 8.49,
+                'base-rate' => 7.99,
+                'customer-rate' => 7.99,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_062.4,
+                'monthly-payment' => 1_049.97,
                 'commission-inc-gst' => 1_250.0,
                 'bank-fees' => 295.0,
                 'broker-fee' => 1_500.0,
