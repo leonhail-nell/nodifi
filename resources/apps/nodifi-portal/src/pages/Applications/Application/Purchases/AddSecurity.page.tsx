@@ -63,6 +63,8 @@ const AddSecurity = () => {
         ? [
             {
               label: 'Equifax PPSR',
+              disabled: true,
+              tooltip: 'Save purchase to enable Equifax',
               onClick: handleOpenEquifaxDrawer,
             },
           ]

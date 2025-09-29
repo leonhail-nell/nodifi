@@ -71,12 +71,14 @@ const EditSecurity = () => {
         ? [
             {
               label: 'Equifax PPSR',
+              disabled: !security,
+              tooltip: !security ? 'Save purchase to enable Equifax' : '',
               onClick: handleOpenEquifaxDrawer,
             },
           ]
         : []),
     ],
-    [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton]
+    [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton, security]
   );
 
   const handleDelete = useCallback(() => {
