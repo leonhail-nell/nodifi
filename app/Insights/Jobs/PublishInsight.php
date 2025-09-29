@@ -67,6 +67,7 @@ final class PublishInsight implements ShouldQueue
                     ->create([
                         'data_source' => $this->from,
                         'type' => $this->for,
+                        'is_applied' => $this->for->shouldBeAppliedAutomatically(),
                         'data' => $insight,
                     ])
                 );

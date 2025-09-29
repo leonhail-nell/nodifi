@@ -39,6 +39,7 @@ class Insight extends Model
         'data_source' => DataSource::class,
         'type' => InsightType::class,
         'is_hidden' => 'boolean',
+        'is_applied' => 'boolean',
         'data' => InsightData::class,
     ];
 

@@ -91,6 +91,7 @@ class InsightFactory extends Factory
         return $this
             ->state([
                 'type' => InsightType::CreditScore,
+                'is_applied' => true,
                 'data' => $creditScore ?: new CreditScoreInsight(
                     type: $this->faker->randomElement(CreditScoreType::class),
                     score: $this->faker->numberBetween(600, 700),

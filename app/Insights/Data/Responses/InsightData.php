@@ -18,6 +18,7 @@ final class InsightData extends Data
         public DataSource $dataSource,
         public InsightType $type,
         public bool $isHidden,
+        public bool $isApplied,
         /** @var array<\App\Insights\Data\Responses\InsightFieldData> */
         public array $data,
     ) {}
@@ -40,6 +41,7 @@ final class InsightData extends Data
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
+            isApplied: $insight->is_applied,
             data: [
                 new InsightFieldData(field: 'liability', value: $insight->asAccount()->liability?->label),
                 new InsightFieldData(field: 'financialInstitution', value: (string) $insight->asAccount()->financialInstitution?->value),
@@ -60,6 +62,7 @@ final class InsightData extends Data
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
+            isApplied: $insight->is_applied,
             data: [
                 new InsightFieldData(field: 'streetNumber', value: $streetNumber),
                 new InsightFieldData(field: 'streetName', value: $insight->asAddress()->streetName),
@@ -80,6 +83,7 @@ final class InsightData extends Data
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
+            isApplied: $insight->is_applied,
             data: [
                 new InsightFieldData(field: 'type', value: $insight->asCreditScore()->type->value),
                 new InsightFieldData(field: 'score', value: (string) $insight->asCreditScore()->score),
@@ -94,6 +98,7 @@ final class InsightData extends Data
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
+            isApplied: $insight->is_applied,
             data: [
                 new InsightFieldData(field: 'licenceNumber', value: $insight->asDriversLicence()->number),
                 new InsightFieldData(field: 'state', value: (string) $insight->asDriversLicence()->state?->value),
@@ -110,6 +115,7 @@ final class InsightData extends Data
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
+            isApplied: $insight->is_applied,
             data: [
                 new InsightFieldData(field: 'name', value: $insight->asEmployment()->name),
                 new InsightFieldData(field: 'occupation', value: $insight->asEmployment()->occupation),

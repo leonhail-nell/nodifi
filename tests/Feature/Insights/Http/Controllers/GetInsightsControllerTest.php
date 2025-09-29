@@ -131,6 +131,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Account->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', false)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'liability')
                         ->where('value', Liability::creditCard()->label))
@@ -149,6 +150,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Address->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', false)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'streetNumber')
                         ->where('value', '1/20A'))
@@ -179,6 +181,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', true)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'type')
                         ->where('value', CreditScoreType::Comprehensive->value))
@@ -191,6 +194,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', true)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'type')
                         ->where('value', CreditScoreType::NegativeData->value))
@@ -203,6 +207,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', true)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'type')
                         ->where('value', CreditScoreType::One->value))
@@ -215,6 +220,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', true)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'type')
                         ->where('value', CreditScoreType::OnePointOne->value))
@@ -227,6 +233,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::DriversLicence->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', false)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'licenceNumber')
                         ->where('value', 'AB123'))
@@ -245,6 +252,7 @@ describe(GetInsightsController::class, function () {
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Employment->value)
                     ->where('isHidden', false)
+                    ->where('isApplied', false)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'name')
                         ->where('value', 'LMG Asset Finance'))

@@ -29,4 +29,12 @@ enum InsightType: string
             ->append(Str::snake($this->value))
             ->toString();
     }
+
+    public function shouldBeAppliedAutomatically(): bool
+    {
+        return match ($this) {
+            self::CreditScore => true,
+            default => false,
+        };
+    }
 }

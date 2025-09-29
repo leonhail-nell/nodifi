@@ -8,6 +8,7 @@ use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Insights\Jobs\PublishInsight;
 use App\Insights\Processors\EquifaxAddressInsightsProcessor;
+use App\Insights\Processors\EquifaxCreditScoreInsightsProcessor;
 use App\Models\Application\Application;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Insight;
@@ -179,5 +180,26 @@ describe(class_basename(PublishInsight::class), function () {
                     lastReportedAt: Date::createFromDate(2014, 8, 29),
                 )),
             );
+    });
+
+    it('marks insights as having been applied automatically', function () {
+        $this->availableInsightProcessors(EquifaxCreditScoreInsightsProcessor::class);
+
+        $application = Application::factory()
+            ->create();
+
+        $equifaxReport = EquifaxReport::factory()
+            ->create([
+                'response' => $this->xmlFixture('equifax/apply/equifax-apply-various-score-types-response'),
+            ]);
+
+        PublishInsight::dispatch(
+            toApplication: $application,
+            from: DataSource::Equifax,
+            for: InsightType::CreditScore,
+            with: $equifaxReport,
+        );
+
+        expect($application->insights->every(fn ($insight) => $insight->is_applied))->toBeTrue();
     });
 });

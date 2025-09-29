@@ -666,13 +666,20 @@ describe('insights', function () {
 
         SubmitEquifaxApply::dispatch($this->report);
 
-        expect($this->application->refresh()->insights()->type(InsightType::CreditScore)->get())
+        $creditScoreInsights = $this
+            ->application
+            ->refresh()
+            ->insights()
+            ->type(InsightType::CreditScore)
+            ->get();
+
+        expect($creditScoreInsights)
             ->toHaveCount(1)
-            ->sequence(
-                $this->assertCreditScoreInsight(new CreditScoreInsight(
-                    type: CreditScoreType::One,
-                    score: 720,
-                ))
-            );
+            ->and($creditScoreInsights->first())
+            ->is_applied->toBeTrue()
+            ->expect($this->assertCreditScoreInsight(new CreditScoreInsight(
+                type: CreditScoreType::One,
+                score: 720,
+            )));
     });
 });
