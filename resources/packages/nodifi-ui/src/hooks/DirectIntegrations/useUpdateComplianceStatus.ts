@@ -18,7 +18,7 @@ export const useUpdateComplianceStatus = () => {
 
   return useMutation<unknown, AxiosError<ValidationErrorResponse>, UpdateComplianceStatusRequests>({
     mutationFn: ({ application, data }: UpdateComplianceStatusRequests) =>
-      clientApi.post(`applications/${application}/enablement/direct-integrations/update-compliance-status`, data),
+      clientApi.post(`applications/${application}/enablement/direct-integrations/compliance-status`, data),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'direct-integrations', 'validation'],

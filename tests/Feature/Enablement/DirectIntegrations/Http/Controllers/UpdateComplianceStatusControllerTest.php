@@ -39,7 +39,7 @@ it('commits to a term', function () {
     actingAs($actor);
 
     postJson(
-        uri: route('api.v2.applications.enablement.direct-integrations.update-compliance-status', [
+        uri: route('api.v2.applications.enablement.direct-integrations.compliance-status.update', [
             'application' => $application->guid,
         ]),
         data: [
@@ -76,7 +76,7 @@ it('rejects a term', function () {
     actingAs($actor);
 
     postJson(
-        uri: route('api.v2.applications.enablement.direct-integrations.update-compliance-status', [
+        uri: route('api.v2.applications.enablement.direct-integrations.compliance-status.update', [
             'application' => $application->guid,
         ]),
         data: [
@@ -98,7 +98,7 @@ it('fails with a bad request', function () {
     actingAs($actor);
 
     postJson(
-        uri: route('api.v2.applications.enablement.direct-integrations.update-compliance-status', [
+        uri: route('api.v2.applications.enablement.direct-integrations.compliance-status.update', [
             'application' => $application->guid,
         ]),
         data: [

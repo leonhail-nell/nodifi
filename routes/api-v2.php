@@ -57,6 +57,7 @@ use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageControlle
 use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
+use App\Enablement\DirectIntegrations\Http\Middleware\ResolveCurrentDirectIntegration;
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
@@ -610,10 +611,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         ->name('supported');
 
                     Route::get('validation', DirectIntegrations\GetValidationController::class)
+                        ->middleware(ResolveCurrentDirectIntegration::class)
                         ->name('validation');
 
-                    Route::post('update-compliance-status', DirectIntegrations\UpdateComplianceStatusController::class)
-                        ->name('update-compliance-status');
+                    Route::post('compliance-status', DirectIntegrations\UpdateComplianceStatusController::class)
+                        ->name('compliance-status.update');
                 });
             });
         });

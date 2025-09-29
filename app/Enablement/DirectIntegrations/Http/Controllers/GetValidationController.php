@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enablement\DirectIntegrations\Http\Controllers;
 
-use App\Enablement\DirectIntegrations\Actions\ResolveSupportedDirectIntegrations;
 use App\Enablement\DirectIntegrations\Data\Responses\ValidationData;
+use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
 use App\Models\Application\Application;
 use App\Nodifi\Support\Specifications\Services\Specification;
 use Illuminate\Validation\ValidationException;
@@ -15,13 +15,9 @@ class GetValidationController
     public function __invoke(
         Application $application,
         Specification $specification,
-        ResolveSupportedDirectIntegrations $resolveSupportedDirectIntegrations,
+        SupportedDirectIntegration $supportedDirectIntegration,
     ) {
-        $spec = collect($resolveSupportedDirectIntegrations->__invoke())
-            ->filter->isSupportedBy($application)
-            ->map->specification($application)
-            ->filter()
-            ->first();
+        $spec = $supportedDirectIntegration->specification($application);
 
         throw_if(
             condition: is_null($spec),
