@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
@@ -330,6 +331,19 @@ class Business extends Model implements FamResource
     public function calculators(): MorphToMany
     {
         return $this->morphToMany(Calculator::class, 'calculatable');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\EquifaxReport, $this>
+     */
+    public function equifaxReports(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            related: EquifaxReport::class,
+            table: 'equifax_reports_businesses',
+            foreignPivotKey: 'business_id',
+            relatedPivotKey: 'equifax_report_id'
+        )->withTimestamps();
     }
 
     public function isPrimaryBusiness()

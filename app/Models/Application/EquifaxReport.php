@@ -19,6 +19,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property \App\Nodifi\Money\Money|null $price
  * @property string|null $description
+ * @property-read \App\Models\Application\Person|null $person
+ * @property-read \App\Models\Application\Business|null $business
+ * @property-read \App\Models\Application\Purchase|null $purchase
  */
 class EquifaxReport extends Model
 {
@@ -78,9 +81,95 @@ class EquifaxReport extends Model
         return $this->hasMany(PpsrDetail::class);
     }
 
+    public function hasParent(): bool
+    {
+        return $this->hasPerson()
+            || $this->hasBusiness()
+            || $this->hasPurchase();
+    }
+
+    public function hasPerson(): bool
+    {
+        return filled($this->person);
+    }
+
+    public function hasBusiness(): bool
+    {
+        return filled($this->business);
+    }
+
+    public function hasPurchase(): bool
+    {
+        return filled($this->purchase);
+    }
+
     public function newEloquentBuilder($query)
     {
         return new EquifaxReportBuilder($query);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Person&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     */
+    protected function person(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->belongsToMany(
+                related: Person::class,
+                table: 'equifax_reports_people',
+                foreignPivotKey: 'equifax_report_id',
+                relatedPivotKey: 'person_id',
+            )
+            ->withTimestamps()
+            ->first()
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Business&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     */
+    protected function business(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->belongsToMany(
+                related: Business::class,
+                table: 'equifax_reports_businesses',
+                foreignPivotKey: 'equifax_report_id',
+                relatedPivotKey: 'business_id',
+            )
+            ->withTimestamps()
+            ->first()
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Purchase&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     */
+    protected function purchase(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->belongsToMany(
+                related: Purchase::class,
+                table: 'equifax_reports_purchases',
+                foreignPivotKey: 'equifax_report_id',
+                relatedPivotKey: 'purchase_id',
+            )
+            ->withTimestamps()
+            ->first()
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Person&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|(\App\Models\Application\Business&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|(\App\Models\Application\Purchase&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     */
+    protected function parent(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            $this->hasPerson() => $this->person,
+            $this->hasBusiness() => $this->business,
+            $this->hasPurchase() => $this->purchase,
+            default => null,
+        });
     }
 
     protected function price(): Attribute

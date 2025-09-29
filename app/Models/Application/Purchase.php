@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
@@ -214,6 +215,19 @@ class Purchase extends Model implements FamResource
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\EquifaxReport, $this>
+     */
+    public function equifaxReports(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            related: EquifaxReport::class,
+            table: 'equifax_reports_purchases',
+            foreignPivotKey: 'purchase_id',
+            relatedPivotKey: 'equifax_report_id'
+        )->withTimestamps();
     }
 
     public function isNew(): bool

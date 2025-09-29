@@ -10,6 +10,9 @@ use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Enums\Status;
 use App\Jobs\SubmitPpsr;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
@@ -77,4 +80,33 @@ describe(CreateEquifaxReport::class, function () {
             description: 'Test description',
         );
     })->throws(RuntimeException::class);
+
+    it('will attach a report to a valid parent', function (Person|Business|Purchase $for) {
+        Queue::fake([
+            SubmitPpsr::class,
+        ]);
+        $report = $this->action->__invoke(
+            reportType: ReportType::PpsrSearch,
+            owner: $this->resolveActor('group_app_manager'),
+            request: new PpsrFormInput(
+                searchTerm: 'test-serial-number',
+                serialNumberType: SerialNumberType::MotorVehicleManufacturersNumber,
+                collateralClass: CollateralClass::MotorVehicle,
+                searchMethod: SearchMethod::SerialNumber,
+            ),
+            name: 'Motor Vehicle',
+            description: 'Test description',
+            for: $for
+        );
+
+        expect($report)
+            ->hasParent()->toBeTrue()
+            ->parent->id->toBe($for->id)
+            ->and($for->equifaxReports)
+            ->toHaveCount(1);
+    })->with([
+        'person' => fn () => Person::factory()->create(),
+        'business' => fn () => Business::factory()->create(),
+        'purchase' => fn () => Purchase::factory()->create(),
+    ]);
 });

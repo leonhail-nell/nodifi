@@ -11,7 +11,10 @@ use App\Jobs\SubmitCompanyFileCurrent;
 use App\Jobs\SubmitEquifaxApply;
 use App\Jobs\SubmitPpsr;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\EquifaxReport;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\User;
 use Illuminate\Contracts\Support\Arrayable;
 use RuntimeException;
@@ -25,6 +28,7 @@ final readonly class CreateEquifaxReport
         string $description,
         ?string $name = null,
         ?Application $application = null,
+        Person|Business|Purchase|null $for = null,
     ): EquifaxReport {
         $equifaxReport = EquifaxReport::create([
             'user_id' => $owner->id,
@@ -39,6 +43,10 @@ final readonly class CreateEquifaxReport
 
         if (filled($application)) {
             $equifaxReport->application()->associate($application)->save();
+        }
+
+        if (filled($for)) {
+            $for->equifaxReports()->attach($equifaxReport);
         }
 
         $this->dispatchEquifaxReport($equifaxReport);
