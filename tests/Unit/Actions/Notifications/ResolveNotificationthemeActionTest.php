@@ -25,7 +25,41 @@ describe(class_basename(ResolveNotificationThemeAction::class), function () {
         Context::add('platform', $platform);
 
         app(ResolveNotificationThemeAction::class)->forCurrentContext();
-    })->throws(RuntimeException::class, 'Group context is required for Introducer portal platform.');
+    })->throws(RuntimeException::class, 'Group context is required for Introducer or Customer portal platform.');
+
+    it('requires platform group for customer portal platform', function () {
+        $platform = Platform::make([
+            'id' => Enums\Platform::CustomerPortal->id(),
+        ]);
+
+        Context::add('platform', $platform);
+
+        app(ResolveNotificationThemeAction::class)->forCurrentContext();
+    })->throws(RuntimeException::class, 'Group context is required for Introducer or Customer portal platform.');
+
+    it('returns customer portal group theme', function () {
+        $user = $this->resolveActor('user');
+
+        $platform = Platform::make([
+            'id' => Enums\Platform::CustomerPortal->id(),
+        ]);
+
+        $user->defaultGroup->settings->theme = GroupThemeData::fromArray([
+            'primaryColour' => '#ABC123',
+            'tertiaryColour' => '#DEF456',
+            'largeDarkLogo' => 'large-dark-logo.png',
+        ]);
+
+        Context::add('platform', $platform);
+        Context::add('platform-group', $user->defaultGroup);
+
+        $theme = app(ResolveNotificationThemeAction::class)->forCurrentContext();
+
+        assert($theme instanceof \App\Data\NotificationThemeData);
+        expect($theme->primaryColour)->toBe('#ABC123');
+        expect($theme->accentColour)->toBe('#DEF456');
+        expect($theme->logo)->toContain('large-dark-logo.png');
+    });
 
     it('returns introducer portal group theme', function () {
         $user = $this->resolveActor('user');

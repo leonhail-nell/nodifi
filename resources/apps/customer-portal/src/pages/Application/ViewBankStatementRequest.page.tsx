@@ -13,9 +13,14 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const ViewBankStatementRequest = () => {
   const navigate = useNavigate();
-  const { application, hash } = useParams();
+  const { application, structure, hash } = useParams();
   const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.application.href(application || '')),
+    onNavigate: () =>
+      navigate(
+        structure
+          ? paths.applications.application.business.href(application || '')
+          : paths.applications.application.individual.href(application || '')
+      ),
     navigateLabel: 'Application',
   });
 
@@ -36,7 +41,12 @@ const ViewBankStatementRequest = () => {
       </PageHeader>
 
       <PageContent>
-        <BankStatementsStepper clientExperienceDetails={clientExperienceDetails} />
+        <BankStatementsStepper
+          clientExperienceDetails={clientExperienceDetails}
+          completeDescription={
+            'Your statements have been retrieved successfully, you can continue with your application.'
+          }
+        />
       </PageContent>
     </PageContainer>
   );

@@ -189,8 +189,10 @@ const ClientPortalConfiguration = () => {
         <PageTitle title={'Configure Client Portal Access'} />
       </PageHeader>
 
-      <PageContent spacing={2}>
-        <Typography variant={'body2'}>To manage portal access, please select a client.</Typography>
+      <PageContent spacing={4}>
+        <Typography variant={'body2'}>
+          To manage portal access, please select an individual on the application.
+        </Typography>
 
         <FieldWrapper
           fieldId={'recipient'}

@@ -1,7 +1,8 @@
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsIncome } from '@nodifi/types';
 import { KeyValue, LayoutGrid, LayoutGridItem, StyledListItem } from '@nodifi/ui';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 type IncomesIndexProps = {
   incomeData?: App.ApplicationForms.Incomes.Data.Responses.IncomeOverviewData;
@@ -12,6 +13,20 @@ type IncomesIndexProps = {
 export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesIndexProps) => {
   const hasCurrentIncome = useMemo(() => (incomeData?.currentIncomes?.length ?? 0) > 0, [incomeData]);
   const hasPreviousIncome = useMemo(() => (incomeData?.previousIncomes?.length ?? 0) > 0, [incomeData]);
+
+  const incomeSubtitle = useCallback((income: App.ApplicationForms.Incomes.Data.Responses.IncomeData) => {
+    const dateRange = income.dateRange ?? 'No Start Date';
+
+    if (income.kind?.id === NodifiEnumKindsIncome.SelfEmployed && income.businessName !== '') {
+      return `${dateRange} • ${income.businessName}`;
+    }
+
+    if (income.kind?.id === NodifiEnumKindsIncome.PAYGEmployment && income.employerName !== '') {
+      return `${dateRange} • ${income.employerName}`;
+    }
+
+    return dateRange;
+  }, []);
 
   return (
     <Stack spacing={2}>
@@ -50,7 +65,7 @@ export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesI
                 <StyledListItem
                   key={income.id}
                   title={income.kind?.name || 'Unknown Income'}
-                  subtitle={income.dateRange ?? 'No Start Date'}
+                  subtitle={incomeSubtitle(income)}
                   secondaryTitle={`${income.monthlyAmount?.currency || '$0.00'} /mth`}
                   onClick={() => onEditIncome(income.id)}
                   isLastRow={index === incomeData.currentIncomes.length - 1}
@@ -71,7 +86,7 @@ export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesI
                 <StyledListItem
                   key={income.id}
                   title={income.kind?.name || 'Unknown Income'}
-                  subtitle={income.dateRange ?? 'No Start Date'}
+                  subtitle={incomeSubtitle(income)}
                   onClick={() => onEditIncome(income.id)}
                   isLastRow={index === incomeData.previousIncomes.length - 1}
                 />

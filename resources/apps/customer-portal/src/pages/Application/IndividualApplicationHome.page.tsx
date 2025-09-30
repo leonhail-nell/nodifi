@@ -227,7 +227,10 @@ const IndividualApplicationHome = () => {
                   {applicationData.bankStatementRequests.map((request) => (
                     <BankStatementNavButton
                       key={request.id}
-                      applicationId={application}
+                      routePath={paths.applications.application.individual.bankStatements.href(
+                        application,
+                        request.hash
+                      )}
                       bankStatementRequest={request}
                     />
                   ))}
@@ -240,6 +243,7 @@ const IndividualApplicationHome = () => {
             <Stack alignItems={'center'}>
               <Button
                 variant={'contained'}
+                size={'large'}
                 sx={{
                   width: { xs: '100%' },
                   maxWidth: 420,

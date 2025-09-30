@@ -88,7 +88,7 @@ export const ApplicationStatusStage = ({
               disabled={isFactAccessPending}
               onClick={handleFactFindToggleLocked}
               variant={'text'}
-              startIcon={locked ? <LockOutlinedIcon fontSize={'small'} /> : <LockOpenIcon fontSize={'small'} />}
+              startIcon={factFindLocked ? <LockOutlinedIcon fontSize={'small'} /> : <LockOpenIcon fontSize={'small'} />}
               sx={{
                 paddingX: 1.5,
               }}

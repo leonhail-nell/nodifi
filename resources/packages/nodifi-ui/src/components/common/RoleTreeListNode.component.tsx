@@ -158,11 +158,11 @@ export const RoleTreeListNode = ({
             ':before': {
               content: '""',
               position: 'absolute',
-              top: '-65px',
+              top: '-73px',
               left: '-12px',
               borderLeft: '1px dashed',
               borderBottom: '1px dashed',
-              borderColor: 'grey',
+              borderColor: 'grey.300',
               width: '20px',
               height: '105px',
               zIndex: 1,
@@ -173,10 +173,10 @@ export const RoleTreeListNode = ({
               ':after': {
                 content: '""',
                 position: 'absolute',
-                top: '40px',
+                top: '32px',
                 left: '-12px',
                 borderLeft: '1px dashed',
-                borderColor: 'grey',
+                borderColor: 'grey.300',
                 width: '20px',
                 height: '100%',
                 zIndex: 1,
@@ -197,7 +197,7 @@ export const RoleTreeListNode = ({
                 border: '1px solid',
                 borderColor: 'divider',
                 borderRadius: 1,
-                padding: 2,
+                padding: 1,
                 flexGrow: 1,
                 cursor: 'pointer',
                 '&:hover': {
@@ -246,6 +246,7 @@ export const RoleTreeListNode = ({
               <IconButton
                 disabled={isReadOnly}
                 onClick={handleClick}
+                size={'small'}
                 sx={{
                   backgroundColor: 'success.lighter',
                   color: 'success.main',
@@ -269,6 +270,7 @@ export const RoleTreeListNode = ({
                 <IconButton
                   disabled={isReadOnly}
                   onClick={onRootNodeChange}
+                  size={'small'}
                   sx={{
                     backgroundColor: 'info.lighter',
                     color: 'info.main',
@@ -285,6 +287,7 @@ export const RoleTreeListNode = ({
                 <IconButton
                   disabled={isReadOnly}
                   onClick={() => setOpenDeleteDialog(true)}
+                  size={'small'}
                   sx={{
                     backgroundColor: 'error.lighter',
                     color: 'error.main',
@@ -303,7 +306,7 @@ export const RoleTreeListNode = ({
         </Stack>
 
         {node.children && node.children.length > 0 && (
-          <List disablePadding sx={{ padding: 'revert' }}>
+          <List disablePadding sx={{ padding: 'revert', paddingInlineStart: { xs: 2.5, sm: 5 } }}>
             {renderChildren(node.children)}
           </List>
         )}

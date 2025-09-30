@@ -20,7 +20,6 @@ const NodeAssetsAndLiabilities = () => {
   const navigate = useNavigate();
   const { application, structure, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
-  const isPerson = useMemo(() => node?.entity.parentKind.id === NodifiEnumKindsPerson.Person, [node]);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
@@ -30,9 +29,10 @@ const NodeAssetsAndLiabilities = () => {
           nodeId || ''
         )
       ),
-    navigateLabel: isPerson ? 'Person Overview' : 'Business Overview',
+    navigateLabel: 'Entity Overview',
   });
 
+  const isPerson = useMemo(() => node?.entity.parentKind.id === NodifiEnumKindsPerson.Person, [node]);
   const {
     data: personAssetsAndLiabilities,
     isLoading: personAssetsAndLiabilitiesIsLoading,

@@ -207,7 +207,11 @@ export const BusinessApplicationDefaultView = () => {
                   {applicationData.bankStatementRequests.map((request) => (
                     <BankStatementNavButton
                       key={request.id}
-                      applicationId={application}
+                      routePath={paths.applications.application.business.entities.structure.bankStatements.href(
+                        application,
+                        structure,
+                        request.hash
+                      )}
                       bankStatementRequest={request}
                     />
                   ))}
@@ -220,6 +224,7 @@ export const BusinessApplicationDefaultView = () => {
             <Stack alignItems={'center'}>
               <Button
                 variant={'contained'}
+                size={'large'}
                 sx={{
                   width: { xs: '100%' },
                   maxWidth: 420,

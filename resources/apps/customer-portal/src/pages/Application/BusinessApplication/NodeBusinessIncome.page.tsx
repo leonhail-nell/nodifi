@@ -33,7 +33,7 @@ export const NodeBusinessIncome = () => {
           nodeId || ''
         )
       ),
-    navigateLabel: 'Business Overview',
+    navigateLabel: 'Entity Overview',
   });
   const node = useNode(application, nodeId);
   const { addNotification } = useNotifications();

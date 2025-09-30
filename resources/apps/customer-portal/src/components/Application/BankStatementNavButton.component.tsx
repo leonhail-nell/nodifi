@@ -1,18 +1,17 @@
-import { paths } from '@/routes/paths';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { ButtonBase, Chip, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 type BankStatementNavButtonProps = {
-  applicationId: string;
   bankStatementRequest: App.BankStatements.Data.Responses.ClientExistingRequestRowData;
+  routePath: string;
 };
 
-export const BankStatementNavButton = ({ applicationId, bankStatementRequest }: BankStatementNavButtonProps) => {
+export const BankStatementNavButton = ({ routePath, bankStatementRequest }: BankStatementNavButtonProps) => {
   return (
     <ButtonBase
       component={Link}
-      to={paths.applications.application.individual.bankStatements.href(applicationId, bankStatementRequest.hash)}
+      to={routePath}
       disabled={bankStatementRequest.isCompleted}
       sx={{
         py: 2,
@@ -30,7 +29,7 @@ export const BankStatementNavButton = ({ applicationId, bankStatementRequest }: 
           <Chip label={'Pending'} color={'info'} variant={'light'} size={'small'} />
         )}
 
-        <ChevronRight />
+        {!bankStatementRequest.isCompleted && <ChevronRight />}
       </Stack>
     </ButtonBase>
   );

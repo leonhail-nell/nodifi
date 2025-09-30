@@ -233,6 +233,11 @@ export const paths = {
                   `/applications/${application}/business/entities/${structure}/${node}/expenses`,
               },
             },
+            bankStatements: {
+              path: 'bank-statements/:hash',
+              href: (applicationId: string, structure: string, hashId: string) =>
+                `/applications/${applicationId}/business/entities/${structure}/bank-statements/${hashId}` as const,
+            },
           },
         },
       },

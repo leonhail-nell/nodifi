@@ -19,6 +19,9 @@ export const useUpdateClientPortalConfiguration = () => {
       }),
     onSuccess: (_, { application, person }) => {
       queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'details'],
+      });
+      queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
       });
       queryClient.invalidateQueries({

@@ -44,7 +44,8 @@ class ClientPortalWelcomeNotification extends Notification
         ))
             ->from(config('mail.from.nodifi.address'), 'Client Portal')
             ->subject("Welcome | {$this->broker->defaultGroup?->name}")
-            ->to($this->client->email ?? '');
+            ->to($this->client->email ?? '')
+            ->replyTo($this->broker->email, $this->broker->name);
     }
 
     public function toDatabase(): array

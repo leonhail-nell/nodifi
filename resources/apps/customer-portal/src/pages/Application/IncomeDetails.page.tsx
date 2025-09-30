@@ -35,7 +35,7 @@ const IncomeDetails = () => {
 
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: navigateBack,
-    navigateLabel: isBusiness ? 'Person Overview' : 'Application',
+    navigateLabel: isBusiness ? 'Entity Overview' : 'Application',
   });
 
   const hasIncome = useMemo(

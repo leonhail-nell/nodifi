@@ -30,7 +30,7 @@ class ClientPortalWelcomeMailable extends Mailable
         public string $url,
         NotificationThemeData $theme,
     ) {
-        $this->name = $client->display_name ?? '';
+        $this->name = $client->first_name ?? $client->display_name;
         $this->messageFooter = null;
         $this->primaryColour = $theme->primaryColour;
         $this->accentColour = $theme->accentColour;

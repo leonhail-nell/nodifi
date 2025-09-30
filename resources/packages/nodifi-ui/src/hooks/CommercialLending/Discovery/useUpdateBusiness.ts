@@ -31,6 +31,7 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.bankStatements(application) });
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.documentCollection(application) });
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.roleTree.businesses(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
       onSuccess?.();
     },
     onError: () => onError?.(),

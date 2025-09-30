@@ -29,7 +29,7 @@ class CustomerSubmitted extends Mailable
         User $broker,
         Person $submittingApplicant,
     ) {
-        $this->brokerName = $broker->name ?: '';
+        $this->brokerName = $broker->first_name ?: '';
         $this->applicantName = $submittingApplicant->display_name;
         $this->applicationName = $application->display_name ?: "Application #{$application->guid}";
         $this->applicationGuid = $application->guid;

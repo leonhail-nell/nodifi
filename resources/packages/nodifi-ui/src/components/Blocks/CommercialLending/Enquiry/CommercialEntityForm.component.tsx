@@ -6,6 +6,7 @@ import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { DateFormat, entityTypeOptions, industryOptions, Modal, trustEntityTypeOptions } from '../../../../constants';
 import { useModal } from '../../../../hooks';
+import { usePlatformContext } from '../../../../providers';
 import { CommercialEntitySchemaType } from '../../../../schemas';
 import { AbnLookupDrawer, AbnLookupDrawerProps } from '../../../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
@@ -23,6 +24,7 @@ type CommercialEntityForm = {
 
 export const CommercialEntityForm = ({ isTrust, enableSearch = false }: CommercialEntityForm) => {
   const [open, close] = useModal(Modal.SearchAbnDrawer);
+  const { isNodifi } = usePlatformContext();
 
   const {
     formState: { errors, dirtyFields },
@@ -268,31 +270,33 @@ export const CommercialEntityForm = ({ isTrust, enableSearch = false }: Commerci
           />
         </LayoutGridItem>
 
-        <FieldWrapper
-          fieldId={'businessNotes'}
-          label={'Business Notes and Background'}
-          error={!!errors.businessNotes}
-          errorMessage={errors.businessNotes?.message}
-          renderField={(error) => (
-            <Controller
-              control={control}
-              name={'businessNotes'}
-              render={({ field: { onChange, onBlur, ref, ...field } }) => (
-                <TextEditorField
-                  {...field}
-                  ref={ref}
-                  error={error}
-                  editable={true}
-                  onChange={onChange}
-                  onBlur={onBlur}
-                  sx={(theme) => ({
-                    minHeight: theme.spacing(25),
-                  })}
-                />
-              )}
-            />
-          )}
-        />
+        {isNodifi && (
+          <FieldWrapper
+            fieldId={'businessNotes'}
+            label={'Business Notes and Background'}
+            error={!!errors.businessNotes}
+            errorMessage={errors.businessNotes?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'businessNotes'}
+                render={({ field: { onChange, onBlur, ref, ...field } }) => (
+                  <TextEditorField
+                    {...field}
+                    ref={ref}
+                    error={error}
+                    editable={true}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                    sx={(theme) => ({
+                      minHeight: theme.spacing(25),
+                    })}
+                  />
+                )}
+              />
+            )}
+          />
+        )}
       </LayoutGrid>
 
       <AbnLookupDrawer onSelected={handleSelectAbn} value={abn} />

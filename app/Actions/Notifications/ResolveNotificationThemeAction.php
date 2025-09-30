@@ -25,8 +25,8 @@ class ResolveNotificationThemeAction
         );
 
         throw_if(
-            $platform->isIntroducer() && is_null($group),
-            new RuntimeException('Group context is required for Introducer portal platform.')
+            ($platform->isCustomerPortal() || $platform->isIntroducer()) && is_null($group),
+            new RuntimeException('Group context is required for Introducer or Customer portal platform.')
         );
 
         return match (true) {
@@ -34,7 +34,7 @@ class ResolveNotificationThemeAction
                 $isForSystemNotification => NotificationThemeData::fromCrm($group->crm),
                 default => NotificationThemeData::fromGroup($group),
             },
-            $platform->isIntroducer() && $group => NotificationThemeData::fromGroup($group),
+            ($platform->isIntroducer() || $platform->isCustomerPortal()) && filled($group) => NotificationThemeData::fromGroup($group),
             default => NotificationThemeData::fromPlatform($platform),
         };
     }

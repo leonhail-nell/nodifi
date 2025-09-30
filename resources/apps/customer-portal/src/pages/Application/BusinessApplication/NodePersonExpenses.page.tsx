@@ -33,7 +33,7 @@ const NodePersonExpenses = () => {
           nodeId || ''
         )
       ),
-    navigateLabel: 'Person Overview',
+    navigateLabel: 'Entity Overview',
   });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
