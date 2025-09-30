@@ -1,4 +1,5 @@
 import { BankStatementNavButton } from '@/components/Application/BankStatementNavButton.component';
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { useCustomerBusinessApplication } from '@/hooks/useCustomerBusinessApplication';
 import { useSubmitCustomerApplication } from '@/hooks/useSubmitCustomerApplication';
 import { paths } from '@/routes/paths';
@@ -8,13 +9,13 @@ import { t } from '@nodifi/i18n';
 import {
   EntitySearchDrawer,
   LayoutGrid,
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   RoleTreeListView,
   useDeleteNode,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
@@ -23,6 +24,10 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const BusinessApplicationDefaultView = () => {
   const navigate = useNavigate();
   const { application, structure } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.href()),
+    navigateLabel: 'Applications',
+  });
   const { addNotification } = useNotifications();
   const { mutate: deleteNode } = useDeleteNode();
   const { data: applicationData } = useCustomerBusinessApplication(application);
@@ -101,7 +106,7 @@ export const BusinessApplicationDefaultView = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.href()} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <Stack
           direction={{ xs: 'column', sm: 'row' }}

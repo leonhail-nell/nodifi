@@ -1,16 +1,17 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CustomerPersonalDetails,
   editPersonDetailsSchema,
   EditPersonDetailsSchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   RoleTreeEditPersonFormDefaults,
+  useNavigation,
   useNode,
   useNotifications,
   usePerson,
@@ -20,8 +21,19 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const NodePersonDetails = () => {
-  const { application, structure, node: nodeId } = useParams();
   const navigate = useNavigate();
+  const { application, structure, node: nodeId } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(
+        paths.applications.application.business.entities.structure.node.details.href(
+          application || '',
+          structure || '',
+          nodeId || ''
+        )
+      ),
+    navigateLabel: 'Person Overview',
+  });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
   const { mutate: updatePerson, isPending } = useUpdatePerson();
@@ -89,14 +101,7 @@ const NodePersonDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.node.details.href(
-            application,
-            structure,
-            nodeId
-          )}
-          label={'Person Overview'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Edit Person Details'} />
       </PageHeader>
 

@@ -1,10 +1,10 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EditBusinessIncomeForm,
   editBusinessIncomeFormSchema,
   EditBusinessIncomeFormSchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -13,6 +13,7 @@ import {
   useBusiness,
   useCreateOrUpdateBusinessIncome,
   useEntityStructureBusinessIncome,
+  useNavigation,
   useNode,
   useNotifications,
 } from '@nodifi/ui';
@@ -21,9 +22,20 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const NodeBusinessIncome = () => {
-  const { application, structure, node: nodeId } = useParams();
-  const node = useNode(application, nodeId);
   const navigate = useNavigate();
+  const { application, structure, node: nodeId } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(
+        paths.applications.application.business.entities.structure.node.details.href(
+          application || '',
+          structure || '',
+          nodeId || ''
+        )
+      ),
+    navigateLabel: 'Business Overview',
+  });
+  const node = useNode(application, nodeId);
   const { addNotification } = useNotifications();
   const { data: business, isLoading } = useBusiness(application, node.data?.entity.id);
   const { data: businessIncome, isSuccess } = useEntityStructureBusinessIncome(application, node.data?.entity.id);
@@ -107,14 +119,7 @@ export const NodeBusinessIncome = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.node.details.href(
-            application,
-            structure,
-            nodeId
-          )}
-          label={'Business Overview'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Business Income'} subtitle={business?.legalEntityName} />
       </PageHeader>
 

@@ -1,8 +1,8 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsAsset } from '@nodifi/types';
 import {
   EditAssetsAndLiabilitiesComponentMapperForm,
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
@@ -11,28 +11,16 @@ import {
   subtitleMap,
   useApplicants,
   useApplicationType,
+  useNavigation,
 } from '@nodifi/ui';
 import { useIsFetching } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const EditAssetsAndLiabilities = () => {
+  const navigate = useNavigate();
   const { application, structure, node: nodeId, entity, asset: assetOrLiability, kind } = useParams();
   const { isBusiness } = useApplicationType();
-  const { data: applicants, isFetching: isApplicantsFetching } = useApplicants(application);
-
-  const selectableApplicants = useMemo(() => {
-    if (isBusiness && entity) {
-      return [];
-    }
-
-    return applicants || [];
-  }, [applicants, entity, isBusiness]);
-
-  const isAsset = useMemo(
-    () => Object.values(NodifiEnumKindsAsset).includes(kind as TypeOfNodifiEnumKindsAsset),
-    [kind]
-  );
 
   const backRoutePath = useMemo(() => {
     if (!application) {
@@ -49,6 +37,25 @@ const EditAssetsAndLiabilities = () => {
       : paths.applications.application.individual.assetsAndLiabilities.household.href(application);
   }, [application, isBusiness, nodeId, structure]);
 
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(backRoutePath),
+    navigateLabel: 'Assets & Liabilities',
+  });
+  const { data: applicants, isFetching: isApplicantsFetching } = useApplicants(application);
+
+  const selectableApplicants = useMemo(() => {
+    if (isBusiness && entity) {
+      return [];
+    }
+
+    return applicants || [];
+  }, [applicants, entity, isBusiness]);
+
+  const isAsset = useMemo(
+    () => Object.values(NodifiEnumKindsAsset).includes(kind as TypeOfNodifiEnumKindsAsset),
+    [kind]
+  );
+
   const isAssetWithLiabilityFetching = Boolean(
     useIsFetching({
       queryKey: ['applications', application, 'forms', 'assets-liabilities'],
@@ -62,7 +69,7 @@ const EditAssetsAndLiabilities = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={backRoutePath} label={'Assets & Liabilities'} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={isAsset ? 'Edit Asset' : 'Edit Liability'} subtitle={subtitleMap(kind)} />
       </PageHeader>

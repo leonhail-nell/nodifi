@@ -1,76 +1,78 @@
-import { Stack } from '@mui/material';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
-import { createContext, useContext } from 'react';
-import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
-import { NavigationSidebar } from '../components';
-import { useApplication, useNode } from '../hooks';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
-interface NavigationContextInterface {
-  application?: App.Data.Applications.ApplicationData & {
-    loan: App.Data.Applications.LoanData | null;
-    type: TypeOfNodifiEnumValuesAppLoanType;
-  };
-  node?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
-  structure?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+interface NavigationConfig {
+  onNavigate?: () => void;
+  navigateLabel?: string;
 }
 
-export const NavigationContext = createContext<NavigationContextInterface | null>(null);
+interface NavigationContextType {
+  showMenuIcon: boolean;
+  backNavigationLabel: string;
+  onBackNavigation?: () => void;
+  setNavigation: (config: NavigationConfig) => void;
+  clearNavigation: () => void;
+}
 
-export const NavigationProvider = () => {
-  const { pathname } = useLocation();
-  const { application: applicationGuid, node: nodeId, structure: structureId } = useParams();
-  const { data: application, isSuccess: applicationIsSuccess } = useApplication(applicationGuid, {
-    useErrorBoundary: true,
-  });
-  const { data: node } = useNode(applicationGuid, nodeId);
-  const { data: structure } = useNode(applicationGuid, structureId);
+const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
 
-  if (applicationIsSuccess && !application?.applicantType) {
-    throw new Error('Applicant Type is required.');
-  }
+interface NavigationProviderProps {
+  children: ReactNode;
+}
 
-  if (application?.applicationUserContext?.isEditApplicationDisabled) {
-    return <Navigate to={`/v2/applications/${applicationGuid}`} replace />;
-  }
+export const NavigationProvider = ({ children }: NavigationProviderProps) => {
+  const [navigationConfig, setNavigationConfig] = useState<NavigationConfig>({});
+  const [isRootView, setIsRootView] = useState(true);
 
-  if (applicationIsSuccess && !pathname.includes(application.applicationFormType)) {
-    return <Navigate to={`/v2/applications/${applicationGuid}/${application.applicationFormType}`} replace />;
-  }
+  const setNavigation = useCallback((config: NavigationConfig) => {
+    setNavigationConfig(config);
+    setIsRootView(false);
+  }, []);
 
-  return (
-    <NavigationContext.Provider value={{ application, node, structure }}>
-      <Stack direction="row" height={'100%'}>
-        {applicationIsSuccess ? (
-          <NavigationSidebar />
-        ) : (
-          <Stack
-            direction="column"
-            spacing={2}
-            sx={(theme) => ({
-              maxHeight: '100vh',
-              paddingX: theme.spacing(2),
-              paddingY: theme.spacing(3),
-              width: theme.spacing(32),
-              flexShrink: 0,
-              backgroundColor: theme.palette.grey[100],
-            })}
-          />
-        )}
+  const clearNavigation = useCallback(() => {
+    setNavigationConfig({});
+    setIsRootView(true);
+  }, []);
 
-        <Stack sx={{ maxHeight: '100vh', flexGrow: 1, overflow: 'auto' }}>
-          <Outlet />
-        </Stack>
-      </Stack>
-    </NavigationContext.Provider>
+  const value: NavigationContextType = useMemo(
+    () => ({
+      showMenuIcon: isRootView,
+      backNavigationLabel: navigationConfig.navigateLabel || 'Back',
+      onBackNavigation: !isRootView ? navigationConfig.onNavigate : undefined,
+      setNavigation,
+      clearNavigation,
+    }),
+    [isRootView, navigationConfig.navigateLabel, navigationConfig.onNavigate, setNavigation, clearNavigation]
   );
+
+  return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;
 };
 
-export const useNavigationContext = () => {
+export const useNavigation = (config?: NavigationConfig) => {
   const context = useContext(NavigationContext);
 
-  if (!context) {
-    throw new Error('useNavigationContext must be used within a NavigationProvider');
+  if (context === undefined) {
+    throw new Error('useNavigation must be used within a NavigationProvider');
   }
+
+  const { navigateLabel, onNavigate } = config || {};
+  const { setNavigation, clearNavigation } = context;
+
+  const onNavigateRef = useRef(onNavigate);
+
+  onNavigateRef.current = onNavigate;
+
+  useEffect(() => {
+    if (navigateLabel || onNavigateRef.current) {
+      setNavigation({
+        navigateLabel,
+        onNavigate: onNavigateRef.current,
+      });
+    }
+
+    return () => {
+      clearNavigation();
+    };
+  }, [clearNavigation, navigateLabel, setNavigation]);
 
   return context;
 };

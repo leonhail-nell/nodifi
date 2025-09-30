@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
@@ -6,7 +7,6 @@ import {
   addPersonSchema,
   AddPersonSchemaType,
   EntityStructureAddIndividualSpvFormDefaults,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -14,6 +14,7 @@ import {
   PageTitle,
   useAddIndividualSpv,
   useExistingPeople,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
@@ -21,8 +22,12 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const AddIndividualSpv = () => {
-  const { application } = useParams();
   const navigate = useNavigate();
+  const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.business.entities.create.href(application || '')),
+    navigateLabel: 'Application',
+  });
   const { mutate, isPending } = useAddIndividualSpv();
   const { addNotification } = useNotifications();
   const { data: existingPeople } = useExistingPeople(application);
@@ -114,10 +119,7 @@ const AddIndividualSpv = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Add Entity'}
-          to={paths.applications.application.business.entities.create.href(application)}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Add Entity'} />
       </PageHeader>

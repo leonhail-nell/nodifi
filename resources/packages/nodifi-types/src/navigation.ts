@@ -35,6 +35,9 @@ export interface NavigationProps {
   items: NavigationItem[];
   open?: boolean;
   footer?: ReactNode;
+  showMenuIcon?: boolean;
+  backNavigationLabel?: string;
+  onBackNavigation?: () => void;
   onLogout: () => void;
   gradient?: {
     to: string;

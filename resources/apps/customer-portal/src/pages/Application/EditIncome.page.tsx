@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
@@ -9,7 +10,6 @@ import {
   editIncomeFormSchema,
   EditIncomeFormSchemaType,
   Modal,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -20,6 +20,7 @@ import {
   useIncome,
   useIncomes,
   useModal,
+  useNavigation,
   useNotifications,
   useUpdateIncome,
 } from '@nodifi/ui';
@@ -170,6 +171,11 @@ const EditIncome = () => {
     return navigate(paths.applications.application.individual.income.person.href(application, person));
   }, [application, node, person, structure, navigate]);
 
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: navigateBack,
+    navigateLabel: 'Income Details',
+  });
+
   const title = useMemo(() => {
     const kindName = t(`kinds:${kind}`);
     return situation === NodifiEnumValuesIncomeSituation.Previous ? `Edit ${kindName} History` : `Edit ${kindName}`;
@@ -232,7 +238,7 @@ const EditIncome = () => {
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Income Details'} buttonProps={{ onClick: navigateBack }} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={title} subtitle={applicantIncomes?.name} />
       </PageHeader>
 

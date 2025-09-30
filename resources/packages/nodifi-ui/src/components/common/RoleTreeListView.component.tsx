@@ -102,6 +102,7 @@ export const RoleTreeListView = ({
                   label={tabLabel(rootStructure, currentStructureId === rootStructure.id)}
                   value={rootStructure.id}
                   preventScrollReset
+                  replace
                 />
               ))}
             </Tabs>

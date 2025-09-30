@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Typography } from '@mui/material';
@@ -5,7 +6,6 @@ import {
   expensesSchema,
   ExpensesSchemaType,
   MonthlyLivingExpenses,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -13,6 +13,7 @@ import {
   PageTitle,
   useEditMonthlyLivingExpensesForPerson,
   useMonthlyLivingExpensesForPerson,
+  useNavigation,
   useNode,
   useNotifications,
 } from '@nodifi/ui';
@@ -21,8 +22,19 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const NodePersonExpenses = () => {
-  const { application, structure, node: nodeId } = useParams();
   const navigate = useNavigate();
+  const { application, structure, node: nodeId } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(
+        paths.applications.application.business.entities.structure.node.details.href(
+          application || '',
+          structure || '',
+          nodeId || ''
+        )
+      ),
+    navigateLabel: 'Person Overview',
+  });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
 
@@ -144,14 +156,7 @@ const NodePersonExpenses = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Person Overview'}
-          to={paths.applications.application.business.entities.structure.node.details.href(
-            application,
-            structure,
-            nodeId
-          )}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Monthly Expenses'} />
       </PageHeader>

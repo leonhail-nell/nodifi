@@ -1,14 +1,15 @@
 import { AssetsAndLiabilitiesEmpty } from '@/components/AssetsAndLiabilities/AssetsAndLiabilitiesEmpty.component';
 import { AssetsAndLiabilitiesIndex } from '@/components/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.component';
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import {
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   useBusinessAssetsAndLiabilities,
+  useNavigation,
   useNode,
   usePersonAssetsAndLiabilities,
 } from '@nodifi/ui';
@@ -19,8 +20,18 @@ const NodeAssetsAndLiabilities = () => {
   const navigate = useNavigate();
   const { application, structure, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
-
   const isPerson = useMemo(() => node?.entity.parentKind.id === NodifiEnumKindsPerson.Person, [node]);
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(
+        paths.applications.application.business.entities.structure.node.details.href(
+          application || '',
+          structure || '',
+          nodeId || ''
+        )
+      ),
+    navigateLabel: isPerson ? 'Person Overview' : 'Business Overview',
+  });
 
   const {
     data: personAssetsAndLiabilities,
@@ -96,14 +107,7 @@ const NodeAssetsAndLiabilities = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.node.details.href(
-            application,
-            structure,
-            nodeId
-          )}
-          label={isPerson ? 'Person Overview' : 'Business Overview'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Assets & Liabilities'} />
       </PageHeader>

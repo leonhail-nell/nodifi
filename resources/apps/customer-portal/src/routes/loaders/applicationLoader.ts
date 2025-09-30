@@ -17,8 +17,7 @@ const fetchApplicationType = async ({ queryClient, application }: ApplicationLoa
   });
 
   return {
-    isIndividual:
-      applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === true,
+    isIndividual: applicationData?.applicantType === NodifiEnumApplicantType.Person,
     isBusiness:
       applicationData?.applicantType === NodifiEnumApplicantType.Business && applicationData.isCommercial === true,
   };

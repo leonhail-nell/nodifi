@@ -16,7 +16,7 @@ import {
   IndividualNavigationItems,
 } from '../../../constants';
 import { useApplicationType } from '../../../hooks';
-import { useNavigationContext } from '../../../providers';
+import { useApplicationNavigationContext } from '../../../providers';
 import { ensurePersonOrBusinessKindId } from '../../../utils';
 import { BugReportButton } from '../BugReportButton.component';
 import { Node } from '../Node.component';
@@ -31,7 +31,7 @@ type NodeListProps = {
 };
 
 const ConsolidatedGroupList = () => {
-  const { application } = useNavigationContext();
+  const { application } = useApplicationNavigationContext();
 
   const createPath = useCallback((route: string) => {
     return `commercial/discovery/role-tree/consolidated-group/${route}`;
@@ -53,7 +53,7 @@ const ConsolidatedGroupList = () => {
 };
 
 const ApplicationList = () => {
-  const { application } = useNavigationContext();
+  const { application } = useApplicationNavigationContext();
   const { isCommercial, isIndividualForBusiness, isIndividualNotForBusiness, isBusiness } = useApplicationType();
 
   const applicationNavigationItems = useMemo(() => {
@@ -97,7 +97,7 @@ const ApplicationList = () => {
 };
 
 const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) => {
-  const { application } = useNavigationContext();
+  const { application } = useApplicationNavigationContext();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
 
   const createPath = useCallback(
@@ -148,7 +148,7 @@ const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) =>
 
 export const NavigationSidebar = () => {
   const navigate = useNavigate();
-  const { application, structure, node } = useNavigationContext();
+  const { application, structure, node } = useApplicationNavigationContext();
   const { pathname } = useLocation();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
 

@@ -1,12 +1,14 @@
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import Close from '@mui/icons-material/Close';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import Menu from '@mui/icons-material/Menu';
-import { Box, IconButton, Stack, styled, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, styled, Typography } from '@mui/material';
 import { NavigationProps } from '@nodifi/types';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EasingValue } from '../../../../constants';
 import { useRouteMatch } from '../../../../hooks/useRouteMatch';
+import { useNavigation } from '../../../../providers';
 import { Motion } from '../../Motion';
 
 interface StyledMobileNavigationProps {
@@ -60,6 +62,7 @@ const StyledMobileNavigationItem = styled(Stack, {
 export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
+  const { showMenuIcon, onBackNavigation, backNavigationLabel } = useNavigation();
 
   return (
     <Stack width={'100%'}>
@@ -73,9 +76,15 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
         width={'100%'}
         bgcolor={(theme) => theme.palette.common.white}
       >
-        <IconButton onClick={() => setIsOpen((prev) => !prev)}>
-          <Menu fontSize={'medium'} color={'primary'} />
-        </IconButton>
+        {showMenuIcon ? (
+          <IconButton onClick={() => setIsOpen((prev) => !prev)}>
+            <Menu fontSize={'medium'} color={'primary'} />
+          </IconButton>
+        ) : (
+          <Button variant={'text'} startIcon={<ChevronLeft />} onClick={onBackNavigation}>
+            {backNavigationLabel}
+          </Button>
+        )}
 
         <Stack height={'32px'}>
           {(logos.large.dark || logos.crmLogo) && (
@@ -106,12 +115,7 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
           zIndex: 1050,
         }}
       >
-        <StyledMobileNavigation
-          height={['100dvh', '-webkit-fill-available', '100vh']}
-          width={'100%'}
-          pattern={pattern}
-          gradient={gradient}
-        >
+        <StyledMobileNavigation height={'100dvh'} width={'100%'} pattern={pattern} gradient={gradient}>
           <Stack direction={'row'} alignItems={'center'} paddingY={4} paddingX={1.5}>
             <IconButton onClick={() => setIsOpen((prev) => !prev)}>
               <Close

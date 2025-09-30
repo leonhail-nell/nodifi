@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumKindsPart } from '@nodifi/types';
@@ -5,7 +6,6 @@ import {
   AddBusiness,
   commercialEntityFormSchema,
   CommercialEntitySchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -14,6 +14,7 @@ import {
   RoleTreeAddBusinessFormDefaults,
   useAddBusiness,
   useExistingBusinesses,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { addExistingBusiness, addNewBusiness } from '@nodifi/utils';
@@ -22,8 +23,14 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const AddBusinessNode = () => {
-  const { application, structure, node } = useParams();
   const navigate = useNavigate();
+  const { application, structure, node } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(paths.applications.application.business.entities.structure.href(application || '', structure || '')),
+    navigateLabel: 'Application',
+  });
+
   const { mutate: addBusiness, isPending } = useAddBusiness();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const { addNotification } = useNotifications();
@@ -99,10 +106,7 @@ const AddBusinessNode = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.href(application, structure)}
-          label={'Entity Structure'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={pageTitle} />
       </PageHeader>
 

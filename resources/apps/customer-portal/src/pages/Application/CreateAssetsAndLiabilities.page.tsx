@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import {
@@ -5,40 +6,48 @@ import {
   AddAssetsAndLiabilitiesComponentMapperForm,
   AssetsAndLiabilitiesTypeSelector,
   AssetsAndLiabilitiesTypeSelectorValue,
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   useApplicants,
   useApplicationType,
+  useNavigation,
   useNode,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const CreateAssetsAndLiabilities = () => {
+  const navigate = useNavigate();
   const { application, structure, node: nodeId, entity } = useParams();
   const { isBusiness } = useApplicationType();
+
+  const backRoutePath = useMemo(() => {
+    if (!application) {
+      console.error('No application ID found');
+      return '';
+    }
+
+    return isBusiness
+      ? paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+          application,
+          structure,
+          nodeId
+        )
+      : paths.applications.application.individual.assetsAndLiabilities.household.href(application);
+  }, [application, isBusiness, nodeId, structure]);
+
+  const { setNavigation, onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(backRoutePath),
+    navigateLabel: 'Assets & Liabilities',
+  });
+
   const [label, setLabel] = useState<string | null>(null);
   const [currentValue, setCurrentValue] = useState<AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>>();
-  const navigate = useNavigate();
   const { data: node } = useNode(application, nodeId);
   const { data: applicants } = useApplicants(application);
   const noChildren = useMemo(() => !currentValue?.children?.find((child) => child?.children), [currentValue?.children]);
-
-  const handleTypeSelected = useCallback(
-    (item: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>) => {
-      if (!item.value) return;
-
-      if (!currentValue) {
-        setLabel(item.label);
-      }
-
-      setCurrentValue(item);
-    },
-    [currentValue]
-  );
 
   const selectableApplicants = useMemo(() => {
     if (isBusiness && entity) {
@@ -57,26 +66,11 @@ const CreateAssetsAndLiabilities = () => {
   }, [applicants, isBusiness, entity]);
 
   const assignedToKind = useMemo(() => {
-    if (node?.entity?.parentKind.id !== NodifiEnumKindsPerson.Person) {
-      return NodifiEnumKindsBusiness.Business;
+    if (!structure || node?.entity?.parentKind.id === NodifiEnumKindsPerson.Person) {
+      return NodifiEnumKindsPerson.Person;
     }
-    return NodifiEnumKindsPerson.Person;
-  }, [node]);
-
-  const backRoutePath = useMemo(() => {
-    if (!application) {
-      console.error('No application ID found');
-      return '';
-    }
-
-    return isBusiness
-      ? paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
-          application,
-          structure,
-          nodeId
-        )
-      : paths.applications.application.individual.assetsAndLiabilities.household.href(application);
-  }, [application, isBusiness, nodeId, structure]);
+    return NodifiEnumKindsBusiness.Business;
+  }, [node?.entity?.parentKind.id, structure]);
 
   const handleOnSuccess = useCallback(() => {
     if (!application) {
@@ -87,6 +81,35 @@ const CreateAssetsAndLiabilities = () => {
     navigate(backRoutePath);
   }, [application, navigate, backRoutePath]);
 
+  const clearSelectedKindValue = useCallback(() => {
+    setLabel(null);
+    setCurrentValue(undefined);
+    setNavigation({
+      onNavigate: () => navigate(backRoutePath),
+      navigateLabel: 'Assets & Liabilities',
+    });
+  }, [backRoutePath, navigate, setNavigation]);
+
+  const handleTypeSelected = useCallback(
+    (item: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>) => {
+      if (!item.value) return;
+
+      if (!currentValue) {
+        setLabel(item.label);
+      }
+
+      if (!item.children || item.children.length === 0) {
+        setNavigation({
+          onNavigate: clearSelectedKindValue,
+          navigateLabel: 'Back',
+        });
+      }
+
+      setCurrentValue(item);
+    },
+    [clearSelectedKindValue, currentValue, setNavigation]
+  );
+
   if (!application || (isBusiness && (!nodeId || !structure || !node?.entity.id))) {
     console.error('Missing application or business parameters');
     return null;
@@ -95,7 +118,7 @@ const CreateAssetsAndLiabilities = () => {
   return (
     <PageContainer size={currentValue && !currentValue.children ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={backRoutePath} label={'Assets & Liabilities'} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle
           title={label ? `Add ${label}` : 'Add Asset or Liability'}

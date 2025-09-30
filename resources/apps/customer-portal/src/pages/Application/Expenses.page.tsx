@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Typography } from '@mui/material';
@@ -5,7 +6,6 @@ import {
   expensesSchema,
   ExpensesSchemaType,
   MonthlyLivingExpenses,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -13,6 +13,7 @@ import {
   PageTitle,
   useEditMonthlyLivingExpenses,
   useMonthlyLivingExpenses,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
@@ -20,10 +21,14 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const Expenses = () => {
-  const { application } = useParams();
-  const { addNotification } = useNotifications();
   const navigate = useNavigate();
+  const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.individual.href(application || '')),
+    navigateLabel: 'Application',
+  });
 
+  const { addNotification } = useNotifications();
   const { data, isSuccess, isLoading: isMonthlyLivingExpensesLoading } = useMonthlyLivingExpenses(application);
   const { mutate: editMonthlyLivingExpenses, isPending: updateLivingExpensesIsLoading } = useEditMonthlyLivingExpenses({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
@@ -114,7 +119,7 @@ const Expenses = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader spacing={2}>
-        <NavigationBack to={paths.applications.application.individual.href(application)} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Monthly Expenses'} />
       </PageHeader>

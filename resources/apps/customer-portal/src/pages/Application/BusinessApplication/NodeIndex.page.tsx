@@ -1,4 +1,5 @@
 import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
@@ -6,12 +7,18 @@ import PortraitOutlined from '@mui/icons-material/PortraitOutlined';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 import { Divider, Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
-import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useNode } from '@nodifi/ui';
+import { PageContainer, PageContent, PageHeader, PageTitle, useNavigation, useNode } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const NodeIndex = () => {
+  const navigate = useNavigate();
   const { application, structure, node } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(paths.applications.application.business.entities.structure.href(application || '', structure || '')),
+    navigateLabel: 'Application',
+  });
   const { data: nodeData } = useNode(application, node);
 
   const isPersonEntity = useMemo(() => nodeData?.entity.kind.id === NodifiEnumKindsPerson.Individual, [nodeData]);
@@ -23,10 +30,7 @@ const NodeIndex = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.href(application, structure)}
-          label={'Application'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={nodeData?.entity.name} />
       </PageHeader>
 

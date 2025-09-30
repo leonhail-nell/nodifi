@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
@@ -10,7 +11,6 @@ import {
   EditPersonDetailsSchemaType,
   IdInformationDefaultValues,
   Modal,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -20,6 +20,7 @@ import {
   useApplicants,
   useChangePersonRole,
   useModal,
+  useNavigation,
   useNotifications,
   usePerson,
   useRemovePerson,
@@ -31,9 +32,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const PersonDetails = () => {
   const navigate = useNavigate();
-  const { addNotification } = useNotifications();
   const { application, person } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.href(application || '')),
+    navigateLabel: 'Application',
+  });
 
+  const { addNotification } = useNotifications();
   const { data: personData, isSuccess, isFetching } = usePerson(application, person);
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
@@ -226,7 +231,7 @@ const PersonDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.href(application)} label={'Application'} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={activePersonNode?.entity.name} subtitle={activePersonNode?.kind.name} />
       </PageHeader>

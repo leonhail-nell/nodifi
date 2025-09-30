@@ -1,13 +1,18 @@
 import { AssetsAndLiabilitiesEmpty } from '@/components/AssetsAndLiabilities/AssetsAndLiabilitiesEmpty.component';
 import { AssetsAndLiabilitiesIndex } from '@/components/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.component';
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
-import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useAssetsAndLiabilities } from '@nodifi/ui';
+import { PageContainer, PageContent, PageHeader, PageTitle, useAssetsAndLiabilities, useNavigation } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const AssetsAndLiabilitiesDetails = () => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.individual.href(application || '')),
+    navigateLabel: 'Application',
+  });
   const { data: assetsLiabilities } = useAssetsAndLiabilities(application);
 
   const hasNoAssetsAndLiabilities = useMemo(
@@ -45,7 +50,7 @@ const AssetsAndLiabilitiesDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.href(application)} label={'Application'} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Assets & Liabilities'} />
       </PageHeader>

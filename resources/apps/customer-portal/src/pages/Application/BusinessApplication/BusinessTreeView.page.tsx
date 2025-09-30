@@ -1,15 +1,16 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { useCustomerBusinessApplication } from '@/hooks/useCustomerBusinessApplication';
 import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   RoleTreeFlow,
+  useNavigation,
   useRoleTreeViewModeContext,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
@@ -17,8 +18,12 @@ import { Link, useParams } from 'react-router-dom';
 
 export const BusinessTreeView = () => {
   const { application, structure } = useParams();
-  const { data: applicationData, isLoading } = useCustomerBusinessApplication(application);
   const { setViewMode } = useRoleTreeViewModeContext();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => setViewMode('list'),
+    navigateLabel: 'Application',
+  });
+  const { data: applicationData, isLoading } = useCustomerBusinessApplication(application);
 
   const currentStructure = useMemo(
     () => applicationData?.roleTree.structures?.find((s) => s.id === structure),
@@ -33,7 +38,7 @@ export const BusinessTreeView = () => {
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Application'} buttonProps={{ onClick: () => setViewMode('list') }} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Ownership Tree'} />
       </PageHeader>
 
@@ -51,6 +56,7 @@ export const BusinessTreeView = () => {
                 component={Link}
                 to={paths.applications.application.business.entities.structure.href(application, rootStructure.id)}
                 preventScrollReset
+                replace
                 sx={{ maxWidth: '250px' }}
                 label={
                   <Stack alignItems={'self-start'} width={'100%'}>

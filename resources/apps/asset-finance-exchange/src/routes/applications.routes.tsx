@@ -1,4 +1,4 @@
-import { BrokerHubProvider, NavigationProvider } from '@nodifi/ui';
+import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
@@ -20,7 +20,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         loader: async ({ params: { application } }) => await applicationLoader({ queryClient, application }),
       },
       {
-        element: <NavigationProvider />,
+        element: <ApplicationNavigationProvider />,
         children: [
           ...commercialRoutes({ queryClient }),
           ...individualRoutes({ queryClient }),

@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
@@ -7,7 +8,6 @@ import {
   AddPersonFormDefaults,
   addPersonSchema,
   AddPersonSchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -15,6 +15,7 @@ import {
   PageTitle,
   useAddPerson,
   useExistingPeople,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { addExistingPerson, addNewPerson } from '@nodifi/utils';
@@ -23,9 +24,14 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const AddPersonNode = () => {
-  const { application, structure, node } = useParams();
-  const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const navigate = useNavigate();
+  const { application, structure, node } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(paths.applications.application.business.entities.structure.href(application || '', structure || '')),
+    navigateLabel: 'Application',
+  });
+  const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const { mutate: addPerson, isPending } = useAddPerson();
   const { addNotification } = useNotifications();
   const existingPeople = useExistingPeople(application);
@@ -99,10 +105,7 @@ const AddPersonNode = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.href(application, structure)}
-          label={'Entity Structure'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={pageTitle} />
       </PageHeader>
 

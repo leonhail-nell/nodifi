@@ -1,17 +1,23 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { Typography } from '@mui/material';
 import {
   BankStatementsStepper,
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   useBankStatementClientExperienceDetails,
+  useNavigation,
 } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const ViewBankStatementRequest = () => {
+  const navigate = useNavigate();
   const { application, hash } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.href(application || '')),
+    navigateLabel: 'Application',
+  });
 
   const { data: clientExperienceDetails, isSuccess } = useBankStatementClientExperienceDetails(hash, {
     useErrorBoundary: true,
@@ -25,7 +31,7 @@ const ViewBankStatementRequest = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.href(application)} label={'Application'} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <Typography variant={'h2'}>{'Bank Statement Request'}</Typography>
       </PageHeader>
 

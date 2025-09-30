@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -5,7 +6,6 @@ import {
   AddSPVFormDefaults,
   commercialEntityFormSchema,
   CommercialEntitySchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -13,6 +13,7 @@ import {
   PageTitle,
   useAddSpv,
   useExistingBusinesses,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { addExistingSpv, addSpv } from '@nodifi/utils';
@@ -21,10 +22,14 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const AddBusinessSpv = () => {
+  const navigate = useNavigate();
   const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.business.entities.create.href(application || '')),
+    navigateLabel: 'Application',
+  });
   const { addNotification } = useNotifications();
   const { mutate: addSpvMutation, isPending } = useAddSpv();
-  const navigate = useNavigate();
   const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
@@ -82,10 +87,7 @@ const AddBusinessSpv = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Add Entity'}
-          to={paths.applications.application.business.entities.create.href(application)}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Add Entity'} />
       </PageHeader>

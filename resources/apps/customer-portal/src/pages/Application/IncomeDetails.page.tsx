@@ -1,14 +1,15 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { IncomesEmpty } from '@/components/Income/IncomesEmpty.component';
 import { IncomesIndex } from '@/components/Income/IncomesIndex.component';
 import { paths } from '@/routes/paths';
 import {
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   useApplicationType,
   useIncomes,
+  useNavigation,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -18,11 +19,6 @@ const IncomeDetails = () => {
   const { application, structure, node: nodeId, person } = useParams();
   const { isBusiness } = useApplicationType();
   const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
-
-  const hasIncome = useMemo(
-    () => (incomeData?.currentIncomes?.length ?? 0) > 0 || (incomeData?.previousIncomes?.length ?? 0) > 0,
-    [incomeData]
-  );
 
   const navigateBack = useCallback(() => {
     if (!application) {
@@ -36,6 +32,16 @@ const IncomeDetails = () => {
     }
     return navigate(paths.applications.application.individual.href(application));
   }, [application, isBusiness, structure, nodeId, navigate]);
+
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: navigateBack,
+    navigateLabel: isBusiness ? 'Person Overview' : 'Application',
+  });
+
+  const hasIncome = useMemo(
+    () => (incomeData?.currentIncomes?.length ?? 0) > 0 || (incomeData?.previousIncomes?.length ?? 0) > 0,
+    [incomeData]
+  );
 
   const handleAddIncome = useCallback(() => {
     if (!application || !person || (isBusiness && (!structure || !nodeId))) {
@@ -84,10 +90,7 @@ const IncomeDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack
-          label={isBusiness ? 'Person Overview' : 'Application'}
-          buttonProps={{ onClick: navigateBack }}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Income & Employment History'} subtitle={incomeData?.name} />
       </PageHeader>

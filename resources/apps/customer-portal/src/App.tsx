@@ -6,7 +6,13 @@ import { AuthProvider } from '@nodifi/auth';
 import { Datadog } from '@nodifi/datadog';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { EnumsPlatform } from '@nodifi/types';
-import { BrandThemeProvider, LayoutProvider, NotificationsProvider, PlatformProvider } from '@nodifi/ui';
+import {
+  BrandThemeProvider,
+  LayoutProvider,
+  NavigationProvider,
+  NotificationsProvider,
+  PlatformProvider,
+} from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
@@ -41,9 +47,11 @@ export const App = () => {
             <BrandThemeProvider resolveFromPortal>
               <PlatformProvider platform={EnumsPlatform.CustomerPortal}>
                 <NotificationsProvider>
-                  <LayoutProvider>
-                    <MainRoutesProvider queryClient={queryClient} />
-                  </LayoutProvider>
+                  <NavigationProvider>
+                    <LayoutProvider>
+                      <MainRoutesProvider queryClient={queryClient} />
+                    </LayoutProvider>
+                  </NavigationProvider>
                 </NotificationsProvider>
               </PlatformProvider>
             </BrandThemeProvider>

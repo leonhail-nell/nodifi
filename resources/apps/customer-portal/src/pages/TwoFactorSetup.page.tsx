@@ -1,9 +1,23 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
-import { NavigationBack, PageContainer, PageHeader, TwoFactorRecoveryCodesForm, TwoFactorSetupForm } from '@nodifi/ui';
+import {
+  PageContainer,
+  PageContent,
+  PageHeader,
+  TwoFactorRecoveryCodesForm,
+  TwoFactorSetupForm,
+  useNavigation,
+} from '@nodifi/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 
 const TwoFactorSetup = () => {
+  const navigate = useNavigate();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.accountSettings.href()),
+    navigateLabel: 'Account Settings',
+  });
   const { twoFactorGenerateQrCode, twoFactorVerifyCode } = useAuth();
   const { data } = useQuery({
     queryKey: ['2faQrCode'],
@@ -14,24 +28,26 @@ const TwoFactorSetup = () => {
   });
 
   return (
-    <PageContainer disableGutters={false} size={'sm'} sx={{ paddingTop: 4 }}>
-      <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.accountSettings.href()} />
+    <PageContainer disableGutters={false} size={'sm'}>
+      <PageHeader>
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
       </PageHeader>
 
-      {isSuccess ? (
-        <TwoFactorRecoveryCodesForm recoveryCodes={data?.recoveryCodes} />
-      ) : (
-        <TwoFactorSetupForm
-          onVerify={mutate}
-          qrCode={data?.qrCode}
-          qrSecret={data?.qrSecret}
-          recoveryCodes={data?.recoveryCodes}
-          isLoading={isLoading}
-          error={isError}
-          showRecoveryCodesStep={isSuccess}
-        />
-      )}
+      <PageContent>
+        {isSuccess ? (
+          <TwoFactorRecoveryCodesForm recoveryCodes={data?.recoveryCodes} />
+        ) : (
+          <TwoFactorSetupForm
+            onVerify={mutate}
+            qrCode={data?.qrCode}
+            qrSecret={data?.qrSecret}
+            recoveryCodes={data?.recoveryCodes}
+            isLoading={isLoading}
+            error={isError}
+            showRecoveryCodesStep={isSuccess}
+          />
+        )}
+      </PageContent>
     </PageContainer>
   );
 };

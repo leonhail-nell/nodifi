@@ -1,10 +1,10 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CommercialEntityForm,
   commercialEntityFormSchema,
   CommercialEntitySchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -12,6 +12,7 @@ import {
   PageTitle,
   RoleTreeEditBusinessFormDefaults,
   useBusiness,
+  useNavigation,
   useNode,
   useNotifications,
   useUpdateBusiness,
@@ -20,8 +21,19 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const NodeBusinessDetails = () => {
-  const { application, structure, node: nodeId } = useParams();
   const navigate = useNavigate();
+  const { application, structure, node: nodeId } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () =>
+      navigate(
+        paths.applications.application.business.entities.structure.node.details.href(
+          application || '',
+          structure || '',
+          nodeId || ''
+        )
+      ),
+    navigateLabel: 'Business Overview',
+  });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
   const { mutate: updateBusiness, isPending } = useUpdateBusiness();
@@ -80,14 +92,7 @@ const NodeBusinessDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.business.entities.structure.node.details.href(
-            application,
-            structure,
-            nodeId
-          )}
-          label={'Entity Structure'}
-        />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Edit Business Details'} />
       </PageHeader>
 

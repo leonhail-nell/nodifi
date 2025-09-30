@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
@@ -7,7 +8,6 @@ import {
   editIncomeFormSchema,
   EditIncomeFormSchemaType,
   IncomeTypeSelector,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -15,6 +15,7 @@ import {
   PageTitle,
   useCreateIncome,
   useIncomes,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { subDays } from 'date-fns';
@@ -29,21 +30,12 @@ const AddIncome = () => {
   const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
 
-  const shouldDefaultToSecondary = useMemo(
-    () =>
-      applicantIncomes?.currentIncomes &&
-      applicantIncomes?.currentIncomes.filter(
-        (data: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
-          data.situation === NodifiEnumValuesIncomeSituation.Current
-      ).length > 0,
-    [applicantIncomes?.currentIncomes]
-  );
-
   const navigateBack = useCallback(() => {
     if (!application || !person) {
       console.error('No application ID or person ID found');
       return;
     }
+
     if (structure && node) {
       return navigate(
         paths.applications.application.business.entities.structure.node.income.person.href(
@@ -56,6 +48,21 @@ const AddIncome = () => {
     }
     return navigate(paths.applications.application.individual.income.person.href(application, person));
   }, [application, node, person, structure, navigate]);
+
+  const { setNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: navigateBack,
+    navigateLabel: 'Income Details',
+  });
+
+  const shouldDefaultToSecondary = useMemo(
+    () =>
+      applicantIncomes?.currentIncomes &&
+      applicantIncomes?.currentIncomes.filter(
+        (data: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
+          data.situation === NodifiEnumValuesIncomeSituation.Current
+      ).length > 0,
+    [applicantIncomes?.currentIncomes]
+  );
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -81,15 +88,27 @@ const AddIncome = () => {
     return subDays(earliestStartDate, 1);
   }, [applicantIncomes?.currentIncomes, applicantIncomes?.previousIncomes, isPreviousIncome]);
 
+  const clearSelectedKindValue = useCallback(() => {
+    setValue('kind', '');
+    setNavigation({
+      onNavigate: navigateBack,
+      navigateLabel: 'Income Details',
+    });
+  }, [navigateBack, setValue, setNavigation]);
+
   const handleSelect = useCallback(
     (kind: string) => {
       setValue('kind', kind);
+      setNavigation({
+        onNavigate: clearSelectedKindValue,
+        navigateLabel: 'Back',
+      });
 
       if (earliestIncomeStartDate) {
         setValue('individualIncome.endDate', earliestIncomeStartDate);
       }
     },
-    [earliestIncomeStartDate, setValue]
+    [clearSelectedKindValue, earliestIncomeStartDate, setNavigation, setValue]
   );
 
   const handleSave = useCallback(() => {
@@ -121,7 +140,7 @@ const AddIncome = () => {
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Income Details'} buttonProps={{ onClick: navigateBack }} />
+        <NavigationBack label={backNavigationLabel} onClick={navigateBack} />
 
         <PageTitle title={'Add Income'} subtitle={applicantIncomes?.name} />
       </PageHeader>

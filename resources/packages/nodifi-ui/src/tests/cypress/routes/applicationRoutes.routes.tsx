@@ -1,6 +1,6 @@
 import { RouteObject } from 'react-router-dom';
 import { ApplicationErrorBoundary } from '../../../components';
-import { BrokerHubProvider, NavigationProvider } from '../../../providers';
+import { ApplicationNavigationProvider, BrokerHubProvider } from '../../../providers';
 import { AmortisationCalculator } from '../pages/AmortisationCalculator.page';
 import NewApplicationQuote from '../pages/ApplicationQuotes/NewApplicationQuote.page';
 import Amortisation from '../pages/Applications/Amortisation.page';
@@ -50,7 +50,7 @@ export const applicationRoutes = (): RouteObject[] => [
         element: <ApplicationLoader />,
       },
       {
-        element: <NavigationProvider />,
+        element: <ApplicationNavigationProvider />,
         children: [...commercialLendingRoutes(), ...individualApplicationRoutes(), ...businessApplicationRoutes()],
       },
       {

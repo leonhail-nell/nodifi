@@ -1,19 +1,25 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PeopleOutline from '@mui/icons-material/PeopleOutline';
 import {
   LayoutGrid,
-  NavigationBack,
   NavigationCard,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  useNavigation,
 } from '@nodifi/ui';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 const SelectSpvEntityType = () => {
+  const navigate = useNavigate();
   const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.business.href(application || '')),
+    navigateLabel: 'Application',
+  });
 
   if (!application) {
     console.error('Application ID is missing in the URL parameters.');
@@ -24,7 +30,7 @@ const SelectSpvEntityType = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Application'} to={paths.applications.application.business.href(application)} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Add Entity'} />
       </PageHeader>
       <PageContent>

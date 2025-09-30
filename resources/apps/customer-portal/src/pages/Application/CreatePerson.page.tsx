@@ -1,3 +1,4 @@
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Typography } from '@mui/material';
@@ -6,13 +7,13 @@ import {
   AddIndividualPerson,
   addPersonConsumerFormSchema,
   AddPersonConsumerFormSchemaType,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   useAddPersonConsumer,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
@@ -20,9 +21,13 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const CreatePerson = () => {
-  const { application } = useParams();
-  const { addNotification } = useNotifications();
   const navigate = useNavigate();
+  const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.application.individual.href(application || '')),
+    navigateLabel: 'Application',
+  });
+  const { addNotification } = useNotifications();
   const { mutate: addPersonConsumer } = useAddPersonConsumer();
 
   const methods = useForm<AddPersonConsumerFormSchemaType>({
@@ -71,7 +76,7 @@ const CreatePerson = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.individual.href(application)} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Add Person'} />
       </PageHeader>

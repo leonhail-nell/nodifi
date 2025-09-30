@@ -1,5 +1,6 @@
 import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
 import { BankStatementNavButton } from '@/components/Application/BankStatementNavButton.component';
+import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { useCustomerIndividualApplication } from '@/hooks/useCustomerIndividualApplication';
 import { useSubmitCustomerApplication } from '@/hooks/useSubmitCustomerApplication';
 import { paths } from '@/routes/paths';
@@ -12,19 +13,24 @@ import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } fr
 import { t } from '@nodifi/i18n';
 import {
   LayoutGrid,
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   StyledCard,
+  useNavigation,
   useNotifications,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 const IndividualApplicationHome = () => {
+  const navigate = useNavigate();
   const { application } = useParams();
+  const { onBackNavigation, backNavigationLabel } = useNavigation({
+    onNavigate: () => navigate(paths.applications.href()),
+    navigateLabel: 'Applications',
+  });
   const { data: applicationData } = useCustomerIndividualApplication(application);
   const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
   const { addNotification } = useNotifications();
@@ -70,7 +76,7 @@ const IndividualApplicationHome = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader marginBottom={4}>
-        <NavigationBack to={paths.applications.href()} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
