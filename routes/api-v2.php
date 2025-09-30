@@ -58,6 +58,7 @@ use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
 use App\Enablement\DirectIntegrations\Http\Middleware\ResolveCurrentDirectIntegration;
+use App\Enablement\DirectIntegrations\Http\Middleware\ResolveLenderSpecifics;
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
@@ -606,6 +607,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 });
 
                 Route::prefix('direct-integrations')->name('direct-integrations.')->group(function () {
+                    Route::get('current', DirectIntegrations\GetCurrentDirectIntegrationController::class)
+                        ->middleware([ResolveCurrentDirectIntegration::class, ResolveLenderSpecifics::class])
+                        ->name('current');
+
                     Route::get('supported', DirectIntegrations\GetSupportedDirectIntegrationsController::class)
                         ->name('supported');
 
