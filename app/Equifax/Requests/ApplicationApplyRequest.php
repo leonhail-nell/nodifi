@@ -21,7 +21,7 @@ class ApplicationApplyRequest extends FormRequest
             'personId' => [
                 'required',
                 'string',
-                Rule::exists(Person::class, 'id')->where('application_id', $this->application->id),
+                Rule::exists(Person::class, 'id')->where('application_id', $this->route('application')?->id), // @phpstan-ignore-line
             ],
             'reportMethod' => [
                 'required',

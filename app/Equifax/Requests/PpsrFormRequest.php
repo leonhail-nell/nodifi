@@ -24,7 +24,7 @@ class PpsrFormRequest extends FormRequest
                     }
 
                     Purchase::where('id', $value)
-                        ->where('application_id', $this->application->id)
+                        ->where('application_id', $this->route('application')?->id) // @phpstan-ignore-line
                         ->exists() ?: $fail('You must pass a purchase ID that belongs to the application.');
                 },
             ],
