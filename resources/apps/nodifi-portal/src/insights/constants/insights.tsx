@@ -6,6 +6,8 @@ import { InsightsEnumsFeedbackRating } from '@nodifi/types';
 
 export const TextMaxLength = 65000;
 
+export type KnowledgeBaseChatLayoutType = (typeof KnowledgeBaseChatLayout)[keyof typeof KnowledgeBaseChatLayout];
+
 export const KnowledgeBaseChatLayout = {
   Fullscreen: 'fullscreen',
   SideBySide: 'sideBySide',

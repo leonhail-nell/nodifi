@@ -1,11 +1,11 @@
 import { useChat } from '@ai-sdk/react';
-import EditOutlined from '@mui/icons-material/EditOutlined';
-import History from '@mui/icons-material/History';
+import Close from '@mui/icons-material/Close';
+import Fullscreen from '@mui/icons-material/Fullscreen';
+import FullscreenExit from '@mui/icons-material/FullscreenExit';
 import Send from '@mui/icons-material/Send';
-import Tune from '@mui/icons-material/Tune';
-import { alpha, Box, Button, IconButton, Stack, TextField, Typography } from '@mui/material';
+import { alpha, Box, Button, Container, IconButton, Stack, TextField, Typography } from '@mui/material';
 import { InsightsEnumsFeedbackRating, InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
-import { useFeatureAccess, useIsFirstRender } from '@nodifi/ui';
+import { useIsFirstRender } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react';
@@ -23,6 +23,7 @@ import { useCreateInteractionMessageFeedback } from '../hooks/useCreateInteracti
 import { useDeleteInteractionMessageFeedback } from '../hooks/useDeleteInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../hooks/useUpdateInteractionMessageFeedback';
 import { getCsrfToken } from '../utils/getCsrfToken';
+import { AiChatMenu } from './AiChat/AiChatMenu.component';
 import { ConversationHistoryOverlay } from './AiChat/ConversationHistoryOverlay.component';
 import { OptionsOverlay } from './AiChat/OptionsOverlay.component';
 import { Panel } from './AiChat/Panel.component';
@@ -35,9 +36,20 @@ import { MessageFeedbackForm } from './MessageFeedbackForm';
 type AiChatProps = {
   interactionId?: string;
   messageHistory?: UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>[];
+  onFullscreen?: () => void;
+  onExitFullscreen?: () => void;
+  onClose?: () => void;
+  isFullscreen?: boolean;
 };
 
-export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
+export const AiChat = ({
+  interactionId,
+  onFullscreen,
+  onExitFullscreen,
+  isFullscreen,
+  onClose,
+  messageHistory = [],
+}: AiChatProps) => {
   const interactionIdRef = useRef(interactionId);
 
   const [input, setInput] = useState('');
@@ -51,7 +63,6 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     systemRole: null,
     taskPrompt: null,
   });
-  const { isAccessible } = useFeatureAccess();
   const isFirstRender = useIsFirstRender();
   const { mutate: createInteractionMessageFeedback } = useCreateInteractionMessageFeedback();
   const { mutate: updateInteractionMessageFeedback, isPending } = useUpdateInteractionMessageFeedback();
@@ -283,9 +294,9 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   // }, [editingMessageId]);
 
   return (
-    <Stack flex={1} minHeight={0} padding={1.5}>
+    <Stack flex={1} minHeight={0} padding={2} height={'100%'} width={'100%'}>
       <Panel>
-        <Stack spacing={2} height={'100%'} minHeight={0}>
+        <Container component={Stack} spacing={2} height={'100%'} minHeight={0} disableGutters>
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
             <Box sx={{ width: '24px', height: '24px' }}>
               <Box component={'img'} src={'/assets/img/nodifi-ai-icon.svg'} sx={{ width: '100%', height: '100%' }} />
@@ -293,6 +304,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
 
             <Typography
               sx={{
+                flexGrow: 1,
                 fontSize: '20px',
                 fontWeight: 600,
                 color: AiPrimaryColour,
@@ -300,6 +312,22 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
             >
               Nodifi Insights
             </Typography>
+
+            <Stack direction={'row'} spacing={1} alignItems={'center'}>
+              {isFullscreen ? (
+                <IconButton onClick={onExitFullscreen}>
+                  <FullscreenExit />
+                </IconButton>
+              ) : (
+                <IconButton onClick={onFullscreen}>
+                  <Fullscreen />
+                </IconButton>
+              )}
+
+              <IconButton onClick={onClose}>
+                <Close />
+              </IconButton>
+            </Stack>
           </Stack>
 
           <Stack spacing={1} ref={contentRef} flex={1} overflow={'auto'}>
@@ -456,25 +484,16 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                   This AI tool is to be used as a guide only and is not to be considered as formal advice.
                 </Typography>
 
-                <Stack direction={'row'}>
-                  {isAccessible('internalUserFeatures') && (
-                    <IconButton onClick={handleClickPromptSettings}>
-                      <EditOutlined />
-                    </IconButton>
-                  )}
-
-                  <IconButton onClick={handleClickConversationHistory}>
-                    <History />
-                  </IconButton>
-
-                  <IconButton onClick={handleClickOptions}>
-                    <Tune />
-                  </IconButton>
-                </Stack>
+                <AiChatMenu
+                  onClickOptions={handleClickOptions}
+                  onClickHistory={handleClickConversationHistory}
+                  onClickNewConversation={handleNewConversation}
+                  onClickEditPrompt={handleClickPromptSettings}
+                />
               </Stack>
             </Stack>
           </Box>
-        </Stack>
+        </Container>
 
         <ConversationHistoryOverlay
           isOpen={isHistoryPanelOpen}

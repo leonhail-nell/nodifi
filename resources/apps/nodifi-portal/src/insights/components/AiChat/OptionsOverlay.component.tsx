@@ -4,6 +4,7 @@ import AspectRatio from '@mui/icons-material/AspectRatio';
 import MenuOpen from '@mui/icons-material/MenuOpen';
 import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
 import { Stack, Typography } from '@mui/material';
+import { useAuth } from '@nodifi/auth';
 import { RadioButton, RadioButtonField } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
@@ -15,16 +16,22 @@ type OptionsOverlayProps = {
 };
 
 export const OptionsOverlay = ({ isOpen, onClose }: OptionsOverlayProps) => {
+  const { user } = useAuth();
+
   const { control } = useForm({
     defaultValues: {
       defaultState:
-        window.localStorage.getItem(KnowledgeBaseChatLayoutStorageKey('userId')) || KnowledgeBaseChatLayout.SideBySide,
+        window.localStorage.getItem(KnowledgeBaseChatLayoutStorageKey(user?.id ?? 'unknown')) ||
+        KnowledgeBaseChatLayout.SideBySide,
     },
   });
 
-  const handleChange = useCallback((value: string) => {
-    window.localStorage.setItem(KnowledgeBaseChatLayoutStorageKey('userId'), value);
-  }, []);
+  const handleChange = useCallback(
+    (value: string) => {
+      window.localStorage.setItem(KnowledgeBaseChatLayoutStorageKey(user?.id ?? 'unknown'), value);
+    },
+    [user?.id]
+  );
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose}>
