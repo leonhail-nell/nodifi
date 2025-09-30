@@ -178,16 +178,15 @@ Route::group([], function () {
             ->name('details');
     });
 
-    Route::prefix('document-collection')->name('document-collection.')->group(function () {
-        Route::get('{hashId}/details', DocumentCollection\GetClientExperienceDetailsController::class)
-            ->name('details');
-
-        Route::post('{hashId}/upload', DocumentCollection\UploadDocumentController::class)
-            ->name('upload');
-
-        Route::post('{hashId}/finish', DocumentCollection\FinishDocumentCollectionController::class)
-            ->name('finish');
-    });
+    Route::withoutMiddleware(['throttle:tenant', 'throttle:api'])
+        ->middleware(['throttle:document-collection'])
+        ->prefix('document-collection')
+        ->name('document-collection.')
+        ->group(function () {
+            Route::get('{hashId}/details', DocumentCollection\GetClientExperienceDetailsController::class)->name('details');
+            Route::post('{hashId}/upload', DocumentCollection\UploadDocumentController::class)->name('upload');
+            Route::post('{hashId}/finish', DocumentCollection\FinishDocumentCollectionController::class)->name('finish');
+        });
 });
 
 // Client credentials routes.

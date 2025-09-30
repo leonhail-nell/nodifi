@@ -9,8 +9,11 @@ use App\Models\Application\DocumentCollectionFile;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
+use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Notification;
+
 use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
@@ -198,4 +201,67 @@ it('accepts the terms', function () {
         'personId' => $person->id,
         'isTermsAccepted' => true,
     ])->assertNoContent();
+});
+
+it('throws an error when exceeds request limit', function () {
+    config(['app.requests_per_minute' => 5]);
+    $this->withMiddleware([
+        ThrottleRequests::class,
+    ]);
+
+    $request = DocumentCollectionRequest::factory()
+        ->withApplication()
+        ->withSubject(DocumentCollectionSubject::factory()
+            ->withPerson($person = Person::factory()->create())
+            ->create()
+        )
+        ->create();
+
+    for ($i = 1; $i <= 5; $i++) {
+        $response = postJson(route('api.v2.document-collection.upload', [
+            'hashId' => $request->hashed_id,
+        ]), [
+            'file' => UploadedFile::fake()->create('test.pdf', 2048),
+            'type' => DocumentType::Payslips,
+            'personId' => $person->id,
+            'isTermsAccepted' => true,
+        ])->assertNoContent();
+
+        $response->assertHeader('X-RateLimit-Remaining', 5 - $i);
+    }
+
+    postJson(route('api.v2.document-collection.upload', [
+        'hashId' => $request->hashed_id,
+    ]), [
+        'file' => UploadedFile::fake()->create('test.pdf', 2048),
+        'type' => DocumentType::Payslips,
+        'personId' => $person->id,
+        'isTermsAccepted' => true,
+    ])->assertStatus(Response::HTTP_TOO_MANY_REQUESTS);
+});
+
+it('allows sending multiple requests exceeding the rate limit with different hash IDs', function () {
+    config(['app.requests_per_minute' => 2]);
+    $this->withMiddleware([
+        ThrottleRequests::class,
+    ]);
+
+    for ($i = 1; $i <= 3; $i++) {
+        $request = DocumentCollectionRequest::factory()
+            ->withApplication()
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person = Person::factory()->create())
+                ->create()
+            )
+            ->create();
+
+        postJson(route('api.v2.document-collection.upload', [
+            'hashId' => $request->hashed_id,
+        ]), [
+            'file' => UploadedFile::fake()->create('test.pdf', 2048),
+            'type' => DocumentType::Payslips,
+            'personId' => $person->id,
+            'isTermsAccepted' => true,
+        ])->assertNoContent();
+    }
 });

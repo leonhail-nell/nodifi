@@ -133,6 +133,10 @@ class AppServiceProvider extends ServiceProvider
                 ? Limit::perMinute($request->user()->userSetting->api_rate_limit)->by($request->user()->id)
                 : Limit::perMinute(config('app.requests_per_minute'));
         });
+
+        RateLimiter::for('document-collection', function (Request $request) {
+            return Limit::perMinute(config('app.requests_per_minute'))->by($request->route('hashId'));
+        });
     }
 
     private function getDataForQueueFailing($event)
