@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Enums\CollateralClass;
-use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\PpsrSoapRequest;
@@ -25,10 +24,14 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->user = $this->resolveActor('group_app_manager');
 
-    $this->application = Application::factory()->create([
-        'owner_user_id' => $this->user->id,
-        'group_id' => $this->user->defaultGroup->id,
-    ]);
+    $this->application = Application::factory()
+        ->consumerIndividual()
+        ->create([
+            'owner_user_id' => $this->user->id,
+            'group_id' => $this->user->defaultGroup->id,
+        ]);
+
+    $this->purchase = $this->application->purchases->first();
 });
 
 describe(SubmitApplicationPpsrController::class, function () {
@@ -50,6 +53,7 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'purchaseId' => $this->purchase->id,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
@@ -65,6 +69,7 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'purchaseId' => $this->purchase->id,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
@@ -86,6 +91,7 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'purchaseId' => null,
                 'searchTerm' => null,
                 'numberType' => 'incorrect',
                 'collateralClass' => 'incorrect',
@@ -117,6 +123,7 @@ describe(SubmitApplicationPpsrController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'purchaseId' => $this->purchase->id,
                 'searchTerm' => 'test-serial-number',
                 'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
                 'collateralClass' => CollateralClass::MotorVehicle->value,
@@ -140,5 +147,39 @@ describe(SubmitApplicationPpsrController::class, function () {
             });
 
         Saloon::assertSent(PpsrSoapRequest::class);
+    });
+
+    it('will link an equifax report instance to a purchase', function () {
+        Storage::fake();
+
+        Saloon::fake([
+            PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
+        ]);
+
+        $this->user->defaultGroup->update([
+            'settings' => [
+                'canUseEquifax' => true,
+            ],
+        ]);
+
+        Passport::actingAs($this->user);
+
+        postJson(
+            uri: route('api.v2.equifax-reports.reports.ppsr.create', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'purchaseId' => $this->purchase->id,
+                'searchTerm' => 'test-serial-number',
+                'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+            ],
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($this->purchase->equifaxReports)
+                ->toHaveCount(1)
+                ->first()
+                ->id->toBe($response->json('id'))
+            );
     });
 });

@@ -7,6 +7,7 @@ namespace App\Equifax\Requests;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Gender;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
@@ -17,6 +18,11 @@ class ApplicationApplyRequest extends FormRequest
     public function rules()
     {
         return [
+            'personId' => [
+                'required',
+                'string',
+                Rule::exists(Person::class, 'id')->where('application_id', $this->application->id),
+            ],
             'reportMethod' => [
                 'required',
                 Rule::enum(ReportMethod::class),
@@ -89,5 +95,10 @@ class ApplicationApplyRequest extends FormRequest
                 'boolean',
             ],
         ];
+    }
+
+    public function person(): Person
+    {
+        return Person::findOrFail($this->string('personId')->toString());
     }
 }

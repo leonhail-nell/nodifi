@@ -23,6 +23,7 @@ import { EquifaxApplicationReportHistory } from './EquifaxApplicationReportHisto
 
 type EquifaxPPSRDrawerProps = {
   application?: string;
+  purchase?: string;
   collateralClass: TypeOfEquifaxEnumsCollateralClass;
   identifier?: string;
   identifierType: TypeOfEquifaxEnumsSerialNumberType;
@@ -31,6 +32,7 @@ type EquifaxPPSRDrawerProps = {
 
 export const EquifaxPPSRDrawer = ({
   application,
+  purchase,
   collateralClass,
   identifier,
   identifierType,
@@ -65,6 +67,7 @@ export const EquifaxPPSRDrawer = ({
       createApplicationPpsrReport(
         {
           application,
+          purchaseId: purchase,
           collateralClass: values.collateralClass,
           numberType: values.numberType,
           searchTerm: values.searchTerm,
@@ -82,7 +85,7 @@ export const EquifaxPPSRDrawer = ({
         }
       );
     },
-    [addNotification, createApplicationPpsrReport, application]
+    [addNotification, createApplicationPpsrReport, application, purchase]
   );
 
   const handleResetReportState = useCallback(() => {

@@ -57,7 +57,6 @@ describe(SubmitApplicationApplyController::class, function () {
     it('authenticates the endpoint', function () {
         postJson(route('api.v2.equifax-reports.reports.apply.create', [
             'application' => $this->application->guid,
-            'person' => $this->primaryApplicant->id,
         ]))->assertUnauthorized();
     });
 
@@ -71,9 +70,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'reportMethod' => ReportMethod::FileNumber->value,
                 'permissionType' => PermissionType::Consumer->value,
                 'fileNumber' => '123456',
@@ -93,9 +92,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'permissionType' => PermissionType::Consumer->value,
                 'reportMethod' => ReportMethod::PersonalDetails->value,
                 'firstName' => 'John',
@@ -127,9 +126,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'permissionType' => PermissionType::Consumer->value,
                 'reportMethod' => ReportMethod::PersonalDetails->value,
                 'fullName' => 'John Doe Smith',
@@ -191,9 +190,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'permissionType' => PermissionType::Consumer->value,
                 'reportMethod' => ReportMethod::FileNumber->value,
                 'fileNumber' => '123456',
@@ -230,9 +229,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => null,
                 'permissionType' => null,
                 'reportMethod' => ReportMethod::PersonalDetails->value,
                 'fullName' => null,
@@ -246,6 +245,7 @@ describe(SubmitApplicationApplyController::class, function () {
             ],
         )->assertUnprocessable()
             ->assertValidationFields(
+                'personId',
                 'permissionType',
                 'fullName',
                 'firstName',
@@ -270,9 +270,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'permissionType' => PermissionType::Consumer->value,
                 'reportMethod' => ReportMethod::PersonalDetails->value,
                 'fullName' => 'John Doe Smith',
@@ -328,6 +328,7 @@ describe(SubmitApplicationApplyController::class, function () {
                 'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'permissionType' => PermissionType::Consumer->value,
                 'reportMethod' => ReportMethod::PersonalDetails->value,
                 'fullName' => 'John Doe Smith',
@@ -416,9 +417,9 @@ describe(SubmitApplicationApplyController::class, function () {
         postJson(
             uri: route('api.v2.equifax-reports.reports.apply.create', [
                 'application' => $this->application->guid,
-                'person' => $this->primaryApplicant->id,
             ]),
             data: [
+                'personId' => $this->primaryApplicant->id,
                 'permissionType' => PermissionType::Consumer->value,
                 'reportMethod' => ReportMethod::PersonalDetails->value,
                 'fullName' => 'John Doe Smith',
@@ -466,6 +467,42 @@ describe(SubmitApplicationApplyController::class, function () {
                 ->and($response->json('previousAddress'))
                 ->streetType->toBeNull()
                 ->state->toBeNull()
+            );
+    });
+
+    it('will link an equifax report instance to a person', function () {
+        Bus::fake(SubmitEquifaxApply::class);
+
+        $this->user->defaultGroup->update([
+            'settings' => [
+                'canUseEquifax' => true,
+            ],
+        ]);
+
+        Passport::actingAs($this->user);
+
+        postJson(
+            uri: route('api.v2.equifax-reports.reports.apply.create', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'personId' => $this->primaryApplicant->id,
+                'permissionType' => PermissionType::Consumer->value,
+                'reportMethod' => ReportMethod::FileNumber->value,
+                'fileNumber' => '123456',
+                'scorecardId' => [
+                    InterfaceScoreCard::OneScore->value,
+                    InterfaceScoreCard::Comprehensive->value,
+                ],
+                'creditFileConsent' => true,
+                'consumerCommercialConsent' => false,
+            ],
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($this->primaryApplicant->equifaxReports)
+                ->toHaveCount(1)
+                ->first()
+                ->id->toBe($response->json('id'))
             );
     });
 });

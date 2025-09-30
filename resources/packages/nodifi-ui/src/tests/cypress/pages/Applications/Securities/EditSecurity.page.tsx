@@ -145,6 +145,7 @@ export const EditSecurity = () => {
       {accessPpsrReports && collateralClass && (
         <EquifaxPPSRDrawer
           application={application}
+          purchase={security}
           collateralClass={collateralClass}
           identifier={identifier}
           identifierType={identifierType}

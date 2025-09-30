@@ -4,6 +4,7 @@ import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface CreateApplicationPpsrReportRequest {
   application?: string;
+  purchaseId?: string;
   collateralClass?: string;
   numberType?: string | null;
   searchTerm: string;

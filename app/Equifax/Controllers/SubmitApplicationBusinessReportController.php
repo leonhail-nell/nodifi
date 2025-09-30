@@ -34,6 +34,7 @@ final class SubmitApplicationBusinessReportController extends Controller
                 request: BusinessFormInput::fromApplicationBusinessReportRequest($request),
                 name: $request->input('organisationName'),
                 description: 'ACN: '.Acn::make($request->input('acn'))->toString(true),
+                for: $request->business(),
             )
         );
     }

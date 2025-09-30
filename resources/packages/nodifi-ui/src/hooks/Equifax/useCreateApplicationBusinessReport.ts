@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CreateApplicationBusinessReportRequest {
   application?: string;
+  businessId?: string;
   product: TypeOfEquifaxEnumsProduct;
   organisationName: string;
   acn: string;

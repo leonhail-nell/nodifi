@@ -165,7 +165,7 @@ const RoleTreeEditBusinessDetails = () => {
         <EquifaxBusinessReportDrawer
           application={application}
           availableProducts={business?.availableReports ?? []}
-          businessData={{ legalEntityName, businessName, abn, acn }}
+          businessData={{ id: node?.entity.id, legalEntityName, businessName, abn, acn }}
         />
       )}
       <EquifaxEnableIntegrationDrawer />

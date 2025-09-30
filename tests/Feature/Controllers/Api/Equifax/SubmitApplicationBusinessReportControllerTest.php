@@ -23,10 +23,12 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->user = $this->resolveActor('group_app_manager');
 
-    $this->application = Application::factory()->create([
-        'owner_user_id' => $this->user->id,
-        'group_id' => $this->user->defaultGroup->id,
-    ]);
+    $this->application = Application::factory()
+        ->withCompanyApplicant()
+        ->create([
+            'owner_user_id' => $this->user->id,
+            'group_id' => $this->user->defaultGroup->id,
+        ]);
 });
 
 describe(SubmitApplicationBusinessReportController::class, function () {
@@ -48,6 +50,7 @@ describe(SubmitApplicationBusinessReportController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'businessId' => $this->application->primaryBusiness()->id,
                 'acn' => '000425865',
                 'organisationName' => 'Test Company',
                 'product' => ReportType::CompanyBeneficialOwnership->value,
@@ -63,6 +66,7 @@ describe(SubmitApplicationBusinessReportController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'businessId' => $this->application->primaryBusiness()->id,
                 'acn' => '000425865',
                 'organisationName' => 'Test Company',
                 'product' => ReportType::CompanyBeneficialOwnership->value,
@@ -84,6 +88,7 @@ describe(SubmitApplicationBusinessReportController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'businessId' => $this->application->primaryBusiness()->id,
                 'acn' => '000003002',
                 'organisationName' => 'Test Company',
                 'product' => Product::CompanyBeneficialOwnership->value,
@@ -108,6 +113,7 @@ describe(SubmitApplicationBusinessReportController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'businessId' => $this->application->primaryBusiness()->id,
                 'acn' => '000425865',
                 'organisationName' => 'Test Company',
                 'product' => $product->value,
@@ -150,6 +156,7 @@ describe(SubmitApplicationBusinessReportController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'businessId' => $this->application->primaryBusiness()->id,
                 'organisationName' => 'Test Company',
                 'product' => Product::CompanyBeneficialOwnership->value,
                 'acn' => '000425865',
@@ -188,6 +195,7 @@ describe(SubmitApplicationBusinessReportController::class, function () {
                 'application' => $this->application->guid,
             ]),
             data: [
+                'businessId' => $this->application->primaryBusiness()->id,
                 'organisationName' => 'Test Company',
                 'product' => Product::CompanyFileCurrent->value,
                 'acn' => '000425865',
@@ -208,5 +216,35 @@ describe(SubmitApplicationBusinessReportController::class, function () {
             });
 
         Queue::assertPushed(SubmitCompanyFileCurrent::class);
+    });
+
+    it('will link an equifax report instance to a business', function () {
+        Queue::fake(SubmitCompanyFileCurrent::class);
+
+        $this->user->defaultGroup->update([
+            'settings' => [
+                'canUseEquifax' => true,
+            ],
+        ]);
+
+        Passport::actingAs($this->user);
+
+        postJson(
+            uri: route('api.v2.equifax-reports.reports.business.create', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'businessId' => $this->application->primaryBusiness()->id,
+                'organisationName' => 'Test Company',
+                'product' => Product::CompanyFileCurrent->value,
+                'acn' => '000425865',
+            ],
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($this->application->primaryBusiness()->equifaxReports)
+                ->toHaveCount(1)
+                ->first()
+                ->id->toBe($response->json('id'))
+            );
     });
 });

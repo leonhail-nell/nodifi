@@ -37,6 +37,7 @@ final class SubmitApplicationPpsrController extends Controller
                 $request->input('searchTerm'),
             ]),
             application: $application,
+            for: $request->purchase(),
         ));
     }
 }

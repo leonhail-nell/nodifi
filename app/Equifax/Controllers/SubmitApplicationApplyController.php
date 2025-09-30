@@ -25,7 +25,6 @@ final class SubmitApplicationApplyController extends Controller
     public function __invoke(
         ApplicationApplyRequest $request,
         Application $application,
-        Person $person,
         CreateEquifaxReport $createEquifaxReport,
     ) {
         ($user = $request->authenticatedUser())
@@ -34,7 +33,7 @@ final class SubmitApplicationApplyController extends Controller
         $reportMethod = $request->enum('reportMethod', ReportMethod::class);
 
         throw_if(
-            is_null($currentAddress = $person->current_address) && $reportMethod === ReportMethod::PersonalDetails,
+            is_null($currentAddress = $request->person()->current_address) && $reportMethod === ReportMethod::PersonalDetails,
             ValidationException::withMessages([
                 'currentAddress' => 'Current address is required.',
             ])
@@ -43,10 +42,11 @@ final class SubmitApplicationApplyController extends Controller
         return ApplyEquifaxReportData::fromEquifaxReport($createEquifaxReport->__invoke(
             owner: $user,
             reportType: $request->enum('permissionType', PermissionType::class)?->toReportType() ?: ReportType::Apply,
-            request: ApplyFormInput::fromApplicationApplyRequestAndAddresses($application, $request, $currentAddress, $this->getPreviousAddress($person)),
-            name: $this->name($reportMethod, $request->input('fullName') ?: $person->fullName()),
+            request: ApplyFormInput::fromApplicationApplyRequestAndAddresses($application, $request, $currentAddress, $this->getPreviousAddress($request->person())),
+            name: $this->name($reportMethod, $request->input('fullName') ?: $request->person()->fullName()),
             description: $this->description($reportMethod, $request->input('fileNumber'), $currentAddress?->fullAddress()),
             application: $application,
+            for: $request->person(),
         ));
     }
 

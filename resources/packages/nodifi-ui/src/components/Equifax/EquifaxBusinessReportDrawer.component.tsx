@@ -113,6 +113,7 @@ export const EquifaxBusinessReportDrawer = ({
       runBusinessReport(
         {
           application,
+          businessId: businessData.id,
           product: productType.title,
           organisationName: organisation.organisationName,
           acn: organisation.acn,
@@ -131,7 +132,7 @@ export const EquifaxBusinessReportDrawer = ({
         }
       );
     },
-    [addNotification, application, productType, runBusinessReport]
+    [addNotification, application, productType, runBusinessReport, businessData.id]
   );
 
   const previousReportsLabel = useMemo(

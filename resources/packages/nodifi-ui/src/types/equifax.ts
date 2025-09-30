@@ -96,6 +96,7 @@ export type EquifaxApplyPersonData = {
 };
 
 export type EquifaxApplyBusinessData = {
+  id?: string;
   legalEntityName?: string;
   businessName: string;
   abn?: string;

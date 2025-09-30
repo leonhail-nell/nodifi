@@ -700,7 +700,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('/ppsr', SubmitApplicationPpsrController::class)->name('ppsr.create');
             Route::get('/ppsr/{equifaxReport}', GetApplicationPpsrReportController::class)->name('ppsr.show');
 
-            Route::post('/apply/{person:id}', SubmitApplicationApplyController::class)->name('apply.create');
+            Route::post('/apply', SubmitApplicationApplyController::class)->name('apply.create');
             Route::get('/apply/{equifaxReport}', GetApplicationApplyReportController::class)->name('apply.show');
 
             Route::post('/business', SubmitApplicationBusinessReportController::class)->name('business.create');
