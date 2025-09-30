@@ -4,6 +4,7 @@
     "attributes": {
       "input": {
         "business": {
+          "active": true,
           "partnerRt": "Nodifi Organisation",
           "inboundPartnerId": "27523",
           "parentInboundPartnerId": null,

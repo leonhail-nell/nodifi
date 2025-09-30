@@ -61,6 +61,12 @@ class Group extends Resource
         return [
             ID::make()->sortable(),
 
+            Boolean::make('Active')
+                ->readonly(fn(NovaRequest $request) =>
+                    $request->user()->defaultGroup->usesMyCrm() ||
+                    $request->user()->defaultGroup->usesNodifiCrm()
+                ),
+
             Text::make('Name')
                 ->sortable(),
 

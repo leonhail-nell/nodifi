@@ -141,6 +141,7 @@ class Group extends Model implements LodataReadonly
         'broker_type' => BrokerType::class,
         'credit_license_source' => CreditLicenseSource::class,
         'aggregator_upfront_split' => 'integer',
+        'active' => 'boolean',
     ];
 
     public static function foreignKeyName()

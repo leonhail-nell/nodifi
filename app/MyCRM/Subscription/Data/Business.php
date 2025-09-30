@@ -24,6 +24,7 @@ final readonly class Business
         public ?string $email = null,
         public ?string $servicePlanCode = null,
         public ?string $servicePlanName = null,
+        public bool $active = false,
     ) {}
 
     public static function fromArray(array $business): Business
@@ -45,7 +46,8 @@ final readonly class Business
             phone: $business['phone'] ?? null,
             email: $business['email'] ?? null,
             servicePlanCode: $business['servicePlanCode'] ?? null,
-            servicePlanName: $business['servicePlanName'] ?? null
+            servicePlanName: $business['servicePlanName'] ?? null,
+            active: $business['active']
         );
     }
 }

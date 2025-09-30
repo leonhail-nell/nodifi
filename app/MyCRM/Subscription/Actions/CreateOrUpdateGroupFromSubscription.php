@@ -68,6 +68,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
             'service_plan_name' => $subscription->business->servicePlanName,
             'service_plan_code' => $subscription->business->servicePlanCode,
             'broker_type' => BrokerType::fromMyCrmServicePlanCode($subscription->business->servicePlanCode ?: ''),
+            'active' => $subscription->business->active,
         ]);
 
         if ($group->wasRecentlyCreated) {

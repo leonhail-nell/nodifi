@@ -309,4 +309,21 @@ describe('it can process subscriptions from mycrm', function () {
             ->not()->toBeNull()
             ->address->toBe('100 Collins Street');
     });
+
+    it('maps and updates the active status of the group', function (bool $status, bool $expected) {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        Arr::set($data, 'data.attributes.input.business.active', $status);
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect(Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull()
+            ->active->toBe($expected);
+    })->with([
+        'Active group' => [true, true],
+        'Inactive group' => [false, false],
+    ]);
 });
