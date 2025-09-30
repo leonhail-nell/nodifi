@@ -15,9 +15,9 @@ export const useCreateApplicationPpsrReport = () => {
 
   return useMutation({
     mutationKey: ['useEquifaxRunPPSRSearch'],
-    mutationFn: (data: CreateApplicationPpsrReportRequest) => {
+    mutationFn: ({ application, ...data }: CreateApplicationPpsrReportRequest) => {
       return clientApi.post<App.Equifax.Data.Responses.PpsrEquifaxReportData, CreateApplicationPpsrReportRequest>(
-        `equifax/${data.application}/reports/ppsr`,
+        `equifax/${application}/reports/ppsr`,
         data
       );
     },

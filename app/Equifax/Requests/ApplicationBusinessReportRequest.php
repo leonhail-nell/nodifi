@@ -17,7 +17,7 @@ final class ApplicationBusinessReportRequest extends FormRequest
             'businessId' => [
                 'required',
                 'string',
-                Rule::exists(Business::class, 'id')->where('application_id', $this->route('application')?->id), // @phpstan-ignore-line
+                Rule::exists(Business::class, 'id')->where('application_id', $this->application->id),
             ],
             'product' => [
                 'required',

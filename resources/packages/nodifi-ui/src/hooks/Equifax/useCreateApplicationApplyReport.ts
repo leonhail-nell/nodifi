@@ -23,9 +23,9 @@ export const useCreateApplicationApplyReport = () => {
 
   return useMutation({
     mutationKey: ['useCreateApplicationApplyReport'],
-    mutationFn: (data: CreateApplicationApplyReportRequest) => {
+    mutationFn: ({ application, ...data }: CreateApplicationApplyReportRequest) => {
       return clientApi.post<App.Equifax.Data.Responses.ApplyEquifaxReportData, CreateApplicationApplyReportRequest>(
-        `equifax/${data.application}/reports/apply`,
+        `equifax/${application}/reports/apply`,
         data
       );
     },
