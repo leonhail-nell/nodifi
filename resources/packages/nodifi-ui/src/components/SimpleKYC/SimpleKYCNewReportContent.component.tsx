@@ -21,10 +21,9 @@ import {
   Typography,
 } from '@mui/material';
 import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
-import { SortOrder, TypeOfReportOptions, TypeOfSortOrder } from '../../constants';
+import { SimpleKYCNewReportSteps, SortOrder, TypeOfReportOptions, TypeOfSortOrder } from '../../constants';
 import { UseStepperReturn } from '../../hooks/useStepper';
-import { SimpleKYCNewReportStepper, SimpleKYCNewReportSteps } from '../../pages/SimpleKYC/SimpleKYCNewReport.page';
-import { SimpleKYSearchCData } from '../../types';
+import { SimpleKYCNewReportStepper, SimpleKYSearchCData } from '../../types';
 import { SearchField } from '../Forms/SearchField.component';
 import { SimpleKYCReportOptions } from './SimpleKYCReportOptions.component';
 

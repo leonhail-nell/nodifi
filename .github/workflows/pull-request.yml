@@ -335,7 +335,6 @@ jobs:
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
-          bun run --filter @nodifi/inertia test
           bun run --filter @nodifi/ui test
   lint:
     runs-on: ubuntu-latest

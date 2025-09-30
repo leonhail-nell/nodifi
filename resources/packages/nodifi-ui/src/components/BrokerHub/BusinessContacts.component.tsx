@@ -3,7 +3,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import { Accordion, AccordionDetails, AccordionSummary, Stack, Typography } from '@mui/material';
 import { SyntheticEvent, useState } from 'react';
-import { BusinessContactsProps } from '../../pages';
+import { BusinessContactsProps } from '../../types/brokerhub';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
 export const BusinessContacts = ({ abn, acn, brokerSupport, customerSupport }: BusinessContactsProps) => {

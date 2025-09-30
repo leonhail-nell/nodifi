@@ -3,15 +3,15 @@ import { memo } from 'react';
 import { RouteObject, RouterProvider } from 'react-router-dom';
 import { useRouter } from '../../src/hooks/useRouter';
 import { BaseProvider } from '../../src/providers/BaseProvider';
-import { applicationRoutes } from '../../src/routes/applicationRoutes.routes';
-import { assetFinanceExchangeRoutes } from '../../src/routes/assetFinanceExchange.routes';
-import { brokerHubRoutes } from '../../src/routes/brokerHub.routes';
-import { equifaxRoutes } from '../../src/routes/equifax.routes';
-import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
-import { quotesRoutes } from '../../src/routes/quotes.routes';
-import { referralHubsRoutes } from '../../src/routes/referralHubs.routes';
-import { simpleKYCRoutes } from '../../src/routes/simpleKYC.routes';
-import { systemManagementRoutes } from '../../src/routes/systemManagementRoutes.routes';
+import { applicationRoutes } from '../../src/tests/cypress/routes/applicationRoutes.routes';
+import { assetFinanceExchangeRoutes } from '../../src/tests/cypress/routes/assetFinanceExchange.routes';
+import { brokerHubRoutes } from '../../src/tests/cypress/routes/brokerHub.routes';
+import { equifaxRoutes } from '../../src/tests/cypress/routes/equifax.routes';
+import { nodifiToolsRoutes } from '../../src/tests/cypress/routes/nodifiTools.routes';
+import { quotesRoutes } from '../../src/tests/cypress/routes/quotes.routes';
+import { referralHubsRoutes } from '../../src/tests/cypress/routes/referralHubs.routes';
+import { simpleKYCRoutes } from '../../src/tests/cypress/routes/simpleKYC.routes';
+import { systemManagementRoutes } from '../../src/tests/cypress/routes/systemManagementRoutes.routes';
 import { application } from '../fixtures';
 
 export type mountRouterComponentWithContainerType = {

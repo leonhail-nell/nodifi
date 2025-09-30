@@ -2,9 +2,12 @@ import { Stack } from '@mui/material';
 import { EquifaxEnumsReportType, EquifaxEnumsStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { EquifaxReportError, EquifaxReportRunning, FileNotAvailable, PdfEmbed } from '../../components';
 import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE } from '../../constants';
 import { EquifaxThemeProvider } from '../../themes';
+import { FileNotAvailable } from '../common/FileNotAvailable.component';
+import { PdfEmbed } from '../common/PdfEmbed.component';
+import { EquifaxReportError } from './EquifaxReportError.component';
+import { EquifaxReportRunning } from './EquifaxReportRunning.component';
 
 interface EquifaxApplicationBusinessReportProps {
   businessReport: App.Equifax.Data.DTO.BusinessReportData;

@@ -102,7 +102,6 @@
         "@headlessui/vue": "^1.7.13",
         "@heroicons/vue": "^2.0.18",
         "@inertiajs/vue3": "^1.0.2",
-        "@nodifi/features": "*",
         "@tailwindcss/container-queries": "^0.1.1",
         "@vitejs/plugin-react": "^4.1.0",
         "@vitejs/plugin-vue": "^5.2.1",

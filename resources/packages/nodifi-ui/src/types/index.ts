@@ -9,6 +9,7 @@ export * from './calculators';
 export * from './common';
 export * from './documentCollection';
 export * from './equifax';
+export * from './expenses';
 export * from './filter';
 export * from './financialAnalysis';
 export * from './financialScorecard';

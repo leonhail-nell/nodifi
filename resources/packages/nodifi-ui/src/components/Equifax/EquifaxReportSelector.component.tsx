@@ -15,8 +15,8 @@ import {
 } from '@mui/material';
 import { GridExpandMoreIcon } from '@mui/x-data-grid';
 import { useMemo, useState } from 'react';
-import { IconTile } from '../../components';
 import { EquifaxThemeProvider } from '../../themes';
+import { IconTile } from '../common/IconTile.component';
 
 interface EquifaxReportSelectorProps {
   title: string;

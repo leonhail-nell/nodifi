@@ -2,9 +2,12 @@ import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { LoadingStatus } from '../../constants';
 import { useBoxToken } from '../../hooks';
-import { ResourcesProps } from '../../pages';
 import { PageLoader } from '../common/Page/PageLoader';
 import { ContentExplorer } from '../ContentExplorer.component';
+
+interface ResourcesProps {
+  boxFolderId: string;
+}
 
 export const Resources = ({ boxFolderId }: ResourcesProps) => {
   const {

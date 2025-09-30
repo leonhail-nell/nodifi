@@ -8,10 +8,13 @@ import { getYear } from 'date-fns';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { z } from 'zod';
 import { NumberOfPeriodsOptions } from '../../constants';
 import { useNotifications } from '../../providers';
-import { CollectedPeriodsType, financialScorecardFormSchema, partySchema } from '../../schemas';
+import {
+  CollectedPeriodsType,
+  financialScorecardCalculatorSchema,
+  FinancialScorecardCalculatorSchemaType,
+} from '../../schemas';
 import { transformPeriodResponseData } from '../../utils';
 import { useBusiness } from '../CommercialLending/Discovery/useBusiness';
 import { useRoleTree } from '../CommercialLending/Discovery/useRoleTree';
@@ -19,17 +22,6 @@ import { useNode } from '../useNode';
 import { useCreateFinancialScorecardCalculator } from './useCreateFinancialScorecardCalculator';
 import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator';
-
-export const financialScorecardCalculatorSchema = z.object({
-  type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),
-  parties: z.array(partySchema),
-  input: financialScorecardFormSchema.optional().nullable(),
-  aggregationMethod: z
-    .enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual])
-    .nullable(),
-});
-
-export type FinancialScorecardCalculatorSchemaType = z.infer<typeof financialScorecardCalculatorSchema>;
 
 export const useFinancialScorecardForm = () => {
   const { application, node: nodeId } = useParams();

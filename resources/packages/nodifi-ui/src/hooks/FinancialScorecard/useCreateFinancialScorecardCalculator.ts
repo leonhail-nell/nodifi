@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FinancialScorecardCalculatorSchemaType } from './useFinancialScorecardForm';
+import { FinancialScorecardCalculatorSchemaType } from '../../schemas';
 
 export const useCreateFinancialScorecardCalculator = () => {
   const queryClient = useQueryClient();

@@ -1,4 +1,5 @@
 import SvgIcon from '@mui/material/SvgIcon';
+import { SimpleKYCNewReportSteps } from '../constants';
 
 export interface SimpleKYCStatus {
   name: string;
@@ -60,3 +61,14 @@ export interface SimpleKYCResponseMeta {
   next_cursor: string | null;
   prev_cursor: string | null;
 }
+
+export type SimpleKycStep = {
+  stepName: SimpleKYCNewReportStepsType;
+  subtitle: string;
+};
+
+export type SimpleKYCNewReportStepsType = keyof typeof SimpleKYCNewReportSteps;
+
+export type SimpleKYCNewReportStepper = {
+  [Key in SimpleKYCNewReportStepsType]: SimpleKycStep;
+};

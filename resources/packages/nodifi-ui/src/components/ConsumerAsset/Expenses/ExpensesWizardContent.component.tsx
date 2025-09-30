@@ -1,9 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { ExpensesWizardSteps } from '../../../constants';
 import { UseStepperReturn } from '../../../hooks/useStepper';
-import {
-  ExpensesWizardStepper,
-  ExpensesWizardSteps,
-} from '../../../pages/CommercialAsset/Expenses/CommercialAssetExpensesWizard.page';
+import { ExpensesWizardStepper } from '../../../types';
 import { EducationExpenses } from '../../Blocks/Expenses/EducationExpenses.component';
 import { ExpenseHeading } from '../../Blocks/Expenses/ExpenseHeading.component';
 import { InsuranceExpenses } from '../../Blocks/Expenses/InsuranceExpenses.component';

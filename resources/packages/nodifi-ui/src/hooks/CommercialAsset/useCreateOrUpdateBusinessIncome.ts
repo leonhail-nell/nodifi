@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { EditBusinessIncomeType } from '../../pages/CommercialAsset/EditBusinessIncome.page';
+import { EditBusinessIncomeType } from '../../types/income';
 
 type CreateOrUpdateBusinessIncomeRequest = {
   application?: string;

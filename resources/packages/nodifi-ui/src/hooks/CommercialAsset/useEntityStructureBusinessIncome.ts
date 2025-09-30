@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { EditBusinessIncomeType } from '../../pages/CommercialAsset/EditBusinessIncome.page';
+import { EditBusinessIncomeType } from '../../types/income';
 
 const transformResponse = (
   data: App.ApplicationForms.Incomes.Data.Responses.BusinessIncomeData

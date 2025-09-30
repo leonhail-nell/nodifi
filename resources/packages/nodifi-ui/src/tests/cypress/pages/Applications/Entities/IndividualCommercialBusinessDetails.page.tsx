@@ -1,0 +1,92 @@
+import { Stack } from '@mui/material';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
+  BusinessDetails,
+  NavigationBack,
+  Node,
+  PageContent,
+  PageLoader,
+  ScrollToSection,
+  ScrollToSectionSidebar,
+  SectionHeader,
+} from '../../../../../components';
+import { useApplication, useGetIndividualBusinessDetails } from '../../../../../hooks';
+
+export const IndividualCommercialBusinessDetails = ({
+  node,
+}: {
+  node: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+}) => {
+  const { application, structure } = useParams();
+  const { data: applicationData } = useApplication(application);
+  const { data: individualBusinessData, isLoading } = useGetIndividualBusinessDetails(application, node.entity.id, {
+    useErrorBoundary: true,
+  });
+  const navigate = useNavigate();
+
+  const handleDetailsEdit = useCallback(() => {
+    return navigate(
+      `../../../../${applicationData?.applicationFormType}/discovery/role-tree/${structure}/${node.id}/details`
+    );
+  }, [navigate, applicationData, structure, node.id]);
+
+  const sections = useMemo(() => {
+    return [{ id: 'details', label: 'Details' }];
+  }, []);
+
+  if (isLoading) {
+    return <PageLoader isLoading />;
+  }
+
+  return (
+    <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 2, pb: 0 }}>
+      <ScrollToSection
+        sections={sections}
+        renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
+          <>
+            <Stack spacing={2}>
+              <NavigationBack to={'../../'} label={'Back'} direction={'column'} buttonProps={{ fullWidth: true }} />
+
+              <ScrollToSectionSidebar
+                sections={sections}
+                currentSection={currentSection}
+                handleScrollToSection={handleScrollToSection}
+                node={
+                  <Node
+                    primary
+                    hideDeleteAction
+                    data={{
+                      nodeId: node.id,
+                      kindName: node.entity.kind?.name,
+                      kindId: node.entity.kind?.id,
+                      partKindName: node.kind?.name,
+                      partKindId: node.kind?.id,
+                      entityName: node.entity.name,
+                      abn: 'abn' in node.entity ? node.entity.abn : '',
+                      acn: 'acn' in node.entity ? node.entity.acn : '',
+                      mobileNumber: 'phone' in node.entity ? node.entity.phone : '',
+                      email: 'email' in node.entity ? node.entity.email : '',
+                    }}
+                  />
+                }
+              />
+            </Stack>
+
+            <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'auto' }}>
+              <Stack spacing={2} ref={(el) => registerRef('details', el)}>
+                <SectionHeader title={'Details'} onEdit={handleDetailsEdit} />
+
+                <BusinessDetails
+                  details={individualBusinessData!.businessDetails}
+                  businessChildrenData={individualBusinessData!.businessChildren}
+                />
+              </Stack>
+            </Stack>
+          </>
+        )}
+      />
+    </PageContent>
+  );
+};
+export default IndividualCommercialBusinessDetails;

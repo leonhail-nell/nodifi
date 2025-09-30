@@ -85,3 +85,12 @@ export const CommercialAssetExpensesFormDefaults = {
     otherGeneralLiving: '',
   },
 };
+
+export const ExpensesWizardSteps = {
+  propertyExpenses: 'propertyExpenses',
+  utilitiesAndCommunications: 'utilitiesAndCommunications',
+  insurances: 'insurances',
+  education: 'education',
+  vehicleRunningCosts: 'vehicleRunningCosts',
+  otherGeneralLiving: 'otherGeneralLiving',
+} as const;

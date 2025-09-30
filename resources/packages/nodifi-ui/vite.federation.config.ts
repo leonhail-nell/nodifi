@@ -10,7 +10,7 @@ export default defineConfig({
       name: 'nodifi',
       filename: 'remoteEntry.js',
       exposes: {
-        './NodifiRoutes': './src/routes/exposedNodifiRoutes.routes.tsx',
+        './NodifiRoutes': './src/test/cypress/routes/exposedNodifiRoutes.routes.tsx',
       },
       shared: [
         'react',

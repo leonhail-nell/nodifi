@@ -1,0 +1,265 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useEffect } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
+  ExpensesWizardContent,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  Steps,
+  UnsavedChangesDialog,
+} from '../../../../../components';
+import { useEditMonthlyLivingExpenses, useMonthlyLivingExpenses, useStepper } from '../../../../../hooks';
+import { useNotifications } from '../../../../../providers';
+import { ExpensesSchemaType, expensesSchema } from '../../../../../schemas';
+
+type Step = {
+  stepName: ExpensesWizardStepsType;
+  subtitle: string;
+};
+
+export const ExpensesWizardSteps = {
+  propertyExpenses: 'propertyExpenses',
+  utilitiesAndCommunications: 'utilitiesAndCommunications',
+  insurances: 'insurances',
+  education: 'education',
+  vehicleRunningCosts: 'vehicleRunningCosts',
+  otherGeneralLiving: 'otherGeneralLiving',
+} as const;
+
+export type ExpensesWizardStepsType = keyof typeof ExpensesWizardSteps;
+
+export type ExpensesWizardStepper = {
+  [Key in ExpensesWizardStepsType]: Step;
+};
+
+export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
+  const { application } = useParams();
+  const { data, isSuccess } = useMonthlyLivingExpenses(application);
+  const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpenses({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
+  });
+  const navigate = useNavigate();
+  const { addNotification } = useNotifications();
+
+  const methods = useForm<ExpensesSchemaType>({
+    defaultValues: {
+      total: '',
+      propertyExpenses: {
+        ownerOccupiedPropertyMaintenance: '',
+        ownerOccupiedCouncilRates: '',
+        investmentPropertyMaintenance: '',
+        investmentPropertyCouncilRates: '',
+        bodyCorporateStrataLandTax: '',
+      },
+      utilitiesAndCommunications: {
+        electricity: '',
+        gas: '',
+        water: '',
+        phoneAndInternet: '',
+        payTvAndStreamingServices: '',
+      },
+      insurances: {
+        homeAndContentsInsurance: '',
+        motorVehicleInsurance: '',
+        otherVehicleInsurance: '',
+        healthInsurance: '',
+        sicknessAccidentIncomeLifeInsurance: '',
+        otherInsurance: '',
+      },
+      education: {
+        earlyChildhoodEducation: '',
+        publicSchooling: '',
+        privateSchooling: '',
+        higherEducationAndCourses: '',
+      },
+      vehicleRunningCosts: {
+        motorVehicleRegistration: '',
+        motorVehicleMaintenance: '',
+        motorVehicleFuel: '',
+        otherVehicleRegistration: '',
+        otherVehicleMaintenance: '',
+        otherVehicleFuel: '',
+      },
+      otherGeneralLiving: {
+        groceriesFoodAndAlcohol: '',
+        clothingAndPersonalCare: '',
+        medicalAndHealth: '',
+        recreationAndEntertainment: '',
+        holidaysAndTravel: '',
+        gambling: '',
+        publicTransportAndParking: '',
+        petCare: '',
+        familyMaintenance: '',
+        otherGeneralLiving: '',
+      },
+    },
+    resolver: zodResolver(expensesSchema),
+    mode: 'onBlur',
+    ...(isSuccess && { values: data }),
+  });
+  const {
+    handleSubmit,
+    setFocus,
+    formState: { isDirty, isValid },
+  } = methods;
+
+  const stepper = useStepper<ExpensesWizardStepper>({
+    propertyExpenses: {
+      stepName: ExpensesWizardSteps.propertyExpenses,
+      subtitle: 'Property Expenses',
+    },
+    utilitiesAndCommunications: {
+      stepName: ExpensesWizardSteps.utilitiesAndCommunications,
+      subtitle: 'Utilities & Communications',
+    },
+    insurances: {
+      stepName: ExpensesWizardSteps.insurances,
+      subtitle: 'Insurances',
+    },
+    education: {
+      stepName: ExpensesWizardSteps.education,
+      subtitle: 'Education',
+    },
+    vehicleRunningCosts: {
+      stepName: ExpensesWizardSteps.vehicleRunningCosts,
+      subtitle: 'Vehicle Running Costs',
+    },
+    otherGeneralLiving: {
+      stepName: ExpensesWizardSteps.otherGeneralLiving,
+      subtitle: 'Other General Living',
+    },
+  });
+
+  const handleFocusFirstInput = useCallback(
+    (step: Step) => {
+      if (step.stepName === ExpensesWizardSteps.propertyExpenses) {
+        setTimeout(() => {
+          setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.utilitiesAndCommunications) {
+        setTimeout(() => {
+          setFocus('utilitiesAndCommunications.electricity');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.insurances) {
+        setTimeout(() => {
+          setFocus('insurances.homeAndContentsInsurance');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.education) {
+        setTimeout(() => {
+          setFocus('education.earlyChildhoodEducation');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.vehicleRunningCosts) {
+        setTimeout(() => {
+          setFocus('vehicleRunningCosts.motorVehicleRegistration');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.otherGeneralLiving) {
+        setTimeout(() => {
+          setFocus('otherGeneralLiving.groceriesFoodAndAlcohol');
+        }, 100);
+      }
+    },
+    [setFocus]
+  );
+
+  const handleNextStep = useCallback(() => {
+    if (stepper.isLast) {
+      navigate('../');
+
+      return;
+    }
+
+    stepper.goToNext(handleFocusFirstInput);
+  }, [handleFocusFirstInput, navigate, stepper]);
+
+  const handleNext = useCallback(async () => {
+    if (!application) return;
+
+    if (!isDirty) {
+      return handleNextStep();
+    }
+
+    handleSubmit(
+      (data) =>
+        editMonthlyLivingExpenses(
+          { application, data },
+          {
+            onSuccess: handleNextStep,
+          }
+        ),
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [application, editMonthlyLivingExpenses, handleNextStep, handleSubmit, isDirty]);
+
+  const handleSave = useCallback(() => {
+    if (!application) return;
+
+    if (isDirty) {
+      handleSubmit(
+        (data) => editMonthlyLivingExpenses({ application, data }),
+        (errors) => console.error('Form errors: ', errors)
+      )();
+    }
+  }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
+
+  useEffect(() => {
+    const initialFocusTimeout = setTimeout(() => {
+      setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
+    }, 100);
+
+    return () => clearTimeout(initialFocusTimeout);
+  }, [setFocus]);
+
+  return (
+    <PageContainer size={consumer ? 'md' : 'lg'} disableGutters={false}>
+      <PageHeader paddingX={{ xs: 2, sm: 0 }}>
+        <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
+
+        <PageTitle
+          title="Living Expenses"
+          subtitle={stepper.current.subtitle}
+          subaction={<Steps index={stepper.index} steps={6} />}
+        />
+      </PageHeader>
+
+      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
+
+      <PageContent>
+        <FormProvider {...methods}>
+          <ExpensesWizardContent consumer={consumer} stepper={stepper} />
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Next',
+          onClick: handleNext,
+          buttonProps: {
+            loading: isMutationLoading,
+          },
+        }}
+        {...(!stepper.isFirst && {
+          tertiaryAction: {
+            text: 'Back',
+            onClick: () => stepper.goToPrevious(handleFocusFirstInput),
+          },
+        })}
+      />
+    </PageContainer>
+  );
+};

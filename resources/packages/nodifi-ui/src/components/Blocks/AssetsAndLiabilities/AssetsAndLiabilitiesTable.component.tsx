@@ -13,15 +13,13 @@ import {
 } from '@mui/material';
 import { isEmpty } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
-import {
-  AssetsAndLiabilitiesTableCategory,
-  BankStatementsLoader,
-  IllionInsightsCard,
-  IllionInsightsDrawer,
-  KeyValue,
-  StyledTableRow,
-} from '../../../components';
 import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '../../../constants';
+import { IllionInsightsDrawer } from '../../Applications/IllionInsightsDrawer/IllionInsightsDrawer.component';
+import { BankStatementsLoader } from '../../BankStatements/BankStatementsLoader.component';
+import { IllionInsightsCard } from '../../Cards/IllionInsightsCard.component';
+import { KeyValue } from '../../common/KeyValue.component';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
+import { AssetsAndLiabilitiesTableCategory } from './AssetsAndLiabilitiesTableCategory.component';
 
 type AssetsAndLiabilitiesTableProps = {
   assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;

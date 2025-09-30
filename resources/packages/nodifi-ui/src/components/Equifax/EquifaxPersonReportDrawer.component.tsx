@@ -4,14 +4,6 @@ import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsProduct, EquifaxEnum
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import {
-  BaseDrawer,
-  EquifaxApplicationApplyForm,
-  EquifaxApplicationApplyReport,
-  EquifaxApplicationReportHistory,
-  EquifaxReportCard,
-  Motion,
-} from '../../components';
 import { DateFormat, EquifaxTabs, Modal } from '../../constants';
 import {
   useCreateApplicationApplyReport,
@@ -23,6 +15,12 @@ import { useNotifications } from '../../providers';
 import { EquifaxApplicationApplySchema, EquifaxApplicationApplySchemaType } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
 import { BaseEquifaxReportDrawer, EquifaxApplyPersonData, EquifaxReportMethodEnum } from '../../types';
+import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { Motion } from '../common/Motion';
+import { EquifaxApplicationApplyForm } from './EquifaxApplicationApplyForm.component';
+import { EquifaxApplicationApplyReport } from './EquifaxApplicationApplyReport.component';
+import { EquifaxApplicationReportHistory } from './EquifaxApplicationReportHistory.component';
+import { EquifaxReportCard } from './EquifaxReportCard.component';
 
 interface EquifaxReportPersonDrawerProps extends BaseEquifaxReportDrawer {
   personData: EquifaxApplyPersonData;

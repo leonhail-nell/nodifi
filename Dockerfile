@@ -45,9 +45,7 @@ COPY resources/apps /app/resources/apps
 COPY resources/packages /app/resources/packages
 RUN find /app/resources/apps /app/resources/packages -type f ! -name "package.json" -delete
 
-COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/src/Types/routes.d.ts /app/resources/apps/nodifi-inertia/src/Types/
 COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/generated.d.ts /var/www/html/resources/packages/nodifi-types/src/enums.ts /app/resources/packages/nodifi-types/src/
-COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/routes.json /app/resources/apps/nodifi-inertia/routes.json
 
 WORKDIR /app
 
@@ -58,8 +56,7 @@ RUN npm i -g bun@1.2.4 && \
 COPY . /app
 
 RUN bun pdf && \
-    bun run build && \
-    bun --filter @nodifi/inertia widget:build
+    bun run build
 
 # This stage installs everything to run nodifi-data in production
 # including PHP extensions.
@@ -108,10 +105,7 @@ COPY --chown=www-data:www-data . /var/www/html
 RUN composer dump-autoload --optimize
 
 COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
-COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-features/dist /var/www/html/nodifi-features/dist
-COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-inertia /var/www/html/public/nodifi-inertia
 COPY --chown=www-data:www-data --from=node_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
 COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-portal /var/www/html/public/nodifi-portal
 COPY --chown=www-data:www-data --from=node_build /app/public/introducer-portal /var/www/html/public/introducer-portal
 COPY --chown=www-data:www-data --from=node_build /app/public/customer-portal /var/www/html/public/customer-portal
-COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget

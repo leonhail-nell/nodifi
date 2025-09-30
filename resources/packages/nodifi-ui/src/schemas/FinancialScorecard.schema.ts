@@ -1,4 +1,6 @@
 import {
+  CalculatorsEnumsAggregationMethod,
+  CalculatorsEnumsCalculatorType,
   CalculatorsFinancialScorecardsEnumsDataType,
   CalculatorsFinancialScorecardsEnumsPeriodType,
 } from '@nodifi/types';
@@ -149,6 +151,16 @@ export const financialScorecardFormSchema = z.object({
   toYear: z.string(),
 });
 
+export const financialScorecardCalculatorSchema = z.object({
+  type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),
+  parties: z.array(partySchema),
+  input: financialScorecardFormSchema.optional().nullable(),
+  aggregationMethod: z
+    .enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual])
+    .nullable(),
+});
+
+export type FinancialScorecardCalculatorSchemaType = z.infer<typeof financialScorecardCalculatorSchema>;
 export type CollectedPeriodsType = z.infer<typeof collectedPeriods>;
 export type FinancialScorecardFormSchemaType = z.infer<typeof financialScorecardFormSchema>;
 export type PeriodFormSchemaType = z.infer<typeof periodFormSchema>;

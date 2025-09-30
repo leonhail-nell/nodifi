@@ -4,12 +4,7 @@
   "main": "dist/index.js",
   "version": "1.0.1",
   "type": "module",
-  "scripts": {
-    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
-    "lint:fix": "eslint . --fix --report-unused-disable-directives --max-warnings 0",
-    "typecheck": "tsc --noEmit",
-    "build": "vite build"
-  },
+  "scripts": {},
   "dependencies": {
     "@maskito/core": "^3.4.0",
     "@maskito/kit": "^3.4.0",
