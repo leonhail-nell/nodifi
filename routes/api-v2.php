@@ -624,6 +624,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('lender-specific-data', DirectIntegrations\GetLenderSpecificDataController::class)
                         ->middleware([ResolveCurrentDirectIntegration::class, ResolveLenderSpecifics::class.':required'])
                         ->name('lender-specific-data');
+
+                    Route::post('lender-specific-data', DirectIntegrations\UpdateLenderSpecificDataController::class)
+                        ->middleware([ResolveCurrentDirectIntegration::class, ResolveLenderSpecifics::class.':required'])
+                        ->name('lender-specific-data.update');
                 });
             });
         });
