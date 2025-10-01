@@ -105,7 +105,7 @@ describe(UpdateInteractionMessageFeedbackController::class, function () {
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('interactionMessageId')
                 ->where('rating', FeedbackRating::NotHelpful)
-                ->where('comment', null)
+                ->where('comment', 'Original comment')
                 ->has('createdAt')
                 ->has('updatedAt')
             );
@@ -113,7 +113,7 @@ describe(UpdateInteractionMessageFeedbackController::class, function () {
         $this->assertDatabaseHas('insights_interaction_message_feedback', [
             'id' => $feedback->id,
             'rating' => FeedbackRating::NotHelpful->value,
-            'comment' => null,
+            'comment' => 'Original comment',
         ]);
     });
 
@@ -155,31 +155,6 @@ describe(UpdateInteractionMessageFeedbackController::class, function () {
             'id' => $feedback->id,
             'comment' => 'Added a helpful comment',
         ]);
-    });
-
-    it('validates required rating field', function () {
-        Passport::actingAs($this->resolveActor('user'));
-
-        $interaction = InsightsInteraction::factory()
-            ->withUser()
-            ->create();
-        $interactionMessage = InsightsInteractionMessage::factory()
-            ->forAssistant()
-            ->for($interaction, 'interaction')
-            ->create();
-
-        InsightsInteractionMessageFeedback::factory()->create([
-            'user_id' => $this->resolveActor('user')->id,
-            'insights_interaction_message_id' => $interactionMessage->id,
-            'rating' => FeedbackRating::Helpful,
-        ]);
-
-        putJson(
-            uri: route('api.v2.insights.interactions.messages.feedback.update', ['interactionMessage' => $interactionMessage->id]),
-            data: []
-        )
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors(['rating']);
     });
 
     it('validates rating field values', function () {

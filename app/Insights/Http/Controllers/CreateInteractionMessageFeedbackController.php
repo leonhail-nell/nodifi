@@ -6,14 +6,14 @@ namespace App\Insights\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Insights\Data\Responses\InteractionMessageFeedbackData;
-use App\Insights\Http\Requests\CreateOrUpdateInteractionMessageFeedbackRequest;
+use App\Insights\Http\Requests\CreateInteractionMessageFeedbackRequest;
 use App\Models\Application\InsightsInteractionMessage;
 use App\Models\Application\InsightsInteractionMessageFeedback;
 
 class CreateInteractionMessageFeedbackController extends Controller
 {
     public function __invoke(
-        CreateOrUpdateInteractionMessageFeedbackRequest $request,
+        CreateInteractionMessageFeedbackRequest $request,
         InsightsInteractionMessage $interactionMessage,
     ): InteractionMessageFeedbackData {
         $feedback = InsightsInteractionMessageFeedback::create([

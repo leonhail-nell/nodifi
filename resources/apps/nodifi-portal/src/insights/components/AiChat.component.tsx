@@ -4,7 +4,7 @@ import Fullscreen from '@mui/icons-material/Fullscreen';
 import FullscreenExit from '@mui/icons-material/FullscreenExit';
 import Send from '@mui/icons-material/Send';
 import { alpha, Box, Button, Container, IconButton, Stack, TextField, Typography } from '@mui/material';
-import { InsightsEnumsFeedbackRating, InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
+import { InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
 import { useIsFirstRender } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
@@ -112,7 +112,6 @@ export const AiChat = ({
       updateInteractionMessageFeedback(
         {
           interactionMessageId: editingMessageId,
-          rating: InsightsEnumsFeedbackRating.Helpful,
           comment,
         },
         {
@@ -389,7 +388,6 @@ export const AiChat = ({
                         />
                       )}
 
-                      {/* {editingMessageId === message.id && ( */}
                       <MessageFeedbackForm
                         isOpen={editingMessageId === message.id}
                         editPaneRef={editPaneRef}
@@ -397,7 +395,6 @@ export const AiChat = ({
                         onSubmit={handleUpdateInteractionMessageFeedback}
                         isSubmitting={isPending}
                       />
-                      {/* )} */}
                     </Fragment>
                   );
                 }

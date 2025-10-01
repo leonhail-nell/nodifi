@@ -8,13 +8,13 @@ use App\Insights\Enums\FeedbackRating;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class CreateOrUpdateInteractionMessageFeedbackRequest extends FormRequest
+class UpdateInteractionMessageFeedbackRequest extends FormRequest
 {
     public function rules(): array
     {
         return [
             'rating' => [
-                'required',
+                'sometimes',
                 Rule::enum(FeedbackRating::class),
             ],
             'comment' => [
