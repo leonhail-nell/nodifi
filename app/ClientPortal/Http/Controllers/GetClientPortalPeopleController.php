@@ -12,8 +12,9 @@ final class GetClientPortalPeopleController extends Controller
 {
     public function __invoke(Application $application)
     {
-        return $application
-            ->people
+        return $application->peopleOnPartTree()
+            ->concat($application->fact_find_applicants)
+            ->unique('id')
             ->map(ClientPortalPeopleData::fromPerson(...))
             ->sortBy('name')
             ->values();

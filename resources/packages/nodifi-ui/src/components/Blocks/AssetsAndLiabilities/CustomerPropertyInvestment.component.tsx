@@ -131,6 +131,7 @@ export const CustomerPropertyInvestment = ({
                 key={liability.id || liability._id}
                 liability={liability.kind}
                 onRemoveLiability={() => removeLiability(index)}
+                hideToBePaidOut
               />
             ))}
 

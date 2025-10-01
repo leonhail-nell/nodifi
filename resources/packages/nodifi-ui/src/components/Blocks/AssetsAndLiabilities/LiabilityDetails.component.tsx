@@ -14,9 +14,15 @@ type LiabilityDetailsProps = {
   liability: NonNullable<AssetAndLiabilityFormProps['liability']>;
   onRemoveLiability: () => void;
   showRemove?: boolean;
+  hideToBePaidOut?: boolean;
 };
 
-export const LiabilityDetails = ({ liability, onRemoveLiability, showRemove = true }: LiabilityDetailsProps) => {
+export const LiabilityDetails = ({
+  liability,
+  onRemoveLiability,
+  showRemove = true,
+  hideToBePaidOut = false,
+}: LiabilityDetailsProps) => {
   const {
     control,
     formState: { errors },
@@ -112,25 +118,27 @@ export const LiabilityDetails = ({ liability, onRemoveLiability, showRemove = tr
           />
         )}
 
-        <FieldWrapper
-          fieldId={'toBePaidOut'}
-          label={'To Be Paid Out?'}
-          error={!!errors.liability?.toBePaidOut}
-          errorMessage={errors.liability?.toBePaidOut?.message}
-          renderField={() => (
-            <ToggleButtonField
-              id={'toBePaidOut'}
-              name={'liability.toBePaidOut'}
-              control={control}
-              shouldUnregister
-              exclusive
-              clearable
-            >
-              <ToggleButton value={true}>Yes</ToggleButton>
-              <ToggleButton value={false}>No</ToggleButton>
-            </ToggleButtonField>
-          )}
-        />
+        {!hideToBePaidOut && (
+          <FieldWrapper
+            fieldId={'toBePaidOut'}
+            label={'To Be Paid Out?'}
+            error={!!errors.liability?.toBePaidOut}
+            errorMessage={errors.liability?.toBePaidOut?.message}
+            renderField={() => (
+              <ToggleButtonField
+                id={'toBePaidOut'}
+                name={'liability.toBePaidOut'}
+                control={control}
+                shouldUnregister
+                exclusive
+                clearable
+              >
+                <ToggleButton value={true}>Yes</ToggleButton>
+                <ToggleButton value={false}>No</ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+        )}
 
         <FieldWrapper
           label={'Payment Amount'}

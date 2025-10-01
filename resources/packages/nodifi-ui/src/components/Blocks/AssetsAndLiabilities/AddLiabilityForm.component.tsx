@@ -86,7 +86,7 @@ export const AddLiabilityForm = ({
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <LiabilityForm kind={kind} applicants={applicants} />
+        <LiabilityForm kind={kind} applicants={applicants} hideToBePaidOut={isCustomerPortal} />
       </FormProvider>
 
       <PageActions

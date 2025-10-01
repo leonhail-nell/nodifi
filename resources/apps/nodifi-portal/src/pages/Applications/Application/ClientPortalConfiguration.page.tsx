@@ -4,6 +4,7 @@ import Link from '@mui/icons-material/Link';
 import MailOutline from '@mui/icons-material/MailOutline';
 import Send from '@mui/icons-material/Send';
 import {
+  Alert,
   Autocomplete,
   Box,
   createFilterOptions,
@@ -44,8 +45,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 const ClientPortalConfiguration = () => {
   const { application } = useParams();
   const navigate = useNavigate();
-  const { mutate, isPending } = useSendClientPortalInvite();
-  const { mutate: updateConfiguration } = useUpdateClientPortalConfiguration();
+  const { mutate, isPending, isError: isInviteError, error: inviteError } = useSendClientPortalInvite();
+  const {
+    mutate: updateConfiguration,
+    isError: isUpdateError,
+    error: updateError,
+  } = useUpdateClientPortalConfiguration();
   const { mutate: revokeAccess } = useRevokeApplicationAccess();
   const [recipient, setRecipient] = useState<App.ClientPortal.Data.Responses.ClientPortalPeopleData | null>(null);
   const { data: peopleData } = useClientPortalPeople(application);
@@ -105,11 +110,6 @@ const ClientPortalConfiguration = () => {
             });
             navigate(paths.applications.application.loanDetails.href(application));
           },
-          onError: () =>
-            addNotification({
-              severity: 'error',
-              title: 'Failed to send client portal invite.',
-            }),
         }
       );
     })();
@@ -258,44 +258,54 @@ const ClientPortalConfiguration = () => {
         )}
       </PageContent>
 
-      <PageActions
-        primaryAction={{
-          text: 'Save Changes',
-          onClick: handleUpdateConfiguration,
-          buttonProps: {
-            variant: 'light',
-            disabled: !isDirty || !recipient?.clientPortalAccessSent,
-          },
-        }}
-        secondaryAction={{
-          text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.loanDetails.href(application)),
-          buttonProps: {
-            disabled: !recipient,
-            variant: 'light',
-            color: 'secondary',
-          },
-        }}
-        tertiaryAction={{
-          text: 'Revoke Access',
-          onClick: handleRevokeAccess,
-          buttonProps: {
-            disabled: revokeDisabled,
-            variant: 'text',
-            color: 'error',
-            startIcon: <Delete />,
-          },
-        }}
-        quaternaryAction={{
-          text: recipient?.clientPortalAccessSent ? 'Resend Invite' : 'Send Invite',
-          onClick: handleSendInvite,
-          buttonProps: {
-            disabled: !recipient || !isDirty,
-            startIcon: <Send />,
-            loading: isPending,
-          },
-        }}
-      />
+      <Stack spacing={2}>
+        {(isUpdateError || isInviteError) && (
+          <Alert severity={'error'}>
+            <Typography variant={'body2'} fontWeight={400}>
+              {updateError?.message || inviteError?.message}
+            </Typography>
+          </Alert>
+        )}
+
+        <PageActions
+          primaryAction={{
+            text: 'Save Changes',
+            onClick: handleUpdateConfiguration,
+            buttonProps: {
+              variant: 'light',
+              disabled: !isDirty || !recipient?.clientPortalAccessSent,
+            },
+          }}
+          secondaryAction={{
+            text: 'Cancel',
+            onClick: () => navigate(paths.applications.application.loanDetails.href(application)),
+            buttonProps: {
+              disabled: !recipient,
+              variant: 'light',
+              color: 'secondary',
+            },
+          }}
+          tertiaryAction={{
+            text: 'Revoke Access',
+            onClick: handleRevokeAccess,
+            buttonProps: {
+              disabled: revokeDisabled,
+              variant: 'text',
+              color: 'error',
+              startIcon: <Delete />,
+            },
+          }}
+          quaternaryAction={{
+            text: recipient?.clientPortalAccessSent ? 'Resend Invite' : 'Send Invite',
+            onClick: handleSendInvite,
+            buttonProps: {
+              disabled: !recipient || !isDirty,
+              startIcon: <Send />,
+              loading: isPending,
+            },
+          }}
+        />
+      </Stack>
     </PageContainer>
   );
 };

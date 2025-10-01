@@ -100,6 +100,7 @@ export const CustomerOwnerOccupied = ({ control, errors }: CustomerOwnerOccupied
                 key={liability.id || liability._id}
                 hideRemoveButton={index === 0}
                 onRemoveLiability={() => removeLiability(index)}
+                hideToBePaidOut
               />
             ))}
 

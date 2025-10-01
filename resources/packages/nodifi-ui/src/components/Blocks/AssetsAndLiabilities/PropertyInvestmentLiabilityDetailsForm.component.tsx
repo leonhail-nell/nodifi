@@ -13,12 +13,14 @@ type LiabilityDetailsProps = {
   liability: string;
   index: number;
   onRemoveLiability: () => void;
+  hideToBePaidOut?: boolean;
 };
 
 export const PropertyInvestmentLiabilityDetailsForm = ({
   liability,
   index,
   onRemoveLiability,
+  hideToBePaidOut = false,
 }: LiabilityDetailsProps) => {
   const {
     control,
@@ -112,25 +114,27 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
           />
         )}
 
-        <FieldWrapper
-          fieldId={'toBePaidOut'}
-          label={'To Be Paid Out?'}
-          error={!!errors.liabilities?.[index]?.toBePaidOut}
-          errorMessage={errors.liabilities?.[index]?.toBePaidOut?.message}
-          renderField={() => (
-            <ToggleButtonField
-              id={'toBePaidOut'}
-              name={`liabilities.${index}.toBePaidOut`}
-              control={control}
-              shouldUnregister
-              exclusive
-              clearable
-            >
-              <ToggleButton value={true}>Yes</ToggleButton>
-              <ToggleButton value={false}>No</ToggleButton>
-            </ToggleButtonField>
-          )}
-        />
+        {!hideToBePaidOut && (
+          <FieldWrapper
+            fieldId={'toBePaidOut'}
+            label={'To Be Paid Out?'}
+            error={!!errors.liabilities?.[index]?.toBePaidOut}
+            errorMessage={errors.liabilities?.[index]?.toBePaidOut?.message}
+            renderField={() => (
+              <ToggleButtonField
+                id={'toBePaidOut'}
+                name={`liabilities.${index}.toBePaidOut`}
+                control={control}
+                shouldUnregister
+                exclusive
+                clearable
+              >
+                <ToggleButton value={true}>Yes</ToggleButton>
+                <ToggleButton value={false}>No</ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+        )}
 
         <FieldWrapper
           label={'Payment Amount'}

@@ -1650,6 +1650,26 @@ it('resolves the cpd status when application requires cpd', function (
     ],
 ]);
 
+it('returns fact find applicants with application user link', function () {
+    $application = Application::factory()->create();
+    $user = User::factory()->active()->create([
+        'email' => 'test@example.com',
+    ]);
+    $person = Person::factory()->create([
+        'email' => 'test@example.com',
+        'application_id' => $application->id,
+    ]);
+
+    $application->users()->attach($user->id, [
+        'person_id' => $person->id,
+        'fact_find_enabled' => true,
+    ]);
+
+    expect($application->fact_find_applicants)
+        ->count()->toBe(1)
+        ->first()->id->toBe($person->id);
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

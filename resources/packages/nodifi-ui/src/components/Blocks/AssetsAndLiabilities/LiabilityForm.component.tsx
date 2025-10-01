@@ -15,9 +15,10 @@ type LiabilityFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   household?: boolean;
+  hideToBePaidOut?: boolean;
 };
 
-export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
+export const LiabilityForm = ({ applicants, kind, hideToBePaidOut = false }: LiabilityFormProps) => {
   const {
     register,
     control,
@@ -164,18 +165,20 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
               />
             )}
 
-          <FieldWrapper
-            fieldId={'toBePaidOut'}
-            label={'To Be Paid Out?'}
-            error={!!errors.toBePaidOut}
-            errorMessage={errors.toBePaidOut?.message}
-            renderField={() => (
-              <ToggleButtonField id={'toBePaidOut'} name={'toBePaidOut'} control={control} exclusive clearable>
-                <ToggleButton value={true}>Yes</ToggleButton>
-                <ToggleButton value={false}>No</ToggleButton>
-              </ToggleButtonField>
-            )}
-          />
+          {!hideToBePaidOut && (
+            <FieldWrapper
+              fieldId={'toBePaidOut'}
+              label={'To Be Paid Out?'}
+              error={!!errors.toBePaidOut}
+              errorMessage={errors.toBePaidOut?.message}
+              renderField={() => (
+                <ToggleButtonField id={'toBePaidOut'} name={'toBePaidOut'} control={control} exclusive clearable>
+                  <ToggleButton value={true}>Yes</ToggleButton>
+                  <ToggleButton value={false}>No</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          )}
 
           <FieldWrapper
             label={'Payment Amount'}

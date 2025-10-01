@@ -137,7 +137,7 @@ export const BusinessApplicationDefaultView = () => {
               <Stack>
                 Application Locked
                 <Typography color={'inherit'}>
-                  This application is locked and can not be edited at this time. Please contact your broker if you need
+                  This application is locked and can not be edited at this time, please contact your broker if you need
                   to make edits.
                 </Typography>
               </Stack>

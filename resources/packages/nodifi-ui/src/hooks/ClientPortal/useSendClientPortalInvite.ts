@@ -1,6 +1,8 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 import { BankStatementRequestRowSchemaType } from '../../schemas';
+import { ValidationErrorResponse } from '../../types';
 
 export type UseSendOrUpdateClientPortalConfigurationType = {
   application: string;
@@ -12,7 +14,11 @@ export type UseSendOrUpdateClientPortalConfigurationType = {
 export const useSendClientPortalInvite = () => {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  return useMutation<
+    App.ClientPortal.Data.Responses.ClientPortalConfigurationData,
+    AxiosError<ValidationErrorResponse>,
+    UseSendOrUpdateClientPortalConfigurationType
+  >({
     mutationFn: ({
       application,
       person,

@@ -56,6 +56,7 @@ const CustomerLiabilityForm = memo(
               liability={liability}
               onRemoveLiability={() => onClickRemoveLiability?.()}
               showRemove={false}
+              hideToBePaidOut
             />
           ) : (
             <LayoutGrid spacing={1} breakPoints={{ xs: 12, md: 6 }}>

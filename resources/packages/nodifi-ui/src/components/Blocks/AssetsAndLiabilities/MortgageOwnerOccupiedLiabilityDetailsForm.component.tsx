@@ -12,6 +12,7 @@ import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 type MortgageOwnerOccupiedLiabilityDetailsFormProps = {
   index: number;
   hideRemoveButton?: boolean;
+  hideToBePaidOut?: boolean;
   onRemoveLiability: () => void;
 };
 
@@ -19,6 +20,7 @@ export const MortgageOwnerOccupiedLiabilityDetailsForm = ({
   index,
   onRemoveLiability,
   hideRemoveButton = false,
+  hideToBePaidOut = false,
 }: MortgageOwnerOccupiedLiabilityDetailsFormProps) => {
   const {
     control,
@@ -111,24 +113,26 @@ export const MortgageOwnerOccupiedLiabilityDetailsForm = ({
           />
         )}
 
-        <FieldWrapper
-          fieldId={'toBePaidOut'}
-          label={'To Be Paid Out?'}
-          error={!!errors.liabilities?.[index]?.toBePaidOut}
-          errorMessage={errors.liabilities?.[index]?.toBePaidOut?.message}
-          renderField={() => (
-            <ToggleButtonField
-              id={'toBePaidOut'}
-              name={`liabilities.${index}.toBePaidOut`}
-              control={control}
-              exclusive
-              clearable
-            >
-              <ToggleButton value={true}>Yes</ToggleButton>
-              <ToggleButton value={false}>No</ToggleButton>
-            </ToggleButtonField>
-          )}
-        />
+        {!hideToBePaidOut && (
+          <FieldWrapper
+            fieldId={'toBePaidOut'}
+            label={'To Be Paid Out?'}
+            error={!!errors.liabilities?.[index]?.toBePaidOut}
+            errorMessage={errors.liabilities?.[index]?.toBePaidOut?.message}
+            renderField={() => (
+              <ToggleButtonField
+                id={'toBePaidOut'}
+                name={`liabilities.${index}.toBePaidOut`}
+                control={control}
+                exclusive
+                clearable
+              >
+                <ToggleButton value={true}>Yes</ToggleButton>
+                <ToggleButton value={false}>No</ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+        )}
 
         <FieldWrapper
           label={'Payment Amount'}

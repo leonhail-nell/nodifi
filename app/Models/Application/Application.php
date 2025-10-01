@@ -70,6 +70,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $upfront_policies_amount
  * @property-read \App\Nodifi\Money\Money $financed_policies_amount
  * @property-read \App\Enums\Applications\ApplicationFormType|null $application_form_type
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Person> $fact_find_applicants
  * @property-read float $actual_partner_split
  * @property string|null $name
  * @property string $display_name
@@ -1754,6 +1755,16 @@ class Application extends Model
                     ->activeWhen($this->created_at)
                     ->first()
                 : null
+        );
+    }
+
+    protected function factFindApplicants(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->users
+                ->map(fn ($user) => $user->getRelationValue('pivot')?->person)
+                ->filter()
+                ->values()
         );
     }
 
