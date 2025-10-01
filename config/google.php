@@ -51,6 +51,11 @@ return [
                 'id' => 791931757,
                 'type' => Parser::COMMERCIAL_LOW_DOC,
             ],
+            [
+                'document_id' => '1e7Rwcr310WlnfdkdeNdTHUWyoa1nZ9ahu_ckkuIqXOY',
+                'id' => 1003590678,
+                'type' => Parser::SETTLEMENT_GUIDES,
+            ],
 
             //
             // Commercial facilities config

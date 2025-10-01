@@ -6,6 +6,7 @@ use App\Jobs\ParseProductBible;
 use App\Models\Knowledge\LenderFacet;
 use App\Nodifi\BrokerBible\Actions\DownloadProductBibleSheets;
 use App\Nodifi\BrokerBible\DocumentConfig;
+use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +21,7 @@ class SynchroniseProductBible extends Command
     public function handle(DownloadProductBibleSheets $downloadProductBibleSheets): int
     {
         try {
-            $downloadProductBibleSheets()
+            $downloadProductBibleSheets(filter: fn (DocumentConfig $documentConfig) => $documentConfig->type !== Parser::SETTLEMENT_GUIDES)
                 ->pipe(function (Collection $sheets) {
                     if ($sheets->isNotEmpty()) {
                         LenderFacet::query()->delete();

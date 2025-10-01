@@ -65,6 +65,7 @@ final class InsightsLoad extends Command
     private function createInsightKnowledgeBaseChange(string $lender, array $facet): void
     {
         InsightsKnowledgeBaseChange::create([
+            'source' => Arr::get($facet, 'source'),
             'lender' => $lender,
             'applicant_type' => Arr::get($facet, 'applicant_type'),
             'loan_type' => Arr::get($facet, 'loan_type'),

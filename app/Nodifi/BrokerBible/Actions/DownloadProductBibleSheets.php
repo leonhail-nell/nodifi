@@ -27,14 +27,19 @@ final class DownloadProductBibleSheets
     ) {}
 
     /**
+     * @param  (callable(\App\Nodifi\BrokerBible\DocumentConfig): bool)|null  $filter
      * @return \Illuminate\Support\Collection<\App\Nodifi\BrokerBible\DocumentConfig>
      */
-    public function __invoke(): Collection
+    public function __invoke(?callable $filter = null): Collection
     {
-        return $this->sheets();
+        return $this->sheets($filter);
     }
 
-    protected function sheets(): Collection
+    /**
+     * @param  (callable(\App\Nodifi\BrokerBible\DocumentConfig): bool)|null  $filter
+     * @return \Illuminate\Support\Collection<\App\Nodifi\BrokerBible\DocumentConfig>
+     */
+    protected function sheets(?callable $filter = null): Collection
     {
         $this->validate();
 
@@ -42,6 +47,7 @@ final class DownloadProductBibleSheets
 
         return collect(config('google.product_bible.sheets'))
             ->map(fn (array $config) => DocumentConfig::fromArray($config))
+            ->when(filled($filter), fn (Collection $collection) => $collection->filter($filter))
             ->each(fn (DocumentConfig $config) => $this->fetch($config));
     }
 

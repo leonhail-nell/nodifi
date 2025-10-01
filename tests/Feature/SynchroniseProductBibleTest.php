@@ -211,6 +211,40 @@ it('handles no sheets configured', function () {
     Bus::assertNotDispatched(ParseProductBible::class);
 });
 
+it('does not download settlement guides', function () {
+    Storage::fake();
+    Bus::fake();
+
+    mockGoogleClient();
+
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['sheet_id' => 1234])),
+    ]);
+
+    config([
+        'google.product_bible' => [
+            'sheets' => [
+                [
+                    'document_id' => 123,
+                    'id' => 1234,
+                    'type' => Parser::CONSUMER_SECURED,
+                ],
+                [
+                    'document_id' => 123,
+                    'id' => 4321,
+                    'type' => Parser::SETTLEMENT_GUIDES,
+                ],
+            ],
+        ],
+    ]);
+
+    $this
+        ->artisan('sync:product-bible')
+        ->assertExitCode(0);
+
+    Bus::assertDispatchedTimes(ParseProductBible::class, 1);
+});
+
 function mockGoogleClient()
 {
     app()->instance(Client::class, Mockery::mock(Client::class, function (MockInterface $mock) {

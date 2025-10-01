@@ -30,6 +30,7 @@ class InsightsKnowledgeBaseChange extends Model
     protected function hashId(): string
     {
         $concatenated = $this->lender.
+                       $this->source.
                        $this->applicant_type.
                        $this->loan_type.
                        $this->classification.

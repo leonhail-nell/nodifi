@@ -6,13 +6,15 @@ namespace App\Insights\ContentGenerators;
 
 use App\Models\Application\InsightsKnowledgeBaseChange;
 use App\Models\Application\InsightsKnowledgeBaseDocument;
+use Illuminate\Support\Str;
 
 class TemplateStringContentGenerator implements ContentGenerator
 {
     public function content(InsightsKnowledgeBaseChange $change): string
     {
-        return vsprintf('This is the `%s` policy for `%s`: %s', [
+        return vsprintf('This is a `%s` %s for `%s`: %s', [
             $change->name,
+            filled($change->source) ? Str::of($change->source)->lower()->singular()->toString() : null,
             $change->lender,
             $change->summary,
         ]);

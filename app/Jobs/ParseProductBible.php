@@ -64,7 +64,7 @@ class ParseProductBible implements ShouldQueue
         ]);
 
         data_get($record, 'facets')->each(
-            fn ($facet) => $lender->facets()->create($facet)
+            fn (array $facet) => $lender->facets()->create(Arr::except($facet, 'source'))
         );
     }
 

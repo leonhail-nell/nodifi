@@ -65,6 +65,7 @@ final class InsightsSync extends Command
 
             $document = InsightsKnowledgeBaseDocument::create([
                 'hash_id' => $change->hash_id,
+                'source' => $change->source,
                 'lender' => $change->lender,
                 'applicant_type' => $change->applicant_type,
                 'loan_type' => $change->loan_type,

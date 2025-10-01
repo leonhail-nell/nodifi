@@ -7,6 +7,7 @@ use App\Nodifi\BrokerBible\Parsers\LowDoc\Commercial as LowDocCommercial;
 use App\Nodifi\BrokerBible\Parsers\OtherIncome\Consumer as ConsumerOtherIncome;
 use App\Nodifi\BrokerBible\Parsers\Secured\Commercial as SecuredCommercial;
 use App\Nodifi\BrokerBible\Parsers\Secured\Consumer as SecuredConsumer;
+use App\Nodifi\BrokerBible\Parsers\SettlementGuides;
 use App\Nodifi\BrokerBible\Parsers\Unsecured\Commercial as UnsecuredCommercial;
 use App\Nodifi\BrokerBible\Parsers\Unsecured\Consumer as UnsecuredConsumer;
 use Illuminate\Support\Arr;
@@ -32,6 +33,8 @@ abstract class Parser
 
     public const COMMERCIAL_FACILITY = 'commercial-facility';
 
+    public const string SETTLEMENT_GUIDES = 'settlement-guides';
+
     protected Collection $headers;
 
     protected string $path;
@@ -44,6 +47,7 @@ abstract class Parser
         self::COMMERCIAL_UNSECURED => UnsecuredCommercial::class,
         self::COMMERCIAL_LOW_DOC => LowDocCommercial::class,
         self::COMMERCIAL_FACILITY => CommercialFacility::class,
+        self::SETTLEMENT_GUIDES => SettlementGuides::class,
     ];
 
     protected Collection $records;
@@ -78,6 +82,11 @@ abstract class Parser
     public function applicantType(): string
     {
         return class_basename(static::class);
+    }
+
+    public function source(): string
+    {
+        return 'Lender Policies';
     }
 
     public function getHeaders(): Collection
@@ -154,6 +163,7 @@ abstract class Parser
                 return $facet;
             })
             ->map(fn ($facet, $type) => [
+                'source' => $this->source(),
                 'applicant_type' => $this->applicantType(),
                 'loan_type' => $this->facetLoanType(),
                 'classification' => $this->config->category,
