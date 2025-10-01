@@ -147,13 +147,13 @@ test('submit is async when target is lender', function (): void {
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
 
@@ -190,12 +190,12 @@ it('can submit lender application when selected lender is inactive in lender sub
     );
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 
     tap($application->fresh(), function (Application $application) {
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
         $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
@@ -313,7 +313,7 @@ it('does create a new lender submission', function (): void {
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 });
@@ -349,7 +349,7 @@ it('does update stage of the application upon submission when target is lender',
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 });
@@ -425,7 +425,7 @@ it('will update application target to lender when target is null', function (): 
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 
@@ -555,13 +555,13 @@ it('marks active lender submission into inactive when submitting to different le
     );
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         $this->assertNull($application->submitted_to_lender_date);
     });
@@ -745,13 +745,13 @@ it('restore lender submission state on dispatched when submission is async', fun
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
-            && $job->application->status->isDraft()
+            && $job->application->status->isReview()
             && $job->application->stage->isSubmittingToTarget();
     });
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
