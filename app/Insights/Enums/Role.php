@@ -15,4 +15,6 @@ enum Role: string
     case User = 'User';
 
     case Assistant = 'Assistant';
+
+    case System = 'System';
 }

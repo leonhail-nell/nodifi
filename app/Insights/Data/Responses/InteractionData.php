@@ -38,6 +38,7 @@ final class InteractionData extends Data
             knowledgeBase: $interaction->knowledge_base,
             messages: $interaction
                 ->messages()
+                ->userAndAssistant()
                 ->orderBy('created_at')
                 ->get()
                 ->map(InteractionMessageData::fromInteractionMessage(...))

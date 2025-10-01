@@ -23,6 +23,8 @@ final readonly class StreamAwsBedrockConverse
         $messageChunks = [];
         $textChunks = [];
         $startedText = false;
+        $inputTokens = 0;
+        $outputTokens = 0;
 
         $textId = Str::of('id_')
             ->append(Str::random(20))
@@ -52,6 +54,9 @@ final readonly class StreamAwsBedrockConverse
                     id: $textId,
                     delta: $text,
                 ));
+            } elseif (isset($event['metadata'])) {
+                $inputTokens = $event['metadata']['usage']['inputTokens'] ?? 0;
+                $outputTokens = $event['metadata']['usage']['outputTokens'] ?? 0;
             }
         }
 
@@ -60,6 +65,8 @@ final readonly class StreamAwsBedrockConverse
         return new StreamAwsBedrockRetrieveAndGenerateResult(
             messageChunks: $messageChunks,
             textChunks: $textChunks,
+            inputTokens: $inputTokens,
+            outputTokens: $outputTokens,
         );
     }
 

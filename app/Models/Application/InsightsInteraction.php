@@ -10,11 +10,17 @@ use App\Insights\Enums\LlmModel;
 use App\Models\Model;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $messages
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $conversation_messages
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $system_messages
+ */
 class InsightsInteraction extends Model
 {
     /** @use HasFactory<\Database\Factories\Application\InsightsInteractionFactory> */
@@ -59,5 +65,15 @@ class InsightsInteraction extends Model
     public function messages(): HasMany
     {
         return $this->hasMany(InsightsInteractionMessage::class, 'interaction_id');
+    }
+
+    protected function conversationMessages(): Attribute
+    {
+        return Attribute::get(fn () => $this->messages()->userAndAssistant()->get());
+    }
+
+    protected function systemMessages(): Attribute
+    {
+        return Attribute::get(fn () => $this->messages()->system()->get());
     }
 }

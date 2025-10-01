@@ -102,4 +102,41 @@ describe(CreateInteractionMessageRetrieveAndConverseController::class, function 
 
         Str::createRandomStringsNormally();
     });
+
+    it('tracks input and output token counts on assistant messages', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
+        mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
+
+        Str::createRandomStringsUsingSequence([
+            '',
+            'some_text_part_id',
+        ]);
+
+        $res = postJson(
+            uri: route('api.v2.insights.interactions.messages.retrieve-and-converse', [
+                'interaction' => $interaction->id,
+            ]),
+            data: [
+                'content' => 'I want a loan for a motorcycle, please suggest some lenders.',
+            ]
+        );
+
+        $id = Str::betweenFirst($res->streamedContent(), '"messageId":"', '"');
+
+        $res
+            ->assertCreated()
+            ->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interaction->id));
+
+        expect($interaction->refresh())
+            ->messages->toHaveCount(2)
+            ->messages->get(0)->input_token_count->toBeNull()
+            ->messages->get(0)->output_token_count->toBeNull()
+            ->messages->get(1)->input_token_count->toBe(150)
+            ->messages->get(1)->output_token_count->toBe(75);
+    });
 });

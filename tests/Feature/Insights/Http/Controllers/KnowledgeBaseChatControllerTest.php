@@ -152,4 +152,34 @@ describe(KnowledgeBaseChatController::class, function () {
             ]
         )->assertUnprocessable();
     });
+
+    it('tracks input and output token counts on assistant messages', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
+
+        Str::createRandomStringsUsingSequence([
+            'new-interaction-id',
+            'some_text_part_id',
+        ]);
+
+        $res = postJson(
+            uri: route('api.v2.insights.interactions.knowledge-base.chat'),
+            data: [
+                'content' => 'I want a loan for a motorcycle, please suggest some lenders.',
+            ]
+        );
+
+        $res->assertCreated();
+
+        $interactionId = Str::betweenFirst($res->streamedContent(), '"interactionId":"', '"');
+        $interaction = InsightsInteraction::where('id', $interactionId)->first();
+
+        expect($interaction)
+            ->messages->toHaveCount(2)
+            ->messages->get(0)->input_token_count->toBeNull()
+            ->messages->get(0)->output_token_count->toBeNull()
+            ->messages->get(1)->input_token_count->toBe(150)
+            ->messages->get(1)->output_token_count->toBe(75);
+    });
 });

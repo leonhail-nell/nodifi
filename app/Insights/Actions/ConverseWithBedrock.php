@@ -33,7 +33,7 @@ final class ConverseWithBedrock
 
     private function buildConverseRequest(InsightsInteraction $interaction, Collection $retrieveResults, string $content): array
     {
-        $conversationMessages = $interaction->messages->map(function (InsightsInteractionMessage $message) {
+        $conversationMessages = $interaction->conversation_messages->map(function (InsightsInteractionMessage $message) {
             return [
                 'role' => strtolower($message->role->value),
                 'content' => [

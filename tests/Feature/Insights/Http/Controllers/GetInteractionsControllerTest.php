@@ -277,4 +277,26 @@ describe(GetInteractionsController::class, function () {
         $responseData = $response->json();
         expect($responseData[0]['id'])->toBe($personalLoanInteraction->id);
     });
+
+    it('does not return system messages', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        $interaction = InsightsInteraction::factory()
+            ->withSystemMessage(content: 'System prompt message')
+            ->withUserMessage(content: 'User question')
+            ->withAssistantMessage(content: 'Assistant response')
+            ->create(['user_id' => $user->id]);
+
+        $response = getJson(route('api.v2.insights.interactions.index'))
+            ->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonStructure([
+                '*' => InteractionData::structure(),
+            ]);
+
+        $responseData = $response->json();
+        expect($responseData[0]['id'])->toBe($interaction->id);
+        expect($responseData[0]['messages'])->toHaveCount(2);
+    });
 });

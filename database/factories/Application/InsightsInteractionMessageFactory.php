@@ -39,4 +39,11 @@ class InsightsInteractionMessageFactory extends Factory
             'role' => Role::Assistant,
         ]);
     }
+
+    public function forSystem(): self
+    {
+        return $this->state([
+            'role' => Role::System,
+        ]);
+    }
 }

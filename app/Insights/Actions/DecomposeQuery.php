@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Insights\Actions;
 
 use App\Insights\Enums\LlmModel;
+use App\Insights\Enums\Role;
 use App\Models\Application\InsightsInteraction;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
-use Aws\Result;
 use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -29,8 +29,18 @@ final readonly class DecomposeQuery
             Log::info('Sending request to converse', ['request' => $request]);
 
             $response = $this->bedrockRuntimeClient->converse($request);
+            $responseContent = $response['output']['message']['content'][0]['text'] ?? '';
 
-            return $this->parseDecompositionResponse($response, $userQuery);
+            $interaction->messages()->create([
+                'role' => Role::System,
+                'content' => $responseContent,
+                'request' => $request,
+                'response' => $response->toArray(),
+                'input_token_count' => $response['usage']['inputTokens'] ?? 0,
+                'output_token_count' => $response['usage']['outputTokens'] ?? 0,
+            ]);
+
+            return $this->parseDecompositionResponse($responseContent, $userQuery);
         } catch (Exception $e) {
             Log::error('Query decomposition failed', [
                 'error' => $e->getMessage(),
@@ -66,23 +76,21 @@ final readonly class DecomposeQuery
     {
         return view('prompts.query-decomposition', [
             'userQuery' => $userQuery,
-            'conversationHistory' => $interaction->messages()->orderBy('created_at')->get(),
+            'conversationHistory' => $interaction->messages()->userAndAssistant()->orderBy('created_at')->get(),
         ])->render();
     }
 
-    private function parseDecompositionResponse(Result $response, string $fallbackQuery): Collection
+    private function parseDecompositionResponse(string $responseContent, string $fallbackQuery): Collection
     {
-        $content = $response['output']['message']['content'][0]['text'] ?? '';
+        Log::info('Decomposed response content', ['content' => $responseContent]);
 
-        Log::info('Decomposed response content', ['content' => $content]);
-
-        if (empty($content)) {
+        if (empty($responseContent)) {
             Log::warning('Empty decomposition response, using fallback query');
 
             return collect([$fallbackQuery]);
         }
 
-        $xmlContent = "<root>{$content}</root>";
+        $xmlContent = "<root>{$responseContent}</root>";
 
         try {
             $reader = XmlReader::fromString($xmlContent);
@@ -116,7 +124,7 @@ final readonly class DecomposeQuery
         } catch (Exception $e) {
             Log::error('Failed to parse decomposition XML response', [
                 'error' => $e->getMessage(),
-                'content' => $content,
+                'content' => $responseContent,
                 'fallback_query' => $fallbackQuery,
             ]);
 

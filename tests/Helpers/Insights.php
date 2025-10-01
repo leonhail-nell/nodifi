@@ -90,6 +90,14 @@ function mockBedrockRetrieveAndConverseResponse(string $output): void
                 'stopReason' => 'end_turn',
             ],
         ],
+        [
+            'metadata' => [
+                'usage' => [
+                    'inputTokens' => 150,
+                    'outputTokens' => 75,
+                ],
+            ],
+        ],
     ];
 
     $result = new Result([

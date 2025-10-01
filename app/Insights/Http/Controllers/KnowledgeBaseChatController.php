@@ -63,6 +63,8 @@ final readonly class KnowledgeBaseChatController
                     $message->update([
                         'content' => implode('', $result->textChunks),
                         'response' => $result->messageChunks,
+                        'input_token_count' => $result->inputTokens,
+                        'output_token_count' => $result->outputTokens,
                     ]);
                 });
             },

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Insights\Enums\Role;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -33,6 +35,8 @@ class InsightsInteractionMessage extends Model
         'id' => 'string',
         'interaction_id' => 'string',
         'role' => \App\Insights\Enums\Role::class,
+        'input_token_count' => 'integer',
+        'output_token_count' => 'integer',
         'request' => 'array',
         'response' => 'array',
         'created_at' => 'datetime',
@@ -51,5 +55,15 @@ class InsightsInteractionMessage extends Model
     public function feedback(): HasOne
     {
         return $this->hasOne(InsightsInteractionMessageFeedback::class, 'insights_interaction_message_id');
+    }
+
+    public function scopeUserAndAssistant(Builder $query): void
+    {
+        $query->whereIn('role', [Role::User, Role::Assistant]);
+    }
+
+    public function scopeSystem(Builder $query): void
+    {
+        $query->where('role', Role::System);
     }
 }

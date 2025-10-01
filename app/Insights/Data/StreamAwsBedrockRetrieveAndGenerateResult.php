@@ -9,5 +9,7 @@ final readonly class StreamAwsBedrockRetrieveAndGenerateResult
     public function __construct(
         public array $messageChunks,
         public array $textChunks,
+        public ?int $inputTokens = null,
+        public ?int $outputTokens = null,
     ) {}
 }

@@ -64,4 +64,17 @@ class InsightsInteractionFactory extends Factory
                 );
             });
     }
+
+    public function withSystemMessage(?InsightsInteractionMessage $message = null, ?string $content = null): self
+    {
+        return $this
+            ->afterCreating(function (InsightsInteraction $interaction) use ($content, $message) {
+                $interaction->messages()->save(
+                    $message ?: InsightsInteractionMessage::factory()
+                        ->forSystem()
+                        ->withContent($content)
+                        ->make()
+                );
+            });
+    }
 }

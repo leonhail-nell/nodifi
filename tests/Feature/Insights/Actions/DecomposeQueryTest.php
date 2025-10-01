@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Insights\Actions\DecomposeQuery;
+use App\Insights\Enums\Role;
 use App\Models\Application\InsightsInteraction;
+use App\Models\Application\InsightsInteractionMessage;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
@@ -37,6 +39,10 @@ function createBedrockResponse(string $textContent, int $statusCode = 200, ?stri
                     ],
                 ],
             ],
+        ],
+        'usage' => [
+            'inputTokens' => 50,
+            'outputTokens' => 100,
         ],
         'ResponseMetadata' => [
             'RequestId' => $requestId ?? 'test-request-id-'.uniqid(),
@@ -196,5 +202,35 @@ describe(DecomposeQuery::class, function () {
             ->and($result->first())->toBe('Valid query')
             ->and($result->get(1))->toBe('Valid query 1')
             ->and($result->last())->toBe('Another valid query');
+    });
+
+    it('creates a system message and excludes it from messages relationship', function () {
+        $structuredResponse = <<<'XML'
+        <generated_queries>
+        <standalone_question>Test query</standalone_question>
+        <query>Test query</query>
+        </generated_queries>
+        XML;
+
+        $interaction = InsightsInteraction::factory()
+            ->withUser()
+            ->create();
+
+        $bedrockClient = createBedrockClient([
+            createBedrockResponse($structuredResponse),
+        ]);
+
+        new DecomposeQuery($bedrockClient)->__invoke('test query', $interaction);
+
+        $systemMessage = InsightsInteractionMessage::where('interaction_id', $interaction->id)
+            ->where('role', Role::System->value)
+            ->first();
+
+        expect($systemMessage)->not->toBeNull()
+            ->and($systemMessage->role->value)->toBe('System')
+            ->and($systemMessage->input_token_count)->toBe(50)
+            ->and($systemMessage->output_token_count)->toBe(100);
+
+        expect($interaction->conversation_messages->count())->toBe(0);
     });
 });
