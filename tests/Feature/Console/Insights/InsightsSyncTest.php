@@ -149,3 +149,39 @@ it('will trigger an ingestion job', function () {
         ->expectsOutputToContain('Starting AWS Bedrock ingestion job for knowledge base test-kb-id and data source test-data-source-id')
         ->expectsOutputToContain('Successfully started ingestion job. Job ID: test-job-id, Status: STARTING');
 });
+
+it('will filter out commercial facets', function () {
+    Storage::fake('insights_knowledge_bases');
+
+    InsightsKnowledgeBaseChange::create([
+        'hash_id' => 'test-hash-id-1',
+        'lender' => 'Firstmac',
+        'summary' => 'The first policy',
+    ]);
+
+    InsightsKnowledgeBaseChange::create([
+        'hash_id' => 'test-hash-id-2',
+        'lender' => 'CBA',
+        'summary' => 'The first commercial policy',
+        'classification' => 'Property Development',
+    ]);
+
+    InsightsKnowledgeBaseChange::create([
+        'hash_id' => 'test-hash-id-3',
+        'lender' => 'Firstmac',
+        'summary' => 'The second policy',
+    ]);
+
+    $this
+        ->artisan('insights:sync test-kb-id mock')
+        ->assertExitCode(0);
+
+    Storage::disk('insights_knowledge_bases')->assertExists([
+        'test-kb-id/test-hash-id-1.txt',
+        'test-kb-id/test-hash-id-1.txt.metadata.json',
+        'test-kb-id/test-hash-id-3.txt',
+        'test-kb-id/test-hash-id-3.txt.metadata.json',
+    ]);
+
+    expect(InsightsKnowledgeBaseDocument::count())->toBe(2);
+});

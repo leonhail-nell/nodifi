@@ -48,7 +48,7 @@ final class InsightsSync extends Command
 
         $this->info("Starting knowledge base synchronization for {$knowledgeBaseId}...");
 
-        $changes = InsightsKnowledgeBaseChange::all();
+        $changes = InsightsKnowledgeBaseChange::where('classification', null)->get();
         $existingDocuments = InsightsKnowledgeBaseDocument::all()->keyBy('hash_id');
 
         $this->info("Found {$changes->count()} changes and {$existingDocuments->count()} existing documents");
