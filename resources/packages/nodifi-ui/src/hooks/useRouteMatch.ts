@@ -11,5 +11,5 @@ export const useRouteMatch = (routes: readonly string[]) => {
   const { pathname } = useLocation();
   const routeMatch = routes.find((route) => matchPath(route, pathname));
 
-  return { routeMatch };
+  return { routeMatch, pathname };
 };

@@ -130,113 +130,115 @@ export const BusinessApplicationDefaultView = () => {
         </Stack>
       </PageHeader>
 
-      <PageContent>
-        <Stack spacing={2}>
-          {applicationData.factFindLocked && (
-            <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
-              <Stack>
-                Application Locked
-                <Typography color={'inherit'}>
-                  This application is locked and can not be edited at this time, please contact your broker if you need
-                  to make edits.
+      <PageContent spacing={2}>
+        {applicationData.factFindLocked && (
+          <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
+            <Stack>
+              Application Locked
+              <Typography color={'inherit'}>
+                This application is locked and can not be edited at this time, please contact your broker if you need to
+                make edits.
+              </Typography>
+            </Stack>
+          </Alert>
+        )}
+
+        {applicationData.showFactFind && (
+          <Stack spacing={2}>
+            <Typography variant={'h3'}>Entities and Individuals</Typography>
+
+            <Stack>
+              <Stack direction={'row'} alignItems={'flex-start'}>
+                <Typography color={'textSecondary'} variant={'body2'} sx={{ minWidth: 24 }} component={'span'}>
+                  1.
+                </Typography>
+                <Typography color={'textSecondary'} component={'span'}>
+                  <Typography color={'textSecondary'} variant={'body2'} component={'span'}>
+                    Build The Ownership Tree:
+                  </Typography>{' '}
+                  Start by mapping out all the different entities and individuals who form the ownership tree. Any other
+                  businesses not part of the ownership can be added via the + Entity function.
                 </Typography>
               </Stack>
-            </Alert>
-          )}
-
-          <Typography variant={'h3'}>Entities and Individuals</Typography>
-
-          <Stack>
-            <Stack direction={'row'} alignItems={'flex-start'}>
-              <Typography color={'textSecondary'} variant={'body2'} sx={{ minWidth: 24 }} component={'span'}>
-                1.
-              </Typography>
-              <Typography color={'textSecondary'} component={'span'}>
-                <Typography color={'textSecondary'} variant={'body2'} component={'span'}>
-                  Build The Ownership Tree:
-                </Typography>{' '}
-                Start by mapping out all the different entities and individuals who form the ownership tree. Any other
-                businesses not part of the ownership can be added via the + Entity function.
-              </Typography>
+              <Stack direction={'row'} alignItems={'flex-start'}>
+                <Typography color={'textSecondary'} variant={'body2'} sx={{ minWidth: 24 }} component={'span'}>
+                  2.
+                </Typography>
+                <Typography color={'textSecondary'} component={'span'}>
+                  <Typography color={'textSecondary'} variant={'body2'} component={'span'}>
+                    Select an entity or business to edit:
+                  </Typography>{' '}
+                  Each item added to the tree has a selection of data which can be added to it. Select a row to start
+                  adding details and relevant data.
+                </Typography>
+              </Stack>
             </Stack>
-            <Stack direction={'row'} alignItems={'flex-start'}>
-              <Typography color={'textSecondary'} variant={'body2'} sx={{ minWidth: 24 }} component={'span'}>
-                2.
-              </Typography>
-              <Typography color={'textSecondary'} component={'span'}>
-                <Typography color={'textSecondary'} variant={'body2'} component={'span'}>
-                  Select an entity or business to edit:
-                </Typography>{' '}
-                Each item added to the tree has a selection of data which can be added to it. Select a row to start
-                adding details and relevant data.
-              </Typography>
-            </Stack>
+
+            <RoleTreeListView
+              isReadOnly={applicationData.factFindLocked}
+              roleTree={applicationData.roleTree}
+              createSpvRoute={paths.applications.application.business.entities.create.href(application)}
+              currentStructureId={structure}
+              handleNodeClick={handleNodeClick}
+              handleNodeDelete={handleNodeDelete}
+            />
           </Stack>
+        )}
 
-          <RoleTreeListView
-            isReadOnly={applicationData.factFindLocked}
-            roleTree={applicationData.roleTree}
-            createSpvRoute={paths.applications.application.business.entities.create.href(application)}
-            currentStructureId={structure}
-            handleNodeClick={handleNodeClick}
-            handleNodeDelete={handleNodeDelete}
-          />
+        {hasBankStatementRequests && (
+          <Stack spacing={2}>
+            <Typography variant={'h4'}>Bank Statements</Typography>
 
-          {hasBankStatementRequests && (
-            <Stack spacing={2}>
-              <Typography variant={'h4'}>Bank Statements</Typography>
+            <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
+              <Stack spacing={1}>
+                <Typography color={'textSecondary'} variant={'small'}>
+                  As part of the application process we need to collect bank statements as supporting documents in order
+                  to assess your loan application and gain a full picture of your recent finances.
+                </Typography>
 
-              <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
-                <Stack spacing={1}>
-                  <Typography color={'textSecondary'} variant={'small'}>
-                    As part of the application process we need to collect bank statements as supporting documents in
-                    order to assess your loan application and gain a full picture of your recent finances.
-                  </Typography>
+                <Typography color={'textSecondary'} variant={'small'}>
+                  To upload your statements please select who’s statements you are uploading from the options shown.
+                </Typography>
 
-                  <Typography color={'textSecondary'} variant={'small'}>
-                    To upload your statements please select who’s statements you are uploading from the options shown.
-                  </Typography>
+                <Typography color={'textSecondary'} variant={'small'}>
+                  Bank statements are collected through our online portal with this service provided in partnership with
+                  Illion Open Banking solutions at no cost to you.
+                </Typography>
+              </Stack>
 
-                  <Typography color={'textSecondary'} variant={'small'}>
-                    Bank statements are collected through our online portal with this service provided in partnership
-                    with Illion Open Banking solutions at no cost to you.
-                  </Typography>
-                </Stack>
+              <Stack spacing={1} divider={<Divider />}>
+                {applicationData.bankStatementRequests.map((request) => (
+                  <BankStatementNavButton
+                    key={request.id}
+                    routePath={paths.applications.application.business.entities.structure.bankStatements.hash.href(
+                      application,
+                      structure,
+                      request.hash
+                    )}
+                    bankStatementRequest={request}
+                  />
+                ))}
+              </Stack>
+            </LayoutGrid>
+          </Stack>
+        )}
 
-                <Stack spacing={1} divider={<Divider />}>
-                  {applicationData.bankStatementRequests.map((request) => (
-                    <BankStatementNavButton
-                      key={request.id}
-                      routePath={paths.applications.application.business.entities.structure.bankStatements.href(
-                        application,
-                        structure,
-                        request.hash
-                      )}
-                      bankStatementRequest={request}
-                    />
-                  ))}
-                </Stack>
-              </LayoutGrid>
-            </Stack>
-          )}
-
-          {!applicationData.factFindLocked && (
-            <Stack alignItems={'center'}>
-              <Button
-                variant={'contained'}
-                size={'large'}
-                sx={{
-                  width: { xs: '100%' },
-                  maxWidth: 420,
-                }}
-                onClick={handleSubmitApplication}
-                loading={isPending}
-              >
-                Submit Application
-              </Button>
-            </Stack>
-          )}
-        </Stack>
+        {!applicationData.factFindLocked && applicationData.showFactFind && (
+          <Stack alignItems={'center'}>
+            <Button
+              variant={'contained'}
+              size={'large'}
+              sx={{
+                width: { xs: '100%' },
+                maxWidth: 420,
+              }}
+              onClick={handleSubmitApplication}
+              loading={isPending}
+            >
+              Submit Application
+            </Button>
+          </Stack>
+        )}
       </PageContent>
 
       <EntitySearchDrawer onSuccess={() => navigate(paths.applications.application.business.href(application))} />

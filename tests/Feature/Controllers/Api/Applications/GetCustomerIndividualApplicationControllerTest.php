@@ -57,6 +57,7 @@ describe(GetCustomerIndividualApplicationController::class, function () {
                     ->applicants->toBeArray()
                     ->bankStatementRequests->toBeArray()
                     ->factFindLocked->toBeFalse()
+                    ->showFactFind->toBeTrue()
                     ->createdAt->toBeString();
             });
     });

@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 class AuthorizeApplicationForms
 {
-    const LOCKED_ROUTES_WHITELIST = [
+    const REFERRER_LOCKED_ROUTES_WHITELIST = [
         'api.v2.applications.enablement.quotes.store',
         'api.v2.applications.enablement.quotes.destroy',
         'api.v2.applications.enablement.print-business-application.store',
@@ -47,9 +47,26 @@ class AuthorizeApplicationForms
 
     private function isLockedRoute(Request $request, Application $application, User $user): bool
     {
+        return $this->referrerHasNoAccess($request, $application, $user)
+            || $this->customerHasNoAccess($application, $user);
+    }
+
+    private function referrerHasNoAccess(Request $request, Application $application, User $user): bool
+    {
         return $application->isLocked()
             && $application->isReferredBy($user)
             && ! $application->hasCreditOfficer($user)
-            && ! $request->routeIs(self::LOCKED_ROUTES_WHITELIST);
+            && ! $request->routeIs(self::REFERRER_LOCKED_ROUTES_WHITELIST);
+    }
+
+    private function customerHasNoAccess(Application $application, User $user): bool
+    {
+        return $user->isCustomerPortalUser()
+            && ($application->fact_find_locked
+                || $application->users()
+                    ->where('user_id', $user->id)
+                    ->wherePivot('fact_find_enabled', false)
+                    ->exists()
+            );
     }
 }

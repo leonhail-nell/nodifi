@@ -7,6 +7,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\ReferralHub;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\TenantedTestCase;
@@ -343,4 +344,134 @@ describe(AuthorizeApplicationForms::class, function () {
         conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
+
+    it('authorises an endpoint for the customer of a fact find locked application', function (string $method, int $status) {
+        $broker = $this->resolveActor('user');
+
+        $customer = User::factory()
+            ->customer()
+            ->active()
+            ->hasAttached($broker->defaultGroup)
+            ->create([
+                'default_group_id' => $broker->default_group_id,
+            ]);
+
+        $application = Application::factory()->coPilotApplication()->create([
+            'owner_user_id' => $broker->id,
+            'fact_find_locked' => 1,
+        ]);
+
+        $application->users()->attach($customer, ['fact_find_enabled' => true]);
+
+        Route::{$method}('/test/{application:guid}', fn (Application $application) => 'hello, world!')->middleware([
+            'api',
+            'auth:mycrm,api',
+            AuthorizeApplicationForms::class,
+        ]);
+
+        json(
+            method: $method,
+            uri: '/test/'.$application->guid,
+            headers: $this->authenticateAs($customer)
+        )
+            ->assertStatus($status);
+    })->with([
+        'GET owned by referrer' => [
+            'method' => Request::METHOD_GET,
+            'status' => 200,
+        ],
+        'GET owned by hub' => [
+            'method' => Request::METHOD_GET,
+            'status' => 200,
+        ],
+        'POST owned' => [
+            'method' => Request::METHOD_POST,
+            'status' => 403,
+        ],
+        'POST not owned' => [
+            'method' => Request::METHOD_POST,
+            'status' => 403,
+        ],
+        'PATCH owned' => [
+            'method' => Request::METHOD_PATCH,
+            'status' => 403,
+        ],
+        'PATCH not owned' => [
+            'method' => Request::METHOD_PATCH,
+            'status' => 403,
+        ],
+        'DELETE owned' => [
+            'method' => Request::METHOD_DELETE,
+            'status' => 403,
+        ],
+        'DELETE not owned' => [
+            'method' => Request::METHOD_DELETE,
+            'status' => 403,
+        ],
+    ]);
+
+    it('authorises an endpoints for the customer if they do not have fact find enabled for their application user', function (string $method, int $status) {
+        $broker = $this->resolveActor('user');
+
+        $customer = User::factory()
+            ->customer()
+            ->active()
+            ->hasAttached($broker->defaultGroup)
+            ->create([
+                'default_group_id' => $broker->default_group_id,
+            ]);
+
+        $application = Application::factory()->coPilotApplication()->create([
+            'owner_user_id' => $broker->id,
+            'fact_find_locked' => 0,
+        ]);
+
+        $application->users()->attach($customer, ['fact_find_enabled' => false]);
+
+        Route::{$method}('/test/{application:guid}', fn (Application $application) => 'hello, world!')->middleware([
+            'api',
+            'auth:mycrm,api',
+            AuthorizeApplicationForms::class,
+        ]);
+
+        json(
+            method: $method,
+            uri: '/test/'.$application->guid,
+            headers: $this->authenticateAs($customer)
+        )
+            ->assertStatus($status);
+    })->with([
+        'GET owned by referrer' => [
+            'method' => Request::METHOD_GET,
+            'status' => 200,
+        ],
+        'GET owned by hub' => [
+            'method' => Request::METHOD_GET,
+            'status' => 200,
+        ],
+        'POST owned' => [
+            'method' => Request::METHOD_POST,
+            'status' => 403,
+        ],
+        'POST not owned' => [
+            'method' => Request::METHOD_POST,
+            'status' => 403,
+        ],
+        'PATCH owned' => [
+            'method' => Request::METHOD_PATCH,
+            'status' => 403,
+        ],
+        'PATCH not owned' => [
+            'method' => Request::METHOD_PATCH,
+            'status' => 403,
+        ],
+        'DELETE owned' => [
+            'method' => Request::METHOD_DELETE,
+            'status' => 403,
+        ],
+        'DELETE not owned' => [
+            'method' => Request::METHOD_DELETE,
+            'status' => 403,
+        ],
+    ]);
 });

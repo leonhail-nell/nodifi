@@ -24,6 +24,7 @@ final class BusinessApplicationData extends Data
         /** @var \App\BankStatements\Data\Responses\ClientExistingRequestRowData[] $existingRequests */
         public array $bankStatementRequests,
         public bool $factFindLocked,
+        public bool $showFactFind,
         public ?DateTimeImmutable $createdAt,
     ) {}
 
@@ -43,7 +44,8 @@ final class BusinessApplicationData extends Data
                 ->values()
                 ->all()
                 ?: [],
-            factFindLocked: $application->fact_find_locked || ! $applicationUser->fact_find_enabled,
+            factFindLocked: $application->fact_find_locked,
+            showFactFind: $applicationUser->fact_find_enabled ?: false,
             createdAt: $application->created_at,
         );
     }

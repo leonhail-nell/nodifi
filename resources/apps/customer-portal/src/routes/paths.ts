@@ -105,9 +105,12 @@ export const paths = {
           href: (applicationId: string) => `/applications/${applicationId}/individual/expenses` as const,
         },
         bankStatements: {
-          path: 'bank-statements/:hash',
-          href: (applicationId: string, hashId: string) =>
-            `/applications/${applicationId}/individual/bank-statements/${hashId}` as const,
+          path: 'bank-statements',
+          hash: {
+            path: ':hash',
+            href: (applicationId: string, hashId: string) =>
+              `/applications/${applicationId}/individual/bank-statements/${hashId}` as const,
+          },
         },
       },
       business: {
@@ -234,9 +237,12 @@ export const paths = {
               },
             },
             bankStatements: {
-              path: 'bank-statements/:hash',
-              href: (applicationId: string, structure: string, hashId: string) =>
-                `/applications/${applicationId}/business/entities/${structure}/bank-statements/${hashId}` as const,
+              path: 'bank-statements',
+              hash: {
+                path: ':hash',
+                href: (applicationId: string, structure: string, hashId: string) =>
+                  `/applications/${applicationId}/business/entities/${structure}/bank-statements/${hashId}` as const,
+              },
             },
           },
         },

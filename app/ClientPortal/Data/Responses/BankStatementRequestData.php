@@ -20,6 +20,7 @@ final class BankStatementRequestData extends Data
         public bool $isCompleted,
         /** @var \App\BankStatements\Data\SubjectData[] $subjects */
         public array $subjects,
+        public bool $updateRevokeStatus = false,
     ) {}
 
     public static function fromBankStatementRequest(BankStatementRequest $bankStatementRequest): self

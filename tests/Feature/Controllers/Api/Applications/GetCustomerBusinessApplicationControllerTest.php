@@ -60,6 +60,7 @@ describe(GetCustomerBusinessApplicationController::class, function () {
                     ->roleTree->structures->toBeArray()
                     ->bankStatementRequests->toBeArray()
                     ->factFindLocked->toBeFalse()
+                    ->showFactFind->toBeTrue()
                     ->createdAt->toBeString();
             });
     });
@@ -89,7 +90,8 @@ describe(GetCustomerBusinessApplicationController::class, function () {
                     ->roleTree->financialScorecardId->toBeString()
                     ->roleTree->structures->toBeArray()
                     ->bankStatementRequests->toBeArray()
-                    ->factFindLocked->toBeTrue()
+                    ->factFindLocked->toBeFalse()
+                    ->showFactFind->toBeFalse()
                     ->createdAt->toBeString();
             });
     });

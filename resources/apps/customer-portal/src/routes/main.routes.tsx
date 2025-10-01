@@ -1,3 +1,4 @@
+import { ApplicationProtectedRoute } from '@/components/common/ApplicationProtectedRoute.component';
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
@@ -71,6 +72,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.applications.application.path,
+                element: <ApplicationProtectedRoute />,
                 children: [
                   {
                     index: true,
@@ -162,8 +164,13 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                       },
                       {
                         path: paths.applications.application.individual.bankStatements.path,
-                        lazy: async () =>
-                          await import('@/pages/Application/ViewBankStatementRequest.page').then(convertModule()),
+                        children: [
+                          {
+                            path: paths.applications.application.individual.bankStatements.hash.path,
+                            lazy: async () =>
+                              await import('@/pages/Application/ViewBankStatementRequest.page').then(convertModule()),
+                          },
+                        ],
                       },
                     ],
                   },
@@ -348,6 +355,19 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                                       .path,
                                     lazy: async () =>
                                       await import('@/pages/Application/BusinessApplication/AddPersonNode.page').then(
+                                        convertModule()
+                                      ),
+                                  },
+                                ],
+                              },
+                              {
+                                path: paths.applications.application.business.entities.structure.bankStatements.path,
+                                children: [
+                                  {
+                                    path: paths.applications.application.business.entities.structure.bankStatements.hash
+                                      .path,
+                                    lazy: async () =>
+                                      await import('@/pages/Application/ViewBankStatementRequest.page').then(
                                         convertModule()
                                       ),
                                   },
