@@ -2,7 +2,7 @@
 
 @section('left')
     @if($logoPath)
-    <img src="@inlinedImage($logoPath)" style="width: 60px; height: 60px; object-fit: contain; display: block;" />
+    <img src="@inlinedImage($logoPath)" style="width: 120px; height: 60px; object-fit: contain; object-position: left center; display: block;" />
     @endif
 @endsection
 
