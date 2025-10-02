@@ -49,7 +49,7 @@ export const QueryKeys = {
         },
         node: {
           show: (application: string, node: string) =>
-            [...QueryKeys.applications.forms.roleTree.all(application), 'forms', 'role-tree', node] as const,
+            [...QueryKeys.applications.forms.roleTree.all(application), node] as const,
         },
       },
       commercialScenarios: {
