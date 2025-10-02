@@ -35,7 +35,7 @@ class RunQuote
                 ? Date::now()->diffInDays($request->abnRegisteredTerm(), absolute: true) / 365
                 : null,
             'active' => 1,
-            'amount_required' => (string) $request->amountRequired(),
+            'amount_required' => $request->amountRequired(),
             'applicant_type' => null,
             'asset_type' => $request->assetType()->value,
             'balloon_requested' => $request->balloonRequested(),

@@ -33,7 +33,7 @@ class EditQuote
         ?string $name = null,
         ?string $description = null,
         ?LoanProduct $loanProduct = null,
-        ?int $amountRequired = null,
+        ?float $amountRequired = null,
         ?float $balloonRequested = null,
         ?FinancialMethod $balloonMethod = null,
         ?float $balloonPercentage = null,

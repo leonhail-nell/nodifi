@@ -624,7 +624,7 @@ it('transforms purchase price to integer value', function (): void {
         ], $this->authenticateAs($this->resolveActor('user')))
         ->assertOk();
 
-    $this->assertSame(20000, $result->json('vehiclePurchasePrice'));
+    $this->assertSame(20000.75, $result->json('vehiclePurchasePrice'));
     Lottery::determineResultsNormally();
 });
 

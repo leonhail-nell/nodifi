@@ -59,7 +59,7 @@ class ResultData extends Data
                 ->map(fn ($data, $lenderQuoteAlgorithmSlug) => static::fromQuoteResultArray(
                     $lenderQuoteAlgorithmSlug,
                     $lenderQuoteAlgorithms->firstWhere('slug', $lenderQuoteAlgorithmSlug)?->lender->slug ?: '',
-                    $quoteSetting->amount_required,
+                    $quoteSetting->amount_required ?: 0,
                     $data,
                 ))
                 ->values()

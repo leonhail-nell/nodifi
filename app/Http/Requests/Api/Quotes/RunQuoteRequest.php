@@ -95,13 +95,13 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
             ],
             'purchasePrice' => [
                 'required',
-                'integer',
+                'numeric',
                 'min:0',
                 'max:10000000',
             ],
             'amountRequired' => [
                 'required',
-                'integer',
+                'numeric',
                 'min:0',
                 'max:10000000',
             ],
@@ -240,12 +240,5 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
                 'boolean',
             ],
         ];
-    }
-
-    protected function prepareForValidation()
-    {
-        $this->merge([
-            'purchasePrice' => (int) $this->purchasePrice,
-        ]);
     }
 }

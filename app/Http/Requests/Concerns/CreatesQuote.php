@@ -71,9 +71,9 @@ trait CreatesQuote
         return LoanProduct::from($this->input('loanProduct'));
     }
 
-    public function amountRequired(): int
+    public function amountRequired(): float
     {
-        return $this->integer('amountRequired');
+        return $this->float('amountRequired');
     }
 
     public function balloonRequested(): ?float

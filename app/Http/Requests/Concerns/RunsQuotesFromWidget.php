@@ -71,9 +71,9 @@ trait RunsQuotesFromWidget
         return LoanProduct::consumerAsset();
     }
 
-    public function amountRequired(): int
+    public function amountRequired(): float
     {
-        return $this->integer('amount_required');
+        return $this->float('amount_required');
     }
 
     public function balloonRequested(): float

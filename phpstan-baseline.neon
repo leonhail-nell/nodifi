@@ -787,12 +787,6 @@ parameters:
 			path: app/Actions/Quotes/RunQuote.php
 
 		-
-			message: '#^Parameter \#3 \$amountRequired of static method App\\Data\\Quotes\\ResultData\:\:fromQuoteResultArray\(\) expects float, int\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Quotes/RunQuote.php
-
-		-
 			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\Quote\\BrokerageMethod\:\:Percentage\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
@@ -3664,12 +3658,6 @@ parameters:
 			message: '#^Method App\\Data\\Quotes\\ResultData\:\:fromQuoteSetting\(\) should return Spatie\\LaravelData\\DataCollection\<\(int\|string\), App\\Data\\Quotes\\ResultData\> but returns Spatie\\LaravelData\\DataCollection\<\(int\|string\), static\(App\\Data\\Quotes\\ResultData\)\>\.$#'
 			identifier: return.type
 			count: 3
-			path: app/Data/Quotes/ResultData.php
-
-		-
-			message: '#^Parameter \#3 \$amountRequired of static method App\\Data\\Quotes\\ResultData\:\:fromQuoteResultArray\(\) expects float, float\|null given\.$#'
-			identifier: argument.type
-			count: 1
 			path: app/Data/Quotes/ResultData.php
 
 		-

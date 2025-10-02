@@ -33,7 +33,7 @@ interface CanRunQuotes
 
     public function loanProduct(): LoanProduct;
 
-    public function amountRequired(): ?int;
+    public function amountRequired(): float;
 
     public function balloonRequested(): ?float;
 

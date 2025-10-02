@@ -78,13 +78,13 @@ class EditQuoteRequest extends FormRequest
             ],
             'purchasePrice' => [
                 'sometimes',
-                'integer',
+                'numeric',
                 'min:0',
                 'max:10000000',
             ],
             'amountRequired' => [
                 'sometimes',
-                'integer',
+                'numeric',
                 'min:0',
                 'max:10000000',
             ],
@@ -219,12 +219,5 @@ class EditQuoteRequest extends FormRequest
                 new Enum(ElectricVehicle::class),
             ],
         ];
-    }
-
-    protected function prepareForValidation()
-    {
-        $this->merge([
-            'purchasePrice' => (int) $this->purchasePrice,
-        ]);
     }
 }
