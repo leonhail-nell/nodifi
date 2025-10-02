@@ -6,6 +6,10 @@
       "firstName": "",
       "middleName": "",
       "lastName": "",
+      "knownByPreviousName": false,
+      "otherFirstName": "",
+      "otherMiddleName": "",
+      "otherLastName": "",
       "dateOfBirth": null,
       "phone": "",
       "otherPhone": "",
@@ -72,6 +76,10 @@
       "firstName": "Michael",
       "middleName": "Frontend Enthusiast",
       "lastName": "Dyrynda",
+      "knownByPreviousName": true,
+      "otherFirstName": "James",
+      "otherMiddleName": "",
+      "otherLastName": "Malone",
       "dateOfBirth": "1982-02-01T00:00:00.000Z",
       "phone": "0416760486",
       "otherPhone": "0411111111",
@@ -141,6 +149,10 @@
         "firstName": "",
         "middleName": "",
         "lastName": "",
+        "knownByPreviousName": false,
+        "otherFirstName": "",
+        "otherMiddleName": "",
+        "otherLastName": "",
         "dateOfBirth": null,
         "phone": "",
         "otherPhone": "",
@@ -205,17 +217,17 @@
           "title": "Equifax Apply",
           "description": "In depth report of an individuals credit history.",
           "price": {
-              "value": "7.95",
-              "currency": "$7.95"
+            "value": "7.95",
+            "currency": "$7.95"
           }
         },
         {
-            "title": "Equifax Commercial Apply",
-            "description": "In depth credit report optimised for commercial customers.",
-            "price": {
-                "value": "14.99",
-                "currency": "$14.99"
-            }
+          "title": "Equifax Commercial Apply",
+          "description": "In depth credit report optimised for commercial customers.",
+          "price": {
+            "value": "14.99",
+            "currency": "$14.99"
+          }
         }
       ]
     }

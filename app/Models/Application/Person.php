@@ -595,6 +595,11 @@ class Person extends Model implements FamResource, Nameable
         return $this->fullname();
     }
 
+    public function otherFullname(): ?string
+    {
+        return Str::of("{$this->other_first_name} {$this->other_middle_name} {$this->other_last_name}")->squish()->toString() ?: null;
+    }
+
     public function getCurrentOccupancyAttribute(): Occupancy
     {
         return $this->occupancies->first->isCurrent() ?: Occupancy::make();
@@ -670,6 +675,13 @@ class Person extends Model implements FamResource, Nameable
     {
         return filled($this->proof_of_age_card_number)
             || filled($this->proof_of_age_card_state);
+    }
+
+    public function hasOtherName(): bool
+    {
+        return filled($this->other_first_name)
+            || filled($this->other_middle_name)
+            || filled($this->other_last_name);
     }
 
     public function currentIncome(?Kinds\Income $kind = null): ?Income

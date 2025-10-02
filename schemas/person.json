@@ -52,6 +52,13 @@
           "maxLength": 40,
           "example": "Smith"
         },
+        "known-by-previous-name": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": false
+        },
         "date-of-birth": {
           "type": [
             "string",

@@ -42,6 +42,21 @@ class UpdatePersonRequest extends FormRequest
                 'string',
                 'max:255',
             ],
+            'personalDetails.otherFirstName' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'personalDetails.otherLastName' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'personalDetails.otherMiddleName' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
             'personalDetails.dateOfBirth' => [
                 'nullable',
                 'date',

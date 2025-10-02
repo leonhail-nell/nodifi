@@ -34,9 +34,14 @@
                 <div class="one-line">{{ $ageOfDependants }}</div>
             </div>
 
-            <div class="col-6 mt-2">
+            <div class="col-3 mt-2">
                 <div class="strong one-line">Email</div>
                 <div class="one-line">{{ $email }}</div>
+            </div>
+            
+            <div class="col-3 mt-2">
+                <div class="strong one-line">Previous Name</div>
+                <div class="one-line">{{ $otherFullname }}</div>
             </div>
         </div>
 

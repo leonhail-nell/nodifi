@@ -1,8 +1,9 @@
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { sub } from 'date-fns';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { DateFormat, GenderOptions, MartialStatusOptions } from '../../../constants';
+import { DateFormat, GenderOptions, MartialStatusOptions, YesNoOptions } from '../../../constants';
 import { PeopleDetailsSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
@@ -19,11 +20,28 @@ export const PeopleDetails = () => {
     formState: { errors },
     register,
     control,
+    watch,
+    setValue,
   } = useFormContext<{ personalDetails: PeopleDetailsSchemaType }>();
 
+  const knownByPreviousNameValue = watch('personalDetails.knownByPreviousName');
+
+  const handleChangeKnownByPreviousName = useCallback(
+    (value: boolean) => {
+      if (!value) {
+        setValue('personalDetails.otherFirstName', '');
+        setValue('personalDetails.otherMiddleName', '');
+        setValue('personalDetails.otherLastName', '');
+      }
+    },
+    [setValue]
+  );
+
   return (
-    <Stack spacing={2}>
-      <Typography variant="h3">Personal Details</Typography>
+    <Stack>
+      <Typography variant="h3" mb={2}>
+        Personal Details
+      </Typography>
 
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <FieldWrapper
@@ -206,7 +224,88 @@ export const PeopleDetails = () => {
             </ToggleButtonField>
           )}
         />
+
+        <FieldWrapper
+          fieldId={'knownByPreviousName'}
+          label={'Known by previous name?'}
+          error={!!errors.personalDetails?.knownByPreviousName}
+          errorMessage={errors.personalDetails?.knownByPreviousName?.message}
+          renderField={() => (
+            <ToggleButtonField
+              name="personalDetails.knownByPreviousName"
+              control={control}
+              onChange={(_e, value) => handleChangeKnownByPreviousName(value)}
+            >
+              {YesNoOptions.map((option) => (
+                <ToggleButton key={option.label} value={option.value}>
+                  {option.label}
+                </ToggleButton>
+              ))}
+            </ToggleButtonField>
+          )}
+        />
       </LayoutGrid>
+
+      {knownByPreviousNameValue && (
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+          <FieldWrapper
+            fieldId={'otherFirstName'}
+            label={'Previous First Name'}
+            error={!!errors.personalDetails?.otherFirstName}
+            errorMessage={errors.personalDetails?.otherFirstName?.message}
+            renderField={(error) => (
+              <TextField
+                slotProps={{
+                  htmlInput: {
+                    autocomplete: 'off',
+                  },
+                }}
+                id={'otherFirstName'}
+                error={error}
+                {...register('personalDetails.otherFirstName')}
+              />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'otherMiddleName'}
+            label={'Previous Middle Name'}
+            error={!!errors.personalDetails?.otherMiddleName}
+            errorMessage={errors.personalDetails?.otherMiddleName?.message}
+            renderField={(error) => (
+              <TextField
+                slotProps={{
+                  htmlInput: {
+                    autocomplete: 'off',
+                  },
+                }}
+                id={'otherMiddleName'}
+                error={error}
+                {...register('personalDetails.otherMiddleName')}
+              />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'otherLastName'}
+            label={'Previous Last Name'}
+            error={!!errors.personalDetails?.otherLastName}
+            errorMessage={errors.personalDetails?.otherLastName?.message}
+            renderField={(error) => (
+              <TextField
+                slotProps={{
+                  htmlInput: {
+                    autocomplete: 'off',
+                  },
+                }}
+                id={'otherLastName'}
+                error={error}
+                {...register('personalDetails.otherLastName')}
+              />
+            )}
+          />
+        </LayoutGrid>
+      )}
     </Stack>
   );
 };

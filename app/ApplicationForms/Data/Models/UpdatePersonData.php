@@ -59,6 +59,9 @@ class UpdatePersonData extends Data
         public Optional|string|null $previous_bankrupt,
         public BankruptcyStatus|Optional|null $bankruptcy_status,
         public Optional|string|null $commercial_role,
+        public Optional|string|null $other_first_name,
+        public Optional|string|null $other_middle_name,
+        public Optional|string|null $other_last_name,
     ) {}
 
     public static function fromUpdatePersonRequest(UpdatePersonRequest $request): self
@@ -80,6 +83,9 @@ class UpdatePersonData extends Data
             email: $request->optional('personalDetails.email'),
             gender: $request->optional('personalDetails.gender'),
             marital_status: $request->optional('personalDetails.maritalStatus'),
+            other_first_name: $request->optional('personalDetails.otherFirstName'),
+            other_middle_name: $request->optional('personalDetails.otherMiddleName'),
+            other_last_name: $request->optional('personalDetails.otherLastName'),
             number_of_dependants: $request->optional(
                 'dependants.numberOfDependants',
                 fn ($val) => (int) $val

@@ -124,6 +124,10 @@ export const PeopleContent = () => {
         email: '',
         gender: null,
         maritalStatus: null,
+        knownByPreviousName: null,
+        otherFirstName: '',
+        otherMiddleName: '',
+        otherLastName: '',
       },
       dependants: {
         numberOfDependants: '',
@@ -148,7 +152,17 @@ export const PeopleContent = () => {
         bankruptcyDischargedDate: null,
       },
     },
-    ...(personIsSuccess ? { values: person } : {}),
+    ...(personIsSuccess
+      ? {
+          values: {
+            ...person,
+            personalDetails: {
+              ...person.personalDetails,
+              knownByPreviousName: person.personalDetails.knownByPreviousName || null,
+            },
+          },
+        }
+      : {}),
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });

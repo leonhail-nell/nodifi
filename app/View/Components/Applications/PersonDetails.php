@@ -46,6 +46,7 @@ class PersonDetails extends Component
             'maritalStatus' => $this->person->marital_status ?? '-',
             'ageOfDependants' => $this->person->age_of_dependants ?? '-',
             'email' => $this->person->email ?? '-',
+            'otherFullname' => $this->person->otherFullname() ?? '-',
             'primaryCitizenship' => $this->person->primary_country_of_citizenship ?? '-',
             'secondaryCitizenship' => $this->person->secondary_country_of_citizenship ?? '-',
             'visa' => $this->person->visa ?? '-',

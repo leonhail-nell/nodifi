@@ -31,6 +31,10 @@ export const peopleDetailsSchema = z.object({
       z.literal(NodifiEnumValuesMaritalStatus.Married),
     ])
     .nullable(),
+  knownByPreviousName: z.boolean().nullable(),
+  otherFirstName: z.string(),
+  otherMiddleName: z.string(),
+  otherLastName: z.string(),
 });
 
 export type PeopleDetailsSchemaType = z.infer<typeof peopleDetailsSchema>;
