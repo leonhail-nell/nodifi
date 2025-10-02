@@ -45,19 +45,18 @@ export const EditAssetsAndLiabilitiesForm = ({
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
-    defaultValues: isSuccess
-      ? data
-      : {
-          assignedTo: [],
-          kind,
-          value: '',
-          description: '',
-          year: null,
-          make: '',
-          model: '',
-          liability: null,
-        },
+    defaultValues: {
+      assignedTo: [],
+      kind,
+      value: '',
+      description: '',
+      year: null,
+      make: '',
+      model: '',
+      liability: null,
+    },
     mode: 'onBlur',
+    ...(isSuccess && { values: data }),
   });
   const { handleSubmit, watch, setValue } = methods;
 

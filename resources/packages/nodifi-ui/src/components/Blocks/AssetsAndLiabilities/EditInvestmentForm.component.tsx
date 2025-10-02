@@ -42,25 +42,24 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesPropertyInvestmentFormSchema),
-    defaultValues: isSuccess
-      ? data
-      : {
-          assignedTo: [],
-          value: '',
-          address: {
-            placeId: undefined,
-            streetNumber: '',
-            streetName: '',
-            streetType: '',
-            suburb: '',
-            state: '',
-            postcode: '',
-            fullAddress: undefined,
-          },
-          liabilities: [],
-          income: null,
-        },
+    defaultValues: {
+      assignedTo: [],
+      value: '',
+      address: {
+        placeId: undefined,
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: undefined,
+      },
+      liabilities: [],
+      income: null,
+    },
     mode: 'onBlur',
+    ...(isSuccess && { values: data }),
   });
   const { handleSubmit } = methods;
 
