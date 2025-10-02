@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "pdf": "npx mix",
-    "generate": "php -d memory_limit=-1 artisan app:generate-typescript && php artisan trail:generate",
+    "generate": "php -d memory_limit=-1 artisan app:generate-typescript",
     "lint": "turbo lint",
     "lint:fix": "turbo lint -- --fix",
     "typecheck": "turbo typecheck",

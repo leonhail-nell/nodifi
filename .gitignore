@@ -11,8 +11,6 @@ box_private_key.pem
 
 resources/apps/*/tsconfig.tsbuildinfo
 resources/apps/*/node_modules
-resources/apps/nodifi-inertia/routes.json
-resources/apps/nodifi-inertia/src/Types/routes.d.ts
 
 resources/packages/*/node_modules
 resources/packages/nodifi-types/src/generated.d.ts
@@ -22,7 +20,6 @@ resources/packages/nodifi-types/src/enums.ts
 /node_modules
 /public/build
 /public/asset-finance-exchange
-/public/nodifi-inertia
 /public/nodifi-portal
 /public/customer-portal
 /public/hot
@@ -34,7 +31,6 @@ resources/packages/nodifi-types/src/enums.ts
 /public/vendor/xhprof
 /public/widget
 /public/nodifi-modules
-/public/*nodifi-inertia
 /storage/*.key
 /storage/*.pem
 /storage/tenant*
