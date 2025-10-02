@@ -129,6 +129,6 @@ jobs:
           NODE_OPTIONS: "--max-old-space-size=6096"
           NODE_ENV: "development"
       - run: |
-          npx datadog-ci sourcemaps upload ./public/nodifi-inertia --service=inertia-frontend --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/nodifi-inertia/
+          npx datadog-ci sourcemaps upload ./public/nodifi-portal --service=nodifi --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/nodifi-portal/
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}

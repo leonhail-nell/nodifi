@@ -15,7 +15,6 @@ return [
     App\Providers\BoxApiServiceProvider::class,
     App\Providers\StringableServiceProvider::class,
     App\Providers\IntegrationsProvider::class,
-    App\Providers\InertiaServiceProvider::class,
     App\Providers\PennantServiceProvider::class,
     App\Providers\LodataServiceProvider::class,
     App\Providers\DocumentsServiceProvider::class,

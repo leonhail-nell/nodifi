@@ -29,7 +29,7 @@ echo -e "${BLUE}${SPARKLES}${SPARKLES}${SPARKLES}${SPARKLES}${SPARKLES}${SPARKLE
 echo ""
 
 check_pm2() {
-    if ! command -v pm2 &> /dev/null; then
+    if ! command -v pm2 &>/dev/null; then
         echo -e "${RED}${CROSS} PM2 is not installed. Please install it first:${NC}"
         echo -e "${YELLOW}npm install -g pm2${NC}"
         exit 1
@@ -44,18 +44,18 @@ is_app_running() {
 open_browser() {
     local url=$1
     echo -e "${BLUE}${ROCKET} Opening ${url} in browser...${NC}"
-    
+
     # Add a small delay to ensure the app has time to start
     sleep 3
-    
+
     # Cross-platform browser opening
-    if command -v open &> /dev/null; then
+    if command -v open &>/dev/null; then
         # macOS
         open "$url"
-    elif command -v xdg-open &> /dev/null; then
+    elif command -v xdg-open &>/dev/null; then
         # Linux
         xdg-open "$url"
-    elif command -v start &> /dev/null; then
+    elif command -v start &>/dev/null; then
         # Windows
         start "$url"
     else
@@ -124,12 +124,11 @@ while true; do
     echo -e "${GREEN}2)${NC} ${ROCKET} Asset Finance Exchange (AFX)"
     echo -e "${GREEN}3)${NC} ${SPARKLES} Customer Portal"
     echo -e "${GREEN}4)${NC} ${GEAR} Introducer Portal"
-    echo -e "${GREEN}5)${NC} ${COMPUTER} Nodifi Inertia"
     echo ""
-    echo -e "${CYAN}6)${NC} ${ROCKET} Rebuild in Go"
-    echo -e "${YELLOW}7)${NC} ${EYES} Show PM2 status"
-    echo -e "${RED}8)${NC} ${CROSS} Stop all applications"
-    echo -e "${PURPLE}9)${NC} ${SPARKLES} Exit"
+    echo -e "${CYAN}5)${NC} ${ROCKET} Rebuild in Go"
+    echo -e "${YELLOW}6)${NC} ${EYES} Show PM2 status"
+    echo -e "${RED}7)${NC} ${CROSS} Stop all applications"
+    echo -e "${PURPLE}8)${NC} ${SPARKLES} Exit"
     echo ""
     echo -n -e "${BLUE}Enter your choice (1-9): ${NC}"
 
@@ -137,62 +136,58 @@ while true; do
     echo ""
 
     case $choice in
-        1)
-            start_app "NodifiPortal" "bun run app:nodifi-portal" "Nodifi Portal" "${FIRE}" "https://nodifi-portal.test"
-            ;;
-        2)
-            start_app "NodifiAFX" "bun run app:asset-finance-exchange" "Asset Finance Exchange" "${ROCKET}" "https://asset-finance-exchange.test"
-            ;;
-        3)
-            start_app "NodifiCustomerPortal" "bun run app:customer-portal" "Customer Portal" "${SPARKLES}" "https://portal.customer.test"
-            ;;
-        4)
-            start_app "NodifiIntroducerPortal" "bun run app:introducer-portal" "Introducer Portal" "${GEAR}" "https://portal.introducer.test"
-            ;;
-        5)
-            start_app "NodifiInertia" "bun run app:inertia" "Nodifi Inertia" "${COMPUTER}" "https://nodifi.nodifi-inertia.test"
-            ;;
-        6)
-            echo -e "${FIRE}${ROCKET} Rebuilding Backend in GO! ${ROCKET}${FIRE}"
-            echo -e "${YELLOW}This will take a few minutes...${NC}"
-            echo -ne "${YELLOW}Building... "
-            sleep 1
-            echo -e ""
-            echo -ne "█░░░░░░░░░ 10%\r"
-            sleep 1
-            echo -ne "██░░░░░░░░ 20%\r"
-            sleep 1
-            echo -ne "████░░░░░░ 40%\r"
-            sleep 1
-            echo -ne "█████░░░░░ 50%\r"
-            sleep 1
-            echo -ne "██████░░░░ 60%\r"
-            sleep 1
-            echo -ne "████████░░ 80%\r"
-            sleep 2
-            echo -e ""
-            echo -e ""
-            echo -e "${RED} Error! ${CROSS}${NC}"
-            echo -e "${YELLOW} Unable to decipher backend code. ${SPAGHETTI}${NC}"
-            ;;
-        7)
-            show_status
-            ;;
-        8)
-            stop_all_apps
-            ;;
-        9)
-            echo -e "${PURPLE}${SPARKLES} Thanks for using Nodifi App Launcher! ${SPARKLES}${NC}"
-            echo -e "${BLUE}${ROCKET} Happy coding! ${ROCKET}${NC}"
-            exit 0
-            ;;
-        *)
-            echo -e "${RED}${CROSS} Invalid option. Please choose 1-9.${NC}"
-            echo ""
-            ;;
+    1)
+        start_app "NodifiPortal" "bun run app:nodifi-portal" "Nodifi Portal" "${FIRE}" "https://nodifi-portal.test"
+        ;;
+    2)
+        start_app "NodifiAFX" "bun run app:asset-finance-exchange" "Asset Finance Exchange" "${ROCKET}" "https://asset-finance-exchange.test"
+        ;;
+    3)
+        start_app "NodifiCustomerPortal" "bun run app:customer-portal" "Customer Portal" "${SPARKLES}" "https://portal.customer.test"
+        ;;
+    4)
+        start_app "NodifiIntroducerPortal" "bun run app:introducer-portal" "Introducer Portal" "${GEAR}" "https://portal.introducer.test"
+        ;;
+    5)
+        echo -e "${FIRE}${ROCKET} Rebuilding Backend in GO! ${ROCKET}${FIRE}"
+        echo -e "${YELLOW}This will take a few minutes...${NC}"
+        echo -ne "${YELLOW}Building... "
+        sleep 1
+        echo -e ""
+        echo -ne "█░░░░░░░░░ 10%\r"
+        sleep 1
+        echo -ne "██░░░░░░░░ 20%\r"
+        sleep 1
+        echo -ne "████░░░░░░ 40%\r"
+        sleep 1
+        echo -ne "█████░░░░░ 50%\r"
+        sleep 1
+        echo -ne "██████░░░░ 60%\r"
+        sleep 1
+        echo -ne "████████░░ 80%\r"
+        sleep 2
+        echo -e ""
+        echo -e ""
+        echo -e "${RED} Error! ${CROSS}${NC}"
+        echo -e "${YELLOW} Unable to decipher backend code. ${SPAGHETTI}${NC}"
+        ;;
+    6)
+        show_status
+        ;;
+    7)
+        stop_all_apps
+        ;;
+    8)
+        echo -e "${PURPLE}${SPARKLES} Thanks for using Nodifi App Launcher! ${SPARKLES}${NC}"
+        echo -e "${BLUE}${ROCKET} Happy coding! ${ROCKET}${NC}"
+        exit 0
+        ;;
+    *)
+        echo -e "${RED}${CROSS} Invalid option. Please choose 1-9.${NC}"
+        echo ""
+        ;;
     esac
 
     echo ""
     exit 0
 done
-

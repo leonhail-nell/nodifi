@@ -1,7 +1,6 @@
 .env
 .env.*
 node_modules/
-resources/apps/nodifi-inertia/node_modules
 resources/packages/nodifi-ui/node_modules
 .git/
 .github/
@@ -20,10 +19,6 @@ public/**/*.js.map
 public/**/*.css.map
 storage/oauth-private.key
 storage/oauth-public.key
-resources/apps/nodifi-inertia/routes.json
-resources/apps/nodifi-inertia/src/Types/routes.d.ts
-resources/apps/nodifi-inertia/src/Types/enums.ts
-resources/apps/nodifi-inertia/src/Types/generated.d.ts
 database/telescope.sqlite
 phpstan-temp
 deployment/

@@ -102,12 +102,6 @@ Each frontend application can be run independently. Use the following commands f
     bun run app:watch @nodifi/asset-finance-exchange
     ```
 
-- **Nodifi Inertia**
-
-    ```bash
-    bun run app:watch @nodifi/inertia
-    ```
-
 - **Introducer Portal**
 
     ```bash
@@ -132,7 +126,6 @@ Add each frontend application as a separate site in Herd. This allows you to acc
 Frontend is setup to use the following domains for TLS:
 
 - `asset-finance-exchange.test`
-- `nodifi-inertia.test`
 - `introducer.test`
 - `nodifi-portal.test`
 - `customer.test`
@@ -144,7 +137,6 @@ Ensure you have set the relevant [environment variables](#environment-variables)
 Once the migrations and seeders have been done below, the frontend applications should then be accessible at the following URLs:
 - [Asset Finance Exchange](https://asset-finance-exchange.test)
 - [Nodifi Portal](https://nodifi-portal.test)
-- [Nodifi Inertia](https://nodifi.nodifi-inertia.test)
 - [Introducer Portal](https://portal.introducer.test)
 - [Customer Portal](https://portal.customer.test)
 
@@ -166,7 +158,6 @@ For example:
 
 ```bash
 bun --filter @nodifi/ui run build
-bun --filter @nodifi/inertia run build
 ```
 
 ### Testing
@@ -219,10 +210,10 @@ Add these environment variables to your `.env` file and update values accordingl
 # Generate with tinker: php artisan tinker --execute="print 'base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))"
 APP_TENANT_KEY=
 
-SANCTUM_STATEFUL_DOMAINS=nodifi-portal.test,*.asset-finance-exchange.test,*.introducer.test,*.customer.test,*.nodifi-inertia.test
+SANCTUM_STATEFUL_DOMAINS=nodifi-portal.test,*.asset-finance-exchange.test,*.introducer.test,*.customer.test
 
-APP_AUTH_URL=https://nodifi.nodifi-inertia.test
-APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2
+APP_AUTH_URL=https://nodifi.nodifi-portal.test
+APP_API_URL=https://nodifi.nodifi-portal.test/api/v2
 APP_PLATFORM_NAME="Nodifi"
 
 # Default database credentials, which should point at the former app tenant.
@@ -255,5 +246,5 @@ APP_AUTH_URL_IP=https://react.introducer-portal.test
 APP_API_URL_IP=https://react.introducer-portal.test/api/v2
 APP_PLATFORM_NAME_IP="Introducer Portal"
 
-VITE_S3_URL=https://nodifi.nodifi-inertia.test/assets
+VITE_S3_URL=https://portal.nodifi-portal.test/assets
 ```
