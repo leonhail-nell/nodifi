@@ -1,13 +1,12 @@
-import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { usePaginated } from '@nodifi/ui';
 
-export const useInteractions = (searchTerm?: string) => {
-  return useQuery({
-    queryKey: ['insights', 'interactions', searchTerm],
-    queryFn: async () =>
-      clientApi.get<App.Insights.Data.Responses.InteractionData[]>(`insights/interactions`, {
-        filter: searchTerm,
-      }),
-    keepPreviousData: true,
-  });
+export const useInteractions = (rowPerPage = 100, searchTerm?: string) => {
+  const path = searchTerm ? `insights/interactions?filter=${encodeURIComponent(searchTerm)}` : 'insights/interactions';
+
+  return usePaginated<App.Insights.Data.Responses.InteractionData>(
+    path,
+    ['insights', 'interactions', rowPerPage, searchTerm],
+    1,
+    rowPerPage
+  );
 };

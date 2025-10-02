@@ -43,7 +43,9 @@ export const ConversationHistoryOverlay = ({
 }: ConversationHistoryProps) => {
   const [searchTerm, setSearchTerm] = useState<string>();
   const debouncedInput = useDebounce(searchTerm, 250);
-  const { data: interactions } = useInteractions(debouncedInput);
+  const [rowsPerPage, setRowsPerPage] = useState(100);
+  const { data, hasNextPage, isFetching } = useInteractions(rowsPerPage, debouncedInput);
+  const interactions = data?.data;
   const { mutate: updateInteraction } = useUpdateInteraction();
   const { mutate: archiveInteraction } = useArchiveInteraction();
   const [interactionToRename, setInteractionToRename] = useState<App.Insights.Data.Responses.InteractionData>();
@@ -81,6 +83,15 @@ export const ConversationHistoryOverlay = ({
     [open]
   );
 
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchTerm(value);
+    setRowsPerPage(100);
+  }, []);
+
+  const handleLoadMore = useCallback(() => {
+    setRowsPerPage((prev) => prev + 25);
+  }, []);
+
   return (
     <Overlay isOpen={isOpen} onClose={onClose}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems="center" paddingX={2}>
@@ -100,7 +111,7 @@ export const ConversationHistoryOverlay = ({
       <Box paddingX={2} width={'100%'}>
         <TextField
           fullWidth
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) => handleSearchChange(e.target.value)}
           slotProps={{
             input: {
               startAdornment: (
@@ -166,6 +177,16 @@ export const ConversationHistoryOverlay = ({
             <Divider />
           </Fragment>
         ))}
+
+        <Stack justifyContent={'center'} alignItems={'center'} paddingY={2}>
+          {hasNextPage ? (
+            <Button size={'small'} variant={'light'} onClick={handleLoadMore} loading={isFetching}>
+              Load More
+            </Button>
+          ) : (
+            <Typography variant={'small'}>There are no more conversations.</Typography>
+          )}
+        </Stack>
       </List>
     </Overlay>
   );

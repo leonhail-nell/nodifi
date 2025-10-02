@@ -30,7 +30,15 @@ describe(GetInteractionsController::class, function () {
 
         getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJson([]);
+            ->assertJson([
+                'data' => [],
+                'meta' => [
+                    'current_page' => 1,
+                    'last_page' => 1,
+                    'per_page' => 15,
+                    'total' => 0,
+                ],
+            ]);
     });
 
     it('returns all interactions for the authenticated user ordered by created_at desc', function () {
@@ -64,12 +72,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJsonCount(3)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(3);
         expect($responseData[0]['id'])->toBe($thirdInteraction->id);
         expect($responseData[1]['id'])->toBe($secondInteraction->id);
         expect($responseData[2]['id'])->toBe($firstInteraction->id);
@@ -86,12 +97,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJsonCount(1)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(1);
         expect($responseData[0]['id'])->toBe($interaction->id);
         expect($responseData[0]['messages'])->toHaveCount(2);
     });
@@ -117,12 +131,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJsonCount(2)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(2);
         expect($responseData[0]['id'])->toBe($secondInteraction->id);
         expect($responseData[0]['messages'])->toHaveCount(2);
         expect($responseData[1]['id'])->toBe($firstInteraction->id);
@@ -143,12 +160,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJsonCount(1)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(1);
         expect($responseData[0]['id'])->toBe($interaction->id);
         expect($responseData[0]['messages'])->toBeArray()->toHaveCount(0);
     });
@@ -167,12 +187,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJsonCount(1)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(1);
         expect($responseData[0]['id'])->toBe($userInteraction->id);
     });
 
@@ -203,12 +226,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'loan']))
             ->assertOk()
-            ->assertJsonCount(2)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(2);
         $returnedIds = collect($responseData)->pluck('id')->toArray();
         expect($returnedIds)->toContain($loanInteraction->id);
         expect($returnedIds)->toContain($businessInteraction->id);
@@ -233,7 +259,9 @@ describe(GetInteractionsController::class, function () {
 
         getJson(route('api.v2.insights.interactions.index', ['filter' => 'mortgage']))
             ->assertOk()
-            ->assertJson([]);
+            ->assertJson([
+                'data' => [],
+            ]);
     });
 
     it('performs case-insensitive filtering on interaction titles', function () {
@@ -248,12 +276,15 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'business']))
             ->assertOk()
-            ->assertJsonCount(1)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
-        $responseData = $response->json();
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(1);
         expect($responseData[0]['id'])->toBe($interaction->id);
     });
 
@@ -269,13 +300,87 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'App']))
             ->assertOk()
-            ->assertJsonCount(1)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
+            ]);
+
+        $responseData = $response->json('data');
+        expect($responseData)->toHaveCount(1);
+        expect($responseData[0]['id'])->toBe($personalLoanInteraction->id);
+    });
+
+    it('paginates interactions correctly', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        // Create 25 interactions
+        InsightsInteraction::factory()->count(25)->create(['user_id' => $user->id]);
+
+        // First page
+        $response = getJson(route('api.v2.insights.interactions.index', ['page' => 1, 'per_page' => 10]))
+            ->assertOk()
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
         $responseData = $response->json();
-        expect($responseData[0]['id'])->toBe($personalLoanInteraction->id);
+        expect($responseData['data'])->toHaveCount(10);
+        expect($responseData['meta']['current_page'])->toBe(1);
+        expect($responseData['meta']['last_page'])->toBe(3);
+        expect($responseData['meta']['per_page'])->toBe(10);
+        expect($responseData['meta']['total'])->toBe(25);
+
+        // Second page
+        $response = getJson(route('api.v2.insights.interactions.index', ['page' => 2, 'per_page' => 10]))
+            ->assertOk();
+
+        $responseData = $response->json();
+        expect($responseData['data'])->toHaveCount(10);
+        expect($responseData['meta']['current_page'])->toBe(2);
+
+        // Last page
+        $response = getJson(route('api.v2.insights.interactions.index', ['page' => 3, 'per_page' => 10]))
+            ->assertOk();
+
+        $responseData = $response->json();
+        expect($responseData['data'])->toHaveCount(5);
+        expect($responseData['meta']['current_page'])->toBe(3);
+    });
+
+    it('paginates filtered interactions correctly', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        // Create 10 loan interactions and 5 car interactions
+        InsightsInteraction::factory()->count(10)->create([
+            'user_id' => $user->id,
+            'title' => 'Personal Loan Application',
+        ]);
+
+        InsightsInteraction::factory()->count(5)->create([
+            'user_id' => $user->id,
+            'title' => 'Car Finance Inquiry',
+        ]);
+
+        $response = getJson(route('api.v2.insights.interactions.index', ['filter' => 'loan', 'page' => 1, 'per_page' => 5]))
+            ->assertOk()
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
+            ]);
+
+        $responseData = $response->json();
+        expect($responseData['data'])->toHaveCount(5);
+        expect($responseData['meta']['total'])->toBe(10);
+        expect($responseData['meta']['last_page'])->toBe(2);
     });
 
     it('does not return system messages', function () {
@@ -290,13 +395,16 @@ describe(GetInteractionsController::class, function () {
 
         $response = getJson(route('api.v2.insights.interactions.index'))
             ->assertOk()
-            ->assertJsonCount(1)
             ->assertJsonStructure([
-                '*' => InteractionData::structure(),
+                'data' => [
+                    '*' => InteractionData::structure(),
+                ],
+                'meta' => ['current_page', 'last_page', 'per_page', 'total'],
             ]);
 
         $responseData = $response->json();
-        expect($responseData[0]['id'])->toBe($interaction->id);
-        expect($responseData[0]['messages'])->toHaveCount(2);
+        expect($responseData['data'])->toHaveCount(1);
+        expect($responseData['data'][0]['id'])->toBe($interaction->id);
+        expect($responseData['data'][0]['messages'])->toHaveCount(2);
     });
 });
