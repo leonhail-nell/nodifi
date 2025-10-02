@@ -62,7 +62,7 @@ export const EquifaxPersonReportDrawer = ({
   }, [productType]);
 
   const { data: applyReport } = useGetApplicationApplyReport(application, reportId, reportType !== null);
-  const { data: reportData } = useGetApplicationEquifaxReports(application);
+  const { data: reportData } = useGetApplicationEquifaxReports(application, true, { personId: personData.id });
   const { mutate: runApplyReport } = useCreateApplicationApplyReport();
   const { addNotification } = useNotifications();
 

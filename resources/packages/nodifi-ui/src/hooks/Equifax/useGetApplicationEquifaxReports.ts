@@ -2,10 +2,23 @@ import { clientApi } from '@nodifi/client-api';
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetApplicationEquifaxReports = (application?: string, enabled: boolean = true) => {
+export const useGetApplicationEquifaxReports = (
+  application?: string,
+  enabled: boolean = true,
+  filter?: {
+    personId?: string;
+    businessId?: string;
+    purchaseId?: string;
+  }
+) => {
   return useQuery<App.Equifax.Data.EquifaxReportRowData[]>({
-    queryKey: ['equifax', application, 'reports'],
-    queryFn: () => clientApi.get(`equifax/${application}/reports`),
+    queryKey: ['equifax', application, 'reports', filter?.personId, filter?.businessId, filter?.purchaseId],
+    queryFn: () =>
+      clientApi.get(`equifax/${application}/reports`, {
+        personId: filter?.personId,
+        businessId: filter?.businessId,
+        purchaseId: filter?.purchaseId,
+      }),
     refetchInterval: (data?: App.Equifax.Data.EquifaxReportRowData[]) => {
       if (
         data?.some(

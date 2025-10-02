@@ -43,7 +43,7 @@ export const EquifaxPPSRDrawer = ({
   const [reportId, setReportId] = useState<string>();
 
   const { data: ppsrReport } = useGetApplicationPpsrReport(application, reportId);
-  const { data: reportData } = useGetApplicationEquifaxReports(application);
+  const { data: reportData } = useGetApplicationEquifaxReports(application, true, { purchaseId: purchase });
   const { addNotification } = useNotifications();
 
   const methods = useForm<EquifaxPPSRSearchSchemaType>({

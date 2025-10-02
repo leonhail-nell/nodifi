@@ -40,7 +40,7 @@ export const EquifaxBusinessReportDrawer = ({
   const { addNotification } = useNotifications();
   const { mutate: runBusinessReport } = useCreateApplicationBusinessReport();
   const { data: businessReport } = useGetApplicationBusinessReport(application, reportId);
-  const { data: reportData } = useGetApplicationEquifaxReports(application);
+  const { data: reportData } = useGetApplicationEquifaxReports(application, true, { businessId: businessData.id });
   const { data: organisationData, isFetching: isSearching } = useGetOrganisations(
     searchFormData?.searchMethod,
     searchFormData?.searchValue
