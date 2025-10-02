@@ -10,7 +10,10 @@ export interface DatadogRumConfig {
   site: 'datadoghq.com';
   sessionSampleRate?: number;
   sessionReplaySampleRate?: number;
-  allowedTracingUrls?: RegExp[];
+  allowedTracingUrls?: {
+    match: string;
+    propagatorTypes: ('tracecontext' | 'datadog')[];
+  }[];
   trackUserInteractions: boolean;
   trackResources: boolean;
   trackLongTasks: boolean;

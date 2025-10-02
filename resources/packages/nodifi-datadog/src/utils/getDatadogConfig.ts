@@ -31,10 +31,12 @@ export const getDatadogConfig = (): DatadogRumConfig => {
     trackResources: true,
     trackLongTasks: true,
     defaultPrivacyLevel: 'mask-user-input',
-    allowedTracingUrls: [
-      new RegExp(`^${window.appConfig.apiUrl || ''}`),
-      new RegExp(`^${window.appConfig.authUrl || ''}`),
-    ].filter(Boolean),
+    allowedTracingUrls: [window.appConfig.apiUrl, window.appConfig.authUrl]
+      .filter((url) => url && url.length > 0)
+      .map((url) => ({
+        match: url,
+        propagatorTypes: ['tracecontext', 'datadog'],
+      })),
     proxy: window.appConfig.datadogProxyUrl ?? '',
   };
 
