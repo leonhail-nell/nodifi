@@ -71,10 +71,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
   const navigationSlideAnimation = useMemo(() => (open || isOpen ? LARGE_WIDTH : 0), [open, isOpen]);
   const navigationPadding = useMemo(() => (isLargeOrLarger ? LARGE_PADDING : SMALL_PADDING), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
-  const largeLogo = useMemo(
-    () => getThemeLogo({ logos, size: 'large', preference: theme.palette.sidebar.logoPreference }),
-    [logos, theme.palette.sidebar.logoPreference]
-  );
+  const largeLogo = useMemo(() => getThemeLogo({ logos, size: 'large', preference: 'dark' }), [logos]);
 
   return (
     <Motion
