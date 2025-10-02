@@ -172,6 +172,9 @@ describe('Platform authentication', function () {
         'Introducer Portal' => [
             'http://portal.introducer.test/login',
         ],
+        'Nodifi' => [
+            'http://nodifi-inertia.testing.localhost/login',
+        ],
         'Nodifi Portal' => [
             'http://nodifi-portal.test/login',
         ],

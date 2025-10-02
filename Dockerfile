@@ -23,7 +23,7 @@ RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_
 
 COPY . /var/www/html
 
-RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:generate-typescript
+RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:generate-typescript && php artisan trail:generate
 
 # This stage installs and builds all the Javascript code after
 # copying the previously generated type files.

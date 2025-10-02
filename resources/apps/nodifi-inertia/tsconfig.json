@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "strictNullChecks": true,
+    "noImplicitReturns": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["unplugin-vue-define-options/macros-global", "vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@test/*": ["./src/test/*"]
+    },
+    "baseUrl": ".",
+    "rootDir": "./",
+    "outDir": "../public/js"
+  },
+  "typeRoots": ["./node_modules/@types", "./src/Types"],
+  "include": ["./src/**/*.ts", "./src/**/*.d.ts", "./src/**/*.vue", "./src/test/**/*.ts"],
+  "exclude": ["node_modules", "./public"],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
+}

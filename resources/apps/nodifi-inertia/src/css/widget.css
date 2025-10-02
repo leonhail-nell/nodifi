@@ -1,0 +1,49 @@
+@config "../../tailwind.widget.config.cjs";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Allow SVG icons to inherit text colour. */
+    .nd-coloured-icon svg,
+    .nd-coloured-icon svg path {
+        fill: currentColor;
+    }
+
+    /* Widget-specific reset CSS. */
+    .nd-widget * {
+        @apply !nd-font-sans;
+    }
+}
+
+:root {
+    font-size: 10px;
+}
+
+html #nodifi-widget #nod-calendar input[type='text'] {
+    font-family:
+        'Poppins',
+        -apple-system,
+        BlinkMacSystemFont,
+        Segoe UI,
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif,
+        'Apple Color Emoji',
+        'Segoe UI Emoji',
+        Segoe UI Symbol;
+    font-size: 1rem;
+    color: #495057;
+    background: #ffffff;
+    padding: 0.75rem;
+    line-height: normal;
+    border: 1px solid #ced4da;
+    border-radius: 6px 0px 0px 6px;
+    height: auto;
+}
+
+html #nodifi-widget #nod-calendar input[type='text']:hover {
+    border-color: var(--primary-color-500);
+}

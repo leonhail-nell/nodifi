@@ -85,6 +85,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web([
             \App\Http\Middleware\HandleEmbedding::class,
+            \App\Http\Middleware\HandleInertiaRequests::class,
         ]);
 
         $middleware->replace(
@@ -126,6 +127,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Session\Middleware\AuthenticateSession::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \Illuminate\Auth\Middleware\Authorize::class,
+            \App\Http\Middleware\HandleInertiaRequests::class,
         ]);
     })
     ->withCommands([

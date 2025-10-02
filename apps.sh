@@ -149,6 +149,9 @@ while true; do
         4)
             start_app "NodifiIntroducerPortal" "bun run app:introducer-portal" "Introducer Portal" "${GEAR}" "https://portal.introducer.test"
             ;;
+        5)
+            start_app "NodifiInertia" "bun run app:inertia" "Nodifi Inertia" "${COMPUTER}" "https://nodifi.nodifi-inertia.test"
+            ;;
         6)
             echo -e "${FIRE}${ROCKET} Rebuilding Backend in GO! ${ROCKET}${FIRE}"
             echo -e "${YELLOW}This will take a few minutes...${NC}"
