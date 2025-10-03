@@ -21,10 +21,15 @@ export default defineConfig(({ mode }) => {
     ],
     build: {
       target: 'esnext',
-      sourcemap: env.NODE_ENV === 'development',
+      sourcemap: env.NODE_ENV === 'development' ? true : 'hidden',
       outDir: '../../../public/asset-finance-exchange',
       rollupOptions: {
         input: resolve(__dirname, 'src/main.tsx'),
+        output: {
+          entryFileNames: `[name].[hash].js`,
+          chunkFileNames: `[name].[hash].js`,
+          assetFileNames: `[name].[hash].[ext]`,
+        }
       },
     },
     resolve: {
