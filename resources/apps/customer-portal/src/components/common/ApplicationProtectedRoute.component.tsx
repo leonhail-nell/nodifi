@@ -34,9 +34,10 @@ export const ApplicationProtectedRoute = () => {
 
   const requiresRedirect = useMemo(
     () =>
-      pathname !== paths.applications.application.individual.href(application || '') &&
-      pathname !==
-        paths.applications.application.business.entities.structure.href(application || '', structure || '') &&
+      !pathname.includes(paths.applications.application.individual.href(application || '')) &&
+      !pathname.includes(
+        paths.applications.application.business.entities.structure.href(application || '', structure || '')
+      ) &&
       !isBankStatementRequest,
     [pathname, application, structure, isBankStatementRequest]
   );
