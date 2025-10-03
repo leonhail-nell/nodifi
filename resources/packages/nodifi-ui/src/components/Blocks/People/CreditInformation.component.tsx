@@ -1,8 +1,10 @@
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
 import Grid2 from '@mui/material/Grid2';
-import { EnumsApplicationsBankruptcyClaimed } from '@nodifi/types';
+import { NodifiInsights } from '@nodifi/insights';
+import { EnumsApplicationsBankruptcyClaimed, InsightsEnumsInsightType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import {
   BankruptcyPart9Options,
   BankruptcyStatusOptions,
@@ -10,6 +12,7 @@ import {
   DateFormat,
   MinMaxCreditScoreValues,
 } from '../../../constants';
+import { useFeatureAccess } from '../../../hooks';
 import { CreditInformationSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../../Forms/DatePickerField.component';
@@ -22,6 +25,8 @@ export type CreditInformation = {
 };
 
 export const CreditInformation = () => {
+  const { application } = useParams();
+  const { isAccessible } = useFeatureAccess();
   const {
     formState: { errors },
     control,
@@ -52,6 +57,26 @@ export const CreditInformation = () => {
   return (
     <Stack spacing={2}>
       <Typography variant="h3">Credit Information</Typography>
+
+      {isAccessible('applicationInsights') && (
+        <NodifiInsights
+          application={application}
+          config={[
+            {
+              type: InsightsEnumsInsightType.CreditScore,
+              label: 'Credit score data has automatically been applied from the latest Equifax Apply Report',
+              items: [
+                {
+                  fieldId: 'type',
+                },
+                {
+                  fieldId: 'score',
+                },
+              ],
+            },
+          ]}
+        />
+      )}
 
       <Box>
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>

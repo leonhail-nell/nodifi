@@ -5,13 +5,13 @@ export type FieldValue = string;
 
 export interface InsightDataItem {
   value: FieldValue;
-  label: string;
+  label?: string;
   onAccept: (value: FieldValue) => void;
 }
 
 export interface NodifiInsightsItem {
   id: string;
-  label: string;
+  label?: string;
   type: string;
   isHidden: boolean;
   onAccept?: () => void;
@@ -19,16 +19,16 @@ export interface NodifiInsightsItem {
 }
 
 export interface NodifiInsightsConfigItem {
-  label: string;
+  label?: string;
   fieldId: string;
   onAccept?: (value: FieldValue) => void;
 }
 
 export interface NodifiInsightsFieldMapping {
   type: TypeOfInsightsEnumsInsightType;
-  label: string;
-  items: NodifiInsightsConfigItem[];
-  onAccept: () => void;
+  label?: string;
+  items?: NodifiInsightsConfigItem[];
+  onAccept?: () => void;
 }
 
 export interface UseReportDataIntegrationProps {
@@ -39,6 +39,7 @@ export interface UseReportDataIntegrationProps {
 export interface UseReportDataIntegrationReturn {
   insightsItems: NodifiInsightsItem[];
   hasInsightsItems: boolean;
+  showNotification?: boolean;
   handleAcceptData: (data: NodifiInsightsItem) => void;
   handleRejectData: (data: NodifiInsightsItem) => void;
 }
@@ -57,4 +58,9 @@ export interface NodifiInsightsCardProps {
   onReject: () => void;
   renderDataPreview?: (data: InsightDataItem) => ReactNode;
   variant?: 'default' | 'compact';
+}
+
+export interface NodifiInsightsNotificationProps {
+  title?: string;
+  onClose: () => void;
 }

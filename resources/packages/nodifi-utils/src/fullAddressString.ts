@@ -1,4 +1,4 @@
-export const fullAddressString = (addressParts: { value: string; label: string }[]) => {
+export const fullAddressString = (addressParts: { value: string; label?: string }[]) => {
   const addressLabels = ['Street Number', 'Street Name', 'Street Type', 'Suburb', 'State', 'Postcode'];
 
   const addressValues = addressLabels

@@ -1,24 +1,12 @@
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
-import { Card, CardActions, CardContent, IconButton, Stack, styled } from '@mui/material';
+import { CardActions, CardContent, IconButton, Stack } from '@mui/material';
 import { InsightsEnumsInsightType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { NodifiInsightsCardProps } from '../types';
 import { AddressInsightContent } from './AddressInsightContent.component';
 import { DefaultInsightsContent } from './DefaultInsightContent.component';
-
-const StyledCard = styled(Card)(({ theme }) => ({
-  border: '1px solid',
-  borderColor: 'white',
-  backgroundColor: theme.palette.grey[50],
-  borderRadius: 8,
-  minWidth: 'fit-content',
-  boxShadow: '0px 5px 16px -10px rgba(69, 63, 199, 0.5)',
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-}));
+import { NodifiInsightsStyledCard } from './NodifiInsightsStyledCard.component';
 
 export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsightsCardProps) => {
   const InsightContent = useMemo(() => {
@@ -31,7 +19,7 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
   }, [insight]);
 
   return (
-    <StyledCard elevation={2}>
+    <NodifiInsightsStyledCard elevation={2}>
       <CardContent sx={{ padding: 1.5, paddingTop: 0, paddingBottom: 0 }}>
         <InsightContent insight={insight} />
       </CardContent>
@@ -66,6 +54,6 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
           </IconButton>
         </Stack>
       </CardActions>
-    </StyledCard>
+    </NodifiInsightsStyledCard>
   );
 };

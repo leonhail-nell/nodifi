@@ -29,7 +29,7 @@ export const useNodifiInsightsReportData = ({
 
         const mergedData = insight.data
           .map((dataItem) => {
-            const matchedItem = configItem?.items.find((item) => item.fieldId === dataItem.field);
+            const matchedItem = configItem?.items?.find((item) => item.fieldId === dataItem.field);
 
             if (!matchedItem) return null;
 
@@ -46,6 +46,7 @@ export const useNodifiInsightsReportData = ({
           type: insight.type,
           label: configItem.label,
           isHidden: insight.isHidden,
+          isApplied: insight.isApplied,
           items: mergedData,
           onAccept: configItem.onAccept,
         };
@@ -58,6 +59,8 @@ export const useNodifiInsightsReportData = ({
     () => insightsItems && insightsItems.length > 0 && flatInsightsItems.length > 0,
     [insightsItems, flatInsightsItems]
   );
+
+  const showNotification = useMemo(() => insightsItems.at(0)?.isApplied, [insightsItems]);
 
   const handleAcceptData = useCallback(
     (data: NodifiInsightsItem) => {
@@ -80,6 +83,7 @@ export const useNodifiInsightsReportData = ({
   return {
     insightsItems,
     hasInsightsItems,
+    showNotification,
     handleAcceptData,
     handleRejectData,
   };
