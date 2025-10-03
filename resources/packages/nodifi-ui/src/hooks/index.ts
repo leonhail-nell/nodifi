@@ -315,9 +315,13 @@ export { useSequentialDocumentCollectionFileUpload } from './DocumentCollection/
 export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
 
 // Direct Integrations
+export { useGetDirectIntegration } from './DirectIntegrations/useGetDirectIntegration';
 export { useGetDirectIntegrationsValidation } from './DirectIntegrations/useGetDirectIntegrationsValidation';
+export { useGetLenderSpecificData } from './DirectIntegrations/useGetLenderSpecificData';
 export { useGetSupportedDirectIntegrations } from './DirectIntegrations/useGetSupportedDirectIntegrations';
+export { useLenderSpecificForm } from './DirectIntegrations/useLenderSpecificForm';
 export { useUpdateComplianceStatus } from './DirectIntegrations/useUpdateComplianceStatus';
+export { useUpdateLenderSpecificData } from './DirectIntegrations/useUpdateLenderSpecificData';
 
 // Equifax
 export { useCreateApplicationApplyReport } from './Equifax/useCreateApplicationApplyReport';

@@ -71,6 +71,7 @@ export { DirectIntegrationsComplianceSection } from './Applications/DirectIntegr
 export { DirectIntegrationsDrawer } from './Applications/DirectIntegrations/DirectIntegrationsDrawer.component';
 export { DirectIntegrationsSideNavigation } from './Applications/DirectIntegrations/DirectIntegrationsSideNavigation.component';
 export { DirectIntegrationsValidationMessage } from './Applications/DirectIntegrations/DirectIntegrationsValidationMessage.component';
+export { LenderSpecificDataPageContent } from './Applications/DirectIntegrations/LenderSpecificForms/LenderSpecificDataPageContent.component';
 export { DocumentCollectionRequestsDrawer } from './Applications/DocumentCollectionRequestsDrawer/DocumentCollectionRequestsDrawer.component';
 export { EditBidDocumentContent } from './Applications/EditBidDocumentContent.component';
 export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLenderDrawer.component';

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enablement\DirectIntegrations\LenderSpecifics;
 
-use App\Data\Data;
 use App\Enablement\DirectIntegrations\Contracts\LenderSpecifics;
+use App\Enablement\DirectIntegrations\Data\Responses\LenderSpecificFormData;
 use App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer\PepperConsumerData;
 use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
 use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
@@ -28,7 +28,7 @@ class PepperConsumer implements LenderSpecifics
         return LenderSpecificForm::PepperConsumer;
     }
 
-    public function data(Application $application): Data
+    public function data(Application $application): LenderSpecificFormData
     {
         return PepperConsumerData::fromApplication($application);
     }

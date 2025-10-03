@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\DirectIntegrations\Data\Responses;
 
 use App\Data\Data;
+use App\Enablement\ApplicationValidation\Data\Responses\MessageData;
 use App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer\PepperConsumerData;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -12,8 +13,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class LenderSpecificData extends Data
 {
     public function __construct(
+        /** @var MessageData[] $data */
         public array $validation,
-        /** @var PepperConsumerData|Data|null $data */
+        /** @var PepperConsumerData|LenderSpecificFormData|null $data */
         public $data,
     ) {}
 }

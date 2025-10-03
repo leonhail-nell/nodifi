@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\DirectIntegrations\Contracts;
 
-use App\Data\Data;
+use App\Enablement\DirectIntegrations\Data\Responses\LenderSpecificFormData;
 use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
 use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
 use App\Models\Application\Application;
@@ -17,7 +17,7 @@ interface LenderSpecifics
 
     public function form(): LenderSpecificForm;
 
-    public function data(Application $application): Data;
+    public function data(Application $application): LenderSpecificFormData;
 
     public function rules(): array;
 

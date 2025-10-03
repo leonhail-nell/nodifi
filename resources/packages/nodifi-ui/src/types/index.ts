@@ -7,6 +7,7 @@ export * from './bankStatements';
 export * from './bas';
 export * from './calculators';
 export * from './common';
+export * from './directIntegrations';
 export * from './documentCollection';
 export * from './equifax';
 export * from './expenses';
