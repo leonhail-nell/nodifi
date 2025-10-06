@@ -27,7 +27,7 @@ RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:ge
 
 # This stage installs and builds all the Javascript code after
 # copying the previously generated type files.
-FROM node:22 AS node_build
+FROM oven/bun:1 AS bun_build
 
 ARG NPM_TOKEN
 ARG VITE_S3_URL
@@ -49,13 +49,12 @@ COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/ge
 
 WORKDIR /app
 
-RUN npm i -g bun@1.2.4 && \
-    echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
+RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
     bun install
 
 COPY . /app
 
-RUN bun pdf && \
+RUN bun run pdf && \
     bun run build
 
 # This stage installs everything to run nodifi-data in production
@@ -104,8 +103,8 @@ RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_
 COPY --chown=www-data:www-data . /var/www/html
 RUN composer dump-autoload --optimize
 
-COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
-COPY --chown=www-data:www-data --from=node_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
-COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-portal /var/www/html/public/nodifi-portal
-COPY --chown=www-data:www-data --from=node_build /app/public/introducer-portal /var/www/html/public/introducer-portal
-COPY --chown=www-data:www-data --from=node_build /app/public/customer-portal /var/www/html/public/customer-portal
+COPY --chown=www-data:www-data --from=bun_build /app/public/assets/css /var/www/html/public/assets/css
+COPY --chown=www-data:www-data --from=bun_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
+COPY --chown=www-data:www-data --from=bun_build /app/public/nodifi-portal /var/www/html/public/nodifi-portal
+COPY --chown=www-data:www-data --from=bun_build /app/public/introducer-portal /var/www/html/public/introducer-portal
+COPY --chown=www-data:www-data --from=bun_build /app/public/customer-portal /var/www/html/public/customer-portal
