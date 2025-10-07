@@ -134,7 +134,7 @@ describe(GetInsightsController::class, function () {
                     ->where('isApplied', false)
                     ->has('data.0', fn (AssertableJson $json) => $json
                         ->where('field', 'liability')
-                        ->where('value', Liability::creditCard()->label))
+                        ->where('value', Liability::creditCard()->value))
                     ->has('data.1', fn (AssertableJson $json) => $json
                         ->where('field', 'financialInstitution')
                         ->where('value', FinancialInstitution::ANZ()->value))

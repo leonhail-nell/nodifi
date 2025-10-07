@@ -43,7 +43,7 @@ final class InsightData extends Data
             isHidden: $insight->is_hidden,
             isApplied: $insight->is_applied,
             data: [
-                new InsightFieldData(field: 'liability', value: $insight->asAccount()->liability?->label),
+                new InsightFieldData(field: 'liability', value: (string) $insight->asAccount()->liability?->value),
                 new InsightFieldData(field: 'financialInstitution', value: (string) $insight->asAccount()->financialInstitution?->value),
                 new InsightFieldData(field: 'otherFinancialInstitution', value: $insight->asAccount()->otherFinancialInstitution),
                 new InsightFieldData(field: 'amount', value: $insight->asAccount()->amount?->toDollars()),
