@@ -1,6 +1,3 @@
-import { useArchiveInteraction } from '@/insights/hooks/useArchiveInteraction';
-import { useInteractions } from '@/insights/hooks/useInteractions';
-import { useUpdateInteraction } from '@/insights/hooks/useUpdateInteraction';
 import AddCommentOutlined from '@mui/icons-material/AddCommentOutlined';
 import DriveFileRenameOutline from '@mui/icons-material/DriveFileRenameOutline';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
@@ -25,6 +22,9 @@ import {
 } from '@mui/material';
 import { Modal, useDebounce, useModal } from '@nodifi/ui';
 import { Fragment, MouseEvent, useCallback, useState } from 'react';
+import { useArchiveInteraction } from '../../hooks/useArchiveInteraction';
+import { useInteractions } from '../../hooks/useInteractions';
+import { useUpdateInteraction } from '../../hooks/useUpdateInteraction';
 import { EditConversationTitleDialog } from './EditConversationTitleDialog.component';
 import { Overlay } from './Overlay.component';
 

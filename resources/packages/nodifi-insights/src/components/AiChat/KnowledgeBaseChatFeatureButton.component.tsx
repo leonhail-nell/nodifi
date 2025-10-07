@@ -1,10 +1,11 @@
 import Send from '@mui/icons-material/Send';
 import { Box, Button, Stack, Typography } from '@mui/material';
-import { AiBoxShadow, AiGradient } from '../constants/insights';
+import { AiBoxShadow, AiGradient } from '../../constants/insights';
 
 type KnowledgeBaseChatFeatureButtonProps = {
   onClick?: () => void;
 };
+
 export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFeatureButtonProps) => {
   return (
     <Stack

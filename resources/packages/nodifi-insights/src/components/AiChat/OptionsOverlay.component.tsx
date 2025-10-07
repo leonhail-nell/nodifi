@@ -1,5 +1,3 @@
-import { KnowledgeBaseChatLayout } from '@/insights/constants/insights';
-import { KnowledgeBaseChatLayoutStorageKey } from '@/insights/utils/storageKeys';
 import AspectRatio from '@mui/icons-material/AspectRatio';
 import MenuOpen from '@mui/icons-material/MenuOpen';
 import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
@@ -8,6 +6,8 @@ import { useAuth } from '@nodifi/auth';
 import { RadioButton, RadioButtonField } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
+import { KnowledgeBaseChatLayout } from '../../constants/insights';
+import { KnowledgeBaseChatLayoutStorageKey } from '../../utils/storageKeys';
 import { Overlay } from './Overlay.component';
 
 type OptionsOverlayProps = {

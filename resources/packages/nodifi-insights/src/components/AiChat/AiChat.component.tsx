@@ -10,7 +10,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Streamdown } from 'streamdown';
-import { markdownComponents } from '../config/reactMarkdown';
+import { markdownComponents } from '../../config/reactMarkdown';
 import {
   AiBoxShadow,
   AiGradient,
@@ -18,20 +18,20 @@ import {
   ChatStatus,
   TextMaxLength,
   UiMessageRole,
-} from '../constants/insights';
-import { useCreateInteractionMessageFeedback } from '../hooks/useCreateInteractionMessageFeedback';
-import { useDeleteInteractionMessageFeedback } from '../hooks/useDeleteInteractionMessageFeedback';
-import { useUpdateInteractionMessageFeedback } from '../hooks/useUpdateInteractionMessageFeedback';
-import { getCsrfToken } from '../utils/getCsrfToken';
-import { AiChatMenu } from './AiChat/AiChatMenu.component';
-import { ConversationHistoryOverlay } from './AiChat/ConversationHistoryOverlay.component';
-import { OptionsOverlay } from './AiChat/OptionsOverlay.component';
-import { Panel } from './AiChat/Panel.component';
-import { PromptOverlay } from './AiChat/PromptOverlay.component';
+} from '../../constants/insights';
+import { useCreateInteractionMessageFeedback } from '../../hooks/useCreateInteractionMessageFeedback';
+import { useDeleteInteractionMessageFeedback } from '../../hooks/useDeleteInteractionMessageFeedback';
+import { useUpdateInteractionMessageFeedback } from '../../hooks/useUpdateInteractionMessageFeedback';
+import { getCsrfToken } from '../../utils/getCsrfToken';
+import { AiChatMenu } from './AiChatMenu.component';
 import { ChatErrorMessage } from './ChatErrorMessage.component';
+import { ConversationHistoryOverlay } from './ConversationHistoryOverlay.component';
 import { LoadingDots } from './LoadingDots.component';
 import { MessageFeedbackActions } from './MessageFeedbackActions';
 import { MessageFeedbackForm } from './MessageFeedbackForm';
+import { OptionsOverlay } from './OptionsOverlay.component';
+import { Panel } from './Panel.component';
+import { PromptOverlay } from './PromptOverlay.component';
 
 type AiChatProps = {
   interactionId?: string;

@@ -1,11 +1,14 @@
-import { AiChat } from '@/insights/components/AiChat.component';
 import { Box, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
+import {
+  AiChat,
+  getValidKnowledgeBaseChatLayout,
+  KnowledgeBaseChatFeatureButton,
+  KnowledgeBaseChatLayout,
+  KnowledgeBaseChatLayoutStorageKey,
+  KnowledgeBaseChatLayoutType,
+} from '@nodifi/insights';
 import { useMemo, useState } from 'react';
-import { KnowledgeBaseChatFeatureButton } from '../components/KnowledgeBaseChatFeatureButton.component';
-import { KnowledgeBaseChatLayout, KnowledgeBaseChatLayoutType } from '../constants/insights';
-import { getValidKnowledgeBaseChatLayout } from '../utils/isKnowledgeBaseChatLayout';
-import { KnowledgeBaseChatLayoutStorageKey } from '../utils/storageKeys';
 
 const Insights = () => {
   const { user } = useAuth();

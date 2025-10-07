@@ -1,6 +1,6 @@
 import { Stack } from '@mui/material';
 import { Motion } from '@nodifi/ui';
-import { AiPrimaryColour } from '../constants/insights';
+import { AiPrimaryColour } from '../../constants/insights';
 
 export const LoadingDots = () => {
   return (

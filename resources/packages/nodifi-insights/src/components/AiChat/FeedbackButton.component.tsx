@@ -1,7 +1,7 @@
 import { alpha, IconButton, Theme } from '@mui/material';
 import { InsightsEnumsFeedbackRating, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
 import { forwardRef, ReactElement, useCallback } from 'react';
-import { FeedbackIconMap } from '../constants/insights';
+import { FeedbackIconMap } from '../../constants/insights';
 
 type FeedbackButtonProps = {
   rating: TypeOfInsightsEnumsFeedbackRating;

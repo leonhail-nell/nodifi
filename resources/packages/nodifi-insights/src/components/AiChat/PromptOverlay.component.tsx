@@ -1,9 +1,9 @@
-import { TextMaxLength } from '@/insights/constants/insights';
-import { useDefaultPrompts } from '@/insights/hooks/useDefaultPrompts';
 import { Button, Stack, TextField, Typography } from '@mui/material';
 import { FieldWrapper } from '@nodifi/ui';
 import { useCallback, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { TextMaxLength } from '../../constants/insights';
+import { useDefaultPrompts } from '../../hooks/useDefaultPrompts';
 import { Overlay } from './Overlay.component';
 
 type PromptOverlayProps = {

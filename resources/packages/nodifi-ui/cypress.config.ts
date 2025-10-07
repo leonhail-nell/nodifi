@@ -20,6 +20,9 @@ export default defineConfig({
           'window.appConfig': JSON.stringify({
             apiUrl: 'http://localhost',
           }),
+          'process.env': {
+            VSCODE_TEXTMATE_DEBUG: false,
+          },
         },
         plugins: [react()],
         optimizeDeps: {
