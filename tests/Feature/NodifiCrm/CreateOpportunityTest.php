@@ -987,7 +987,7 @@ it('creates an opportunity in NodifiCRM when comes through as a Loan Options wit
                 'ReferralType__c' => null,
                 'CloseDate' => '2024-07-26',
                 'RecordTypeId' => 'finance-opportunity-id',
-                'LeadSource' => 'Other',
+                'LeadSource' => 'Webform - NodifiCX',
             ],
         ])->andReturn([
             'success' => true,

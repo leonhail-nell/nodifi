@@ -69,5 +69,9 @@ describe(Form::class, function () {
             fn () => Form::creditCheck(),
             LeadSource::ReferralEmployee,
         ],
+        'Webform - NodifiCX' => [
+            fn () => Form::loanOptions(),
+            LeadSource::WebformNodifiCX,
+        ],
     ]);
 });

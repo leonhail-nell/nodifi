@@ -90,6 +90,7 @@ class Form extends Value
             self::myCrmCoPilot() => LeadSource::AssetFinanceExchange,
             self::brokerWebsite() => LeadSource::WebformContact,
             self::introducerPortalTickFlick() => LeadSource::ReferralPrivateIntroducer,
+            self::loanOptions() => LeadSource::WebformNodifiCX,
             default => LeadSource::Other,
         };
     }
