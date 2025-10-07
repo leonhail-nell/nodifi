@@ -14,7 +14,7 @@ import { paths } from './paths';
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     path: paths.home.path,
-    element: <Navigate to={paths.applications.path} />,
+    loader: () => redirect(paths.applications.href()),
   },
   {
     element: <AuthLayout />,

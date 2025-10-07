@@ -92,7 +92,7 @@ class ProvisionClientPortalUser
             broker: $brokerUser,
             client: $person,
             token: $token,
-            isReturningUser: ! $user->wasRecentlyCreated,
+            isReturningUser: ! $user->wasRecentlyCreated && filled($user->password),
         ));
     }
 }
