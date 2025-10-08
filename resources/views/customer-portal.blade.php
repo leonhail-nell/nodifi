@@ -19,6 +19,7 @@
         "apiUrl": "https://{{ request()->host() }}/api/v2",
         "appName": "Portal",
         "datadogEnv": "{{app()->environment()}}",
+        "datadogVersion": "{{ env('DD_VERSION') }}",
         "datadogApplicationId": "96843165-9a6d-4d51-b7e0-353485daaee5",
         "datadogClientToken": "pubfd316a9fa502d658afe2c5d9c1549962",
         "datadogProxyUrl": "/dd",

@@ -7,6 +7,7 @@ export interface DatadogRumConfig {
   clientToken: string;
   service?: string;
   env?: string;
+  version?: string;
   site: 'datadoghq.com';
   sessionSampleRate?: number;
   sessionReplaySampleRate?: number;

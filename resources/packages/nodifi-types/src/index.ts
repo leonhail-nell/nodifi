@@ -9,6 +9,7 @@ declare global {
       appName: string;
       datadogEnv?: "production" | "staging" | "dev";
       datadogService?: string;
+      datadogVersion?: string;
       datadogApplicationId?: string;
       datadogClientToken?: string;
       datadogProxyUrl?: string;
@@ -23,4 +24,3 @@ export * from "./buttons";
 export * from "./enums";
 export * from "./navigation";
 export * from "./theme";
-
