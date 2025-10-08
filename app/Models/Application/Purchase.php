@@ -4,7 +4,9 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\HasInsights;
 use App\Models\Application\Concerns\InteractsWithKinds;
+use App\Models\Application\Contracts\CanHaveInsights;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
@@ -28,11 +30,12 @@ use Illuminate\Support\Str;
  * @property bool $is_financed
  */
 #[ObservedBy(PurchaseObserver::class)]
-class Purchase extends Model implements FamResource
+class Purchase extends Model implements CanHaveInsights, FamResource
 {
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasInsights;
     use HasSnowflakes;
     use InteractsWithKinds;
 

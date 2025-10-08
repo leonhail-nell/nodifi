@@ -9,7 +9,11 @@ use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
+use App\Models\Application\Business;
+use App\Models\Application\EquifaxReport;
 use App\Models\Application\Group;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Tests\Concerns\HasPayloads;
@@ -69,6 +73,13 @@ class EquifaxReportFactory extends Factory
         return $this->state([
             'status' => Status::Complete,
         ]);
+    }
+
+    public function withParent(Person|Business|Purchase $parent): self
+    {
+        return $this->afterCreating(function (EquifaxReport $report) use ($parent) {
+            $parent->equifaxReports()->attach($report);
+        });
     }
 
     private function loadXml(string $path): string

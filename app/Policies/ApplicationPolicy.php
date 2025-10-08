@@ -25,8 +25,12 @@ class ApplicationPolicy
         return false;
     }
 
-    public function view(User $user, Application $application): bool
+    public function view(User $user, ?Application $application): bool
     {
+        if (is_null($application)) {
+            return false;
+        }
+
         $groupIds = [$application->group_id];
 
         if (filled($application->referredBy)) {
@@ -72,8 +76,12 @@ class ApplicationPolicy
         return false;
     }
 
-    public function update(User $user, Application $application): bool
+    public function update(User $user, ?Application $application): bool
     {
+        if (is_null($application)) {
+            return false;
+        }
+
         if ($user->hasRole([
             RoleName::GroupAppManager,
             RoleName::GroupAppSupport,
@@ -88,17 +96,17 @@ class ApplicationPolicy
         return $application->accessibleToUser($user);
     }
 
-    public function delete(User $user, Application $application): bool
+    public function delete(User $user, ?Application $application): bool
     {
         return false;
     }
 
-    public function restore(User $user, Application $application): bool
+    public function restore(User $user, ?Application $application): bool
     {
         return false;
     }
 
-    public function forceDelete(User $user, Application $application): bool
+    public function forceDelete(User $user, ?Application $application): bool
     {
         return false;
     }

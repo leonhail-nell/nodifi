@@ -13,6 +13,7 @@ use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
+use App\Models\Application\Application;
 use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
@@ -34,6 +35,13 @@ class InsightFactory extends Factory
             'type' => $this->faker->randomElement(InsightType::class),
             'is_hidden' => false,
         ];
+    }
+
+    public function onApplication(Application $application): self
+    {
+        return $this->state([
+            'application_id' => $application->id,
+        ]);
     }
 
     public function fromEquifax(): self

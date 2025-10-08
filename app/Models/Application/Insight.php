@@ -17,8 +17,12 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read  (\App\Models\Model&\App\Models\Application\Contracts\CanHaveInsights) $for
+ */
 class Insight extends Model
 {
     /** @use HasFactory<\Database\Factories\Application\InsightFactory> */
@@ -36,6 +40,7 @@ class Insight extends Model
 
     protected $casts = [
         'id' => 'string',
+        'for_id' => 'string',
         'data_source' => DataSource::class,
         'type' => InsightType::class,
         'is_hidden' => 'boolean',
@@ -49,6 +54,11 @@ class Insight extends Model
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
+    }
+
+    public function for(): MorphTo
+    {
+        return $this->morphTo();
     }
 
     public function asAccount(): AccountInsight

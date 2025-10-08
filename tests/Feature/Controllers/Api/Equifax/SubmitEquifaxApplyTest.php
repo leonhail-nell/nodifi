@@ -25,6 +25,7 @@ use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\InsightType;
 use App\Jobs\SubmitEquifaxApply;
 use App\Models\Application\EquifaxReport;
+use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\State;
@@ -481,9 +482,11 @@ describe('insights', function () {
 
         $this->application = App\Models\Application\Application::factory()
             ->owned($this->user)
-            ->commercialIndividual()
+            ->consumerJoint()
             ->withPrimaryIndividualApplicant()
             ->create();
+
+        $this->primaryApplicant = $this->application->getPrimaryPerson();
 
         $formRequest = new EquifaxApplyFormRequest([
             'familyName' => 'JOHNSTON',
@@ -525,6 +528,8 @@ describe('insights', function () {
                     'form_request' => $formRequest->all(),
                 ])
         );
+
+        $this->primaryApplicant->equifaxReports()->attach($this->report);
     });
 
     it('will create address insights after an equifax apply report has been completed', function () {
@@ -533,6 +538,8 @@ describe('insights', function () {
         SubmitEquifaxApply::dispatch($this->report);
 
         expect($this->application->refresh()->insights()->type(InsightType::Address)->get())
+            ->toHaveCount(3)
+            ->and($this->primaryApplicant->insights()->type(InsightType::Address)->get())
             ->toHaveCount(3)
             ->sequence(
                 $this->assertAddressInsight(new AddressInsight(
@@ -582,6 +589,8 @@ describe('insights', function () {
 
         expect($this->application->refresh()->insights()->type(InsightType::DriversLicence)->get())
             ->toHaveCount(1)
+            ->and($this->primaryApplicant->insights()->type(InsightType::DriversLicence)->get())
+            ->toHaveCount(1)
             ->sequence(
                 $this->assertDriversLicenceInsight(new DriversLicenceInsight(
                     number: 'DL8723636',
@@ -597,6 +606,8 @@ describe('insights', function () {
         SubmitEquifaxApply::dispatch($this->report);
 
         expect($this->application->refresh()->insights()->type(InsightType::Account)->get())
+            ->toHaveCount(7)
+            ->and($this->primaryApplicant->insights()->type(InsightType::Account)->get())
             ->toHaveCount(7)
             ->sequence(
                 $this->assertAccountInsight(new AccountInsight(
@@ -651,6 +662,8 @@ describe('insights', function () {
 
         expect($this->application->refresh()->insights()->type(InsightType::Employment)->get())
             ->toHaveCount(1)
+            ->and($this->primaryApplicant->insights()->type(InsightType::Employment)->get())
+            ->toHaveCount(1)
             ->sequence(
                 $this->assertEmploymentInsight(new EmploymentInsight(
                     name: 'TEST EMPLOYER NAME',
@@ -680,6 +693,49 @@ describe('insights', function () {
             ->expect($this->assertCreditScoreInsight(new CreditScoreInsight(
                 type: CreditScoreType::One,
                 score: 720,
-            )));
+            )))
+            ->and($this->primaryApplicant->insights()->type(InsightType::CreditScore)->get())
+            ->toHaveCount(1)
+            ->sequence(
+                $this->assertCreditScoreInsight(new CreditScoreInsight(
+                    type: CreditScoreType::One,
+                    score: 720,
+                ))
+            );
+    });
+
+    it('creates insights for specific entities', function () {
+        // Create some insights for the secondary applicant
+        $this->application->secondaryPerson()->insights()->saveMany([
+            Insight::factory()
+                ->onApplication($this->application)
+                ->fromEquifax()
+                ->asDriversLicence(new DriversLicenceInsight(
+                    number: 'FAKEDRIVERSLICENCE',
+                    state: State::queensland(),
+                ))->make(),
+        ]);
+
+        SubmitEquifaxApply::dispatch($this->report);
+
+        expect($this->application->refresh()->insights()->type(InsightType::DriversLicence)->get())
+            ->toHaveCount(2)
+            ->and($this->primaryApplicant->insights()->type(InsightType::DriversLicence)->get())
+            ->toHaveCount(1)
+            ->sequence(
+                $this->assertDriversLicenceInsight(new DriversLicenceInsight(
+                    number: 'DL8723636',
+                    firstReportedAt: Date::createFromDate(2018, 9, 8),
+                    lastReportedAt: Date::createFromDate(2024, 7, 18)
+                )),
+            )
+            ->and($this->application->secondaryPerson()->insights()->type(InsightType::DriversLicence)->get())
+            ->toHaveCount(1)
+            ->sequence(
+                $this->assertDriversLicenceInsight(new DriversLicenceInsight(
+                    number: 'FAKEDRIVERSLICENCE',
+                    state: State::queensland(),
+                ))
+            );
     });
 });

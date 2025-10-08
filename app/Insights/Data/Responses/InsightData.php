@@ -6,6 +6,7 @@ namespace App\Insights\Data\Responses;
 
 use App\Data\Data;
 use App\Insights\Enums\DataSource;
+use App\Insights\Enums\ForEntity;
 use App\Insights\Enums\InsightType;
 use App\Models\Application\Insight;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -15,6 +16,8 @@ final class InsightData extends Data
 {
     public function __construct(
         public string $id,
+        public ForEntity $for,
+        public string $forId,
         public DataSource $dataSource,
         public InsightType $type,
         public bool $isHidden,
@@ -38,6 +41,8 @@ final class InsightData extends Data
     {
         return new self(
             id: $insight->id,
+            for: ForEntity::fromModel($insight->for),
+            forId: (string) $insight->for_id,
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
@@ -59,6 +64,8 @@ final class InsightData extends Data
 
         return new self(
             id: $insight->id,
+            for: ForEntity::fromModel($insight->for),
+            forId: (string) $insight->for_id,
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
@@ -80,6 +87,8 @@ final class InsightData extends Data
     {
         return new self(
             id: $insight->id,
+            for: ForEntity::fromModel($insight->for),
+            forId: (string) $insight->for_id,
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
@@ -95,6 +104,8 @@ final class InsightData extends Data
     {
         return new self(
             id: $insight->id,
+            for: ForEntity::fromModel($insight->for),
+            forId: (string) $insight->for_id,
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,
@@ -112,6 +123,8 @@ final class InsightData extends Data
     {
         return new self(
             id: $insight->id,
+            for: ForEntity::fromModel($insight->for),
+            forId: (string) $insight->for_id,
             dataSource: $insight->data_source,
             type: $insight->type,
             isHidden: $insight->is_hidden,

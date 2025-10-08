@@ -9,6 +9,8 @@ use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\TrustType;
 use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\HasInsights;
+use App\Models\Application\Contracts\CanHaveInsights;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
@@ -71,7 +73,7 @@ use Illuminate\Support\Str;
 ]
 
 #[ObservedBy(BusinessObserver::class)]
-class Business extends Model implements FamResource
+class Business extends Model implements CanHaveInsights, FamResource
 {
     use AttachesToPartTree;
     use CalculatesAge;
@@ -79,6 +81,7 @@ class Business extends Model implements FamResource
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasInsights;
     use HasSnowflakes;
 
     // foreign key name

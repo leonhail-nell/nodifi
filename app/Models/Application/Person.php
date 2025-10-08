@@ -13,6 +13,8 @@ use App\Enums\TermSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\HasInsights;
+use App\Models\Application\Contracts\CanHaveInsights;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -88,12 +90,13 @@ use Illuminate\Support\Str;
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
 #[ObservedBy(PersonObserver::class)]
-class Person extends Model implements FamResource, Nameable
+class Person extends Model implements CanHaveInsights, FamResource, Nameable
 {
     use AttachesToPartTree;
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasInsights;
     use HasSnowflakes;
     use Notifiable;
 

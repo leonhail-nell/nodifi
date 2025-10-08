@@ -15,11 +15,11 @@ use App\Providers\InsightsServiceProvider;
 trait AssertsInsightProcessors
 {
     /**
-     * @param  class-string<\App\Insights\Contracts\InsightProcessor>  ...$insightProcessor
+     * @param  class-string<\App\Insights\Contracts\InsightProcessor>  $insightProcessor
      */
-    public function availableInsightProcessors(string ...$insightProcessor): void
+    public function availableInsightProcessors(string $insightProcessor): void
     {
-        $this->app->tag($insightProcessor, InsightsServiceProvider::INSIGHT_PROCESSORS_TAG);
+        $this->app->bind(InsightsServiceProvider::INSIGHT_PROCESSORS_TAG, $insightProcessor);
     }
 
     public function assertAddressInsight(AddressInsight $addressInsight): callable

@@ -15,8 +15,13 @@ uses(TenantedTestCase::class);
 beforeEach(function () {
     Queue::fake();
 
-    $this->application = Application::factory()->create();
+    $this->application = Application::factory()
+        ->consumerIndividual()
+        ->create();
+
     $this->equifaxReport = EquifaxReport::factory()->create();
+
+    $this->person = $this->application->getPrimaryPerson();
 
     $this->publishInsights = app(PublishInsights::class);
 });
@@ -24,10 +29,10 @@ beforeEach(function () {
 describe(class_basename(PublishInsights::class), function () {
     it('can publish multiple insights', function () {
         $this->publishInsights->__invoke(
-            toApplication: $this->application,
+            to: $this->person,
             from: DataSource::Equifax,
             for: collect([InsightType::Address, InsightType::Employment]),
-            with: $this->equifaxReport
+            withDataFrom: $this->equifaxReport
         );
 
         Queue::assertPushed(PublishInsight::class, 2);
@@ -35,12 +40,23 @@ describe(class_basename(PublishInsights::class), function () {
 
     it('will remove duplicate insights', function () {
         $this->publishInsights->__invoke(
-            toApplication: $this->application,
+            to: $this->person,
             from: DataSource::Equifax,
             for: collect([InsightType::Address, InsightType::Address]),
-            with: $this->equifaxReport
+            withDataFrom: $this->equifaxReport
         );
 
         Queue::assertPushed(PublishInsight::class, 1);
+    });
+
+    it('fails if the entity does not have an application', function () {
+        $this->person->application()->dissociate();
+
+        expect(fn () => $this->publishInsights->__invoke(
+            to: $this->person,
+            from: DataSource::Equifax,
+            for: collect([InsightType::Address, InsightType::Address]),
+            withDataFrom: $this->equifaxReport
+        ))->toThrow(InvalidArgumentException::class);
     });
 });

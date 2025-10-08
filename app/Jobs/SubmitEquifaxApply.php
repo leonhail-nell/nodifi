@@ -53,10 +53,10 @@ class SubmitEquifaxApply implements ShouldQueue
                 SubmitPreviousEnquiry::dispatch($this->report);
             }
 
-            // Not all reports have an application, but all insights must be attached to an application
-            if ($this->report->application) {
+            // Not all reports have an application or person, but all insights must be attached to an application and a person
+            if ($this->report->application && $this->report->person) {
                 $publishInsights->__invoke(
-                    toApplication: $this->report->application,
+                    to: $this->report->person,
                     from: DataSource::Equifax,
                     for: collect([
                         InsightType::Address,
@@ -65,7 +65,7 @@ class SubmitEquifaxApply implements ShouldQueue
                         InsightType::Employment,
                         InsightType::CreditScore,
                     ]),
-                    with: $this->report,
+                    withDataFrom: $this->report,
                 );
             }
         } catch (RequestException $e) {

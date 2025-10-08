@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Insights\Jobs;
 
-use App\Insights\Data\Insight;
+use App\Insights\Data;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Jobs\Concerns\TagsJobs;
-use App\Models\Application\Application;
-use App\Models\Model;
+use App\Models\Application as Models;
+use App\Models\Application\Contracts\CanHaveInsights;
+use App\Models\Application\Contracts\FamResource;
+use App\Models\Model as BaseModel;
 use App\Providers\InsightsServiceProvider;
 use Illuminate\Bus\Queueable;
 use Illuminate\Container\Attributes\Tag;
@@ -25,10 +27,10 @@ final class PublishInsight implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
-        private readonly Application $toApplication,
+        private readonly CanHaveInsights&FamResource $to,
         private readonly DataSource $from,
         private readonly InsightType $for,
-        private readonly Model $with,
+        private readonly BaseModel $withDataFrom,
     ) {}
 
     /** @param iterable<\App\Insights\Contracts\InsightProcessor> $processors */
@@ -40,31 +42,32 @@ final class PublishInsight implements ShouldQueue
                 continue;
             }
 
-            $this->createOrReplaceInsights($processor->process($this->with));
+            $this->createOrReplaceInsights($processor->process($this->withDataFrom));
         }
     }
 
     /**
      * @param  \Illuminate\Support\Collection<\App\Insights\Data\Insight>  $insights
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Insight>
      */
-    private function createOrReplaceInsights(Collection $insights): Collection
+    private function createOrReplaceInsights(Collection $insights): void
     {
-        return DB::transaction(function () use ($insights) {
+        DB::transaction(function () use ($insights) {
             // Remove old insights
-            $this
-                ->toApplication
-                ->insights()
-                ->dataSource($this->from)
-                ->type($this->for)
-                ->delete();
+            Models\Insight::destroy(
+                $this
+                    ->to
+                    ->insights
+                    ->filter(fn (Models\Insight $insight) => $insight->data_source === $this->from)
+                    ->filter(fn (Models\Insight $insight) => $insight->type === $this->for)
+            );
 
             // Create new insights
-            return $insights
-                ->map(fn (Insight $insight) => $this
-                    ->toApplication
+            $insights
+                ->map(fn (Data\Insight $insight) => $this
+                    ->to
                     ->insights()
                     ->create([
+                        'application_id' => $this->to->application?->id,
                         'data_source' => $this->from,
                         'type' => $this->for,
                         'is_applied' => $this->for->shouldBeAppliedAutomatically(),

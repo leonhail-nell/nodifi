@@ -10,6 +10,7 @@ use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
+use App\Insights\Enums\ForEntity;
 use App\Insights\Enums\InsightType;
 use App\Insights\Http\Controllers\GetInsightsController;
 use App\Models\Application\Application;
@@ -29,11 +30,13 @@ uses(TenantedTestCase::class);
 
 beforeEach(function () {
     $this->application = Application::factory()
+        ->consumerIndividual()
         ->owned($this->resolveActor('user'))
         ->create();
 
-    $this->application->insights()->saveMany([
+    $this->application->getPrimaryPerson()->insights()->saveMany([
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asAccount(new AccountInsight(
                 liability: Liability::creditCard(),
@@ -43,6 +46,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asAddress(new AddressInsight(
                 property: null,
@@ -60,6 +64,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asCreditScore(new CreditScoreInsight(
                 type: CreditScoreType::Comprehensive,
@@ -67,6 +72,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asCreditScore(new CreditScoreInsight(
                 type: CreditScoreType::NegativeData,
@@ -74,6 +80,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asCreditScore(new CreditScoreInsight(
                 type: CreditScoreType::One,
@@ -81,6 +88,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asCreditScore(new CreditScoreInsight(
                 type: CreditScoreType::OnePointOne,
@@ -88,6 +96,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asDriversLicence(new DriversLicenceInsight(
                 number: 'AB123',
@@ -99,6 +108,7 @@ beforeEach(function () {
             ))->make(),
 
         Insight::factory()
+            ->onApplication($this->application)
             ->fromEquifax()
             ->asEmployment(new EmploymentInsight(
                 name: 'LMG Asset Finance',
@@ -128,6 +138,8 @@ describe(GetInsightsController::class, function () {
                 ->count(8)
                 ->has('0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Account->value)
                     ->where('isHidden', false)
@@ -147,6 +159,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('1', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Address->value)
                     ->where('isHidden', false)
@@ -178,6 +192,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('2', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
@@ -191,6 +207,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('3', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
@@ -204,6 +222,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('4', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
@@ -217,6 +237,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('5', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::CreditScore->value)
                     ->where('isHidden', false)
@@ -230,6 +252,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('6', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::DriversLicence->value)
                     ->where('isHidden', false)
@@ -249,6 +273,8 @@ describe(GetInsightsController::class, function () {
                 )
                 ->has('7', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('for', ForEntity::Person)
+                    ->has('forId')
                     ->where('dataSource', DataSource::Equifax->value)
                     ->where('type', InsightType::Employment->value)
                     ->where('isHidden', false)

@@ -24,21 +24,25 @@ describe(class_basename(PublishInsight::class), function () {
         $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
 
         $application = Application::factory()
+            ->consumerIndividual()
             ->create();
 
         $equifaxReport = EquifaxReport::factory()
+            ->withParent($person = $application->getPrimaryPerson())
             ->create([
                 'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
             ]);
 
         PublishInsight::dispatch(
-            toApplication: $application,
+            to: $person,
             from: DataSource::Equifax,
             for: InsightType::Address,
-            with: $equifaxReport,
+            withDataFrom: $equifaxReport,
         );
 
         expect($application->insights)
+            ->toHaveCount(3)
+            ->and($person->insights)
             ->toHaveCount(3)
             ->sequence(
                 $this->assertAddressInsight(new AddressInsight(
@@ -87,10 +91,14 @@ describe(class_basename(PublishInsight::class), function () {
         $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
 
         $application = Application::factory()
+            ->consumerIndividual()
             ->create();
 
-        $application->insights()->saveMany([
+        $person = $application->getPrimaryPerson();
+
+        $person->insights()->saveMany([
             Insight::factory()
+                ->onApplication($application)
                 ->fromEquifax()
                 ->asAddress(new AddressInsight(
                     property: null,
@@ -108,6 +116,7 @@ describe(class_basename(PublishInsight::class), function () {
                 ))->make(),
 
             Insight::factory()
+                ->onApplication($application)
                 ->fromEquifax()
                 ->asAddress(new AddressInsight(
                     property: null,
@@ -126,18 +135,21 @@ describe(class_basename(PublishInsight::class), function () {
         ]);
 
         $equifaxReport = EquifaxReport::factory()
+            ->withParent($person = $application->getPrimaryPerson())
             ->create([
                 'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
             ]);
 
         PublishInsight::dispatch(
-            toApplication: $application,
+            to: $person,
             from: DataSource::Equifax,
             for: InsightType::Address,
-            with: $equifaxReport,
+            withDataFrom: $equifaxReport,
         );
 
         expect($application->insights)
+            ->toHaveCount(3)
+            ->and($person->insights)
             ->toHaveCount(3)
             ->sequence(
                 $this->assertAddressInsight(new AddressInsight(
@@ -186,20 +198,162 @@ describe(class_basename(PublishInsight::class), function () {
         $this->availableInsightProcessors(EquifaxCreditScoreInsightsProcessor::class);
 
         $application = Application::factory()
+            ->consumerIndividual()
             ->create();
 
         $equifaxReport = EquifaxReport::factory()
+            ->withParent($person = $application->getPrimaryPerson())
             ->create([
                 'response' => $this->xmlFixture('equifax/apply/equifax-apply-various-score-types-response'),
             ]);
 
         PublishInsight::dispatch(
-            toApplication: $application,
+            to: $person,
             from: DataSource::Equifax,
             for: InsightType::CreditScore,
-            with: $equifaxReport,
+            withDataFrom: $equifaxReport,
         );
 
         expect($application->insights->every(fn ($insight) => $insight->is_applied))->toBeTrue();
+    });
+
+    it('publishes insights for the specific entity', function () {
+        $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
+
+        $application = Application::factory()
+            ->consumerJoint()
+            ->create();
+
+        $primaryApplicant = $application->getPrimaryPerson();
+        $secondaryApplicant = $application->secondaryPerson();
+
+        $primaryApplicant->insights()->saveMany([
+            Insight::factory()
+                ->onApplication($application)
+                ->fromEquifax()
+                ->asAddress(new AddressInsight(
+                    property: null,
+                    unitNumber: '1',
+                    streetNumber: '20A',
+                    streetName: 'Marion',
+                    streetType: 'Road',
+                    suburb: 'Netley',
+                    state: State::southAustralia(),
+                    postcode: '5037',
+                    countryCode: 'AU',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2023, 1, 1),
+                    lastReportedAt: Date::createFromDate(2024, 8, 1),
+                ))->make(),
+
+            Insight::factory()
+                ->onApplication($application)
+                ->fromEquifax()
+                ->asAddress(new AddressInsight(
+                    property: null,
+                    unitNumber: null,
+                    streetNumber: '5/151',
+                    streetName: 'Pirie',
+                    streetType: 'Street',
+                    suburb: 'Adelaide',
+                    state: State::southAustralia(),
+                    postcode: '5000',
+                    countryCode: 'AU',
+                    type: CurrentPrevious::Current,
+                    firstReportedAt: Date::createFromDate(2024, 8, 2),
+                    lastReportedAt: Date::createFromDate(2024, 8, 2),
+                ))->make(),
+        ]);
+
+        $equifaxReport = EquifaxReport::factory()
+            ->withParent($secondaryApplicant)
+            ->create([
+                'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
+            ]);
+
+        PublishInsight::dispatch(
+            to: $secondaryApplicant,
+            from: DataSource::Equifax,
+            for: InsightType::Address,
+            withDataFrom: $equifaxReport,
+        );
+
+        expect($application->insights)
+            ->toHaveCount(5)
+            ->and($primaryApplicant->insights)
+            ->toHaveCount(2)
+            ->sequence(
+                $this->assertAddressInsight(new AddressInsight(
+                    property: null,
+                    unitNumber: '1',
+                    streetNumber: '20A',
+                    streetName: 'Marion',
+                    streetType: 'Road',
+                    suburb: 'Netley',
+                    state: State::southAustralia(),
+                    postcode: '5037',
+                    countryCode: 'AU',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2023, 1, 1),
+                    lastReportedAt: Date::createFromDate(2024, 8, 1),
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    property: null,
+                    unitNumber: null,
+                    streetNumber: '5/151',
+                    streetName: 'Pirie',
+                    streetType: 'Street',
+                    suburb: 'Adelaide',
+                    state: State::southAustralia(),
+                    postcode: '5000',
+                    countryCode: 'AU',
+                    type: CurrentPrevious::Current,
+                    firstReportedAt: Date::createFromDate(2024, 8, 2),
+                    lastReportedAt: Date::createFromDate(2024, 8, 2),
+                ))
+            )
+            ->and($secondaryApplicant->insights)
+            ->toHaveCount(3)
+            ->sequence(
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: '41',
+                    streetNumber: '121',
+                    streetName: 'HUNSTMANA',
+                    streetType: 'CRES',
+                    suburb: 'PYRMONT',
+                    state: State::newSouthWales(),
+                    postcode: '2009',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Current,
+                    firstReportedAt: Date::createFromDate(2014, 12, 2),
+                    lastReportedAt: Date::createFromDate(2014, 12, 2),
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: 'L',
+                    streetNumber: '90',
+                    streetName: 'ARTHUR',
+                    streetType: 'ST',
+                    suburb: 'NORTH SYDNEY',
+                    state: State::newSouthWales(),
+                    postcode: '2055',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2001, 6, 15),
+                    lastReportedAt: Date::createFromDate(2014, 9, 25),
+                )),
+                $this->assertAddressInsight(new AddressInsight(
+                    unitNumber: '1',
+                    streetNumber: '8',
+                    streetName: 'BIRCHGROVE',
+                    streetType: 'AVE',
+                    suburb: 'CANLEY HEIGHTS',
+                    state: State::newSouthWales(),
+                    postcode: '2166',
+                    countryCode: 'AUS',
+                    type: CurrentPrevious::Previous,
+                    firstReportedAt: Date::createFromDate(2014, 6, 11),
+                    lastReportedAt: Date::createFromDate(2014, 8, 29),
+                )),
+            );
     });
 });
