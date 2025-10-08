@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
+import { getKindById } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -20,7 +21,6 @@ import { PolicyFormDefaults } from '../../../../../constants';
 import { useAddPolicy } from '../../../../../hooks';
 import { useNotifications } from '../../../../../providers';
 import { PolicyEditFormSchemaType, policyEditFormSchema } from '../../../../../schemas';
-import { getKindById } from '../../../../../utils';
 
 export const AddPolicy = () => {
   const { application } = useParams();

@@ -1,7 +1,7 @@
+import { formatNumber } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { memo } from 'react';
 import { DateFormat } from '../../../constants';
-import { formatNumber } from '../../../utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 

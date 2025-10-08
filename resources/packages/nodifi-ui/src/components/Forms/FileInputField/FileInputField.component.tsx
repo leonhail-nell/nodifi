@@ -1,8 +1,8 @@
 import type { IconButtonProps, TextFieldProps } from '@mui/material';
 import { InputAdornment, TextField, Typography } from '@mui/material';
+import { getFileDetails, isFile } from '@nodifi/utils';
 import prettyBytes from 'pretty-bytes';
 import { ChangeEvent, DragEvent, forwardRef, useCallback, useMemo } from 'react';
-import { getFileDetails, isFile } from '../../../utils';
 import { FileInput } from './FileInput.component';
 
 interface FileInputFieldProps

@@ -6,6 +6,7 @@ import {
   EnumsApplicationsProductType,
   TypeOfEnumsLenderSlug,
 } from '@nodifi/types';
+import { getServerError, isLender } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
@@ -38,7 +39,7 @@ import {
 import { useNotifications } from '../../../../providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '../../../../schemas';
 import { SelectedApplicationQuote } from '../../../../types';
-import { getServerError, isLender, transformQuoteForMutation } from '../../../../utils';
+import { transformQuoteForMutation } from '../../../../utils';
 
 export const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();

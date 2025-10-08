@@ -7,6 +7,7 @@ import {
   EnumsFinancialMethod,
   TypeOfEnumsLenderSlug,
 } from '@nodifi/types';
+import { isLender } from '@nodifi/utils';
 import currency from 'currency.js';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -43,7 +44,7 @@ import {
 import { StructuredPaymentPeriodsRequest } from '../../../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import { useNotifications } from '../../../../providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '../../../../schemas';
-import { calculatorProductType, isLender } from '../../../../utils';
+import { calculatorProductType } from '../../../../utils';
 
 export const EditLoanCalculator = () => {
   const { application: applicationId, quote: id } = useParams();

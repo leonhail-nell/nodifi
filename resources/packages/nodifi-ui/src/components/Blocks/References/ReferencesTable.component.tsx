@@ -1,7 +1,7 @@
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { NodifiEnumValuesRelationship } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { memo, useMemo } from 'react';
-import { formatPhoneWithPattern } from '../../../utils';
 import { ActionsMenu } from '../../common/ActionsMenu.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 

@@ -1,7 +1,8 @@
 import { TextField, TextFieldProps } from '@mui/material';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
 import { NumberFormatBase, NumberFormatBaseProps } from 'react-number-format';
-import { formatPhoneWithPattern, removeNonNumeric } from '../../utils';
+import { removeNonNumeric } from '../../utils';
 
 interface MaskedPhoneFieldProps<
   TFieldValues extends FieldValues = FieldValues,

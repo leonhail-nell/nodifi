@@ -5,6 +5,7 @@ import {
   EnumsFinancialMethod,
   NodifiEnumValuesIncomeVerificationMethod,
 } from '@nodifi/types';
+import { getServerError } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -27,7 +28,7 @@ import {
 } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '../../../../schemas';
-import { getServerError, transformQuoteForMutation } from '../../../../utils';
+import { transformQuoteForMutation } from '../../../../utils';
 
 export const QuoteResultsPage = () => {
   const { id } = useParams();

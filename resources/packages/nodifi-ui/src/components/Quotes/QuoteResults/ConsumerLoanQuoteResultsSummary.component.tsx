@@ -1,10 +1,10 @@
 import { InputAdornment, TextField } from '@mui/material';
 import { EnumsFinancialMethod } from '@nodifi/types';
+import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, FieldErrorsImpl, useFormState } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
 import { ConsumerLoanSchemaType, QuoteCustomisationFormSchemaType, QuoteFormSchemaType } from '../../../schemas';
-import { formatCurrency } from '../../../utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';

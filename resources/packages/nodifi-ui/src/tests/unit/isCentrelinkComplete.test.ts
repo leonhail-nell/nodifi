@@ -1,5 +1,5 @@
+import { isCentrelinkComplete } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { isCentrelinkComplete } from '../../utils';
 
 describe('isCentrelinkComplete', () => {
   it.each([

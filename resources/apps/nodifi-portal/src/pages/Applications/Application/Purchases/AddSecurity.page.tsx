@@ -19,14 +19,13 @@ import {
   SecuritiesTypeSelector,
   SecurityFormDefaults,
   TypeSelectorValue,
-  getKindById,
   securitiesEditFormSchema,
   useAddSecurity,
   useCheckPpsrAccess,
   useEquifaxIntegration,
   useNotifications,
 } from '@nodifi/ui';
-import { handleChangeSearchTerm } from '@nodifi/utils';
+import { getKindById, handleChangeSearchTerm } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

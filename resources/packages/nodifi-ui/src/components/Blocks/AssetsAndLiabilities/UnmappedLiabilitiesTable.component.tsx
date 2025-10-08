@@ -1,7 +1,7 @@
 import CallMergeIcon from '@mui/icons-material/CallMerge';
 import { Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { formatCurrency } from '../../../utils';
+import { formatCurrency } from '@nodifi/utils';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 type UnmappedLiabilitiesTableProps = {

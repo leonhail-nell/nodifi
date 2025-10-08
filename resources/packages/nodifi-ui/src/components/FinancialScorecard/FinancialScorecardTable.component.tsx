@@ -16,6 +16,7 @@ import {
   CalculatorsFinancialScorecardsEnumsDataType,
   TypeOfCalculatorsFinancialScorecardsEnumsDataType,
 } from '@nodifi/types';
+import { formatCurrency } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext, useFormState } from 'react-hook-form';
 import { DEFAULT_COLUMN_WIDTH, Modal } from '../../constants';
@@ -26,7 +27,6 @@ import {
   FinancialScorecardFormSchemaType,
   IncomeExpenseAdjustmentSchemaType,
 } from '../../schemas';
-import { formatCurrency } from '../../utils';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../Forms/MaskedNumberField.component';

@@ -4,6 +4,7 @@ import {
   TypeOfNodifiEnumApplicantType,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@nodifi/types';
+import { ensurePersonOrBusinessKindId } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -17,7 +18,6 @@ import {
 } from '../../../constants';
 import { useApplicationType } from '../../../hooks';
 import { useApplicationNavigationContext } from '../../../providers';
-import { ensurePersonOrBusinessKindId } from '../../../utils';
 import { BugReportButton } from '../BugReportButton.component';
 import { Node } from '../Node.component';
 import { NavigationItem } from './NavigationItem.component';

@@ -1,6 +1,6 @@
 import { Stack, Typography } from '@mui/material';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { memo } from 'react';
-import { formatPhoneWithPattern } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 

@@ -3,6 +3,7 @@ import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
 import { Button } from '@mui/material';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
+import { getServerError } from '@nodifi/utils';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -34,7 +35,6 @@ import {
 } from '../../../../../hooks';
 import { useNotifications } from '../../../../../providers';
 import { EditScenarioSchemaType, editScenarioSchema } from '../../../../../schemas';
-import { getServerError } from '../../../../../utils';
 
 export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();

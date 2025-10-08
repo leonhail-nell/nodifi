@@ -1,5 +1,5 @@
 import { Stack, TableCell, TableRow, Typography } from '@mui/material';
-import { formatCurrency } from '../../utils';
+import { formatCurrency } from '@nodifi/utils';
 
 interface CalculatedSubtotalRowProps {
   label: string;

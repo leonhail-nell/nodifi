@@ -1,5 +1,6 @@
 import { Alert, CircularProgress, List, ListItem, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { EnablementEnumsSmsDocuments } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { startCase } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { HTTP_STATUS, Modal } from '../../constants';
@@ -10,7 +11,6 @@ import {
   useValidatePrivacyAndCreditGuide,
 } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
-import { formatPhoneWithPattern } from '../../utils';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 

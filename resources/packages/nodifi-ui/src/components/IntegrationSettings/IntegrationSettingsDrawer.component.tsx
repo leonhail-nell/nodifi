@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import CloudOffIcon from '@mui/icons-material/CloudOff';
 import { Stack, Typography } from '@mui/material';
+import { getServerError } from '@nodifi/utils';
 import { isEmpty } from 'lodash';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -8,7 +9,6 @@ import { BaseDrawerSizes, Modal } from '../../constants';
 import { useDeleteIntegration, useGetIntegration, useModal, useSaveIntegration } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import { IntegrationSettingSchemaType, integrationSettingSchema } from '../../schemas';
-import { getServerError } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { DeleteDialog } from '../common/DeleteDialog.component';
 import { PageLoader } from '../common/Page/PageLoader';

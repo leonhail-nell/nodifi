@@ -1,11 +1,11 @@
 import { Alert, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { EnablementEnumsSmsDocuments } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { startCase } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { Modal } from '../../constants';
 import { useGenerateBrokerAcknowledgement, useGetBrokerAcknowledgementRecipients, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
-import { formatPhoneWithPattern } from '../../utils';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 

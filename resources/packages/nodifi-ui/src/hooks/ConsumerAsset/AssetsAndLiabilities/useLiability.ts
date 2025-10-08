@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { ensurePersonOrBusinessKindId } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '../../../schemas';
-import { ensurePersonOrBusinessKindId } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData

@@ -1,11 +1,11 @@
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import { Autocomplete, Box, Button, Divider, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import { formatAbnAcn } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { useCreditPaperGroupUsers } from '../../../hooks';
 import { CreditPaperContentSchemaType } from '../../../schemas';
-import { formatAbnAcn } from '../../../utils';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';

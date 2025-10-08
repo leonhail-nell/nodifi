@@ -1,5 +1,4 @@
-import { createId } from '@nodifi/utils';
-import { formatAbnAcn } from './formatAbnAcn';
+import { createId, formatAbnAcn } from '@nodifi/utils';
 
 export type ParsedAbrResult = {
   id: string;

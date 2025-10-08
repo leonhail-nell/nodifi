@@ -1,6 +1,6 @@
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
+import { getTradeValues } from '@nodifi/utils';
 import { columns } from '../../constants/glassesGuide';
-import { getTradeValues } from '../../utils';
 
 export const GlassGuideCardTable = ({
   autoDetails,

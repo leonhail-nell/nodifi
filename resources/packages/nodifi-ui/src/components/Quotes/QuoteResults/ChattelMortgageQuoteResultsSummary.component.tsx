@@ -1,5 +1,6 @@
 import { InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { EnumsFinancialMethod, NodifiEnumValuesIncomeVerificationMethod } from '@nodifi/types';
+import { formatCurrency } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
 import { Control, Controller, FieldErrorsImpl, UseFormSetValue, useFormState, useWatch } from 'react-hook-form';
@@ -11,7 +12,6 @@ import {
   QuoteCustomisationFormSchemaType,
   QuoteFormSchemaType,
 } from '../../../schemas';
-import { formatCurrency } from '../../../utils';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { PercentageField } from '../../Forms/PercentageField.component';
 import { KeyValue } from '../../common/KeyValue.component';

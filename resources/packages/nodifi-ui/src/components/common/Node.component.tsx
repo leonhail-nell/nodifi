@@ -8,9 +8,9 @@ import {
   NodifiEnumKindsPerson,
   TypeOfEnablementEnumsIndividualDetailsStatus,
 } from '@nodifi/types';
+import { formatAbn, formatAcn, formatPhoneWithPattern } from '@nodifi/utils';
 import { ReactNode } from 'react';
 import { NodeData } from '../../types';
-import { formatAbn, formatAcn, formatPhoneWithPattern } from '../../utils';
 import { NODE_HEIGHT, NODE_WIDTH } from '../../utils/roleTree';
 
 type Node = {

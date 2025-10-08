@@ -1,5 +1,5 @@
+import { formatAbn } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { formatAbn } from '../../utils';
 
 describe('calls formatAbn', () => {
   it('should return a correctly formatted string', () => {

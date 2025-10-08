@@ -1,10 +1,11 @@
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { getServerError } from '@nodifi/utils';
 import { sortBy } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { DocumentCollectionFinishStates, TypeOfDocumentCollectionFinishStates } from '../../constants';
 import { DocumentCollectionUploadFormSchema } from '../../schemas';
 import { UploadedDocumentCollectionFile, UploadedDocumentCollectionSubject } from '../../types';
-import { getServerError, groupDocumentCollectionFiles } from '../../utils';
+import { groupDocumentCollectionFiles } from '../../utils';
 import { useFinishDocumentCollection } from './useFinishDocumentCollection';
 import { useUploadDocumentCollectionDocument } from './useUploadDocumentCollectionDocument';
 

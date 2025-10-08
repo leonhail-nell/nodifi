@@ -23,8 +23,6 @@ import {
   QuoteResults,
   QuoteResultsTableData,
   SelectedApplicationQuote,
-  getServerError,
-  isLender,
   quoteFormSchema,
   transformQuoteForMutation,
   useApplication,
@@ -38,6 +36,7 @@ import {
   useNotifications,
   useRunQuote,
 } from '@nodifi/ui';
+import { getServerError, isLender } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';

@@ -1,5 +1,5 @@
+import { getTradeValues } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getTradeValues } from '../../utils';
 
 const autoDetail: App.Data.GlassGuide.AutoDetailsData = {
   nvic: 'test',

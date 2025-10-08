@@ -1,10 +1,10 @@
 import { Table, TableBody, TableCell, TableContainer, TableFooter, TableHead } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { StyledTableRow } from '../../../components';
 import { BankStatementDataLivingExpensesSchemaType, ExpensesSchemaType } from '../../../schemas';
-import { formatCurrency } from '../../../utils';
 import { BankStatementDataEducationSection } from './BankStatementDataEducationSection.component';
 import { BankStatementDataInsurancesSection } from './BankStatementDataInsurancesSection.component';
 import { BankStatementDataOtherGeneralLivingSection } from './BankStatementDataOtherGeneralLivingSection.component';

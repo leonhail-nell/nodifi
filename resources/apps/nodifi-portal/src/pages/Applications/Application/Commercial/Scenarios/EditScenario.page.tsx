@@ -20,7 +20,6 @@ import {
   SetPrimaryScenarioDialog,
   UpdatePrimaryScenarioDialog,
   editScenarioSchema,
-  getServerError,
   useAvailableScorecards,
   useCurrentUser,
   useDebtServicingRatios,
@@ -31,6 +30,7 @@ import {
   useSetPrimaryScenario,
   useUpdateScenario,
 } from '@nodifi/ui';
+import { getServerError } from '@nodifi/utils';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

@@ -1,11 +1,11 @@
 import AddOutlined from '@mui/icons-material/AddOutlined';
 import DeleteOutlineSharp from '@mui/icons-material/DeleteOutlineSharp';
 import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import { defaultStatementOfPositionItem } from '../../constants';
 import { StatementOfPositionFormSchemaType } from '../../schemas';
-import { formatCurrency } from '../../utils';
 import { CalculatorTableContainer } from '../common/CalculatorTableContainer.component';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';

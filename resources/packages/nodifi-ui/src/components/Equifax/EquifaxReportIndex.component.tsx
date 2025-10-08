@@ -18,6 +18,7 @@ import {
   Typography,
 } from '@mui/material';
 import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@nodifi/types';
+import { isKeywordPresent } from '@nodifi/utils';
 import { compareDesc, format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -31,7 +32,6 @@ import {
 } from '../../constants';
 import { useEquifaxReports, useEquifaxSummary, useModal } from '../../hooks';
 import { EquifaxFilters, EquifaxReportHistoryQuery } from '../../types';
-import { isKeywordPresent } from '../../utils';
 import { Motion } from '../common/Motion';
 import { PageLoader } from '../common/Page/PageLoader';
 import { SearchField } from '../Forms/SearchField.component';

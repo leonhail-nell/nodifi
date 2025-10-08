@@ -8,7 +8,6 @@ import {
   EquifaxReportRunning,
   EquifaxTabs,
   FileNotAvailable,
-  formatAcn,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -19,6 +18,7 @@ import {
   PdfEmbed,
   useEquifaxGetBeneficialOwnership,
 } from '@nodifi/ui';
+import { formatAcn } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

@@ -1,5 +1,5 @@
+import { pascalToSentence } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { pascalToSentence } from '../../utils';
 
 describe('pascalToSentence function', () => {
   it('should convert a pascal case string to a sentence', () => {

@@ -1,7 +1,7 @@
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { useFormContext } from 'react-hook-form';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
-import { formatCurrency } from '../../utils';
 import { CalculatorTableContainer } from '../common/CalculatorTableContainer.component';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';

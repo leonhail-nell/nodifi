@@ -1,11 +1,11 @@
 import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { useFinancialAnalysis } from '../../../hooks';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { FinancialAnalysisTableData } from '../../../types';
-import { formatCurrency } from '../../../utils';
 import { AnalysisTableHeader } from '../../Blocks/CommercialLending/Discovery/AnalysisTableHeader.component';
 import { MaskedNumberField } from '../../Forms/MaskedNumberField.component';
 import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';

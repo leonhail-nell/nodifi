@@ -1,6 +1,6 @@
 import { NodifiEnumKindsPerson } from '@nodifi/types';
+import { ensurePersonOrBusinessKindId } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { ensurePersonOrBusinessKindId } from '../../utils';
 
 describe('ensurePersonOrBusinessKindId', () => {
   it('should return 4-1', () => {

@@ -1,3 +1,4 @@
+import { formatAbnAcn } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { isEmpty } from 'lodash';
 import {
@@ -7,7 +8,6 @@ import {
   AbnTabItem,
 } from '../constants';
 import { BusinessEntityData, TypeOfAbnBusinessDetailsKeyName, TypeofAbnTabItem } from '../types';
-import { formatAbnAcn } from './';
 
 export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
   return AbnBusinessDetailsCurrent.map((detail) => {

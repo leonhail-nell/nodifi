@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { handleChangeSearchTerm } from '@nodifi/utils';
+import { getKindById, handleChangeSearchTerm } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -25,7 +25,6 @@ import { useNotifications } from '../../../../../providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../../../schemas';
 import { EquifaxThemeProvider } from '../../../../../themes';
 import { PurchaseParentKind } from '../../../../../types';
-import { getKindById } from '../../../../../utils';
 
 export const AddSecurity = () => {
   const { application } = useParams();

@@ -1,9 +1,9 @@
 import { Divider, Stack } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { ExpensesSchemaType } from '../../../schemas';
-import { formatCurrency } from '../../../utils';
 import { EducationExpenses } from './EducationExpenses.component';
 import { ExpenseHeading } from './ExpenseHeading.component';
 import { InsuranceExpenses } from './InsuranceExpenses.component';

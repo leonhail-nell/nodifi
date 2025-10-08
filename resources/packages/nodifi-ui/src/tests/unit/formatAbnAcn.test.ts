@@ -1,5 +1,5 @@
+import { formatAbnAcn } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { formatAbnAcn } from '../../utils';
 
 describe('formatAbnAcn function', () => {
   it('should format number', () => {

@@ -1,10 +1,10 @@
 import { FormHelperText, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesLoanType } from '@nodifi/types';
+import { formatCurrency } from '@nodifi/utils';
 import { useFormContext } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { CreateReferralWizardSchemaType } from '../../schemas';
-import { formatCurrency } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { ReferralOtherPartnerCard } from './ReferralOtherPartnerCard.component';

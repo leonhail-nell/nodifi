@@ -1,5 +1,5 @@
+import { getServerError } from '@nodifi/utils';
 import { expect, it } from 'vitest';
-import { getServerError } from '../../utils';
 
 it.each([
   [

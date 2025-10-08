@@ -1,12 +1,12 @@
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
+import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { useFinancialAnalysis } from '../../../hooks';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { FinancialAnalysisTableData } from '../../../types';
-import { formatCurrency } from '../../../utils';
 import { AnalysisTableHeader } from '../../Blocks/CommercialLending/Discovery/AnalysisTableHeader.component';
 import { InventoryDays } from '../../Blocks/CommercialLending/Discovery/InventoryDays.component';
 import { PayableDaysChart } from '../../Blocks/CommercialLending/Discovery/PayableDaysChart.component';

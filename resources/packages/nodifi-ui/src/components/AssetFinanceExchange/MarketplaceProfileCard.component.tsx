@@ -1,8 +1,8 @@
 import MailOutline from '@mui/icons-material/MailOutline';
 import Phone from '@mui/icons-material/Phone';
 import { Stack, Typography } from '@mui/material';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { MarketplaceEditProfileSchemaType } from '../../schemas';
-import { formatPhoneWithPattern } from '../../utils';
 import { StyledCard } from '../Cards/StyledCard.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { Logo } from '../common/Logo.component';

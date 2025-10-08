@@ -1,8 +1,8 @@
 import { Stack, Typography } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import ApexCharts from 'apexcharts';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
-import { formatCurrency } from '../../../../utils';
 
 export const EbitdaChart = ({
   data,

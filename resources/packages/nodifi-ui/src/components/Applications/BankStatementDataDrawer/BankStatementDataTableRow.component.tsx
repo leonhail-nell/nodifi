@@ -1,9 +1,9 @@
 import { Stack, TableCell, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Control, Controller, FieldPath, FieldValue, FieldValues, useFormContext } from 'react-hook-form';
 import { CurrencyField, StyledTableRow } from '../../../components';
 import { BankStatementToggleOptions } from '../../../constants';
-import { formatCurrency } from '../../../utils';
 export interface BankStatementDataTableRowProps<T extends FieldValues> {
   title: string;
   control: Control<T>;

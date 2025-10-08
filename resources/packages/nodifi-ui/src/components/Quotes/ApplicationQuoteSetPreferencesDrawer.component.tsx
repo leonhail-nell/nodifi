@@ -7,6 +7,7 @@ import {
   EnablementEnumsComplianceDocumentType,
   TypeOfEnablementEnumsComplianceDocumentType,
 } from '@nodifi/types/src/enums';
+import { getServerError } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -22,7 +23,7 @@ import {
   cpddPreferenceSchema,
 } from '../../schemas';
 import { SelectedApplicationQuote } from '../../types';
-import { getServerError, itemDoesNotExist } from '../../utils';
+import { itemDoesNotExist } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';

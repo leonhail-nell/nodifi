@@ -1,8 +1,8 @@
 import { Stack, Typography } from '@mui/material';
 import { EnumsApplicationsBankruptcyClaimed } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { formatPhoneWithPattern } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 

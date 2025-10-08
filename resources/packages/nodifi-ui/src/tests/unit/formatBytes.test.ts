@@ -1,5 +1,5 @@
+import { formatBytes } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { formatBytes } from '../../utils';
 
 describe('formatBytes', () => {
   it.each([

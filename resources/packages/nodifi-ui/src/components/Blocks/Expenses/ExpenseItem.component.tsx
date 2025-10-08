@@ -1,6 +1,6 @@
 import { Stack, Typography } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { Control, FieldPath, FieldValues } from 'react-hook-form';
-import { formatCurrency } from '../../../utils';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
 
 export interface ExpenseItemProps<T extends FieldValues> {

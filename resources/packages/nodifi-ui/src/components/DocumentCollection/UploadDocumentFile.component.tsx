@@ -5,8 +5,8 @@ import Done from '@mui/icons-material/Done';
 import Image from '@mui/icons-material/ImageOutlined';
 import PictureAsPdf from '@mui/icons-material/PictureAsPdfOutlined';
 import { Button, LinearProgress, Stack, Typography } from '@mui/material';
+import { formatBytes } from '@nodifi/utils';
 import { useMemo } from 'react';
-import { formatBytes } from '../../utils';
 import { Motion } from '../common/Motion';
 
 interface UploadDocumentFileProps {

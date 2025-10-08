@@ -1,5 +1,5 @@
 import { Divider, Stack, Tooltip, Typography } from '@mui/material';
-import { formatCurrency, isFlatFeeData } from '../../utils';
+import { formatCurrency, isFlatFeeData } from '@nodifi/utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 

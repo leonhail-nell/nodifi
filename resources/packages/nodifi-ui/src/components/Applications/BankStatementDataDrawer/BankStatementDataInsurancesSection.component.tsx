@@ -1,9 +1,10 @@
 import { TableCell, Typography } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { StyledTableRow } from '../..';
 import { BankStatementDataLivingExpensesSchemaType } from '../../../schemas';
-import { formatCurrency, totalExpenses } from '../../../utils';
+import { totalExpenses } from '../../../utils';
 import { BankStatementDataTableRow } from './BankStatementDataTableRow.component';
 
 type BankStatementDataInsurancesSectionProps = {

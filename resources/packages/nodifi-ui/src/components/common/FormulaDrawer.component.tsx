@@ -1,9 +1,9 @@
 import SearchIcon from '@mui/icons-material/Search';
 import { Divider, InputAdornment, ListItem, ListItemText, Stack, TextField, Typography } from '@mui/material';
+import { isKeywordPresent } from '@nodifi/utils';
 import { ChangeEvent, useCallback, useMemo, useState } from 'react';
 import { BaseDrawerSizes, Modal } from '../../constants';
 import { useFormulas, useModal } from '../../hooks';
-import { isKeywordPresent } from '../../utils';
 import { BaseDrawer } from './BaseDrawer/BaseDrawer.component';
 
 export const FormulaDrawer = () => {

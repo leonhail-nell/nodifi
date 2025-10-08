@@ -1,6 +1,6 @@
 import { Table, TableBody, TableCell, TableContainer, TableRow, Typography, styled } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { ReactNode } from 'react';
-import { formatCurrency } from '../../utils';
 
 interface StyledTableContainerProps {
   children?: ReactNode;

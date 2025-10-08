@@ -16,7 +16,6 @@ import {
   PageContent,
   QuoteFormSchemaType,
   QuoteResults,
-  getServerError,
   quoteFormSchema,
   transformQuoteForMutation,
   useDeleteQuote,
@@ -27,6 +26,7 @@ import {
   useNotifications,
   useRunQuote,
 } from '@nodifi/ui';
+import { getServerError } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

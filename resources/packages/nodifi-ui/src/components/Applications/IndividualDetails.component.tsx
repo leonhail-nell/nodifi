@@ -2,9 +2,9 @@ import MailOutline from '@mui/icons-material/MailOutline';
 import Phone from '@mui/icons-material/Phone';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType, TypeOfNodifiEnumApplicantType } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { IndividualDetailsStatusVariant } from '../../constants';
 import { useApplication, useFeatureAccess, useIndividualDetails } from '../../hooks';
-import { formatPhoneWithPattern } from '../../utils';
 
 export interface IndividualDetailsProps {
   application?: string;

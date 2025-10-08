@@ -1,8 +1,8 @@
 import { Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography, styled } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { ReactNode } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
-import { formatCurrency } from '../../utils';
 import { CalculatorTableContainer } from '../common/CalculatorTableContainer.component';
 
 interface ProfitCalculationSummaryProps {
