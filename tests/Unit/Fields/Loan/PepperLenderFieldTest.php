@@ -23,13 +23,16 @@ it('can access lender field data', function () {
         'lender' => [
             'pepper' => [
                 'applicationType' => ApplicationType::fullDoc(),
+                'submissionRequired' => true,
             ],
         ],
     ]);
 
     EnumAssertions::assertSameEnum(ApplicationType::fullDoc(), $loan->lender->pepper->applicationType);
 
-    expect($loan->lender->pepper->toArray())->toMatchSnapshot();
+    expect($loan->lender->pepper)
+        ->applicationType->toBe(ApplicationType::fullDoc())
+        ->submissionRequired->toBeTrue();
 });
 
 it('can update lender field data', function () {

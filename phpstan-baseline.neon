@@ -8623,12 +8623,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Commercial/Applicant/Partner.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Loan\:\:\$lender\.$#'
-			identifier: property.notFound
-			count: 7
-			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Commercial/StreamlineProcessing.php
-
-		-
 			message: '#^Cannot access property \$application_type on App\\Models\\Application\\Calculation\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -10148,12 +10142,6 @@ parameters:
 
 		-
 			message: '#^Cannot access property \$kind on App\\Models\\Application\\Purchase\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
-
-		-
-			message: '#^Cannot access property \$lender on App\\Models\\Application\\Loan\|null\.$#'
 			identifier: property.nonObject
 			count: 1
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
@@ -14077,12 +14065,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/ITandAVFinancedGoodsType.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Loan\:\:\$lender\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/LoanType.php
-
-		-
 			message: '#^Parameter \#1 \$loan of static method App\\Lenders\\Integrations\\Westpac\\DataTransferObjects\\LoanType\:\:fromLoan\(\) expects App\\Models\\Application\\Loan, App\\Models\\Application\\Loan\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -14177,12 +14159,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/PartnershipsType.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Loan\:\:\$lender\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/PaymentPeriodType.php
 
 		-
 			message: '#^Cannot call method toInteger\(\) on App\\Nodifi\\Money\\Money\|null\.$#'

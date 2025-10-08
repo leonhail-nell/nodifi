@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Enum\Consumer;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Values;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -13,6 +14,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum IndustryType: string
 {
+    use TriesFromNull;
     use Values;
 
     case AccommodationAndFoodServices = 'ACCOMMODATION AND FOOD SERVICES';

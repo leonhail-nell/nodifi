@@ -12,10 +12,13 @@ class Loan extends DataTransferObject implements BuildsFromAttributes
 {
     public ?ApplicationType $applicationType;
 
+    public ?bool $submissionRequired;
+
     public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
             'applicationType' => ApplicationType::tryFrom($lender['applicationType'] ?? null),
+            'submissionRequired' => $lender['submissionRequired'] ?? null,
         ]);
     }
 
@@ -27,6 +30,7 @@ class Loan extends DataTransferObject implements BuildsFromAttributes
     {
         return [
             'applicationType' => (string) $this->applicationType,
+            'submissionRequired' => $this->submissionRequired,
         ];
     }
 }

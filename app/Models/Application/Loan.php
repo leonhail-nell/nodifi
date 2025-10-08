@@ -44,6 +44,7 @@ use Illuminate\Support\Str;
  * @property-read int|float|null $total_naf
  * @property-read \App\Nodifi\Money\Money $total_upfront_fees
  * @property-read string $lender_name
+ * @property \App\DataTransferObjects\Lender\Loan $lender
  * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
  * @property-read float $actual_term_partial_months
  * @property string $description

@@ -30,7 +30,7 @@ final class PaymentPeriodType extends DataTransferObject
             'periodUnit' => Enum\PaymentPeriod\PeriodUnit::fromNodifi(
                 $loan->lender_submission_fields->paymentFrequency,
             ),
-            'repaymentIn' => $repayment = ($loan->lender?->westpac->repaymentIn ?: Enum\PaymentPeriod\RepaymentIn::fromNodifi(
+            'repaymentIn' => $repayment = ($loan->lender->westpac->repaymentIn ?: Enum\PaymentPeriod\RepaymentIn::fromNodifi(
                 $loan->lender_submission_fields->paymentTerms
             )),
             'paymentInAdvance' => YesNo::fromBooleanValue($repayment === Enum\PaymentPeriod\RepaymentIn::Advance),

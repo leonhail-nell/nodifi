@@ -22,7 +22,7 @@ export const PepperConsumerForm = ({ setHandleSubmit }: LenderSpecificFormProps)
       example: '',
     },
     values: data && {
-      example: data.example,
+      example: data.form,
     },
   });
 

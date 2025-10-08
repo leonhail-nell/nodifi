@@ -101,7 +101,7 @@ final class LoanType extends DataTransferObject
     {
         return new self([
             'UniqueID' => ModelStore::remember($loan),
-            'financeType' => $loan->lender?->westpac->financeType ?: Enum\Loan\FinanceType::fromNodifi($loan->loan_type),
+            'financeType' => $loan->lender->westpac->financeType ?: Enum\Loan\FinanceType::fromNodifi($loan->loan_type),
             'totalLoanTerm' => LoanTermType::fromLoan($loan),
             'interestRate' => InterestRateType::fromLoan($loan),
             'paymentPeriod' => PaymentPeriodType::fromLoan($loan),

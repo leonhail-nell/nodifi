@@ -207,8 +207,8 @@ final class SubmitApplication extends DataTransferObject
 
     private static function mapLoanType(Application $application): LoanType
     {
-        if ($loanType = $application->loan->lender->money3->loanType) {
-            return LoanType::from($loanType);
+        if ($loanType = $application->loan?->lender->money3->loanType) {
+            return $loanType;
         }
 
         return $application->loan->isSecured()

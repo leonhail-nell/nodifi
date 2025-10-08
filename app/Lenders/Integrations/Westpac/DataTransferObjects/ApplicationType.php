@@ -134,7 +134,7 @@ final class ApplicationType extends DataTransferObject
         return new self([
             'UniqueID' => $application->guid,
             'brokerApplicationId' => $application->guid,
-            'dealType' => $application->loan->lender?->westpac->dealType,
+            'dealType' => $application->loan->lender->westpac->dealType,
             'lenderName' => Enum\Application\LenderName::fromLoan($application->loan),
             'drawdownAproved' => YesNo::No,
             'personApplicants' => PersonApplicantsType::fromApplication($application),
