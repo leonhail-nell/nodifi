@@ -1,6 +1,5 @@
 import { Stack } from '@mui/material';
 import { ReactNode } from 'react';
-import { AiBoxShadow } from '../../constants/insights';
 
 export const Panel = ({ children }: { children: ReactNode }) => {
   return (
@@ -10,7 +9,7 @@ export const Panel = ({ children }: { children: ReactNode }) => {
       flex={1}
       sx={(theme) => ({
         backgroundColor: theme.palette.grey[50],
-        boxShadow: AiBoxShadow.primary,
+        boxShadow: theme.customShadows.primary,
         borderColor: 'white',
         borderStyle: 'solid',
         borderWidth: '3px',

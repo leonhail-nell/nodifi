@@ -1,6 +1,5 @@
 import Send from '@mui/icons-material/Send';
 import { Box, Button, Stack, Typography } from '@mui/material';
-import { AiBoxShadow, AiGradient } from '../../constants/insights';
 
 type KnowledgeBaseChatFeatureButtonProps = {
   onClick?: () => void;
@@ -61,19 +60,19 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
         <Button
           type="submit"
           size={'small'}
-          sx={{
+          sx={(theme) => ({
             height: 34,
             width: 34,
             borderRadius: 2,
-            background: AiGradient.background,
-            boxShadow: AiBoxShadow.primary,
+            background: theme.palette.gradients.primary,
+            boxShadow: theme.customShadows.primary,
             borderStyle: 'solid',
             borderColor: 'white',
             borderWidth: 2,
             border: '2px solid white',
             p: 1,
             minWidth: 'unset',
-          }}
+          })}
         >
           <Send color={'primary'} fontSize={'small'} />
         </Button>

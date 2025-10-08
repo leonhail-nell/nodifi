@@ -1,8 +1,9 @@
-import { Stack } from '@mui/material';
+import { Stack, useTheme } from '@mui/material';
 import { Motion } from '@nodifi/ui';
-import { AiPrimaryColour } from '../../constants/insights';
 
 export const LoadingDots = () => {
+  const theme = useTheme();
+
   return (
     <Stack
       direction={'row'}
@@ -18,7 +19,7 @@ export const LoadingDots = () => {
       {Array.from({ length: 3 }).map((_, index) => (
         <Motion key={index} type={'pulse'} custom={{ index }} animate>
           <svg width={12} viewBox={'0 0 16 16'}>
-            <circle fill={AiPrimaryColour} r={'6'} cx={'8'} cy={'8'} />
+            <circle fill={theme.palette.primary.main} r={'6'} cx={'8'} cy={'8'} />
           </svg>
         </Motion>
       ))}

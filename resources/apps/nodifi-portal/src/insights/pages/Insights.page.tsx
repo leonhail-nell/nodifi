@@ -8,6 +8,7 @@ import {
   KnowledgeBaseChatLayoutStorageKey,
   KnowledgeBaseChatLayoutType,
 } from '@nodifi/insights';
+import { InsightsThemeProvider } from '@nodifi/ui';
 import { useMemo, useState } from 'react';
 
 const Insights = () => {
@@ -21,29 +22,31 @@ const Insights = () => {
   const isMinimised = useMemo(() => layout === KnowledgeBaseChatLayout.Minimised, [layout]);
 
   return (
-    <Stack direction={'row'} sx={{ height: '100%' }}>
-      <Box sx={{ width: isFullscreen ? '0%' : '70%' }}>
-        <Box padding={4}>
-          <KnowledgeBaseChatFeatureButton onClick={() => setLayout(KnowledgeBaseChatLayout.SideBySide)} />
+    <InsightsThemeProvider>
+      <Stack direction={'row'} sx={{ height: '100%' }}>
+        <Box sx={{ width: isFullscreen ? '0%' : '70%' }}>
+          <Box padding={4}>
+            <KnowledgeBaseChatFeatureButton onClick={() => setLayout(KnowledgeBaseChatLayout.SideBySide)} />
+          </Box>
         </Box>
-      </Box>
 
-      {!isMinimised && (
-        <Box
-          sx={{
-            minWidth: 400,
-            width: isFullscreen ? '100%' : '30%',
-          }}
-        >
-          <AiChat
-            onFullscreen={() => setLayout(KnowledgeBaseChatLayout.Fullscreen)}
-            onExitFullscreen={() => setLayout(KnowledgeBaseChatLayout.SideBySide)}
-            onClose={() => setLayout(KnowledgeBaseChatLayout.Minimised)}
-            isFullscreen={isFullscreen}
-          />
-        </Box>
-      )}
-    </Stack>
+        {!isMinimised && (
+          <Box
+            sx={{
+              minWidth: 400,
+              width: isFullscreen ? '100%' : '30%',
+            }}
+          >
+            <AiChat
+              onFullscreen={() => setLayout(KnowledgeBaseChatLayout.Fullscreen)}
+              onExitFullscreen={() => setLayout(KnowledgeBaseChatLayout.SideBySide)}
+              onClose={() => setLayout(KnowledgeBaseChatLayout.Minimised)}
+              isFullscreen={isFullscreen}
+            />
+          </Box>
+        )}
+      </Stack>
+    </InsightsThemeProvider>
   );
 };
 

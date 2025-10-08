@@ -10,6 +10,9 @@ interface ICustomShadowOptions {
   z20: string;
   z24: string;
   primary: string;
+  primaryLarge: string;
+  grey: string;
+  greyLarge: string;
   secondary: string;
   info: string;
   success: string;

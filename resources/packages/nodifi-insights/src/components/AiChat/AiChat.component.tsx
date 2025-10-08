@@ -11,14 +11,7 @@ import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Streamdown } from 'streamdown';
 import { markdownComponents } from '../../config/reactMarkdown';
-import {
-  AiBoxShadow,
-  AiGradient,
-  AiPrimaryColour,
-  ChatStatus,
-  TextMaxLength,
-  UiMessageRole,
-} from '../../constants/insights';
+import { ChatStatus, TextMaxLength, UiMessageRole } from '../../constants/insights';
 import { useCreateInteractionMessageFeedback } from '../../hooks/useCreateInteractionMessageFeedback';
 import { useDeleteInteractionMessageFeedback } from '../../hooks/useDeleteInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../../hooks/useUpdateInteractionMessageFeedback';
@@ -302,12 +295,12 @@ export const AiChat = ({
             </Box>
 
             <Typography
-              sx={{
+              sx={(theme) => ({
                 flexGrow: 1,
                 fontSize: '20px',
                 fontWeight: 600,
-                color: AiPrimaryColour,
-              }}
+                color: theme.palette.primary.main,
+              })}
             >
               Nodifi Insights
             </Typography>
@@ -431,33 +424,33 @@ export const AiChat = ({
                       },
                     },
                   }}
-                  sx={{
+                  sx={(theme) => ({
                     '& .MuiOutlinedInput-notchedOutline': {
-                      boxShadow: AiBoxShadow.primary,
+                      boxShadow: theme.customShadows.primary,
                     },
                     '& .MuiOutlinedInput-root': {
                       borderRadius: 2,
                       paddingRight: 7,
                       '&:hover .MuiOutlinedInput-notchedOutline': {
-                        borderColor: AiPrimaryColour,
+                        borderColor: theme.palette.primary.main,
                         transition: 'all 0.3s',
                       },
                     },
-                  }}
+                  })}
                 />
 
                 <Button
                   type="submit"
                   size={'small'}
-                  sx={{
+                  sx={(theme) => ({
                     position: 'absolute',
                     top: 10,
                     right: 10,
                     height: 34,
                     width: 34,
                     borderRadius: 2,
-                    background: AiGradient.background,
-                    boxShadow: AiBoxShadow.primary,
+                    background: theme.palette.gradients.primary,
+                    boxShadow: theme.customShadows.primary,
                     borderStyle: 'solid',
                     borderColor: 'white',
                     borderWidth: 2,
@@ -466,10 +459,10 @@ export const AiChat = ({
                     minWidth: 'unset',
                     zIndex: 20,
                     '&:hover': {
-                      borderColor: AiPrimaryColour,
-                      backgroundColor: alpha(AiPrimaryColour, 0.15),
+                      borderColor: theme.palette.primary.main,
+                      backgroundColor: alpha(theme.palette.primary.main, 0.15),
                     },
-                  }}
+                  })}
                   disabled={status !== ChatStatus.Ready}
                 >
                   <Send color={'primary'} fontSize={'small'} />
