@@ -1,6 +1,6 @@
 import { NodifiEnumValuesFrequency } from '@nodifi/types';
+import { calculateTermsInMonths } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { calculateTermsInMonths } from '../../utils';
 
 describe('calculateTermsInMonths', () => {
   it('should return the correct term in months for annual frequency', () => {

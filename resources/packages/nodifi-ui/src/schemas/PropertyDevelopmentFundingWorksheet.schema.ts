@@ -1,5 +1,6 @@
+import { emptyStringToZero } from '@nodifi/utils';
 import { z } from 'zod';
-import { emptyStringToZero, removeNonNumeric } from '../utils';
+import { removeNonNumeric } from '../utils';
 import { partySchema } from './Party.schema';
 
 export const individualCost = z.object({

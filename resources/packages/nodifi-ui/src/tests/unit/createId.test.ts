@@ -1,5 +1,5 @@
+import { createId } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { createId } from '../../utils';
 
 describe('createId', () => {
   it('should return a string of the specified length', () => {

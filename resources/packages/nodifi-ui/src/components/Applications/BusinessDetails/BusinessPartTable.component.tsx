@@ -1,7 +1,7 @@
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
+import { booleanToYesNoString } from '@nodifi/utils';
 import { useMemo } from 'react';
-import { booleanToYesNoString } from '../../../utils';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface BusinessPartTableProps {

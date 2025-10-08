@@ -1,9 +1,9 @@
+import { ApplicationError } from '@nodifi/utils';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import { Navigate, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import { PageLoader, RoleTree } from '../../../../../components';
 import { useEntityStructureRoleTree } from '../../../../../hooks';
-import { ApplicationError } from '../../../../../utils';
 
 export const EntityStructure = () => {
   const { application } = useParams();

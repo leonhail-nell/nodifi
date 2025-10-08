@@ -14,6 +14,7 @@ import {
   TableHead,
 } from '@mui/material';
 import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { dateInUtc } from '@nodifi/utils';
 import { format, parse } from 'date-fns';
 import { useCallback, useEffect, useState } from 'react';
 import { Control, UseFormSetValue, UseFormWatch, useFieldArray, useForm } from 'react-hook-form';
@@ -25,7 +26,6 @@ import {
   StructuredPaymentsFormSchemaType,
   structuredPaymentsFormSchema,
 } from '../../../schemas';
-import { dateInUtc } from '../../../utils';
 
 interface LoanStructuredPaymentsFormProps {
   control: Control<EditLoanSpecificDetailsSchemaType>;

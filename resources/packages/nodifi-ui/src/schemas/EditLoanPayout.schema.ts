@@ -1,5 +1,5 @@
+import { dateInUtc } from '@nodifi/utils';
 import { z } from 'zod';
-import { dateInUtc } from '../utils';
 
 export const editLoanPayoutSchema = z.object({
   quotedPayoutAmount: z.string(),

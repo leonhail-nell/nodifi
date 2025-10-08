@@ -1,8 +1,9 @@
 import { Button, Stack, Typography, useMediaQuery } from '@mui/material';
+import { abnEntityDetails } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DefaultAbnLookupFilter, Modal, PageRowDefault } from '../../constants';
 import { useAbnNameSearch, useAbnSearch, useModal } from '../../hooks';
-import { abnEntityDetails, isValidABN, parseAbrResults } from '../../utils';
+import { isValidABN, parseAbrResults } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { SearchField } from '../Forms/SearchField.component';
 import { AbnLookupDrawerMobileList } from './AbnLookupDrawerMobileList.component';

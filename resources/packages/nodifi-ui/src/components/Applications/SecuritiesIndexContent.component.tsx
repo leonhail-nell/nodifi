@@ -13,10 +13,10 @@ import {
   Typography,
 } from '@mui/material';
 import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { booleanToYesNoString } from '@nodifi/utils';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplication, useGetLoanSpecificDetails, useGetSecurities } from '../../hooks';
-import { booleanToYesNoString } from '../../utils';
 import { PurchasesSummary } from '../Blocks/Securities/PurchasesSummary.component';
 import { SecurityTableRowCollapse } from '../Blocks/Securities/SecurityTableRowCollapse.component';
 import { Motion } from '../common/Motion';

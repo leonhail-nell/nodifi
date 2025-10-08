@@ -1,9 +1,9 @@
 import { Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
+import { isApplicationError } from '@nodifi/utils';
 import { isAxiosError } from 'axios';
 import { useCallback } from 'react';
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
-import { isApplicationError } from '../../utils';
 import { NavigationBack } from './Navigation/NavigationBack.component';
 import { PageContainer } from './Page/PageContainer.component';
 import { PageContent } from './Page/PageContent.component';

@@ -1,6 +1,6 @@
 import { NodifiEnumValuesRelationship } from '@nodifi/types';
+import { businessNameRequiredAndExists } from '@nodifi/utils';
 import { describe, expect, test } from 'vitest';
-import { businessNameRequiredAndExists } from '../../utils';
 
 describe('Business name required and exists fn', () => {
   test.each([

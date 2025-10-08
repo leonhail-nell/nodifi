@@ -7,11 +7,12 @@ import {
   EnumsReferralHubsReferralHubLoanType,
   NodifiEnumValuesFrequency,
 } from '@nodifi/types';
+import { booleanToYesNoString } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { LenderLogosFromSlug } from '../../constants';
 import { useGetLoanSpecificDetails } from '../../hooks';
-import { booleanToYesNoString, formatNumber } from '../../utils';
+import { formatNumber } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';

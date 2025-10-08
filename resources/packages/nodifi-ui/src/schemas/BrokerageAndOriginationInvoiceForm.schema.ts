@@ -3,8 +3,8 @@ import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   EnumsDocumentsBrokerageAndOriginationInvoiceType,
 } from '@nodifi/types';
+import { dateInUtc } from '@nodifi/utils';
 import z from 'zod';
-import { dateInUtc } from '../utils';
 
 export const brokerageAndOriginationInvoiceFormSchema = z.object({
   invoiceType: z

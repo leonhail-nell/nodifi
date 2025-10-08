@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
-import { booleanToYesNoString } from '../../../utils';
+import { booleanToYesNoString } from '@nodifi/utils';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface FeesAndInsuranceTableProps {

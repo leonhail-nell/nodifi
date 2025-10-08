@@ -15,10 +15,11 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { abnEntityDetails } from '@nodifi/utils';
 import { Fragment, ReactElement, useState } from 'react';
 import { PageOptionsDefault } from '../../constants';
 import { useAbnSearch } from '../../hooks';
-import { abnEntityDetails, formatAbn, formatAcn } from '../../utils';
+import { formatAbn, formatAcn } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { Motion } from '../common/Motion';
