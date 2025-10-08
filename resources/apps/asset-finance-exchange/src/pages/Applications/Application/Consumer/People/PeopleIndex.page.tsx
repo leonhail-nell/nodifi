@@ -23,7 +23,7 @@ const PeopleIndex = () => {
   const { isIndividualForBusiness } = useApplicationType();
   const { application, person } = useParams();
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
-  const { data: applicants, isSuccess, isFetching } = useApplicants(application);
+  const { data: applicants } = useApplicants(application);
   const { data: applicationData } = useApplication(application);
   const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPersonReportDrawer);
 
@@ -46,16 +46,8 @@ const PeopleIndex = () => {
   );
 
   const checkApplicantExists = useCallback(
-    (person: string | false) => {
-      const applicant = applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false;
-
-      if (!applicant && isSuccess && !isFetching) {
-        throw new Error('Applicant not found.');
-      }
-
-      return applicant;
-    },
-    [applicants, isFetching, isSuccess]
+    (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
+    [applicants]
   );
 
   useEffect(() => {
