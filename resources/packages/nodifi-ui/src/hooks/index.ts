@@ -498,5 +498,6 @@ export { useServiceabilityCalculator } from './useServiceabilityCalculator';
 export { useStepper } from './useStepper';
 export { useUpdatePassword } from './useUpdatePassword';
 export { useUserConnectors } from './useUserConnectors';
+export { useValidatedParams } from './useValidatedParams';
 export { useWindowSize } from './useWindowSize';
 export { useYTDPayCalculator } from './useYTDPayCalculator';
