@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Insights\ContentGenerators\TemplateStringContentGenerator;
+use App\Models\Application\InsightsKnowledgeBaseChange;
+use Tests\TestCase;
+
+uses(TestCase::class);
+
+beforeEach(function () {
+    $this->generator = new TemplateStringContentGenerator();
+});
+
+it('formats correctly', fn (InsightsKnowledgeBaseChange $change, string $expected) => expect($this->generator->content($change))->toBe($expected)
+)->with([
+    'lender policy' => [
+        fn () => InsightsKnowledgeBaseChange::make([
+            'hash_id' => '0870c22e445bb6f555950433367641c0bf77fa21ffcd64625c320c24d7a4d203',
+            'lender' => 'AMMF',
+            'source' => 'Lender Policies',
+            'applicant_type' => 'Consumer',
+            'loan_type' => 'Secured',
+            'classification' => null,
+            'industry' => null,
+            'name' => 'Refinance',
+            'type' => 'refinance',
+            'label' => 'Yes',
+            'summary' => 'Considered on a case by case basis',
+        ]),
+        'This is a `Refinance` lender policy for consumer secured loans with lender `AMMF`: Considered on a case by case basis',
+    ],
+    'settlement guide' => [
+        fn () => InsightsKnowledgeBaseChange::make([
+            'hash_id' => '09ec1b952e041e091ffbc905465121f700980a2a436f42a37c96d4f7ea965230',
+            'lender' => 'AZORA',
+            'source' => 'Settlement Guides',
+            'applicant_type' => '',
+            'loan_type' => '',
+            'classification' => null,
+            'industry' => null,
+            'name' => 'Certified Trust Deed?',
+            'type' => 'certified-trust-deed',
+            'label' => 'On Request',
+            'summary' => 'Typically, won\'t require a certified copy, unless requested by Azora',
+        ]),
+        'This is a `Certified Trust Deed?` settlement guide for loans with lender `AZORA`: Typically, won\'t require a certified copy, unless requested by Azora',
+    ],
+]);

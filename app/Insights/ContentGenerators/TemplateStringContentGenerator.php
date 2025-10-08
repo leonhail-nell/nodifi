@@ -12,12 +12,13 @@ class TemplateStringContentGenerator implements ContentGenerator
 {
     public function content(InsightsKnowledgeBaseChange $change): string
     {
-        return vsprintf('This is a `%s` %s for `%s`: %s', [
+        return Str::squish(vsprintf('This is a `%s` %s for %s loans with lender `%s`: %s', [
             $change->name,
             filled($change->source) ? Str::of($change->source)->lower()->singular()->toString() : null,
+            filled($change->applicant_type) && filled($change->loan_type) ? Str::of($change->applicant_type)->append(' ', $change->loan_type)->lower()->toString() : null,
             $change->lender,
             $change->summary,
-        ]);
+        ]));
     }
 
     public function metadata(InsightsKnowledgeBaseDocument $document): array
