@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
+import { queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router-dom';
 import { paths } from '../paths';
@@ -11,7 +11,7 @@ interface IndividualIncomeLoaderProps {
 
 export const individualIncomeLoader = async ({ queryClient, application }: IndividualIncomeLoaderProps) => {
   const applicants = await queryClient.fetchQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData[]>({
-    queryKey: QueryKeys.applications.forms.people.applicants(application ?? ''),
+    queryKey: queryKeys.applications.forms.people.applicants(application ?? ''),
     queryFn: () => clientApi.get(`applications/${application}/forms/people/applicants`),
   });
 

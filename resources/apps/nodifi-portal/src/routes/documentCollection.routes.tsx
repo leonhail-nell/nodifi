@@ -1,8 +1,7 @@
 import { DocumentCollectionErrorBoundary } from '@/components/DocumentCollectionErrorBoundary.component';
 import { ClientExperienceLayout } from '@/components/Layout/ClientExperienceLayout.component';
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
-import { convertModule } from '@nodifi/utils';
+import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
 import { RouteObject } from 'react-router-dom';
@@ -27,7 +26,7 @@ export const documentCollectionRoutes = ({ queryClient }: { queryClient: QueryCl
         errorElement: <DocumentCollectionErrorBoundary />,
         loader: async ({ params }) =>
           queryClient.fetchQuery({
-            queryKey: QueryKeys.documentCollection.details(params.hashId),
+            queryKey: queryKeys.documentCollection.details(params.hashId),
             queryFn: () => clientApi.get(`document-collection/${params.hashId}/details`),
           }),
         children: [

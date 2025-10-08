@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 import { ExpensesSchemaType } from '../../schemas';
-import { QueryKeys } from '../../utils';
 
 const transformLivingExpensesResponse = (
   data: App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData
@@ -61,7 +61,7 @@ const transformLivingExpensesResponse = (
 
 export const useMonthlyLivingExpensesForPerson = (application?: string, person?: string) => {
   return useQuery({
-    queryKey: QueryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
+    queryKey: queryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
     queryFn: () =>
       clientApi.get<App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData>(
         `applications/${application}/forms/people/${person}/expenses/living`

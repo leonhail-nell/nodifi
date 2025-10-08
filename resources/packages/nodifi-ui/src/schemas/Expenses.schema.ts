@@ -1,5 +1,5 @@
+import { removeNonNumeric } from '@nodifi/utils';
 import { z } from 'zod';
-import { removeNonNumeric } from '../utils';
 
 export const propertyExpensesSchema = z.object({
   ownerOccupiedPropertyMaintenance: z.string().transform(removeNonNumeric),

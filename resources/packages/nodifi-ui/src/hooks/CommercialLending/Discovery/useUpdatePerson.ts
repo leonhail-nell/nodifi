@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 type useUpdatePerson = {
   onSuccess?: () => void;
@@ -26,16 +26,16 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
         data
       ),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.details(application) });
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.enablement.privacyPolicyRecipients(application),
+        queryKey: queryKeys.applications.enablement.privacyPolicyRecipients(application),
       });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.bankStatements(application) });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.individualDetails(application) });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.documentCollection(application) });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.clientPortal(application) });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.roleTree.people(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.bankStatements(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.individualDetails(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.clientPortal(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.documentCollection(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.people(application) });
 
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],

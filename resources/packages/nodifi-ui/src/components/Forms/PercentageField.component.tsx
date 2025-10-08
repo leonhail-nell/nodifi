@@ -1,8 +1,9 @@
 import { InputAdornment, TextField, TextFieldProps } from '@mui/material';
+import { removeNonNumeric } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Control, Controller, ControllerProps, FieldPath, FieldValues, RegisterOptions } from 'react-hook-form';
 import { NumberFormatValues, NumericFormat, NumericFormatProps } from 'react-number-format';
-import { isNumber, removeNonNumeric } from '../../utils';
+import { isNumber } from '../../utils';
 
 interface PercentageFieldProps<
   TFieldValues extends FieldValues = FieldValues,

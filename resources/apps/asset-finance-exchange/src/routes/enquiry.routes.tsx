@@ -1,5 +1,5 @@
-import { ErrorBoundary, updateDocumentTitle } from '@nodifi/ui';
-import { convertModule } from '@nodifi/utils';
+import { ErrorBoundary } from '@nodifi/ui';
+import { convertModule, updateDocumentTitle } from '@nodifi/utils';
 import { RouteObject } from 'react-router-dom';
 import { paths } from './paths';
 

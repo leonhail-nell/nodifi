@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AddPersonSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 type useAddIndividualGuarantorParams = {
   application?: string;
@@ -35,7 +35,7 @@ export const useAddIndividualGuarantor = () => {
       ),
     onSuccess: (_, { application }) =>
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),
+        queryKey: queryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),
       }),
   });
 };

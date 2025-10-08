@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
-import { crmDataFromUser } from '@nodifi/utils';
+import { crmDataFromUser, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 
 export interface CrmLoaderData {
@@ -18,7 +17,7 @@ export const crmLoader = async ({ queryClient }: CrmLoaderProps) => {
     user: App.Data.UserData;
     tenant: App.Data.TenantData;
   }>({
-    queryKey: QueryKeys.users.current,
+    queryKey: queryKeys.users.current,
     queryFn: () => clientApi.get('users/current-user'),
   });
 

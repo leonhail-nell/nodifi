@@ -9,9 +9,9 @@ import {
   PageLoader,
   PageTitle,
   PageTitleProps,
-  updateDocumentTitle,
   useRoleTree,
 } from '@nodifi/ui';
+import { updateDocumentTitle } from '@nodifi/utils';
 import { ReactElement, useMemo } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 

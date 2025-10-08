@@ -1,6 +1,6 @@
+import { updateDocumentTitle } from '@nodifi/utils';
 import { RouteObject } from 'react-router-dom';
 import { ErrorBoundary } from '../../../components';
-import { updateDocumentTitle } from '../../../utils';
 import { AddKeyContact } from '../pages/CommercialLending/Enquiry/AddKeyContact.page';
 import { AddPrimaryEntity } from '../pages/CommercialLending/Enquiry/AddPrimaryEntity.page';
 import { EditKeyContact } from '../pages/CommercialLending/Enquiry/EditKeyContact.page';

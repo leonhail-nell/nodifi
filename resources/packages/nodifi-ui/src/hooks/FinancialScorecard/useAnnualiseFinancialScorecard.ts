@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { removeNonNumeric } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 import { PeriodFormSchemaType } from '../../schemas';
-import { removeNonNumeric } from '../../utils';
 
 const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
   return {

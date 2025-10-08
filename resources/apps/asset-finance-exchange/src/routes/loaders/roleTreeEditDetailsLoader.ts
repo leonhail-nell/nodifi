@@ -1,7 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
-import { QueryKeys } from '@nodifi/ui';
-import { fetchApplicationType } from '@nodifi/utils';
+import { fetchApplicationType, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router-dom';
 import { paths } from '../paths';
@@ -21,7 +20,7 @@ export const roleTreeEditDetailsLoader = async ({
 }: RoleTreeEditDetailsLoaderProps) => {
   const { isCommercial, isIndividualForBusiness } = await fetchApplicationType({ queryClient, application });
   const nodeData = await queryClient.fetchQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
-    queryKey: QueryKeys.applications.forms.roleTree.node.show(application ?? '', node ?? ''),
+    queryKey: queryKeys.applications.forms.roleTree.node.show(application ?? '', node ?? ''),
     queryFn: () => clientApi.get(`applications/${application}/forms/role-tree/${node}`),
   });
 

@@ -1,5 +1,5 @@
-import { formatCurrency } from '@nodifi/utils';
 import currency from 'currency.js';
+import { formatCurrency } from './formatCurrency';
 
 /**
  * Calculates the total expenses based on the given expense values.

@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { EditAddressDrawerSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 type UpdateAddressRequest = {
   application: string;
@@ -18,13 +18,13 @@ export const useUpdateAddress = () => {
       clientApi.patch(`applications/${application}/forms/people/${people}/addresses/${occupancy}`, data),
     onSuccess: (_, { application, people, occupancy }) => {
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.people.show(application, people),
+        queryKey: queryKeys.applications.forms.people.show(application, people),
       });
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.people.address(application, occupancy),
+        queryKey: queryKeys.applications.forms.people.address(application, occupancy),
       });
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.people.expensesAccommodation(application, people),
+        queryKey: queryKeys.applications.forms.people.expensesAccommodation(application, people),
       });
     },
   });

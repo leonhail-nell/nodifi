@@ -1,10 +1,10 @@
 import { Autocomplete, FormControlLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import { EnumsCommercialLendingProduct, EnumsCommercialLendingRepaymentType } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
 import { SaveScenarioFacilitySchemaType } from '../../../../schemas';
-import { removeNonNumeric } from '../../../../utils';
 import { KeyValue } from '../../../common/KeyValue.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { CheckboxField } from '../../../Forms/CheckboxField.component';

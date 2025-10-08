@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CopyExistingAddressDrawerSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 interface CopyExistingAddressParams {
   application: string;
@@ -17,10 +17,10 @@ export const useCopyExistingAddress = () => {
       clientApi.post(`applications/${application}/forms/people/${people}/copy-address`, data),
     onSuccess: (_, { application, people }) => {
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.people.show(application, people),
+        queryKey: queryKeys.applications.forms.people.show(application, people),
       });
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.assetAndLiabilities.all(application),
+        queryKey: queryKeys.applications.forms.assetAndLiabilities.all(application),
       });
     },
   });

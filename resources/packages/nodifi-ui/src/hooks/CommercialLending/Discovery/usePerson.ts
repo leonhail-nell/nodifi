@@ -1,8 +1,8 @@
 import { clientApi } from '@nodifi/client-api';
 import { NodifiEnumValuesCreditStatus, NodifiEnumValuesMaritalStatus } from '@nodifi/types';
+import { queryKeys } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.People.Data.Responses.PersonData
@@ -105,7 +105,7 @@ export const usePerson = (application?: string, person?: string, options?: { use
   }
 
   return useQuery({
-    queryKey: QueryKeys.applications.forms.people.show(application, person),
+    queryKey: queryKeys.applications.forms.people.show(application, person),
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.PersonData> =>
       clientApi.get(`applications/${application}/forms/people/${person}`),
     enabled: !!application && !!person,

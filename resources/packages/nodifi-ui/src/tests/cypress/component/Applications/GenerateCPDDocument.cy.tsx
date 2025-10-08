@@ -1,7 +1,7 @@
 import { application, cpdd, loanDetails } from '@cy/fixtures';
+import { transformAppNameForPdf } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { HttpResponse, http } from 'msw';
-import { transformAppNameForPdf } from '../../../../utils';
 
 describe('Generate CPD Document', () => {
   it('can render cpd document', () => {

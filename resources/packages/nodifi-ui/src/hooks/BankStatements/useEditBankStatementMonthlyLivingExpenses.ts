@@ -1,9 +1,9 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { ExpensesSchemaType } from '../../schemas';
 import { ValidationErrorResponse } from '../../types';
-import { QueryKeys } from '../../utils';
 
 type EditPreferencesAndPrioritiesRequest = {
   application: string;
@@ -27,7 +27,7 @@ export const useEditBankStatementMonthlyLivingExpenses = () => {
     onSuccess: (_, { application, person }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'expenses', 'living'] });
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.forms.people.expensesLiving(application, person ?? ''),
+        queryKey: queryKeys.applications.forms.people.expensesLiving(application, person ?? ''),
       });
     },
   });

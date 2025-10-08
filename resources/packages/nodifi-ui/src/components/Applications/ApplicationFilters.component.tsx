@@ -1,13 +1,13 @@
 import { Autocomplete, InputAdornment, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { EnumsApplicationsListProduct, EnumsApplicationsListStatus } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
 import { NumericFormat } from 'react-number-format';
 import { DateFormat } from '../../constants';
 import { useAccessibleUsers, useDebounce, useLenders } from '../../hooks';
 import { ApplicationFilter } from '../../hooks/useApplications';
-import { removeNonNumeric } from '../../utils';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { FiltersPopup } from '../Tables/FiltersPopup.component';
 

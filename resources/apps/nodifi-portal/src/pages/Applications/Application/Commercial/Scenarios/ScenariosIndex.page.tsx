@@ -8,11 +8,11 @@ import {
   PageLoader,
   PageTitle,
   ScenariosTable,
-  updateDocumentTitle,
   useCreateScenario,
   useNotifications,
   useRoleTree,
 } from '@nodifi/ui';
+import { updateDocumentTitle } from '@nodifi/utils';
 import { ReactElement, useCallback, useMemo } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 

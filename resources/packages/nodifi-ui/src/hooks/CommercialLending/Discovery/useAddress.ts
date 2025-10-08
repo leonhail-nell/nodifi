@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 import { EditAddressDrawerSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.People.Data.Responses.OccupancyData
@@ -47,7 +47,7 @@ const transformResponse = (
 
 export const useAddress = (application?: string, occupancy?: string) => {
   return useQuery({
-    queryKey: QueryKeys.applications.forms.people.address(application ?? '', occupancy ?? ''),
+    queryKey: queryKeys.applications.forms.people.address(application ?? '', occupancy ?? ''),
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.OccupancyData> =>
       clientApi.get(`applications/${application}/forms/people/addresses/${occupancy}`),
     enabled: !!application && !!occupancy,

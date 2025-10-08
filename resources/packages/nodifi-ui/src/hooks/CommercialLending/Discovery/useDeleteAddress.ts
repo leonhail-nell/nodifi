@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys } from '../../../utils';
 
 export interface DeleteAddressParams {
   application: string;
@@ -16,7 +16,7 @@ export const useDeleteAddress = () => {
     mutationFn: ({ application, person, occupancy }: DeleteAddressParams) =>
       clientApi.delete(`applications/${application}/forms/people/${person}/addresses/${occupancy}`),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.index(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.index(application) });
     },
   });
 };

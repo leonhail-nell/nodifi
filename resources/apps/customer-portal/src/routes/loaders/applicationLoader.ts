@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { NodifiEnumApplicantType } from '@nodifi/types';
-import { QueryKeys } from '@nodifi/ui';
+import { queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router-dom';
 import { paths } from '../paths';
@@ -12,7 +12,7 @@ export interface ApplicationLoaderProps {
 
 const fetchApplicationType = async ({ queryClient, application }: ApplicationLoaderProps) => {
   const applicationData = await queryClient.fetchQuery<App.Data.Applications.ApplicationData>({
-    queryKey: QueryKeys.applications.show(application || ''),
+    queryKey: queryKeys.applications.show(application || ''),
     queryFn: () => clientApi.get(`applications/${application}`),
   });
 

@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
+import { queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router-dom';
 import { paths } from '../paths';
@@ -12,7 +12,7 @@ interface GuarantorLoaderProps {
 
 export const guarantorLoader = async ({ queryClient, application, structure }: GuarantorLoaderProps) => {
   const roleTree = await queryClient.fetchQuery<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData>({
-    queryKey: QueryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),
+    queryKey: queryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),
     queryFn: () => clientApi.get(`applications/${application}/forms/role-tree/guarantor`),
   });
 

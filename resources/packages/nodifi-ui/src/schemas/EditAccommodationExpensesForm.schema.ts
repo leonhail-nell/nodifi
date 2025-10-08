@@ -1,6 +1,6 @@
 import { NodifiEnumValuesFrequency } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
 import z from 'zod';
-import { removeNonNumeric } from '../utils';
 
 export const editAccommodationExpensesFormSchema = z.object({
   kind: z.string().nullable(),

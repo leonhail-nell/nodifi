@@ -1,8 +1,8 @@
 import { Divider, Stack } from '@mui/material';
+import { totalExpenses } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { ExpensesSchemaType } from '../../../schemas';
-import { totalExpenses } from '../../../utils';
 import { ExpenseHeading } from './ExpenseHeading.component';
 import { ExpenseItem } from './ExpenseItem.component';
 import { ExpensesProps } from './MonthlyLivingExpenses.component';

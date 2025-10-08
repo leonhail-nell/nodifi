@@ -1,5 +1,5 @@
+import { removeNonNumeric } from '@nodifi/utils';
 import z from 'zod';
-import { removeNonNumeric } from '../utils';
 
 export const initialPreferencesFormSchema = z.object({
   preferredLoanAmount: z.string().transform(removeNonNumeric),

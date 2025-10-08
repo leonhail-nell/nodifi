@@ -1,7 +1,6 @@
 import { DirectIntegrationsLayout } from '@/components/Layout/DirectIntegrationsLayout.component';
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
-import { convertModule } from '@nodifi/utils';
+import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
 import { redirect, RouteObject } from 'react-router-dom';
@@ -34,12 +33,12 @@ export const directIntegrationsRoutes = ({ queryClient }: { queryClient: QueryCl
             user: App.Data.UserData;
             tenant: App.Data.TenantData;
           }>({
-            queryKey: QueryKeys.users.current,
+            queryKey: queryKeys.users.current,
             queryFn: () => clientApi.get('users/current-user'),
           });
 
           const applicationData = await queryClient.fetchQuery<App.Data.Applications.ApplicationData>({
-            queryKey: QueryKeys.applications.details(params.application),
+            queryKey: queryKeys.applications.details(params.application),
             queryFn: () => clientApi.get(`applications/${params.application}`),
           });
 

@@ -37,10 +37,8 @@ export {
 } from './labelHandling';
 export { parseAbrResults } from './parseAbrResults';
 export { parseLenders } from './parseLenders';
-export { QueryKeys } from './queryKeys';
 export { transformQuote, transformQuoteForMutation, transformRunQuoteResponse } from './quotes';
 export { referenceKindFrom } from './referenceKindFrom';
-export { removeNonNumeric } from './removeNonNumeric';
 export {
   createNodeEdges,
   getLayoutedElements,
@@ -48,9 +46,6 @@ export {
   getNodesAndEdgesFromStructure,
   getRoleTreeNodes,
 } from './roleTree';
-export { toPascalCase } from './toPascalCase';
-export { totalExpenses } from './totalExpenses';
-export { transformAppNameForPdf } from './transformAppNameForPdf';
 export { transformBusinessDataResponse } from './transformBusinessData';
 export { transformEnquiryResponse } from './transformEnquiryData';
 export { transformKeyContactDataResponse } from './transformKeyContactData';
@@ -60,5 +55,3 @@ export {
   transformStringToCurrency,
 } from './transformNumberToCurrency';
 export { transformPeriodResponseData } from './transformPeriodResponseData';
-export { updateDocumentTitle } from './updateDocumentTitle';
-export { validProductTypes } from './validProductTypes';

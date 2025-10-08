@@ -1,5 +1,5 @@
+import { transformAppNameForPdf } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { transformAppNameForPdf } from '../../utils';
 
 describe('transformAppNameForPdf function', () => {
   it('should transform long name to limit 32 characters', () => {

@@ -4,8 +4,8 @@ import {
   EquifaxEnumsConsumerAccountTypeCode,
   EquifaxEnumsFormRequestPermissionType,
 } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
 import z from 'zod';
-import { removeNonNumeric } from '../utils';
 
 export const EquifaxReportsApplyOptionsSchema = z.object({
   accountTypeCode: z.nativeEnum(

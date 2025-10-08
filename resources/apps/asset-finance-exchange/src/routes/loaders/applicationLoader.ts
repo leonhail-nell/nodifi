@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
-import { fetchApplicationType } from '@nodifi/utils';
+import { fetchApplicationType, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
 import { redirect } from 'react-router-dom';
@@ -13,7 +12,7 @@ interface ApplicationLoaderProps {
 
 export const fetchPrimaryScenario = async ({ queryClient, application }: ApplicationLoaderProps) =>
   await queryClient.fetchQuery<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData | null>({
-    queryKey: QueryKeys.applications.forms.commercialScenarios.primary(application || ''),
+    queryKey: queryKeys.applications.forms.commercialScenarios.primary(application || ''),
     queryFn: async () => {
       try {
         return await clientApi.get(`applications/${application}/forms/commercial-scenarios/primary`);

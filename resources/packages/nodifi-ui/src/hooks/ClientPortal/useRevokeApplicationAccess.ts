@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys } from '../../utils';
 
 type UseRevokeApplicationAccessType = {
   application: string;
@@ -15,7 +15,7 @@ export const useRevokeApplicationAccess = () => {
       clientApi.post(`applications/${application}/enablement/client-portal/revoke`, { person: personId }),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({
-        queryKey: QueryKeys.applications.enablement.clientPortal(application),
+        queryKey: queryKeys.applications.enablement.clientPortal(application),
       });
     },
   });

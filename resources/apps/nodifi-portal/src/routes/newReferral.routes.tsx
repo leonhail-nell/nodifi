@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { QueryKeys } from '@nodifi/ui';
-import { convertModule } from '@nodifi/utils';
+import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect, RouteObject } from 'react-router-dom';
 import { crmLoader } from './loaders/crmLoader';
@@ -19,7 +18,7 @@ export const newReferralRoutes = ({ queryClient }: { queryClient: QueryClient })
             user: App.Data.UserData;
             tenant: App.Data.TenantData;
           }>({
-            queryKey: QueryKeys.users.current,
+            queryKey: queryKeys.users.current,
             queryFn: () => clientApi.get('users/current-user'),
           });
 

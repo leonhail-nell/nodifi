@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { removeNonNumeric } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
@@ -8,7 +9,6 @@ import { Modal, PaymentTermOptions } from '../../constants';
 import { useGetBidSecondaryLender, useLenders, useModal, useUpdateBidSecondaryLender } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EditBidSecondaryLenderFormSchemaType, editBidSecondaryLenderFormSchema } from '../../schemas';
-import { removeNonNumeric } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';

@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfApplicationFormsEnumsIdInformationType } from '@nodifi/types';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys } from '../../utils';
 
 type DeletePersonIdInformationRequest = {
   application: string;
@@ -18,7 +18,7 @@ export const useDeletePersonIdInformation = () => {
         idType,
       }),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application) });
     },
   });
 };

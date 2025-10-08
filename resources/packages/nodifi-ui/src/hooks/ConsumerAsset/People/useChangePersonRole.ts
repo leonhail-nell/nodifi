@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys } from '../../../utils';
 
 type ChangePersonRoleRequest = {
   application: string;
@@ -17,7 +17,7 @@ export const useChangePersonRole = () => {
         partKind,
       }),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application) });
     },
   });
 };

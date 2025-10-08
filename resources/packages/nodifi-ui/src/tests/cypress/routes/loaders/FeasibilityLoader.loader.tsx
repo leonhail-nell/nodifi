@@ -1,8 +1,8 @@
+import { updateDocumentTitle } from '@nodifi/utils';
 import { ReactNode } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { PageLoader } from '../../../../components';
 import { useRoleTree } from '../../../../hooks';
-import { updateDocumentTitle } from '../../../../utils';
 
 interface FeasibilityLoaderProps {
   children: ReactNode;

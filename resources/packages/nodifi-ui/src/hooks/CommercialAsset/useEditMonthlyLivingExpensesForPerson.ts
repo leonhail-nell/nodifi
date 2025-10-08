@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ExpensesSchemaType } from '../../schemas';
-import { QueryKeys } from '../../utils';
 
 type EditMonthlyLivingExpensesRequest = {
   application: string;
@@ -32,7 +32,7 @@ export const useEditMonthlyLivingExpensesForPerson = ({ onSuccess, onError }: Us
     onSuccess: (_, { application, person }) => {
       onSuccess?.();
       queryClient.resetQueries({
-        queryKey: QueryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
+        queryKey: queryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
       });
     },
     onError: () => onError?.(),

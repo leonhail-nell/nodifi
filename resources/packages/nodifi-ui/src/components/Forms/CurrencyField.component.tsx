@@ -1,10 +1,10 @@
 import { InputAdornment, TextField, TextFieldProps } from '@mui/material';
-import { isNumber } from 'lodash';
+import { removeNonNumeric } from '@nodifi/utils';
 import { ReactNode, useCallback } from 'react';
 import { Control, Controller, ControllerProps, FieldPath, FieldValues, RegisterOptions } from 'react-hook-form';
 import { NumberFormatValues, NumericFormat, NumericFormatProps } from 'react-number-format';
 import { MAX_CURRENCY_VALUE, MIN_CURRENCY_VALUE } from '../../constants';
-import { removeNonNumeric } from '../../utils';
+import { isNumber } from '../../utils';
 
 export interface CurrencyFieldProps<
   TFieldValues extends FieldValues = FieldValues,

@@ -12,8 +12,8 @@ import {
   TypeOfEnumsApplicationsProductType,
   TypeOfNodifiEnumValuesFrequency,
 } from '@nodifi/types';
+import { validProductTypes } from '@nodifi/utils';
 import { LoanMapType } from '../types';
-import { validProductTypes } from '../utils';
 
 export const LoanType = {
   Secured: 'Secured',

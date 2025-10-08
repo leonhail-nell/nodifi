@@ -1,6 +1,6 @@
 import { t } from '@nodifi/i18n';
+import { removeNonNumeric } from '@nodifi/utils';
 import { z } from 'zod';
-import { removeNonNumeric } from '../utils';
 
 export const scenarioEntitySecuritySchema = z.object({
   key: z.string(),

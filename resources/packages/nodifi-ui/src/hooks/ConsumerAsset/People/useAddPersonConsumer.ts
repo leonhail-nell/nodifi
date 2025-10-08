@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AddPersonConsumerFormSchemaType } from '../../../schemas';
-import { QueryKeys } from '../../../utils';
 
 type AddPersonConsumerRequest = {
   application: string;
@@ -23,10 +23,10 @@ export const useAddPersonConsumer = () => {
       );
     },
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application) });
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'incomes'] });
-      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.details(application) });
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'forms', 'role-tree', 'people', 'attached'],
       });

@@ -3,8 +3,8 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
-import { ApplicationErrorBoundary, PageLoader, QueryKeys } from '@nodifi/ui';
-import { convertModule } from '@nodifi/utils';
+import { ApplicationErrorBoundary, PageLoader } from '@nodifi/ui';
+import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { applicationsRoutes } from './applications.routes';
@@ -48,7 +48,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             index: true,
             loader: async () => {
               queryClient.invalidateQueries({
-                predicate: (query) => query.queryKey === QueryKeys.accountSettings.group.theme,
+                predicate: (query) => query.queryKey === queryKeys.accountSettings.group.theme,
               });
               return redirect(paths.applications.href());
             },

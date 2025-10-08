@@ -1,12 +1,12 @@
 import { Autocomplete, InputAdornment, TextField } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFrequency } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useFormState, useWatch } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
 import { DateFormat, LoanPaymentFrequencyOptions, PaymentTermOptions } from '../../constants';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
-import { removeNonNumeric } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { DatePickerField } from '../Forms/DatePickerField.component';

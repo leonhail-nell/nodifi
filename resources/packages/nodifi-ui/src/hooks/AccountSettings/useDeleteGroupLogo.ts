@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfAccountSettingsGroupEnumBrandImageType } from '@nodifi/types';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys } from '../../utils';
 
 export const useDeleteGroupLogo = () => {
   const queryClient = useQueryClient();
@@ -10,6 +10,6 @@ export const useDeleteGroupLogo = () => {
     mutationFn: (type: TypeOfAccountSettingsGroupEnumBrandImageType) => {
       return clientApi.delete(`/account-settings/group/logo/${type}`);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: QueryKeys.accountSettings.group.theme }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.accountSettings.group.theme }),
   });
 };

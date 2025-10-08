@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { GroupSettingsThemeSchemaType } from '../../schemas';
-import { QueryKeys } from '../../utils';
 
 export const useUpdateGroupTheme = () => {
   const queryClient = useQueryClient();
@@ -12,6 +12,6 @@ export const useUpdateGroupTheme = () => {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: QueryKeys.accountSettings.group.theme }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.accountSettings.group.theme }),
   });
 };
