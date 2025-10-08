@@ -39,9 +39,9 @@ php artisan migrate --database="quotes" --path="database/migrations/quotes"
 php artisan migrate --database="knowledge" --path="database/migrations/knowledge"
 php artisan db:seed --class="Database\Seeders\Quotes\QuotesSystemSeeder" --database="quotes"
 php artisan db:seed --class="Database\Seeders\IntroducerPortalUserSeeder"
+php artisan db:seed --class="Database\Seeders\CustomerPortalUserSeeder"
 php artisan db:seed --class="Database\Seeders\Tenant\App\InsightsInteractionPromptsSeeder"
 php artisan db:seed --class="Database\Seeders\Knowledge\HemsTableSeeder" --database="knowledge"
-php artisan db:seed --class="Database\Seeders\IntroducerPortalUserSeeder"
 
 echo "# Fix permissions for Apache #"
 

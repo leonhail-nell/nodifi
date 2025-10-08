@@ -6829,12 +6829,6 @@ parameters:
 			path: app/Http/Responses/DashboardMetrics.php
 
 		-
-			message: '#^Method Illuminate\\Http\\RedirectResponse\:\:withNotification\(\) invoked with 3 parameters, 1 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: app/Http/Responses/InertiaError.php
-
-		-
 			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Asset\>\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1

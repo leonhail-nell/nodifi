@@ -1,6 +1,4 @@
-import { paths } from '@/routes/paths';
-import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
-import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
+import { navigationItems } from '@/constants/navigation';
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation } from '@nodifi/ui';
@@ -9,19 +7,6 @@ import { Outlet, ScrollRestoration } from 'react-router-dom';
 export const DefaultLayout = () => {
   const { logout } = useAuth();
   const theme = useTheme();
-
-  const navigationItems = [
-    {
-      route: paths.applications.path,
-      label: 'My Applications',
-      icon: SummarizeOutlined,
-    },
-    {
-      route: paths.accountSettings.path,
-      label: 'My Account',
-      icon: AccountCircleOutlined,
-    },
-  ];
 
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100dvh', width: '100%' }}>

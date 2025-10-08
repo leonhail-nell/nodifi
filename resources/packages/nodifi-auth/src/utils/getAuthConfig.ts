@@ -14,7 +14,12 @@ export const getAuthConfig = (): AuthConfig => {
     twoFactorConfirmRoute: `${window.appConfig.authUrl}/two-factor-confirm`,
     forgotPasswordRoute: `${window.appConfig.authUrl}/forgot-password`,
     accountSetupRoute: `${window.appConfig.authUrl}/account-setup`,
-    axiosInstance: axios.create(),
+    axiosInstance: axios.create({
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+    }),
     usernameKey: "",
   };
 };

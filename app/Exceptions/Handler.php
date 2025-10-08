@@ -32,23 +32,8 @@ class Handler extends ExceptionHandler
             return $this->renderJsonApi($request, $exception);
         }
 
-        if ($this->isInertia($request)) {
-            Log::info('Rendering Inertia error.');
-
-            return InertiaError::make(
-                parent::render($request, $exception),
-                $exception
-            )->toResponse($request);
-        }
-
         Log::info('Rendering default error.');
 
         return parent::render($request, $exception);
-    }
-
-    private function isInertia(Request $request): bool
-    {
-        return config('app.env') === 'production'
-            && ($request->acceptsHtml() || $request->inertia());
     }
 }
