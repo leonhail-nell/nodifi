@@ -1,7 +1,6 @@
 import { Divider, ListItem, ListItemButton, ListItemText, Stack, TextField } from '@mui/material';
-import { filterCommercialEntities } from '@nodifi/utils';
+import { filterCommercialEntities, getBusinessPrimaryLabel, getBusinessSecondaryLabel } from '@nodifi/utils';
 import { memo, useMemo, useState } from 'react';
-import { getBusinessPrimaryLabel, getBusinessSecondaryLabel } from '../../../../utils';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 export interface EntitySearchProps {

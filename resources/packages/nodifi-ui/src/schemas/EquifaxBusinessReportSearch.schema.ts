@@ -1,7 +1,7 @@
 import { t } from '@nodifi/i18n';
 import { EquifaxEnumsOrganisationSearchMethod } from '@nodifi/types';
+import { isValidABN, isValidACN } from '@nodifi/utils';
 import { z } from 'zod';
-import { isValidABN, isValidACN } from '../utils';
 
 export const EquifaxBusinessReportSearchSchema = z
   .object({

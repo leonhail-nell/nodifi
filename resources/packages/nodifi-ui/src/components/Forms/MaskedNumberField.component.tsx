@@ -1,9 +1,8 @@
 import { InputAdornment, TextField, TextFieldProps } from '@mui/material';
-import { removeNonNumeric } from '@nodifi/utils';
+import { isNumber, removeNonNumeric } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Control, Controller, FieldPath, FieldValues, RegisterOptions } from 'react-hook-form';
 import { NumberFormatValues, NumericFormat, NumericFormatProps } from 'react-number-format';
-import { isNumber } from '../../utils';
 
 interface MaskedNumberFieldProps<
   TFieldValues extends FieldValues = FieldValues,

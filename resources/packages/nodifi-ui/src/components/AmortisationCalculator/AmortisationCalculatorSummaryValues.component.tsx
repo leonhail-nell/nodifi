@@ -1,8 +1,8 @@
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import { ProductType } from '../../constants';
-import { itemExists } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 

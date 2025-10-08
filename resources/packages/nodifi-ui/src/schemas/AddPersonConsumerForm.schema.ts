@@ -1,7 +1,7 @@
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPart } from '@nodifi/types';
+import { isValidAustralianMobileNumber } from '@nodifi/utils';
 import z from 'zod';
-import { isValidAustralianMobileNumber } from '../utils';
 
 export const addPersonConsumerFormSchema = z
   .object({

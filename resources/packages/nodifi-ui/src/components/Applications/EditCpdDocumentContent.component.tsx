@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
 import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
-import { transformAppNameForPdf } from '@nodifi/utils';
+import { itemExists, transformAppNameForPdf } from '@nodifi/utils';
 import { startCase } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -19,7 +19,6 @@ import {
 } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '../../schemas';
-import { itemExists } from '../../utils';
 import { ClientPreferencesAndPriorities } from '../common/ClientPreferencesAndPriorities.component';
 import { UnsavedChangesDialog } from '../FinancialScorecard/UnsavedChangesDialog.component';
 import { CpdDocumentEditorForm } from './CpdDocumentEditorForm.component';

@@ -1,5 +1,5 @@
+import { isNonFutureDate, isValidABN, isValidACN, isValidAustralianPhoneNumber, isValidVIN } from '@nodifi/utils';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { isNonFutureDate, isValidABN, isValidACN, isValidAustralianPhoneNumber, isValidVIN } from '../../utils';
 
 beforeAll(() => {
   vi.setSystemTime(new Date(2020, 0, 1));

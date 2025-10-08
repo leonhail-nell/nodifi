@@ -1,6 +1,6 @@
 import { NodifiEnumBodyType, NodifiEnumFuelType, NodifiEnumTransmission, NodifiEnumValuesState } from '@nodifi/types';
+import { isNonFutureDate } from '@nodifi/utils';
 import { z } from 'zod';
-import { isNonFutureDate } from '../utils';
 
 export const additionalInformationSchema = z.object({
   nvic: z.string(),

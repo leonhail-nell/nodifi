@@ -1,5 +1,5 @@
+import { isMultibankComplete } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { isMultibankComplete } from '../../utils';
 
 describe('isMultibankComplete', () => {
   it.each([

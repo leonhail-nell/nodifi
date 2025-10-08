@@ -6,9 +6,8 @@ import {
   NodifiEnumValuesPersonalLoanReason,
   NodifiEnumValuesSaleType,
 } from '@nodifi/types';
-import { dateInUtc } from '@nodifi/utils';
+import { dateInUtc, isNonFutureDate } from '@nodifi/utils';
 import { z } from 'zod';
-import { isNonFutureDate } from '../utils';
 import { fixedPaymentSchema } from './FixedPayment.schema';
 
 export const feeRequirementsSchema = z.object({

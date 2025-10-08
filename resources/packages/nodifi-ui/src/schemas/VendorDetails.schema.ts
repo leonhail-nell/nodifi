@@ -1,7 +1,7 @@
 import { t } from '@nodifi/i18n';
 import { EnumsPurchasesVendorType } from '@nodifi/types';
+import { isValidAustralianPhoneNumber } from '@nodifi/utils';
 import z from 'zod';
-import { isValidAustralianPhoneNumber } from '../utils';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const vendorDetailsSchema = z.object({

@@ -1,9 +1,9 @@
 import { Autocomplete, createFilterOptions, FilterOptionsState, List, TextField, Typography } from '@mui/material';
+import { isValidAustralianMobileNumber } from '@nodifi/utils';
 import { Children, cloneElement, isValidElement, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { DocumentCollectionSendToOptionsType } from '../../../types';
-import { isValidAustralianMobileNumber } from '../../../utils';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DocumentCollectionRequestsRecipientListItem } from './DocumentCollectionRequestsRecipientListItem.component';
 

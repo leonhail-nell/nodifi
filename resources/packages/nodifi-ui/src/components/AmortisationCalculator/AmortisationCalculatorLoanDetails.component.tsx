@@ -1,7 +1,7 @@
 import { Autocomplete, Box, InputAdornment, TextField } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFrequency, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
-import { calculateTermsInMonths } from '@nodifi/utils';
+import { calculateTermsInMonths, itemExists } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useFormState, useWatch } from 'react-hook-form';
 import {
@@ -11,7 +11,6 @@ import {
   ProductType,
 } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
-import { itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../Forms/DatePickerField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';

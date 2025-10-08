@@ -1,5 +1,5 @@
+import { isValidABN } from '@nodifi/utils';
 import z from 'zod';
-import { isValidABN } from '../utils';
 
 export const addScenarioFormSchema = z.object({
   name: z.string().min(1, { message: 'Name is required' }),

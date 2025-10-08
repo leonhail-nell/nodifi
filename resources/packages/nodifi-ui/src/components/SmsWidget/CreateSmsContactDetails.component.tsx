@@ -9,12 +9,12 @@ import {
   Typography,
   createFilterOptions,
 } from '@mui/material';
+import { isValidAustralianMobileNumberPrefix } from '@nodifi/utils';
 import { memo, useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { patternFormatter } from 'react-number-format';
 import { AustralianMobilePatterns } from '../../constants';
 import { CreateSmsSchemaType } from '../../schemas';
-import { isValidAustralianMobileNumberPrefix } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
 export interface CreateSmsContactDetailsProps {

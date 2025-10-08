@@ -1,6 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsIncome } from '@nodifi/types';
-import { itemDoesNotExist, itemExists } from '../../../utils';
+import { itemDoesNotExist, itemExists } from '@nodifi/utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 

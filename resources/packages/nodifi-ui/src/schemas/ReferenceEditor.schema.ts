@@ -1,7 +1,7 @@
 import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@nodifi/types';
+import { isValidAustralianPhoneNumber } from '@nodifi/utils';
 import { z } from 'zod';
 import { addressFieldFormSchema } from '.';
-import { isValidAustralianPhoneNumber } from '../utils';
 
 export const referenceEditorFormSchema = z
   .object({

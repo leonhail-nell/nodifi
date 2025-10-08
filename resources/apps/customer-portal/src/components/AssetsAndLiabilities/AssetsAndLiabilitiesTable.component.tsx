@@ -7,7 +7,7 @@ import {
   monthlyExpenseKinds,
   owingKinds,
 } from '@nodifi/ui/src/constants';
-import { itemExists } from '@nodifi/ui/src/utils';
+import { itemExists } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 
 type AssetsAndLiabilitiesTableProps = {

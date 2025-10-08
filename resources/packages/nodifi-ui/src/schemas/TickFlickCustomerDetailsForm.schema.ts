@@ -1,5 +1,5 @@
+import { isValidAustralianPhoneNumber } from '@nodifi/utils';
 import z from 'zod';
-import { isValidAustralianPhoneNumber } from '../utils';
 
 export const tickFlickCustomerDetailsFormSchema = z.object({
   firstName: z.string().min(1, {

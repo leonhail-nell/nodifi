@@ -1,6 +1,6 @@
 import { t } from '@nodifi/i18n';
+import { isValidACN } from '@nodifi/utils';
 import z from 'zod';
-import { isValidACN } from '../utils';
 
 export const EquifaxCompanyFileCurrentFormSchema = z.object({
   acn: z

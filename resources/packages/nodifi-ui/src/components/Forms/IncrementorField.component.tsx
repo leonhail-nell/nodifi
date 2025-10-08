@@ -1,10 +1,10 @@
 import Add from '@mui/icons-material/Add';
 import Remove from '@mui/icons-material/Remove';
 import { IconButton, TextField, TextFieldProps } from '@mui/material';
+import { isNumber } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Control, Controller, FieldPath, FieldValues, RegisterOptions } from 'react-hook-form';
 import { NumberFormatValues, NumericFormat, NumericFormatProps } from 'react-number-format';
-import { isNumber } from '../../utils';
 
 interface IncrementorFieldProps<
   TFieldValues extends FieldValues = FieldValues,

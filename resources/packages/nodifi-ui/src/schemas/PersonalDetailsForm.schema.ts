@@ -1,6 +1,6 @@
 import { t } from '@nodifi/i18n';
+import { isValidAustralianPhoneNumber } from '@nodifi/utils';
 import z from 'zod';
-import { isValidAustralianPhoneNumber } from '../utils';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const personalDetailsFormSchema = z

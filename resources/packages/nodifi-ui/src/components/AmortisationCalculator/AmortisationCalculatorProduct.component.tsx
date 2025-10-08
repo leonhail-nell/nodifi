@@ -1,5 +1,6 @@
 import { Autocomplete, Box, TextField } from '@mui/material';
 import { EnumsLenderSlug, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormRegister, useFormState, UseFormWatch } from 'react-hook-form';
 import {
@@ -9,7 +10,6 @@ import {
   TypeOfProductType,
 } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
-import { itemExists } from '../../utils';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 

@@ -17,6 +17,7 @@ import {
   EquifaxEnumsFormRequestReportMethod,
   EquifaxEnumsInterfaceScoreCard,
 } from '@nodifi/types';
+import { itemDoesNotExist } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { startCase } from 'lodash';
 import { useMemo } from 'react';
@@ -34,7 +35,6 @@ import {
 import { DateFormat, EquifaxReportIconMap } from '../../constants';
 import { EquifaxApplicationApplySchemaType } from '../../schemas';
 import { EquifaxApplyPersonData, EquifaxReportMethodEnum } from '../../types';
-import { itemDoesNotExist } from '../../utils';
 
 interface EquifaxApplicationApplyFormProps {
   control: Control<EquifaxApplicationApplySchemaType>;

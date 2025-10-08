@@ -1,5 +1,5 @@
+import { isValidFileType } from '@nodifi/utils';
 import { useCallback } from 'react';
-import { isValidFileType } from '../utils';
 
 type DownloadOptions = {
   data: Blob;

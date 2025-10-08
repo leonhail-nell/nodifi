@@ -2,13 +2,13 @@ import CheckCircleOutlineOutlined from '@mui/icons-material/CheckCircleOutlineOu
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Button, Stack, Typography } from '@mui/material';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
+import { itemDoesNotExist } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Modal, ProductType } from '../../constants';
 import { useModal, useSaveLoanDetails } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import { SelectedApplicationQuote } from '../../types';
-import { itemDoesNotExist } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { ApplicationQuoteDetails } from './ApplicationQuoteDetails.component';

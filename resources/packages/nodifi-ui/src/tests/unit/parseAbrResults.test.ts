@@ -1,5 +1,5 @@
+import { parseAbrResults } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { parseAbrResults } from '../../utils';
 
 describe('parseAbrResults function', () => {
   it('should return undefined when data is undefined', () => {

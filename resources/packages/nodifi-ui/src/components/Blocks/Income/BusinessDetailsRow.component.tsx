@@ -1,6 +1,5 @@
 import { NodifiEnumKindsIncome } from '@nodifi/types';
-import { formatAbn } from '@nodifi/utils';
-import { itemExists } from '../../../utils';
+import { formatAbn, itemExists } from '@nodifi/utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';

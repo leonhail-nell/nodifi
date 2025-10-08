@@ -1,5 +1,5 @@
+import { isValidAustralianMobileNumberPrefix } from '@nodifi/utils';
 import { describe, expect, test } from 'vitest';
-import { isValidAustralianMobileNumberPrefix } from '../../utils';
 
 describe('isValidAustralianMobileNumber function', () => {
   test.each([

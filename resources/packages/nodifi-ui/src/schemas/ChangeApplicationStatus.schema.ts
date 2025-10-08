@@ -1,8 +1,7 @@
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { dateInUtc } from '@nodifi/utils';
+import { dateInUtc, isNonFutureDate } from '@nodifi/utils';
 import z from 'zod';
-import { isNonFutureDate } from '../utils';
 
 export const changeApplicationStatusSchema = z
   .object({

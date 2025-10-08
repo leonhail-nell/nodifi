@@ -1,9 +1,8 @@
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { formatNumber } from '@nodifi/utils';
+import { formatNumber, itemDoesNotExist } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { memo } from 'react';
 import { DateFormat } from '../../../constants';
-import { itemDoesNotExist } from '../../../utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 

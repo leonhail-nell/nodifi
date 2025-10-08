@@ -1,6 +1,6 @@
 import { t } from '@nodifi/i18n';
+import { isValidAustralianMobileNumberPrefix } from '@nodifi/utils';
 import z from 'zod';
-import { isValidAustralianMobileNumberPrefix } from '../utils';
 
 export const createReferralFormSchema = z
   .object({

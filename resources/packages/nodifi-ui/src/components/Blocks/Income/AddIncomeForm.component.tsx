@@ -1,8 +1,8 @@
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { EditIncomeFormSchemaType } from '../../../schemas';
-import { itemExists } from '../../../utils';
 import { IndividualIncomeDetails } from './IndividualIncomeDetails.component';
 import { IndividualIncomeOverview } from './IndividualIncomeOverview.component';
 

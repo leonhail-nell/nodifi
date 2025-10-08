@@ -1,9 +1,8 @@
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesCountry, NodifiEnumValuesMedicareColourOfCard, NodifiEnumValuesState } from '@nodifi/types';
-import { dateInUtc } from '@nodifi/utils';
+import { dateInUtc, isNonFutureDate, isNull } from '@nodifi/utils';
 import { isBefore } from 'date-fns';
 import z from 'zod';
-import { isNonFutureDate, isNull } from '../utils';
 
 export const idInformationSchema = z.object({
   driversLicence: z.object({

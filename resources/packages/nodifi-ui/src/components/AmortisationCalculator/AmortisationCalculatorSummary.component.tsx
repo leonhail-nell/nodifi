@@ -7,11 +7,11 @@ import {
   TypeOfCalculatorsStructuredPaymentsEnumsPaymentFrequency,
   TypeOfEnumsApplicationsProductType,
 } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
 import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
-import { itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';

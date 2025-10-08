@@ -1,5 +1,5 @@
+import { isValidAccountNumber } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { isValidAccountNumber } from '../../utils';
 
 describe('isValidAccountNumber function', () => {
   it('should check if the given value is a account number', () => {

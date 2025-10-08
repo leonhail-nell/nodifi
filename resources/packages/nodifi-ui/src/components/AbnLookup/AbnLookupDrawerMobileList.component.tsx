@@ -1,6 +1,6 @@
 import { Chip, CircularProgress, ListItem, ListItemIcon, Radio, Stack, Typography } from '@mui/material';
+import { ParsedAbrResult } from '@nodifi/utils';
 import { memo, ReactElement } from 'react';
-import { ParsedAbrResult } from '../../utils/parseAbrResults';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { ParseNameSearchResultsInterface } from './AbnLookup.component';

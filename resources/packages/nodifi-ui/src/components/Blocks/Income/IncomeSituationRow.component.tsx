@@ -1,8 +1,8 @@
 import { Box } from '@mui/material';
 import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { DateFormat } from '../../../constants';
-import { itemExists } from '../../../utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 

@@ -1,7 +1,7 @@
 import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesResidentialSituation } from '@nodifi/types';
-import { isNull } from 'lodash';
+import { isNull } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormSetValue, useFormState, useWatch } from 'react-hook-form';
 import {

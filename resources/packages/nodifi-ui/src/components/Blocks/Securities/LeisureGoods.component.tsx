@@ -1,10 +1,10 @@
 import { Autocomplete, TextField } from '@mui/material';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
+import { itemDoesNotExist, itemExists } from '@nodifi/utils';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
 import { fuelTypeOptions, stateOptions, transmissionOptions } from '../../../constants';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
-import { itemDoesNotExist, itemExists } from '../../../utils';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../../Forms/MaskedNumberField.component';

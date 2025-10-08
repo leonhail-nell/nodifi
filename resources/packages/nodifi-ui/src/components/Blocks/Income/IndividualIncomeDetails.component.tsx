@@ -1,9 +1,9 @@
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome } from '@nodifi/types';
+import { itemDoesNotExist, itemExists } from '@nodifi/utils';
 import { Control, Controller, UseFormRegister, useFormState } from 'react-hook-form';
 import { incomeFrequencyOptions } from '../../../constants';
 import { EditIncomeFormSchemaType } from '../../../schemas';
-import { itemDoesNotExist, itemExists } from '../../../utils';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';

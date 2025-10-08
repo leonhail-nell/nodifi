@@ -1,12 +1,12 @@
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useCallback, useMemo } from 'react';
 import { Control, UseFormSetValue, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
-import { itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { CurrencyField } from '../Forms/CurrencyField.component';

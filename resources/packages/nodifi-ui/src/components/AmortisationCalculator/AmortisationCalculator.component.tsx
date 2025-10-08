@@ -26,8 +26,8 @@ import {
 import Grid from '@mui/material/Grid2';
 import { t } from '@nodifi/i18n';
 import { EnumsFinancialMethod, EnumsLenderSlug, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { isNumber, itemExists } from '@nodifi/utils';
 import currency from 'currency.js';
-import { isNumber } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { UseFormReturn, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { AmortisationCalculatorPaymentFrequencyDefault, ProductType, TypeOfProductType } from '../../constants';
@@ -38,7 +38,6 @@ import {
   StructuredPaymentsFormSchemaType,
   structuredPaymentsFormSchema,
 } from '../../schemas';
-import { itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { AutocompleteField } from '../Forms/AutocompleteField.component';

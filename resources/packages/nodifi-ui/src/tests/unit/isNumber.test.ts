@@ -1,5 +1,5 @@
+import { isNumber } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { isNumber } from '../../utils';
 
 describe('isNumber function', () => {
   it('should return true for numbers', () => {

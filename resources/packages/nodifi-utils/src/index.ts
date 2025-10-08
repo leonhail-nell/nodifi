@@ -34,6 +34,29 @@ export { isFile } from './isFile';
 export { isFlatFeeData } from './isFlatFeeData';
 export { isKeywordPresent } from './isKeywordPresent';
 export { isLender } from './isLender';
+export { isMultibankComplete } from './isMultibankComplete';
+export { isNonFutureDate } from './isNonFutureDate';
+export { isNull } from './isNull';
+export { isNumber } from './isNumber';
+export { isOver18 } from './isOver18';
+export { isValidABN } from './isValidABN';
+export { isValidAccountNumber } from './isValidAccountNumber';
+export { isValidACN } from './isValidACN';
+export { isValidAustralianMobileNumber, isValidAustralianMobileNumberPrefix } from './isValidAustralianMobileNumber';
+export { isValidAustralianPhoneNumber } from './isValidAustralianPhoneNumber';
+export { isValidBSB } from './isValidBSB';
+export { isValidEmail } from './isValidEmail';
+export { isValidFileType } from './isValidFileType';
+export { isValidVIN } from './isValidVIN';
+export { itemDoesNotExist, itemExists } from './itemExistsDoesNotExist';
+export {
+  getBusinessPrimaryLabel,
+  getBusinessSecondaryLabel,
+  getPersonPrimaryLabel,
+  getPersonSecondaryLabel,
+  handlePersonOption,
+} from './labelHandling';
+export { parseAbrResults, type ParsedAbrResult } from './parseAbrResults';
 export { pascalToSentence } from './pascalToSentence';
 export { queryKeys } from './queryKeys';
 export { removeNonNumeric } from './removeNonNumeric';

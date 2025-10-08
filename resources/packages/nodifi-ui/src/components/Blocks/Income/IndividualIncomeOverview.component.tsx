@@ -1,10 +1,10 @@
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
 import { NodifiEnumKindsIncome } from '@nodifi/types';
+import { itemExists } from '@nodifi/utils';
 import { differenceInMonths } from 'date-fns';
 import { Control, Controller, UseFormRegister, useFormState, useWatch } from 'react-hook-form';
 import { DateFormat, EmploymentJobStatusOptions, IncomeSituationOptions } from '../../../constants';
 import { EditIncomeFormSchemaType } from '../../../schemas';
-import { itemExists } from '../../../utils';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../../Forms/DatePickerField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';

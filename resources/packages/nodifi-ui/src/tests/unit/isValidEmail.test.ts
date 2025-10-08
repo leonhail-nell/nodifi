@@ -1,5 +1,5 @@
+import { isValidEmail } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { isValidEmail } from '../../utils';
 
 describe('isValidEmail function', () => {
   it('should check if the given value is a valid email', () => {

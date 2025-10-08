@@ -1,8 +1,8 @@
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '@nodifi/utils';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { AddPersonSchemaType } from '../../../../schemas';
-import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '../../../../utils';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';

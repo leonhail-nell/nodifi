@@ -4,7 +4,7 @@ import {
   NodifiEnumValuesIncomeSituation,
   TypeOfNodifiEnumValuesIncomeSituation,
 } from '@nodifi/types';
-import { itemDoesNotExist, itemExists } from '../../../utils';
+import { itemDoesNotExist, itemExists } from '@nodifi/utils';
 import { AdditionalCommentsRow } from './AdditionalCommentsRow.component';
 import { AdditionalPackageRow } from './AdditionalPackageRow.component';
 import { BaseSalaryWageDetailsRow } from './BaseSalaryWageDetailsRow.component';

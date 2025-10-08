@@ -3,6 +3,7 @@ import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import WarningIcon from '@mui/icons-material/Warning';
 import { Stack, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
+import { itemExists } from '@nodifi/utils';
 import { useMemo } from 'react';
 import {
   assetKinds,
@@ -12,7 +13,6 @@ import {
   monthlyExpenseKinds,
   owingKinds,
 } from '../../../constants';
-import { itemExists } from '../../../utils';
 
 type AssetsAndLiabilitiesTableRowProps = {
   onClick?: (row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData) => void;

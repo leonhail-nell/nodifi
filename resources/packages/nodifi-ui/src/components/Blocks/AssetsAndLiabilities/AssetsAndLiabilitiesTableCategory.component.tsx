@@ -1,12 +1,12 @@
 import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import { itemExists } from '@nodifi/utils';
 import {
   AssetsAndLiabilitiesTableSections,
   ColumnConfig,
   KeyOfAssetsAndLiabilitiesTableColumnConfig,
   TypeOfAssetsAndLiabilitiesTableSections,
 } from '../../../constants';
-import { itemExists } from '../../../utils';
 import { Motion } from '../../common/Motion';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 import { TableRowCollapse } from '../../Tables/TableRowCollapse.component';

@@ -1,9 +1,8 @@
 import { t } from '@nodifi/i18n';
 import { EquifaxEnumsFormRequestPermissionType, NodifiEnumValuesGender } from '@nodifi/types';
-import { dateInUtc } from '@nodifi/utils';
+import { dateInUtc, isNull, isOver18 } from '@nodifi/utils';
 import z from 'zod';
 import { EquifaxReportMethodEnum } from '../types';
-import { isNull, isOver18 } from '../utils';
 
 export const EquifaxApplicationApplySchema = z
   .discriminatedUnion('reportMethod', [

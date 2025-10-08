@@ -1,4 +1,4 @@
-import { isNull } from 'lodash';
+import { isNull } from '@nodifi/utils';
 import { describe, expect, test } from 'vitest';
 
 describe('isNull function', () => {

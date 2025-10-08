@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
+import { isMultibankComplete } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { useBankStatementsIframeResizer, usePostMessages } from '../../hooks';
-import { isMultibankComplete } from '../../utils';
 import { BankStatementsSecurityInformation } from './BankStatementsSecurityInformation.component';
 
 interface BankStatementsMultibankIframeProps {

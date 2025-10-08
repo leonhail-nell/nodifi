@@ -1,6 +1,6 @@
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import { isValidAustralianMobileNumber, isValidEmail } from '@nodifi/utils';
 import { z } from 'zod';
-import { isValidAustralianMobileNumber, isValidEmail } from '../utils';
 
 const documentRequestFormSchema = z
   .object({
