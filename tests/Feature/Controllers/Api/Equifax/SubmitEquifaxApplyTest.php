@@ -16,6 +16,7 @@ use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
+use App\Features\ApplicationInsights;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditScoreInsight;
@@ -675,6 +676,8 @@ describe('insights', function () {
     });
 
     it('will create credit score insights after an equifax apply report has been completed', function () {
+        Feature::for($this->application->owner)->activate(ApplicationInsights::class);
+
         expect($this->application->insights)->toBeEmpty();
 
         SubmitEquifaxApply::dispatch($this->report);
@@ -702,6 +705,16 @@ describe('insights', function () {
                     score: 720,
                 ))
             );
+    });
+
+    it('will apply credit score insights after an equifax apply report has been completed', function () {
+        Feature::for($this->application->owner)->activate(ApplicationInsights::class);
+
+        expect($this->application->insights)->toBeEmpty();
+
+        SubmitEquifaxApply::dispatch($this->report);
+
+        expect($this->primaryApplicant->refresh()->one_score)->toBe(720);
     });
 
     it('creates insights for specific entities', function () {

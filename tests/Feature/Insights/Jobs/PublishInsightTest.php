@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Features\ApplicationInsights;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
@@ -198,8 +199,11 @@ describe(class_basename(PublishInsight::class), function () {
         $this->availableInsightPublisher(EquifaxCreditScoreInsightsPublisher::class);
 
         $application = Application::factory()
+            ->owned()
             ->consumerIndividual()
             ->create();
+
+        Feature::for($application->owner)->activate(ApplicationInsights::class);
 
         $equifaxReport = EquifaxReport::factory()
             ->withParent($person = $application->getPrimaryPerson())
@@ -355,5 +359,37 @@ describe(class_basename(PublishInsight::class), function () {
                     lastReportedAt: Date::createFromDate(2014, 8, 29),
                 )),
             );
+    });
+
+    it('can apply insight data', function () {
+        $this->availableInsightPublisher(EquifaxCreditScoreInsightsPublisher::class);
+
+        $application = Application::factory()
+            ->owned()
+            ->consumerJoint()
+            ->create();
+
+        Feature::for($application->owner)->activate(ApplicationInsights::class);
+
+        $primaryApplicant = $application->getPrimaryPerson();
+
+        $equifaxReport = EquifaxReport::factory()
+            ->withParent($primaryApplicant)
+            ->create([
+                'response' => $this->xmlFixture('equifax/apply/equifax-apply-various-score-types-response'),
+            ]);
+
+        PublishInsight::dispatch(
+            to: $primaryApplicant,
+            from: DataSource::Equifax,
+            for: InsightType::CreditScore,
+            withDataFrom: $equifaxReport,
+        );
+
+        expect($primaryApplicant->refresh())
+            ->comprehensive_credit_score->toBe(610)
+            ->one_score->toBe(710)
+            ->negative_data_score->toBe(810)
+            ->one_to_one_score->toBe(910);
     });
 });

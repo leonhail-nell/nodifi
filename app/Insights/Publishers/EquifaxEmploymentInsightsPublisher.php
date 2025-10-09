@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Insights\Publishers;
 
 use App\Concerns\Xml\TriesFromXmlElement;
+use App\Insights\Concerns\DefaultApplyInsight;
 use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
@@ -20,6 +21,7 @@ use Saloon\XmlWrangler\XmlReader;
 /** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, EmploymentInsight> */
 final class EquifaxEmploymentInsightsPublisher implements InsightPublisher
 {
+    use DefaultApplyInsight;
     use TriesFromXmlElement;
 
     public function extract(Model $model): Collection

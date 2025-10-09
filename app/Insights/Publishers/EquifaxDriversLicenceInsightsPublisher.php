@@ -6,6 +6,7 @@ namespace App\Insights\Publishers;
 
 use App\Concerns\Xml\TriesFromXmlElement;
 use App\Equifax\Enums\State;
+use App\Insights\Concerns\DefaultApplyInsight;
 use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Enums\DataSource;
@@ -20,6 +21,7 @@ use Saloon\XmlWrangler\XmlReader;
 /** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, DriversLicenceInsight> */
 final class EquifaxDriversLicenceInsightsPublisher implements InsightPublisher
 {
+    use DefaultApplyInsight;
     use TriesFromXmlElement;
 
     public function extract(Model $model): Collection

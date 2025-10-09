@@ -7,6 +7,7 @@ namespace App\Insights\Publishers;
 use App\Concerns\Xml\TriesFromXmlElement;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Insights\Concerns\DefaultApplyInsight;
 use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Enums\DataSource;
@@ -24,6 +25,7 @@ use Saloon\XmlWrangler\XmlReader;
 /** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, AccountInsight> */
 final class EquifaxAccountInsightsPublisher implements InsightPublisher
 {
+    use DefaultApplyInsight;
     use TriesFromXmlElement;
 
     public function extract(Model $model): Collection

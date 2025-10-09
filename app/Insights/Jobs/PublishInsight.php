@@ -42,16 +42,20 @@ final class PublishInsight implements ShouldQueue
                 continue;
             }
 
-            $this->createOrReplaceInsights($processor->extract($this->withDataFrom));
+            $processor
+                ->extract($this->withDataFrom)
+                ->pipeThrough([$this->createOrReplaceInsights(...)])
+                ->each($processor->apply(...));
         }
     }
 
     /**
      * @param  \Illuminate\Support\Collection<\App\Insights\Data\Insight>  $insights
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Insight>
      */
-    private function createOrReplaceInsights(Collection $insights): void
+    private function createOrReplaceInsights(Collection $insights): Collection
     {
-        DB::transaction(function () use ($insights) {
+        return DB::transaction(function () use ($insights) {
             // Remove old insights
             Models\Insight::destroy(
                 $this
@@ -61,8 +65,12 @@ final class PublishInsight implements ShouldQueue
                     ->filter(fn (Models\Insight $insight) => $insight->type === $this->for)
             );
 
-            // Create new insights
-            $insights
+            /**
+             * Create new insights
+             *
+             * @var \Illuminate\Support\Collection<\App\Models\Application\Insight>
+             */
+            return $insights
                 ->map(fn (Data\Insight $insight) => $this
                     ->to
                     ->insights()
@@ -70,7 +78,6 @@ final class PublishInsight implements ShouldQueue
                         'application_id' => $this->to->application?->id,
                         'data_source' => $this->from,
                         'type' => $this->for,
-                        'is_applied' => $this->for->shouldBeAppliedAutomatically(),
                         'data' => $insight,
                     ])
                 );

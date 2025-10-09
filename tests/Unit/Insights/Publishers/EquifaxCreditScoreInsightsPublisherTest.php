@@ -3,14 +3,17 @@
 declare(strict_types=1);
 
 use App\Enums\CreditScoreType;
+use App\Features\ApplicationInsights;
 use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Publishers\EquifaxCreditScoreInsightsPublisher;
+use App\Models\Application\Application;
 use App\Models\Application\EquifaxReport;
+use App\Models\Application\Insight;
 use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Concerns\HasPayloads;
-use Tests\TestCase;
+use Tests\TenantedTestCase;
 
-uses(TestCase::class, HasPayloads::class, AssertsInsightPublishers::class);
+uses(TenantedTestCase::class, HasPayloads::class, AssertsInsightPublishers::class);
 
 it('throws if there is no equifax response', function () {
     $equifaxReport = EquifaxReport::factory()
@@ -79,3 +82,36 @@ it('can create credit score insights from an equifax response with scorecard map
             )),
         );
 });
+
+it('updates credit score fields on a person', function (string $scoreField, CreditScoreType $scoreType) {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create();
+
+    Feature::for($application->owner)->activate(ApplicationInsights::class);
+
+    $applicant = $application->primaryApplicant();
+
+    $applicant
+        ->insights()
+        ->saveMany([
+            $insight = Insight::factory()
+                ->onApplication($application)
+                ->fromEquifax()
+                ->asCreditScore(new CreditScoreInsight(
+                    type: $scoreType,
+                    score: 600,
+                ))
+                ->make(),
+        ]);
+
+    new EquifaxCreditScoreInsightsPublisher()->apply($insight);
+
+    expect($applicant->refresh()->$scoreField)->toBe(600);
+})->with([
+    'comprehensive' => ['comprehensive_credit_score', CreditScoreType::Comprehensive],
+    'negative data' => ['negative_data_score', CreditScoreType::NegativeData],
+    'one' => ['one_score', CreditScoreType::One],
+    'one point one' => ['one_to_one_score', CreditScoreType::OnePointOne],
+]);
