@@ -36,13 +36,13 @@ use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\AssertsInsightProcessors;
+use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class, AssertsInsightProcessors::class)
+uses(TenantedTestCase::class, AssertsInsightPublishers::class)
     ->group('Equifax', 'Equifax-Apply');
 
 beforeEach(function () {

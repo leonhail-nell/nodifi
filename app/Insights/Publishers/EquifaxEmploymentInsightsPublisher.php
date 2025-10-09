@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Insights\Processors;
+namespace App\Insights\Publishers;
 
 use App\Concerns\Xml\TriesFromXmlElement;
-use App\Insights\Contracts\InsightProcessor;
+use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
@@ -17,12 +17,12 @@ use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
-/** @implements \App\Insights\Contracts\InsightProcessor<EquifaxReport, EmploymentInsight> */
-final class EquifaxEmploymentInsightsProcessor implements InsightProcessor
+/** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, EmploymentInsight> */
+final class EquifaxEmploymentInsightsPublisher implements InsightPublisher
 {
     use TriesFromXmlElement;
 
-    public function process(Model $model): Collection
+    public function extract(Model $model): Collection
     {
         if (is_null($model->response)) {
             throw new RuntimeException('Unable to process employment insights without an Equifax response');

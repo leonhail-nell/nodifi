@@ -13,13 +13,13 @@ use Illuminate\Support\Collection;
  * @template TModel of \App\Models\Model
  * @template TInsight of \App\Insights\Data\Insight
  */
-interface InsightProcessor
+interface InsightPublisher
 {
     /**
      * @param  TModel  $model
      * @return \Illuminate\Support\Collection<TInsight>
      */
-    public function process(Model $model): Collection;
+    public function extract(Model $model): Collection;
 
     public function supports(DataSource $dataSource, InsightType $insightType): bool;
 }

@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 use App\Insights\Data\DriversLicenceInsight;
-use App\Insights\Processors\EquifaxDriversLicenceInsightsProcessor;
+use App\Insights\Publishers\EquifaxDriversLicenceInsightsPublisher;
 use App\Models\Application\EquifaxReport;
 use App\Nodifi\Enum\Values\State;
-use Tests\Concerns\AssertsInsightProcessors;
+use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-uses(TestCase::class, HasPayloads::class, AssertsInsightProcessors::class);
+uses(TestCase::class, HasPayloads::class, AssertsInsightPublishers::class);
 
 it('throws if there is no equifax response', function () {
     $equifaxReport = EquifaxReport::factory()
@@ -18,7 +18,7 @@ it('throws if there is no equifax response', function () {
             'response' => null,
         ]);
 
-    expect(fn () => new EquifaxDriversLicenceInsightsProcessor()->process($equifaxReport))
+    expect(fn () => new EquifaxDriversLicenceInsightsPublisher()->extract($equifaxReport))
         ->toThrow(RuntimeException::class);
 });
 
@@ -28,7 +28,7 @@ it('can create drivers licence insights from an equifax response', function () {
             'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
         ]);
 
-    $result = new EquifaxDriversLicenceInsightsProcessor()->process($equifaxReport);
+    $result = new EquifaxDriversLicenceInsightsPublisher()->extract($equifaxReport);
 
     expect($result)
         ->sequence(
@@ -49,7 +49,7 @@ it('can full map drivers licence information to an insight', function () {
             'response' => $this->xmlFixture('equifax/apply/equifax-apply-full-drivers-licence-response'),
         ]);
 
-    $result = new EquifaxDriversLicenceInsightsProcessor()->process($equifaxReport);
+    $result = new EquifaxDriversLicenceInsightsPublisher()->extract($equifaxReport);
 
     expect($result)
         ->sequence(
@@ -70,7 +70,7 @@ it('does not throw when missing drivers licence', function () {
             'response' => $this->xmlFixture('equifax/apply/equifax-apply-missing-drivers-licence-response'),
         ]);
 
-    $result = new EquifaxDriversLicenceInsightsProcessor()->process($equifaxReport);
+    $result = new EquifaxDriversLicenceInsightsPublisher()->extract($equifaxReport);
 
     expect($result)->toBeCollection()->toBeEmpty();
 });

@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 use App\Insights\Data\AddressInsight;
 use App\Insights\Enums\CurrentPrevious;
-use App\Insights\Processors\EquifaxAddressInsightsProcessor;
+use App\Insights\Publishers\EquifaxAddressInsightsPublisher;
 use App\Models\Application\EquifaxReport;
 use App\Nodifi\Enum\Values\State;
-use Tests\Concerns\AssertsInsightProcessors;
+use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-uses(TestCase::class, AssertsInsightProcessors::class, HasPayloads::class);
+uses(TestCase::class, AssertsInsightPublishers::class, HasPayloads::class);
 
-describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
+describe(class_basename(EquifaxAddressInsightsPublisher::class), function () {
     it('throws if there is no equifax response', function () {
         $equifaxReport = EquifaxReport::factory()
             ->create([
                 'response' => null,
             ]);
 
-        expect(fn () => new EquifaxAddressInsightsProcessor()->process($equifaxReport))
+        expect(fn () => new EquifaxAddressInsightsPublisher()->extract($equifaxReport))
             ->toThrow(RuntimeException::class);
     });
 
@@ -30,7 +30,7 @@ describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
                 'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
             ]);
 
-        $result = new EquifaxAddressInsightsProcessor()->process($equifaxReport);
+        $result = new EquifaxAddressInsightsPublisher()->extract($equifaxReport);
 
         expect($result)
             ->toBeCollection()
@@ -83,7 +83,7 @@ describe(class_basename(EquifaxAddressInsightsProcessor::class), function () {
                 'response' => $this->xmlFixture('equifax/apply/equifax-apply-overseas-address-response'),
             ]);
 
-        $result = new EquifaxAddressInsightsProcessor()->process($equifaxReport);
+        $result = new EquifaxAddressInsightsPublisher()->extract($equifaxReport);
 
         expect($result)
             ->toBeCollection()

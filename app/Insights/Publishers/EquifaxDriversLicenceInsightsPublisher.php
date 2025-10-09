@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Insights\Processors;
+namespace App\Insights\Publishers;
 
 use App\Concerns\Xml\TriesFromXmlElement;
 use App\Equifax\Enums\State;
-use App\Insights\Contracts\InsightProcessor;
+use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
@@ -17,12 +17,12 @@ use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
-/** @implements \App\Insights\Contracts\InsightProcessor<EquifaxReport, DriversLicenceInsight> */
-final class EquifaxDriversLicenceInsightsProcessor implements InsightProcessor
+/** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, DriversLicenceInsight> */
+final class EquifaxDriversLicenceInsightsPublisher implements InsightPublisher
 {
     use TriesFromXmlElement;
 
-    public function process(Model $model): Collection
+    public function extract(Model $model): Collection
     {
         if (is_null($model->response)) {
             throw new RuntimeException('Unable to process drivers licence insights without an Equifax response');

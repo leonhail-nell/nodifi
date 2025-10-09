@@ -7,21 +7,21 @@ use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Insights\Jobs\PublishInsight;
-use App\Insights\Processors\EquifaxAddressInsightsProcessor;
-use App\Insights\Processors\EquifaxCreditScoreInsightsProcessor;
+use App\Insights\Publishers\EquifaxAddressInsightsPublisher;
+use App\Insights\Publishers\EquifaxCreditScoreInsightsPublisher;
 use App\Models\Application\Application;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Insight;
 use App\Nodifi\Enum\Values\State;
-use Tests\Concerns\AssertsInsightProcessors;
+use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, AssertsInsightProcessors::class, HasPayloads::class);
+uses(TenantedTestCase::class, AssertsInsightPublishers::class, HasPayloads::class);
 
 describe(class_basename(PublishInsight::class), function () {
     it('publishes insights', function () {
-        $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
+        $this->availableInsightPublisher(EquifaxAddressInsightsPublisher::class);
 
         $application = Application::factory()
             ->consumerIndividual()
@@ -88,7 +88,7 @@ describe(class_basename(PublishInsight::class), function () {
     });
 
     it('replaces existing insights', function () {
-        $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
+        $this->availableInsightPublisher(EquifaxAddressInsightsPublisher::class);
 
         $application = Application::factory()
             ->consumerIndividual()
@@ -195,7 +195,7 @@ describe(class_basename(PublishInsight::class), function () {
     });
 
     it('marks insights as having been applied automatically', function () {
-        $this->availableInsightProcessors(EquifaxCreditScoreInsightsProcessor::class);
+        $this->availableInsightPublisher(EquifaxCreditScoreInsightsPublisher::class);
 
         $application = Application::factory()
             ->consumerIndividual()
@@ -218,7 +218,7 @@ describe(class_basename(PublishInsight::class), function () {
     });
 
     it('publishes insights for the specific entity', function () {
-        $this->availableInsightProcessors(EquifaxAddressInsightsProcessor::class);
+        $this->availableInsightPublisher(EquifaxAddressInsightsPublisher::class);
 
         $application = Application::factory()
             ->consumerJoint()

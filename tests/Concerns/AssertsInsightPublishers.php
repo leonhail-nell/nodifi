@@ -12,14 +12,14 @@ use App\Insights\Data\EmploymentInsight;
 use App\Models\Application as Models;
 use App\Providers\InsightsServiceProvider;
 
-trait AssertsInsightProcessors
+trait AssertsInsightPublishers
 {
     /**
-     * @param  class-string<\App\Insights\Contracts\InsightProcessor>  $insightProcessor
+     * @param  class-string<\App\Insights\Contracts\InsightPublisher>  $insightPublisher
      */
-    public function availableInsightProcessors(string $insightProcessor): void
+    public function availableInsightPublisher(string $insightPublisher): void
     {
-        $this->app->bind(InsightsServiceProvider::INSIGHT_PROCESSORS_TAG, $insightProcessor);
+        $this->app->bind(InsightsServiceProvider::INSIGHT_PUBLISHERS_TAG, $insightPublisher);
     }
 
     public function assertAddressInsight(AddressInsight $addressInsight): callable

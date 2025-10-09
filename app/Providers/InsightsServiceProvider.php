@@ -7,17 +7,17 @@ namespace App\Providers;
 use App\Console\Commands\Insights\InsightsSync;
 use App\Insights\ContentGenerators\ContentGenerator;
 use App\Insights\ContentGenerators\TemplateStringContentGenerator;
-use App\Insights\Processors\EquifaxAccountInsightsProcessor;
-use App\Insights\Processors\EquifaxAddressInsightsProcessor;
-use App\Insights\Processors\EquifaxCreditScoreInsightsProcessor;
-use App\Insights\Processors\EquifaxDriversLicenceInsightsProcessor;
-use App\Insights\Processors\EquifaxEmploymentInsightsProcessor;
+use App\Insights\Publishers\EquifaxAccountInsightsPublisher;
+use App\Insights\Publishers\EquifaxAddressInsightsPublisher;
+use App\Insights\Publishers\EquifaxCreditScoreInsightsPublisher;
+use App\Insights\Publishers\EquifaxDriversLicenceInsightsPublisher;
+use App\Insights\Publishers\EquifaxEmploymentInsightsPublisher;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 
 class InsightsServiceProvider extends ServiceProvider
 {
-    public const string INSIGHT_PROCESSORS_TAG = 'insight-processors';
+    public const string INSIGHT_PUBLISHERS_TAG = 'insight-publishers';
 
     public function register(): void
     {
@@ -31,11 +31,11 @@ class InsightsServiceProvider extends ServiceProvider
             });
 
         $this->app->tag([
-            EquifaxAddressInsightsProcessor::class,
-            EquifaxDriversLicenceInsightsProcessor::class,
-            EquifaxAccountInsightsProcessor::class,
-            EquifaxEmploymentInsightsProcessor::class,
-            EquifaxCreditScoreInsightsProcessor::class,
-        ], self::INSIGHT_PROCESSORS_TAG);
+            EquifaxAddressInsightsPublisher::class,
+            EquifaxDriversLicenceInsightsPublisher::class,
+            EquifaxAccountInsightsPublisher::class,
+            EquifaxEmploymentInsightsPublisher::class,
+            EquifaxCreditScoreInsightsPublisher::class,
+        ], self::INSIGHT_PUBLISHERS_TAG);
     }
 }

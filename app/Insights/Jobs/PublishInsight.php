@@ -33,16 +33,16 @@ final class PublishInsight implements ShouldQueue
         private readonly BaseModel $withDataFrom,
     ) {}
 
-    /** @param iterable<\App\Insights\Contracts\InsightProcessor> $processors */
+    /** @param iterable<\App\Insights\Contracts\InsightPublisher> $processors */
     public function handle(
-        #[Tag(InsightsServiceProvider::INSIGHT_PROCESSORS_TAG)] iterable $processors,
+        #[Tag(InsightsServiceProvider::INSIGHT_PUBLISHERS_TAG)] iterable $processors,
     ): void {
         foreach ($processors as $processor) {
             if (! $processor->supports($this->from, $this->for)) {
                 continue;
             }
 
-            $this->createOrReplaceInsights($processor->process($this->withDataFrom));
+            $this->createOrReplaceInsights($processor->extract($this->withDataFrom));
         }
     }
 

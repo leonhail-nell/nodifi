@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use App\Enums\CreditScoreType;
 use App\Insights\Data\CreditScoreInsight;
-use App\Insights\Processors\EquifaxCreditScoreInsightsProcessor;
+use App\Insights\Publishers\EquifaxCreditScoreInsightsPublisher;
 use App\Models\Application\EquifaxReport;
-use Tests\Concerns\AssertsInsightProcessors;
+use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-uses(TestCase::class, HasPayloads::class, AssertsInsightProcessors::class);
+uses(TestCase::class, HasPayloads::class, AssertsInsightPublishers::class);
 
 it('throws if there is no equifax response', function () {
     $equifaxReport = EquifaxReport::factory()
@@ -18,7 +18,7 @@ it('throws if there is no equifax response', function () {
             'response' => null,
         ]);
 
-    expect(fn () => new EquifaxCreditScoreInsightsProcessor()->process($equifaxReport))
+    expect(fn () => new EquifaxCreditScoreInsightsPublisher()->extract($equifaxReport))
         ->toThrow(RuntimeException::class);
 });
 
@@ -28,7 +28,7 @@ it('can create credit score insights from an equifax response', function () {
             'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
         ]);
 
-    $result = new EquifaxCreditScoreInsightsProcessor()->process($equifaxReport);
+    $result = new EquifaxCreditScoreInsightsPublisher()->extract($equifaxReport);
 
     expect($result)
         ->toBeCollection()
@@ -41,7 +41,7 @@ it('can create credit score insights from an equifax response with scorecard map
             'response' => $this->xmlFixture('equifax/apply/equifax-apply-various-score-types-response'),
         ]);
 
-    expect(new EquifaxCreditScoreInsightsProcessor()->process($equifaxReport))
+    expect(new EquifaxCreditScoreInsightsPublisher()->extract($equifaxReport))
         ->toBeCollection()
         ->toHaveCount(8)
         ->sequence(

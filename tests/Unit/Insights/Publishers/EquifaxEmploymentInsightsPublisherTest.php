@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
-use App\Insights\Processors\EquifaxEmploymentInsightsProcessor;
+use App\Insights\Publishers\EquifaxEmploymentInsightsPublisher;
 use App\Models\Application\EquifaxReport;
-use Tests\Concerns\AssertsInsightProcessors;
+use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-uses(TestCase::class, HasPayloads::class, AssertsInsightProcessors::class);
+uses(TestCase::class, HasPayloads::class, AssertsInsightPublishers::class);
 
 it('throws if there is no equifax response', function () {
     $equifaxReport = EquifaxReport::factory()
@@ -18,7 +18,7 @@ it('throws if there is no equifax response', function () {
             'response' => null,
         ]);
 
-    expect(fn () => new EquifaxEmploymentInsightsProcessor()->process($equifaxReport))
+    expect(fn () => new EquifaxEmploymentInsightsPublisher()->extract($equifaxReport))
         ->toThrow(RuntimeException::class);
 });
 
@@ -28,7 +28,7 @@ it('can create employment insights from an equifax response', function () {
             'response' => $this->xmlFixture('equifax/apply/equifax-apply-sample-full-response-v2.0.6'),
         ]);
 
-    $result = new EquifaxEmploymentInsightsProcessor()->process($equifaxReport);
+    $result = new EquifaxEmploymentInsightsPublisher()->extract($equifaxReport);
 
     expect($result)
         ->toBeCollection()
