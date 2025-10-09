@@ -18,6 +18,7 @@ class FeasibilityPersonData extends Data
         public string $name,
         /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\FeasibilityCalculatorData[] $tools */
         public array $tools,
+        public bool $pageBreak = false,
     ) {}
 
     public static function fromPerson(
@@ -32,7 +33,8 @@ class FeasibilityPersonData extends Data
                     $calculator,
                     $feasibilityData
                 ))
-                ->all()
+                ->all(),
+            pageBreak: $feasibilityData->pageBreak ?? false,
         );
     }
 }

@@ -88,7 +88,7 @@
     @endif
 
     @if ($displayServicing)
-        <p class="h2">Debt Servicing Ratios</p>
+        <p class="h2 new-page">Debt Servicing Ratios</p>
 
         <p class="h3">Existing Servicing Ratios</p>
 

@@ -211,6 +211,7 @@ it('updates a full payload of data', function () {
                                     'enabled' => false,
                                 ],
                             ],
+                            'pageBreak' => true,
                         ],
                         [
                             'id' => $this->application->businesses->get(1)->id,
@@ -220,6 +221,7 @@ it('updates a full payload of data', function () {
                                     'enabled' => true,
                                 ],
                             ],
+                            'pageBreak' => false,
                         ],
                     ],
                     'people' => [
@@ -231,6 +233,7 @@ it('updates a full payload of data', function () {
                                     'enabled' => false,
                                 ],
                             ],
+                            'pageBreak' => true,
                         ],
                     ],
                 ],
@@ -414,6 +417,7 @@ it('updates a full payload of data', function () {
                                     'enabled' => true,
                                 ],
                             ],
+                            'pageBreak' => true,
                         ],
                     ],
                     'people' => [
@@ -429,6 +433,7 @@ it('updates a full payload of data', function () {
                                     'enabled' => false,
                                 ],
                             ],
+                            'pageBreak' => true,
                         ],
                     ],
                 ])

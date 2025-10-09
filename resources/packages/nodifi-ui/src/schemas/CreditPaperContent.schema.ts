@@ -132,6 +132,7 @@ export const creditPaperContentSchema = z.object({
               enabled: z.boolean(),
             })
           ),
+          pageBreak: z.boolean(),
         })
       )
       .nullable(), // TODO: remove nullable
@@ -149,6 +150,7 @@ export const creditPaperContentSchema = z.object({
               enabled: z.boolean(),
             })
           ),
+          pageBreak: z.boolean(),
         })
       )
       .nullable(), // TODO: remove nullable

@@ -7,6 +7,7 @@ namespace App\View\Components\CreditPapers\Concerns;
 use App\Calculators\Enums\CalculatorType;
 use App\Data\CreditPapers\BusinessData;
 use App\Data\CreditPapers\CalculatorData;
+use App\Data\CreditPapers\FeasibilityPdfData;
 use App\Data\CreditPapers\PersonData;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
@@ -48,17 +49,21 @@ trait InteractsWithCreditPaperReports
     {
         return collect($creditPaper->report_data->businessFeasibilities->toCollection())
             ->concat($creditPaper->report_data->personFeasibilities)
-            ->map(fn ($feasibility) => $feasibility->calculators->toCollection())
-            ->flatten()
-            ->filter->enabled
-            ->unique('id')
-            ->map(fn (CalculatorData $data) => $creditPaper->application->calculators->find($data->id))
-            ->filter(fn ($calculator) => in_array($calculator?->type, [
-                CalculatorType::StatementOfPosition,
-                CalculatorType::BusinessActivityStatement,
-                CalculatorType::PropertyDevelopmentFundingWorksheet,
-                CalculatorType::WeightedAverageLeaseExpiry,
-            ]));
+            ->map(fn ($feasibility) => new FeasibilityPdfData(
+                id: $feasibility->id,
+                calculators: $feasibility->calculators->toCollection()
+                    ->flatten()
+                    ->filter->enabled
+                    ->unique('id')
+                    ->map(fn (CalculatorData $data) => $creditPaper->application->calculators->find($data->id))
+                    ->filter(fn ($calculator) => in_array($calculator?->type, [
+                        CalculatorType::StatementOfPosition,
+                        CalculatorType::BusinessActivityStatement,
+                        CalculatorType::PropertyDevelopmentFundingWorksheet,
+                        CalculatorType::WeightedAverageLeaseExpiry,
+                    ])),
+                pageBreak: $feasibility->pageBreak,
+            ));
     }
 
     protected function displayableScenario(CreditPaper $creditPaper): ?CommercialScenario
@@ -107,7 +112,7 @@ trait InteractsWithCreditPaperReports
 
     protected function shouldDisplayAnnexures(CreditPaper $creditPaper): bool
     {
-        return $this->creditPaper->report_data->sections?->peopleDetails?->enabled
-            || $this->creditPaper->report_data->sections?->feasibility?->enabled;
+        return $creditPaper->report_data->sections?->peopleDetails?->enabled
+            || $creditPaper->report_data->sections?->feasibility?->enabled;
     }
 }

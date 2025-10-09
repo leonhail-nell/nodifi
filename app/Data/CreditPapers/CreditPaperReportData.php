@@ -219,7 +219,8 @@ class CreditPaperReportData extends Data
                     calculators: CalculatorData::collection(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
                         id: data_get($arr, 'id'),
                         enabled: data_get($arr, 'enabled'),
-                    )))
+                    ))),
+                    pageBreak: data_get($arr, 'pageBreak') ?: false,
                 ))
             ),
             personFeasibilities: FeasibilityData::collection(
@@ -228,7 +229,8 @@ class CreditPaperReportData extends Data
                     calculators: CalculatorData::collection(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
                         id: data_get($arr, 'id'),
                         enabled: data_get($arr, 'enabled'),
-                    )))
+                    ))),
+                    pageBreak: data_get($arr, 'pageBreak') ?: false,
                 ))
             )
         );

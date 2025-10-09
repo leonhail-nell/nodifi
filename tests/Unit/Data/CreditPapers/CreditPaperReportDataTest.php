@@ -187,6 +187,7 @@ it('can deserialise the v1 report data.', function () {
             [
                 'id' => '909971129404841984',
                 'calculators' => [['id' => '909971129857826816', 'enabled' => true]],
+                'pageBreak' => false,
             ],
         ],
         'managementExperience' => [
@@ -197,22 +198,27 @@ it('can deserialise the v1 report data.', function () {
             [
                 'id' => '909971129404841984',
                 'calculators' => [['id' => '909971129857826816', 'enabled' => true]],
+                'pageBreak' => false,
             ],
             [
                 'id' => '909972353265778688',
                 'calculators' => [['id' => '909972353693597696', 'enabled' => false]],
+                'pageBreak' => false,
             ],
             [
                 'id' => '909974559132221440',
                 'calculators' => [['id' => '909974559560040448', 'enabled' => false]],
+                'pageBreak' => false,
             ],
             [
                 'id' => '909972504398110720',
                 'calculators' => [['id' => '909972504771403776', 'enabled' => false]],
+                'pageBreak' => false,
             ],
             [
                 'id' => '909972711543128064',
                 'calculators' => [['id' => '909972712054833152', 'enabled' => false]],
+                'pageBreak' => false,
             ],
         ],
     ]);

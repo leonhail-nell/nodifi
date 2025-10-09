@@ -50,8 +50,10 @@
 
                 <ul>
                     @if($hasCalculators)
-                        @foreach($calculators as $calculator)
-                            <li><a href="#toc-calculator-{{ $calculator->id }}">{{ $calculator->type }} for {{ $calculator->name }}</a></li>
+                        @foreach($calculators as $owner)
+                            @foreach($owner?->calculators as $calculator)
+                                <li><a href="#toc-calculator-{{ $calculator->id }}">{{ $calculator->type }} for {{ $calculator->name }}</a></li>
+                            @endforeach
                         @endforeach
                     @endif
 

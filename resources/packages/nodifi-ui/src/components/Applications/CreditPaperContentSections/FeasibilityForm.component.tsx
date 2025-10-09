@@ -104,6 +104,12 @@ export const FeasibilityForm = () => {
                         </TableCell>
                       </TableRow>
                     )}
+                    <TableRow>
+                      <TableCell colSpan={3}>
+                        <CheckboxField control={control} name={`feasibility.businesses.${index}.pageBreak`} />
+                        Page Break
+                      </TableCell>
+                    </TableRow>
                   </Fragment>
                 ))
               ) : (
@@ -158,6 +164,12 @@ export const FeasibilityForm = () => {
                         </TableCell>
                       </TableRow>
                     )}
+                    <TableRow>
+                      <TableCell colSpan={3}>
+                        <CheckboxField control={control} name={`feasibility.people.${index}.pageBreak`} />
+                        Page Break
+                      </TableCell>
+                    </TableRow>
                   </Fragment>
                 ))
               ) : (

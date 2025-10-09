@@ -82,7 +82,8 @@ class CreditPaperFactory extends Factory
                                 id: '4',
                                 enabled: true
                             ),
-                        ])
+                        ]),
+                        pageBreak: false,
                     ),
                 ]),
                 personFeasibilities: CreditPapers\FeasibilityData::collection([
@@ -93,7 +94,8 @@ class CreditPaperFactory extends Factory
                                 id: '6',
                                 enabled: false
                             ),
-                        ])
+                        ]),
+                        pageBreak: false,
                     ),
                 ])
             ),

@@ -117,7 +117,8 @@ class SyncReportData
 
                     return new Data\FeasibilityData(
                         id: $business->id,
-                        calculators: $this->syncCalculators($existingData, $business->calculators)
+                        calculators: $this->syncCalculators($existingData, $business->calculators),
+                        pageBreak: $existingData->pageBreak ?? false,
                     );
                 })
                 ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
@@ -138,7 +139,8 @@ class SyncReportData
 
                     return new Data\FeasibilityData(
                         id: $person->id,
-                        calculators: $this->syncCalculators($existingData, $person->calculators)
+                        calculators: $this->syncCalculators($existingData, $person->calculators),
+                        pageBreak: $existingData->pageBreak ?? false,
                     );
                 })
                 ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
