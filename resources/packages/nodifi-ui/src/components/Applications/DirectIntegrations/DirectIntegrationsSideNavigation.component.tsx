@@ -5,15 +5,17 @@ import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
 import { TabContext, TabList } from '@mui/lab';
 import { Box, Divider, Stack, Tab, Typography } from '@mui/material';
+import { EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus } from '@nodifi/types';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Logo } from '../../../components';
 import { LenderLogosFromSlug } from '../../../constants';
-import { useApplication } from '../../../hooks';
+import { useApplication, useGetCurrentDirectIntegration } from '../../../hooks';
 
 export const DirectIntegrationsSideNavigation = () => {
   const { application } = useParams();
   const { data: applicationData, isSuccess } = useApplication(application);
+  const { data: directIntegrationsCurrentData } = useGetCurrentDirectIntegration(application);
   const [tabValue, setTabValue] = useState('');
   const location = useLocation();
 
@@ -24,24 +26,30 @@ export const DirectIntegrationsSideNavigation = () => {
         to: './validation',
         value: 'validation',
         icon: RuleOutlinedIcon,
-        isValid: false,
+        isValid:
+          directIntegrationsCurrentData?.validationStatus ===
+          EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
       },
       {
         label: 'Lender Specific Data',
         to: './lender-specific-data',
         value: 'lender-specific-data',
         icon: QuizOutlinedIcon,
-        isValid: false,
+        isValid:
+          directIntegrationsCurrentData?.lenderSpecificDataStatus ===
+          EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
       },
       {
         label: 'Lender Submission',
         to: './lender-submission',
         value: 'lender-submission',
         icon: SendOutlinedIcon,
-        isValid: false,
+        isValid:
+          directIntegrationsCurrentData?.lenderSubmissionStatus ===
+          EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
       },
     ],
-    []
+    [directIntegrationsCurrentData]
   );
 
   useEffect(() => {

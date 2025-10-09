@@ -315,6 +315,7 @@ export { useSequentialDocumentCollectionFileUpload } from './DocumentCollection/
 export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
 
 // Direct Integrations
+export { useGetCurrentDirectIntegration } from './DirectIntegrations/useGetCurrentDirectIntegration';
 export { useGetDirectIntegration } from './DirectIntegrations/useGetDirectIntegration';
 export { useGetDirectIntegrationsValidation } from './DirectIntegrations/useGetDirectIntegrationsValidation';
 export { useGetLenderSpecificData } from './DirectIntegrations/useGetLenderSpecificData';

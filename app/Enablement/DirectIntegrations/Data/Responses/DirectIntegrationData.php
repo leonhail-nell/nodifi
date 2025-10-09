@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\DirectIntegrations\Data\Responses;
 
 use App\Data\Data;
+use App\Enablement\DirectIntegrations\Enums\DirectIntegrationStepStatus;
 use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -13,5 +14,8 @@ class DirectIntegrationData extends Data
 {
     public function __construct(
         public ?LenderSpecificForm $lenderSpecificForm,
+        public DirectIntegrationStepStatus $validationStatus,
+        public DirectIntegrationStepStatus $lenderSpecificDataStatus,
+        public DirectIntegrationStepStatus $lenderSubmissionStatus,
     ) {}
 }

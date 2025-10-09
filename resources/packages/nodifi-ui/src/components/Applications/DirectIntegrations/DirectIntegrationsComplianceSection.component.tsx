@@ -11,7 +11,12 @@ import {
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { DirectIntegrationsComplianceBackgrounds, DirectIntegrationsComplianceColors } from '../../../constants';
-import { useApplication, useGetDirectIntegrationsValidation, useUpdateComplianceStatus } from '../../../hooks';
+import {
+  useApplication,
+  useGetCurrentDirectIntegration,
+  useGetDirectIntegrationsValidation,
+  useUpdateComplianceStatus,
+} from '../../../hooks';
 import { useNotifications } from '../../../providers';
 
 export const DirectIntegrationsComplianceSection = () => {
@@ -21,6 +26,7 @@ export const DirectIntegrationsComplianceSection = () => {
     useErrorBoundary: true,
   });
   const { addNotification } = useNotifications();
+  const { refetch: refetchCurrentData } = useGetCurrentDirectIntegration(application);
 
   const { mutate: updateComplianceStatus } = useUpdateComplianceStatus();
 
@@ -43,6 +49,7 @@ export const DirectIntegrationsComplianceSection = () => {
         },
         {
           onSuccess: () => {
+            refetchCurrentData();
             addNotification({
               severity: 'success',
               title: 'Compliance status has been updated.',
@@ -56,7 +63,7 @@ export const DirectIntegrationsComplianceSection = () => {
         }
       );
     },
-    [updateComplianceStatus, addNotification, application]
+    [updateComplianceStatus, addNotification, application, refetchCurrentData]
   );
 
   return (

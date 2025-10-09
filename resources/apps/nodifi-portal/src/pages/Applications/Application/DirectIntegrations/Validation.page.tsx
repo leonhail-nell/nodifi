@@ -22,6 +22,7 @@ import {
   SendPrivacyPolicyAndCreditGuideDialog,
   useApplication,
   useApplicationType,
+  useGetCurrentDirectIntegration,
   useGetDirectIntegrationsValidation,
   useModal,
 } from '@nodifi/ui';
@@ -44,8 +45,10 @@ const Validation = () => {
     isLoading: isLoadingValidationData,
     isFetching: isFetchingValidationData,
     isSuccess: isSuccessValidationData,
-    refetch,
+    refetch: refetchValidation,
   } = useGetDirectIntegrationsValidation(application);
+  const { refetch: refetchCurrentData } = useGetCurrentDirectIntegration(application);
+
   const navigate = useNavigate();
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
 
@@ -131,8 +134,9 @@ const Validation = () => {
   ]);
 
   const handleReCheckData = useCallback(() => {
-    refetch();
-  }, [refetch]);
+    refetchValidation();
+    refetchCurrentData();
+  }, [refetchValidation, refetchCurrentData]);
 
   const applicationPaths = useMemo<Record<TypeOfEnablementApplicationValidationEnumsLocation, string> | null>(() => {
     if (!application) return null;
