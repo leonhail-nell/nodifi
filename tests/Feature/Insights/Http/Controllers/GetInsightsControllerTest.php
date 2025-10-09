@@ -286,9 +286,12 @@ describe(GetInsightsController::class, function () {
                         ->where('field', 'occupation')
                         ->where('value', 'Software Engineer'))
                     ->has('data.2', fn (AssertableJson $json) => $json
+                        ->where('field', 'status')
+                        ->where('value', CurrentPrevious::Current))
+                    ->has('data.3', fn (AssertableJson $json) => $json
                         ->where('field', 'firstReportedAt')
                         ->where('value', '2023-01-01'))
-                    ->has('data.3', fn (AssertableJson $json) => $json
+                    ->has('data.4', fn (AssertableJson $json) => $json
                         ->where('field', 'lastReportedAt')
                         ->where('value', '2023-12-31'))
                 )

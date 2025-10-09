@@ -132,6 +132,7 @@ final class InsightData extends Data
             data: [
                 new InsightFieldData(field: 'name', value: $insight->asEmployment()->name),
                 new InsightFieldData(field: 'occupation', value: $insight->asEmployment()->occupation),
+                new InsightFieldData(field: 'status', value: $insight->asEmployment()->status?->value),
                 new InsightFieldData(field: 'firstReportedAt', value: $insight->asEmployment()->firstReportedAt?->format('Y-m-d')),
                 new InsightFieldData(field: 'lastReportedAt', value: $insight->asEmployment()->lastReportedAt?->format('Y-m-d')),
             ],
