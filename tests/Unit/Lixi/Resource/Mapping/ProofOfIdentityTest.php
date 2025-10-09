@@ -114,3 +114,27 @@ it('handles missing passport expiry', function () {
         'passport_expiry' => null,
     ], $proof->toNodifi());
 });
+
+it('handles valid drivers licence state', function () {
+    $proof = new ProofOfIdentity([
+        '@DocumentType' => 'Other',
+        '@OtherDescription' => 'Drivers Licence Australia',
+        '@PlaceOfIssue' => 'QLD',
+    ]);
+
+    expect($proof->toNodifi())
+        ->{'drivers_licence_state'}
+        ->toBe('Queensland');
+});
+
+it('handles invalid drivers licence state', function () {
+    $proof = new ProofOfIdentity([
+        '@DocumentType' => 'Other',
+        '@OtherDescription' => 'Drivers Licence Australia',
+        '@PlaceOfIssue' => 'AUSTRALIA',
+    ]);
+
+    expect($proof->toNodifi())
+        ->{'drivers_licence_state'}
+        ->toBeNull();
+});

@@ -163,7 +163,7 @@ class ProofOfIdentity extends LixiDataTransferObject
     {
         return [
             'drivers_licence_number' => $this->documentNumber,
-            'drivers_licence_state' => $this->stateOfIssue()?->toNodifi() ?: $this->placeOfIssue ?: null,
+            'drivers_licence_state' => $this->stateOfIssue()?->toNodifi() ?: null,
             'drivers_licence_card_number' => null,
             'drivers_licence_expiry' => $this->expiryDate?->toDateString(),
         ];
