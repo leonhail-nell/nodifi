@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Insights\ContentGenerators\TemplateStringContentGenerator;
 use App\Models\Application\InsightsKnowledgeBaseChange;
+use App\Models\Application\InsightsKnowledgeBaseDocument;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -47,3 +48,23 @@ it('formats correctly', fn (InsightsKnowledgeBaseChange $change, string $expecte
         'This is a `Certified Trust Deed?` settlement guide for loans with lender `AZORA`: Typically, won\'t require a certified copy, unless requested by Azora',
     ],
 ]);
+
+it('coerces empty strings in metadata to null and removes null values', function () {
+    $document = InsightsKnowledgeBaseDocument::make([
+        'hash_id' => '01c6ceff0ce0842035f0e69f2f4faebfec111a9e999fae0c2034e0ff923da440',
+        'lender' => 'AFS',
+        'source' => 'Settlement Guides',
+        'applicant_type' => '',
+        'loan_type' => '',
+        'classification' => null,
+        'industry' => null,
+        'type' => 'funds-transfer-type',
+        'content' => 'This is a `Funds Transfer Type` settlement guide for loans with lender `AFS`: Overnight Funds Transfer',
+    ]);
+
+    expect($this->generator->metadata($document))->toBe([
+        'lender' => 'AFS',
+        'source' => 'Settlement Guides',
+        'type' => 'funds-transfer-type',
+    ]);
+});

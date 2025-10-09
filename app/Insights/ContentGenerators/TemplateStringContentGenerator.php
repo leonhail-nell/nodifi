@@ -24,7 +24,9 @@ class TemplateStringContentGenerator implements ContentGenerator
     public function metadata(InsightsKnowledgeBaseDocument $document): array
     {
         return collect($document->getAttributes())
-            ->except(['id', 'hash_id', 'content', 'created_at', 'updated_at', 'deleted_at'])
+            ->except(['id', 'hash_id', 'classification', 'industry', 'content', 'created_at', 'updated_at', 'deleted_at'])
+            ->map(fn ($value) => $value === '' ? null : $value)
+            ->filter()
             ->toArray();
     }
 

@@ -48,6 +48,11 @@ final class InsightsLoad extends Command
                 $name = $lender['lender']['name'];
 
                 foreach ($lender['facets'] as $facet) {
+                    // We need to explicitly set the source for No Doc facets as the parser doesn't do this for us
+                    if ($facet['loan_type'] === 'No Doc') {
+                        $facet['source'] = 'Lender Policies';
+                    }
+
                     $this->createInsightKnowledgeBaseChange($name, $facet);
 
                     $sheetChangesCreated++;
