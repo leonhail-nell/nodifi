@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Tests\Feature\Enablement\DirectIntegrations\LenderSpecifics;
+
 use App\Actions\Applications\CommitToTerm;
 use App\Enablement\DirectIntegrations\LenderSpecifics\PepperConsumer;
 use App\Enums\TermSlug;
@@ -22,6 +24,99 @@ use App\Nodifi\Enum\Kinds;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
+
+function pepperConsumerApplication(): Application
+{
+    $application = Application::factory()
+        ->withBid([
+            'has_changing_circumstances' => true,
+        ])
+        ->owned()
+        ->consumerIndividualNbs()
+        ->create();
+
+    $application->owner->userSetting->update([
+        'bid' => true,
+    ]);
+
+    $application->loan->update([
+        'submission_comments' => '<h1>Test</h1>',
+        'bank_account_name' => 'Testy Test',
+        'bank_bsb_number' => '123-456',
+        'bank_account_number' => '123456789',
+        'lender_pepper_risk_tier' => RiskTier::B()->value,
+        'lender' => [
+            'pepper' => [
+                'submissionRequired' => true,
+            ],
+        ],
+    ]);
+
+    $application->primaryApplicant()->update([
+        'first_name' => 'Foo',
+        'middle_name' => 'Bar',
+        'last_name' => 'Baz',
+        'email' => 'foo@bar.baz',
+        'mobile_phone' => '0400000000',
+        'lender_pepper_term_suit' => LoanTermSuitability::maximumTimeMinimumRepayment()->value,
+        'lender_pepper_term_suit_details' => 'I should be saved even if "other" is not selected.',
+        'lender_pepper_loan_looking_for' => [
+            LoanRequirement::baloonRepayment()->value,
+            LoanRequirement::earlyRepayment()->value,
+        ],
+        'lender_pepper_foreseeable_change' => true,
+        'lender_pepper_change_expected' => RepaymentImpact::other()->value,
+        'lender_pepper_loan_repayment_after_change' => 'How the applicant expects to do this.',
+        'lender_pepper_increase_loan_amount' => true,
+        'lender_pepper_is_balloon_payment' => true,
+        'lender_pepper_balloon_payment' => BalloonRepaymentIntent::payout()->value,
+        'lender_pepper_is_planning_to_retire' => true,
+        'lender_pepper_response' => LoanRepaymentMethod::other()->value,
+        'lender_pepper_details' => 'More details about how the applicant proposes to repay the loan if they retire.',
+        'lender_pepper_reduced_payment' => RefinancePurpose::dissatisfiedWithExisting()->value,
+        'lender_pepper_detailed_reason_for_refinance' => 'Other refinance purpose.',
+        'lender_pepper_residency' => ResidencyStatus::citizen()->value,
+    ]);
+
+    $application->primaryApplicant()->incomes()->save(Income::factory()->create([
+        'kind_id' => Kinds\Income::PAYGEmployment(),
+        'job_title' => 'My Job',
+        'employer_name' => 'Bob the Boss',
+        'lender_pepper_occupation' => Occupation::AquacultureFarmer->value,
+        'lender_pepper_industry' => IndustryType::AgricultureForestryAndFishing->value,
+    ]));
+
+    $application->secondaryPerson()->update([
+        'lender_pepper_residency' => ResidencyStatus::citizen()->value,
+    ]);
+
+    $application
+        ->users()
+        ->save($application->owner);
+
+    app(CommitToTerm::class)->__invoke(
+        application: $application,
+        committer: $application->owner,
+        committed: $application->owner,
+        termSlug: TermSlug::PepperBrokerDeclaration001,
+    );
+
+    app(CommitToTerm::class)->__invoke(
+        application: $application,
+        committer: $application->owner,
+        committed: $application->primaryApplicant(),
+        termSlug: TermSlug::PepperPrivacy001,
+    );
+
+    app(CommitToTerm::class)->__invoke(
+        application: $application,
+        committer: $application->owner,
+        committed: $application->secondaryPerson(),
+        termSlug: TermSlug::PepperPrivacy001,
+    );
+
+    return $application;
+}
 
 it('returns lender-specific data', function () {
     $application = Application::factory()
@@ -198,4 +293,24 @@ it('resolves lender-specific data for an empty application', function () {
         // Terms and conditions.
         ->terms->toContain('By completing and submitting the application on behalf of the applicant')
         ->hasAcceptedTerms->toBeFalse();
+});
+
+it('runs the lender-specific data specification on a valid application', function () {
+    $messages = (app(PepperConsumer::class)->specification(pepperConsumerApplication()))->run();
+
+    expect($messages)->toBeEmpty();
+});
+
+it('runs the lender-specific data specification when bank details are invalid', function () {
+    $application = pepperConsumerApplication();
+
+    $application->loan->update([
+        'bank_account_name' => '%^&&^%&',
+        'bank_bsb_number' => '123456',
+        'bank_account_number' => '1234 5678 9',
+    ]);
+
+    $messages = (app(PepperConsumer::class)->specification($application))->run();
+
+    expect($messages)->not->toBeEmpty();
 });

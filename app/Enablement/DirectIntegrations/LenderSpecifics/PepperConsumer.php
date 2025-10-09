@@ -11,6 +11,7 @@ use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
 use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\Pepper\Specifications\PepperConsumerLenderSpecificSpecification;
 use App\Models\Application\Application;
 use App\Nodifi\Support\Specifications\Contracts\Specification;
 use Illuminate\Http\Request;
@@ -40,7 +41,7 @@ class PepperConsumer implements LenderSpecifics
 
     public function specification(Application $application): ?Specification
     {
-        return null;
+        return new PepperConsumerLenderSpecificSpecification($application);
     }
 
     public function save(

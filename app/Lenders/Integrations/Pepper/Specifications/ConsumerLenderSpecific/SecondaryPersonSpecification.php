@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific;
+
+use App\Enums\TermSlug;
+use App\Models\Application\Person;
+use App\Nodifi\Support\Specifications\ValidatorSpecification;
+
+class SecondaryPersonSpecification extends ValidatorSpecification
+{
+    public function __construct(private Person $person) {}
+
+    public function rules(): array
+    {
+        return [
+            'Residency Status' => [
+                'required',
+            ],
+            'Privacy Declaration' => [
+                'required',
+                'accepted',
+            ],
+        ];
+    }
+
+    public function data(): array
+    {
+        return [
+            'Residency Status' => $this->person->lender_pepper_residency,
+            'Privacy Declaration' => $this
+                ->person
+                ->commitments
+                ->contains->hasTerm(TermSlug::PepperPrivacy001),
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'Residency Status' => [
+                'required' => "The :attribute for {$this->person->display_name} is required.",
+            ],
+            'Privacy Declaration' => [
+                'accepted' => "The :attribute for {$this->person->display_name} must be accepted.",
+            ],
+        ];
+    }
+}
