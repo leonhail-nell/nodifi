@@ -51,6 +51,10 @@ export const paths = {
     path: 'no-referral-partners',
     href: () => '/no-referral-partners',
   },
+  clientDocumentSigned: {
+    path: 'client-document-signed',
+    href: () => '/client-document-signed' as const,
+  },
   newReferral: {
     path: 'new-referral',
     href: () => '/new-referral',

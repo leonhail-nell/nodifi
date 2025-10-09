@@ -5635,24 +5635,6 @@ parameters:
 			path: app/Http/Controllers/Pages/YTDPayCalculatorController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Person\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Person\>\:\:\$privacyDisclosure\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/PrivacyController.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\Application\\PrivacyDisclosure\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\PrivacyDisclosure\>\:\:\$url\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/PrivacyController.php
-
-		-
-			message: '#^Call to an undefined method App\\Models\\Application\\PrivacyDisclosure\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\PrivacyDisclosure\>\:\:isSigned\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: app/Http/Controllers/PrivacyController.php
-
-		-
 			message: '#^Cannot access property \$id on App\\User\|null\.$#'
 			identifier: property.nonObject
 			count: 2

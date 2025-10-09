@@ -70,6 +70,10 @@ export const paths = {
       href: () => 'credit-paper/create' as const,
     },
   },
+  clientDocumentSigned: {
+    path: 'client-document-signed',
+    href: () => '/client-document-signed' as const,
+  },
   afxReferrals: {
     path: 'afx-referrals',
     href: () => '/afx-referrals' as const,

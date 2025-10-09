@@ -6,23 +6,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Application\BrokerAcknowledgement;
 use Illuminate\Support\Arr;
-use Inertia\Inertia;
 use Vinkla\Hashids\Facades\Hashids;
 
-class BrokerAcknowledgementController
+final readonly class BrokerAcknowledgementController
 {
-    public function __invoke(string $hashId)
-    {
+    public function __invoke(
+        string $hashId,
+    ) {
         $id = Arr::first(Hashids::decode($hashId));
-        $brokerAcknowledgement = BrokerAcknowledgement::whereKey($id)->first();
 
-        if ($brokerAcknowledgement && ! $brokerAcknowledgement->isSigned() && $brokerAcknowledgement->url) {
+        $brokerAcknowledgement = BrokerAcknowledgement::query()
+            ->whereKey($id)
+            ->firstOrFail();
+
+        if (! $brokerAcknowledgement->isSigned() && filled($brokerAcknowledgement->url)) {
             return redirect()->away($brokerAcknowledgement->url);
         }
 
-        return Inertia::render('BrokerAcknowledgement', [
-            'notFound' => is_null($brokerAcknowledgement),
-            'signed' => $brokerAcknowledgement?->isSigned(),
-        ]);
+        return redirect()->to('client-document-signed');
     }
 }

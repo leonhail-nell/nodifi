@@ -39,6 +39,10 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
         },
       },
       {
+        path: paths.clientDocumentSigned.path,
+        lazy: async () => await import('@/pages/ClientDocumentSigned.page').then(convertModule()),
+      },
+      {
         element: <AuthenticationLayout />,
         children: [...authenticationRoutes()],
       },

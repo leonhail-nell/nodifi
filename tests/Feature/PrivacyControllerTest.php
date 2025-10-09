@@ -27,11 +27,11 @@ it('handles a signed privacy disclosure', function () {
 
     $this
         ->get(route('privacy', Hashids::encode($person->privacyDisclosure->id)))
-        ->assertInertia(fn ($response) => $response->where('signed', true));
+        ->assertRedirect('client-document-signed');
 });
 
 it('fails if person does not exist', function () {
-    $this->get(route('privacy', Hashids::encode(1)))->assertInertia(fn ($response) => $response->where('notFound', true));
+    $this->get(route('privacy', Hashids::encode(1)))->assertNotFound();
 });
 
 it('fails if person has no current privacy disclosure', function () {
@@ -39,11 +39,11 @@ it('fails if person has no current privacy disclosure', function () {
         ->has(PrivacyDisclosure::factory()->generated()->expired())
         ->create();
 
-    $this->get(route('privacy', Hashids::encode($person->id)))->assertInertia(fn ($response) => $response->where('notFound', true));
+    $this->get(route('privacy', Hashids::encode($person->id)))->assertNotFound();
 });
 
 it('fails if person has no privacy disclosure', function () {
     $person = Person::factory()->create();
 
-    $this->get(route('privacy', Hashids::encode($person->id)))->assertInertia(fn ($response) => $response->where('notFound', true));
+    $this->get(route('privacy', Hashids::encode($person->id)))->assertNotFound();
 });
