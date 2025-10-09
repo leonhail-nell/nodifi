@@ -59,7 +59,7 @@ describe(RetrieveQueries::class, function () {
         $query1Response = createRetrieveResponse([
             createRetrievalResult(
                 'Result from query 1',
-                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => 'abc123'],
                 0.8
             ),
         ]);
@@ -67,7 +67,7 @@ describe(RetrieveQueries::class, function () {
         $query2Response = createRetrieveResponse([
             createRetrievalResult(
                 'Result from query 2',
-                ['lender' => 'Lender2', 'facet_name' => 'Facet2', 'source_id' => 2.0, 'facet_type' => 'type2', 'loan_type' => 'personal', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender2', 'facet_name' => 'Facet2', 'source_id' => 2.0, 'facet_type' => 'type2', 'loan_type' => 'personal', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => 'def456'],
                 0.7
             ),
         ]);
@@ -86,7 +86,7 @@ describe(RetrieveQueries::class, function () {
         $query1Response = createRetrieveResponse([
             createRetrievalResult(
                 'First version',
-                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => 'abc123'],
                 0.7
             ),
         ]);
@@ -94,7 +94,7 @@ describe(RetrieveQueries::class, function () {
         $query2Response = createRetrieveResponse([
             createRetrievalResult(
                 'Better version',
-                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => 'abc123'],
                 0.9
             ),
         ]);
@@ -113,12 +113,12 @@ describe(RetrieveQueries::class, function () {
         $queryResponse = createRetrieveResponse([
             createRetrievalResult(
                 'Result with null source ID 1',
-                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 123, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 123, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => 'abc123'],
                 0.8
             ),
             createRetrievalResult(
                 'Result with null source ID 2',
-                ['lender' => 'Lender2', 'facet_name' => 'Facet2', 'source_id' => null, 'facet_type' => 'type2', 'loan_type' => 'personal', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender2', 'facet_name' => 'Facet2', 'source_id' => null, 'facet_type' => 'type2', 'loan_type' => 'personal', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => null],
                 0.7
             ),
         ]);
@@ -134,7 +134,7 @@ describe(RetrieveQueries::class, function () {
         $queryResponse = createRetrieveResponse([
             createRetrievalResult(
                 'Single query result',
-                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual'],
+                ['lender' => 'Lender1', 'facet_name' => 'Facet1', 'source_id' => 1.0, 'facet_type' => 'type1', 'loan_type' => 'car', 'applicant_type' => 'individual', 'x-amz-bedrock-kb-chunk-id' => 'abc123'],
                 0.8
             ),
         ]);
