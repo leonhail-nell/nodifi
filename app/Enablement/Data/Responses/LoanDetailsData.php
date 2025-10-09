@@ -68,7 +68,7 @@ final class LoanDetailsData extends Data
             isApplicationClosed: $loan->application?->isClosed() ?: false,
             isUnsecured: $isUnsecured,
             productType: $loan->product_type ?: ProductType::defaultForApplication($application),
-            settlementDate: $application->settlement_date,
+            settlementDate: $loan->application?->status?->isClosedWon() ? $application->settlement_date : null,
             estimatedSettlement: $loan->estimated_settlement,
             maturityDate: $loan->maturity_date,
             isGstExempt: $loan->is_gst_exempt,

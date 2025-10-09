@@ -13,10 +13,12 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use App\User;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
@@ -376,5 +378,71 @@ it('returns the amortisation schedule saved in the database if it exists', funct
             ->isAmortisationSuccessful->toBeTrue()
             ->amortisationOutput->schedule->toHaveCount(1)
             ->amortisationOutput->schedule->{0}->principal->value->toBe('123.45')
+        );
+});
+
+it('does not return a settlement date for applications that have not been settled', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()
+        ->withLoan()
+        ->owned()
+        ->draft()
+        ->create([
+            'settlement_date' => Date::now(),
+        ]);
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.loan-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->settlementDate->toBeNull()
+        );
+});
+
+it('returns a settlement date for applications that have been settled', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()
+        ->withLoan()
+        ->owned()
+        ->settled()
+        ->create([
+            'settlement_date' => Date::now(),
+        ]);
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.loan-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->settlementDate->toBe('2026-01-01')
+        );
+});
+
+it('does not return a settlement date for applications that have been lost', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()
+        ->withLoan()
+        ->owned()
+        ->lost()
+        ->create([
+            'settlement_date' => Date::now(),
+        ]);
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.loan-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->settlementDate->toBeNull()
         );
 });
