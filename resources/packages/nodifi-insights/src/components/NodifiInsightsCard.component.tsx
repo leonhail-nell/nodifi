@@ -7,6 +7,7 @@ import { NodifiInsightsCardProps } from '../types';
 import { AccountInsightsContent } from './AccountInsightsContent.component';
 import { AddressInsightContent } from './AddressInsightContent.component';
 import { DefaultInsightsContent } from './DefaultInsightContent.component';
+import { EmploymentInsightContent } from './EmploymentInsightContent.component';
 import { NodifiInsightsStyledCard } from './NodifiInsightsStyledCard.component';
 
 export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsightsCardProps) => {
@@ -16,6 +17,8 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
         return AddressInsightContent;
       case InsightsEnumsInsightType.Account:
         return AccountInsightsContent;
+      case InsightsEnumsInsightType.Employment:
+        return EmploymentInsightContent;
       default:
         return DefaultInsightsContent;
     }

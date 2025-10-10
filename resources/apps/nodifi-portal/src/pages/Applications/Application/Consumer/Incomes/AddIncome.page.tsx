@@ -22,9 +22,9 @@ import {
   useNotifications,
 } from '@nodifi/ui';
 import { subDays } from 'date-fns';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useMatch, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom';
 
 const AddIncome = () => {
   const { application, structure, node, person } = useParams();
@@ -85,6 +85,7 @@ const AddIncome = () => {
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const shouldDefaultToSecondary = useMemo(
     () =>
@@ -179,6 +180,19 @@ const AddIncome = () => {
     },
     [addNotification, application, createIncome, handleSubmit, navigate, person, reset, back]
   );
+
+  useEffect(() => {
+    if (!location.state) return;
+
+    setValue('individualIncomeEmployerDetails.employerName', location.state.name ?? '');
+    setValue('individualIncome.jobTitle', location.state.occupation ?? '');
+    setValue('situation', location.state.status ?? '');
+    setValue(
+      'individualIncome.startDate',
+      location.state.firstReported ? new Date(location.state.firstReported) : null
+    );
+    setValue('individualIncome.endDate', location.state.lastReported ? new Date(location.state.lastReported) : null);
+  }, [location, setValue]);
 
   return (
     <PageContainer size={kind ? 'xl' : 'sm'} disableGutters={false}>

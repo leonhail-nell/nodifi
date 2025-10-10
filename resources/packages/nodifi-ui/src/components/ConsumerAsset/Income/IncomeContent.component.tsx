@@ -1,9 +1,10 @@
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
-import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { NodifiInsights, NodifiInsightsItem } from '@nodifi/insights';
+import { InsightsEnumsInsightType, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useIncomes } from '../../../hooks';
+import { useFeatureAccess, useIncomes } from '../../../hooks';
 import { IncomeSummary } from '../../Blocks/Income/IncomeSummary.component';
 import { IncomeTable } from '../../Blocks/Income/IncomeTable.component';
 import { PageLoader } from '../../common/Page/PageLoader';
@@ -12,6 +13,7 @@ export const IncomeContent = () => {
   const navigate = useNavigate();
   const { application, person } = useParams();
   const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
+  const { isAccessible } = useFeatureAccess();
 
   const showPrevious =
     incomeData?.previousIncomes.length ||
@@ -31,6 +33,19 @@ export const IncomeContent = () => {
     [navigate]
   );
 
+  const handleAcceptInsight = useCallback(
+    (insight?: NodifiInsightsItem) => {
+      const name = insight?.items?.find((item) => item.label === 'Name')?.value;
+      const occupation = insight?.items?.find((item) => item.label === 'Occupation')?.value;
+      const status = insight?.items?.find((item) => item.label === 'Status')?.value;
+      const firstReported = insight?.items?.find((item) => item.label === 'First Reported')?.value;
+      const lastReported = insight?.items?.find((item) => item.label === 'Last Reported')?.value;
+
+      return navigate(`./create`, { state: { name, occupation, status, firstReported, lastReported } });
+    },
+    [navigate]
+  );
+
   if (isFetching) {
     return <PageLoader isLoading />;
   }
@@ -41,6 +56,41 @@ export const IncomeContent = () => {
         totalEmployment={incomeData?.totalEmploymentHistory}
         totalMonthlyIncome={incomeData?.totalMonthlyIncome.currency}
       />
+
+      {isAccessible('applicationInsights') && (
+        <NodifiInsights
+          tooltip="Income insights from Equifax Data"
+          application={application}
+          config={[
+            {
+              type: InsightsEnumsInsightType.Employment,
+              onAccept: handleAcceptInsight,
+              items: [
+                {
+                  fieldId: 'name',
+                  label: 'Name',
+                },
+                {
+                  fieldId: 'occupation',
+                  label: 'Occupation',
+                },
+                {
+                  fieldId: 'status',
+                  label: 'Status',
+                },
+                {
+                  fieldId: 'firstReportedAt',
+                  label: 'First Reported',
+                },
+                {
+                  fieldId: 'lastReportedAt',
+                  label: 'Last Reported',
+                },
+              ],
+            },
+          ]}
+        />
+      )}
 
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant="h5">Current Income</Typography>
