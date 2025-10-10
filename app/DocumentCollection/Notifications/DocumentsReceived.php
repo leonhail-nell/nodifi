@@ -9,13 +9,16 @@ use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Group;
 use App\Notifications\Concerns\NotificationThemes;
 use App\User;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use InvalidArgumentException;
 
-class DocumentsReceived extends Notification
+class DocumentsReceived extends Notification implements ShouldQueue
 {
     use NotificationThemes;
+    use Queueable;
 
     private Application $application;
 

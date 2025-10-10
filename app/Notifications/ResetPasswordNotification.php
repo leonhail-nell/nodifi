@@ -8,14 +8,17 @@ use App\Mail\Authentication\ResetPassword;
 use App\Models\Application\PlatformDomain;
 use App\Notifications\Concerns\NotificationThemes;
 use App\User;
+use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Mail\Mailable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Uri;
 
-class ResetPasswordNotification extends Notification
+class ResetPasswordNotification extends Notification implements ShouldQueue
 {
     use NotificationThemes;
+    use Queueable;
 
     public function __construct(private string $token, private PlatformDomain $platformDomain) {}
 

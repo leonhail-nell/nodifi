@@ -10,11 +10,12 @@ use App\Models\Application\Person;
 use App\Notifications\Concerns\NotificationThemes;
 use App\User;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use InvalidArgumentException;
 
-class BankStatementsReceived extends Notification
+class BankStatementsReceived extends Notification implements ShouldQueue
 {
     use NotificationThemes;
     use Queueable;

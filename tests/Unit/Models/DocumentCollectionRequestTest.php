@@ -252,7 +252,7 @@ it('can check when a user should be notified of new document uploads', function 
     expect($request1->shouldNotifyOwnerOfNewUploads())->toBeTrue();
     expect($request2->shouldNotifyOwnerOfNewUploads())->toBeTrue();
 
-    $request1->application->owner->notify(new DocumentsReceived($request1));
+    $request1->application->owner->notifyNow(new DocumentsReceived($request1));
 
     expect($request1->refresh()->shouldNotifyOwnerOfNewUploads())->toBeFalse();
     expect($request2->refresh()->shouldNotifyOwnerOfNewUploads())->toBeTrue();
