@@ -3,6 +3,8 @@ import Add from '@mui/icons-material/Add';
 import PeopleOutlined from '@mui/icons-material/PeopleOutlined';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
+import { NodifiInsights, NodifiInsightsItem } from '@nodifi/insights';
+import { InsightsEnumsInsightType } from '@nodifi/types';
 import {
   AssetsAndLiabilitiesTable,
   PageActions,
@@ -14,7 +16,9 @@ import {
   PageTitleProps,
   useApplicants,
   useAssetsAndLiabilities,
+  useCreateLiability,
   useDownloadPersonStatementOfPosition,
+  useFeatureAccess,
   useNotifications,
 } from '@nodifi/ui';
 import { startCase } from 'lodash';
@@ -32,7 +36,9 @@ const AssetsAndLiabilitiesIndex = () => {
   const { addNotification } = useNotifications();
   const { mutate: downloadPersonPdf } = useDownloadPersonStatementOfPosition();
   const { data: applicants, isSuccess: isSuccessApplicants } = useApplicants(application, { useErrorBoundary: true });
+  const { mutate: addLiability } = useCreateLiability();
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
+  const { isAccessible } = useFeatureAccess();
 
   const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
 
@@ -56,6 +62,31 @@ const AssetsAndLiabilitiesIndex = () => {
       },
     ];
   }, [currentTab, application, navigate]);
+
+  const handleAcceptInsight = useCallback(
+    (insight?: NodifiInsightsItem) => {
+      if (!application || !insight) return;
+
+      addLiability({
+        application,
+        data: {
+          assignedTo: [insight.forId],
+          assignedToKind: '4-1',
+          kind: insight.items.find((i) => i.label === 'liability')?.value || '',
+          description: '',
+          amountOwing: insight.items.find((i) => i.label === 'amount')?.value || '',
+          creditLimit: '',
+          amountFinanced: '',
+          financialInstitution: insight.items.find((i) => i.label === 'financialInstitution')?.value || null,
+          otherInstitution: insight.items.find((i) => i.label === 'otherInstitution')?.value || '',
+          toBePaidOut: null,
+          paymentAmount: '',
+          paymentFrequency: null,
+        },
+      });
+    },
+    [application, addLiability]
+  );
 
   useEffect(() => {
     if (isSuccessApplicants && !person && applicants.length > 1) {
@@ -181,6 +212,31 @@ const AssetsAndLiabilitiesIndex = () => {
             ))}
           </Tabs>
         </Stack>
+
+        {isAccessible('applicationInsights') && (
+          <NodifiInsights
+            tooltip="Credit account insights from Equifax Data and bank statement data from Illion"
+            application={application}
+            config={[
+              {
+                type: InsightsEnumsInsightType.Account,
+                onAccept: handleAcceptInsight,
+                items: [
+                  {
+                    fieldId: 'liability',
+                  },
+                  {
+                    fieldId: 'financialInstitution',
+                  },
+                  {
+                    fieldId: 'amount',
+                  },
+                ],
+              },
+            ]}
+          />
+        )}
+
         <AssetsAndLiabilitiesTable
           key={data?.id}
           assetsLiabilities={data}

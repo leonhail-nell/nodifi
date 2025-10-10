@@ -4,6 +4,7 @@ import { CardActions, CardContent, IconButton, Stack } from '@mui/material';
 import { InsightsEnumsInsightType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { NodifiInsightsCardProps } from '../types';
+import { AccountInsightsContent } from './AccountInsightsContent.component';
 import { AddressInsightContent } from './AddressInsightContent.component';
 import { DefaultInsightsContent } from './DefaultInsightContent.component';
 import { NodifiInsightsStyledCard } from './NodifiInsightsStyledCard.component';
@@ -13,6 +14,8 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
     switch (insight.type) {
       case InsightsEnumsInsightType.Address:
         return AddressInsightContent;
+      case InsightsEnumsInsightType.Account:
+        return AccountInsightsContent;
       default:
         return DefaultInsightsContent;
     }

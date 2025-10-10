@@ -51,7 +51,7 @@ final class InsightData extends Data
                 new InsightFieldData(field: 'liability', value: (string) $insight->asAccount()->liability?->value),
                 new InsightFieldData(field: 'financialInstitution', value: (string) $insight->asAccount()->financialInstitution?->value),
                 new InsightFieldData(field: 'otherFinancialInstitution', value: $insight->asAccount()->otherFinancialInstitution),
-                new InsightFieldData(field: 'amount', value: $insight->asAccount()->amount?->toDollars()),
+                new InsightFieldData(field: 'amount', value: $insight->asAccount()->amount?->toDecimal()),
             ],
         );
     }
@@ -59,7 +59,7 @@ final class InsightData extends Data
     public static function fromAddressInsight(Insight $insight): self
     {
         $streetNumber = $insight->asAddress()->unitNumber
-            ? $insight->asAddress()->unitNumber.'/'.$insight->asAddress()->streetNumber
+            ? $insight->asAddress()->unitNumber . '/' . $insight->asAddress()->streetNumber
             : $insight->asAddress()->streetNumber;
 
         return new self(

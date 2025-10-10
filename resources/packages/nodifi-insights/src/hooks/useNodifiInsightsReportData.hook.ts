@@ -35,7 +35,7 @@ export const useNodifiInsightsReportData = ({
 
             return {
               value: dataItem.value ?? '',
-              label: matchedItem.label,
+              label: matchedItem.label || matchedItem.fieldId,
               onAccept: (value: FieldValue) => matchedItem.onAccept?.(value),
             };
           })
@@ -45,6 +45,7 @@ export const useNodifiInsightsReportData = ({
           id: insight.id,
           type: insight.type,
           label: configItem.label,
+          forId: insight.forId,
           isHidden: insight.isHidden,
           isApplied: insight.isApplied,
           items: mergedData,
@@ -66,7 +67,7 @@ export const useNodifiInsightsReportData = ({
     (data: NodifiInsightsItem) => {
       hideInsight({ application, insight: data.id });
 
-      data.onAccept?.();
+      data.onAccept?.(data);
 
       data.items.forEach((item) => item.onAccept(item.value));
     },

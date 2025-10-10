@@ -134,167 +134,184 @@ describe(GetInsightsController::class, function () {
             'application' => $this->application->guid,
         ]))
             ->assertOk()
-            ->assertJson(fn (AssertableJson $json) => $json
-                ->count(8)
-                ->has('0', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::Account->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', false)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'liability')
-                        ->where('value', Liability::creditCard()->value))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'financialInstitution')
-                        ->where('value', FinancialInstitution::ANZ()->value))
-                    ->has('data.2', fn (AssertableJson $json) => $json
-                        ->where('field', 'otherFinancialInstitution')
-                        ->where('value', null))
-                    ->has('data.3', fn (AssertableJson $json) => $json
-                        ->where('field', 'amount')
-                        ->where('value', '$100,000.00'))
-                )
-                ->has('1', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::Address->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', false)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'streetNumber')
-                        ->where('value', '1/20A'))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'streetName')
-                        ->where('value', 'Marion'))
-                    ->has('data.2', fn (AssertableJson $json) => $json
-                        ->where('field', 'streetType')
-                        ->where('value', 'Road'))
-                    ->has('data.3', fn (AssertableJson $json) => $json
-                        ->where('field', 'suburb')
-                        ->where('value', 'Netley'))
-                    ->has('data.4', fn (AssertableJson $json) => $json
-                        ->where('field', 'state')
-                        ->where('value', State::southAustralia()->value))
-                    ->has('data.5', fn (AssertableJson $json) => $json
-                        ->where('field', 'postcode')
-                        ->where('value', '5037'))
-                    ->has('data.6', fn (AssertableJson $json) => $json
-                        ->where('field', 'firstReportedAt')
-                        ->where('value', '2023-01-01'))
-                    ->has('data.7', fn (AssertableJson $json) => $json
-                        ->where('field', 'lastReportedAt')
-                        ->where('value', '2023-12-31'))
-                )
-                ->has('2', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::CreditScore->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', true)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'type')
-                        ->where('value', CreditScoreType::Comprehensive->value))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'score')
-                        ->where('value', '600'))
-                )
-                ->has('3', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::CreditScore->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', true)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'type')
-                        ->where('value', CreditScoreType::NegativeData->value))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'score')
-                        ->where('value', '700'))
-                )
-                ->has('4', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::CreditScore->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', true)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'type')
-                        ->where('value', CreditScoreType::One->value))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'score')
-                        ->where('value', '800'))
-                )
-                ->has('5', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::CreditScore->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', true)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'type')
-                        ->where('value', CreditScoreType::OnePointOne->value))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'score')
-                        ->where('value', '900'))
-                )
-                ->has('6', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::DriversLicence->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', false)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'licenceNumber')
-                        ->where('value', 'AB123'))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'state')
-                        ->where('value', State::southAustralia()->value))
-                    ->has('data.2', fn (AssertableJson $json) => $json
-                        ->where('field', 'cardNumber')
-                        ->where('value', 'D012345678'))
-                    ->has('data.3', fn (AssertableJson $json) => $json
-                        ->where('field', 'expiryDate')
-                        ->where('value', '2024-01-01'))
-                )
-                ->has('7', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('for', ForEntity::Person)
-                    ->has('forId')
-                    ->where('dataSource', DataSource::Equifax->value)
-                    ->where('type', InsightType::Employment->value)
-                    ->where('isHidden', false)
-                    ->where('isApplied', false)
-                    ->has('data.0', fn (AssertableJson $json) => $json
-                        ->where('field', 'name')
-                        ->where('value', 'LMG Asset Finance'))
-                    ->has('data.1', fn (AssertableJson $json) => $json
-                        ->where('field', 'occupation')
-                        ->where('value', 'Software Engineer'))
-                    ->has('data.2', fn (AssertableJson $json) => $json
-                        ->where('field', 'status')
-                        ->where('value', CurrentPrevious::Current))
-                    ->has('data.3', fn (AssertableJson $json) => $json
-                        ->where('field', 'firstReportedAt')
-                        ->where('value', '2023-01-01'))
-                    ->has('data.4', fn (AssertableJson $json) => $json
-                        ->where('field', 'lastReportedAt')
-                        ->where('value', '2023-12-31'))
-                )
+            ->assertJson(
+                fn(AssertableJson $json) => $json
+                    ->count(8)
+                    ->has(
+                        '0',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::Account->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', false)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'liability')
+                                ->where('value', Liability::creditCard()->value))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'financialInstitution')
+                                ->where('value', FinancialInstitution::ANZ()->value))
+                            ->has('data.2', fn(AssertableJson $json) => $json
+                                ->where('field', 'otherFinancialInstitution')
+                                ->where('value', null))
+                            ->has('data.3', fn(AssertableJson $json) => $json
+                                ->where('field', 'amount')
+                                ->where('value', '100000.00'))
+                    )
+                    ->has(
+                        '1',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::Address->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', false)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'streetNumber')
+                                ->where('value', '1/20A'))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'streetName')
+                                ->where('value', 'Marion'))
+                            ->has('data.2', fn(AssertableJson $json) => $json
+                                ->where('field', 'streetType')
+                                ->where('value', 'Road'))
+                            ->has('data.3', fn(AssertableJson $json) => $json
+                                ->where('field', 'suburb')
+                                ->where('value', 'Netley'))
+                            ->has('data.4', fn(AssertableJson $json) => $json
+                                ->where('field', 'state')
+                                ->where('value', State::southAustralia()->value))
+                            ->has('data.5', fn(AssertableJson $json) => $json
+                                ->where('field', 'postcode')
+                                ->where('value', '5037'))
+                            ->has('data.6', fn(AssertableJson $json) => $json
+                                ->where('field', 'firstReportedAt')
+                                ->where('value', '2023-01-01'))
+                            ->has('data.7', fn(AssertableJson $json) => $json
+                                ->where('field', 'lastReportedAt')
+                                ->where('value', '2023-12-31'))
+                    )
+                    ->has(
+                        '2',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::CreditScore->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', true)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'type')
+                                ->where('value', CreditScoreType::Comprehensive->value))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'score')
+                                ->where('value', '600'))
+                    )
+                    ->has(
+                        '3',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::CreditScore->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', true)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'type')
+                                ->where('value', CreditScoreType::NegativeData->value))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'score')
+                                ->where('value', '700'))
+                    )
+                    ->has(
+                        '4',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::CreditScore->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', true)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'type')
+                                ->where('value', CreditScoreType::One->value))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'score')
+                                ->where('value', '800'))
+                    )
+                    ->has(
+                        '5',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::CreditScore->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', true)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'type')
+                                ->where('value', CreditScoreType::OnePointOne->value))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'score')
+                                ->where('value', '900'))
+                    )
+                    ->has(
+                        '6',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::DriversLicence->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', false)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'licenceNumber')
+                                ->where('value', 'AB123'))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'state')
+                                ->where('value', State::southAustralia()->value))
+                            ->has('data.2', fn(AssertableJson $json) => $json
+                                ->where('field', 'cardNumber')
+                                ->where('value', 'D012345678'))
+                            ->has('data.3', fn(AssertableJson $json) => $json
+                                ->where('field', 'expiryDate')
+                                ->where('value', '2024-01-01'))
+                    )
+                    ->has(
+                        '7',
+                        fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::Employment->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', false)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'name')
+                                ->where('value', 'LMG Asset Finance'))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'occupation')
+                                ->where('value', 'Software Engineer'))
+                            ->has('data.2', fn(AssertableJson $json) => $json
+                                ->where('field', 'status')
+                                ->where('value', CurrentPrevious::Current))
+                            ->has('data.3', fn(AssertableJson $json) => $json
+                                ->where('field', 'firstReportedAt')
+                                ->where('value', '2023-01-01'))
+                            ->has('data.4', fn(AssertableJson $json) => $json
+                                ->where('field', 'lastReportedAt')
+                                ->where('value', '2023-12-31'))
+                    )
             );
     });
 
@@ -306,16 +323,21 @@ describe(GetInsightsController::class, function () {
             'type' => [InsightType::Address->value, InsightType::DriversLicence->value],
         ]))
             ->assertOk()
-            ->assertJson(fn (AssertableJson $json) => $json
-                ->count(2)
-                ->has('0', fn (AssertableJson $json) => $json
-                    ->where('type', InsightType::Address->value)
-                    ->etc()
-                )
-                ->has('1', fn (AssertableJson $json) => $json
-                    ->where('type', InsightType::DriversLicence->value)
-                    ->etc()
-                )
+            ->assertJson(
+                fn(AssertableJson $json) => $json
+                    ->count(2)
+                    ->has(
+                        '0',
+                        fn(AssertableJson $json) => $json
+                            ->where('type', InsightType::Address->value)
+                            ->etc()
+                    )
+                    ->has(
+                        '1',
+                        fn(AssertableJson $json) => $json
+                            ->where('type', InsightType::DriversLicence->value)
+                            ->etc()
+                    )
             );
     });
 

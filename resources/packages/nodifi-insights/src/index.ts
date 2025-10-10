@@ -15,3 +15,5 @@ export { KnowledgeBaseChatLayoutStorageKey } from './utils/storageKeys';
 // Constants
 export { KnowledgeBaseChatLayout } from './constants/insights';
 export type { KnowledgeBaseChatLayoutType } from './constants/insights';
+
+export type { NodifiInsightsItem } from './types';

@@ -12,9 +12,10 @@ export interface InsightDataItem {
 export interface NodifiInsightsItem {
   id: string;
   label?: string;
+  forId: string;
   type: string;
   isHidden: boolean;
-  onAccept?: () => void;
+  onAccept?: (inisight?: NodifiInsightsItem) => void;
   items: InsightDataItem[];
 }
 
@@ -28,7 +29,7 @@ export interface NodifiInsightsFieldMapping {
   type: TypeOfInsightsEnumsInsightType;
   label?: string;
   items?: NodifiInsightsConfigItem[];
-  onAccept?: () => void;
+  onAccept?: (insight?: NodifiInsightsItem) => void;
 }
 
 export interface UseReportDataIntegrationProps {
