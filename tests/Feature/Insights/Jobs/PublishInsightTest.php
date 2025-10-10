@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Features\ApplicationInsights;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\DataSource;
@@ -203,8 +202,6 @@ describe(class_basename(PublishInsight::class), function () {
             ->consumerIndividual()
             ->create();
 
-        Feature::for($application->owner)->activate(ApplicationInsights::class);
-
         $equifaxReport = EquifaxReport::factory()
             ->withParent($person = $application->getPrimaryPerson())
             ->create([
@@ -368,8 +365,6 @@ describe(class_basename(PublishInsight::class), function () {
             ->owned()
             ->consumerJoint()
             ->create();
-
-        Feature::for($application->owner)->activate(ApplicationInsights::class);
 
         $primaryApplicant = $application->getPrimaryPerson();
 

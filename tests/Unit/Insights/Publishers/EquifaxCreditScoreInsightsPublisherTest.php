@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Enums\CreditScoreType;
-use App\Features\ApplicationInsights;
 use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Publishers\EquifaxCreditScoreInsightsPublisher;
 use App\Models\Application\Application;
@@ -88,8 +87,6 @@ it('updates credit score fields on a person', function (string $scoreField, Cred
         ->owned()
         ->consumerIndividual()
         ->create();
-
-    Feature::for($application->owner)->activate(ApplicationInsights::class);
 
     $applicant = $application->primaryApplicant();
 

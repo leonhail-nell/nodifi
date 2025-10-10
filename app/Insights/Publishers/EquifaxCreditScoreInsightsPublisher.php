@@ -7,15 +7,16 @@ namespace App\Insights\Publishers;
 use App\Concerns\Xml\TriesFromXmlElement;
 use App\Enums\CreditScoreType;
 use App\Equifax\Enums\ScoreCardId;
-use App\Features\ApplicationInsights;
 use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Insight;
+use App\Models\Application\Person;
 use App\Models\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
@@ -48,22 +49,19 @@ final class EquifaxCreditScoreInsightsPublisher implements InsightPublisher
 
     public function apply(Insight $insight): void
     {
-        /** @var \App\Models\Application\Person $person */
-        $person = $insight->for;
+        if (! $insight->for instanceof Person) {
+            Log::warning('Unable to apply credit score insight to non-person model for insight: '.$insight->id);
 
-        if (is_null($person->application?->owner)
-            || $person->application->owner->features()->inactive(ApplicationInsights::class)
-        ) {
             return;
         }
 
         $score = $insight->asCreditScore()->score;
 
         match ($insight->asCreditScore()->type) {
-            CreditScoreType::Comprehensive => $person->update(['comprehensive_credit_score' => $score]),
-            CreditScoreType::NegativeData => $person->update(['negative_data_score' => $score]),
-            CreditScoreType::One => $person->update(['one_score' => $score]),
-            CreditScoreType::OnePointOne => $person->update(['one_to_one_score' => $score]),
+            CreditScoreType::Comprehensive => $insight->for->update(['comprehensive_credit_score' => $score]),
+            CreditScoreType::NegativeData => $insight->for->update(['negative_data_score' => $score]),
+            CreditScoreType::One => $insight->for->update(['one_score' => $score]),
+            CreditScoreType::OnePointOne => $insight->for->update(['one_to_one_score' => $score]),
         };
 
         $insight->update(['is_applied' => true]);

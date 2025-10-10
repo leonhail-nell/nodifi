@@ -476,6 +476,8 @@ it('will return a complete report when the details provided have no associated f
 
 describe('insights', function () {
     beforeEach(function () {
+        Feature::for($this->user)->activate(ApplicationInsights::class);
+
         Saloon::fake([
             EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
             PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
@@ -676,8 +678,6 @@ describe('insights', function () {
     });
 
     it('will create credit score insights after an equifax apply report has been completed', function () {
-        Feature::for($this->application->owner)->activate(ApplicationInsights::class);
-
         expect($this->application->insights)->toBeEmpty();
 
         SubmitEquifaxApply::dispatch($this->report);
@@ -708,8 +708,6 @@ describe('insights', function () {
     });
 
     it('will apply credit score insights after an equifax apply report has been completed', function () {
-        Feature::for($this->application->owner)->activate(ApplicationInsights::class);
-
         expect($this->application->insights)->toBeEmpty();
 
         SubmitEquifaxApply::dispatch($this->report);

@@ -9,6 +9,7 @@ use App\Equifax\Data\EquifaxApply\EquifaxApplyPersonData;
 use App\Equifax\Enums\Status;
 use App\Equifax\Exceptions\EquifaxClientException;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
+use App\Features\ApplicationInsights;
 use App\Insights\Actions\PublishInsights;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
@@ -54,7 +55,11 @@ class SubmitEquifaxApply implements ShouldQueue
             }
 
             // Not all reports have an application or person, but all insights must be attached to an application and a person
-            if ($this->report->application && $this->report->person) {
+            if (filled($this->report->application)
+                && filled($this->report->person)
+                && filled($this->report->application->owner)
+                && $this->report->application->owner->features()->active(ApplicationInsights::class)
+            ) {
                 $publishInsights->__invoke(
                     to: $this->report->person,
                     from: DataSource::Equifax,
