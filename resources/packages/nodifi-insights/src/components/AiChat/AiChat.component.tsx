@@ -8,7 +8,7 @@ import { InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/ty
 import { useIsFirstRender, useKnowledgeBaseChat } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
-import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { FormEvent, Fragment, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Streamdown } from 'streamdown';
 import { markdownComponents } from '../../config/reactMarkdown';
 import { ChatStatus, TextMaxLength, UiMessageRole } from '../../constants/insights';
@@ -104,20 +104,6 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     },
     [editingMessageId, handleCloseEditPane, updateInteractionMessageFeedback]
   );
-
-  // TODO: This appears to be causing issues with scrolling and focusing the input
-  // const scrollEditPaneIntoViewAndFocus = useCallback(() => {
-  //   if (editPaneRef.current) {
-  //     editPaneRef.current.scrollIntoView({
-  //       // block: 'start',
-  //       // behavior: 'smooth',
-  //     });
-  //   }
-
-  //   setTimeout(() => {
-  //     editPaneRef.current?.focus();
-  //   }, 50);
-  // }, []);
 
   const handleDeleteFeedback = useCallback(
     (messageId: string) => {
@@ -246,7 +232,20 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     [input, prompts, sendMessage]
   );
 
-  useEffect(() => {
+  const handleClickFeedback = useCallback(
+    (messageId: string, rating: TypeOfInsightsEnumsFeedbackRating) => {
+      const message = messages.find((msg) => msg.id === messageId);
+
+      if (message?.metadata?.rating) {
+        handleDeleteFeedback(messageId);
+      } else {
+        handleCreateMessageFeedback(messageId, rating);
+      }
+    },
+    [messages, handleCreateMessageFeedback, handleDeleteFeedback]
+  );
+
+  useLayoutEffect(() => {
     if (
       (contentRef.current && isFirstRender) ||
       (contentRef.current && status === ChatStatus.Streaming) ||
@@ -260,20 +259,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
         });
       }, 250);
     }
-  }, [isFirstRender, messages, status]);
-
-  // TODO: commenting this out for now as it appears to be causing issues with scrolling and focusing the input
-  // useEffect(() => {
-  //   if (editPaneRef.current) {
-  //     editPaneRef.current.scrollIntoView({
-  //       block: 'center',
-  //       behavior: 'smooth',
-  //     });
-  //   }
-  //   setTimeout(() => {
-  //     editPaneRef.current?.focus();
-  //   }, 500);
-  // }, [editingMessageId]);
+  }, [isFirstRender, messages, status, editingMessageId]);
 
   return (
     <Stack flex={1} minHeight={0} height={'100%'} width={'100%'}>
@@ -363,17 +349,13 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                               navigator.clipboard.writeText(message.parts[0].text);
                             }
                           }}
-                          onClickFeedback={(rating) =>
-                            message.metadata?.rating
-                              ? handleDeleteFeedback(message.id)
-                              : handleCreateMessageFeedback(message.id, rating)
-                          }
+                          onClickFeedback={(rating) => handleClickFeedback(message.id, rating)}
                         />
                       )}
 
                       <MessageFeedbackForm
                         isOpen={editingMessageId === message.id}
-                        editPaneRef={editPaneRef}
+                        editPaneRef={editingMessageId === message.id ? editPaneRef : undefined}
                         onClose={handleCloseEditPane}
                         onSubmit={handleUpdateInteractionMessageFeedback}
                         isSubmitting={isPending}

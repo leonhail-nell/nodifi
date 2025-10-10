@@ -1,10 +1,10 @@
 import Clear from '@mui/icons-material/Clear';
 import { Button, IconButton, InputBase, Stack, Typography } from '@mui/material';
 import { EasingValue, Motion } from '@nodifi/ui';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 export type MessageFeedbackFormProps = {
-  editPaneRef: React.RefObject<HTMLDivElement>;
+  editPaneRef?: React.RefObject<HTMLDivElement>;
   onClose: () => void;
   onSubmit: (comment: string) => void;
   isSubmitting?: boolean;
@@ -19,10 +19,24 @@ export const MessageFeedbackForm = ({
   isOpen,
 }: MessageFeedbackFormProps) => {
   const [comment, setComment] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = () => {
     onSubmit(comment);
   };
+
+  useLayoutEffect(() => {
+    if (isOpen && containerRef.current && editPaneRef?.current) {
+      setTimeout(() => {
+        containerRef?.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      }, 250);
+
+      editPaneRef.current.focus();
+    }
+  }, [isOpen, editPaneRef]);
 
   return (
     <Motion
@@ -34,6 +48,7 @@ export const MessageFeedbackForm = ({
       ease={EasingValue.Spring}
     >
       <Stack
+        ref={containerRef}
         padding={1}
         sx={(theme) => ({
           borderRadius: 2,
