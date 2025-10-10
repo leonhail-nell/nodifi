@@ -5,7 +5,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
 import { Datadog } from '@nodifi/datadog';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
-import { afxPalette, LayoutProvider, NotificationsProvider, ThemeProvider } from '@nodifi/ui';
+import { afxPalette, LayoutProvider, NavigationProvider, NotificationsProvider, ThemeProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useMemo, useState } from 'react';
@@ -41,9 +41,11 @@ const App = () => {
           <I18nextProvider i18n={i18next}>
             <ThemeProvider paletteOverride={paletteOverride}>
               <NotificationsProvider>
-                <LayoutProvider>
-                  <MainRoutesProvider queryClient={queryClient} />
-                </LayoutProvider>
+                <NavigationProvider>
+                  <LayoutProvider>
+                    <MainRoutesProvider queryClient={queryClient} />
+                  </LayoutProvider>
+                </NavigationProvider>
               </NotificationsProvider>
             </ThemeProvider>
           </I18nextProvider>
