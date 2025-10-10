@@ -1,15 +1,19 @@
-import { TypeOfNodifiBrokerBibleEnumsApplicantType, TypeOfNodifiBrokerBibleEnumsLoanType } from '@nodifi/types';
-import { GroupItem } from '../components';
-import { LenderLogos } from '../constants';
-import { facetType, KeyOfLenderLogos, LenderResource } from '../types';
+import {
+  facetType,
+  GroupItem,
+  LenderResource,
+  TypeOfNodifiBrokerBibleEnumsApplicantType,
+  TypeOfNodifiBrokerBibleEnumsLoanType,
+} from '@nodifi/types';
 
 export interface ParseLendersInterface {
   lenders?: LenderResource[];
   applicantType?: TypeOfNodifiBrokerBibleEnumsApplicantType | null;
   loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
+  lenderLogos: Record<string, string>;
 }
 
-export const parseLenders = ({ lenders, applicantType, loanType }: ParseLendersInterface): GroupItem[] => {
+export const parseLenders = ({ lenders, applicantType, loanType, lenderLogos }: ParseLendersInterface): GroupItem[] => {
   if (!lenders || !applicantType || !loanType) return [];
 
   return filterLenders(
@@ -34,7 +38,7 @@ export const parseLenders = ({ lenders, applicantType, loanType }: ParseLendersI
 
       return {
         name: lender.name,
-        logo: LenderLogos[lender.name as KeyOfLenderLogos],
+        logo: lenderLogos?.[lender.name],
         items,
       };
     })

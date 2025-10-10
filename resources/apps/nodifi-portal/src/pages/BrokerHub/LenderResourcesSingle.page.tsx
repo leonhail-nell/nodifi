@@ -1,7 +1,7 @@
 import { paths } from '@/routes/paths';
+import { LenderResource } from '@nodifi/types';
 import {
   BrokerHubLenderResourcesSinglePageContent,
-  LenderResource,
   LoadingStatus,
   NavigationBack,
   PageContainer,

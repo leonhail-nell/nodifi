@@ -15,8 +15,6 @@ import {
   EquifaxReportsApplyOptions,
   EquifaxReportsApplyOptionsSchema,
   EquifaxRequestErrorType,
-  filterReportRequestDetailsFields,
-  getEquifaxDefaultAddressValues,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -26,6 +24,7 @@ import {
   useEquifaxApplyReport,
   useEquifaxGetApplyReport,
 } from '@nodifi/ui';
+import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

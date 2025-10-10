@@ -1,12 +1,12 @@
 import { clientApi } from '@nodifi/client-api';
 import {
+  LenderResource,
   TypeOfNodifiBrokerBibleEnumsApplicantType,
   TypeOfNodifiBrokerBibleEnumsCategory,
   TypeOfNodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { LenderResource } from '../../types';
 
 export interface LenderResourcesQuery {
   type?: 'knowledge' | 'lender_hub';

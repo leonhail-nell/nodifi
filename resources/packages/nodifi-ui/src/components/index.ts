@@ -762,7 +762,6 @@ export { VehiclesAndEquipmentTable } from './StatementOfPosition/VehiclesAndEqui
 
 // Tables components
 export { DataGroup } from './Tables/DataGroup.component';
-export type { GroupItem } from './Tables/DataGroup.component';
 export { DataGroupItem } from './Tables/DataGroupItem.component';
 export { FiltersPopup } from './Tables/FiltersPopup.component';
 export { StyledTableRow } from './Tables/StyledTableRow.component';

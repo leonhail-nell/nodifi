@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
 import { EnumsCrm, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
+import { getReferralHubFeesData } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -20,7 +21,6 @@ import { availabilityTypes } from '../../../../constants';
 import { useCurrentUser, useGetOwnedReferralHub, useUpdateReferralSettings } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
 import { MarketplaceSettingsSchemaType, marketplaceSettingsSchema } from '../../../../schemas';
-import { getReferralHubFeesData } from '../../../../utils';
 
 export const MarketplaceSettings = () => {
   const { addNotification } = useNotifications();

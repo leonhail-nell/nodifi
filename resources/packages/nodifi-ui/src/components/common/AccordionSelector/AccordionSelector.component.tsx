@@ -12,7 +12,6 @@ import {
   styled,
 } from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { filterAccordionItems } from '../../../utils';
 import { ItemSelector, ItemSelectorProps } from '../ItemSelector.component';
 import { Motion } from '../Motion';
 import { AccordionSelectorSearch } from './AccordionSelectorSearch.component';
@@ -91,7 +90,30 @@ export const AccordionSelector = <T,>({
     [onClick]
   );
 
-  const filteredItems = useMemo(() => filterAccordionItems(items, filter), [items, filter]);
+  const filterAccordionItems = useCallback(
+    (items: AccordionSelectorItem<T>[], filterValue: string): AccordionSelectorItem<T>[] => {
+      if (!filterValue) {
+        return items;
+      }
+
+      return items
+        .filter((item) => {
+          const itemMatches = item.label.toLocaleLowerCase().includes(filterValue.toLocaleLowerCase());
+          const childrenMatch = item.children && filterAccordionItems(item.children, filterValue).length > 0;
+          return itemMatches || childrenMatch;
+        })
+        .map((item) => {
+          return {
+            ...item,
+            children: item.children ? filterAccordionItems(item.children, filterValue) : undefined,
+          };
+        })
+        .flatMap((item) => (item.children ? item.children : item));
+    },
+    []
+  );
+
+  const filteredItems = useMemo(() => filterAccordionItems(items, filter), [items, filter, filterAccordionItems]);
 
   const SearchResults = memo(({ items, onClick }: ItemSelectorProps<T>) => {
     return items.length > 0 ? (

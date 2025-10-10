@@ -2,36 +2,12 @@ import CheckCircleOutlined from '@mui/icons-material/CheckCircleOutlined';
 import Close from '@mui/icons-material/Close';
 import DoNotDisturbAltOutlined from '@mui/icons-material/DoNotDisturbAltOutlined';
 import QuestionMarkOutlined from '@mui/icons-material/QuestionMarkOutlined';
-import { Box, BoxProps, Button, Card, Chip, Stack, Typography } from '@mui/material';
+import { Box, Button, Card, Chip, Stack, Typography } from '@mui/material';
+import { DataGroupProps, GroupItem } from '@nodifi/types';
 import { isNull } from '@nodifi/utils';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DataGroupItem } from './DataGroupItem.component';
-export interface GroupItem {
-  name: string;
-  logo: string;
-  quoteStatus?: boolean | null;
-  items: {
-    [key: string]: {
-      label: string;
-      summary: string;
-    };
-  };
-}
-
-export interface DataGroupProps {
-  keys: string[];
-  data: GroupItem[];
-  filter: React.ComponentType<DataGroupFilterType>;
-  isQuote?: boolean;
-}
-
-export interface DataGroupFilterType extends BoxProps {
-  hiddenItems: GroupItem[];
-  updatedCallback: (item: GroupItem) => void;
-  showQuotedLenders?: (value: boolean) => void;
-  groupData?: GroupItem[];
-}
 
 export const DataGroup = ({ keys, data, filter, isQuote = false }: DataGroupProps) => {
   const [groupData, setGroupData] = useState<GroupItem[]>(data || []);

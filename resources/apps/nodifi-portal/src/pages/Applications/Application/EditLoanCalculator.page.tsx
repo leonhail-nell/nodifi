@@ -28,7 +28,6 @@ import {
   StructuredPaymentPeriodsRequest,
   UnableToSetLenderDialog,
   amortisationCalculatorFormSchema,
-  calculatorProductType,
   useAmortisationCalculator,
   useApplication,
   useApplicationQuote,
@@ -41,7 +40,7 @@ import {
   useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
 } from '@nodifi/ui';
-import { isLender } from '@nodifi/utils';
+import { calculatorProductType, isLender } from '@nodifi/utils';
 import currency from 'currency.js';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';

@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
+import { transformBusinessDataResponse } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
-import { transformBusinessDataResponse } from '../../../utils';
 
 export const usePrimaryEntity = (
   application?: string,

@@ -6,6 +6,7 @@ import {
   EquifaxEnumsFormRequestScoreSeekerReportType,
   EquifaxEnumsInterfaceScoreCard,
 } from '@nodifi/types';
+import { getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -25,7 +26,6 @@ import {
 import { useCurrentUser, useEquifaxGetScoreSeekerReport, useEquifaxRunScoreSeeker } from '../../../../hooks';
 import { EquifaxReportRequestDetailsSchema, EquifaxReportsScoreSeekerOptionsSchema } from '../../../../schemas';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '../../../../types';
-import { getEquifaxDefaultAddressValues } from '../../../../utils';
 
 const newScoreSeekerReportSchema = z.object({
   scoreSeekerOptions: EquifaxReportsScoreSeekerOptionsSchema,

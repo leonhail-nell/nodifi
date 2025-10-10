@@ -1,7 +1,7 @@
 import FilterList from '@mui/icons-material/FilterList';
 import { Button, Popover, Stack, Typography } from '@mui/material';
+import { FiltersType } from '@nodifi/utils';
 import { MouseEvent, ReactElement, ReactNode, useCallback, useMemo, useRef, useState } from 'react';
-import { FiltersType } from '../../utils/buildPathWithFilterParameters';
 
 type FiltersPopupProps<T extends FiltersType> = {
   filter: T;

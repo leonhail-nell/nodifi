@@ -1,7 +1,7 @@
 import { Box, Button, Checkbox, Menu, MenuItem, Stack, Typography } from '@mui/material';
+import { DataGroupFilterType } from '@nodifi/types';
 import { MouseEvent, useCallback, useState } from 'react';
 import { palette } from '../../../themes/palette';
-import { DataGroupFilterType } from '../../Tables/DataGroup.component';
 
 export const LenderKnowledgeComparisonFilter = ({ ...rest }: DataGroupFilterType) => {
   const [checked, setChecked] = useState(false);

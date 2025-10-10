@@ -1,4 +1,5 @@
 import {
+  GroupItem,
   NodifiBrokerBibleEnumsLoanType,
   TypeOfNodifiBrokerBibleEnumsApplicantType,
   TypeOfNodifiBrokerBibleEnumsCategory,
@@ -6,11 +7,11 @@ import {
   TypeOfNodifiBrokerBibleEnumsLoanType,
   TypeOfNodifiEnumValuesAppLoanType,
 } from '@nodifi/types';
+import { parseLenders } from '@nodifi/utils';
 import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { GroupItem } from '../components/Tables/DataGroup.component';
+import { LenderLogos } from '../constants';
 import { useLenderResources } from '../hooks/BrokerHub/useLenderResources';
-import { parseLenders } from '../utils';
 
 interface BrokerHubContextInterface {
   loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
@@ -46,6 +47,7 @@ export const BrokerHubProvider = (): ReactElement => {
   const parsedLenders = useMemo(
     () =>
       parseLenders({
+        lenderLogos: LenderLogos,
         lenders: lenders?.data,
         applicantType,
         loanType:

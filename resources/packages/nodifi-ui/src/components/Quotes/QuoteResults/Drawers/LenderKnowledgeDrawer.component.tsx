@@ -1,11 +1,11 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Stack, Typography } from '@mui/material';
+import { GroupItem } from '@nodifi/types';
 import { marked } from 'marked';
 import { BaseDrawerSizes, Modal } from '../../../../constants';
 import { useModal } from '../../../../hooks';
 import { QuoteFormSchemaType } from '../../../../schemas';
 import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
-import { GroupItem } from '../../../Tables/DataGroup.component';
 
 export interface SaveAsQuoteDrawerProps {
   onSave: (quote: QuoteFormSchemaType) => Promise<void> | void;

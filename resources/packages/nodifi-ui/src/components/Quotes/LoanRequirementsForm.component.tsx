@@ -1,10 +1,10 @@
 import { Autocomplete, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { EnumsFinancialMethod, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { transformNumberToCurrency } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Control, Controller, FieldErrorsImpl, UseFormSetValue, useFormState, useWatch } from 'react-hook-form';
 import { LayoutContext, LoanTermOptions, MAX_QUOTABLE_VALUE, TypeOfLayoutContext } from '../../constants';
 import { LoanRequirementsCommercialFormSchemaType, QuoteFormSchemaType } from '../../schemas';
-import { transformNumberToCurrency } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';

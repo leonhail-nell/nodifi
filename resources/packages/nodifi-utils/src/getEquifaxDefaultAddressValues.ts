@@ -3,11 +3,10 @@ import {
   EquifaxEnumsFormRequestCountryCodeType,
   TypeOfEquifaxEnumsAddressType,
 } from '@nodifi/types';
-import { EquifaxAddressFieldFormSchemaType } from '../schemas';
 
-export const getEquifaxDefaultAddressValues = (
+export const getEquifaxDefaultAddressValues = <T>(
   type: TypeOfEquifaxEnumsAddressType = EquifaxEnumsAddressType.Current
-): EquifaxAddressFieldFormSchemaType => {
+): T => {
   return {
     placeId: '',
     streetNumber: '',
@@ -20,5 +19,5 @@ export const getEquifaxDefaultAddressValues = (
     unitNumber: '',
     type,
     fullAddress: '',
-  };
+  } as T;
 };

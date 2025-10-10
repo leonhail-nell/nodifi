@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
+import { transformEnquiryResponse } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
-import { transformEnquiryResponse } from '../../../utils';
 
 export const useEnquiry = (application?: string) => {
   return useQuery({

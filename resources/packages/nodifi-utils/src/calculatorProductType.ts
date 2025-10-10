@@ -1,5 +1,9 @@
 import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
-import { CalculatorProductTypes } from '../constants';
+
+export const CalculatorProductTypes = {
+  consumer: 'consumer',
+  commercial: 'commercial',
+} as const;
 
 export const calculatorProductType = (productType: TypeOfEnumsApplicationsProductType) => {
   switch (productType) {

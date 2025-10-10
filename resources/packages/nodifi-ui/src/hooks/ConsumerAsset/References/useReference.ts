@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
+import { referenceKindFrom } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 import { ReferenceEditorSchemaType } from '../../../schemas';
-import { referenceKindFrom } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.References.Data.Responses.ReferenceData

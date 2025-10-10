@@ -1,11 +1,11 @@
 import { Autocomplete, TextField } from '@mui/material';
 import { CalculatorsFinancialScorecardsEnumsPeriodType } from '@nodifi/types';
+import { calculateYearsToAdd, generateYearOptions } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFieldArray, useFormContext, useFormState } from 'react-hook-form';
-import { NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '../../constants';
+import { DEFAULT_START_YEAR, NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '../../constants';
 import { FinancialScorecardFormSchemaType } from '../../schemas';
-import { calculateYearsToAdd, generateYearOptions } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
@@ -24,7 +24,7 @@ export const FinancialScorecardDescription = () => {
     name: 'input.periods',
   });
 
-  const toYearOptions = generateYearOptions();
+  const toYearOptions = generateYearOptions(DEFAULT_START_YEAR);
 
   const handleAppendingPeriods = useCallback(
     (yearsToAdd: string[]) => {

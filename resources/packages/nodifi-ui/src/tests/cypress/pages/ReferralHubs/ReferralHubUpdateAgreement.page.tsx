@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
+import { getReferralHubFeesData } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -20,7 +21,6 @@ import { Modal } from '../../../../constants';
 import { useGetOwnedReferralHubAgreement, useModal, useUpdateOwnedReferralHubAgreement } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
 import { ReferralHubAgreementUpdateSchemaType, referralHubAgreementUpdateSchema } from '../../../../schemas';
-import { getReferralHubFeesData } from '../../../../utils';
 
 export const ReferralHubUpdateAgreement = () => {
   const { id } = useParams();

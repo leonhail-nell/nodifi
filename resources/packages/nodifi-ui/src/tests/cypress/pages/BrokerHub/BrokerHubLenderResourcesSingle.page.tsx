@@ -1,3 +1,4 @@
+import { LenderResource } from '@nodifi/types';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -10,7 +11,6 @@ import {
 } from '../../../../components';
 import { LoadingStatus } from '../../../../constants';
 import { useLenderResources } from '../../../../hooks';
-import { LenderResource } from '../../../../types';
 import { BusinessContactsProps, IndividualContactsData } from './BrokerHub.page';
 
 export const BrokerHubLenderResourcesSinglePage = () => {

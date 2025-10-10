@@ -1,5 +1,4 @@
 import { NodifiEnumValuesOccupancySituation, TypeOfNodifiEnumValuesGender } from '@nodifi/types';
-import { EquifaxApplyPersonData } from '../types';
 
 export const generatePersonData = (
   firstName: string,
@@ -10,7 +9,7 @@ export const generatePersonData = (
   driversLicenceNumber: string,
   addresses?: App.ApplicationForms.People.Data.Responses.OccupancyData[],
   personId?: string
-): EquifaxApplyPersonData => {
+) => {
   const currentAddress = addresses?.find(
     (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
       address.type === NodifiEnumValuesOccupancySituation.Current

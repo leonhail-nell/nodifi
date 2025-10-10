@@ -2,14 +2,12 @@ import { clientApi } from '@nodifi/client-api';
 import { TypeOfEquifaxEnumsFormRequestPermissionType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { EquifaxAddressFieldFormSchemaType } from '../../schemas';
-import { TypeOfEquifaxReportMethodEnum } from '../../types';
 
 interface RunApplyReportResquest {
   accountTypeCode: string;
   permissionType: TypeOfEquifaxEnumsFormRequestPermissionType;
   scorecardId: string[];
-  reportMethod: TypeOfEquifaxReportMethodEnum;
+  reportMethod?: string | null;
   consentAndReport: string[];
   enquiryAmount: string;
   fileNumber?: string | null;
@@ -20,8 +18,8 @@ interface RunApplyReportResquest {
   driversLicenceNumber?: string | null;
   employerName?: string | null;
   dateOfBirth?: Date | string;
-  currentAddress?: EquifaxAddressFieldFormSchemaType;
-  previousAddress?: EquifaxAddressFieldFormSchemaType;
+  currentAddress?: Record<string, string | null>;
+  previousAddress?: Record<string, string | null>;
 }
 
 export const useEquifaxApplyReport = () => {

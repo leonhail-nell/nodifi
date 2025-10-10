@@ -1,4 +1,5 @@
-import { BrokerHubCards, Contact, PageContainer, PageHeader, PageTitle } from '@nodifi/ui';
+import { Contact } from '@nodifi/types';
+import { BrokerHubCards, PageContainer, PageHeader, PageTitle } from '@nodifi/ui';
 
 export interface AppLoanTypeChipProp {
   tag: string;

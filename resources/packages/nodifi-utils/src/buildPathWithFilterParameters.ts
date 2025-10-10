@@ -1,5 +1,3 @@
-import { Order } from '../types';
-
 export type FilterObject = {
   active: boolean;
   value?: string[] | string | null;
@@ -15,11 +13,11 @@ export type FiltersType = Record<string, FilterObject>;
  * @returns
  */
 
-export const buildPathWithFilterParameters = <T extends FiltersType>(
+export const buildPathWithFilterParameters = <T extends FiltersType, H>(
   basePath: string,
   filters?: T,
   searchTerm?: string,
-  order?: Order,
+  order?: H,
   orderKey?: string
 ) => {
   const params = new URLSearchParams();

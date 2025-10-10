@@ -1,5 +1,5 @@
+import { getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getEquifaxDefaultAddressValues } from '../../utils';
 
 describe('getEquifaxDefaultAddressValues function', () => {
   it('should return the default values for equifax address component', () => {

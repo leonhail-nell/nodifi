@@ -1,5 +1,5 @@
+import { transformCurrencyToStringNumeric, transformNumberToCurrency, transformStringToCurrency } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { transformCurrencyToStringNumeric, transformNumberToCurrency, transformStringToCurrency } from '../../utils';
 
 describe('transformNumberToCurrency function', () => {
   it('should transform number to currency', () => {

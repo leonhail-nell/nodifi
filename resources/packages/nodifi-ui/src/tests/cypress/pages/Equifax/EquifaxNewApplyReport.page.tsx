@@ -5,6 +5,7 @@ import {
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsInterfaceScoreCard,
 } from '@nodifi/types';
+import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -24,7 +25,6 @@ import {
 import { useEquifaxApplyReport, useEquifaxGetApplyReport } from '../../../../hooks';
 import { EquifaxReportRequestDetailsSchema, EquifaxReportsApplyOptionsSchema } from '../../../../schemas';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '../../../../types';
-import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '../../../../utils';
 
 const newScoreSeekerReportSchema = z.object({
   reportsApplyOptions: EquifaxReportsApplyOptionsSchema,
@@ -119,6 +119,7 @@ export const EquifaxNewApplyReportPage = () => {
       .mutateAsync({
         ...values.reportsApplyOptions,
         ...reportRequestDetails,
+        dateOfBirth: reportRequestDetails.dateOfBirth as string,
         previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
       })
       .then((response) => {

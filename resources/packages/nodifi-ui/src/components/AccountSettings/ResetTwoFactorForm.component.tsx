@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
+import { isValidationError } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { isValidationError, useResetTwoFactor } from '../..';
+import { useResetTwoFactor, ValidationErrorResponse } from '../..';
 import { accountSecurityResetTwoFactorFormSchema, AccountSecurityResetTwoFactorFormSchema } from '../../schemas';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
@@ -45,7 +46,7 @@ export const ResetTwoFactorForm = ({ onResetTwoFactorPath }: AccountSecurityProp
   });
 
   const twoFactorErrorMessage = useMemo(() => {
-    if (isValidationError(resetTwoFactorError)) {
+    if (isValidationError<ValidationErrorResponse>(resetTwoFactorError)) {
       return resetTwoFactorError.response?.data.message;
     }
 

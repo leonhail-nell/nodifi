@@ -11,6 +11,7 @@ import {
   Typography,
 } from '@mui/material';
 import {
+  DataGroupFilterType,
   NodifiBrokerBibleEnumsApplicationType,
   TypeOfNodifiBrokerBibleEnumsApplicationType,
   TypeOfNodifiBrokerBibleEnumsCategory,
@@ -23,7 +24,6 @@ import { useNavigate } from 'react-router-dom';
 import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap } from '../../constants';
 import { useBrokerHubContext } from '../../providers/BrokerHubProvider';
 import { TypeOfApplicantType, TypeOfLoanType } from '../../types';
-import { DataGroupFilterType } from '../Tables/DataGroup.component';
 
 export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
   const {

@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
+import { transformKeyContactDataResponse } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
-import { transformKeyContactDataResponse } from '../../../utils';
 
 export const useKeyContact = (application?: string, keyContact?: string, options?: { useErrorBoundary: boolean }) => {
   return useQuery({

@@ -1,7 +1,7 @@
+import { isValidationError } from '@nodifi/utils';
 import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { describe, expect, it } from 'vitest';
 import { ValidationErrorResponse } from '../../types';
-import { isValidationError } from '../../utils/isValidationError';
 
 const mockResponse: AxiosResponse<ValidationErrorResponse> = {
   data: {

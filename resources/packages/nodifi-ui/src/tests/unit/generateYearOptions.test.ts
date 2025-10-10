@@ -1,5 +1,5 @@
+import { calculateYearsToAdd } from '@nodifi/utils';
 import { describe, expect, test } from 'vitest';
-import { calculateYearsToAdd } from '../../utils';
 
 describe('Calculated the active years based on scorecard config', () => {
   test.each([

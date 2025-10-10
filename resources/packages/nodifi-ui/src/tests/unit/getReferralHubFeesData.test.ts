@@ -1,5 +1,5 @@
+import { getReferralHubFeesData } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getReferralHubFeesData } from '../../utils';
 
 const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
   id: '217420269577572352',

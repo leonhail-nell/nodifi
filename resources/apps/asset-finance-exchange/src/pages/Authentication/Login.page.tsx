@@ -1,7 +1,8 @@
 import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { isValidationError, LoginForm, PageTitleMeta } from '@nodifi/ui';
+import { LoginForm, PageTitleMeta, ValidationErrorResponse } from '@nodifi/ui';
+import { isValidationError } from '@nodifi/utils';
 import { useMutation } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -37,7 +38,7 @@ const LoginPage = () => {
   };
 
   const message = useMemo(() => {
-    if (isValidationError(error)) {
+    if (isValidationError<ValidationErrorResponse>(error)) {
       return error.response?.data.message;
     }
   }, [error]);

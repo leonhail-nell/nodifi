@@ -1,5 +1,5 @@
+import { getPercentageFees } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getPercentageFees } from '../../utils';
 
 const fees: App.ReferralHubs.Data.Responses.ReferralFees.PercentageFeeData[] = [
   {

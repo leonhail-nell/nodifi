@@ -1,9 +1,6 @@
 import { TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
-import { CommercialEntitySchemaType } from '../schemas';
 
-export const transformBusinessDataResponse = (
-  data: App.ApplicationForms.Data.Responses.BusinessData
-): CommercialEntitySchemaType & { availableReports: App.Equifax.Data.ProductData[] } => {
+export const transformBusinessDataResponse = (data: App.ApplicationForms.Data.Responses.BusinessData) => {
   return {
     id: data.id,
     entityType: data.entityType?.id ? (data.entityType.id as TypeOfNodifiEnumKindsBusiness) : null,

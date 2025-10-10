@@ -1,8 +1,7 @@
 import { format, getYear, subYears } from 'date-fns';
-import { DEFAULT_START_YEAR } from '../constants';
 
-export const generateYearOptions = () => {
-  const startYear = DEFAULT_START_YEAR;
+export const generateYearOptions = (defaultStartYear: number) => {
+  const startYear = defaultStartYear;
   const currentYear = getYear(new Date());
   const endYear = currentYear + 4;
   const numberOfYears = endYear - startYear + 1;

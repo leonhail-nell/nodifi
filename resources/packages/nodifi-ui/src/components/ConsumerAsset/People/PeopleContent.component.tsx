@@ -3,6 +3,7 @@ import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
 import { Button, Stack } from '@mui/material';
 import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
+import { generatePersonData } from '@nodifi/utils';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -21,7 +22,6 @@ import {
 import { useNotifications } from '../../../providers';
 import { editPersonDetailsSchema, EditPersonDetailsSchemaType } from '../../../schemas';
 import { EquifaxApplyPersonData } from '../../../types';
-import { generatePersonData } from '../../../utils';
 import { AddressHistory } from '../../Blocks/People/AddressHistory.component';
 import { CitizenshipInformation } from '../../Blocks/People/CitizenshipInformation.component';
 import { CopyApplicantAddressHistoryDrawer } from '../../Blocks/People/CopyApplicantAddressHistoryDrawer.component';

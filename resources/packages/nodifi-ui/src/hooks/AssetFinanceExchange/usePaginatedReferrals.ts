@@ -1,5 +1,5 @@
+import { buildPathWithFilterParameters } from '@nodifi/utils';
 import { DashboardFiltersType } from '../../types';
-import { buildPathWithFilterParameters } from '../../utils';
 import { usePaginated } from '../usePaginated';
 
 export const usePaginatedReferrals = (

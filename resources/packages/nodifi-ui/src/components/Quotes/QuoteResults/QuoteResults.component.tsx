@@ -7,21 +7,21 @@ import { t } from '@nodifi/i18n';
 import {
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
+  GroupItem,
   NodifiBrokerBibleEnumsApplicantType,
   NodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
+import { parseLenders } from '@nodifi/utils';
 import { debounce } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { Modal } from '../../../constants';
+import { LenderLogos, Modal } from '../../../constants';
 import { useLenderResources, useModal } from '../../../hooks';
 import { QuoteFormSchemaType } from '../../../schemas';
-import { parseLenders } from '../../../utils';
 import { NavigationBack } from '../../common/Navigation/NavigationBack.component';
 import { PageHeader } from '../../common/Page/PageHeader.component';
 import { PageTitle, PageTitleProps } from '../../common/Page/PageTitle.component';
-import { GroupItem } from '../../Tables/DataGroup.component';
 import { ChattelMortgageQuoteResultsSummary } from './ChattelMortgageQuoteResultsSummary.component';
 import { ConsumerLoanQuoteResultsSummary } from './ConsumerLoanQuoteResultsSummary.component';
 import { BasicTermsAndFeesDrawer } from './Drawers/BasicTermsAndFeesDrawer.component';
@@ -89,6 +89,7 @@ export const QuoteResults = ({
   const parsedLenders = useMemo(
     () =>
       parseLenders({
+        lenderLogos: LenderLogos,
         lenders: lenders?.data,
         applicantType: isCommercial
           ? NodifiBrokerBibleEnumsApplicantType.Commercial

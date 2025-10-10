@@ -129,11 +129,6 @@ export const PasswordRequiremets = <PasswordRequiremetTypes[]>[
 
 export const ColorInputFallbackColor = '#000000';
 
-export const ApplicationTypeConst = {
-  business: 'business',
-  individual: 'individual',
-} as const;
-
 export const HTTP_STATUS = {
   OK: 200,
   CREATED: 201,

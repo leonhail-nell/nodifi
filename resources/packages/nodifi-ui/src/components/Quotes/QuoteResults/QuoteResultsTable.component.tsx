@@ -11,7 +11,7 @@ import {
   Typography,
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { TypeOfNodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { GroupItem, TypeOfNodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import { removeNonNumeric } from '@nodifi/utils';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -19,7 +19,6 @@ import { tableRowNumberValue } from '../../../constants';
 import { QuoteFormSchemaType } from '../../../schemas';
 import { Order } from '../../../types';
 import { LenderLogo } from '../../common/LenderLogo.component';
-import { GroupItem } from '../../Tables/DataGroup.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 import { QuotesResultsTableHeader } from './QuotesResultsTableHeader.component';
 

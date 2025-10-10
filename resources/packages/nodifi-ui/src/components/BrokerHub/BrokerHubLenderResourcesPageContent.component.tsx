@@ -1,9 +1,10 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { LenderResource } from '@nodifi/types';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LenderLogos, LoadingStatus } from '../../constants';
 import { useLenderResources } from '../../hooks';
-import { KeyOfLenderLogos, LenderResource } from '../../types';
+import { KeyOfLenderLogos } from '../../types';
 import { SearchField } from '../Forms/SearchField.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 

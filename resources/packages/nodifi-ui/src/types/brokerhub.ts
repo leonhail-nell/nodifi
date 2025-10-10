@@ -1,4 +1,4 @@
-import { Contact } from './common';
+import { Contact } from '@nodifi/types';
 
 export interface IndividualContactsData {
   [key: string]: Contact[];

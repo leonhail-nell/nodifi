@@ -15,11 +15,11 @@ import {
   TypeOfNodifiEnumValuesResidentialSituation,
   TypeOfNodifiEnumValuesSaleType,
 } from '@nodifi/types';
+import { transformCurrencyToStringNumeric } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { BrokerageMethods, DateFormat, TypeOfBrokerageMethods } from '../constants';
 import { CreateQuoteRequest } from '../hooks/Quotes/useCreateQuote';
 import { QuoteFormSchemaType } from '../schemas';
-import { transformCurrencyToStringNumeric } from './transformNumberToCurrency';
 
 export const transformRunQuoteResponse = (
   data: CreateQuoteRequest & { results: App.Data.Quotes.ResultData[] }

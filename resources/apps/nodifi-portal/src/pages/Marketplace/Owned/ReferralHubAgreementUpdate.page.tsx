@@ -15,13 +15,13 @@ import {
   PageTitle,
   ReferralFeePricingForm,
   ReferralHubAgreementUpdateSchemaType,
-  getReferralHubFeesData,
   referralHubAgreementUpdateSchema,
   useGetOwnedReferralHubAgreement,
   useModal,
   useNotifications,
   useUpdateOwnedReferralHubAgreement,
 } from '@nodifi/ui';
+import { getReferralHubFeesData } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

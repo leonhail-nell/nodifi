@@ -1,9 +1,4 @@
-import { AddPersonSchemaType } from '../schemas';
-
-export const transformKeyContactDataResponse = (
-  data: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData
-): AddPersonSchemaType &
-  Pick<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData['personalDetails'], 'fullName'> => {
+export const transformKeyContactDataResponse = (data: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData) => {
   return {
     personalDetails: data.personalDetails
       ? {

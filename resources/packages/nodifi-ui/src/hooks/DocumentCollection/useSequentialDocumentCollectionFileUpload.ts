@@ -1,11 +1,10 @@
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { getServerError } from '@nodifi/utils';
-import { sortBy } from 'lodash';
+import { chain, sortBy } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { DocumentCollectionFinishStates, TypeOfDocumentCollectionFinishStates } from '../../constants';
 import { DocumentCollectionUploadFormSchema } from '../../schemas';
-import { UploadedDocumentCollectionFile, UploadedDocumentCollectionSubject } from '../../types';
-import { groupDocumentCollectionFiles } from '../../utils';
+import { UploadedDocumentCollectionFile } from '../../types';
 import { useFinishDocumentCollection } from './useFinishDocumentCollection';
 import { useUploadDocumentCollectionDocument } from './useUploadDocumentCollectionDocument';
 
@@ -30,8 +29,26 @@ export const useSequentialDocumentCollectionFileUpload = () => {
 
   const [state, setState] = useState<TypeOfDocumentCollectionFinishStates>(DocumentCollectionFinishStates.pending);
 
-  const subjects = useMemo<UploadedDocumentCollectionSubject[]>(
-    () => groupDocumentCollectionFiles(uploadedFiles),
+  const subjects = useMemo(
+    () =>
+      chain(uploadedFiles)
+        .groupBy((file) => file.subjectId)
+        .values()
+        .map((filesForSubject) =>
+          chain(filesForSubject)
+            .groupBy((file) => file.type)
+            .values()
+            .map((filesForType) => ({
+              title: filesForType[0].type ?? 'Unknown',
+              files: filesForType,
+            }))
+            .value()
+        )
+        .map((documentsForSubject) => ({
+          title: documentsForSubject[0].files[0].subjectName ?? 'Unknown',
+          documents: documentsForSubject,
+        }))
+        .value(),
     [uploadedFiles]
   );
 

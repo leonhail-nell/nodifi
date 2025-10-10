@@ -1,10 +1,10 @@
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
+import { generateQuarters } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BaseDrawerSizes, Modal } from '../../constants';
 import { useModal } from '../../hooks';
 import { BASCalculatorQuarterOption } from '../../types';
-import { generateQuarters } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 export interface BASCalculatorDrawerProps {
@@ -12,7 +12,7 @@ export interface BASCalculatorDrawerProps {
 }
 
 export const BASCalculatorDrawer = ({ onSave }: BASCalculatorDrawerProps) => {
-  const basCalculatorQuarterOptions = useMemo(() => generateQuarters(new Date(), -16), []);
+  const basCalculatorQuarterOptions = useMemo(() => generateQuarters<BASCalculatorQuarterOption>(new Date(), -16), []);
   const last4thQuarter = useMemo(() => basCalculatorQuarterOptions.at(3), [basCalculatorQuarterOptions]);
   const [quarterFromValue, setQuarterFromValue] = useState<BASCalculatorQuarterOption | undefined>(last4thQuarter);
   const [quarterToValue, setQuarterToValue] = useState<BASCalculatorQuarterOption | undefined>();

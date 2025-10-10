@@ -1,7 +1,13 @@
 import { maskitoTransform } from '@maskito/core';
 import { maskitoNumberOptionsGenerator, maskitoParseNumber } from '@maskito/kit';
 import { merge } from 'lodash';
-import { CurrencyOptions } from '../components';
+
+interface CurrencyOptions {
+  min?: number;
+  max?: number;
+  precision?: number;
+  thousandSeparator?: string;
+}
 
 export const defaultCurrencyOptions: CurrencyOptions = {
   min: 0,

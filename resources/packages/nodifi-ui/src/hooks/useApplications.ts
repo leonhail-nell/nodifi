@@ -1,5 +1,5 @@
+import { buildPathWithFilterParameters } from '@nodifi/utils';
 import { Order } from '../types';
-import { buildPathWithFilterParameters } from '../utils';
 import { usePaginated } from './usePaginated';
 
 export type SortableFields = 'created_at' | 'updated_at';

@@ -4,6 +4,7 @@ import {
   CalculatorsEnumsCalculatorType,
   CalculatorsFinancialScorecardsEnumsPeriodType,
 } from '@nodifi/types';
+import { transformPeriodResponseData } from '@nodifi/utils';
 import { getYear } from 'date-fns';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
@@ -15,7 +16,6 @@ import {
   financialScorecardCalculatorSchema,
   FinancialScorecardCalculatorSchemaType,
 } from '../../schemas';
-import { transformPeriodResponseData } from '../../utils';
 import { useBusiness } from '../CommercialLending/Discovery/useBusiness';
 import { useRoleTree } from '../CommercialLending/Discovery/useRoleTree';
 import { useNode } from '../useNode';

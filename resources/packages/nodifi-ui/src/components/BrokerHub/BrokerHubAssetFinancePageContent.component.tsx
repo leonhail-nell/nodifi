@@ -5,6 +5,7 @@ import Person from '@mui/icons-material/Person';
 import Work from '@mui/icons-material/Work';
 import { Box, Stack, Typography } from '@mui/material';
 import {
+  GroupItem,
   NodifiBrokerBibleEnumsApplicantType,
   NodifiBrokerBibleEnumsApplicationType,
   NodifiBrokerBibleEnumsLoanType,
@@ -14,7 +15,7 @@ import {
 } from '@nodifi/types';
 import { AppLoanTypeNameMap, DEFAULT_INDEX } from '../../constants';
 import { NavigationCard } from '../Cards/NavigationCard.component';
-import { DataGroup, GroupItem } from '../Tables/DataGroup.component';
+import { DataGroup } from '../Tables/DataGroup.component';
 import { LoanTypeSelector } from './LoanTypeSelector.component';
 
 interface BrokerHubAssetFinancePageContentProps {

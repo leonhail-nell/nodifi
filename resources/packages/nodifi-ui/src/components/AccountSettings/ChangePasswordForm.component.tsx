@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Button, Divider, Stack, TextField, Typography, useMediaQuery } from '@mui/material';
+import { isValidationError } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { isValidationError, LayoutGrid, LayoutGridItem, useNotifications, useUpdatePassword } from '../..';
+import { LayoutGrid, LayoutGridItem, useNotifications, useUpdatePassword, ValidationErrorResponse } from '../..';
 import { accountSecurityChangePasswordFormSchema, AccountSecurityChangePasswordFormSchemaType } from '../../schemas';
 import { ResetPasswordFormRequirements } from '../common/Login/ResetPasswordFormRequirements.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
@@ -62,7 +63,7 @@ export const ChangePasswordForm = () => {
   const [password, passwordConfirmation] = watch(['password', 'passwordConfirmation']);
 
   const errorMessage = useMemo(() => {
-    if (isValidationError(error)) {
+    if (isValidationError<ValidationErrorResponse>(error)) {
       return error.response?.data.message;
     }
 

@@ -1,9 +1,9 @@
 import { Stack, Typography } from '@mui/material';
 import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { calculatorProductType } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { CalculatorProductTypes } from '../../constants';
 import { useApplicationType } from '../../hooks';
-import { calculatorProductType } from '../../utils';
 
 interface UnableToSetLenderContentProps {
   productType: TypeOfEnumsApplicationsProductType;

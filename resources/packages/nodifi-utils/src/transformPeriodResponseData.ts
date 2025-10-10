@@ -1,8 +1,4 @@
-import { PeriodFormSchemaType } from '../schemas';
-
-export const transformPeriodResponseData = (
-  period: App.Calculators.FinancialScorecards.Data.Period
-): PeriodFormSchemaType => {
+export const transformPeriodResponseData = (period: App.Calculators.FinancialScorecards.Data.Period) => {
   return {
     ...period,
     grossMargin: period.grossMargin.value,

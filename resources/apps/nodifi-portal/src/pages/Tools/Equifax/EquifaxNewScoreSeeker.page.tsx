@@ -16,7 +16,6 @@ import {
   EquifaxReportsScoreSeekerOptions,
   EquifaxReportsScoreSeekerOptionsSchema,
   EquifaxRequestErrorType,
-  getEquifaxDefaultAddressValues,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -27,6 +26,7 @@ import {
   useEquifaxGetScoreSeekerReport,
   useEquifaxRunScoreSeeker,
 } from '@nodifi/ui';
+import { getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';

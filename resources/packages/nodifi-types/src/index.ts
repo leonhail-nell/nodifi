@@ -24,3 +24,5 @@ export * from "./buttons";
 export * from "./enums";
 export * from "./navigation";
 export * from "./theme";
+export * from "./tables";
+export * from "./common";

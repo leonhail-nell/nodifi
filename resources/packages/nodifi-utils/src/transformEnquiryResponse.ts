@@ -1,9 +1,4 @@
-import { EnquiryFormSchemaType } from '../schemas';
-
-export const transformEnquiryResponse = (
-  data: App.ApplicationForms.Enquiry.Data.Responses.EnquiryData
-): EnquiryFormSchemaType &
-  Pick<App.ApplicationForms.Enquiry.Data.Responses.EnquiryData, 'keyContacts' | 'primaryBorrower'> => {
+export const transformEnquiryResponse = (data: App.ApplicationForms.Enquiry.Data.Responses.EnquiryData) => {
   return {
     primaryBorrower: data.primaryBorrower,
     keyContacts: data.keyContacts ?? [],

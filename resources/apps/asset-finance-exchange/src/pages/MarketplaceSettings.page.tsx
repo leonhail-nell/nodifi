@@ -20,10 +20,10 @@ import {
   useNotifications,
   useUpdateReferralSettings,
 } from '@nodifi/ui';
+import { getReferralHubFeesData } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { getReferralHubFeesData } from '../utils';
 
 const MarketplaceSettingsPage = () => {
   const { addNotification } = useNotifications();

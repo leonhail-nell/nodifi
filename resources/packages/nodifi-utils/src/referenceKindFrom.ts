@@ -1,10 +1,9 @@
 import { NodifiEnumKindsReference } from '@nodifi/types';
-import { NodifiEnumKindsReferenceType } from '../types';
 
 /**
  * Returns a typed Reference kind id from a string. Excluding the parent kind 6-1
  */
-export const referenceKindFrom = (kind?: string): NodifiEnumKindsReferenceType => {
+export const referenceKindFrom = (kind?: string) => {
   switch (kind) {
     case NodifiEnumKindsReference.Accountant:
       return NodifiEnumKindsReference.Accountant;

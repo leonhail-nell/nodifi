@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
+import { generatePersonData } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -34,7 +35,6 @@ import { useNotifications } from '../../../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../../../schemas';
 import { EquifaxThemeProvider } from '../../../../themes';
 import { EquifaxApplyPersonData } from '../../../../types';
-import { generatePersonData } from '../../../../utils';
 
 export const RoleTreeEditPersonDetails = () => {
   const navigate = useNavigate();

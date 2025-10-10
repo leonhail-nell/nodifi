@@ -1,7 +1,6 @@
 import { AxiosError, isAxiosError } from 'axios';
-import { ValidationErrorResponse } from '../types';
 
-export const isValidationError = (error: unknown): error is AxiosError<ValidationErrorResponse> => {
+export const isValidationError = <T>(error: unknown): error is AxiosError<T> => {
   return (
     isAxiosError(error) &&
     error.status === 422 &&

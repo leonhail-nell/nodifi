@@ -1,8 +1,8 @@
 import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import { Divider, Stack, Typography } from '@mui/material';
+import { Contact } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { Contact } from '../../types';
 import { IndividualContactsData } from '../../types/brokerhub';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { SearchField } from '../Forms/SearchField.component';
