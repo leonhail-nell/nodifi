@@ -18,7 +18,7 @@ export const ErrorLayout = () => {
           <Stack sx={{ zIndex: 5 }}>
             <BlockNavigation
               logos={theme.palette.branding?.logos}
-              items={navigationItems(user)}
+              items={navigationItems()}
               footer={
                 <Box
                   component="img"

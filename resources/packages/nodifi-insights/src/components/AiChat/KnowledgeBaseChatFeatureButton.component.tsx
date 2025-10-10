@@ -16,7 +16,8 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
         border: '2px solid #4E47D1',
         borderRadius: 2,
         alignItems: 'center',
-        maxWidth: 500,
+        minWidth: 400,
+        maxWidth: 600,
       }}
       onClick={onClick}
     >
@@ -52,6 +53,7 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
             fontSize: 14,
             fontWeight: 500,
             color: 'text.secondary',
+            paddingRight: 2,
           }}
         >
           Ask me about lender policies...

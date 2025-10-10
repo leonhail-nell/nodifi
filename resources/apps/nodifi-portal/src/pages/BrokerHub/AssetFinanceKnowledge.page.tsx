@@ -1,41 +1,84 @@
 import { paths } from '@/routes/paths';
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
+import { AiChat, KnowledgeBaseChatFeatureButton } from '@nodifi/insights';
 import {
   BrokerHubAssetFinancePageContent,
+  InsightsThemeProvider,
+  KnowledgeBaseChatProvider,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   useBrokerHubContext,
+  useFeatureAccess,
+  useKnowledgeBaseChat,
 } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
+import { AssetFinanceKnowledgeNavigation } from './AssetFinanceKnowledgeNavigation.page';
 
-const AssetFinanceKnowledge = () => {
-  const { parsedLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
-  const navigate = useNavigate();
+const AssetFinanceKnowledgeContent = () => {
+  const { parsedLenders, loanType } = useBrokerHubContext();
+  const { isAccessible } = useFeatureAccess();
+  const { isFullscreen, isMinimised, handleOpen } = useKnowledgeBaseChat();
+
+  if (!loanType) {
+    return <AssetFinanceKnowledgeNavigation />;
+  }
 
   return (
-    <PageContainer size={loanType ? 'xl' : 'sm'} disableGutters={false}>
-      <Stack sx={{ height: '100%' }}>
-        <PageHeader>
-          {loanType && (
-            <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
-          )}
-          <PageTitle title="LMG Asset Finance Knowledge" />
-        </PageHeader>
+    <PageContainer size={false} disableGutters sx={{ paddingX: 3, paddingY: 2 }}>
+      <Stack direction={'row'} sx={{ height: '100%' }}>
+        <Stack
+          visibility={isFullscreen ? 'hidden' : 'visible'}
+          sx={{
+            height: '100%',
+            width: isFullscreen ? '0%' : '100%',
+          }}
+        >
+          <PageHeader mt={2}>
+            <Stack direction={'row'} justifyContent={'space-between'}>
+              <Stack spacing={1}>
+                <NavigationBack label="Broker Hub" to={paths.brokerHub.href()} />
 
-        <PageContent>
-          <BrokerHubAssetFinancePageContent
-            parsedLenders={parsedLenders}
-            loanType={loanType}
-            setApplicantType={setApplicantType}
-            setLoanCategory={setLoanCategory}
-            setLoanType={setLoanType}
-          />
-        </PageContent>
+                <PageTitle title="LMG Asset Finance Knowledge" />
+              </Stack>
+
+              {isMinimised && isAccessible('nodifiInsights') && (
+                <InsightsThemeProvider>
+                  <KnowledgeBaseChatFeatureButton onClick={handleOpen} />
+                </InsightsThemeProvider>
+              )}
+            </Stack>
+          </PageHeader>
+
+          <PageContent paddingBottom={0}>
+            <BrokerHubAssetFinancePageContent parsedLenders={parsedLenders} />
+          </PageContent>
+        </Stack>
+
+        {!isMinimised && isAccessible('nodifiInsights') && (
+          <Box
+            sx={{
+              minWidth: 400,
+              width: isFullscreen ? '100%' : '30%',
+              paddingLeft: isFullscreen ? 0 : 3,
+            }}
+          >
+            <InsightsThemeProvider>
+              <AiChat />
+            </InsightsThemeProvider>
+          </Box>
+        )}
       </Stack>
     </PageContainer>
+  );
+};
+
+const AssetFinanceKnowledge = () => {
+  return (
+    <KnowledgeBaseChatProvider>
+      <AssetFinanceKnowledgeContent />
+    </KnowledgeBaseChatProvider>
   );
 };
 

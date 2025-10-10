@@ -102,10 +102,6 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                 ],
               },
               {
-                path: paths.insights.chat.href(),
-                lazy: async () => await import('@/insights/pages/Insights.page').then(convertModule()),
-              },
-              {
                 path: paths.reportIncident.path,
                 lazy: async () =>
                   await import('@/pages/SystemManagement/SecurityIncidentReport.page').then(convertModule()),

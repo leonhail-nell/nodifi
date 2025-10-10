@@ -5,7 +5,7 @@ import FullscreenExit from '@mui/icons-material/FullscreenExit';
 import Send from '@mui/icons-material/Send';
 import { alpha, Box, Button, Container, IconButton, Stack, TextField, Typography } from '@mui/material';
 import { InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
-import { useIsFirstRender } from '@nodifi/ui';
+import { useIsFirstRender, useKnowledgeBaseChat } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react';
@@ -29,20 +29,10 @@ import { PromptOverlay } from './PromptOverlay.component';
 type AiChatProps = {
   interactionId?: string;
   messageHistory?: UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>[];
-  onFullscreen?: () => void;
-  onExitFullscreen?: () => void;
-  onClose?: () => void;
-  isFullscreen?: boolean;
 };
 
-export const AiChat = ({
-  interactionId,
-  onFullscreen,
-  onExitFullscreen,
-  isFullscreen,
-  onClose,
-  messageHistory = [],
-}: AiChatProps) => {
+export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
+  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose } = useKnowledgeBaseChat();
   const interactionIdRef = useRef(interactionId);
 
   const [input, setInput] = useState('');
@@ -286,7 +276,7 @@ export const AiChat = ({
   // }, [editingMessageId]);
 
   return (
-    <Stack flex={1} minHeight={0} padding={2} height={'100%'} width={'100%'}>
+    <Stack flex={1} minHeight={0} height={'100%'} width={'100%'}>
       <Panel>
         <Container component={Stack} spacing={2} height={'100%'} minHeight={0} disableGutters>
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
@@ -307,16 +297,16 @@ export const AiChat = ({
 
             <Stack direction={'row'} spacing={1} alignItems={'center'}>
               {isFullscreen ? (
-                <IconButton onClick={onExitFullscreen}>
+                <IconButton onClick={handleExitFullscreen}>
                   <FullscreenExit />
                 </IconButton>
               ) : (
-                <IconButton onClick={onFullscreen}>
+                <IconButton onClick={handleFullscreen}>
                   <Fullscreen />
                 </IconButton>
               )}
 
-              <IconButton onClick={onClose}>
+              <IconButton onClick={handleClose}>
                 <Close />
               </IconButton>
             </Stack>
