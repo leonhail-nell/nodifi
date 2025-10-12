@@ -27,7 +27,7 @@ RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:ge
 
 # This stage installs and builds all the Javascript code after
 # copying the previously generated type files.
-FROM oven/bun:1 AS bun_build
+FROM oven/bun:1.2.23 AS bun_build
 
 ARG NPM_TOKEN
 ARG VITE_S3_URL

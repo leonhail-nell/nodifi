@@ -292,6 +292,8 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.23
       - run: bun install
       - run: bun run typecheck
   vitest:
@@ -327,6 +329,8 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.23
       - run: |
           bun install
           bun run generate
@@ -353,6 +357,8 @@ jobs:
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.23
       - run: bun install
       - run: bun run lint
   cypress:
@@ -397,6 +403,8 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.23
       - run: |
           bun install
           bun run generate
