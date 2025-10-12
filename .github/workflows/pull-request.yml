@@ -292,9 +292,7 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.2.23
-      - run: bun install
+      - run: bun install --linker=hoisted
       - run: bun run typecheck
   vitest:
     runs-on: ubuntu-latest
@@ -329,10 +327,8 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.2.23
       - run: |
-          bun install
+          bun install --linker=hoisted
           bun run generate
       # https://github.com/laravel/vite-plugin/issues/164
       - name: Run Vitest
@@ -357,9 +353,7 @@ jobs:
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.2.23
-      - run: bun install
+      - run: bun install --linker=hoisted
       - run: bun run lint
   cypress:
     runs-on: ubuntu-latest-16-cores
@@ -403,10 +397,8 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.2.23
       - run: |
-          bun install
+          bun install --linker=hoisted
           bun run generate
       - name: Cypress run
         uses: cypress-io/github-action@v6

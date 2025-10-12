@@ -66,5 +66,5 @@
   "peerDependencies": {
     "ajv": "^8.17.1"
   },
-  "packageManager": "bun@1.2.5"
+  "packageManager": "bun@1.3.0"
 }

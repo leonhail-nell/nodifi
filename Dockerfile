@@ -27,7 +27,7 @@ RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:ge
 
 # This stage installs and builds all the Javascript code after
 # copying the previously generated type files.
-FROM oven/bun:1.2.23 AS bun_build
+FROM oven/bun:1.3.0 AS bun_build
 
 ARG NPM_TOKEN
 ARG VITE_S3_URL
@@ -50,7 +50,7 @@ COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/ge
 WORKDIR /app
 
 RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
-    bun install
+    bun install --linker=hoisted
 
 COPY . /app
 

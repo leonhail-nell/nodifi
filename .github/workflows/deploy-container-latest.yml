@@ -112,11 +112,9 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.2.23
       - run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
-          bun install
+          bun install --linker=hoisted
           bun run generate
           bun run build
         env:
