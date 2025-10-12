@@ -14,7 +14,7 @@ Scramble::registerJsonSpecificationRoute('docs/api.json');
 /* Platform routes */
 Route::get('/', PlatformController::class);
 Route::get('/{any?}', PlatformController::class)->where('any', '.*');
-Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class);
+Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
 Route::post('/account-setup', AccountSetupController::class)
     ->middleware(['guest:'.config('fortify.guard')])
     ->name('account-setup');

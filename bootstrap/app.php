@@ -37,11 +37,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 'wildcard.include',
             ])->group(__DIR__.'/../routes/json-api.php');
 
-            $nodifiEnabled = nodifiPortalLottery();
-
             foreach (
                 [
-                    ...$nodifiEnabled || app()->runningUnitTests() ? array_filter(config('app.nodifi_domains')) : [],
+                    ...array_filter(config('app.nodifi_domains')),
                     ...array_filter(config('app.afx_domains')),
                     ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
                     ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.customer_portal_domains') ?: [])),
@@ -53,12 +51,6 @@ return Application::configure(basePath: dirname(__DIR__))
                     IdentifyRequest::class,
                     AddCspHeaders::class.':'.NodifiPolicy::class,
                 ])->group(__DIR__.'/../routes/platform.php');
-            }
-
-            if (isInertia()) {
-                Route::middleware([
-                    'web',
-                ])->group(__DIR__.'/../routes/inertia.php');
             }
 
             Route::name('passport.')

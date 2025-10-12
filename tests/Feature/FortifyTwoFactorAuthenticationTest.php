@@ -33,7 +33,7 @@ describe('Enforce two-factor using Fortify', function () {
             'email' => 'testing.2fa',
             'password' => 'secret',
         ])
-            ->assertRedirect(route('two-factor.setup'));
+            ->assertRedirect('two-factor-setup');
     });
 
     it('redirects to two factor code if the user has 2fa confirmed', function () {
@@ -68,7 +68,7 @@ describe('Enforce two-factor using Fortify', function () {
             'email' => 'testing.2fa',
             'password' => 'secret',
         ])
-            ->assertRedirect(route('two-factor.setup'));
+            ->assertRedirect('two-factor-setup');
 
         expect($user->refresh()->isTwoFactorEnabled())->toBeTrue();
     });
@@ -105,7 +105,7 @@ describe('Enforce two-factor using Fortify', function () {
             'email' => 'testing.2fa',
             'password' => 'secret',
         ])
-            ->assertRedirect(route('inertia.index'));
+            ->assertRedirect('/');
     });
 
     it('fails if the user is mycrm', function () {
@@ -161,7 +161,7 @@ describe('Enforce two-factor using Fortify', function () {
             'email' => 'testing.2fa',
             'password' => 'secret',
         ])
-            ->assertRedirect(route('two-factor.setup'));
+            ->assertRedirect('two-factor-setup');
     });
 
     function enable2fa(User $user): void

@@ -33,7 +33,7 @@ it('returns accessible users for user', function (string $user) {
 
     Passport::actingAs($this->resolveActor($user));
 
-    getJson(route('api.v2.accessible-users'))
+    getJson(route('api.v2.users.accessible-users'))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
 })->with('itReturnsAccessibleUsersForUserProvider');
@@ -47,7 +47,7 @@ it('can filter accessible users', function () {
 
     Passport::actingAs($this->resolveActor('admin'));
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'filter' => '\'); drop table users;',
     ]))
         ->assertOk()
@@ -77,7 +77,7 @@ it('can filter accessible users by group', function () {
 
     Passport::actingAs($user);
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'groupId' => $group->id,
     ]))
         ->assertOk()
@@ -121,13 +121,13 @@ it('can filter accessible users with multiple groups', function () {
 
     Passport::actingAs($user);
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'groupId' => $group1->id,
     ]))
         ->assertOk()
         ->tap(fn ($response) => $this->assertCount(3, $response->json()));
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'groupId' => $group2->id,
     ]))
         ->assertOk()
@@ -151,7 +151,7 @@ it('returns empty users for invalid group filter', function () {
 
     Passport::actingAs($user);
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'groupId' => 'absncddfdf',
     ]))
         ->assertOk()
@@ -173,7 +173,7 @@ it('returns only users who can own applications', function () {
 
     Passport::actingAs($user);
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'showOnlyApplicationOwners' => true,
     ]))
         ->assertOk()
@@ -199,7 +199,7 @@ it('returns only users who can own applications for specific group and name', fu
 
     Passport::actingAs($user);
 
-    getJson(route('api.v2.accessible-users', [
+    getJson(route('api.v2.users.accessible-users', [
         'showOnlyApplicationOwners' => true,
         'groupId' => $group->id,
         'filter' => 'bobby',

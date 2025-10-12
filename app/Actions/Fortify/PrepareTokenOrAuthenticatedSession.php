@@ -13,7 +13,7 @@ class PrepareTokenOrAuthenticatedSession extends PrepareAuthenticatedSession
     public function handle($request, $next)
     {
         if ($this->canRedirectWithToken($request)) {
-            return Inertia::location($this->buildRedirectUrl(
+            return redirect($this->buildRedirectUrl(
                 $request,
                 $request->user()->createToken(''),
             ));

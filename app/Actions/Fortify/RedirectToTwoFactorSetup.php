@@ -53,6 +53,6 @@ class RedirectToTwoFactorSetup extends RedirectIfTwoFactorAuthenticatable
 
         return $request->wantsJson()
             ? response()->json(['two_factor_setup' => true])
-            : redirect()->route('two-factor.setup');
+            : redirect('two-factor-setup');
     }
 }

@@ -21,7 +21,7 @@ it('returns accessible groups for user', function (string $user): void {
 
     $this
         ->actingAs($this->resolveActor($user))
-        ->getJson(route('api.v2.accessible-groups'))
+        ->getJson(route('api.v2.users.accessible-groups'))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
 })->with('itReturnsAccessibleGroupsForUserProvider');
@@ -34,7 +34,7 @@ it('can filter accessible groups by name', function (): void {
 
     $this
         ->actingAs($this->resolveActor('admin'))
-        ->getJson(route('api.v2.accessible-groups', [
+        ->getJson(route('api.v2.users.accessible-groups', [
             'filter' => 'not',
         ]))
         ->assertOk()
@@ -56,7 +56,7 @@ it('can filter accessible groups by user', function (): void {
 
     $this
         ->actingAs($this->resolveActor('admin'))
-        ->getJson(route('api.v2.accessible-groups', [
+        ->getJson(route('api.v2.users.accessible-groups', [
             'user' => $user->id,
         ]))
         ->assertOk()
@@ -78,7 +78,7 @@ it('handles invalid user', function (): void {
 
     $this
         ->actingAs($this->resolveActor('admin'))
-        ->getJson(route('api.v2.accessible-groups', [
+        ->getJson(route('api.v2.users.accessible-groups', [
             'user' => 'sadfssfasdfsdgf',
         ]))
         ->assertOk()

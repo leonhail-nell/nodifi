@@ -227,13 +227,6 @@ if (! function_exists('getCurrentTenantDomain')) {
     }
 }
 
-if (! function_exists('nodifiPortalLottery')) {
-    function nodifiPortalLottery(): bool
-    {
-        return NodifiPortalLotteryService::getNodifiPortalResult();
-    }
-}
-
 if (! function_exists('isAfx')) {
     function isAfx(): bool
     {
@@ -251,7 +244,7 @@ if (! function_exists('isNodifi')) {
 if (! function_exists('isNodifiPortal')) {
     function isNodifiPortal()
     {
-        return nodifiPortalLottery() && Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
+        return Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
     }
 }
 
@@ -266,12 +259,5 @@ if (! function_exists('isCustomerPortal')) {
     function isCustomerPortal()
     {
         return Str::of(request()->header('host') ?? '')->contains(config('app.customer_portal_domains'));
-    }
-}
-
-if (! function_exists('isInertia')) {
-    function isInertia()
-    {
-        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal() && ! isCustomerPortal();
     }
 }

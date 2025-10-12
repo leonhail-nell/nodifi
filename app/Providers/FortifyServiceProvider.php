@@ -17,9 +17,7 @@ use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Inertia\Inertia;
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
 use Laravel\Fortify\Features;
@@ -73,31 +71,23 @@ class FortifyServiceProvider extends ServiceProvider
     public function bootViews(): void
     {
         Fortify::loginView(function () {
-            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/LoginPage' : 'Auth/LoginPage', [
-                'canResetPassword' => Route::has('password.request'),
-                'status' => session('status'),
-            ]);
+            return $this->appView();
         });
 
         Fortify::requestPasswordResetLinkView(function () {
-            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/ForgotPasswordPage' : 'Auth/ForgotPasswordPage', [
-                'status' => session('status'),
-            ]);
+            return $this->appView();
         });
 
         Fortify::resetPasswordView(function (Request $request) {
-            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/ResetPasswordPage' : 'Auth/ResetPasswordPage', [
-                'email' => $request->input('email'),
-                'token' => $request->route('token'),
-            ]);
+            return $this->appView();
         });
 
         Fortify::confirmPasswordView(function () {
-            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/ConfirmPasswordPage' : 'Auth/ConfirmPasswordPage');
+            return $this->appView();
         });
 
         Fortify::twoFactorChallengeView(function () {
-            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/TwoFactorChallenge' : 'Auth/TwoFactorChallenge');
+            return $this->appView();
         });
     }
 
@@ -118,7 +108,7 @@ class FortifyServiceProvider extends ServiceProvider
             isIntroducerPortal() || $type === Platform::IntroducerPortal => view('introducer-portal'),
             isNodifiPortal() || $type === Platform::Nodifi => view('nodifi'),
             isCustomerPortal() || $type === Platform::CustomerPortal => view('customer-portal'),
-            default => null,
+            default => abort(404),
         };
     }
 }

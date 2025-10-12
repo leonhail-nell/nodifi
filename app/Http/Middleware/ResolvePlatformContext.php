@@ -21,10 +21,6 @@ class ResolvePlatformContext
     public function handle(Request $request, Closure $next): Response
     {
         if ($domain = PlatformDomain::with('platform')->firstWhere('domain', $request->host())) {
-            if ($domain->platform->isNodifi() && ! nodifiPortalLottery() && ! app()->runningUnitTests()) {
-                return $next($request);
-            }
-
             Context::add('platform', $domain->platform);
             Context::add('platform-domain', $domain);
 

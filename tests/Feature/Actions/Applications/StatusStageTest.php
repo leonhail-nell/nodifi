@@ -22,30 +22,3 @@ it('updates a status, stage and date', function () {
     expect($application->stage)->toEqual(ApplicationStage::closedWon());
     expect($application->settlement_date)->toEqual(new CarbonImmutable('06-06-2025'));
 });
-
-it('updates a status and stage controller', function () {
-    Passport::actingAs($this->resolveActor('admin'));
-
-    $application = Application::factory()->consumerIndividual()->create();
-
-    $this->post(route('inertia.applications.statusstage', $application), [
-        'status' => ApplicationStatus::closedWon(),
-        'stage' => ApplicationStage::closedWon(),
-        'settlement_date' => new CarbonImmutable('06-06-2025'),
-    ])->assertRedirect();
-
-    $application->refresh();
-
-    expect($application->status)->toEqual(ApplicationStatus::closedWon());
-    expect($application->stage)->toEqual(ApplicationStage::closedWon());
-    expect($application->settlement_date)->toEqual(new CarbonImmutable('06-06-2025'));
-});
-
-it('fails validation if status or stage not present', function () {
-    Passport::actingAs($this->resolveActor('admin'));
-
-    $application = Application::factory()->consumerIndividual()->create();
-
-    $this->post(route('inertia.applications.statusstage', $application), [
-    ])->assertSessionHasErrors(['status', 'stage']);
-});

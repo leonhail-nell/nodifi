@@ -16,6 +16,6 @@ it('applies correct csp header to route', function () {
 
     $this
         ->actingAs($this->resolveActor('admin'))
-        ->get(route('inertia.home'))
+        ->get('http://nodifi-portal.test/home')
         ->assertHeader('Content-Security-Policy', 'frame-ancestors example.test another-example.com');
 });

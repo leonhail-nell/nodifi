@@ -16,7 +16,7 @@ class RedirectWithTokenIfAuthenticated
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->routeIs('login') && Auth::check() && $this->canRedirectWithToken($request)) {
-            return Inertia::location($this->buildRedirectUrl(
+            return redirect($this->buildRedirectUrl(
                 $request,
                 $request->user()->createToken(''),
             ));

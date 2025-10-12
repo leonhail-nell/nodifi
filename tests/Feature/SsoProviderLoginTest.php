@@ -91,7 +91,7 @@ it('handles inactive/non-provisioned local user when authenticating from MyCRM e
 
     Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-    redirect()->setIntendedUrl(route('inertia.home', 'embed=mycrm'));
+    redirect()->setIntendedUrl('http://nodifi-portal.test/home?embed=mycrm');
 
     $this
         ->get(route('sso-callback', 'okta'))
@@ -146,10 +146,10 @@ it('redirects to intended url when provided', function (): void {
 
     Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-    redirect()->setIntendedUrl(route('inertia.home'));
+    redirect()->setIntendedUrl('http://nodifi-portal.test/home');
 
     get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(route('inertia.home'))
+        ->assertRedirectContains('http://nodifi-portal.test/home')
         ->assertSessionHas([ProviderLoginController::HAS_COMPLETED_OAUTH_FLAG => true]);
 });
 
@@ -162,7 +162,7 @@ it('throws auth exception when redirect url provided on failure', function (): v
 
     Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-    redirect()->setIntendedUrl(route('inertia.home'));
+    redirect()->setIntendedUrl('http://nodifi-portal.test/home');
 
     $this
         ->get(route('sso-callback', 'okta'))

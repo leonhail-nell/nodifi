@@ -94,7 +94,6 @@ return [
         'web',
         'throttle:tenant',
         RedirectWithTokenIfAuthenticated::class,
-        HandleInertiaRequests::class,
     ],
 
     /*

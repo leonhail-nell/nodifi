@@ -42,7 +42,7 @@ it('redirects to sso using full middleware stack', function () {
     config(['features.login_with_mycrm.enabled' => true]);
 
     $this
-        ->get(route('inertia.home').'?embed=mycrm')
+        ->get('http://nodifi-portal.test/home?embed=mycrm')
         ->assertRedirectToRoute('sso-login', [
             'okta',
         ]);
