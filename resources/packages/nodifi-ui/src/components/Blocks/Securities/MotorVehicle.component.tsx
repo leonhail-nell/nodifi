@@ -1,7 +1,13 @@
 import { Autocomplete, TextField } from '@mui/material';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
-import { bodyTypeOptions, fuelTypeOptions, stateOptions, transmissionOptions } from '../../../constants';
+import {
+  bodyTypeOptions,
+  fuelTypeOptions,
+  maxOdometerValue,
+  stateOptions,
+  transmissionOptions,
+} from '../../../constants';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -173,6 +179,7 @@ export const MotorVehicle = () => {
             name={'additionalInformation.odometer'}
             control={control}
             error={error}
+            maxValue={maxOdometerValue}
             suffix="km"
           />
         )}

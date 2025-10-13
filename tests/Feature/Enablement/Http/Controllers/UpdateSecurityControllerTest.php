@@ -16,6 +16,7 @@ use Illuminate\Testing\TestResponse;
 
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\patchJson;
 
 uses(TenantedTestCase::class)
@@ -301,5 +302,36 @@ describe(UpdateSecurityController::class, function () {
                         ],
                     ]);
             });
+    });
+
+    it('handles max string lengths', function () {
+        actingAs($this->application->owner);
+
+        patchJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.securities.update',
+                parameters: [
+                    'application' => $this->application->guid,
+                    'purchase' => $this->purchase->id,
+                ]
+            ),
+            data: [
+                'additionalDetails' => [
+                    'nvic' => str_repeat('1', 21),
+                    'serialNumber' => str_repeat('1', 51),
+                    'engineNumber' => str_repeat('1', 256),
+                    'registrationNumber' => str_repeat('1', 21),
+                    'colour' => str_repeat('1', 101),
+                ],
+            ],
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'additionalDetails.nvic',
+                'additionalDetails.serialNumber',
+                'additionalDetails.engineNumber',
+                'additionalDetails.registrationNumber',
+                'additionalDetails.colour',
+            ]);
     });
 });

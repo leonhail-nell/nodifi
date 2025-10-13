@@ -3,7 +3,13 @@ import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { itemDoesNotExist, itemExists } from '@nodifi/utils';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
-import { fuelTypeOptions, stateOptions, transmissionOptions } from '../../../constants';
+import {
+  fuelTypeOptions,
+  maxHoursValue,
+  maxOdometerValue,
+  stateOptions,
+  transmissionOptions,
+} from '../../../constants';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -242,6 +248,7 @@ export const LeisureGoods = (props: { kind?: string }) => {
               name={'additionalInformation.odometer'}
               control={control}
               error={error}
+              maxValue={maxOdometerValue}
               suffix="km"
             />
           )}
@@ -263,7 +270,13 @@ export const LeisureGoods = (props: { kind?: string }) => {
           error={!!errors.additionalInformation?.hours}
           errorMessage={errors.additionalInformation?.hours?.message}
           renderField={(error) => (
-            <MaskedNumberField id={'hours'} name={'additionalInformation.hours'} control={control} error={error} />
+            <MaskedNumberField
+              id={'hours'}
+              name={'additionalInformation.hours'}
+              control={control}
+              error={error}
+              maxValue={maxHoursValue}
+            />
           )}
         />
       )}

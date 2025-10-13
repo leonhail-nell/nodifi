@@ -3,7 +3,7 @@ import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { itemDoesNotExist } from '@nodifi/utils';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
-import { fuelTypeOptions, stateOptions, transmissionOptions } from '../../../constants';
+import { fuelTypeOptions, maxOdometerValue, stateOptions, transmissionOptions } from '../../../constants';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -149,6 +149,7 @@ export const HeavyVehicles = (props: { kind?: string }) => {
             name={'additionalInformation.odometer'}
             control={control}
             error={error}
+            maxValue={maxOdometerValue}
             suffix="km"
           />
         )}

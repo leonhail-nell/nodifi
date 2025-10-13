@@ -66,11 +66,6 @@ class SaveSecurityRequest extends FormRequest
                 'nullable',
                 new AcceptedEnum(Condition::class),
             ],
-            'securityDetails.nvic' => [
-                'nullable',
-                'string',
-                'max:20',
-            ],
             'securityDetails.yearOfManufacture' => [
                 'nullable',
                 'string',
@@ -128,6 +123,11 @@ class SaveSecurityRequest extends FormRequest
                 'nullable',
                 'array',
             ],
+            'additionalDetails.nvic' => [
+                'nullable',
+                'string',
+                'max:20',
+            ],
             'additionalDetails.hin' => [
                 'nullable',
                 'string',
@@ -146,7 +146,7 @@ class SaveSecurityRequest extends FormRequest
             'additionalDetails.registrationNumber' => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:20',
             ],
             'additionalDetails.registrationState' => [
                 'nullable',

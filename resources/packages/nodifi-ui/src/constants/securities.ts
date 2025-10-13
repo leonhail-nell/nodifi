@@ -143,3 +143,7 @@ export const SecurityFormDefaults = {
     fuelType: null,
   },
 };
+
+export const maxOdometerValue = 999_999_999;
+
+export const maxHoursValue = 999_999_999;

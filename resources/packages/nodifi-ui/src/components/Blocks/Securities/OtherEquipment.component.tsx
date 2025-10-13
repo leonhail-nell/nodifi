@@ -1,6 +1,7 @@
 import { TextField } from '@mui/material';
 import { add } from 'date-fns';
 import { useFormContext } from 'react-hook-form';
+import { maxHoursValue } from '../../../constants';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -46,7 +47,13 @@ export const OtherEquipment = () => {
         error={!!errors.additionalInformation?.hours}
         errorMessage={errors.additionalInformation?.hours?.message}
         renderField={(error) => (
-          <MaskedNumberField id={'hours'} name={'additionalInformation.hours'} control={control} error={error} />
+          <MaskedNumberField
+            id={'hours'}
+            name={'additionalInformation.hours'}
+            control={control}
+            error={error}
+            maxValue={maxHoursValue}
+          />
         )}
       />
     </LayoutGrid>

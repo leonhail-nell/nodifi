@@ -240,6 +240,7 @@ export default {
       accountNumber: "Account Number must be valid",
       abn: "ABN number can not be validated",
       acn: "ACN number can not be validated",
+      max: "{{field}} must be at most {{max}} characters",
     },
     number: {
       greaterThanZero: "{{field}} must be greater than 0",

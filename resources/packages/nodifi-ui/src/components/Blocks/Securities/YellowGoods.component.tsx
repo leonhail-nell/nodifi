@@ -1,7 +1,7 @@
 import { Autocomplete, TextField } from '@mui/material';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
-import { stateOptions } from '../../../constants';
+import { maxHoursValue, stateOptions } from '../../../constants';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -115,7 +115,13 @@ export const YellowGoods = () => {
         error={!!errors.additionalInformation?.hours}
         errorMessage={errors.additionalInformation?.hours?.message}
         renderField={(error) => (
-          <MaskedNumberField id={'hours'} name={'additionalInformation.hours'} control={control} error={error} />
+          <MaskedNumberField
+            id={'hours'}
+            name={'additionalInformation.hours'}
+            control={control}
+            error={error}
+            maxValue={maxHoursValue}
+          />
         )}
       />
     </LayoutGrid>
