@@ -48,7 +48,7 @@ it('pushes a lead into salesforce', function () {
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -166,7 +166,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
     ]);
 
     $this->mockForrest(function (MockInterface $mock) use ($query) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn($query)->once();
 
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
@@ -264,7 +264,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -350,7 +350,7 @@ it('will set the state value from the introducer for both the Account & Contact 
     ]);
 
     $this->mockForrest(function (MockInterface $mock) use ($expectedAccountState, $expectedContactState) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -569,7 +569,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135172'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135172' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -727,7 +727,7 @@ it('will not throw an undefined error if introducer default group has no referra
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -940,7 +940,7 @@ it('will use the nodificrm_id on an introducer user and group without triggering
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -1073,7 +1073,7 @@ it('will map the introducer contact details correctly', function (
     $expectedContactPayload = array_merge($contactKey, $contactPayload);
 
     $this->mockForrest(function (MockInterface $mock) use ($expectedContactPayload) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [

@@ -137,7 +137,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -345,7 +345,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -556,7 +556,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -761,7 +761,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [

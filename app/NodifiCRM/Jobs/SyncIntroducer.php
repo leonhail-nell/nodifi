@@ -22,7 +22,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
     {
         throw_unless($this->introducer->defaultGroup, new RuntimeException('No default group found for introducer'));
 
-        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->owner->id)), 'records.0.Id');
+        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $this->owner->id)), 'records.0.Id');
         throw_unless($ownerId, new RuntimeException("No Salesforce User found for user {$this->owner->id}"));
 
         $recordTypes = collect($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")['records']);

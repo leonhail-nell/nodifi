@@ -81,7 +81,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'IsIntegration__c' => true,
         ]);
 
-        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id)), 'records.0.Id');
+        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $this->lead->application->owner->id)), 'records.0.Id');
 
         if (filled($introducer = $this->lead->application->referredBy)) {
             $shouldSyncIntroducer = is_null($introducer->nodificrm_id) && is_null($introducer->defaultGroup?->nodificrm_id);

@@ -60,6 +60,10 @@ beforeEach(function () {
             'default_group_id' => $this->hub->group->id,
         ]),
     ]);
+
+    $this->hub->group->groupAppManagers()->first()->update([
+        'active' => 1,
+    ]);
 });
 
 describe(ExecuteReferralHubAgreement::class, function () {

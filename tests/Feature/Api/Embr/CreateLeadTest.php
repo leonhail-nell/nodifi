@@ -95,7 +95,7 @@ Submission Ip: 127.0.0.1
 NOTES;
 
     test()->mockForrest(function ($mock) use ($user) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168' AND IsActive = true")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -206,7 +206,7 @@ it('can create a lead with owner user not found in SF', function (array $query, 
     ]);
 
     test()->mockForrest(function ($mock) use ($query, $ownerId) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn($query)->once();
 
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',

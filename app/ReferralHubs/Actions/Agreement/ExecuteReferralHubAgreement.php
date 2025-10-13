@@ -124,7 +124,7 @@ class ExecuteReferralHubAgreement
 
     private function syncIntroducer(User $executedBy, ReferralHub $referralHub): void
     {
-        $owner = $referralHub->group->groupAppManagers()->first();
+        $owner = $referralHub->group->groupAppManagers()->filter->active->first();
 
         match (true) {
             $referralHub->usesPsp() => PSPSyncIntroducer::dispatch($executedBy),

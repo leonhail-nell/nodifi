@@ -39,7 +39,7 @@ class TROGenerator
         }
 
         $ownerId = Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", function () use ($application) {
-            $response = $this->salesforce->query("SELECT Id FROM User WHERE NodifiUserId__c = '{$application->owner_user_id}'");
+            $response = $this->salesforce->query("SELECT Id FROM User WHERE NodifiUserId__c = '{$application->owner_user_id}' AND IsActive = true");
 
             return data_get($response, 'records.0.Id');
         });

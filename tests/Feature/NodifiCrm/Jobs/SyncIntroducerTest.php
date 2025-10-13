@@ -35,7 +35,7 @@ describe(SyncIntroducer::class, function () {
         withoutExceptionHandling();
 
         $this->mockForrest(function (MockInterface $mock) use ($usesCoPilotProcessing) {
-            $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+            $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
