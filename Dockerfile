@@ -1,10 +1,8 @@
 FROM composer:2 AS composer
 
 # This stage installs everything necessary to run the TypeScript transformer files
-FROM php:8.4-cli-bookworm AS php_types_build
+FROM php:8.4-cli-trixie AS php_types_build
 
-ARG NOVA_USERNAME
-ARG NOVA_LICENSE_KEY
 ARG COMPOSER_ALLOW_SUPERUSER=1
 
 WORKDIR /var/www/html
@@ -18,7 +16,9 @@ RUN apt-get update && \
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock /var/www/html/
 
-RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
+RUN --mount=type=secret,id=NOVA_USERNAME,env=NOVA_USERNAME,required=true \
+    --mount=type=secret,id=NOVA_LICENSE_KEY,env=NOVA_LICENSE_KEY,required=true \
+    composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
     composer install --no-dev --no-progress --prefer-dist --ignore-platform-reqs --no-autoloader
 
 COPY . /var/www/html
@@ -29,7 +29,6 @@ RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:ge
 # copying the previously generated type files.
 FROM oven/bun:1.3.0 AS bun_build
 
-ARG NPM_TOKEN
 ARG VITE_S3_URL
 ARG VITE_APP_VERSION
 ARG VITE_WIDGET_NAME
@@ -49,8 +48,7 @@ COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/ge
 
 WORKDIR /app
 
-RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
-    bun install --linker=hoisted
+RUN bun install --linker=hoisted
 
 COPY . /app
 
@@ -59,11 +57,9 @@ RUN bun run pdf && \
 
 # This stage installs everything to run nodifi-data in production
 # including PHP extensions.
-FROM php:8.4-apache-bookworm AS production
+FROM php:8.4-apache-trixie AS production
 
 ARG APP_ENV=production
-ARG NOVA_USERNAME
-ARG NOVA_LICENSE_KEY
 ARG APACHE_DOCUMENT_ROOT=/var/www/html/public
 ARG COMPOSER_ALLOW_SUPERUSER=1
 ARG COMPOSER_NO_DEV_PACKAGES=true
@@ -93,7 +89,9 @@ RUN apt-get update && \
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --chown=www-data:www-data composer.json composer.lock /var/www/html/
 
-RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
+RUN --mount=type=secret,id=NOVA_USERNAME,env=NOVA_USERNAME,required=true \
+    --mount=type=secret,id=NOVA_LICENSE_KEY,env=NOVA_LICENSE_KEY,required=true \
+    composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
     if [ "$COMPOSER_NO_DEV_PACKAGES" == "false" ]; then \
     composer install --no-progress --prefer-dist --no-cache --no-autoloader; \
     else \

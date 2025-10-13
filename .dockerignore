@@ -30,7 +30,6 @@ tests
 stubs
 .editorconfig
 .gitignore
-.npmrc
 .nvmrc
 .rnd
 .styleci.yml

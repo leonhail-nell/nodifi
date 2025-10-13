@@ -73,3 +73,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          secrets: |
+            "NOVA_USERNAME=${{ secrets.NOVA_USERNAME }}"
+            "NOVA_LICENSE_KEY=${{ secrets.NOVA_LICENSE_KEY }}"
+            "NPM_TOKEN=${{ secrets.NPM_TOKEN }}"
