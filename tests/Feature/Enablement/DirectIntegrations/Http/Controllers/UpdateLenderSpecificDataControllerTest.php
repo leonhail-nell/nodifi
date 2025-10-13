@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CommitToTerm;
 use App\Enablement\DirectIntegrations\Contracts\LenderSpecifics;
 use App\Enablement\DirectIntegrations\Http\Controllers\UpdateLenderSpecificDataController;
 use App\Enablement\DirectIntegrations\LenderSpecifics\PepperConsumer;
@@ -33,6 +34,11 @@ it('updates the expected lender-specific data', function () {
 
     app()->bind(LenderSpecifics::class, fn () => new class() extends PepperConsumer
     {
+        public function __construct()
+        {
+            parent::__construct(app(CommitToTerm::class));
+        }
+
         public function rules(): array
         {
             return [];
@@ -69,6 +75,11 @@ it('runs validations on the request', function () {
 
     app()->bind(LenderSpecifics::class, fn () => new class() extends PepperConsumer
     {
+        public function __construct()
+        {
+            parent::__construct(app(CommitToTerm::class));
+        }
+
         public function rules(): array
         {
             return [

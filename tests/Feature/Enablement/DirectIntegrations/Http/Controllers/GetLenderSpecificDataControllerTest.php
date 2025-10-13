@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CommitToTerm;
 use App\Enablement\ApplicationValidation\Data\Responses\MessageData;
 use App\Enablement\DirectIntegrations\Contracts\LenderSpecifics;
 use App\Enablement\DirectIntegrations\Data\Responses\LenderSpecificData;
@@ -52,6 +53,11 @@ it('returns lender-specific data', function () {
 it('returns specification messages when supported', function () {
     app()->bind(LenderSpecifics::class, fn () => new class() extends PepperConsumer
     {
+        public function __construct()
+        {
+            parent::__construct(app(CommitToTerm::class));
+        }
+
         public function specification(Application $application): ?Contracts\Specification
         {
             return new class() extends Specification
@@ -74,6 +80,11 @@ it('returns specification messages when supported', function () {
 it('returns no specification messages when not supported', function () {
     app()->bind(LenderSpecifics::class, fn () => new class() extends PepperConsumer
     {
+        public function __construct()
+        {
+            parent::__construct(app(CommitToTerm::class));
+        }
+
         public function specification(Application $application): ?Contracts\Specification
         {
             return null;

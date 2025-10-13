@@ -21,6 +21,10 @@ use App\Lenders\Integrations\Pepper\Enum\SubmissionTarget;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds;
+use App\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use InvalidArgumentException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -79,6 +83,7 @@ function pepperConsumerApplication(): Application
     ]);
 
     $application->primaryApplicant()->incomes()->save(Income::factory()->create([
+        'application_id' => $application->id,
         'kind_id' => Kinds\Income::PAYGEmployment(),
         'job_title' => 'My Job',
         'employer_name' => 'Bob the Boss',
@@ -314,3 +319,422 @@ it('runs the lender-specific data specification when bank details are invalid', 
 
     expect($messages)->not->toBeEmpty();
 });
+
+it('saves lender-specific data', function () {
+    $application = pepperConsumerApplication();
+
+    $request = Request::create('', Request::METHOD_POST, [
+        'lenderNotes' => 'Updated submission comments',
+        'accountName' => 'Updated account name',
+        'accountNumber' => 'Updated account number',
+        'accountBsb' => 'Updated account BSB',
+        'riskTier' => RiskTier::C()->value,
+        'submissionTarget' => SubmissionTarget::Draft->value,
+        'hasAcceptedTerms' => true,
+        'whyDoesThisLoanTermSuitYourRequirements' => LoanTermSuitability::fastRepayment()->value,
+        'whyDoesThisLoanTermSuitYourRequirementsOther' => 'Updated loan term suitability details',
+        'whatAreYouLookingForInYourLoan' => [
+            LoanRequirement::additionalRepayments()->value,
+            LoanRequirement::baloonRepayment()->value,
+        ],
+        'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan' => RepaymentImpact::extendedUnpaidLeave()->value,
+        'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange' => 'Updated how the applicant intends to make repayments after the change',
+        'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm' => true,
+        'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan' => false,
+        'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment' => BalloonRepaymentIntent::payout()->value,
+        'whyAreYouLookingAtRefinancing' => RefinancePurpose::dissatisfiedWithExisting()->value,
+        'whyAreYouLookingAtRefinancingOther' => 'Updated refinancing reason',
+        'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan' => false,
+        'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore' => LoanRepaymentMethod::incomeFromOtherInvestments()->value,
+        'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => 'Updated retiring reason',
+        'people' => [
+            [
+                'id' => $application->primaryApplicant()->id,
+                'residencyStatus' => ResidencyStatus::pr()->value,
+                'hasAcceptedTerms' => true,
+                'incomes' => [
+                    [
+                        'id' => $application->primaryApplicant()->incomes->first()->id,
+                        'occupation' => Occupation::BreweryWorker->value,
+                        'industry' => IndustryType::ArtsAndRecreationServices->value,
+                    ],
+                ],
+            ],
+            [
+                'id' => $application->secondaryPerson()->id,
+                'residencyStatus' => ResidencyStatus::citizen()->value,
+                'hasAcceptedTerms' => false,
+                'incomes' => [],
+            ],
+        ],
+    ])->setUserResolver(fn () => $application->owner);
+
+    app(PepperConsumer::class)->save($request, $application);
+
+    expect($application->refresh())
+        ->loan->submission_comments->toBe('Updated submission comments')
+        ->loan->bank_account_name->toBe('Updated account name')
+        ->loan->bank_account_number->toBe('Updated account number')
+        ->loan->bank_bsb_number->toBe('Updated account BSB')
+        ->loan->lender_pepper_risk_tier->toBe(RiskTier::C()->value)
+        ->loan->lender->pepper->submissionRequired->toBeFalse();
+
+    expect($application->primaryApplicant())
+        ->lender_pepper_term_suit->toBe(LoanTermSuitability::fastRepayment()->value)
+        ->lender_pepper_term_suit_details->toBe('Updated loan term suitability details')
+        ->lender_pepper_loan_looking_for->toBe([
+            LoanRequirement::additionalRepayments()->value,
+            LoanRequirement::baloonRepayment()->value,
+        ])
+        ->lender_pepper_change_expected->toBe(RepaymentImpact::extendedUnpaidLeave()->value)
+        ->lender_pepper_loan_repayment_after_change->toBe('Updated how the applicant intends to make repayments after the change')
+        ->lender_pepper_increase_loan_amount->toBe(1)
+        ->lender_pepper_is_balloon_payment->toBe(0)
+        ->lender_pepper_balloon_payment->toBe(BalloonRepaymentIntent::payout()->value)
+        ->lender_pepper_reduced_payment->toBe(RefinancePurpose::dissatisfiedWithExisting()->value)
+        ->lender_pepper_detailed_reason_for_refinance->toBe('Updated refinancing reason')
+        ->lender_pepper_is_planning_to_retire->toBe(0)
+        ->lender_pepper_response->toBe(LoanRepaymentMethod::incomeFromOtherInvestments()->value)
+        ->lender_pepper_details->toBe('Updated retiring reason');
+
+    expect($application->commitments->first->hasTerm(TermSlug::PepperBrokerDeclaration001))
+        ->not
+        ->toBeNull();
+
+    expect($application->primaryApplicant()->commitments->first->hasTerm(TermSlug::PepperPrivacy001))
+        ->not
+        ->toBeNull();
+
+    expect($application->secondaryPerson()->commitments->first->hasTerm(TermSlug::PepperPrivacy001))
+        ->toBeNull();
+
+    expect($application->primaryApplicant())
+        ->lender_pepper_residency->toBe(ResidencyStatus::pr()->value)
+        ->incomes->first()->lender_pepper_occupation->toBe(Occupation::BreweryWorker->value)
+        ->incomes->first()->lender_pepper_industry->toBe(IndustryType::ArtsAndRecreationServices->value);
+
+    expect($application->secondaryPerson())
+        ->lender_pepper_residency->toBe(ResidencyStatus::citizen()->value);
+});
+
+it('handles empty fields', function () {
+    $application = pepperConsumerApplication();
+
+    $request = Request::create('', Request::METHOD_POST, [
+        'lenderNotes' => null,
+        'accountName' => null,
+        'accountNumber' => null,
+        'accountBsb' => null,
+        'riskTier' => null,
+        'submissionTarget' => null,
+        'hasAcceptedTerms' => null,
+        'whyDoesThisLoanTermSuitYourRequirements' => null,
+        'whyDoesThisLoanTermSuitYourRequirementsOther' => null,
+        'whatAreYouLookingForInYourLoan' => [],
+        'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan' => null,
+        'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange' => null,
+        'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm' => null,
+        'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan' => null,
+        'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment' => null,
+        'whyAreYouLookingAtRefinancing' => null,
+        'whyAreYouLookingAtRefinancingOther' => null,
+        'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan' => null,
+        'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore' => null,
+        'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => null,
+        'people' => [
+            [
+                'id' => $application->primaryApplicant()->id,
+                'residencyStatus' => null,
+                'hasAcceptedTerms' => null,
+                'incomes' => [
+                    [
+                        'id' => $application->primaryApplicant()->incomes->first()->id,
+                        'occupation' => null,
+                        'industry' => null,
+                    ],
+                ],
+            ],
+        ],
+    ])->setUserResolver(fn () => $application->owner);
+
+    app(PepperConsumer::class)->save($request, $application);
+
+    expect($application->refresh())
+        ->loan->submission_comments->toBeNull()
+        ->loan->bank_account_name->toBeNull()
+        ->loan->bank_account_number->toBeNull()
+        ->loan->bank_bsb_number->toBeNull()
+        ->loan->lender_pepper_risk_tier->toBeNull()
+        ->loan->lender->pepper->submissionRequired->toBeNull();
+
+    expect($application->primaryApplicant())
+        ->lender_pepper_term_suit->toBeNull()
+        ->lender_pepper_term_suit_details->toBeNull()
+        ->lender_pepper_loan_looking_for->toBe([])
+        ->lender_pepper_change_expected->toBeNull()
+        ->lender_pepper_loan_repayment_after_change->toBeNull()
+        ->lender_pepper_increase_loan_amount->toBe(0)
+        ->lender_pepper_is_balloon_payment->toBe(0)
+        ->lender_pepper_balloon_payment->toBeNull()
+        ->lender_pepper_reduced_payment->toBeNull()
+        ->lender_pepper_detailed_reason_for_refinance->toBeNull()
+        ->lender_pepper_is_planning_to_retire->toBe(0)
+        ->lender_pepper_response->toBeNull()
+        ->lender_pepper_details->toBeNull();
+
+    expect($application->commitments->first->hasTerm(TermSlug::PepperBrokerDeclaration001))
+        ->toBeNull();
+
+    expect($application->primaryApplicant()->commitments->first->hasTerm(TermSlug::PepperPrivacy001))
+        ->toBeNull();
+
+    expect($application->primaryApplicant())
+        ->lender_pepper_residency->toBeNull()
+        ->incomes->first()->lender_pepper_occupation->toBeNull()
+        ->incomes->first()->lender_pepper_industry->toBeNull();
+});
+
+it('handles when an application does not have a primary applicant', function () {
+    $application = pepperConsumerApplication();
+
+    $application->primaryApplicant()->delete();
+
+    $request = Request::create('', Request::METHOD_POST)
+        ->setUserResolver(fn () => User::factory()->create());
+
+    expect(fn () => app(PepperConsumer::class)->save($request, $application->refresh()))
+        ->toThrow(InvalidArgumentException::class);
+});
+
+it('handles when an application does not have an owner', function () {
+    $application = pepperConsumerApplication();
+
+    $application->owner()->disassociate()->save();
+
+    $request = Request::create('', Request::METHOD_POST)
+        ->setUserResolver(fn () => User::factory()->create());
+
+    expect(fn () => app(PepperConsumer::class)->save($request, $application->refresh()))
+        ->toThrow(InvalidArgumentException::class);
+});
+
+it('handles when an application does not have a loan', function () {
+    $application = pepperConsumerApplication();
+
+    $application->loan()->delete();
+
+    $request = Request::create('', Request::METHOD_POST)
+        ->setUserResolver(fn () => User::factory()->create());
+
+    expect(fn () => app(PepperConsumer::class)->save($request, $application->refresh()))
+        ->toThrow(InvalidArgumentException::class);
+});
+
+it('validates lender-specific data', function (array $data, array $expected) {
+    $application = pepperConsumerApplication();
+
+    $application
+        ->primaryApplicant()
+        ->forceFill(['id' => '999'])
+        ->save();
+
+    $application
+        ->incomes
+        ->first()
+        ->forceFill(['id' => '888'])
+        ->save();
+
+    expect(array_keys(Validator::make(
+        data: $data,
+        rules: app(PepperConsumer::class)->rules(),
+    )->errors()->messages()))->toEqualCanonicalizing($expected);
+})->with([
+    'nothing' => [
+        'data' => [],
+        'expected' => [
+            'lenderNotes',
+            'accountName',
+            'accountNumber',
+            'accountBsb',
+            'riskTier',
+            'submissionTarget',
+            'hasAcceptedTerms',
+            'whyDoesThisLoanTermSuitYourRequirements',
+            'whyDoesThisLoanTermSuitYourRequirementsOther',
+            'whatAreYouLookingForInYourLoan',
+            'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan',
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange',
+            'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm',
+            'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan',
+            'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment',
+            'whyAreYouLookingAtRefinancing',
+            'whyAreYouLookingAtRefinancingOther',
+            'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan',
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore',
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther',
+            'people',
+        ],
+    ],
+    'string lengths' => [
+        'data' => [
+            'lenderNotes' => null,
+            'accountName' => null,
+            'accountNumber' => null,
+            'accountBsb' => null,
+            'riskTier' => null,
+            'submissionTarget' => null,
+            'hasAcceptedTerms' => null,
+            'whyDoesThisLoanTermSuitYourRequirements' => null,
+            'whyDoesThisLoanTermSuitYourRequirementsOther' => str_repeat('a', 256),
+            'whatAreYouLookingForInYourLoan' => [],
+            'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan' => null,
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange' => str_repeat('a', 256),
+            'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm' => null,
+            'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan' => null,
+            'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment' => null,
+            'whyAreYouLookingAtRefinancing' => null,
+            'whyAreYouLookingAtRefinancingOther' => str_repeat('a', 256),
+            'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => str_repeat('a', 256),
+            'people' => [],
+        ],
+        'expected' => [
+            'whyDoesThisLoanTermSuitYourRequirementsOther',
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange',
+            'whyAreYouLookingAtRefinancingOther',
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther',
+        ],
+    ],
+    'strings' => [
+        'data' => [
+            'lenderNotes' => 1234,
+            'accountName' => 1234,
+            'accountNumber' => 1234,
+            'accountBsb' => 1234,
+            'riskTier' => null,
+            'submissionTarget' => null,
+            'hasAcceptedTerms' => null,
+            'whyDoesThisLoanTermSuitYourRequirements' => null,
+            'whyDoesThisLoanTermSuitYourRequirementsOther' => 1234,
+            'whatAreYouLookingForInYourLoan' => [],
+            'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan' => null,
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange' => 1234,
+            'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm' => null,
+            'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan' => null,
+            'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment' => null,
+            'whyAreYouLookingAtRefinancing' => null,
+            'whyAreYouLookingAtRefinancingOther' => 1234,
+            'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => 1234,
+            'people' => [],
+        ],
+        'expected' => [
+            'lenderNotes',
+            'accountName',
+            'accountNumber',
+            'accountBsb',
+            'whyDoesThisLoanTermSuitYourRequirementsOther',
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange',
+            'whyAreYouLookingAtRefinancingOther',
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther',
+        ],
+    ],
+    'enums' => [
+        'data' => [
+            'lenderNotes' => null,
+            'accountName' => null,
+            'accountNumber' => null,
+            'accountBsb' => null,
+            'riskTier' => null,
+            'submissionTarget' => 'not an enum',
+            'hasAcceptedTerms' => null,
+            'whyDoesThisLoanTermSuitYourRequirements' => 'not an enum',
+            'whyDoesThisLoanTermSuitYourRequirementsOther' => null,
+            'whatAreYouLookingForInYourLoan' => ['not an enum'],
+            'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan' => 'not an enum',
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange' => null,
+            'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm' => null,
+            'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan' => null,
+            'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment' => 'not an enum',
+            'whyAreYouLookingAtRefinancing' => 'not an enum',
+            'whyAreYouLookingAtRefinancingOther' => null,
+            'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore' => 'not an enum',
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => null,
+            'people' => [
+                [
+                    'id' => '999',
+                    'residencyStatus' => 'not an enum',
+                    'hasAcceptedTerms' => null,
+                    'incomes' => [
+                        [
+                            'id' => '888',
+                            'occupation' => 'not an enum',
+                            'industry' => 'not an enum',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        'expected' => [
+            'submissionTarget',
+            'whyDoesThisLoanTermSuitYourRequirements',
+            'whatAreYouLookingForInYourLoan.0',
+            'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan',
+            'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment',
+            'whyAreYouLookingAtRefinancing',
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore',
+            'people',
+            'people.0.residencyStatus',
+            'people.0.incomes',
+            'people.0.incomes.0.occupation',
+            'people.0.incomes.0.industry',
+        ],
+    ],
+    'models' => [
+        'data' => [
+            'lenderNotes' => null,
+            'accountName' => null,
+            'accountNumber' => null,
+            'accountBsb' => null,
+            'riskTier' => null,
+            'submissionTarget' => null,
+            'hasAcceptedTerms' => null,
+            'whyDoesThisLoanTermSuitYourRequirements' => null,
+            'whyDoesThisLoanTermSuitYourRequirementsOther' => null,
+            'whatAreYouLookingForInYourLoan' => [],
+            'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan' => null,
+            'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange' => null,
+            'areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm' => null,
+            'doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan' => null,
+            'whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment' => null,
+            'whyAreYouLookingAtRefinancing' => null,
+            'whyAreYouLookingAtRefinancingOther' => null,
+            'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore' => null,
+            'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => null,
+            'people' => [
+                [
+                    'id' => 'not an id',
+                    'residencyStatus' => null,
+                    'hasAcceptedTerms' => null,
+                    'incomes' => [
+                        [
+                            'id' => 'not an id',
+                            'occupation' => null,
+                            'industry' => null,
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        'expected' => [
+            'people',
+            'people.0.id',
+            'people.0.incomes',
+            'people.0.incomes.0.id',
+        ],
+    ],
+]);

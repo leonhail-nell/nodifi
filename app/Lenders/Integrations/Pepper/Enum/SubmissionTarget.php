@@ -14,4 +14,9 @@ enum SubmissionTarget: string
     {
         return $submissionRequired ? self::Credit : self::Draft;
     }
+
+    public function isSubmissionRequired(): bool
+    {
+        return $this === self::Credit;
+    }
 }
