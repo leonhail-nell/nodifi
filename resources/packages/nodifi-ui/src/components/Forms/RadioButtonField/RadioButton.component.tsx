@@ -33,11 +33,11 @@ interface RadioButtonProps {
   endIcon?: ReactNode;
 }
 
-export const RadioButton = ({ value, title, endIcon, ...rest }: RadioButtonProps) => {
+export const RadioButton = ({ value, title, endIcon }: RadioButtonProps) => {
   const { value: contextValue, onChange } = useRadioButtonGroupContext();
 
   return (
-    <ButtonBase sx={{ width: '100%', height: '100%' }} centerRipple onClick={(e) => onChange?.(e, value)} {...rest}>
+    <ButtonBase sx={{ width: '100%', height: '100%' }} centerRipple onClick={(e) => onChange?.(e, value)}>
       <StyledFormControlLabel
         value={value}
         label={

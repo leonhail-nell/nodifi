@@ -10,7 +10,7 @@ export { useNodifiInsightsReportData } from './hooks/useNodifiInsightsReportData
 
 // Utils
 export { getValidKnowledgeBaseChatLayout } from './utils/isKnowledgeBaseChatLayout';
-export { KnowledgeBaseChatLayoutStorageKey } from './utils/storageKeys';
+export { KnowledgeBaseChatHasSeenWelcomeStorageKey, KnowledgeBaseChatLayoutStorageKey } from './utils/storageKeys';
 
 // Constants
 export { KnowledgeBaseChatLayout } from './constants/insights';

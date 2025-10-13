@@ -60,7 +60,7 @@ const AssetFinanceKnowledgeContent = () => {
           <Box
             sx={{
               minWidth: 400,
-              width: isFullscreen ? '100%' : '30%',
+              width: isFullscreen ? '100%' : '35%',
               paddingLeft: isFullscreen ? 0 : 3,
             }}
           >

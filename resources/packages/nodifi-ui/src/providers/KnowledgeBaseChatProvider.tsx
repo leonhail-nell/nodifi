@@ -1,6 +1,7 @@
 import { useAuth } from '@nodifi/auth';
 import {
   getValidKnowledgeBaseChatLayout,
+  KnowledgeBaseChatHasSeenWelcomeStorageKey,
   KnowledgeBaseChatLayout,
   KnowledgeBaseChatLayoutStorageKey,
   KnowledgeBaseChatLayoutType,
@@ -11,6 +12,8 @@ type KnowledgeBaseChatContextType = {
   layout: KnowledgeBaseChatLayoutType;
   isFullscreen: boolean;
   isMinimised: boolean;
+  hasSeenWelcome: boolean;
+  handleSetSeenWelcome: () => void;
   handleFullscreen: () => void;
   handleExitFullscreen: () => void;
   handleClose: () => void;
@@ -31,19 +34,23 @@ export const useKnowledgeBaseChat = () => {
 
 export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
-  const storageKey = KnowledgeBaseChatLayoutStorageKey(user?.id ?? 'unknown');
-  const storedLayout = window.localStorage.getItem(storageKey);
 
+  const layoutStorageKey = KnowledgeBaseChatLayoutStorageKey(user?.id ?? 'unknown');
+  const storedLayout = window.localStorage.getItem(layoutStorageKey);
   const [layout, setLayout] = useState<KnowledgeBaseChatLayoutType>(
-    getValidKnowledgeBaseChatLayout(storedLayout) ?? KnowledgeBaseChatLayout.SideBySide
+    getValidKnowledgeBaseChatLayout(storedLayout) ?? KnowledgeBaseChatLayout.Fullscreen
   );
+
+  const hasSeenWelcomeStorageKey = KnowledgeBaseChatHasSeenWelcomeStorageKey(user?.id ?? 'unknown');
+  const storedHasSeenWelcome = window.localStorage.getItem(hasSeenWelcomeStorageKey);
+  const [hasSeenWelcome, setHasSeenWelcome] = useState(!!storedHasSeenWelcome);
 
   const updateLayout = useCallback(
     (newLayout: KnowledgeBaseChatLayoutType) => {
       setLayout(newLayout);
-      window.localStorage.setItem(storageKey, newLayout);
+      window.localStorage.setItem(layoutStorageKey, newLayout);
     },
-    [storageKey]
+    [layoutStorageKey]
   );
 
   const handleFullscreen = useCallback(() => {
@@ -62,6 +69,13 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
     updateLayout(KnowledgeBaseChatLayout.SideBySide);
   }, [updateLayout]);
 
+  const handleSetSeenWelcome = useCallback(() => {
+    if (!hasSeenWelcome) {
+      setHasSeenWelcome(true);
+      window.localStorage.setItem(hasSeenWelcomeStorageKey, 'true');
+    }
+  }, [hasSeenWelcomeStorageKey, hasSeenWelcome]);
+
   const isFullscreen = useMemo(() => layout === KnowledgeBaseChatLayout.Fullscreen, [layout]);
   const isMinimised = useMemo(() => layout === KnowledgeBaseChatLayout.Minimised, [layout]);
 
@@ -70,12 +84,24 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
       layout,
       isFullscreen,
       isMinimised,
+      hasSeenWelcome,
       handleFullscreen,
       handleExitFullscreen,
       handleClose,
       handleOpen,
+      handleSetSeenWelcome,
     }),
-    [layout, isFullscreen, isMinimised, handleFullscreen, handleExitFullscreen, handleClose, handleOpen]
+    [
+      layout,
+      isFullscreen,
+      isMinimised,
+      hasSeenWelcome,
+      handleFullscreen,
+      handleExitFullscreen,
+      handleClose,
+      handleOpen,
+      handleSetSeenWelcome,
+    ]
   );
 
   return <KnowledgeBaseChatContext.Provider value={value}>{children}</KnowledgeBaseChatContext.Provider>;

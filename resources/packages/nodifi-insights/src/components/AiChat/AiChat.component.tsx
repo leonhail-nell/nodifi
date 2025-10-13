@@ -1,27 +1,20 @@
 import { useChat } from '@ai-sdk/react';
-import Close from '@mui/icons-material/Close';
-import Fullscreen from '@mui/icons-material/Fullscreen';
-import FullscreenExit from '@mui/icons-material/FullscreenExit';
-import Send from '@mui/icons-material/Send';
-import { alpha, Box, Button, Container, IconButton, Stack, TextField, Typography } from '@mui/material';
+import { Box, Container, Stack, Typography } from '@mui/material';
 import { InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
 import { useIsFirstRender, useKnowledgeBaseChat } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
-import { FormEvent, Fragment, useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { Streamdown } from 'streamdown';
-import { markdownComponents } from '../../config/reactMarkdown';
-import { ChatStatus, TextMaxLength, UiMessageRole } from '../../constants/insights';
+import { FormEvent, KeyboardEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { ChatStatus } from '../../constants/insights';
 import { useCreateInteractionMessageFeedback } from '../../hooks/useCreateInteractionMessageFeedback';
 import { useDeleteInteractionMessageFeedback } from '../../hooks/useDeleteInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../../hooks/useUpdateInteractionMessageFeedback';
 import { getCsrfToken } from '../../utils/getCsrfToken';
-import { AiChatMenu } from './AiChatMenu.component';
-import { ChatErrorMessage } from './ChatErrorMessage.component';
+import { AiChatHeader } from './AiChatHeader.component';
+import { AiChatInputForm } from './AiChatInputForm.component';
+import { AiChatMessages } from './AiChatMessages.component';
+import { AiChatWelcomeScreen } from './AiChatWelcomeScreen.component';
 import { ConversationHistoryOverlay } from './ConversationHistoryOverlay.component';
-import { LoadingDots } from './LoadingDots.component';
-import { MessageFeedbackActions } from './MessageFeedbackActions';
-import { MessageFeedbackForm } from './MessageFeedbackForm';
 import { OptionsOverlay } from './OptionsOverlay.component';
 import { Panel } from './Panel.component';
 import { PromptOverlay } from './PromptOverlay.component';
@@ -32,7 +25,8 @@ type AiChatProps = {
 };
 
 export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
-  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose } = useKnowledgeBaseChat();
+  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose, hasSeenWelcome, handleSetSeenWelcome } =
+    useKnowledgeBaseChat();
   const interactionIdRef = useRef(interactionId);
 
   const [input, setInput] = useState('');
@@ -139,10 +133,6 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     (messageId: string, rating: TypeOfInsightsEnumsFeedbackRating) => {
       setEditingMessageId(messageId);
 
-      // setTimeout(() => {
-      //   scrollEditPaneIntoViewAndFocus();
-      // }, 250);
-
       createInteractionMessageFeedback(
         {
           interactionMessageId: messageId,
@@ -169,7 +159,8 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     setMessages([]);
     setInput('');
     setPrompts({ systemRole: null, taskPrompt: null });
-  }, [setMessages, setInput]);
+    handleSetSeenWelcome();
+  }, [setMessages, handleSetSeenWelcome]);
 
   const handleClickPromptSettings = useCallback(() => {
     setIsPromptPanelOpen((prev) => !prev);
@@ -205,13 +196,18 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
         taskPrompt: interaction.taskPrompt ?? null,
       });
       interactionIdRef.current = interaction.id;
+      handleSetSeenWelcome();
     },
-    [setMessages]
+    [handleSetSeenWelcome, setMessages]
   );
 
   const handleSubmitChatForm = useCallback(
-    (e?: FormEvent<HTMLFormElement>) => {
-      e?.preventDefault();
+    (e?: KeyboardEvent<HTMLDivElement> | FormEvent<HTMLFormElement>) => {
+      e?.stopPropagation();
+
+      if (!hasSeenWelcome) {
+        handleSetSeenWelcome();
+      }
 
       if (input.trim()) {
         sendMessage(
@@ -229,7 +225,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
         setInput('');
       }
     },
-    [input, prompts, sendMessage]
+    [handleSetSeenWelcome, hasSeenWelcome, input, prompts.systemRole, prompts.taskPrompt, sendMessage]
   );
 
   const handleClickFeedback = useCallback(
@@ -264,197 +260,70 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   return (
     <Stack flex={1} minHeight={0} height={'100%'} width={'100%'}>
       <Panel>
-        <Container component={Stack} spacing={2} height={'100%'} minHeight={0} disableGutters>
-          <Stack direction={'row'} alignItems={'center'} spacing={1}>
-            <Box sx={{ width: '24px', height: '24px' }}>
-              <Box component={'img'} src={'/assets/img/nodifi-ai-icon.svg'} sx={{ width: '100%', height: '100%' }} />
-            </Box>
-
-            <Typography
-              sx={(theme) => ({
-                flexGrow: 1,
-                fontSize: '20px',
-                fontWeight: 600,
-                color: theme.palette.primary.main,
-              })}
-            >
-              Nodifi Insights
-            </Typography>
-
-            <Stack direction={'row'} spacing={1} alignItems={'center'}>
-              {isFullscreen ? (
-                <IconButton onClick={handleExitFullscreen}>
-                  <FullscreenExit />
-                </IconButton>
-              ) : (
-                <IconButton onClick={handleFullscreen}>
-                  <Fullscreen />
-                </IconButton>
-              )}
-
-              <IconButton onClick={handleClose}>
-                <Close />
-              </IconButton>
-            </Stack>
-          </Stack>
-
-          <Stack spacing={1} ref={contentRef} flex={1} overflow={'auto'}>
-            <Box marginRight={8}>
-              <Typography>
-                Need to find a lender for your unique situation? Tell me about your scenario and I&apos;ll help you find
-                a match.
-              </Typography>
-            </Box>
-
-            <Stack id={'scrollable-area'} spacing={1}>
-              {messages.map((message, index) => {
-                if (message.role === UiMessageRole.User) {
-                  return message.parts.map(
-                    (part, index) =>
-                      part.type === 'text' && (
-                        <Box
-                          key={index}
-                          padding={1.5}
-                          sx={(theme) => ({
-                            backgroundColor: theme.palette.grey[200],
-                            borderRadius: 1,
-                            marginLeft: 2,
-                            whiteSpace: 'pre-wrap',
-                            wordBreak: 'break-word',
-                          })}
-                        >
-                          {part.text}
-                        </Box>
-                      )
-                  );
-                }
-
-                if (message.role === UiMessageRole.Assistant) {
-                  return (
-                    <Fragment key={message.id}>
-                      {message.parts.map(
-                        (part, index) =>
-                          part.type === 'text' && (
-                            <Box key={index} marginRight={8} marginY={1}>
-                              <Streamdown components={markdownComponents}>{part.text}</Streamdown>
-                            </Box>
-                          )
-                      )}
-
-                      {(status === ChatStatus.Ready || messages.length - 1 !== index) && (
-                        <MessageFeedbackActions
-                          message={message}
-                          onClickCopyResponse={() => {
-                            if (message.parts[0]?.type === 'text') {
-                              navigator.clipboard.writeText(message.parts[0].text);
-                            }
-                          }}
-                          onClickFeedback={(rating) => handleClickFeedback(message.id, rating)}
-                        />
-                      )}
-
-                      <MessageFeedbackForm
-                        isOpen={editingMessageId === message.id}
-                        editPaneRef={editingMessageId === message.id ? editPaneRef : undefined}
-                        onClose={handleCloseEditPane}
-                        onSubmit={handleUpdateInteractionMessageFeedback}
-                        isSubmitting={isPending}
-                      />
-                    </Fragment>
-                  );
-                }
-                return null;
-              })}
-            </Stack>
-
-            {status === ChatStatus.Submitted && <LoadingDots />}
-
-            {status === ChatStatus.Error && <ChatErrorMessage onRetry={regenerate} />}
-          </Stack>
-
-          <Box name={'chat-input-form'} component={'form'} onSubmit={handleSubmitChatForm}>
-            <Stack spacing={1}>
-              <Box sx={{ position: 'relative' }}>
-                <TextField
-                  fullWidth
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  disabled={status !== ChatStatus.Ready}
-                  placeholder="Ask Nodifi Insights ..."
-                  multiline
-                  maxRows={5}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSubmitChatForm();
-                    }
-                  }}
-                  slotProps={{
-                    input: {
-                      inputProps: {
-                        maxLength: TextMaxLength,
-                      },
-                    },
-                  }}
-                  sx={(theme) => ({
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      boxShadow: theme.customShadows.primary,
-                    },
-                    '& .MuiOutlinedInput-root': {
-                      borderRadius: 2,
-                      paddingRight: 7,
-                      '&:hover .MuiOutlinedInput-notchedOutline': {
-                        borderColor: theme.palette.primary.main,
-                        transition: 'all 0.3s',
-                      },
-                    },
-                  })}
+        <Container component={Stack} spacing={2} height={'100%'} minHeight={0} disableGutters justifyContent={'center'}>
+          {hasSeenWelcome ? (
+            <>
+              <Stack spacing={1} ref={contentRef} flex={1} overflow={'auto'}>
+                <AiChatHeader
+                  isFullscreen={isFullscreen}
+                  onFullscreen={handleFullscreen}
+                  onExitFullscreen={handleExitFullscreen}
+                  onClose={handleClose}
                 />
 
-                <Button
-                  type="submit"
-                  size={'small'}
-                  sx={(theme) => ({
-                    position: 'absolute',
-                    top: 10,
-                    right: 10,
-                    height: 34,
-                    width: 34,
-                    borderRadius: 2,
-                    background: theme.palette.gradients.primary,
-                    boxShadow: theme.customShadows.primary,
-                    borderStyle: 'solid',
-                    borderColor: 'white',
-                    borderWidth: 2,
-                    border: '2px solid white',
-                    p: 1,
-                    minWidth: 'unset',
-                    zIndex: 20,
-                    '&:hover': {
-                      borderColor: theme.palette.primary.main,
-                      backgroundColor: alpha(theme.palette.primary.main, 0.15),
-                    },
-                  })}
-                  disabled={status !== ChatStatus.Ready}
-                >
-                  <Send color={'primary'} fontSize={'small'} />
-                </Button>
-              </Box>
+                <Box marginRight={8}>
+                  <Typography>
+                    Need to find a lender for your unique situation? Tell me about your scenario and I&apos;ll help you
+                    find a match.
+                  </Typography>
+                </Box>
 
-              <Stack direction={'row'} spacing={1} justifyContent={'space-between'} alignItems={'center'}>
-                <Typography variant={'small'}>
-                  This AI tool is to be used as a guide only and is not to be considered as formal advice.
-                </Typography>
-
-                <AiChatMenu
-                  onClickOptions={handleClickOptions}
-                  onClickHistory={handleClickConversationHistory}
-                  onClickNewConversation={handleNewConversation}
-                  onClickEditPrompt={handleClickPromptSettings}
+                <AiChatMessages
+                  messages={messages}
+                  status={status}
+                  editingMessageId={editingMessageId}
+                  editPaneRef={editPaneRef}
+                  isPending={isPending}
+                  onClickFeedback={handleClickFeedback}
+                  onCloseEditPane={handleCloseEditPane}
+                  onUpdateFeedback={handleUpdateInteractionMessageFeedback}
+                  onRetry={regenerate}
                 />
               </Stack>
-            </Stack>
-          </Box>
+
+              <AiChatInputForm
+                input={input}
+                status={status}
+                onInputChange={setInput}
+                onSubmit={handleSubmitChatForm}
+                onClickOptions={handleClickOptions}
+                onClickHistory={handleClickConversationHistory}
+                onClickNewConversation={handleNewConversation}
+                onClickEditPrompt={handleClickPromptSettings}
+              />
+            </>
+          ) : (
+            <>
+              <Stack spacing={1} overflow={'auto'} justifyContent={'center'}>
+                <AiChatWelcomeScreen />
+              </Stack>
+
+              <AiChatInputForm
+                input={input}
+                status={status}
+                sx={{
+                  mt: 5,
+                }}
+                hideDisclaimer
+                onInputChange={setInput}
+                onSubmit={handleSubmitChatForm}
+                onClickOptions={handleClickOptions}
+                onClickHistory={handleClickConversationHistory}
+                onClickNewConversation={handleNewConversation}
+                onClickEditPrompt={handleClickPromptSettings}
+              />
+            </>
+          )}
         </Container>
 
         <ConversationHistoryOverlay
