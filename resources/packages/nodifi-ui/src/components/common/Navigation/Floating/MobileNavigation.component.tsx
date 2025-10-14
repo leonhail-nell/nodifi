@@ -163,13 +163,18 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
               ))}
 
               {onLogout && (
-                <Link to={''} onClick={onLogout} style={{ marginTop: 'auto' }}>
-                  <StyledMobileNavigationItem borderRadius={2} spacing={2} padding={2} direction={'row'}>
-                    <LogoutOutlinedIcon />
+                <StyledMobileNavigationItem
+                  borderRadius={2}
+                  spacing={2}
+                  padding={2}
+                  direction={'row'}
+                  onClick={onLogout}
+                  style={{ marginTop: 'auto', cursor: 'pointer' }}
+                >
+                  <LogoutOutlinedIcon />
 
-                    <Typography variant={'h6'}>Sign Out</Typography>
-                  </StyledMobileNavigationItem>
-                </Link>
+                  <Typography variant={'h6'}>Sign Out</Typography>
+                </StyledMobileNavigationItem>
               )}
             </Stack>
           </Stack>

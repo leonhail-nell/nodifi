@@ -136,14 +136,19 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
               ))}
 
               {onLogout && (
-                <Link to={''} onClick={onLogout} style={{ marginTop: 'auto' }}>
-                  <StyledSidebarNavigationItem direction={'row'} spacing={1.5} p={1.5} my={0.25}>
-                    <LogoutOutlinedIcon sx={{ height: '20px', color: theme.palette.grey[600] }} />
-                    <Typography variant={'h6'} sx={{ fontSize: defaultFontSize, lineHeight: 0 }}>
-                      Sign Out
-                    </Typography>
-                  </StyledSidebarNavigationItem>
-                </Link>
+                <StyledSidebarNavigationItem
+                  direction={'row'}
+                  spacing={1.5}
+                  p={1.5}
+                  my={0.25}
+                  onClick={onLogout}
+                  style={{ marginTop: 'auto', cursor: 'pointer' }}
+                >
+                  <LogoutOutlinedIcon sx={{ height: '20px', color: theme.palette.grey[600] }} />
+                  <Typography variant={'h6'} sx={{ fontSize: defaultFontSize, lineHeight: 0 }}>
+                    Sign Out
+                  </Typography>
+                </StyledSidebarNavigationItem>
               )}
             </Stack>
 
