@@ -1,7 +1,8 @@
 import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { getNodeTitle, PageLoader, useEntityStructureLayoutRoute, useGuarantorRoleTree } from '@nodifi/ui';
+import { PageLoader, useEntityStructureLayoutRoute, useGuarantorRoleTree } from '@nodifi/ui';
+import { getNodeTitle } from '@nodifi/utils';
 import { useState } from 'react';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 

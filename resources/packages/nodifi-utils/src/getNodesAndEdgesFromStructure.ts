@@ -1,13 +1,29 @@
-import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
+import { NodifiEnumKindsPart, TypeOfEnablementEnumsIndividualDetailsStatus } from '@nodifi/types';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
-import { NodeData } from '../types';
 
 export const NODE_WIDTH = 280;
 export const NODE_HEIGHT = 130;
 
-export const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {
+type NodeData = {
+  nodeId: string;
+  kindName: string;
+  kindId: string;
+  partKindName?: string;
+  partKindId?: string;
+  entityName?: string;
+  abn?: string;
+  acn?: string;
+  mobileNumber?: string;
+  email?: string;
+  privacyStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  factFindStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  brokerAcknowledgementStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  meta?: App.Data.PartMetaData;
+};
+
+const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {
   const dagreGraph = new dagre.graphlib.Graph();
 
   dagreGraph.setDefaultEdgeLabel(() => ({}));
@@ -129,19 +145,4 @@ export function createNodeEdges(structure: App.ApplicationForms.RoleTree.Data.Re
   }
 
   return edges;
-}
-
-export function getNodeTitle(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) {
-  if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-    return (
-      structure.meta.purpose ||
-      (structure.entity.kind.id === NodifiEnumKindsPerson.Individual ? 'Individual' : 'Special Purpose Vehicle')
-    );
-  }
-
-  if (structure.kind.id === NodifiEnumKindsPart.Guarantor) {
-    return structure.meta.purpose || 'Guarantor';
-  }
-
-  return 'Primary Entity';
 }

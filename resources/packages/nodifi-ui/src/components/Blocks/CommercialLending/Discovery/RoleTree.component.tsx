@@ -1,8 +1,8 @@
+import { getNodesAndEdgesFromStructure } from '@nodifi/utils';
 import { useEffect } from 'react';
 import ReactFlow, { Controls, NodeTypes, useEdgesState, useNodesState, useReactFlow } from 'reactflow';
 import 'reactflow/dist/style.css';
 import { useWindowSize } from '../../../../hooks';
-import { getNodesAndEdgesFromStructure } from '../../../../utils';
 import { CustomerReadOnlyNode } from './CustomerReadOnlyNode.component';
 import { ReadOnlyNode } from './ReadOnlyNode.component';
 import { RoleTreeNode } from './RoleTreeNode.component';

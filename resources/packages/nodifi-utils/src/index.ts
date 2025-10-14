@@ -33,6 +33,14 @@ export { getFinancialYearEnd } from './getFinancialYearEnd';
 export { getFinancialYearStart } from './getFinancialYearStart';
 export { getFlatFees } from './getFlatFees';
 export { getKindById } from './getKindById';
+export {
+  NODE_HEIGHT,
+  NODE_WIDTH,
+  createNodeEdges,
+  getNodesAndEdgesFromStructure,
+  getRoleTreeNodes,
+} from './getNodesAndEdgesFromStructure';
+export { getNodeTitle } from './getNodeTitle';
 export { getPercentageFees } from './getPercentageFees';
 export { getReferralHubFeesData } from './getReferralHubFeesData';
 export { getSearchParamsFromRequest } from './getSearchParams';

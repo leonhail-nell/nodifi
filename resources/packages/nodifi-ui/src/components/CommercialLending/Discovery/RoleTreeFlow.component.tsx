@@ -2,6 +2,7 @@ import EditOutlined from '@mui/icons-material/EditOutlined';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
+import { getNodeTitle } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
@@ -16,7 +17,6 @@ import {
 import { Modal } from '../../../constants';
 import { useDeleteNode, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-import { getNodeTitle } from '../../../utils';
 
 type RoleTreeFlowProps = {
   allowDeleteNode?: boolean;

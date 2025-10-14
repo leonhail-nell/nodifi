@@ -1,10 +1,10 @@
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { getNodeTitle } from '@nodifi/utils';
 import { useState } from 'react';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { PageLoader } from '../../../../../components';
 import { useEntityStructureLayoutRoute, useGuarantorRoleTree } from '../../../../../hooks';
-import { getNodeTitle } from '../../../../../utils';
 
 export const GuarantorRoleTreeLayout = () => {
   const { application } = useParams();

@@ -1,5 +1,5 @@
+import { getNodeTitle } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getNodeTitle } from '../../utils';
 
 describe('getNodeTitle', () => {
   it('should display correct title for applicant', () => {
