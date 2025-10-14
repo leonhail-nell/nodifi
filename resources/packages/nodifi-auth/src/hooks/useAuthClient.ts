@@ -357,5 +357,6 @@ export const useAuthClient = ({
     getAccessToken,
     resetPassword,
     accountSetup,
+    csrf,
   };
 };

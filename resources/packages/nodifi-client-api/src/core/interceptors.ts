@@ -31,6 +31,19 @@ export const setupInterceptors = (
         }
       }
 
+      if (error.response?.status === 419) {
+        const authInstance = getAuthInstance();
+
+        if (authInstance && !error.config.isRetry) {
+          await authInstance.csrf();
+
+          axiosInstance.request({
+            ...error.config,
+            isRetry: true,
+          });
+        }
+      }
+
       return Promise.reject(error);
     },
   );
