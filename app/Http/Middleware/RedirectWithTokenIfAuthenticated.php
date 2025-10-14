@@ -6,7 +6,6 @@ use App\Http\Middleware\Concerns\HandlesTokenRedirects;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
 class RedirectWithTokenIfAuthenticated

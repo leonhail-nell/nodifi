@@ -2,10 +2,8 @@
 
 namespace App\Exceptions;
 
-use App\Http\Responses\InertiaError;
 use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
 use Throwable;

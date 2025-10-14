@@ -23,10 +23,7 @@ class SalesforceApplicationController extends Controller
         $this->ensureApplicationExists();
         $this->ensureUserCanAccessApplication();
 
-        return redirect()->route('inertia.applications.show', [
-            'application' => $this->application,
-            'embed' => 'salesforce',
-        ]);
+        return redirect(sprintf('/v2/applications/%s?embed=salesforce', $this->application->guid));
     }
 
     /**

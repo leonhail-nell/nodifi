@@ -55,7 +55,6 @@
     "google/apiclient": "^2.18.2",
     "gotenberg/gotenberg-php": "^2.12.0",
     "guzzlehttp/guzzle": "^7.9.2",
-    "inertiajs/inertia-laravel": "^1.3.2",
     "kaiserkiwi/nova-queue-management": "^1.4.0",
     "konnco/pdf-merge": "^2.2.3",
     "laravel/fortify": "^1.24.5",

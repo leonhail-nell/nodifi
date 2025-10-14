@@ -3,7 +3,6 @@
 namespace App\Actions\Fortify;
 
 use App\Http\Middleware\Concerns\HandlesTokenRedirects;
-use Inertia\Inertia;
 use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
 
 class PrepareTokenOrAuthenticatedSession extends PrepareAuthenticatedSession

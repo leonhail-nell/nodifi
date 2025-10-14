@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Data\Referral;
 
 use App\Enums\ReferralHubs\ReferralLoanType;
-use App\Enums\YesNo;
-use App\Http\Requests\Pages\CreateTickFlickRequest;
 use App\Leads\Enum\State;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
@@ -43,29 +41,6 @@ final readonly class ReferralData
         public ?Purchase $purchase = null,
         public ?Money $loanAmount = null,
     ) {}
-
-    public static function fromCreateTickFlickRequest(CreateTickFlickRequest $request): self
-    {
-        $lmgafReferralHub = ReferralHub::supportsCoPilot()
-            ->first();
-
-        return new self(
-            groupId: $request->input('group_id'),
-            ownerId: $request->input('owner_user_id'),
-            applicationType: ApplicationType::from($request->input('application_type')),
-            loanType: LoanType::from($request->input('loan_type')),
-            formType: Form::tickNFlick(),
-            clientFirstName: $request->input('person_1_first_name'),
-            clientLastName: $request->input('person_1_last_name'),
-            clientEmail: $request->input('person_1_email'),
-            clientMobile: $request->input('person_1_mobile'),
-            notes: $request->input('notes'),
-            isForBusinessPurposes: YesNo::from($request->input('finance_for_business_purposes'))->toBoolean(),
-            clientOtherPhone: $request->input('person_1_other_phone'),
-            referredToId: $lmgafReferralHub?->id,
-            referredById: $request->user()?->id,
-        );
-    }
 
     public static function fromCreateReferralRequest(CreateReferralRequest $request, Group $referredToGroup): self
     {

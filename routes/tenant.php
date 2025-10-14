@@ -4,10 +4,6 @@ use App\Csp\NodifiPolicy;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\BrokerAcknowledgementController;
-use App\Http\Controllers\Pages\DataRequestController;
-use App\Http\Controllers\Pages\PrivacyPolicyController;
-use App\Http\Controllers\Pages\SecurityIncidentReportController;
-use App\Http\Controllers\Pages\TermsOfUseController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\Salesforce\SalesforceApplicationController;
 use App\Http\Controllers\Salesforce\SalesforceCanvasController;
@@ -33,11 +29,6 @@ Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.No
     Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
     Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
 });
-
-Route::get('/report-incident', SecurityIncidentReportController::class)->name('report-incident');
-Route::get('/data-request', DataRequestController::class)->name('data-request');
-Route::get('/terms-of-use', TermsOfUseController::class)->name('terms-of-use');
-Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);

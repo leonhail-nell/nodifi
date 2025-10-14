@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Actions\Fortify\Data\Responses\SetupTwoFactorAuthenticationData;
-use Inertia\Inertia;
 use Laravel\Fortify\Http\Requests\TwoFactorLoginRequest;
 
 class SetupTwoFactorAuthenticationController
@@ -22,8 +21,6 @@ class SetupTwoFactorAuthenticationController
 
         $data = SetupTwoFactorAuthenticationData::fromUser($user);
 
-        return $request->wantsJson()
-            ? response()->json($data)
-            : Inertia::render('Auth/TwoFactorSetup', $data);
+        return response()->json($data);
     }
 }

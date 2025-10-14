@@ -9,7 +9,6 @@ use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
-use App\Http\Requests\Pages\CreateTickFlickRequest;
 use App\Leads\Enum\State;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
@@ -33,63 +32,6 @@ beforeEach(function () {
 });
 
 describe(CreateReferral::class, function () {
-    it('creates application and lead with correct data for old inertia requests', function () {
-        Event::fake([
-            ApplicationCreated::class,
-            LeadCreated::class,
-        ]);
-
-        $referralHub = ReferralHub::factory()
-            ->open()
-            ->create([
-                'supports_co_pilot' => true,
-            ]);
-
-        $payload = ReferralData::fromCreateTickFlickRequest(
-            CreateTickFlickRequest::create('/', 'POST', [
-                'group_id' => $this->actor->groups->first()->id,
-                'owner_user_id' => $this->actor->id,
-                'loan_type' => 'Asset Finance',
-                'application_type' => 'Consumer - Individual',
-                'finance_for_business_purposes' => 'No',
-                'person_1_first_name' => 'Basil',
-                'person_1_last_name' => 'Fawlty',
-                'person_1_email' => 'a@a.com',
-                'person_1_mobile' => '0400000000',
-                'person_1_other_phone' => '0411111111',
-                'notes' => str_pad('', 100, 'z'),
-            ])
-        );
-
-        $this->action->__invoke($payload);
-
-        $application = Application::with('leads')->first();
-        $lead = $application->leads->first();
-
-        expect($application)
-            ->group->id->toBe($this->actor->groups->first()->id)
-            ->owner->id->toBe($this->actor->id)
-            ->referred_to_id->toBe($referralHub->id)
-            ->referred_by_id->toBeNull();
-
-        expect($lead)
-            ->application_id->toBe($application->id)
-            ->application_type->toBe(ApplicationType::consumerIndividual())
-            ->loan_type->toBe(LoanType::assetFinance()->value)
-            ->form->toBe(Form::tickNFlick())
-            ->form_version->toBe(1)
-            ->finance_for_business_purposes->toBe('No')
-            ->person_1_first_name->toBe('Basil')
-            ->person_1_last_name->toBe('Fawlty')
-            ->person_1_email->toBe('a@a.com')
-            ->person_1_mobile->toBe('0400000000')
-            ->person_1_other_phone->toBe('0411111111')
-            ->notes->toBe(str_pad('', 100, 'z'));
-
-        Event::assertDispatched(ApplicationCreated::class);
-        Event::assertDispatched(LeadCreated::class);
-    });
-
     it('creates application and lead when sending to a referral hub who does not support assister submissions', function () {
         Event::fake([
             ApplicationCreated::class,

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AccountSetupController;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAndLogInController;
+use App\Http\Controllers\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Controllers\PlatformController;
 use Dedoc\Scramble\Scramble;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,10 @@ use Illuminate\Support\Facades\Route;
 
 Scramble::registerUiRoute('docs/api');
 Scramble::registerJsonSpecificationRoute('docs/api.json');
+
+/** Inline Document Previews */
+Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
+    ->name('brokerage-and-origination-invoice.preview');
 
 /* Platform routes */
 Route::get('/', PlatformController::class);
