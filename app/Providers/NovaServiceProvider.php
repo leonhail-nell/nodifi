@@ -11,6 +11,7 @@ use App\Nova\Resources\Tenant\BankStatementCallback;
 use App\Nova\Resources\Tenant\BankStatementRequest;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
+use App\Nova\Resources\Tenant\InsightsInteraction;
 use App\Nova\Resources\Tenant\IntroducerGroup;
 use App\Nova\Resources\Tenant\IntroducerUser;
 use App\Nova\Resources\Tenant\Lender;
@@ -82,6 +83,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                     MenuItem::resource(IntroducerGroup::class)->name('Groups'),
                     MenuItem::resource(IntroducerUser::class)->name('Users'),
                 ])->icon('switch-horizontal'),
+
+                MenuSection::make('Insights', [
+                    MenuItem::resource(InsightsInteraction::class)->name('Interactions'),
+                ])->icon('light-bulb'),
 
                 MenuSection::make('Passport', [
                     MenuItem::resource(Client::class),
