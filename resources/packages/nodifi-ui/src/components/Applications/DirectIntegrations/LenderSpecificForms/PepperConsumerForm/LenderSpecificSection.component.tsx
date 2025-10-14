@@ -1,0 +1,409 @@
+import { FormControlLabel, Radio, RadioGroup, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import {
+  LendersIntegrationsPepperEnumApplicantNccpBalloonRepaymentIntent,
+  LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod,
+  LendersIntegrationsPepperEnumApplicantNccpLoanRequirement,
+  LendersIntegrationsPepperEnumApplicantNccpLoanTermSuitability,
+  LendersIntegrationsPepperEnumApplicantNccpRefinancePurpose,
+  LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact,
+  LendersIntegrationsPepperEnumRiskTier,
+  LendersIntegrationsPepperEnumSubmissionTarget,
+} from '@nodifi/types';
+import { Controller, useFormContext } from 'react-hook-form';
+import {
+  AutocompleteField,
+  CheckboxField,
+  FieldWrapper,
+  LayoutGrid,
+  ToggleButtonField,
+} from '../../../../../components';
+import { YesNoOptions } from '../../../../../constants';
+import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+
+export const LenderSpecificSection = () => {
+  const { control, register, watch, setValue, getValues } = useFormContext<PepperConsumerSchemaType>();
+
+  const whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue = watch(
+    'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan'
+  );
+  const whatAreYouLookingForInYourLoanValue = watch('whatAreYouLookingForInYourLoan');
+  const isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue = watch(
+    'isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan'
+  );
+  const whyDoesThisLoanTermSuitYourRequirementsValue = watch('whyDoesThisLoanTermSuitYourRequirements');
+  const howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChangeValue = watch(
+    'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'
+  );
+  const whyAreYouLookingAtRefinancingOtherValue = watch('whyAreYouLookingAtRefinancingOther');
+  const whyAreYouLookingAtRefinancingValue = watch('whyAreYouLookingAtRefinancing');
+  const howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreValue = watch(
+    'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore'
+  );
+  const howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOtherValue = watch(
+    'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther'
+  );
+
+  return (
+    <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+      <Stack spacing={2} maxWidth={230} width={'100%'}>
+        <Typography variant="h3">Lender Specific</Typography>
+        <Typography color="text.secondary">Data required specifically by this lender.</Typography>
+      </Stack>
+
+      <Stack flexGrow={1} spacing={3}>
+        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 4 }}>
+          <FieldWrapper
+            label="Submission Target"
+            fieldId="submissionTarget"
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
+            renderField={() => (
+              <ToggleButtonField control={control} name={'submissionTarget'}>
+                <ToggleButton value={LendersIntegrationsPepperEnumSubmissionTarget.Draft}>
+                  {LendersIntegrationsPepperEnumSubmissionTarget.Draft}
+                </ToggleButton>
+                <ToggleButton value={LendersIntegrationsPepperEnumSubmissionTarget.Credit}>
+                  {LendersIntegrationsPepperEnumSubmissionTarget.Credit}
+                </ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+          <FieldWrapper
+            label={'Risk Tier'}
+            fieldId={`riskTier`}
+            renderField={(error, id) => (
+              <AutocompleteField
+                control={control}
+                disableClearable
+                name={`riskTier`}
+                options={Object.values(LendersIntegrationsPepperEnumRiskTier)}
+                id={id}
+                error={error}
+                fullWidth
+              />
+            )}
+          />
+        </LayoutGrid>
+
+        <Stack>
+          <Typography variant="label">What is the purpose of this application?</Typography>
+          <Typography>&mdash;</Typography>
+        </Stack>
+
+        <Stack>
+          <Typography variant="label">Why does this loan term suit your requirements?</Typography>
+          <FieldWrapper
+            fieldId="whyDoesThisLoanTermSuitYourRequirements"
+            disableHelperText
+            renderField={() => (
+              <Controller
+                name={`whyDoesThisLoanTermSuitYourRequirements`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field}>
+                    {Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanTermSuitability).map((option) => (
+                      <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                    ))}
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+          {whyDoesThisLoanTermSuitYourRequirementsValue ===
+            LendersIntegrationsPepperEnumApplicantNccpLoanTermSuitability.Other && (
+            <FieldWrapper
+              fieldId={'whyDoesThisLoanTermSuitYourRequirementsOther'}
+              label={''}
+              renderField={(error, id) => (
+                <TextField
+                  id={id}
+                  {...register('whyDoesThisLoanTermSuitYourRequirementsOther')}
+                  error={error}
+                  placeholder="Other reason"
+                />
+              )}
+            />
+          )}
+        </Stack>
+
+        <Stack>
+          <Typography variant="label">What are you looking for in your loan?</Typography>
+          {Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanRequirement).map((option) => (
+            <FormControlLabel
+              key={option}
+              label={option}
+              control={
+                <CheckboxField
+                  control={control}
+                  onChange={(checked) =>
+                    setValue(
+                      'whatAreYouLookingForInYourLoan',
+                      checked
+                        ? [...whatAreYouLookingForInYourLoanValue, option]
+                        : whatAreYouLookingForInYourLoanValue?.filter((value) => value !== option)
+                    )
+                  }
+                  value={option}
+                  checked={whatAreYouLookingForInYourLoanValue?.includes(option)}
+                  name={`whatAreYouLookingForInYourLoan`}
+                />
+              }
+            />
+          ))}
+        </Stack>
+
+        <Stack>
+          <Typography variant="label">
+            What type of change is expected which may adversely impact your ability to repay the loan?
+          </Typography>
+          <FieldWrapper
+            fieldId="whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan"
+            disableHelperText
+            renderField={() => (
+              <Controller
+                name={`whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field}>
+                    {Object.values(LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact).map((option) => (
+                      <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                    ))}
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+        </Stack>
+
+        {whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue ===
+          LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact.Other && (
+          <Stack>
+            <FieldWrapper
+              fieldId={'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'}
+              label={
+                'How does the applicant(s) intend to meet their loan repayments following the planned or anticipated change?'
+              }
+              counter
+              length={
+                howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChangeValue.length
+              }
+              maxLength={1000}
+              renderField={(error, id) => (
+                <TextField
+                  id={id}
+                  {...register(
+                    'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'
+                  )}
+                  error={error}
+                  multiline
+                  rows={3}
+                />
+              )}
+            />
+          </Stack>
+        )}
+
+        <Stack>
+          <Typography variant="label">
+            Are you aware that financing the cost of insurances or add-ons will increase the loan amount and interest
+            paid over the loan term?
+          </Typography>
+          <FieldWrapper
+            fieldId="areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm"
+            disableHelperText
+            renderField={() => (
+              <Controller
+                name={`areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
+                    {YesNoOptions.map((option) => (
+                      <FormControlLabel
+                        key={option.label}
+                        value={option.value}
+                        label={option.label}
+                        control={<Radio />}
+                      />
+                    ))}
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+        </Stack>
+
+        <Stack>
+          <Typography variant="label">
+            Do you understand and acknowledge that you will be required to make a large payment (balloon payment) at the
+            end of the loan and will pay interest on the balloon over the term of the loan?
+          </Typography>
+          <FieldWrapper
+            fieldId="doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan"
+            disableHelperText
+            renderField={() => (
+              <Controller
+                name={`doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
+                    {YesNoOptions.map((option) => (
+                      <FormControlLabel
+                        key={option.label}
+                        value={option.value}
+                        label={option.label}
+                        control={<Radio />}
+                      />
+                    ))}
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+        </Stack>
+
+        <Stack>
+          <Typography variant="label">
+            What do you intend to do at the end of the loan term with the balloon payment?
+          </Typography>
+          <FieldWrapper
+            fieldId="whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment"
+            disableHelperText
+            renderField={() => (
+              <Controller
+                name={`whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field}>
+                    {Object.values(LendersIntegrationsPepperEnumApplicantNccpBalloonRepaymentIntent).map((option) => (
+                      <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                    ))}
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+        </Stack>
+
+        {getValues('displayRefinancingQuestions') && (
+          <Stack spacing={2}>
+            <Stack>
+              <Typography variant="label">Why are you looking at refinancing?</Typography>
+              <FieldWrapper
+                fieldId="whyAreYouLookingAtRefinancing"
+                disableHelperText
+                renderField={() => (
+                  <Controller
+                    name={`whyAreYouLookingAtRefinancing`}
+                    control={control}
+                    render={({ field }) => (
+                      <RadioGroup {...field}>
+                        {Object.values(LendersIntegrationsPepperEnumApplicantNccpRefinancePurpose).map((option) => (
+                          <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                        ))}
+                      </RadioGroup>
+                    )}
+                  />
+                )}
+              />
+            </Stack>
+            {whyAreYouLookingAtRefinancingValue ===
+              LendersIntegrationsPepperEnumApplicantNccpRefinancePurpose.Other && (
+              <FieldWrapper
+                fieldId={'whyAreYouLookingAtRefinancingOther'}
+                label={'Please provide more details to support above answer.'}
+                counter
+                length={whyAreYouLookingAtRefinancingOtherValue.length}
+                maxLength={1000}
+                renderField={(error, id) => (
+                  <TextField
+                    id={id}
+                    {...register('whyAreYouLookingAtRefinancingOther')}
+                    error={error}
+                    multiline
+                    rows={3}
+                  />
+                )}
+              />
+            )}
+          </Stack>
+        )}
+
+        <Stack>
+          <Typography variant="label">
+            Is the applicant planning to retire before the completion of the loan?
+          </Typography>
+          <FieldWrapper
+            fieldId="isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan"
+            disableHelperText
+            renderField={() => (
+              <Controller
+                name={`isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
+                    {YesNoOptions.map((option) => (
+                      <FormControlLabel
+                        key={option.label}
+                        value={option.value}
+                        label={option.label}
+                        control={<Radio />}
+                      />
+                    ))}
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+        </Stack>
+
+        {!!isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue && (
+          <Stack>
+            <Typography variant="label">
+              How would the applicant propose to repay the loan if he/she is 65 years old or more?
+            </Typography>
+
+            <FieldWrapper
+              fieldId="howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore"
+              disableHelperText
+              renderField={() => (
+                <Controller
+                  name={`howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore`}
+                  control={control}
+                  render={({ field }) => (
+                    <RadioGroup {...field}>
+                      {Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod).map((option) => (
+                        <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                      ))}
+                    </RadioGroup>
+                  )}
+                />
+              )}
+            />
+            {howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreValue ===
+              LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod.Other && (
+              <FieldWrapper
+                fieldId={'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther'}
+                label={''}
+                counter
+                length={howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOtherValue.length}
+                maxLength={1000}
+                renderField={(error, id) => (
+                  <TextField
+                    id={id}
+                    multiline
+                    rows={3}
+                    {...register('howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther')}
+                    placeholder="Other reason"
+                  />
+                )}
+              />
+            )}
+          </Stack>
+        )}
+      </Stack>
+    </Stack>
+  );
+};

@@ -24,6 +24,7 @@ export interface FieldWrapperProps extends FormControlProps {
   maxLength?: number;
   tooltip?: TooltipProps['title'];
   disableHelperText?: boolean;
+  labelAdornment?: ReactNode;
   labelProps?: FormLabelProps;
 }
 
@@ -39,6 +40,7 @@ export const FieldWrapper = ({
   counter = false,
   maxLength = 0,
   length,
+  labelAdornment,
   labelProps,
   ...rest
 }: FieldWrapperProps) => {
@@ -48,6 +50,7 @@ export const FieldWrapper = ({
         <FormLabel htmlFor={fieldId} sx={{ marginBottom: 0.5 }} {...labelProps}>
           {label}
         </FormLabel>
+        {labelAdornment && labelAdornment}
         {!tooltip && counter && <Counter length={length} maxLength={maxLength} />}
         {!counter && tooltip && (
           <Tooltip placement={'top'} title={tooltip}>

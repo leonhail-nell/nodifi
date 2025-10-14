@@ -13,7 +13,7 @@ import { PageContainer } from '../../../common/Page/PageContainer.component';
 import { PageContent } from '../../../common/Page/PageContent.component';
 import { PageHeader } from '../../../common/Page/PageHeader.component';
 import { PageTitle } from '../../../common/Page/PageTitle.component';
-import { PepperConsumerForm } from './PepperConsumerForm.component';
+import { PepperConsumerForm } from './PepperConsumerForm/PepperConsumerForm.component';
 
 const LenderSpecificDataFormComponents: Record<
   TypeOfEnablementDirectIntegrationsEnumsLenderSpecificForm,
@@ -43,7 +43,6 @@ export const LenderSpecificDataPageContent = () => {
   const handleSaveChanges = useCallback(() => {
     if (!application || !handleSubmit) {
       console.error('The page cannot save changes as it is missing callback dependencies.');
-
       return;
     }
 
@@ -81,11 +80,15 @@ export const LenderSpecificDataPageContent = () => {
 
   return (
     <PageContainer>
-      <PageHeader>
+      <PageHeader mt={0}>
         <PageTitle title={'Lender Specific Data'} />
       </PageHeader>
 
-      <PageContent flexGrow={1} isLoading={!isDirectIntegrationSuccess || !isLenderSpecificDataSuccess || !LenderForm}>
+      <PageContent
+        spacing={3}
+        flexGrow={1}
+        isLoading={!isDirectIntegrationSuccess || !isLenderSpecificDataSuccess || !LenderForm}
+      >
         <Divider />
 
         {LenderForm && <LenderForm setHandleSubmit={setSubmissionHandler} />}
@@ -98,8 +101,8 @@ export const LenderSpecificDataPageContent = () => {
               </Typography>
 
               <Stack>
-                {lenderSpecificData.validation.map((message) => (
-                  <Typography>{message.message}</Typography>
+                {lenderSpecificData.validation.map((message, index) => (
+                  <Typography key={index}>{message.message}</Typography>
                 ))}
               </Stack>
             </Stack>

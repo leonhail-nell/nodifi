@@ -101,6 +101,7 @@ export * from './MonthlyLivingExpensesOldForm.schema';
 export * from './Party.schema';
 export * from './PayeeDetailsForm.schema';
 export * from './PeopleDetails.schema';
+export * from './PepperConsumerPerson.schema';
 export * from './PersonalDetailsForm.schema';
 export * from './PolicyEditForm.schema';
 export * from './PropertyDevelopmentFundingWorksheet.schema';

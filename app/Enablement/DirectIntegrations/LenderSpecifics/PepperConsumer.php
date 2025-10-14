@@ -19,7 +19,7 @@ use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRequirement;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanTermSuitability;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RepaymentImpact;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\Occupation;
 use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
@@ -168,7 +168,7 @@ class PepperConsumer implements LenderSpecifics
             ],
             'people' => [
                 'present',
-                'array:id,residencyStatus,hasAcceptedTerms,incomes',
+                'array',
             ],
             'people.*.id' => [
                 'required',
@@ -187,7 +187,7 @@ class PepperConsumer implements LenderSpecifics
             ],
             'people.*.incomes' => [
                 'present',
-                'array:id,occupation,industry',
+                'array',
             ],
             'people.*.incomes.*.id' => [
                 'required',
