@@ -15,9 +15,9 @@ use Illuminate\Http\UploadedFile;
 
 final readonly class CreateOrUpdateGroupFromSubscription
 {
-    const array SHOULD_CREATE_ENGAGEMENT = ['SPCB.001', 'SPCP.001', 'FSST.01'];
+    const array SHOULD_CREATE_ENGAGEMENT = ['SPCB.001', 'SPCP.001', 'FSST.001'];
 
-    const array USES_NODIFICRM = ['SPCB.001', 'SPCP.001', 'FSST.01'];
+    const array USES_NODIFICRM = ['SPCB.001', 'SPCP.001', 'FSST.001'];
 
     public function __construct(private UpdateGroupLogo $updateGroupLogo) {}
 
