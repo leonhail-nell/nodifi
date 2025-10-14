@@ -203,7 +203,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
 
   const handleSubmitChatForm = useCallback(
     (e?: KeyboardEvent<HTMLDivElement> | FormEvent<HTMLFormElement>) => {
-      e?.stopPropagation();
+      e?.preventDefault();
 
       if (!hasSeenWelcome) {
         handleSetSeenWelcome();
