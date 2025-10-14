@@ -7,6 +7,7 @@ namespace App\Documents;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
+use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
@@ -73,7 +74,9 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'invoiceDate' => $this->invoiceDate->format('d/m/Y'),
             'referenceNumber' => $this->invoiceReference,
             'lineItemDescription' => $this->lineItemDescription,
-            'totalExGst' => $this->totalExGst(),
+            'totalExGst' => (filled($this->application->loan?->brokerage_ex_gst)) ?
+                LoanDetails::fromApplication($this->application)->brokerageExGst()->amount->toDollars()
+                : null,
             'totalGst' => $this->totalGst(),
             'total' => $this->priceIncGst->toDollars(),
             'accountName' => $this->application->group->account_name ?? $this->accountName,
@@ -157,16 +160,6 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         }
 
         return $this->primaryApplicant?->fullname() ?: '';
-    }
-
-    private function totalExGst(): string
-    {
-        return Money::make(
-            $this->priceIncGst
-                ->getAmount()
-                ->toBigDecimal()
-                ->dividedBy(11, 3, RoundingMode::HALF_UP)->multipliedBy(10)->toFloat()
-        )->toDollars();
     }
 
     private function totalGst(): string
