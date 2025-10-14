@@ -66,6 +66,7 @@
     "laravel/passport": "^12.4.1",
     "laravel/pennant": "^1.15.1",
     "laravel/sanctum": "^4.0.8",
+    "laravel/slack-notification-channel": "^3.6",
     "laravel/socialite": "^5.17.1",
     "laravel/tinker": "^2.10.1",
     "laravel/ui": "^4.6.1",

@@ -6,8 +6,11 @@ namespace App\Observers;
 
 use App\Jobs\RevokePassportTokens;
 use App\Nodifi\Enum\RoleName;
+use App\NodifiCRM\Jobs\DeactivateUser;
+use App\Notifications\UserDeactivated;
 use App\Role;
 use App\User;
+use Illuminate\Support\Facades\Notification;
 
 class UserObserver
 {
@@ -24,5 +27,18 @@ class UserObserver
             $user->isDirty('active') && $user->active === 0,
             $user
         );
+
+        if ($this->isNodifiCrmDeactivation($user)) {
+            Notification::route('slack', config('services.slack.notifications.deactivation_channel'))->notify(
+                new UserDeactivated($user)
+            );
+
+            DeactivateUser::dispatch($user);
+        }
+    }
+
+    private function isNodifiCrmDeactivation(User $user): bool
+    {
+        return $user->isDirty('active') && $user->active === 0 && $user->defaultGroup?->usesNodifiCrm();
     }
 }

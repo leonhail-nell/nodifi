@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Console\Commands\SyncApplicationsToNodifiCRM;
 use App\NodifiCRM\Data\TROGenerator;
+use App\NodifiCRM\Jobs\DeactivateUser;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
@@ -100,6 +101,7 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncPrivateIntroducer::class => 'forrest.nodificrm',
             SyncReferredByApplication::class => 'forrest.nodificrm',
             DispatchFinancialLogWebhook::class => 'forrest.nodificrm',
+            DeactivateUser::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)
