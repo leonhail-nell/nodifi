@@ -111,7 +111,7 @@ class CommitToTerm
         Person|Business|User $committed,
     ): bool {
         if ($committed instanceof User) {
-            return $application->users->contains($committed);
+            return $application->users->contains($committed) || $application->owner?->is($committed);
         }
 
         return $committed->application_id === $application->id;

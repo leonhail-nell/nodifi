@@ -290,3 +290,30 @@ it('fails when the term does not exist', function () {
             'slug' => TermSlug::Test1->value,
         ]);
 });
+
+it('can commit the application owner to a term', function () {
+    $action = app(CommitToTerm::class);
+
+    $application = Application::factory()
+        ->owned($user = User::factory()->create())
+        ->create();
+
+    $commitment = $action->__invoke(
+        application: $application,
+        committer: $user,
+        committed: $user,
+        termSlug: TermSlug::Test1,
+    );
+
+    expect($commitment->refresh())
+        ->id->not->toBeNull()
+        ->committer_user_id->toBe($user->id)
+        ->application_id->toBe($application->id)
+        ->committedPeople->toHaveCount(0)
+        ->committedPeople->toHaveCount(0)
+        ->committedBusinesses->toHaveCount(0)
+        ->committedUsers->toHaveCount(1)
+        ->committedUsers->get(0)->id->toBe($user->id)
+        ->terms->toHaveCount(1)
+        ->terms->get(0)->slug->toBe(TermSlug::Test1->value);
+});
