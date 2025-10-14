@@ -5,6 +5,7 @@ import { InsightsEnumsInsightType, NodifiEnumValuesIncomeSituation } from '@nodi
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useFeatureAccess, useIncomes } from '../../../hooks';
+import { InsightsThemeProvider } from '../../../themes';
 import { IncomeSummary } from '../../Blocks/Income/IncomeSummary.component';
 import { IncomeTable } from '../../Blocks/Income/IncomeTable.component';
 import { PageLoader } from '../../common/Page/PageLoader';
@@ -58,38 +59,41 @@ export const IncomeContent = () => {
       />
 
       {isAccessible('applicationInsights') && (
-        <NodifiInsights
-          tooltip="Income insights from Equifax Data"
-          application={application}
-          config={[
-            {
-              type: InsightsEnumsInsightType.Employment,
-              onAccept: handleAcceptInsight,
-              items: [
-                {
-                  fieldId: 'name',
-                  label: 'Name',
-                },
-                {
-                  fieldId: 'occupation',
-                  label: 'Occupation',
-                },
-                {
-                  fieldId: 'status',
-                  label: 'Status',
-                },
-                {
-                  fieldId: 'firstReportedAt',
-                  label: 'First Reported',
-                },
-                {
-                  fieldId: 'lastReportedAt',
-                  label: 'Last Reported',
-                },
-              ],
-            },
-          ]}
-        />
+        <InsightsThemeProvider>
+          <NodifiInsights
+            tooltip="Income insights from Equifax Data"
+            application={application}
+            filter={(insight) => insight?.forId === person}
+            config={[
+              {
+                type: InsightsEnumsInsightType.Employment,
+                onAccept: handleAcceptInsight,
+                items: [
+                  {
+                    fieldId: 'name',
+                    label: 'Name',
+                  },
+                  {
+                    fieldId: 'occupation',
+                    label: 'Occupation',
+                  },
+                  {
+                    fieldId: 'status',
+                    label: 'Status',
+                  },
+                  {
+                    fieldId: 'firstReportedAt',
+                    label: 'First Reported',
+                  },
+                  {
+                    fieldId: 'lastReportedAt',
+                    label: 'Last Reported',
+                  },
+                ],
+              },
+            ]}
+          />
+        </InsightsThemeProvider>
       )}
 
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>

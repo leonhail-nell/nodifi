@@ -10,6 +10,7 @@ import { useHideApplicationInsights } from './useHideApplicationInsights.hook';
 
 export const useNodifiInsightsReportData = ({
   application,
+  filter,
   config,
 }: UseReportDataIntegrationProps): UseReportDataIntegrationReturn => {
   const { data: insightsData } = useApplicationInsights(application);
@@ -22,6 +23,7 @@ export const useNodifiInsightsReportData = ({
 
     return insightsData
       .filter((insight) => configTypes.includes(insight.type))
+      .filter(filter ?? (() => true))
       .flatMap((insight) => {
         const configItem = config.find((c) => c.type === insight.type);
 
@@ -52,7 +54,7 @@ export const useNodifiInsightsReportData = ({
           onAccept: configItem.onAccept,
         };
       });
-  }, [insightsData, config]);
+  }, [insightsData, filter, config]);
 
   const flatInsightsItems = useMemo(() => insightsItems.flatMap((insight) => insight.items), [insightsItems]);
 

@@ -7,6 +7,7 @@ import { NodifiInsights, NodifiInsightsItem } from '@nodifi/insights';
 import { InsightsEnumsInsightType } from '@nodifi/types';
 import {
   AssetsAndLiabilitiesTable,
+  InsightsThemeProvider,
   PageActions,
   PageContainer,
   PageContent,
@@ -214,27 +215,30 @@ const AssetsAndLiabilitiesIndex = () => {
         </Stack>
 
         {isAccessible('applicationInsights') && (
-          <NodifiInsights
-            tooltip="Credit account insights from Equifax Data and bank statement data from Illion"
-            application={application}
-            config={[
-              {
-                type: InsightsEnumsInsightType.Account,
-                onAccept: handleAcceptInsight,
-                items: [
-                  {
-                    fieldId: 'liability',
-                  },
-                  {
-                    fieldId: 'financialInstitution',
-                  },
-                  {
-                    fieldId: 'amount',
-                  },
-                ],
-              },
-            ]}
-          />
+          <InsightsThemeProvider>
+            <NodifiInsights
+              tooltip="Credit account insights from Equifax Data and bank statement data from Illion"
+              application={application}
+              filter={(insight) => (!isHouseholdRoutes ? insight?.forId === person : true)}
+              config={[
+                {
+                  type: InsightsEnumsInsightType.Account,
+                  onAccept: handleAcceptInsight,
+                  items: [
+                    {
+                      fieldId: 'liability',
+                    },
+                    {
+                      fieldId: 'financialInstitution',
+                    },
+                    {
+                      fieldId: 'amount',
+                    },
+                  ],
+                },
+              ]}
+            />
+          </InsightsThemeProvider>
         )}
 
         <AssetsAndLiabilitiesTable

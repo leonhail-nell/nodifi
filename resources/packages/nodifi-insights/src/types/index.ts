@@ -34,6 +34,7 @@ export interface NodifiInsightsFieldMapping {
 
 export interface UseReportDataIntegrationProps {
   application?: string;
+  filter?: (insight?: App.Insights.Data.Responses.InsightData) => boolean;
   config: NodifiInsightsFieldMapping[];
 }
 
@@ -48,6 +49,7 @@ export interface UseReportDataIntegrationReturn {
 export interface NodifiInsightsProps {
   tooltip?: string;
   application?: string;
+  filter?: (insight?: App.Insights.Data.Responses.InsightData) => boolean;
   config: NodifiInsightsFieldMapping[];
 }
 

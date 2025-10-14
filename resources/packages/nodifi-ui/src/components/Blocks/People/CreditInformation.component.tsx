@@ -14,6 +14,7 @@ import {
 } from '../../../constants';
 import { useFeatureAccess } from '../../../hooks';
 import { CreditInformationSchemaType } from '../../../schemas';
+import { InsightsThemeProvider } from '../../../themes';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../../Forms/DatePickerField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -25,7 +26,7 @@ export type CreditInformation = {
 };
 
 export const CreditInformation = () => {
-  const { application } = useParams();
+  const { application, person } = useParams();
   const { isAccessible } = useFeatureAccess();
   const {
     formState: { errors },
@@ -59,23 +60,26 @@ export const CreditInformation = () => {
       <Typography variant="h3">Credit Information</Typography>
 
       {isAccessible('applicationInsights') && (
-        <NodifiInsights
-          application={application}
-          config={[
-            {
-              type: InsightsEnumsInsightType.CreditScore,
-              label: 'Credit score data has automatically been applied from the latest Equifax Apply Report',
-              items: [
-                {
-                  fieldId: 'type',
-                },
-                {
-                  fieldId: 'score',
-                },
-              ],
-            },
-          ]}
-        />
+        <InsightsThemeProvider>
+          <NodifiInsights
+            application={application}
+            filter={(insight) => insight?.forId === person}
+            config={[
+              {
+                type: InsightsEnumsInsightType.CreditScore,
+                label: 'Credit score data has automatically been applied from the latest Equifax Apply Report',
+                items: [
+                  {
+                    fieldId: 'type',
+                  },
+                  {
+                    fieldId: 'score',
+                  },
+                ],
+              },
+            ]}
+          />
+        </InsightsThemeProvider>
       )}
 
       <Box>

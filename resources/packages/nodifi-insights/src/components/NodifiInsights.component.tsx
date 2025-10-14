@@ -1,14 +1,23 @@
-import { Box, Checkbox, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Checkbox, Stack, styled, Tooltip, tooltipClasses, TooltipProps, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useNodifiInsightsReportData } from '../hooks/useNodifiInsightsReportData.hook';
 import { NodifiInsightsItem, NodifiInsightsProps } from '../types';
 import { NodifiInsightsCard } from './NodifiInsightsCard.component';
 import { NodifiInsightsNotification } from './NodifiInsightsNotification.component';
 
-export const NodifiInsights = ({ tooltip, application, config }: NodifiInsightsProps) => {
+const NodifiInsightsTooltip = styled(({ className, ...props }: TooltipProps) => (
+  <Tooltip {...props} classes={{ popper: className }} />
+))(({ theme }) => ({
+  [`& .${tooltipClasses.tooltip}`]: {
+    backgroundColor: theme.palette.primary.main,
+  },
+}));
+
+export const NodifiInsights = ({ tooltip, application, filter, config }: NodifiInsightsProps) => {
   const { insightsItems, hasInsightsItems, handleAcceptData, handleRejectData, showNotification } =
     useNodifiInsightsReportData({
       application,
+      filter,
       config,
     });
 
@@ -20,7 +29,7 @@ export const NodifiInsights = ({ tooltip, application, config }: NodifiInsightsP
     <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
       {!showNotification && (
         <Stack>
-          <Tooltip title={tooltip} placement="top">
+          <NodifiInsightsTooltip title={tooltip} placement="top">
             <Box
               component={'img'}
               sx={{
@@ -31,7 +40,7 @@ export const NodifiInsights = ({ tooltip, application, config }: NodifiInsightsP
               src={`${import.meta.env.VITE_S3_URL}/img/nodifi-insights.svg`}
               alt="Nodifi Insights"
             />
-          </Tooltip>
+          </NodifiInsightsTooltip>
         </Stack>
       )}
 
@@ -56,8 +65,14 @@ export const NodifiInsights = ({ tooltip, application, config }: NodifiInsightsP
 
       {!showNotification && (
         <Stack direction="row" alignItems="center">
-          <Checkbox checked={showHidden} onClick={() => setShowHidden(!showHidden)} />
-          <Typography variant="caption">Show Hidden</Typography>
+          <Checkbox
+            checked={showHidden}
+            sx={{ '& svg': { color: 'lightgray' } }}
+            onClick={() => setShowHidden(!showHidden)}
+          />
+          <Typography variant="caption" color={'textDisabled'}>
+            Show Hidden
+          </Typography>
         </Stack>
       )}
     </Stack>
