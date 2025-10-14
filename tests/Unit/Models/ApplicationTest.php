@@ -940,7 +940,7 @@ it('will reset the flow status regardless of target value', function (
 ]);
 
 it('resolves the correct sms sender name', function () {
-    expect(Application::factory()->create()->sms_sender)->toBe('Nodifi');
+    expect(Application::factory()->create()->sms_sender)->toBe('Broker');
     expect(Application::factory()->create(['credit_officer_user_id' => User::factory()->create()->id])->sms_sender)->toBe('LMG AF');
     expect(Application::factory()->grouped(['sms_from_name' => 'ULTIMO'])->create()->sms_sender)->toBe('ULTIMO');
 });
