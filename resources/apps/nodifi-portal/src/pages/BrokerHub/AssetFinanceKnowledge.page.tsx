@@ -29,10 +29,10 @@ const AssetFinanceKnowledgeContent = () => {
     <PageContainer size={false} disableGutters sx={{ paddingX: 3, paddingY: 2 }}>
       <Stack direction={'row'} sx={{ height: '100%' }}>
         <Stack
-          visibility={isFullscreen ? 'hidden' : 'visible'}
+          visibility={isFullscreen && isAccessible('nodifiInsights') ? 'hidden' : 'visible'}
           sx={{
             height: '100%',
-            width: isFullscreen ? '0%' : '100%',
+            width: isFullscreen && isAccessible('nodifiInsights') ? '0%' : '100%',
           }}
         >
           <PageHeader mt={2}>
