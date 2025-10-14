@@ -29,6 +29,10 @@ it('returns the current direct integration data for a lender with lender-specifi
         ])
         ->create();
 
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysFail();
+
     actingAs($application->owner);
 
     getJson(route('api.v2.applications.enablement.direct-integrations.current', [
@@ -53,6 +57,10 @@ it('returns the current direct integration data for a lender with no lender-spec
         ],
     ]]);
 
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysFail();
+
     $application = Application::factory()
         ->owned()
         ->withLoan([
@@ -71,7 +79,7 @@ it('returns the current direct integration data for a lender with no lender-spec
         ->assertJson([
             'lenderSpecificForm' => null,
             'validationStatus' => DirectIntegrationStepStatus::Valid->value,
-            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
             'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
         ]);
 });
@@ -84,6 +92,8 @@ it('returns valid step status for validation for a lender with lender-specific d
 
     $application->loan->update([
         'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
     ]);
 
     app(Services\Specification::class)
@@ -105,6 +115,36 @@ it('returns valid step status for validation for a lender with lender-specific d
         ->assertJson([
             'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
             'validationStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+        ]);
+});
+
+it('returns invalid step status for validation for a lender with lender-specific data and privacy is signed', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned()
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysFail();
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
+            'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
         ]);

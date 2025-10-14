@@ -15,4 +15,9 @@ enum DirectIntegrationStepStatus: string
     case Valid = 'Valid';
 
     case Invalid = 'Invalid';
+
+    public static function fromBoolean(bool $value): self
+    {
+        return $value ? self::Valid : self::Invalid;
+    }
 }

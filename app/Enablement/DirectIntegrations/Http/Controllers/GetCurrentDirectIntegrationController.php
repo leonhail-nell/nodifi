@@ -9,19 +9,25 @@ use App\Enablement\DirectIntegrations\Contracts\LenderSpecifics;
 use App\Enablement\DirectIntegrations\Data\Responses\DirectIntegrationData;
 use App\Enablement\DirectIntegrations\Enums\DirectIntegrationStepStatus;
 use App\Models\Application\Application;
+use App\Nodifi\Support\Specifications\Services\Specification;
 
 class GetCurrentDirectIntegrationController
 {
     public function __invoke(
         Application $application,
         ?LenderSpecifics $lenderSpecifics,
-        ResolveValidationStepStatus $ResolveValidationStepStatus,
+        ResolveValidationStepStatus $resolveValidationStepStatus,
+        Specification $specification,
     ) {
+        $spec = $lenderSpecifics?->specification($application);
+
         return new DirectIntegrationData(
             lenderSpecificForm: $lenderSpecifics?->form(),
-            validationStatus : $ResolveValidationStepStatus($application),
-            lenderSpecificDataStatus : DirectIntegrationStepStatus::Invalid,
-            lenderSubmissionStatus : DirectIntegrationStepStatus::Invalid,
+            validationStatus: $resolveValidationStepStatus($application),
+            lenderSpecificDataStatus: filled($spec)
+                ? DirectIntegrationStepStatus::fromBoolean($specification->run($spec)->passes())
+                : DirectIntegrationStepStatus::Valid,
+            lenderSubmissionStatus: DirectIntegrationStepStatus::Invalid,
         );
     }
 }

@@ -1,8 +1,27 @@
 import { Stack } from '@mui/material';
-import { DirectIntegrationsSideNavigation, NavigationBack } from '@nodifi/ui';
+import {
+  DirectIntegrationsSideNavigation,
+  NavigationBack,
+  PageLoader,
+  useApplication,
+  useGetCurrentDirectIntegration,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { Outlet } from 'react-router-dom';
 
 export const DirectIntegrationsLayout = () => {
+  const { application } = useValidatedParams('application');
+
+  const { isSuccess: isApplicationSuccess } = useApplication(application, { useErrorBoundary: true });
+
+  const { isSuccess: isCurrentIntegrationSuccess } = useGetCurrentDirectIntegration(application, {
+    useErrorBoundary: true,
+  });
+
+  if (!isApplicationSuccess || !isCurrentIntegrationSuccess) {
+    return <PageLoader isLoading />;
+  }
+
   return (
     <Stack width="100%" maxWidth={'xl'} alignSelf={'center'} px={3}>
       <Stack mt={4} mb={2} spacing={2}>

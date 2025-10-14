@@ -30,9 +30,9 @@ class ResolveValidationStepStatus
             ->peopleOnPartTree()
             ->filter(fn ($person) => $this->isNonCompliant($person));
 
-        return count($this->specification->run($spec)->failures()) === 0 && $nonCompliantIndividuals->isEmpty()
-        ? DirectIntegrationStepStatus::Valid
-        : DirectIntegrationStepStatus::Invalid;
+        return $this->specification->run($spec)->passes() && $nonCompliantIndividuals->isEmpty()
+            ? DirectIntegrationStepStatus::Valid
+            : DirectIntegrationStepStatus::Invalid;
     }
 
     private function isNonCompliant(Person $person): bool
