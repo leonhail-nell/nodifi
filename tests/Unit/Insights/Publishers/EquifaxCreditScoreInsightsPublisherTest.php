@@ -34,8 +34,14 @@ it('can create credit score insights from an equifax response', function () {
 
     expect($result)
         ->toBeCollection()
-        ->toBeEmpty();
-})->note('The fixture does not contain a valid score card id but this test is included for completeness.');
+        ->toHaveCount(1)
+        ->sequence(
+            $this->assertCreditScoreInsight(new CreditScoreInsight(
+                type: CreditScoreType::Comprehensive,
+                score: 480,
+            )),
+        );
+});
 
 it('can create credit score insights from an equifax response with scorecard mapping', function () {
     $equifaxReport = EquifaxReport::factory()
@@ -45,11 +51,11 @@ it('can create credit score insights from an equifax response with scorecard map
 
     expect(new EquifaxCreditScoreInsightsPublisher()->extract($equifaxReport))
         ->toBeCollection()
-        ->toHaveCount(8)
+        ->toHaveCount(6)
         ->sequence(
             $this->assertCreditScoreInsight(new CreditScoreInsight(
                 type: CreditScoreType::Comprehensive,
-                score: 600,
+                score: 500,
             )),
             $this->assertCreditScoreInsight(new CreditScoreInsight(
                 type: CreditScoreType::Comprehensive,
@@ -57,15 +63,7 @@ it('can create credit score insights from an equifax response with scorecard map
             )),
             $this->assertCreditScoreInsight(new CreditScoreInsight(
                 type: CreditScoreType::One,
-                score: 700,
-            )),
-            $this->assertCreditScoreInsight(new CreditScoreInsight(
-                type: CreditScoreType::One,
                 score: 710,
-            )),
-            $this->assertCreditScoreInsight(new CreditScoreInsight(
-                type: CreditScoreType::NegativeData,
-                score: 800,
             )),
             $this->assertCreditScoreInsight(new CreditScoreInsight(
                 type: CreditScoreType::NegativeData,

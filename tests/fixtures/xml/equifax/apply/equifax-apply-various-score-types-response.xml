@@ -28,13 +28,6 @@ NB: all codes and messages provided in these XML samples are for indicative purp
 				<vs:score-masterscale>500</vs:score-masterscale>
 			</vs:score>
 			<vs:score>
-				<vs:scorecard id="EA_2.0_XY_CR_SCSK">
-					<vs:name>Comprehensive</vs:name>
-					<vs:version>2.0</vs:version>
-				</vs:scorecard>
-				<vs:score-masterscale>600</vs:score-masterscale>
-			</vs:score>
-			<vs:score>
 				<vs:scorecard id="CCAI_2.0_YX_CR">
 					<vs:name>Comprehensive</vs:name>
 					<vs:version>2.0</vs:version>
@@ -46,21 +39,7 @@ NB: all codes and messages provided in these XML samples are for indicative purp
 					<vs:name>One</vs:name>
 					<vs:version>2.0</vs:version>
 				</vs:scorecard>
-				<vs:score-masterscale>700</vs:score-masterscale>
-			</vs:score>
-			<vs:score>
-				<vs:scorecard id="ONE_1.0_XY_CR_B2C">
-					<vs:name>One</vs:name>
-					<vs:version>2.0</vs:version>
-				</vs:scorecard>
 				<vs:score-masterscale>710</vs:score-masterscale>
-			</vs:score>
-			<vs:score>
-				<vs:scorecard id="EA_2.0_XY_NR_SCSK">
-					<vs:name>Negative</vs:name>
-					<vs:version>2.0</vs:version>
-				</vs:scorecard>
-				<vs:score-masterscale>800</vs:score-masterscale>
 			</vs:score>
 			<vs:score>
 				<vs:scorecard id="CCAI_2.0_YX_NR">

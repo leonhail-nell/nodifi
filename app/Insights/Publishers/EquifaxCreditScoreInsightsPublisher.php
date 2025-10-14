@@ -6,7 +6,7 @@ namespace App\Insights\Publishers;
 
 use App\Concerns\Xml\TriesFromXmlElement;
 use App\Enums\CreditScoreType;
-use App\Equifax\Enums\ScoreCardId;
+use App\Equifax\Enums\EquifaxApplyScorecardId;
 use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Enums\DataSource;
@@ -78,7 +78,7 @@ final class EquifaxCreditScoreInsightsPublisher implements InsightPublisher
             return null;
         }
 
-        $type = CreditScoreType::tryFromScoreCardId(ScoreCardId::tryFrom($scorecardId));
+        $type = CreditScoreType::tryFromEquifaxApplyScoreCardId(EquifaxApplyScorecardId::tryFrom($scorecardId));
 
         return filled($type)
             ? new CreditScoreInsight(type: $type, score: (int) $scoreMasterscale)

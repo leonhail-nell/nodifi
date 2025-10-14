@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
-use App\Equifax\Enums\ScoreCardId;
+use App\Equifax\Enums\EquifaxApplyScorecardId;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -21,14 +21,23 @@ enum CreditScoreType: string
 
     case OnePointOne = '1.1';
 
-    public static function tryFromScoreCardId(?ScoreCardId $scoreCardId): ?self
+    public static function tryFromEquifaxApplyScoreCardId(?EquifaxApplyScorecardId $scoreCardId): ?self
     {
         return match ($scoreCardId) {
-            ScoreCardId::ConsumerCommercialOneScore, ScoreCardId::ConsumerCommercialBehaviouralOneScore => self::One,
-            ScoreCardId::ConsumerCommercialComprehensive, ScoreCardId::CommercialConsumerComprehensive => self::Comprehensive,
-            ScoreCardId::ConsumerCommercialNegative, ScoreCardId::CommercialConsumerNegative => self::NegativeData,
-            ScoreCardId::ConsumerCommercialVeda, ScoreCardId::CommercialConsumerVeda => self::OnePointOne,
-            default => null,
+            EquifaxApplyScorecardId::ConsumerOneScore,
+            EquifaxApplyScorecardId::ConsumerCommercialOneScore => self::One,
+            EquifaxApplyScorecardId::ConsumerComprehensive,
+            EquifaxApplyScorecardId::CommercialConsumerComprehensive,
+            EquifaxApplyScorecardId::ConsumerCommercialComprehensive => self::Comprehensive,
+            EquifaxApplyScorecardId::ConsumerNegative,
+            EquifaxApplyScorecardId::CommercialConsumerNegative,
+            EquifaxApplyScorecardId::CommercialNegative,
+            EquifaxApplyScorecardId::ConsumerCommercialNegative => self::NegativeData,
+            EquifaxApplyScorecardId::ConsumerVeda,
+            EquifaxApplyScorecardId::CommercialConsumerVeda,
+            EquifaxApplyScorecardId::CommercialVeda,
+            EquifaxApplyScorecardId::ConsumerCommercialVeda => self::OnePointOne,
+            null => null,
         };
     }
 }

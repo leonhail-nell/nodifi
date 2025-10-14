@@ -690,16 +690,26 @@ describe('insights', function () {
             ->get();
 
         expect($creditScoreInsights)
-            ->toHaveCount(1)
-            ->and($creditScoreInsights->first())
+            ->toHaveCount(2)
+            ->and($creditScoreInsights->get(0))
+            ->is_applied->toBeTrue()
+            ->expect($this->assertCreditScoreInsight(new CreditScoreInsight(
+                type: CreditScoreType::Comprehensive,
+                score: 657,
+            )))
+            ->and($creditScoreInsights->get(1))
             ->is_applied->toBeTrue()
             ->expect($this->assertCreditScoreInsight(new CreditScoreInsight(
                 type: CreditScoreType::One,
                 score: 720,
             )))
             ->and($this->primaryApplicant->insights()->type(InsightType::CreditScore)->get())
-            ->toHaveCount(1)
+            ->toHaveCount(2)
             ->sequence(
+                $this->assertCreditScoreInsight(new CreditScoreInsight(
+                    type: CreditScoreType::Comprehensive,
+                    score: 657,
+                )),
                 $this->assertCreditScoreInsight(new CreditScoreInsight(
                     type: CreditScoreType::One,
                     score: 720,
