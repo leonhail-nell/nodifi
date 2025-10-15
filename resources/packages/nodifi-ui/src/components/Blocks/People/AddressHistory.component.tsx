@@ -146,10 +146,13 @@ export const AddressHistory = forwardRef<AddressFormMethods, AddressHistoryProps
                     {
                       label: 'First Reported',
                       fieldId: 'firstReportedAt',
+                      onAccept: (value) =>
+                        formRef.current?.setValue('startDate', new Date(value), { shouldDirty: true }),
                     },
                     {
                       label: 'Last Reported',
                       fieldId: 'lastReportedAt',
+                      onAccept: (value) => formRef.current?.setValue('endDate', new Date(value), { shouldDirty: true }),
                     },
                   ],
                 },
