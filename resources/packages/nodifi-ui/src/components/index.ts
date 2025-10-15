@@ -798,6 +798,7 @@ export { ErrorBoundary } from './common/ErrorBoundary.component';
 export { ErrorDialog } from './common/ErrorDialog.component';
 export { FileNotAvailable } from './common/FileNotAvailable.component';
 export { FormulaDrawer } from './common/FormulaDrawer.component';
+export { HandleViteModuleError } from './common/HandleViteModuleError.component';
 export { IconTile } from './common/IconTile.component';
 export { ItemSelector } from './common/ItemSelector.component';
 export { KeyValue } from './common/KeyValue.component';

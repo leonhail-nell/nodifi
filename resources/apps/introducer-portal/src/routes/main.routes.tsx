@@ -2,7 +2,7 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
-import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
+import { ApplicationErrorBoundary, AuthLayout, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { authenticationRoutes } from './authenticationRoutes.routes';
@@ -11,6 +11,7 @@ import { paths } from './paths';
 export const mainRoutes = (): RouteObject[] => [
   {
     errorElement: <ErrorLayout />,
+    element: <HandleViteModuleError />,
     children: [
       {
         path: paths.home.path,

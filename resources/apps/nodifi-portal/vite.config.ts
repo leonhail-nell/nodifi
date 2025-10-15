@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
     ],
     build: {
       target: 'esnext',
-      sourcemap: env.NODE_ENV === 'developement' ? true : 'hidden',
+      sourcemap: env.NODE_ENV === 'development' ? true : 'hidden',
       outDir: '../../../public/nodifi-portal',
       rollupOptions: {
         input: resolve(__dirname, 'src/main.tsx'),
@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
           entryFileNames: `[name].[hash].js`,
           chunkFileNames: `[name].[hash].js`,
           assetFileNames: `[name].[hash].[ext]`,
-        }
+        },
       },
     },
     resolve: {

@@ -4,7 +4,13 @@ import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
-import { ApplicationErrorBoundary, AuthLayout, PageLoader, RoleTreeViewModeProvider } from '@nodifi/ui';
+import {
+  ApplicationErrorBoundary,
+  AuthLayout,
+  HandleViteModuleError,
+  PageLoader,
+  RoleTreeViewModeProvider,
+} from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { applicationLoader } from './loaders/applicationLoader';
@@ -15,6 +21,7 @@ import { paths } from './paths';
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     errorElement: <ErrorLayout />,
+    element: <HandleViteModuleError />,
     children: [
       {
         path: paths.home.path,
