@@ -40,7 +40,7 @@ beforeEach(function () {
 
     config([
         'bits.epoch' => test()->now(),
-        'services.salesforce.nodificrm.record_types.finance_opportunity' => 'finance-opportunity-id',
+        'services.salesforce.instances.nodificrm.record_types.finance_opportunity' => 'finance-opportunity-id',
     ]);
 
     $this->withWorker(1)->withSequence(1)->mockSnowflakes();

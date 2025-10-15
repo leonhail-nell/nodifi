@@ -26,7 +26,7 @@ uses(TenantedTestCase::class)
 describe(SyncApplicationEntities::class, function () {
     beforeEach(function () {
         config([
-            'services.salesforce.nodificrm.record_types' => [
+            'services.salesforce.instances.nodificrm.record_types' => [
                 'account' => [
                     'individual' => 'individual-account-id',
                     'organisation' => 'organisation-account-id',

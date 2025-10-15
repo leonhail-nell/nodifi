@@ -57,7 +57,7 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 'TRO_Nodifi_Loan_and_Application__c',
                 ['Source_Application_ID__c' => $this->application->id],
                 ['Id']
-            );
+            )['records'] ?? [];
 
             if (! empty($existingRecords)) {
                 // Update existing record

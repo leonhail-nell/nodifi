@@ -21,7 +21,7 @@ final readonly class Organisation implements Arrayable
     public static function fromBusiness(Business $business): self
     {
         return new self(
-            recordTypeId: config('services.salesforce.nodificrm.record_types.account.organisation'),
+            recordTypeId: config('services.salesforce.instances.nodificrm.record_types.account.organisation'),
             entityType: $business->kind_type->label ?? BusinessKind::company()->label,
             abn: $business->abn_number,
             acn: $business->acn_number,

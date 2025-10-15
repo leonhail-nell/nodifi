@@ -98,7 +98,7 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
 
         Log::info('Syncing Individual Account from Application', [
             'data' => $accountData = [
-                'RecordTypeId' => config('services.salesforce.nodificrm.record_types.account.individual'),
+                'RecordTypeId' => config('services.salesforce.instances.nodificrm.record_types.account.individual'),
                 'Name' => $part->child->name,
             ],
         ]);

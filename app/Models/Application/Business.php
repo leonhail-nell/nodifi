@@ -527,8 +527,8 @@ class Business extends Model implements CanHaveInsights, FamResource
                 str_replace('{entityId}', $this->external_reference, ltrim(config('services.mycrm.links.contact_entity'), '/')),
             ]),
             $this->application?->group?->usesNodifiCrm() => vsprintf('%s/%s', [
-                rtrim(config('services.salesforce.nodificrm.base_url'), '/'),
-                str_replace('{accountId}', $this->external_reference, ltrim(config('services.salesforce.nodificrm.links.contact_account'), '/')),
+                rtrim(config('services.salesforce.instances.nodificrm.base_url'), '/'),
+                str_replace('{accountId}', $this->external_reference, ltrim(config('services.salesforce.instances.nodificrm.links.contact_account'), '/')),
             ]),
             default => null,
         });

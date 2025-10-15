@@ -122,8 +122,8 @@ return [
                 'url' => env('SALESFORCE_PSP_URL', 'https://test.salesforce.com'),
                 'username' => env('SALESFORCE_PSP_USERNAME') ?: 'sf_psp_user',
                 'password' => env('SALESFORCE_PSP_PASSWORD') ?: 'sf_psp_pass',
-                'client_id' => env('SALESFORCE_PSP_CLIENT_ID') ?: 'sf_psp_client_id',
-                'client_secret' => env('SALESFORCE_PSP_CLIENT_SECRET') ?: 'sf_psp_client_secret',
+                'client_id' => env('SALESFORCE_PSP_API_CLIENT_ID') ?: 'sf_psp_client_id',
+                'client_secret' => env('SALESFORCE_PSP_API_CLIENT_SECRET') ?: 'sf_psp_client_secret',
 
                 'redirect' => env('SALESFORCE_PSP_CALLBACK_URL'),
                 'instance_url' => env('SALESFORCE_PSP_INSTANCE_URL', ''),

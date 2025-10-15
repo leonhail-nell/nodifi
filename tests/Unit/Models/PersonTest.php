@@ -963,8 +963,8 @@ it('identifies correct external link for a person', function (?Crm $crm, array $
     'Nodifi CRM' => [
         'crm' => Crm::NodifiCRM,
         'config' => [
-            'services.salesforce.nodificrm.base_url' => 'https://nodificrm.test',
-            'services.salesforce.nodificrm.links.contact_person' => '/r/Person/{personId}',
+            'services.salesforce.instances.nodificrm.base_url' => 'https://nodificrm.test',
+            'services.salesforce.instances.nodificrm.links.contact_person' => '/r/Person/{personId}',
         ],
         'expected' => 'https://nodificrm.test/r/Person/1234567',
     ],

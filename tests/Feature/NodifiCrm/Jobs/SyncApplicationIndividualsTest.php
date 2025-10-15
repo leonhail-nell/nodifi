@@ -23,7 +23,7 @@ uses(TenantedTestCase::class)
 describe(SyncApplicationIndividuals::class, function () {
     beforeEach(function () {
         config([
-            'services.salesforce.nodificrm.record_types' => [
+            'services.salesforce.instances.nodificrm.record_types' => [
                 'account' => [
                     'individual' => 'individual-account-id',
                 ],
