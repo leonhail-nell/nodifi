@@ -1,16 +1,29 @@
-import { formatAbnAcn } from '@nodifi/utils';
+import { AbnBusinessDetails, BusinessEntityData } from '@nodifi/types';
 import { format } from 'date-fns';
 import { isEmpty } from 'lodash';
-import {
-  AbnBusinessDetailsCurrent,
-  AbnBusinessDetailsHistorical,
-  AbnBusinessDetailsKeyName,
-  AbnTabItem,
-} from '../constants';
-import { BusinessEntityData, TypeOfAbnBusinessDetailsKeyName, TypeofAbnTabItem } from '../types';
+import { formatAbnAcn } from './formatAbnAcn';
 
-export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
-  return AbnBusinessDetailsCurrent.map((detail) => {
+const AbnTabItem = {
+  current: 'Current',
+  historical: 'Historical',
+} as const;
+
+const AbnBusinessDetailsKeyName = {
+  abn: 'abn',
+  acn: 'acn',
+  entityName: 'entity-name',
+  entityType: 'entity-type',
+  abnStatus: 'abn-status',
+  gstStatus: 'gst-status',
+  address: 'address',
+  businessName: 'business-name',
+} as const;
+
+export const getAbnCurrentEntityTable = (
+  businessEntity: App.Nodifi.Abr.Data.BusinessEntity,
+  abnBusinessDetailsCurrent: AbnBusinessDetails[]
+) => {
+  return abnBusinessDetailsCurrent.map((detail) => {
     const entityData = businessEntity[detail.key];
     const getCurrentObject = Array.isArray(entityData) && entityData.length > 0 ? entityData.find(Boolean) : undefined;
     const filteredData = getCurrentObject
@@ -25,8 +38,11 @@ export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.Bus
   });
 };
 
-export const getAbnHistoricalEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
-  return AbnBusinessDetailsHistorical.map((detail) => {
+export const getAbnHistoricalEntityTable = (
+  businessEntity: App.Nodifi.Abr.Data.BusinessEntity,
+  abnBusinessDetailsHistorical: AbnBusinessDetails[]
+) => {
+  return abnBusinessDetailsHistorical.map((detail) => {
     const entityData = businessEntity[detail.key] as BusinessEntityData[];
     const filteredData =
       Array.isArray(entityData) && entityData.length > 0
@@ -43,7 +59,7 @@ export const getAbnHistoricalEntityTable = (businessEntity: App.Nodifi.Abr.Data.
 
 const getAbnDetailsCurrentValue = (
   data: BusinessEntityData,
-  type: TypeOfAbnBusinessDetailsKeyName
+  type: string
 ): { value: string | null; startDate?: string; endDate?: string } | undefined => {
   switch (type) {
     case AbnBusinessDetailsKeyName.abn:
@@ -73,7 +89,7 @@ const getAbnDetailsCurrentValue = (
 
 const getAbnDetailsHistoricalValue = (
   data: BusinessEntityData,
-  type: TypeOfAbnBusinessDetailsKeyName
+  type: string
 ): { value: string | null; startDate?: string; endDate?: string } | undefined => {
   switch (type) {
     case AbnBusinessDetailsKeyName.entityName:
@@ -95,7 +111,7 @@ const getAbnDetailsHistoricalValue = (
   }
 };
 
-const getEntityData = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+const getEntityData = (data: BusinessEntityData, type: string) => {
   return {
     value: data.organisationName,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
@@ -103,7 +119,7 @@ const getEntityData = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   };
 };
 
-const getAbnStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+const getAbnStatus = (data: BusinessEntityData, type: string) => {
   return {
     value: isHistorical(type) ? data.entityStatusCode : `Active From ${format(data.effectiveFrom, 'dd MMM yyyy')}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
@@ -111,7 +127,7 @@ const getAbnStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   };
 };
 
-const getGstStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+const getGstStatus = (data: BusinessEntityData, type: string) => {
   return {
     value: isHistorical(type) ? 'Registered' : `Active From ${format(data.effectiveFrom, 'dd MMM yyyy')}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
@@ -119,7 +135,7 @@ const getGstStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   };
 };
 
-const getAddress = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+const getAddress = (data: BusinessEntityData, type: string) => {
   return {
     value: `${data.stateCode ? data.stateCode : ''} ${data.postcode ? data.postcode : ''}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
@@ -127,7 +143,7 @@ const getAddress = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   };
 };
 
-const isHistorical = (type: TypeofAbnTabItem) => {
+const isHistorical = (type: string) => {
   return type === AbnTabItem.historical;
 };
 

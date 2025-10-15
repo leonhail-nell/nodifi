@@ -1,12 +1,13 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
-import { getAbnHistoricalEntityTable } from '../../utils';
+import { getAbnHistoricalEntityTable } from '@nodifi/utils';
+import { AbnBusinessDetailsHistorical } from '../../constants';
 
 export const AbnHistoricalEntityTable = ({
   businessEntityDetails,
 }: {
   businessEntityDetails: App.Nodifi.Abr.Data.BusinessEntity;
 }) => {
-  return getAbnHistoricalEntityTable(businessEntityDetails).map(
+  return getAbnHistoricalEntityTable(businessEntityDetails, AbnBusinessDetailsHistorical).map(
     (entity, index) =>
       entity.data && (
         <TableContainer sx={{ marginBottom: 2 }} key={`historical-${index}`}>

@@ -1,5 +1,6 @@
+import { getAbnCurrentEntityTable } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getAbnCurrentEntityTable } from '../../utils';
+import { AbnBusinessDetailsCurrent } from '../../constants';
 
 describe('getAbnCurrentEntityTable function', () => {
   it('should return current entity data', () => {
@@ -224,7 +225,7 @@ describe('getAbnCurrentEntityTable function', () => {
         },
       ],
     };
-    expect(getAbnCurrentEntityTable(AbnBusinessDetails)).toEqual([
+    expect(getAbnCurrentEntityTable(AbnBusinessDetails, AbnBusinessDetailsCurrent)).toEqual([
       {
         headerText: 'ABN',
         data: '1 994 314 929 607 209',

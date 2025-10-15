@@ -1,5 +1,6 @@
+import { getAbnHistoricalEntityTable } from '@nodifi/utils';
 import { describe, expect, it } from 'vitest';
-import { getAbnHistoricalEntityTable } from '../../utils';
+import { AbnBusinessDetailsHistorical } from '../../constants';
 
 describe('getAbnHistoricalEntityTable function', () => {
   it('should return historical entity data', () => {
@@ -224,7 +225,7 @@ describe('getAbnHistoricalEntityTable function', () => {
         },
       ],
     };
-    expect(getAbnHistoricalEntityTable(AbnBusinessDetails)).toEqual([
+    expect(getAbnHistoricalEntityTable(AbnBusinessDetails, AbnBusinessDetailsHistorical)).toEqual([
       {
         headerText: 'Entity Name',
         data: [

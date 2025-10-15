@@ -1,8 +1,9 @@
 import ContentCopy from '@mui/icons-material/ContentCopy';
 import TaskAlt from '@mui/icons-material/TaskAlt';
 import { Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
+import { getAbnCurrentEntityTable } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
-import { getAbnCurrentEntityTable } from '../../utils';
+import { AbnBusinessDetailsCurrent } from '../../constants';
 
 export const AbnCurrentEntityTable = ({
   businessEntityDetails,
@@ -25,7 +26,7 @@ export const AbnCurrentEntityTable = ({
     <TableContainer>
       <Table sx={{ '& tr:last-child td': { borderBottom: 'none' } }}>
         <TableBody>
-          {getAbnCurrentEntityTable(businessEntityDetails).map((entity, index) => {
+          {getAbnCurrentEntityTable(businessEntityDetails, AbnBusinessDetailsCurrent).map((entity, index) => {
             return (
               entity.data && (
                 <TableRow
