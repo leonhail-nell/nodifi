@@ -95,7 +95,7 @@ describe('it can process subscriptions from mycrm', function () {
     });
 
     it('creates support users with group app manager roles', function () {
-        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
 
         $data = test()->fixture('mycrm/subscription/package-support');
 

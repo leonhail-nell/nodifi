@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Lodata;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
+use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
+use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -73,6 +76,11 @@ it('autheticates creating a fam model for basic user', function () {
 });
 
 it('can create records without an id', function (string $identifier, ?callable $fields = null) {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        DispatchFinancialLogWebhook::class,
+    ]);
+
     $fields ??= fn () => [];
     $user = $this->resolveActor('user');
     $application = Application::factory()->create([

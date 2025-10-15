@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Actions\UpdateLoanFromLoanCalculator;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
@@ -11,7 +12,9 @@ use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -122,6 +125,11 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
     });
 
     it('handles application without loan calculator', function () {
+        Queue::fake([
+            CreateFoldersForApplication::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         test()->travelTo('2024-10-08');
 
         Passport::actingAs($actor = test()->resolveActor('user'));

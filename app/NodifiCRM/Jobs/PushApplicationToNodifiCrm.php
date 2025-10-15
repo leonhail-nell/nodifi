@@ -14,10 +14,10 @@ use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Assister as AssisterEnum;
 use App\NodifiCRM\Data\AttributionData;
 use App\NodifiCRM\Data\CoPilot;
+use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
-use Omniphx\Forrest\Exceptions\SalesforceException;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
@@ -26,7 +26,7 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
 
     public function __construct(private Application $application) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         if (! $this->application->group?->usesNodifiCrm()) {
             Log::info('Application Owner does not use NodifiCRM, skipping push');
@@ -50,11 +50,11 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
         $introducerContactId = null;
 
         if (filled($this->application->referredBy)) {
-            $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $this->application->owner_user_id)), 'records.0.Id');
+            $ownerId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $this->application->owner_user_id)), 'records.0.Id');
             SyncIntroducer::dispatchSync($introducer = $this->application->referredBy, $this->application->owner);
 
-            $introducerAccountId = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id ?? '', $ownerId)), 'records.0.Id');
-            $introducerContactId = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
+            $introducerAccountId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id ?? '', $ownerId)), 'records.0.Id');
+            $introducerContactId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
 
             throw_unless(
                 filled($introducerAccountId) && filled($introducerContactId),
@@ -66,10 +66,8 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
 
         try {
             Log::info('Push Opportunity to NodifiCRM', ['data' => $opportunityData]);
-            $response = $salesforce->sobjects('Opportunity', [
-                'method' => 'POST',
-                'body' => $opportunityData,
-            ]);
+
+            $response = $salesforce->createRecord('Opportunity', $opportunityData);
 
             if (data_get($response, 'success') === true) {
                 Log::info('Opportunity pushed to NodifiCRM', ['response' => $response]);
@@ -97,7 +95,8 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
                         introducerAccount: $introducerAccountId,
                         introducerContact: $introducerContactId,
                         opportunity: $opportunityId,
-                    ));
+                    )
+                );
 
                 match (true) {
                     $this->application->isCoPilot() => $this->handleCoPilotOpportunity($opportunityId, $assisterId),
@@ -109,14 +108,13 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
             }
 
             Log::error('Opportunity not pushed to NodifiCRM', ['response' => $response]);
-        } catch (SalesforceException $salesforceException) {
+        } catch (Exception $exception) {
             Log::error('Error pushing opportunity to NodifiCrm', [
                 'data' => $opportunityData,
-                'message' => $salesforceException->getMessage(),
-                'response' => $salesforceException->getResponse()?->getBody(),
+                'message' => $exception->getMessage(),
             ]);
 
-            throw $salesforceException;
+            throw $exception;
         }
     }
 

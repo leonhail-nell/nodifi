@@ -10,6 +10,9 @@ use App\Nodifi\Lixi\Actions\AssociateApplicationQuote;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Arr;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -34,6 +37,10 @@ describe(AssociateApplicationQuote::class, function () {
     });
 
     it('associates application quote with all details when present', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ]);
+
         $fixture = $this->fixture('lixi/package/loan-options-app-cctj0xq1ofa');
 
         $traveler = LixiTraveler::make()->setApplication(
@@ -61,6 +68,10 @@ describe(AssociateApplicationQuote::class, function () {
     });
 
     it('associates application quote with partial details', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ]);
+
         $fixture = $this->fixture('lixi/package/loan-options-app-33lwzu6sxlk');
 
         $traveler = LixiTraveler::make()->setApplication(

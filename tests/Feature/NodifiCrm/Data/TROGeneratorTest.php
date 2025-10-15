@@ -6,22 +6,38 @@ use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
 use App\NodifiCRM\Data\TROGenerator;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 it('generates a report for all product types', function (ProductType $productType) {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::make([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'Id' => 'testOwnerId1029',
+                ],
+            ],
+        ]),
+    ]);
+
     $application = Application::factory()
         ->withLoan([
             'product_type' => $productType,
         ])
         ->create();
 
-    Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", fn () => '1234');
-
-    expect(app(TROGenerator::class)->fromApplication($application))->toBeArray();
+    expect(app(TROGenerator::class)->fromApplication($application))
+        ->toBeArray()
+        ->OwnerId->toBe('testOwnerId1029');
 })
     ->with([
         'Chattel Mortgage' => [
@@ -48,6 +64,19 @@ it('generates a report for all product types', function (ProductType $productTyp
     ]);
 
 it('excludes policy purchases when setting the loan description', function () {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::make([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'Id' => 'policyPurchaseOwner2021',
+                ],
+            ],
+        ]),
+    ]);
+
     $application = Application::factory()
         ->withLoan()
         ->withPurchases([
@@ -71,8 +100,6 @@ it('excludes policy purchases when setting the loan description', function () {
         ])
         ->create();
 
-    Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", fn () => '1234');
-
     expect(app(TROGenerator::class)->fromApplication($application))
         ->toBeArray()
         ->Loan_Description__c->toBe('2021 Toyota Corolla Ascent Sport')
@@ -80,6 +107,19 @@ it('excludes policy purchases when setting the loan description', function () {
 });
 
 it('trims characters of loan description', function () {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::make([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'Id' => 'characterTrimmer2025',
+                ],
+            ],
+        ]),
+    ]);
+
     $application = Application::factory()
         ->amortisation()
         ->withPurchases([
@@ -92,19 +132,28 @@ it('trims characters of loan description', function () {
         ])
         ->create();
 
-    Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", fn () => '1234');
-
     expect(app(TROGenerator::class)->fromApplication($application))
         ->toBeArray()
         ->Loan_Description__c->toHaveLength(255);
 });
 
 it('returns expected values', function () {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::make([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'Id' => 'expectedValue2025',
+                ],
+            ],
+        ]),
+    ]);
+
     $application = Application::factory()
         ->balancedAmortisation()
         ->create();
-
-    Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", fn () => '1234');
 
     expect(app(TROGenerator::class)->fromApplication($application))
         ->Calculator_Brokerage_Dollar__c->toBe('2000.00')
@@ -113,6 +162,19 @@ it('returns expected values', function () {
 });
 
 it('uses the adjusted repayment if the repayment is adjusted', function () {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::make([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'Id' => 'adjustedRepayment2025',
+                ],
+            ],
+        ]),
+    ]);
+
     $application = Application::factory()
         ->balancedAmortisation()
         ->create();
@@ -123,17 +185,25 @@ it('uses the adjusted repayment if the repayment is adjusted', function () {
         'regular_repayment' => '1234.56',
     ])->save();
 
-    Cache::rememberForever(
-        "nodificrm.userId.{$application->owner_user_id}",
-        fn () => '1234'
-    );
-
     expect(app(TROGenerator::class)->fromApplication($application))
         ->Monthly_Repayment__c->toBe(1234.56)
         ->CalculatorModel_Loan_Repayment__c->toBe(1234.56);
 });
 
 it('uses the calculated repayment when the repayment is not adjusted', function () {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::make([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'Id' => 'calculatedRepayment2025',
+                ],
+            ],
+        ]),
+    ]);
+
     $application = Application::factory()
         ->balancedAmortisation()
         ->create();
@@ -143,11 +213,6 @@ it('uses the calculated repayment when the repayment is not adjusted', function 
         'is_regular_repayment_adjusted' => false,
         'regular_repayment' => '1234.56',
     ])->save();
-
-    Cache::rememberForever(
-        "nodificrm.userId.{$application->owner_user_id}",
-        fn () => '1234'
-    );
 
     expect(app(TROGenerator::class)->fromApplication($application))
         ->Monthly_Repayment__c->toBe(1234.56)

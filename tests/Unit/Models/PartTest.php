@@ -52,14 +52,14 @@ describe(Part::class, function () {
     });
 
     it('identifies a guarantor part', function () {
-      $part = Part::factory()->guarantor()->create();
+        $part = Part::factory()->guarantor()->create();
 
-      expect($part->isGuarantor())->toBe(true);
+        expect($part->isGuarantor())->toBe(true);
     });
 
     it('identifies a non guarantor part', function () {
-      $part = Part::factory()->director()->create();
+        $part = Part::factory()->director()->create();
 
-      expect($part->isNotGuarantor())->toBe(true);
+        expect($part->isNotGuarantor())->toBe(true);
     });
 });

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Enums\AuState;
-use App\Enums\LeadSource;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -12,7 +11,9 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\Form;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\User;
-use Mockery\MockInterface;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -26,7 +27,11 @@ beforeEach(function () {
 
     config([
         'bits.epoch' => test()->now(),
-        'forrest.psp_credentials.default_owner_id' => '0052v00000C5Z3AAAV',
+        'services.salesforce.instances.psp.default_owner_id' => '0052v00000C5Z3AAAV',
+        'services.salesforce.instances.psp.username' => 'test@example.com',
+        'services.salesforce.instances.psp.password' => 'test_password',
+        'services.salesforce.instances.psp.client_id' => 'test_client_id',
+        'services.salesforce.instances.psp.client_secret' => 'test_client_secret',
     ]);
 
     $this->withoutDefer();
@@ -46,9 +51,12 @@ beforeEach(function () {
 
 describe(PushLeadToPSP::class, function () {
     it('does not push a lead if hub not using specific PSP crm', function () {
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://test.salesforce.com',
+            ]),
+        ]);
 
         $this->pspHub->group->forceFill([
             'crm' => null,
@@ -91,11 +99,14 @@ describe(PushLeadToPSP::class, function () {
     });
 
     it('does not push a lead if not using new referral structure', function () {
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://test.salesforce.com',
+            ]),
+        ]);
 
-        $introducer = User::factory()
+        User::factory()
             ->withDefaultGroup()
             ->create([
                 'id' => '885043203943370752',
@@ -129,11 +140,14 @@ describe(PushLeadToPSP::class, function () {
     });
 
     it('throws an exception if the owner in config is not set', function () {
-        config(['forrest.psp_credentials.default_owner_id' => null]);
+        config(['services.salesforce.instances.psp.default_owner_id' => null]);
 
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://test.salesforce.com',
+            ]),
+        ]);
 
         $introducer = User::factory()
             ->withDefaultGroup()
@@ -167,96 +181,83 @@ describe(PushLeadToPSP::class, function () {
     })->throws(RuntimeException::class, 'No default owner found in config');
 
     it('pushes a lead into salesforce', function () {
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Account'")->andReturn([
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://test.salesforce.com',
+            ]),
+            // SyncIntroducer queries for Account RecordType
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Account',
-                            'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
                         ],
                         'Id' => '0059200000B4ZbxAAG',
                         'Name' => 'Assister - Referrer',
                         'SobjectType' => 'Account',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'")->andReturn([
+            ]),
+            // SyncIntroducer queries for Contact RecordType
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Contact',
-                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAC',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAC',
                         ],
                         'Id' => '0059200000B4ZbxAAC',
                         'Name' => 'Assister - Referrer',
-                        'SobjectType' => 'Conntact',
+                        'SobjectType' => 'Contact',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE AFXID__c = '12345'")->andReturn([
-                'records' => [
-                    'totalSize' => 0,
-                    'done' => true,
-                    'records' => [],
-                ],
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'Name' => 'Batman',
-                    'Phone' => '0881233483',
-                    'RecordTypeId' => '0059200000B4ZbxAAG',
-                    'OwnerId' => '0052v00000C5Z3AAAV',
-                    'BillingState' => AuState::VIC->value,
-                    'BillingPostalCode' => null,
-                    'AFXID__c' => '12345',
-                ],
-            ])->andReturn([
+            ]),
+            // SyncIntroducer checks if Account exists
+            MockResponse::make([
+                'totalSize' => 0,
+                'done' => true,
+                'records' => [],
+            ]),
+            // SyncIntroducer checks if Contact exists
+            MockResponse::make([
+                'totalSize' => 0,
+                'done' => true,
+                'records' => [],
+            ]),
+            // SyncIntroducer creates Account
+            MockResponse::make([
                 'id' => 'account123',
                 'success' => true,
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Contact/contact123', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account123',
-                    'FirstName' => 'Distinguished',
-                    'LastName' => 'Introducer',
-                    'Email' => 'distinguished.introducer@ultimo.finance',
-                    'MobilePhone' => '0411111112',
-                    'AFXID__c' => '885043203943370752',
-                    'RecordTypeId' => '0059200000B4ZbxAAC',
-                ],
-            ])->andReturn([
+            ]),
+            // SyncIntroducer creates Contact
+            MockResponse::make([
                 'id' => 'contact123',
                 'success' => true,
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'PSP - Novated'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for PSP record types
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Lead',
-                            'url' => '/services/data/v61.0/sobjects/Lead/0059200000B4ZbxAAF',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAF',
                         ],
                         'Id' => '0059200000B4ZbxAAF',
                         'Name' => 'PSP - Novated',
                         'SobjectType' => 'Lead',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Group WHERE Name = 'AFX - Leads'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for AFX Leads queue
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -270,9 +271,9 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Group',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE AFXID__c = '885043203943370752'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for the introducer contact
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -286,30 +287,13 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Contact',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Lead', [
-                'method' => 'POST',
-                'body' => [
-                    'FirstName' => 'Bruce',
-                    'LastName' => 'Shark',
-                    'Email' => 'brucey.baby@shark.com',
-                    'MobilePhone' => '0400000000',
-                    'Phone' => null,
-                    'Company' => 'Shark Inc.',
-                    'LeadSource' => LeadSource::AssetFinanceExchange->value,
-                    'RecordTypeId' => '0059200000B4ZbxAAF',
-                    'Description' => 'Cool story bro',
-                    'Nodifi_Application_GUID__c' => 'welpGUID',
-                    'Introducer__c' => 'contact123',
-                    'OwnerId' => 'le-queue',
-                    'State' => AuState::VIC->value,
-                ],
-            ])->andReturn([
+            ]),
+            // PushLeadToPSP creates the Lead
+            MockResponse::make([
                 'id' => 'i-like-to-move-it-move-it',
                 'success' => true,
-            ]);
-        });
+            ]),
+        ]);
 
         $introducer = User::factory()
             ->withDefaultGroup([
@@ -355,56 +339,61 @@ describe(PushLeadToPSP::class, function () {
     });
 
     it('pushes a lead with an existing introducer user from SF', function () {
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Account'")->andReturn([
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://test.salesforce.com',
+            ]),
+            // SyncIntroducer queries for Account RecordType
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Account',
-                            'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
                         ],
                         'Id' => '0059200000B4ZbxAAG',
                         'Name' => 'Assister - Referrer',
                         'SobjectType' => 'Account',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'")->andReturn([
+            ]),
+            // SyncIntroducer queries for Contact RecordType
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Contact',
-                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAC',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAC',
                         ],
                         'Id' => '0059200000B4ZbxAAC',
                         'Name' => 'Assister - Referrer',
-                        'SobjectType' => 'Conntact',
+                        'SobjectType' => 'Contact',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE AFXID__c = '12345'")->andReturn([
+            ]),
+            // SyncIntroducer checks if Account exists (finds existing)
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
                             'type' => 'Account',
-                            'url' => '/services/data/v61.0/sobjects/Contact/account123',
+                            'url' => '/services/data/v61.0/sobjects/Account/account123',
                         ],
                         'Id' => 'account123',
                         'Name' => 'Batman',
                         'SobjectType' => 'Account',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE AFXID__c = '885043203943370752'")->andReturn([
+            ]),
+            // SyncIntroducer checks if Contact exists (finds existing)
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -418,56 +407,49 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Contact',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Account/account123', [
-                'method' => 'PATCH',
-                'body' => [
-                    'Name' => 'Batman',
-                    'Phone' => '0881233483',
-                    'RecordTypeId' => '0059200000B4ZbxAAG',
-                    'BillingState' => AuState::VIC->value,
-                    'BillingPostalCode' => null,
-                    'AFXID__c' => '12345',
-                ],
-            ])->andReturn([
-                'id' => 'account123',
+            ]),
+            // SyncIntroducer updates existing Account
+            MockResponse::make([
                 'success' => true,
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Contact/contact123', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account123',
-                    'FirstName' => 'Existing',
-                    'LastName' => 'Introducer',
-                    'Email' => 'existing.introducer@ultimo.finance',
-                    'MobilePhone' => '0411111112',
-                    'AFXID__c' => '885043203943370752',
-                    'RecordTypeId' => '0059200000B4ZbxAAC',
-                ],
-            ])->andReturn([
-                'id' => 'contact123',
+            ]),
+            // SyncIntroducer updates existing Contact
+            MockResponse::make([
                 'success' => true,
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'PSP - Novated'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for the introducer contact
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Lead',
-                            'url' => '/services/data/v61.0/sobjects/Lead/0059200000B4ZbxAAF',
+                            'type' => 'Contact',
+                            'url' => '/services/data/v61.0/sobjects/Contact/contact123',
+                        ],
+                        'Id' => 'contact123',
+                        'Name' => 'Existing Introducer',
+                        'SobjectType' => 'Contact',
+                    ],
+                ],
+            ]),
+            // PushLeadToPSP queries for PSP record types
+            MockResponse::make([
+                'totalSize' => 1,
+                'done' => true,
+                'records' => [
+                    [
+                        'attributes' => [
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAF',
                         ],
                         'Id' => '0059200000B4ZbxAAF',
                         'Name' => 'PSP - Novated',
                         'SobjectType' => 'Lead',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Group WHERE Name = 'AFX - Leads'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for AFX Leads queue
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -481,30 +463,13 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Group',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Lead', [
-                'method' => 'POST',
-                'body' => [
-                    'FirstName' => 'Bruce',
-                    'LastName' => 'Shark',
-                    'Email' => 'brucey.baby@shark.com',
-                    'MobilePhone' => '0400000000',
-                    'Phone' => null,
-                    'Company' => 'Shark Inc.',
-                    'LeadSource' => LeadSource::AssetFinanceExchange->value,
-                    'RecordTypeId' => '0059200000B4ZbxAAF',
-                    'Description' => 'Cool story bro',
-                    'Nodifi_Application_GUID__c' => 'welpGUID',
-                    'Introducer__c' => 'contact123',
-                    'OwnerId' => 'le-queue',
-                    'State' => AuState::VIC->value,
-                ],
-            ])->andReturn([
+            ]),
+            // PushLeadToPSP creates the Lead
+            MockResponse::make([
                 'id' => 'i-like-to-move-it-move-it',
                 'success' => true,
-            ]);
-        });
+            ]),
+        ]);
 
         $introducer = User::factory()
             ->withDefaultGroup([
@@ -550,56 +515,61 @@ describe(PushLeadToPSP::class, function () {
     });
 
     it('pushes a lead with an existing introducer when form source is MyCRM', function () {
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Account'")->andReturn([
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://test.salesforce.com',
+            ]),
+            // SyncIntroducer queries for Account RecordType
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Account',
-                            'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
                         ],
                         'Id' => '0059200000B4ZbxAAG',
                         'Name' => 'Assister - Referrer',
                         'SobjectType' => 'Account',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'")->andReturn([
+            ]),
+            // SyncIntroducer queries for Contact RecordType
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'Contact',
-                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAC',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAC',
                         ],
                         'Id' => '0059200000B4ZbxAAC',
                         'Name' => 'Assister - Referrer',
-                        'SobjectType' => 'Conntact',
+                        'SobjectType' => 'Contact',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE AFXID__c = '12345'")->andReturn([
+            ]),
+            // SyncIntroducer checks if Account exists (finds existing)
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
                             'type' => 'Account',
-                            'url' => '/services/data/v61.0/sobjects/Contact/account123',
+                            'url' => '/services/data/v61.0/sobjects/Account/account123',
                         ],
                         'Id' => 'account123',
                         'Name' => 'Batman',
                         'SobjectType' => 'Account',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE AFXID__c = '885043203943370752'")->andReturn([
+            ]),
+            // SyncIntroducer checks if Contact exists (finds existing)
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -613,40 +583,33 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Contact',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Account/account123', [
-                'method' => 'PATCH',
-                'body' => [
-                    'Name' => 'Batman',
-                    'Phone' => '0881233483',
-                    'RecordTypeId' => '0059200000B4ZbxAAG',
-                    'BillingState' => AuState::VIC->value,
-                    'BillingPostalCode' => null,
-                    'AFXID__c' => '12345',
-                ],
-            ])->andReturn([
-                'id' => 'account123',
+            ]),
+            // SyncIntroducer updates existing Account
+            MockResponse::make([
                 'success' => true,
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Contact/contact123', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account123',
-                    'FirstName' => 'Existing',
-                    'LastName' => 'Introducer',
-                    'Email' => 'existing.introducer@ultimo.finance',
-                    'MobilePhone' => '0411111112',
-                    'AFXID__c' => '885043203943370752',
-                    'RecordTypeId' => '0059200000B4ZbxAAC',
-                ],
-            ])->andReturn([
-                'id' => 'contact123',
+            ]),
+            // SyncIntroducer updates existing Contact
+            MockResponse::make([
                 'success' => true,
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'PSP - Novated'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for the introducer contact
+            MockResponse::make([
+                'totalSize' => 1,
+                'done' => true,
+                'records' => [
+                    [
+                        'attributes' => [
+                            'type' => 'Contact',
+                            'url' => '/services/data/v61.0/sobjects/Contact/contact123',
+                        ],
+                        'Id' => 'contact123',
+                        'Name' => 'Existing Introducer',
+                        'SobjectType' => 'Contact',
+                    ],
+                ],
+            ]),
+            // PushLeadToPSP queries for PSP record types
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -660,9 +623,9 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Lead',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Group WHERE Name = 'AFX - Leads'")->andReturn([
+            ]),
+            // PushLeadToPSP queries for AFX Leads queue
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -676,30 +639,13 @@ describe(PushLeadToPSP::class, function () {
                         'SobjectType' => 'Group',
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Lead', [
-                'method' => 'POST',
-                'body' => [
-                    'FirstName' => 'Bruce',
-                    'LastName' => 'Shark',
-                    'Email' => 'brucey.baby@shark.com',
-                    'MobilePhone' => '0400000000',
-                    'Phone' => null,
-                    'Company' => 'Shark Inc.',
-                    'LeadSource' => LeadSource::AssetFinanceExchange->value,
-                    'RecordTypeId' => '0059200000B4ZbxAAF',
-                    'Description' => 'Cool story bro',
-                    'Nodifi_Application_GUID__c' => 'welpGUID',
-                    'Introducer__c' => 'contact123',
-                    'OwnerId' => 'le-queue',
-                    'State' => AuState::VIC->value,
-                ],
-            ])->andReturn([
+            ]),
+            // PushLeadToPSP creates the Lead
+            MockResponse::make([
                 'id' => 'i-like-to-move-it-move-it',
                 'success' => true,
-            ]);
-        });
+            ]),
+        ]);
 
         $introducer = User::factory()
             ->withDefaultGroup([

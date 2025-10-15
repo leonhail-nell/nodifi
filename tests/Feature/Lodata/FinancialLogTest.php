@@ -4,17 +4,29 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Lodata;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Lodata\Models\FinancialLog as OdataFinancialLog;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Nodifi\Enum\Kinds\FinancialLog;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        DispatchFinancialLogWebhook::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+});
 
 it('correctly sets padding length for reference field', function () {
     expect(OdataFinancialLog::make())->reference->toHaveLength(8);

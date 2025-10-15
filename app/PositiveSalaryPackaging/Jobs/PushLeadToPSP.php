@@ -10,7 +10,7 @@ use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class PushLeadToPSP extends PspJob implements ShouldQueue
@@ -19,7 +19,7 @@ class PushLeadToPSP extends PspJob implements ShouldQueue
 
     public function __construct(private Lead $lead) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         if (! $this->lead->application) {
             return;
@@ -37,13 +37,13 @@ class PushLeadToPSP extends PspJob implements ShouldQueue
 
         SyncIntroducer::dispatchSync($introducer = $this->lead->application->referredBy);
 
-        $accountRecordTypeId = data_get($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'PSP - Novated'"), 'records.0.Id');
+        $accountRecordTypeId = data_get($salesforce->executeQueryRaw("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'PSP - Novated'"), 'records.0.Id');
         throw_unless(filled($accountRecordTypeId), new RuntimeException('Novated RecordType not found.'));
 
-        $queueId = data_get($salesforce->query("SELECT Id FROM Group WHERE Name = 'AFX - Leads'"), 'records.0.Id');
+        $queueId = data_get($salesforce->executeQueryRaw("SELECT Id FROM Group WHERE Name = 'AFX - Leads'"), 'records.0.Id');
         throw_unless(filled($queueId), new RuntimeException('Cannot find queue for PSP leads'));
 
-        $introducerId = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE AFXID__c = '%s'", $introducer->id)), 'records.0.Id');
+        $introducerId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Contact WHERE AFXID__c = '%s'", $introducer->id)), 'records.0.Id');
         throw_unless(filled($introducerId), new RuntimeException('Introducer not synced to PSP'));
 
         $data = [
@@ -64,10 +64,7 @@ class PushLeadToPSP extends PspJob implements ShouldQueue
 
         try {
             Log::info('Push Lead to PSP', ['data' => $data]);
-            $response = $salesforce->sobjects('Lead', [
-                'method' => 'POST',
-                'body' => $data,
-            ]);
+            $response = $salesforce->createRecord('Lead', $data);
 
             if (data_get($response, 'success') === true) {
                 Log::info('Lead pushed to PSP', ['response' => $response]);

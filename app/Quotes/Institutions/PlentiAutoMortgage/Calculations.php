@@ -3,7 +3,6 @@
 namespace App\Quotes\Institutions\PlentiAutoMortgage;
 
 use App\Quotes\Data\Input;
-use App\Quotes\Enums\EmploymentType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
 

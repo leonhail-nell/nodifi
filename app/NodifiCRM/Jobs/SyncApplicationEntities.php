@@ -14,18 +14,18 @@ use App\NodifiCRM\Data\OpportunityContactRoleData;
 use App\NodifiCRM\Data\Organisation;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
 {
     public $queue = 'nodificrm';
 
-    private Client $salesforceClient;
+    private SalesforceApi $salesforceClient;
 
     public function __construct(public Application $application, public string $opportunityId) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         $this->salesforceClient = $salesforce;
 
@@ -59,27 +59,27 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
             'data' => ($accountData = Organisation::fromBusiness($part->child))->toArray(),
         ]);
 
-        $response = $this->salesforceClient->sobjects('Account', ['method' => 'POST', 'body' => $accountData->toArray()]);
+        $response = $this->salesforceClient->createRecord('Account', $accountData->toArray());
         $organisationAccountId = $this->throwOrGetResponseId($response, 'Failed to Create Organisation Account');
 
         if (is_null($parentAccountId)) {
             $this->updatePrimaryAccountOnOpportunity($organisationAccountId);
         }
 
-        $response = $this->salesforceClient->sobjects('Account_Opportunity_Role__c', ['method' => 'POST', 'body' => [
+        $response = $this->salesforceClient->createRecord('Account_Opportunity_Role__c', [
             'Opportunity__c' => $this->opportunityId,
             'Account__c' => $organisationAccountId,
             'Role__c' => $part->kind_type?->toNodifiCrmRole(),
             'Name' => $accountData->name,
-        ]]);
+        ]);
         $this->throwOrGetResponseId($response, 'Failed to Link to an Opportunity');
 
         if (filled($parentAccountId)) {
-            $response = $this->salesforceClient->sobjects('Associated_Account_Role__c', ['method' => 'POST', 'body' => [
+            $response = $this->salesforceClient->createRecord('Associated_Account_Role__c', [
                 'Master_Account__c' => $parentAccountId,
                 'Associated_Account__c' => $organisationAccountId,
                 'Role__c' => $part->kind_type?->toNodifiCrmRole(),
-            ]]);
+            ]);
             $this->throwOrGetResponseId($response, 'Failed to Link to a Parent Account');
         }
 
@@ -98,12 +98,12 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
 
         Log::info('Syncing Individual Account from Application', [
             'data' => $accountData = [
-                'RecordTypeId' => config('services.salesforce_nodificrm.record_types.account.individual'),
+                'RecordTypeId' => config('services.salesforce.nodificrm.record_types.account.individual'),
                 'Name' => $part->child->name,
             ],
         ]);
 
-        $response = $this->salesforceClient->sobjects('Account', ['method' => 'POST', 'body' => $accountData]);
+        $response = $this->salesforceClient->createRecord('Account', $accountData);
         $individualAccountId = $this->throwOrGetResponseId($response, 'Failed to Create Individual Account');
 
         if (is_null($parentAccountId)) {
@@ -114,17 +114,14 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
             'data' => $contactData = Contact::fromPerson($part->child, $individualAccountId)->toArray(),
         ]);
 
-        $response = $this->salesforceClient->sobjects('Contact', ['method' => 'POST', 'body' => $contactData]);
+        $response = $this->salesforceClient->createRecord('Contact', $contactData);
         $individualContactId = $this->throwOrGetResponseId($response, 'Failed to Create Individual Contact');
 
-        $response = $this->salesforceClient->sobjects('OpportunityContactRole', [
-            'method' => 'POST',
-            'body' => (new OpportunityContactRoleData(
-                contactId: $individualContactId,
-                opportunityId: $this->opportunityId,
-                isPrimary: $part->isApplicant()
-            ))->toArray(),
-        ]);
+        $response = $this->salesforceClient->createRecord('OpportunityContactRole', (new OpportunityContactRoleData(
+            contactId: $individualContactId,
+            opportunityId: $this->opportunityId,
+            isPrimary: $part->isApplicant()
+        ))->toArray());
         $this->throwOrGetResponseId($response, 'Failed to Link Contact to an Opportunity');
 
         if (filled($parentAccountId)) {
@@ -137,30 +134,27 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
                 ],
             ]);
 
-            $response = $this->salesforceClient->sobjects('AccountContactRelation', ['method' => 'POST', 'body' => [
+            $response = $this->salesforceClient->createRecord('AccountContactRelation', [
                 'AccountId' => $parentAccountId,
                 'ContactId' => $individualContactId,
                 'IsActive' => true,
                 'Roles' => $part->kind_type?->toNodifiCrmRole(),
-            ]]);
+            ]);
             $this->throwOrGetResponseId($response, 'Failed to Link to a Parent Account');
         }
     }
 
-    private function throwOrGetResponseId(string|array $response, ?string $exceptionMessage): string
+    private function throwOrGetResponseId(?array $response, ?string $exceptionMessage): string
     {
-        throw_unless(data_get($response, 'success'), new RuntimeException($exceptionMessage ?? 'Salesforce response did not return successfully'));
+        throw_unless($response && data_get($response, 'success'), new RuntimeException($exceptionMessage ?? 'Salesforce response did not return successfully'));
 
         return data_get($response, 'id');
     }
 
     private function updatePrimaryAccountOnOpportunity(string $accountId): void
     {
-        $this->salesforceClient->sobjects("Opportunity/{$this->opportunityId}", [
-            'method' => 'PATCH',
-            'body' => [
-                'AccountId' => $accountId,
-            ],
+        $this->salesforceClient->updateRecord('Opportunity', $this->opportunityId, [
+            'AccountId' => $accountId,
         ]);
     }
 }

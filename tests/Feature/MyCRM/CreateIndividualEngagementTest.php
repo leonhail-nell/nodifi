@@ -13,13 +13,11 @@ use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
-use Tests\Concerns\MocksForrest;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
-    TenantedTestCase::class,
-    MocksForrest::class
+    TenantedTestCase::class
 )->group('MyCRM', 'AssetFinance-Engagement');
 
 describe('Create individual applicant engagement', function () {

@@ -1133,8 +1133,8 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
                 str_replace('{personId}', $this->external_reference, ltrim(config('services.mycrm.links.contact_person'), '/')),
             ]),
             $this->application?->group?->usesNodifiCrm() => vsprintf('%s/%s', [
-                rtrim(config('services.salesforce_nodificrm.base_url'), '/'),
-                str_replace('{personId}', $this->external_reference, ltrim(config('services.salesforce_nodificrm.links.contact_person'), '/')),
+                rtrim(config('services.salesforce.nodificrm.base_url'), '/'),
+                str_replace('{personId}', $this->external_reference, ltrim(config('services.salesforce.nodificrm.links.contact_person'), '/')),
             ]),
             default => null,
         });

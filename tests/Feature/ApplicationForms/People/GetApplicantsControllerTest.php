@@ -5,9 +5,9 @@ declare(strict_types=1);
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
-use App\Nodifi\Enum\Kinds\Part;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;

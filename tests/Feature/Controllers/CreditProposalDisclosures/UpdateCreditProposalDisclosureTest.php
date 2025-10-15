@@ -10,13 +10,12 @@ use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksForrest;
+
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    MocksForrest::class,
 )->group('Slow', 'DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
 it('can generate a credit proposal disclosure for a person', function () {

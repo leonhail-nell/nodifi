@@ -14,9 +14,7 @@ use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksForrest;
 use Tests\MyCrmFixture;
-
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseCount;
@@ -26,7 +24,6 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
     WithFaker::class,
-    MocksForrest::class,
 );
 
 describe(GenerateCpddController::class, function () {

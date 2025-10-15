@@ -4,13 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
-use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksForrest::class,
-)->group('Services');
+uses(TenantedTestCase::class)->group('Services');
 
 beforeEach(function () {
     Storage::fake();

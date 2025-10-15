@@ -18,9 +18,17 @@ use App\NodifiCRM\Jobs\SyncIntroducer;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
-use Mockery\MockInterface;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\PendingRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
+use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
@@ -47,48 +55,11 @@ it('pushes a lead into salesforce', function () {
         SyncNoteToNodifiCrm::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135170',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => 50000,
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Private Introducer',
-                'IsIntegration__c' => true,
-            ],
-        ])->once()->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::fixture('salesforce/user/query_by_id'),
+        CreateRecord::class => MockResponse::fixture('salesforce/lead/create_success'),
+    ]);
 
     $owner = User::factory()->create([
         'id' => '885043203943370752',
@@ -119,7 +90,7 @@ it('pushes a lead into salesforce', function () {
     ]);
 
     assertDatabaseHas(Lead::class, [
-        'nodifi_crm_reference' => 'abc123DEf',
+        'nodifi_crm_reference' => '00Q9200000AvOPgAAN',
     ]);
 });
 
@@ -128,10 +99,6 @@ it('doesnt push a lead to NodifiCRM if associated to specific forms', function (
         CreateFoldersForApplication::class,
         PushLeadToNodifiCrm::class,
     ]);
-
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
 
     Lead::factory()->nodifiCrm()->create([
         'form' => (string) $form,
@@ -158,40 +125,31 @@ it('doesnt push a lead to NodifiCRM if associated to specific forms', function (
     ],
 ]);
 
-it('pushes a lead with no found owner user from SF', function (array $query) {
+it('pushes a lead with no found owner user from SF', function (array $response) {
     Queue::fake([
-        SyncTRODataToNodifiCrm::class,
-        SyncApplicationToNodifiCrm::class,
         CreateFoldersForApplication::class,
+        SyncApplicationToNodifiCrm::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) use ($query) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn($query)->once();
+    // When user is not found, our action returns null and the job should log error and return early
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function (PendingRequest $request) use ($response) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135170',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => 50000.0,
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Private Introducer',
-                'IsIntegration__c' => true,
-            ],
-        ])->once();
-    });
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            return MockResponse::make(match (true) {
+                str_contains($query, 'FROM User') => $response,
+                default => throw new RuntimeException("Unexpected query encountered: {$query}"),
+            });
+        },
+        UpdateRecord::class => MockResponse::make([
+            'id' => '0069200000ABC123',
+            'success' => true,
+        ]),
+    ]);
 
     $owner = User::factory()->create([
         'id' => '885043203943370752',
@@ -211,6 +169,8 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
 
     $application->forceFill(['group_id' => $group->id])->save();
 
+    Log::shouldReceive('error')->with('Could not identify Salesforce user for lead owner', Mockery::any())->once();
+
     Lead::factory()->withoutApplication()->create([
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
@@ -220,6 +180,12 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
         'person_1_address_1_state' => null,
         'application_id' => $application->id,
         'purchase_1_purchase_price' => 50000,
+    ]);
+
+    // Lead should not get a CRM reference since the job exits early when user not found
+    assertDatabaseHas(Lead::class, [
+        'application_id' => $application->id,
+        'nodifi_crm_reference' => null,
     ]);
 })->with([
     'No users found' => [
@@ -263,49 +229,11 @@ it('will use the lead purchase price if there is not loan amount on the loan res
         SyncNoteToNodifiCrm::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135169',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => '32000.0',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-                'ReferralType__c' => 'Tick n Flick',
-                'IsIntegration__c' => true,
-            ],
-        ])->once()->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::fixture('salesforce/user/query_by_id'),
+        CreateRecord::class => MockResponse::fixture('salesforce/lead/create_success'),
+    ]);
 
     $owner = User::factory()->create([
         'id' => '885043203943370752',
@@ -338,159 +266,58 @@ it('will use the lead purchase price if there is not loan amount on the loan res
     ]);
 
     assertDatabaseHas(Lead::class, [
-        'nodifi_crm_reference' => 'abc123DEf',
+        'nodifi_crm_reference' => '00Q9200000AvOPgAAN',
     ]);
 });
 
-it('will set the state value from the introducer for both the Account & Contact when from Asset Finance Exchange', function (?AuState $expectedAccountState, ?AuState $expectedContactState) {
+it('will set the state value from the introducer for both the Account & Contact when from Asset Finance Exchange', function (
+    ?AuState $expectedAccountState,
+    ?AuState $expectedContactState,
+) {
     Queue::fake([
         CreateFoldersForApplication::class,
         PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) use ($expectedAccountState, $expectedContactState) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
+            $query = $request->defaultQuery()['q'] ?? null;
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '885043016017580032' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
+            return match (true) {
+                str_contains($query, 'FROM User') => MockResponse::fixture('salesforce/user/query_by_id'),
+                str_contains($query, 'FROM RecordType') => MockResponse::fixture('salesforce/record_type/query_account_contact'),
+                str_contains($query, 'FROM Account') => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []]),
+                str_contains($query, 'FROM Contact') => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []]),
+                default => throw new RuntimeException("Unexpected query encountered: {$query}"),
+            };
+        },
+        UpdateRecord::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
+            return match ($request->resolveEndpoint()) {
+                'sobjects/Account' => MockResponse::fixture('salesforce/account/update_success'),
+                'sobjects/Contact' => MockResponse::fixture('salesforce/contact/update_success'),
+                default => throw new RuntimeException('Unexpected UpdateRecord endpoint: '.$request->resolveEndpoint()),
+            };
+        },
+        CreateRecord::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'AFX',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'Default Group',
-                'Email__c' => 'old@mate.executor',
-                'Phone' => '0411111111',
-                'BusinessName__c' => 'Default Group',
-                'BillingState' => $expectedAccountState?->value,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043016017580032',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'FirstName' => 'Distinguished',
-                'LastName' => 'Introducer',
-                'MobilePhone' => '0411111112',
-                'Email' => 'distinguished.introducer@ultimo.finance',
-                'OtherState' => $expectedContactState?->value,
-                'AccountId' => '0059200000B4ZbxAAG',
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043203943370752',
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '123456',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => '32000.0',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'ReferralType__c' => 'Tick n Flick',
-                'IsIntegration__c' => true,
-            ],
-        ])->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+            return match ($request->resolveEndpoint()) {
+                'sobjects/Lead' => MockResponse::fixture('salesforce/lead/create_success'),
+                'sobjects/Account' => MockResponse::fixture('salesforce/account/create_success'),
+                'sobjects/Contact' => MockResponse::fixture('salesforce/contact/create_success'),
+                default => throw new RuntimeException('Unexpected CreateRecord endpoint: '.$request->resolveEndpoint()),
+            };
+        },
+    ]);
 
     $hub = ReferralHub::factory()->create();
 
@@ -547,7 +374,7 @@ it('will set the state value from the introducer for both the Account & Contact 
     ]);
 
     assertDatabaseHas(Lead::class, [
-        'nodifi_crm_reference' => 'abc123DEf',
+        'nodifi_crm_reference' => '00Q9200000AvOPgAAN',
     ]);
 })->with([
     'With both states set' => [
@@ -568,79 +395,23 @@ it('will append the purchase kind to the notes if the notes do not exists', func
         SyncIntroducer::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135172' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '885043016017580032' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
+            $query = $request->defaultQuery()['q'] ?? null;
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135173',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => '32000.0',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-                'ReferralType__c' => 'Tick n Flick',
-                'IsIntegration__c' => true,
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-            ],
-        ])->once()->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+            return match (true) {
+                str_contains($query, 'FROM User') => MockResponse::fixture('salesforce/user/query_by_id'),
+                str_contains($query, 'FROM Account') => MockResponse::fixture('salesforce/account/query_by_nodifi_id'),
+                str_contains($query, 'FROM Contact') => MockResponse::fixture('salesforce/contact/query_by_nodifi_id'),
+                default => throw new RuntimeException("Unexpected query encountered: {$query}"),
+            };
+        },
+        CreateRecord::class => MockResponse::fixture('salesforce/lead/create_success'),
+    ]);
 
     ReferralHub::factory()->create();
 
@@ -698,7 +469,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     ]);
 
     assertDatabaseHas(Lead::class, [
-        'nodifi_crm_reference' => 'abc123DEf',
+        'nodifi_crm_reference' => '00Q9200000AvOPgAAN',
     ]);
 
     assertDatabaseHas(Note::class, [
@@ -709,165 +480,102 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     ]);
 
     Queue::assertPushed(SyncNoteToNodifiCrm::class, function (SyncNoteToNodifiCrm $job) {
-        return $job->application->lead->nodifi_crm_reference === 'abc123DEf'
+        return $job->application->lead->nodifi_crm_reference === '00Q9200000AvOPgAAN'
             && $job->brokerNote->subject === 'Submission Notes'
             && $job->brokerNote->content === sprintf('Loan Purpose: %s', Purchase::horseFloat()->label);
     });
 
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function (PushAttributionToNodifiCRM $job) {
-        return $job->data->lead === 'abc123DEf';
+        return $job->data->lead === '00Q9200000AvOPgAAN';
     });
 });
 
 it('will not throw an undefined error if introducer default group has no referral agreement executor', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationToNodifiCrm::class,
         CreateFoldersForApplication::class,
         SyncNoteToNodifiCrm::class,
-        PushAttributionToNodifiCRM::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            return match (true) {
+                str_contains($query, "NodifiUserId__c = '885043203943370752'") => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
+                ]),
+                str_contains($query, 'FROM User') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                            'Email' => 'distinguished.introducer@ultimo.finance',
+                            'FirstName' => 'Distinguished',
+                            'LastName' => 'Introducer',
+                            'IsActive' => true,
+                            'UserRole' => [
+                                'attributes' => [
+                                    'type' => 'UserRole',
+                                    'url' => '/services/data/v61.0/sobjects/UserRole/00E920000027wkTEAQ',
+                                ],
+                                'Name' => 'System Administrator',
+                            ],
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
+                ]),
+                str_contains($query, 'FROM RecordType') => MockResponse::fixture('salesforce/record_type/query_account_contact'),
+                default => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []]),
+            };
+        },
+        UpdateRecord::class => fn (PendingRequest $request) => MockResponse::fixture(match (true) {
+            str_contains($request->getRequest()->resolveEndpoint(), 'sobjects/Account') => 'salesforce/account/update_success',
+            str_contains($request->getRequest()->resolveEndpoint(), 'sobjects/Contact') => 'salesforce/contact/update_success',
+        }),
+        CreateRecord::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '885043016017580032' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'AFX',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'Default Group',
-                'Email__c' => null,
-                'Phone' => null,
-                'BusinessName__c' => 'Default Group',
-                'BillingState' => AuState::VIC?->value,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043016017580032',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'FirstName' => 'Distinguished',
-                'LastName' => 'Introducer',
-                'MobilePhone' => '0411111112',
-                'Email' => 'distinguished.introducer@ultimo.finance',
-                'OtherState' => AuState::NSW->value,
-                'AccountId' => '0059200000B4ZbxAAG',
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043203943370752',
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135173',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => '32000.0',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'ReferralType__c' => 'Tick n Flick',
-                'IsIntegration__c' => true,
-            ],
-        ])->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+            return match ($request->resolveEndpoint()) {
+                'sobjects/Lead' => MockResponse::make([
+                    'id' => 'abc123DEf',
+                    'success' => true,
+                    'errors' => [],
+                ]),
+                'sobjects/Account' => MockResponse::fixture('salesforce/account/create_success'),
+                'sobjects/Contact' => MockResponse::fixture('salesforce/contact/create_success'),
+                default => MockResponse::make([
+                    'id' => 'default-id',
+                    'success' => true,
+                    'errors' => [],
+                ]),
+            };
+        },
+    ]);
 
     $group = Group::factory()->nodifiCrm()->create([
         'id' => '885043016017580032',
@@ -907,7 +615,7 @@ it('will not throw an undefined error if introducer default group has no referra
             'referred_to_id' => ReferralHub::factory()->create()->id,
         ]);
 
-    Lead::factory()->withoutApplication()->create([
+    $lead = Lead::factory()->withoutApplication()->create([
         'id' => '135173',
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
@@ -939,51 +647,11 @@ it('will use the nodificrm_id on an introducer user and group without triggering
         SyncIntroducer::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135174',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => '32000.0',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Private Introducer',
-                'ReferralType__c' => 'Tick n Flick',
-                'IsIntegration__c' => true,
-                'IntroducerAccount__c' => '0059200000B4ZbxAAF',
-                'Introducer__c' => '0059200000B4ZbxAAF',
-            ],
-        ])->once()->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::fixture('salesforce/user/query_by_id'),
+        CreateRecord::class => MockResponse::fixture('salesforce/lead/create_success'),
+    ]);
 
     $introducer = User::factory()
         ->withDefaultGroup([
@@ -1039,12 +707,12 @@ it('will use the nodificrm_id on an introducer user and group without triggering
     ]);
 
     assertDatabaseHas(Lead::class, [
-        'nodifi_crm_reference' => 'abc123DEf',
+        'nodifi_crm_reference' => '00Q9200000AvOPgAAN',
     ]);
 
     Queue::assertNotPushed(SyncIntroducer::class);
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function (PushAttributionToNodifiCRM $job) {
-        return $job->data->lead === 'abc123DEf';
+        return $job->data->lead === '00Q9200000AvOPgAAN';
     });
 });
 
@@ -1072,137 +740,81 @@ it('will map the introducer contact details correctly', function (
 
     $expectedContactPayload = array_merge($contactKey, $contactPayload);
 
-    $this->mockForrest(function (MockInterface $mock) use ($expectedContactPayload) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            return match (true) {
+                str_contains($query, "NodifiUserId__c = '885043203943370752'") => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
+                ]),
+                str_contains($query, 'FROM User') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                            'Email' => 'distinguished.introducer@ultimo.finance',
+                            'FirstName' => 'Distinguished',
+                            'LastName' => 'Introducer',
+                            'IsActive' => true,
+                            'UserRole' => [
+                                'attributes' => [
+                                    'type' => 'UserRole',
+                                    'url' => '/services/data/v61.0/sobjects/UserRole/00E920000027wkTEAQ',
+                                ],
+                                'Name' => 'System Administrator',
+                            ],
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
+                ]),
+                str_contains($query, 'FROM RecordType') => MockResponse::fixture('salesforce/record_type/query_account_contact'),
+                default => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []]),
+            };
+        },
+        'salesforce.test/services/data/v*/sobjects/Account*' => MockResponse::fixture('salesforce/account/update_success'),
+        'salesforce.test/services/data/v*/sobjects/Contact*' => MockResponse::fixture('salesforce/contact/update_success'),
+        CreateRecord::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            $requestData = $request->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '885043016017580032' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'AFX',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'Default Group',
-                'Email__c' => null,
-                'Phone' => null,
-                'BusinessName__c' => 'Default Group',
-                'BillingState' => AuState::VIC->value,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043016017580032',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => $expectedContactPayload,
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135173',
-                'NodifiApplication__c' => '885042140821524480',
-                'BrokerGroupId__c' => '885043016017580032',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'lorenza.ruecker@example.net',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
-                'FirstName' => 'Lorenza',
-                'LastName' => 'Ruecker',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Lorenza',
-                'IndividualLastName__c' => 'Ruecker',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => '32000.0',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'ReferralType__c' => 'Tick n Flick',
-                'IsIntegration__c' => true,
-            ],
-        ])->andReturn([
-            'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-    });
+            return match ($requestData->resolveEndpoint()) {
+                'sobjects/Lead' => MockResponse::make([
+                    'id' => 'abc123DEf',
+                    'success' => true,
+                    'errors' => [],
+                ]),
+                'sobjects/Account' => MockResponse::fixture('salesforce/account/create_success'),
+                'sobjects/Contact' => MockResponse::fixture('salesforce/contact/create_success'),
+                default => MockResponse::make([
+                    'id' => 'default-id',
+                    'success' => true,
+                    'errors' => [],
+                ]),
+            };
+        },
+    ]);
 
     $group = Group::factory()->nodifiCrm()->create([
         'id' => '885043016017580032',

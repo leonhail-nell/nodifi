@@ -10,7 +10,7 @@ use App\NodifiCRM\Data\ReferredByData;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
@@ -19,14 +19,14 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function __construct(public Application $application) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         if (! $this->application->group?->usesNodifiCrm()) {
             return;
         }
 
         $opportunities = collect(data_get(
-            $salesforce->query(sprintf("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '%s'", $this->application->id)),
+            $salesforce->executeQueryRaw(sprintf("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '%s'", $this->application->id)),
             'records'
         ));
 
@@ -37,15 +37,12 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         };
     }
 
-    private function syncOpportunities(Client $salesforce, Collection $opportunities): void
+    private function syncOpportunities(SalesforceApi $salesforce, Collection $opportunities): void
     {
-        $opportunities->each(fn (array $opportunity) => $salesforce->sobjects("Opportunity/{$opportunity['Id']}", [
-            'method' => 'PATCH',
-            'body' => match (true) {
-                filled($referrerGroup = $this->application->referredBy?->defaultGroup) && $opportunity['BrokerGroupID__c'] === $referrerGroup->id => ReferredByData::fromApplication($this->application)->toArray(),
-                default => OpportunityData::fromApplication($this->application)->toArray(),
-            },
-        ]));
+        $opportunities->each(fn (array $opportunity) => $salesforce->updateRecord('Opportunity', $opportunity['Id'], match (true) {
+            filled($referrerGroup = $this->application->referredBy?->defaultGroup) && $opportunity['BrokerGroupID__c'] === $referrerGroup->id => ReferredByData::fromApplication($this->application)->toArray(),
+            default => OpportunityData::fromApplication($this->application)->toArray(),
+        }));
 
         Log::info('Opportunities synced to NodifiCrm', [
             'opportunities' => $opportunities->pluck('Id'),

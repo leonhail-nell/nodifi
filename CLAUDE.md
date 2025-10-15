@@ -210,6 +210,7 @@ APP_TENANT_ID=1  # Set to your app tenant ID
 ## Testing Strategy
 
 ### Backend Testing
+- **Test framework**: We use Pest for tests being added to the codebase (not PHPUnit style)
 - **Feature Tests**: Test complete workflows (application creation, lender submission)
 - **Unit Tests**: Test individual components and services
 - **Parallel Testing**: Use `composer ptest` for faster test execution
@@ -241,6 +242,10 @@ APP_TENANT_ID=1  # Set to your app tenant ID
 2. Test with multiple tenants to verify isolation
 3. Consider tenant-specific configuration needs
 4. Verify proper domain routing and authentication
+
+### Other backend considerations
+1. To ensure consistent style, ensure that `composer fix-style` is run when you make changes
+2. To avoid introducing type violations, ensure that `composer stan` is run to identify any gaps and resolve them
 
 ## Security Considerations
 

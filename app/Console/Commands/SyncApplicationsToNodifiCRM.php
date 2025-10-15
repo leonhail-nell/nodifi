@@ -9,7 +9,7 @@ use App\NodifiCRM\Data\OpportunityData;
 use App\NodifiCRM\Data\TROGenerator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 class SyncApplicationsToNodifiCRM extends Command
 {
@@ -20,7 +20,7 @@ class SyncApplicationsToNodifiCRM extends Command
      */
     protected $signature = 'app:nodificrm:sync {groupId?} {applicationId?} {--csv} {--chunk=100}';
 
-    private Client $salesforce;
+    private SalesforceApi $salesforce;
 
     private TROGenerator $troGenerator;
 
@@ -31,7 +31,7 @@ class SyncApplicationsToNodifiCRM extends Command
 
     public function handle()
     {
-        $this->salesforce = app('forrest.nodificrm');
+        $this->salesforce = app('salesforce.nodificrm');
         $this->troGenerator = new TROGenerator($this->salesforce);
 
         $doCsv = $this->input->getOption('csv');
@@ -121,29 +121,17 @@ class SyncApplicationsToNodifiCRM extends Command
                 ]),
         );
 
-        $bulkJob = $this->salesforce->jobs('ingest', [
-            'method' => 'POST',
-            'body' => [
-                'object' => 'TRO_Nodifi_Loan_and_Application__c',
-                'externalIdFieldName' => 'Source_Application_ID__c',
-                'contentType' => 'CSV',
-                'operation' => 'upsert',
-            ],
-        ]);
+        $bulkApi = $this->salesforce->getBulkApi();
 
-        $this->salesforce->jobs("ingest/{$bulkJob['id']}/batches", [
-            'method' => 'PUT',
-            'headers' => [
-                'Content-Type' => 'text/csv',
-            ],
-            'body' => $csv,
-        ]);
+        $bulkJob = $bulkApi->createJobDirectly(
+            'TRO_Nodifi_Loan_and_Application__c',
+            ',',
+            "\n",
+            'upsert'
+        );
 
-        $this->salesforce->jobs("ingest/{$bulkJob['id']}/", [
-            'method' => 'PATCH',
-            'body' => [
-                'state' => 'UploadComplete',
-            ],
-        ]);
+        $bulkApi->uploadJobDataDirectly($bulkJob['id'], $csv);
+
+        $bulkApi->closeJobDirectly($bulkJob['id']);
     }
 }

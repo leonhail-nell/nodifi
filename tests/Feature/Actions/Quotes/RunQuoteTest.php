@@ -17,14 +17,12 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Lottery;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Feature\Actions\Quotes\Mocks\MockCanRunQuotes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    MatchesSnapshots::class,
     MocksGuzzle::class,
 )->group('Quotes');
 
@@ -68,12 +66,12 @@ it('runs a quote', function () {
     expect($result)->toBeInstanceOf(QuoteSettingData::class);
     expect($result->results)->toHaveCount(1);
     expect($result->results->first())->toBeInstanceOf(ResultData::class);
-    $this->assertMatchesSnapshot($result->results->toArray());
+    expect($result->results->toArray())->toMatchSnapshot();
 
     with(QuoteSetting::with('quote')->firstWhere('name', 'Test Quote.'), function ($quoteSetting) {
         expect($quoteSetting)->not->toBeNull();
         expect($quoteSetting->quote)->not->toBeNull();
-        $this->assertMatchesSnapshot($quoteSetting->only([
+        expect($quoteSetting->only([
             'user_id',
             'name',
             'loan_product',
@@ -96,7 +94,7 @@ it('runs a quote', function () {
             'date_of_birth',
             'customer_discount_rate',
             'comparison_rate',
-        ]));
+        ]))->toMatchSnapshot();
     });
 
     Lottery::determineResultsNormally();

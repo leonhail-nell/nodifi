@@ -10,6 +10,7 @@ use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
 use myoutdeskllc\SalesforcePhp\SalesforceApi;
+use Saloon\Exceptions\NoMockResponseFoundException;
 use Saloon\Http\Auth\TokenAuthenticator;
 use Saloon\Http\Faking\MockResponse;
 use Tests\SalesforceFixture;
@@ -82,7 +83,7 @@ describe(SalesforceApi::class, function () {
                 $this->getObject('abc123', []);
             }
         })->__invoke();
-    })->throws(InvalidArgumentException::class);
+    })->throws(NoMockResponseFoundException::class);
 
     it('handles a response that does not have one matching record', function () {
         Saloon::fake([

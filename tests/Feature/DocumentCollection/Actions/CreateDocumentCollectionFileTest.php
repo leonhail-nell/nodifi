@@ -20,6 +20,8 @@ beforeEach(function () {
     Queue::fake();
     Storage::fake();
     Notification::fake();
+
+    test()->travelTo('2025-09-28 14:42:38');
 });
 
 it('creates the record', function () {

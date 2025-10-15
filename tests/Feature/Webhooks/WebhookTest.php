@@ -11,16 +11,11 @@ use App\User;
 use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\URL;
-use Mockery\MockInterface;
 use Spatie\WebhookServer\CallWebhookJob;
-use Tests\Concerns\MocksForrest;
-use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    MocksGuzzle::class,
-    MocksForrest::class
 );
 
 beforeEach(function () {
@@ -311,18 +306,6 @@ it('sends delayed webhooks for finance logs created', function () {
             'referred_by_id' => $referrerUser,
             'referred_to_id' => ReferralHub::factory()->create(),
         ]);
-
-    $this->mockNodifiCrm(function (MockInterface $mock) {
-        $mock
-            ->shouldReceive('query')
-            ->with('SELECT Id from Opportunity WHERE NodifiApplication__c = \'1031150455346032640\'')
-            ->andReturn($this->createSuccessfulNodifiCrmQueryResult('Opportunity', '0059200000B4ZbxBAT'));
-
-        $mock
-            ->shouldReceive('query')
-            ->with('SELECT Id from FinanceLog__x WHERE Id__c = \'1234567891011121314\'')
-            ->andReturn($this->createSuccessfulNodifiCrmQueryResult('FinanceLog__x', '0059200000B4ZbxCOW'));
-    });
 
     // Create the webhook for both the create and update events
     WebhookSubscription::factory()->create([

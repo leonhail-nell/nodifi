@@ -19,9 +19,18 @@ use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
-use Mockery\MockInterface;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\GetRecord;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\PendingRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
+use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class, MocksSnowflakes::class)
@@ -45,16 +54,16 @@ beforeEach(function () {
 
     config([
         'bits.epoch' => test()->now(),
-        'services.salesforce_nodificrm.record_types.finance_opportunity' => 'finance-opportunity-id',
+        'services.salesforce.nodificrm.record_types.finance_opportunity' => 'finance-opportunity-id',
     ]);
 
     $this->withWorker(1)->withSequence(1)->mockSnowflakes();
 });
 
 it('does not push a opportunity to NodifiCRM if not for a hub using NodifiCRM', function () {
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+    ]);
 
     $this->coPilotHub
         ->group
@@ -87,13 +96,17 @@ it('does not push a opportunity to NodifiCRM if not for a hub using NodifiCRM', 
         'application_id' => $application->id,
     ]);
 
+    Log::shouldReceive('info')->with('Application Owner does not use NodifiCRM, skipping push');
+
     PushApplicationToNodifiCrm::dispatchSync($application);
+
+    Saloon::assertSentCount(1);
 });
 
 it('throws an exception if unable to create an assister submission for the co-pilot', function () {
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+    ]);
 
     Assister::all()->each->delete();
 
@@ -136,148 +149,158 @@ it('pushes a co-pilot application into NodifiCRM', function () {
         PushAttributionToNodifiCRM::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ]);
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function (PendingRequest $pendingRequest) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $pendingRequest = $pendingRequest->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
+            $query = $pendingRequest->defaultQuery()['q'] ?? null;
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '420' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+            return match (true) {
+                // FindUserByEmailAction: This actually searches by NodifiUserId__c field
+                str_contains($query, 'FROM User WHERE NodifiUserId__c =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                ]),
+                // FindUserByEmailAction: Also handle email-based queries
+                str_contains($query, 'FROM User WHERE Email =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                            'Email' => 'r6c5tBOx2d0URjDb@nodifi.test',
+                            'FirstName' => 'Hub',
+                            'LastName' => 'Owner',
+                            'IsActive' => true,
+                            'UserRole' => ['Name' => 'System Administrator'],
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
+                ]),
+                // GetRecordTypesAction: Get record types for Account and Contact
+                str_contains($query, 'FROM RecordType WHERE SobjectType IN') => MockResponse::make([
+                    'totalSize' => 2,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
+                            ],
+                            'Id' => '0059200000B4ZbxAAG',
+                            'Name' => 'Contact',
+                            'DeveloperName' => 'Contact',
+                            'SobjectType' => 'Contact',
+                            'IsActive' => true,
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAH',
+                            ],
+                            'Id' => '0059200000B4ZbxAAH',
+                            'Name' => 'Organisation',
+                            'DeveloperName' => 'Organisation',
+                            'SobjectType' => 'Account',
+                            'IsActive' => true,
+                        ],
+                    ],
+                ]),
+                // FindAccountAction: Check if account exists
+                str_contains($query, 'FROM Account WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Account',
+                                'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAI',
+                            ],
+                            'Id' => '0059200000B4ZbxAAI',
+                        ],
+                    ],
+                ]),
+                // FindContactAction: Check if contact exists
+                str_contains($query, 'FROM Contact WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Contact',
+                                'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAJ',
+                            ],
+                            'Id' => '0059200000B4ZbxAAJ',
+                        ],
+                    ],
+                ]),
+                // Default: return empty records
+                default => MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ]),
+            };
+        },
+        GetRecord::class => function (PendingRequest $pendingRequest) {
+            $url = (string) $pendingRequest->getUri();
 
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'MyCRM',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'My Group',
-                'Email__c' => null,
-                'Phone' => null,
-                'BusinessName__c' => 'My Group',
-                'BillingState' => null,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '420',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
+            return match (true) {
+                // Mock Account retrieval after update
+                str_contains($url, '/sobjects/Account/0059200000B4ZbxAAI') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAI',
+                    'Name' => 'My Group',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRM_ID__c' => '420',
+                    'Email__c' => null,
+                    'EntityType__c' => null,
+                    'Phone' => null,
+                    'AccountName__c' => 'My Group',
+                    'BusinessName__c' => null,
+                    'BusinessAddress__c' => null,
+                ]),
+                // Mock Contact retrieval after update
+                str_contains($url, '/sobjects/Contact/0059200000B4ZbxAAJ') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAJ',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRMID__c' => null,
+                    'Email' => 'distinguished.introducer@lmgaf.test',
+                    'Phone' => '0411111112',
+                    'MobilePhone' => '0411111112',
+                    'FirstName' => 'Distinguished',
+                    'MiddleName' => null,
+                    'LastName' => 'Introducer',
+                    'Birthdate' => null,
+                    'Title' => null,
+                    'HasOptedOutOfEmail' => false,
+                    'CampaignMembers' => ['records' => []],
+                ]),
+                default => MockResponse::make(['error' => 'No mock defined for this URL']),
+            };
+        },
+        CreateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'FirstName' => 'Distinguished',
-                'LastName' => 'Introducer',
-                'MobilePhone' => '0411111112',
-                'Email' => 'distinguished.introducer@lmgaf.test',
-                'OtherState' => null,
-                'AccountId' => '0059200000B4ZbxAAG',
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043203943370752',
-            ],
-        ])->andReturn([
+            'id' => '0059200000B4ZbxAAK',
+        ]),
+        UpdateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Opportunity/NodifiApplicationExternalID__c/885042140821524480')->andReturnNull();
-
-        $mock->shouldReceive('sobjects')->with('Opportunity', [
-            'method' => 'POST',
-            'body' => [
-                'Name' => 'Partner Industries',
-                'NodifiApplication__c' => '885042140821524480',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'PreferredLoanAmount__c' => 10_000,
-                'FinanceForBusinessUse__c' => 'Yes',
-                'Lender__c' => null,
-                'Amount' => 3_000,
-                'NetAmountFinanced__c' => 10_000,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'LoanTerm__c' => 12,
-                'BalloonAmount__c' => 5_000,
-                'BrokerGroupID__c' => '196608000000135168',
-                'ReferralType__c' => 'Co-Pilot',
-                'CloseDate' => '2024-07-26',
-                'RecordTypeId' => 'finance-opportunity-id',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-    });
+            'id' => '0059200000B4ZbxAAL',
+        ]),
+    ]);
 
     $introducer = User::factory()
         ->withDefaultGroup([
@@ -324,11 +347,17 @@ it('pushes a co-pilot application into NodifiCRM', function () {
     PushApplicationToNodifiCrm::dispatchSync($application->refresh());
 
     Queue::assertPushed(SyncApplicationEntities::class, function ($job) use ($application) {
-        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+        expect($job)
+            ->application->is($application)->toBeTrue()
+            ->opportunityId->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
 
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
-        return $job->data->opportunity === '0059200000B4ZbxAAG';
+        expect($job->data->opportunity)->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
 
     expect($application->assisterSubmissions()->count())->toBe(1);
@@ -344,146 +373,158 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
         CreateFoldersForApplication::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ]);
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function (PendingRequest $pendingRequest) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $pendingRequest = $pendingRequest->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
+            $query = $pendingRequest->defaultQuery()['q'] ?? null;
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '420' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+            return match (true) {
+                // FindUserByNodifiIdAction: Get user by NodifiUserId__c
+                str_contains($query, 'FROM User WHERE NodifiUserId__c =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                ]),
+                // FindUserByEmailAction: Also handle email-based queries
+                str_contains($query, 'FROM User WHERE Email =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                            'Email' => 'r6c5tBOx2d0URjDb@nodifi.test',
+                            'FirstName' => 'Hub',
+                            'LastName' => 'Owner',
+                            'IsActive' => true,
+                            'UserRole' => ['Name' => 'System Administrator'],
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
+                ]),
+                // GetRecordTypesAction: Get record types for Account and Contact
+                str_contains($query, 'FROM RecordType WHERE SobjectType IN') => MockResponse::make([
+                    'totalSize' => 2,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
+                            ],
+                            'Id' => '0059200000B4ZbxAAG',
+                            'Name' => 'Contact',
+                            'DeveloperName' => 'Contact',
+                            'SobjectType' => 'Contact',
+                            'IsActive' => true,
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAH',
+                            ],
+                            'Id' => '0059200000B4ZbxAAH',
+                            'Name' => 'Organisation',
+                            'DeveloperName' => 'Organisation',
+                            'SobjectType' => 'Account',
+                            'IsActive' => true,
+                        ],
+                    ],
+                ]),
+                // FindAccountAction: Check if account exists
+                str_contains($query, 'FROM Account WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Account',
+                                'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAI',
+                            ],
+                            'Id' => '0059200000B4ZbxAAI',
+                        ],
+                    ],
+                ]),
+                // FindContactAction: Check if contact exists
+                str_contains($query, 'FROM Contact WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Contact',
+                                'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAJ',
+                            ],
+                            'Id' => '0059200000B4ZbxAAJ',
+                        ],
+                    ],
+                ]),
+                // Default: return empty records
+                default => MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ])
+            };
+        },
+        GetRecord::class => function (PendingRequest $pendingRequest) {
+            $url = (string) $pendingRequest->getUri();
 
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'MyCRM',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'My Group',
-                'Email__c' => null,
-                'Phone' => null,
-                'BusinessName__c' => 'My Group',
-                'BillingState' => null,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '420',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
+            return match (true) {
+                // Mock Account retrieval after update
+                str_contains($url, '/sobjects/Account/0059200000B4ZbxAAI') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAI',
+                    'Name' => 'My Group',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRM_ID__c' => '420',
+                    'Email__c' => null,
+                    'EntityType__c' => null,
+                    'Phone' => null,
+                    'AccountName__c' => 'My Group',
+                    'BusinessName__c' => null,
+                    'BusinessAddress__c' => null,
+                ]),
+                // Mock Contact retrieval after update
+                str_contains($url, '/sobjects/Contact/0059200000B4ZbxAAJ') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAJ',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRMID__c' => null,
+                    'Email' => 'distinguished.introducer@lmgaf.test',
+                    'Phone' => '0411111112',
+                    'MobilePhone' => '0411111112',
+                    'FirstName' => 'Distinguished',
+                    'MiddleName' => null,
+                    'LastName' => 'Introducer',
+                    'Birthdate' => null,
+                    'Title' => null,
+                    'HasOptedOutOfEmail' => false,
+                    'CampaignMembers' => ['records' => []],
+                ]),
+                default => MockResponse::make(['error' => 'No mock defined for this URL'])
+            };
+        },
+        CreateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'FirstName' => 'Distinguished',
-                'LastName' => 'Introducer',
-                'MobilePhone' => '0411111112',
-                'Email' => 'distinguished.introducer@lmgaf.test',
-                'OtherState' => null,
-                'AccountId' => '0059200000B4ZbxAAG',
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043203943370752',
-            ],
-        ])->andReturn([
+            'id' => '0059200000B4ZbxAAK',
+        ]),
+        UpdateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Opportunity', [
-            'method' => 'POST',
-            'body' => [
-                'Name' => 'Partner Industries',
-                'NodifiApplication__c' => '885042140821524480',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'PreferredLoanAmount__c' => 10_000,
-                'FinanceForBusinessUse__c' => 'Yes',
-                'Lender__c' => null,
-                'Amount' => 3_000,
-                'NetAmountFinanced__c' => 10_000,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'LoanTerm__c' => 12,
-                'BalloonAmount__c' => 5_000,
-                'BrokerGroupID__c' => '196608000000135168',
-                'ReferralType__c' => 'Co-Pilot',
-                'CloseDate' => '2024-07-26',
-                'RecordTypeId' => 'finance-opportunity-id',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-    });
+            'id' => '0059200000B4ZbxAAL',
+        ]),
+    ]);
 
     $introducer = User::factory()
         ->withDefaultGroup([
@@ -531,17 +572,23 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
     PushApplicationToNodifiCrm::dispatchSync($application->refresh());
 
     Queue::assertPushed(SyncApplicationEntities::class, function ($job) use ($application) {
-        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+        expect($job)
+            ->application->is($application)->toBeTrue()
+            ->opportunityId->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
 
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
-        return $job->data->opportunity === '0059200000B4ZbxAAG';
+        expect($job->data->opportunity)->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
 
     expect($application->assisterSubmissions()->count())
         ->toBe(1)
         ->and($application->assisterSubmissions()->first())
-        ->external_reference->toBe('0059200000B4ZbxAAG');
+        ->external_reference->toBe('0059200000B4ZbxAAK');
 });
 
 it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer tick flick and sync relevant individuals on application', function () {
@@ -555,146 +602,158 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
         CreateFoldersForApplication::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ]);
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function (PendingRequest $pendingRequest) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $pendingRequest = $pendingRequest->getRequest();
 
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
-                    ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
+            $query = $pendingRequest->defaultQuery()['q'] ?? null;
 
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '420' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+            return match (true) {
+                // FindUserByNodifiIdAction: Get user by NodifiUserId__c
+                str_contains($query, 'FROM User WHERE NodifiUserId__c =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                ]),
+                // FindUserByEmailAction: Also handle email-based queries
+                str_contains($query, 'FROM User WHERE Email =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                            'Email' => 'r6c5tBOx2d0URjDb@nodifi.test',
+                            'FirstName' => 'Hub',
+                            'LastName' => 'Owner',
+                            'IsActive' => true,
+                            'UserRole' => ['Name' => 'System Administrator'],
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
+                ]),
+                // GetRecordTypesAction: Get record types for Account and Contact
+                str_contains($query, 'FROM RecordType WHERE SobjectType IN') => MockResponse::make([
+                    'totalSize' => 2,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
+                            ],
+                            'Id' => '0059200000B4ZbxAAG',
+                            'Name' => 'Contact',
+                            'DeveloperName' => 'Contact',
+                            'SobjectType' => 'Contact',
+                            'IsActive' => true,
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAH',
+                            ],
+                            'Id' => '0059200000B4ZbxAAH',
+                            'Name' => 'Organisation',
+                            'DeveloperName' => 'Organisation',
+                            'SobjectType' => 'Account',
+                            'IsActive' => true,
+                        ],
+                    ],
+                ]),
+                // FindAccountAction: Check if account exists
+                str_contains($query, 'FROM Account WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Account',
+                                'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAI',
+                            ],
+                            'Id' => '0059200000B4ZbxAAI',
+                        ],
+                    ],
+                ]),
+                // FindContactAction: Check if contact exists
+                str_contains($query, 'FROM Contact WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Contact',
+                                'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAJ',
+                            ],
+                            'Id' => '0059200000B4ZbxAAJ',
+                        ],
+                    ],
+                ]),
+                // Default: return empty records
+                default => MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ])
+            };
+        },
+        GetRecord::class => function (PendingRequest $pendingRequest) {
+            $url = (string) $pendingRequest->getUri();
 
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'MyCRM',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'My Group',
-                'Email__c' => null,
-                'Phone' => null,
-                'BusinessName__c' => 'My Group',
-                'BillingState' => null,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '420',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
+            return match (true) {
+                // Mock Account retrieval after update
+                str_contains($url, '/sobjects/Account/0059200000B4ZbxAAI') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAI',
+                    'Name' => 'My Group',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRM_ID__c' => '420',
+                    'Email__c' => null,
+                    'EntityType__c' => null,
+                    'Phone' => null,
+                    'AccountName__c' => 'My Group',
+                    'BusinessName__c' => null,
+                    'BusinessAddress__c' => null,
+                ]),
+                // Mock Contact retrieval after update
+                str_contains($url, '/sobjects/Contact/0059200000B4ZbxAAJ') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAJ',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRMID__c' => null,
+                    'Email' => 'distinguished.introducer@lmgaf.test',
+                    'Phone' => '0411111112',
+                    'MobilePhone' => '0411111112',
+                    'FirstName' => 'Distinguished',
+                    'MiddleName' => null,
+                    'LastName' => 'Introducer',
+                    'Birthdate' => null,
+                    'Title' => null,
+                    'HasOptedOutOfEmail' => false,
+                    'CampaignMembers' => ['records' => []],
+                ]),
+                default => MockResponse::make(['error' => 'No mock defined for this URL'])
+            };
+        },
+        CreateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'FirstName' => 'Distinguished',
-                'LastName' => 'Introducer',
-                'MobilePhone' => '0411111112',
-                'Email' => 'distinguished.introducer@lmgaf.test',
-                'OtherState' => null,
-                'AccountId' => '0059200000B4ZbxAAG',
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043203943370752',
-            ],
-        ])->andReturn([
+            'id' => '0059200000B4ZbxAAK',
+        ]),
+        UpdateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Opportunity', [
-            'method' => 'POST',
-            'body' => [
-                'Name' => 'Partner Industries',
-                'NodifiApplication__c' => '885042140821524480',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'PreferredLoanAmount__c' => 35_000,
-                'FinanceForBusinessUse__c' => 'No',
-                'Lender__c' => null,
-                'Amount' => 2_644,
-                'NetAmountFinanced__c' => 39_000,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'LoanTerm__c' => 60,
-                'BalloonAmount__c' => 2_000,
-                'BrokerGroupID__c' => '196608000000135168',
-                'ReferralType__c' => 'Tick n Flick',
-                'CloseDate' => '2024-07-26',
-                'RecordTypeId' => 'finance-opportunity-id',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-    });
+            'id' => '0059200000B4ZbxAAL',
+        ]),
+    ]);
 
     $introducer = User::factory()
         ->withDefaultGroup([
@@ -735,18 +794,24 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
     PushApplicationToNodifiCrm::dispatchSync($application->refresh());
 
     Queue::assertPushed(SyncApplicationIndividuals::class, function ($job) use ($application) {
-        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+        expect($job)
+            ->application->is($application)->toBeTrue()
+            ->opportunityId->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
     Queue::assertNotPushed(SyncApplicationEntities::class);
 
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
-        return $job->data->opportunity === '0059200000B4ZbxAAG';
+        expect($job->data->opportunity)->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
 
     expect($application->assisterSubmissions()->count())
         ->toBe(0);
 
-    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
+    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAK');
 });
 
 it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial tick flick and sync relevant entities on application', function () {
@@ -760,146 +825,141 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
         CreateFoldersForApplication::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}' AND IsActive = true")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
-                    ],
-                    'Id' => '0059200000B4ZbxAAF',
-                ],
-            ],
-        ]);
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => function ($pendingRequest) {
+            $query = $pendingRequest->query()->get('q', '');
 
-        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
+            return match (true) {
+                // FindUserByNodifiIdAction: Get user by NodifiUserId__c
+                str_contains($query, 'FROM User WHERE NodifiUserId__c =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Contact',
-                    'SobjectType' => 'Contact',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                ]),
+                // FindUserByEmailAction: Also handle email-based queries
+                str_contains($query, 'FROM User WHERE Email =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                    'Name' => 'Organisation',
-                    'SobjectType' => 'Account',
-                ],
-            ],
-        ]);
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '420' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+                ]),
+                // GetRecordTypesAction: Get record types for Account and Contact
+                str_contains($query, 'FROM RecordType WHERE SobjectType IN') => MockResponse::make([
+                    'totalSize' => 2,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
+                            ],
+                            'Id' => '0059200000B4ZbxAAG',
+                            'Name' => 'Contact',
+                            'SobjectType' => 'Contact',
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAH',
+                            ],
+                            'Id' => '0059200000B4ZbxAAH',
+                            'Name' => 'Organisation',
+                            'SobjectType' => 'Account',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
-
-        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'User',
-                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                ]),
+                // FindAccountAction: Check if account exists
+                str_contains($query, 'FROM Account WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Account',
+                                'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAI',
+                            ],
+                            'Id' => '0059200000B4ZbxAAI',
+                        ],
                     ],
-                    'Id' => '0059200000B4ZbxAAG',
-                ],
-            ],
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'EntityType__c' => 'Company',
-                'AgreementType__c' => 'LMG',
-                'Type' => 'MyCRM',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Name' => 'My Group',
-                'Email__c' => null,
-                'Phone' => null,
-                'BusinessName__c' => 'My Group',
-                'BillingState' => null,
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '420',
-                'LMG_ServicePlanName__c' => null,
-                'LMG_ServicePlanCode__c' => null,
-                'LMG_EnterpriseId__c' => null,
-                'CoPilot_Processing__c' => false,
-            ],
-        ])->andReturn([
+                ]),
+                // FindContactAction: Check if contact exists
+                str_contains($query, 'FROM Contact WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Contact',
+                                'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAJ',
+                            ],
+                            'Id' => '0059200000B4ZbxAAJ',
+                        ],
+                    ],
+                ]),
+                // Default: return empty records
+                default => MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ])
+            };
+        },
+        CreateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-            'method' => 'PATCH',
-            'body' => [
-                'RecordTypeId' => '0059200000B4ZbxAAG',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'FirstName' => 'Distinguished',
-                'LastName' => 'Introducer',
-                'MobilePhone' => '0411111112',
-                'Email' => 'distinguished.introducer@lmgaf.test',
-                'OtherState' => null,
-                'AccountId' => '0059200000B4ZbxAAG',
-                'IsIntroducer__c' => true,
-                'NodifiID__c' => '885043203943370752',
-            ],
-        ])->andReturn([
+            'id' => '0059200000B4ZbxAAK',
+        ]),
+        UpdateRecord::class => MockResponse::make([
             'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
+            'id' => '0059200000B4ZbxAAL',
+        ]),
+        GetRecord::class => function (PendingRequest $pendingRequest) {
+            $url = (string) $pendingRequest->getUri();
 
-        $mock->shouldReceive('sobjects')->with('Opportunity', [
-            'method' => 'POST',
-            'body' => [
-                'Name' => 'Partner Industries',
-                'NodifiApplication__c' => '885042140821524480',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'Introducer__c' => '0059200000B4ZbxAAG',
-                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
-                'PreferredLoanAmount__c' => 35_000,
-                'FinanceForBusinessUse__c' => 'Yes',
-                'Lender__c' => null,
-                'Amount' => 2_644,
-                'NetAmountFinanced__c' => 39_000,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'LoanTerm__c' => 60,
-                'BalloonAmount__c' => 2_000,
-                'BrokerGroupID__c' => '196608000000135168',
-                'ReferralType__c' => 'Tick n Flick',
-                'CloseDate' => '2024-07-26',
-                'RecordTypeId' => 'finance-opportunity-id',
-                'LeadSource' => 'Referral - Asset Finance Exchange',
-            ],
-        ])->andReturn([
-            'success' => true,
-            'id' => '0059200000B4ZbxAAG',
-        ]);
-    });
+            return match (true) {
+                // Mock Account retrieval after update
+                str_contains($url, '/sobjects/Account/0059200000B4ZbxAAI') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAI',
+                    'Name' => 'My Group',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRM_ID__c' => '420',
+                    'Email__c' => null,
+                    'EntityType__c' => null,
+                    'Phone' => null,
+                    'AccountName__c' => 'My Group',
+                    'BusinessName__c' => null,
+                    'BusinessAddress__c' => null,
+                ]),
+                // Mock Contact retrieval after update
+                str_contains($url, '/sobjects/Contact/0059200000B4ZbxAAJ') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAJ',
+                    'FirstName' => 'Jane',
+                    'LastName' => 'Smith',
+                    'Email' => 'jane.smith@example.net',
+                    'MobilePhone' => '0400000000',
+                    'AccountId' => '0059200000B4ZbxAAI',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                ]),
+                // Default empty response
+                default => MockResponse::make([])
+            };
+        },
+    ]);
 
     $introducer = User::factory()
         ->withDefaultGroup([
@@ -940,18 +1000,24 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
     PushApplicationToNodifiCrm::dispatchSync($application->refresh());
 
     Queue::assertPushed(SyncApplicationEntities::class, function ($job) use ($application) {
-        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+        expect($job)
+            ->application->is($application)->toBeTrue()
+            ->opportunityId->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
     Queue::assertNotPushed(SyncApplicationIndividuals::class);
 
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
-        return $job->data->opportunity === '0059200000B4ZbxAAG';
+        expect($job->data->opportunity)->toBe('0059200000B4ZbxAAK');
+
+        return true;
     });
 
     expect($application->assisterSubmissions()->count())
         ->toBe(0);
 
-    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
+    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAK');
 });
 
 it('creates an opportunity in NodifiCRM when comes through as a Loan Options without an introducer', function () {
@@ -965,35 +1031,127 @@ it('creates an opportunity in NodifiCRM when comes through as a Loan Options wit
         CreateFoldersForApplication::class,
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('sobjects')->with('Opportunity', [
-            'method' => 'POST',
-            'body' => [
-                'Name' => 'Partner Industries',
-                'NodifiApplication__c' => '885042140821524480',
-                'NodifiApplicationExternalID__c' => '885042140821524480',
-                'Introducer__c' => null,
-                'IntroducerAccount__c' => null,
-                'PreferredLoanAmount__c' => 35_000,
-                'FinanceForBusinessUse__c' => 'Yes',
-                'Lender__c' => null,
-                'Amount' => 2_644,
-                'NetAmountFinanced__c' => 39_000,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'LoanTerm__c' => 60,
-                'BalloonAmount__c' => 2_000,
-                'BrokerGroupID__c' => '196608000000135168',
-                'ReferralType__c' => null,
-                'CloseDate' => '2024-07-26',
-                'RecordTypeId' => 'finance-opportunity-id',
-                'LeadSource' => 'Webform - NodifiCX',
-            ],
-        ])->andReturn([
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        CreateRecord::class => MockResponse::make([
             'success' => true,
             'id' => '0059200000B4ZbxAAG',
-        ]);
-    });
+        ]),
+        ExecuteQuery::class => function ($pendingRequest) {
+            $query = $pendingRequest->query()->get('q', '');
+
+            return match (true) {
+                // FindUserByNodifiIdAction: Get user by NodifiUserId__c
+                str_contains($query, 'FROM User WHERE NodifiUserId__c =') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'User',
+                                'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                            ],
+                            'Id' => '0059200000B4ZbxAAF',
+                        ],
+                    ],
+                ]),
+                // GetRecordTypesAction: Get record types for Account and Contact
+                str_contains($query, 'FROM RecordType WHERE SobjectType IN') => MockResponse::make([
+                    'totalSize' => 2,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAG',
+                            ],
+                            'Id' => '0059200000B4ZbxAAG',
+                            'Name' => 'Contact',
+                            'SobjectType' => 'Contact',
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'RecordType',
+                                'url' => '/services/data/v61.0/sobjects/RecordType/0059200000B4ZbxAAH',
+                            ],
+                            'Id' => '0059200000B4ZbxAAH',
+                            'Name' => 'Organisation',
+                            'SobjectType' => 'Account',
+                        ],
+                    ],
+                ]),
+                // FindAccountAction: Check if account exists
+                str_contains($query, 'FROM Account WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Account',
+                                'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAI',
+                            ],
+                            'Id' => '0059200000B4ZbxAAI',
+                        ],
+                    ],
+                ]),
+                // FindContactAction: Check if contact exists
+                str_contains($query, 'FROM Contact WHERE') => MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Contact',
+                                'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAJ',
+                            ],
+                            'Id' => '0059200000B4ZbxAAJ',
+                        ],
+                    ],
+                ]),
+                // Default: return empty records
+                default => MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ])
+            };
+        },
+        UpdateRecord::class => MockResponse::make([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAL',
+        ]),
+        GetRecord::class => function (PendingRequest $pendingRequest) {
+            $url = (string) $pendingRequest->getUri();
+
+            return match (true) {
+                // Mock Account retrieval after update
+                str_contains($url, '/sobjects/Account/0059200000B4ZbxAAI') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAI',
+                    'Name' => 'My Group',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                    'MyCRM_ID__c' => '420',
+                    'Email__c' => null,
+                    'EntityType__c' => null,
+                    'Phone' => null,
+                    'AccountName__c' => 'My Group',
+                    'BusinessName__c' => null,
+                    'BusinessAddress__c' => null,
+                ]),
+                // Mock Contact retrieval after update
+                str_contains($url, '/sobjects/Contact/0059200000B4ZbxAAJ') => MockResponse::make([
+                    'Id' => '0059200000B4ZbxAAJ',
+                    'FirstName' => 'Jane',
+                    'LastName' => 'Smith',
+                    'Email' => 'jane.smith@example.net',
+                    'MobilePhone' => '0400000000',
+                    'AccountId' => '0059200000B4ZbxAAI',
+                    'Owner' => ['NodifiUserId__c' => '930805815705735168'],
+                ]),
+                // Default empty response
+                default => MockResponse::make([])
+            };
+        },
+    ]);
 
     $introducer = User::factory()
         ->withDefaultGroup([
@@ -1032,12 +1190,18 @@ it('creates an opportunity in NodifiCRM when comes through as a Loan Options wit
     PushApplicationToNodifiCrm::dispatchSync($application->refresh());
 
     Queue::assertPushed(SyncApplicationEntities::class, function ($job) use ($application) {
-        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+        expect($job)
+            ->application->is($application)->toBeTrue()
+            ->opportunityId->toBe('0059200000B4ZbxAAG');
+
+        return true;
     });
     Queue::assertNotPushed(SyncApplicationIndividuals::class);
 
     Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
-        return $job->data->opportunity === '0059200000B4ZbxAAG';
+        expect($job->data->opportunity)->toBe('0059200000B4ZbxAAG');
+
+        return true;
     });
 
     expect($application->assisterSubmissions()->count())

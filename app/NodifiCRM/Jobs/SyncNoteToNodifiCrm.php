@@ -8,7 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Note;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
@@ -20,7 +20,7 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         public Note $brokerNote,
     ) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         if (! $this->application->group?->usesNodifiCrm()) {
             return;
@@ -35,7 +35,7 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $opportunityId = data_get($salesforce->query(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id');
+        $opportunityId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id');
         $leadId = $this->application->lead?->nodifi_crm_reference;
 
         throw_if(
@@ -43,15 +43,12 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             new RuntimeException('NodifiCRM ID is not set on the application or lead.'),
         );
 
-        $salesforce->sobjects('File_Note__c', [
-            'method' => 'POST',
-            'body' => array_filter([
-                'Subject__c' => $this->brokerNote->subject ?: 'Broker Note',
-                'Note_Body__c' => $this->brokerNote->content ?: 'No text provided',
-                'Related_Lead__c' => $opportunityId ? null : $leadId,
-                'Related_Opportunity__c' => $opportunityId,
-                'Is_Public__c' => $this->brokerNote->public,
-            ]),
-        ]);
+        $salesforce->createRecord('File_Note__c', array_filter([
+            'Subject__c' => $this->brokerNote->subject ?: 'Broker Note',
+            'Note_Body__c' => $this->brokerNote->content ?: 'No text provided',
+            'Related_Lead__c' => $opportunityId ? null : $leadId,
+            'Related_Opportunity__c' => $opportunityId,
+            'Is_Public__c' => $this->brokerNote->public,
+        ]));
     }
 }

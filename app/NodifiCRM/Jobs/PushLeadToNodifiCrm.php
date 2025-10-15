@@ -12,11 +12,15 @@ use App\Models\Application\Note;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Data\AttributionData;
+use App\Salesforce\Actions\CreateLeadAction;
+use App\Salesforce\Actions\FindAccountAction;
+use App\Salesforce\Actions\FindContactAction;
+use App\Salesforce\Actions\FindUserByNodifiIdAction;
+use App\Salesforce\Exceptions\UnexpectedRecordsException;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
 
 class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
@@ -24,8 +28,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function __construct(public Lead $lead) {}
 
-    public function handle(Client $salesforce): void
-    {
+    public function handle(
+        FindUserByNodifiIdAction $findUser,
+        CreateLeadAction $createLead,
+        FindAccountAction $findAccount,
+        FindContactAction $findContact,
+    ): void {
         if (filled($this->lead->nodifi_crm_reference)) {
             Log::info('Lead already pushed to NodifiCRM, skipping duplicate push');
 
@@ -41,15 +49,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        if (! $this->lead->application) {
-            return;
-        }
-
-        if (! $this->lead->application->owner) {
-            return;
-        }
-
-        if (! $this->lead->application->group->usesNodifiCrm()) {
+        if (! $this->lead->application?->owner || ! $this->lead->application->group->usesNodifiCrm()) {
             return;
         }
 
@@ -81,24 +81,45 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'IsIntegration__c' => true,
         ]);
 
-        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $this->lead->application->owner->id)), 'records.0.Id');
+        try {
+            $salesforceUser = $findUser->__invoke($this->lead->application->owner->email);
+        } catch (UnexpectedRecordsException $e) {
+            Log::error('Could not identify Salesforce user for lead owner', [
+                'owner_id' => $this->lead->application->owner->id,
+                'email' => $this->lead->application->owner->email,
+                'message' => $e->getMessage(),
+            ]);
+
+            return;
+        }
 
         if (filled($introducer = $this->lead->application->referredBy)) {
-            $shouldSyncIntroducer = is_null($introducer->nodificrm_id) && is_null($introducer->defaultGroup?->nodificrm_id);
+            $shouldSyncIntroducer = ! $introducer->nodificrm_id && ! $introducer->defaultGroup?->nodificrm_id;
 
-            if ($shouldSyncIntroducer) {
-                SyncIntroducer::dispatchSync(
-                    $introducer,
-                    $this->lead->application->owner
-                );
+            if ($shouldSyncIntroducer && $introducer->defaultGroup) {
+                SyncIntroducer::dispatchSync($introducer, $this->lead->application->owner);
+
+                try {
+                    $data['IntroducerAccount__c'] = $findAccount->__invoke((string) $introducer->defaultGroup->id, $salesforceUser->id)->id;
+                } catch (UnexpectedRecordsException $e) {
+                    Log::warning('Failed to find introducer account', [
+                        'introducer_group_id' => $introducer->defaultGroup->id,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+
+                try {
+                    $data['Introducer__c'] = $findContact->__invoke((string) $introducer->id, $salesforceUser->id)->id;
+                } catch (UnexpectedRecordsException $e) {
+                    Log::warning('Failed to find introducer contact', [
+                        'introducer_id' => $introducer->id,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            } else {
+                $data['IntroducerAccount__c'] = $introducer->defaultGroup?->nodificrm_id;
+                $data['Introducer__c'] = $introducer->nodificrm_id;
             }
-
-            $data['IntroducerAccount__c'] = $shouldSyncIntroducer
-                ? data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup?->id, $ownerId)), 'records.0.Id')
-                : $introducer->defaultGroup?->nodificrm_id;
-            $data['Introducer__c'] = $shouldSyncIntroducer
-                ? data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id')
-                : $introducer->nodificrm_id;
         }
 
         $privateIntroducer = IntroducerData::fromLead($this->lead);
@@ -106,53 +127,62 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         if ($privateIntroducer->shouldCreate()) {
             SyncPrivateIntroducer::dispatchSync($privateIntroducer, $this->lead->application->owner);
 
-            $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->businessHash(), $ownerId)), 'records.0.Id');
-            $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->individualHash(), $ownerId)), 'records.0.Id');
+            try {
+                $data['IntroducerAccount__c'] = $findAccount->__invoke($privateIntroducer->businessHash(), $salesforceUser->id)->id;
+            } catch (UnexpectedRecordsException $e) {
+                Log::warning('Failed to find private introducer account', [
+                    'business_hash' => $privateIntroducer->businessHash(),
+                    'error' => $e->getMessage(),
+                ]);
+            }
+
+            try {
+                $data['Introducer__c'] = $findContact->__invoke($privateIntroducer->individualHash(), $salesforceUser->id)->id;
+            } catch (UnexpectedRecordsException $e) {
+                Log::warning('Failed to find private introducer contact', [
+                    'individual_hash' => $privateIntroducer->individualHash(),
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
 
         // Some forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
         if ($this->lead->form->isNodifiCX() || $this->lead->form->isEmbr()) {
-            $data['OwnerId'] = $ownerId;
+            $data['OwnerId'] = $salesforceUser->id;
             $data['Direct_Allocation__c'] = true;
         }
 
         try {
             Log::info('Push Lead to NodifiCRM', ['data' => $data]);
-            $response = $salesforce->sobjects('Lead', [
-                'method' => 'POST',
-                'body' => $data,
+
+            $lead = $createLead->__invoke($data);
+
+            Log::info('Lead pushed to NodifiCRM', ['lead_id' => $lead->id]);
+
+            $this->lead->update([
+                'nodifi_crm_reference' => $lead->id,
             ]);
 
-            if (data_get($response, 'success') === true) {
-                Log::info('Lead pushed to NodifiCRM', ['response' => $response]);
+            $noteContent = $this->formatNotes(
+                $this->lead->notes,
+                Purchase::tryFrom($this->lead->purchase_1_kind)
+            ).UtmData::fromLead($this->lead)->asNotesString();
 
-                $this->lead->update([
-                    'nodifi_crm_reference' => data_get($response, 'id'),
-                ]);
+            $note = Note::create([
+                'application_id' => $this->lead->application->id,
+                'content' => $noteContent,
+                'subject' => 'Submission Notes',
+                'public' => true,
+                'created_by_id' => $introducer?->id ?: $this->lead->application->owner->id,
+            ]);
 
-                $noteContent = $this->formatNotes(
-                    $this->lead->notes,
-                    Purchase::tryFrom($this->lead->purchase_1_kind)
-                ).UtmData::fromLead($this->lead)->asNotesString();
+            SyncNoteToNodifiCrm::dispatch($this->lead->application, $note);
 
-                $note = Note::create([
-                    'application_id' => $this->lead->application->id,
-                    'content' => $noteContent,
-                    'subject' => 'Submission Notes',
-                    'public' => true,
-                    'created_by_id' => $introducer?->id ?: $this->lead->application->owner->id,
-                ]);
-
-                SyncNoteToNodifiCrm::dispatch($this->lead->application, $note);
-
-                PushAttributionToNodifiCRM::dispatch(AttributionData::fromLeadAndIntroducer(
-                    lead: $this->lead,
-                    introducerAccount: $data['IntroducerAccount__c'] ?? null,
-                    introducerContact: $data['Introducer__c'] ?? null,
-                ));
-            } else {
-                Log::info('Lead not pushed to NodifiCRM', ['response' => $response]);
-            }
+            PushAttributionToNodifiCRM::dispatch(AttributionData::fromLeadAndIntroducer(
+                lead: $this->lead,
+                introducerAccount: $data['IntroducerAccount__c'] ?? null,
+                introducerContact: $data['Introducer__c'] ?? null,
+            ));
         } catch (Exception $e) {
             Log::error('Error pushing lead to NodifiCrm', [
                 'data' => $data,
@@ -164,11 +194,13 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     private function formatNotes(?string $notes, ?Purchase $purchaseKind): ?string
     {
-        return match (true) {
-            filled($notes) && filled($purchaseKind) => sprintf('%s \n\nLoan Purpose: %s', $notes, $purchaseKind->label),
-            is_null($notes) && filled($purchaseKind) => sprintf('Loan Purpose: %s', $purchaseKind->label),
-            default => $notes,
-        };
+        if (! $purchaseKind) {
+            return $notes;
+        }
+
+        $purposeText = "Loan Purpose: {$purchaseKind->label}";
+
+        return $notes ? "{$notes} \n\n{$purposeText}" : $purposeText;
     }
 
     private function preventLeadCreation(?Form $leadForm): bool

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Quotes\Models\Rates;
 
-use App\Enums\YesNo;
 use App\Quotes\Enums\BrokerType;
 use App\Quotes\Enums\LoanType;
 use App\Quotes\Institutions\Autopay\Enums\CreditScoreRange;

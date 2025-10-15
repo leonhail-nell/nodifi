@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\Data\CalculatorData;
 use App\Calculators\Enums\AggregationMethod;
@@ -22,8 +23,10 @@ use App\Calculators\StructuredPayments\Listeners\PersistAmortisationSchedule;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Enums\Kind;
 use App\Models\Application as Models;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -455,6 +458,11 @@ describe('Create application calculators', function () {
         string $inputType,
         string $method = 'from',
     ) {
+        Queue::fake([
+            CreateFoldersForApplication::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         test()->travelTo('2024-04-10 15:10:00');
 
         Passport::actingAs($user = $this->resolveActor('user'));
@@ -753,6 +761,11 @@ describe('Create application calculators', function () {
     });
 
     it('persists an amortisation calculator schedule on creation', function () {
+        Queue::fake([
+            CreateFoldersForApplication::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         Passport::actingAs($user = $this->resolveActor('user'));
 
         $application = Models\Application::factory()->owned($user)->create();
@@ -1664,6 +1677,11 @@ describe('Update application calculators', function () {
     });
 
     it('persists an amortisation calculator schedule on update', function () {
+        Queue::fake([
+            CreateFoldersForApplication::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         Passport::actingAs($user = $this->resolveActor('user'));
 
         /** @var \App\Models\Application\Calculator */

@@ -12,6 +12,7 @@ use App\Models\Application as Models;
 use App\Models\Application\Calculator;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -44,6 +45,11 @@ describe('Create structured payments calculator', function () {
 
     it('creates a calculator for an application', function () {
         Event::fake(ApplicationCalculatorWasCreated::class);
+
+        Queue::fake([
+            CreateFoldersForApplication::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
 
         Passport::actingAs($user = $this->resolveActor('user'));
 

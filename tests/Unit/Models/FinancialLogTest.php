@@ -7,10 +7,18 @@ use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Kinds\FinancialLog as FinancialLogKind;
 use Illuminate\Support\Facades\Date;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Models');
+
+beforeEach(function () {
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
+    ]);
+});
 
 it('correctly sets kind name', function (callable $kind, string $expected): void {
     expect(

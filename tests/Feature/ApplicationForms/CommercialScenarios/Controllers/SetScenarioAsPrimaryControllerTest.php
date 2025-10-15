@@ -1,13 +1,13 @@
 <?php
 
+use App\Enums\CommercialLending\FacilityType;
+use App\Enums\CommercialLending\Product;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
-use App\Models\Application\Lender;
-use App\User;
 use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\Lender;
 use App\Nodifi\Money\Money;
-use App\Enums\CommercialLending\Product;
-use App\Enums\CommercialLending\FacilityType;
+use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -85,7 +85,7 @@ it('validates a primary scenario with more than 1 lender set against any facilit
     $response = $this->postJson(
         route('api.v2.applications.forms.commercial-scenarios.set-primary', [
             'application' => $application->guid,
-            'commercialScenario' =>$scenario->id,
+            'commercialScenario' => $scenario->id,
         ])
     )->assertUnprocessable()
         ->assertJsonValidationErrors('primary-scenarios');

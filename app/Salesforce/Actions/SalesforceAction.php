@@ -28,6 +28,13 @@ abstract class SalesforceAction
         $this->ensureRecordCountMatches($response, 1);
     }
 
+    protected function getFirstRecord(array $response): array
+    {
+        $this->ensureOneRecordExists($response);
+
+        return $response['records'][0];
+    }
+
     protected function ensureRecordCountMatches(array $response, int $expected): void
     {
         $found = $response['totalSize'] ?? 0;
@@ -57,6 +64,9 @@ abstract class SalesforceAction
 
         $method = match ($this->object) {
             SalesforceObject::Account => 'getAccount',
+            SalesforceObject::Contact => 'getContact',
+            SalesforceObject::Lead => 'getLead',
+            SalesforceObject::Opportunity => 'getOpportunity',
             default => throw new InvalidArgumentException("Unhandled object type `{$this->object->value}`."),
         };
 

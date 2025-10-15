@@ -8,7 +8,7 @@ use App\Leads\Data\IntroducerData;
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
@@ -17,12 +17,12 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
 
     public function __construct(public IntroducerData $introducer, public User $owner) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
-        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->owner->id)), 'records.0.Id');
+        $ownerId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->owner->id)), 'records.0.Id');
         throw_unless($ownerId, new RuntimeException("No Salesforce User found for user {$this->owner->id}"));
 
-        $recordTypes = collect($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")['records']);
+        $recordTypes = collect($salesforce->executeQueryRaw("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")['records']);
         throw_unless($recordTypes->count(), new RuntimeException('No RecordTypes found.'));
 
         $accountRecordTypeId = $recordTypes->where('SobjectType', 'Account')->where('Name', 'Organisation')->pluck('Id')->first();
@@ -31,8 +31,8 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
         $contactRecordTypeId = $recordTypes->where('SobjectType', 'Contact')->where('Name', 'Contact')->pluck('Id')->first();
         throw_unless($accountRecordTypeId, new RuntimeException('No RecordTypeId found for Contact - Contact'));
 
-        $introducerAccountId = data_get($salesforce->query("SELECT Id FROM Account WHERE NodifiID__c = '{$this->introducer->businessHash()}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
-        $introducerContactId = data_get($salesforce->query("SELECT Id FROM Contact WHERE NodifiID__c = '{$this->introducer->individualHash()}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
+        $introducerAccountId = data_get($salesforce->executeQueryRaw("SELECT Id FROM Account WHERE NodifiID__c = '{$this->introducer->businessHash()}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
+        $introducerContactId = data_get($salesforce->executeQueryRaw("SELECT Id FROM Contact WHERE NodifiID__c = '{$this->introducer->individualHash()}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
 
         $accountData = [
             'RecordTypeId' => $accountRecordTypeId,
@@ -51,10 +51,10 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
         Log::info('Syncing Introducer Account', $accountData);
 
         $response = is_null($introducerAccountId)
-            ? $salesforce->sobjects('Account', ['method' => 'POST', 'body' => $accountData])
-            : $salesforce->sobjects("Account/{$introducerAccountId}", ['method' => 'PATCH', 'body' => $accountData]);
+            ? $salesforce->createRecord('Account', $accountData)
+            : $salesforce->updateRecord('Account', $introducerAccountId, $accountData);
 
-        // Patch response will return a 204 so null body
+        // Update response will return success flag, create will return success flag with id
         throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Account'));
 
         if (filled($response)) {
@@ -76,8 +76,8 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
         Log::info('Syncing Introducer Contact', $contactData);
 
         $response = is_null($introducerContactId)
-            ? $salesforce->sobjects('Contact', ['method' => 'POST', 'body' => $contactData])
-            : $salesforce->sobjects("Contact/{$introducerContactId}", ['method' => 'PATCH', 'body' => $contactData]);
+            ? $salesforce->createRecord('Contact', $contactData)
+            : $salesforce->updateRecord('Contact', $introducerContactId, $contactData);
 
         throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Contact'));
     }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Controllers\AddGuarantorToRoleTreeController;
-use App\ApplicationForms\RoleTree\Controllers\AddSpvToRoleTreeController;
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\TrustType;

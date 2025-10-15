@@ -79,12 +79,68 @@ return [
     ],
 
     'salesforce' => [
-        'url' => env('SALESFORCE_NODIFICRM_URL', 'https://test.salesforce.com'),
-        'client_id' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID') ?: '',
-        'client_secret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET') ?: '',
-        'username' => env('SALESFORCE_NODIFICRM_USERNAME') ?: '',
-        'password' => env('SALESFORCE_NODIFICRM_PASSWORD') ?: '',
-        'redirect' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
+        'default' => env('SALESFORCE_DEFAULT_INSTANCE', 'nodificrm'),
+
+        'record_types' => [
+            'scenario' => env('SALESFORCE_SCENARIO_RECORDTYPE', '0128w0000004HV2AAM'),
+            'frontend_submission' => env('SALESFORCE_SUBMISSION_RECORDTYPE', '0126F000000vOIVQA2'),
+        ],
+
+        'organisations' => [
+            'psp' => env('SALESFORCE_ORGANISATION_ID_PSP'),
+        ],
+
+        'owner_id' => env('SALESFORCE_OWNER_ID', '0056F000005zVKZQA2'),
+
+        'instances' => [
+            'nodificrm' => [
+                'url' => env('SALESFORCE_NODIFICRM_URL', 'https://test.salesforce.com'),
+                'username' => env('SALESFORCE_NODIFICRM_USERNAME') ?: 'sf_nodificrm_user',
+                'password' => env('SALESFORCE_NODIFICRM_PASSWORD') ?: 'sf_nodificrm_pass',
+                'client_id' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID') ?: 'sf_nodificrm_client_id',
+                'client_secret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET') ?: 'sf_nodificrm_client_secret',
+
+                'redirect' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
+                'instance_url' => env('SALESFORCE_NODIFICRM_INSTANCE_URL', ''),
+                'base_url' => env('SALESFORCE_NODIFICRM_BASE_URL') ?: 'https://nodificrm.test',
+                'canvas_secret' => env('SALESFORCE_NODIFICRM_CANVAS_SECRET'),
+                'record_types' => [
+                    'finance_opportunity' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_OPPORTUNITY', '01292000000HGhzAAG'),
+                    'account' => [
+                        'individual' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_INDIVIDUAL', '01292000000HGhtAAG'),
+                        'organisation' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_ORGANISATION', '01292000000HGhuAAG'),
+                    ],
+                    'contact' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_CONTACT', '01292000000HGhvAAG'),
+                ],
+                'links' => [
+                    'contact_person' => '/lightning/r/Contact/{contactId}/view',
+                    'contact_account' => '/lightning/r/Account/{accountId}/view',
+                ],
+            ],
+
+            'psp' => [
+                'url' => env('SALESFORCE_PSP_URL', 'https://test.salesforce.com'),
+                'username' => env('SALESFORCE_PSP_USERNAME') ?: 'sf_psp_user',
+                'password' => env('SALESFORCE_PSP_PASSWORD') ?: 'sf_psp_pass',
+                'client_id' => env('SALESFORCE_PSP_CLIENT_ID') ?: 'sf_psp_client_id',
+                'client_secret' => env('SALESFORCE_PSP_CLIENT_SECRET') ?: 'sf_psp_client_secret',
+
+                'redirect' => env('SALESFORCE_PSP_CALLBACK_URL'),
+                'instance_url' => env('SALESFORCE_PSP_INSTANCE_URL', ''),
+                'default_owner_id' => env('SALESFORCE_PSP_DEFAULT_OWNER_ID'),
+            ],
+
+            'legacy' => [
+                'username' => env('SALESFORCE_USERNAME'),
+                'password' => env('SALESFORCE_PASSWORD'),
+                'api_disabled' => env('SALESFORCE_API_DISABLED', false),
+                'api_url' => env('SALESFORCE_API_URL', 'https://positive-group.my.salesforce.com/services'),
+                'client_id' => env('SALESFORCE_API_CLIENT_ID'),
+                'client_secret' => env('SALESFORCE_API_CLIENT_SECRET'),
+                'path' => env('SALESFORCE_API_LM_ENDPOINT'), // note: This path is for loan market only (as of time of coding). We'll need to update this as the need arise.
+                'redirect' => env('SALESFORCE_REDIRECT_URL'),
+            ],
+        ],
     ],
 
     'society-one' => [
@@ -237,26 +293,6 @@ return [
         'access-token' => env('MACQUARIE_ACCESS_TOKEN'),
         'api-key' => env('MACQUARIE_API_KEY'),
         'api-secret' => env('MACQUARIE_API_SECRET'),
-    ],
-
-    'salesforce_nodificrm' => [
-        'base_url' => env('SALESFORCE_NODIFICRM_BASE_URL') ?: 'https://nodificrm.test',
-
-        'canvas_secret' => env('SALESFORCE_NODIFICRM_CANVAS_SECRET'),
-
-        'record_types' => [
-            'finance_opportunity' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_OPPORTUNITY', '01292000000HGhzAAG'),
-            'account' => [
-                'individual' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_INDIVIDUAL', '01292000000HGhtAAG'),
-                'organisation' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_ORGANISATION', '01292000000HGhuAAG'),
-            ],
-            'contact' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_CONTACT', '01292000000HGhvAAG'),
-        ],
-
-        'links' => [
-            'contact_person' => '/lightning/r/Contact/{contactId}/view',
-            'contact_account' => '/lightning/r/Account/{accountId}/view',
-        ],
     ],
 
     'bank_statements' => [

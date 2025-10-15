@@ -13,13 +13,13 @@ use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 use Throwable;
 
 class TROGenerator
 {
-    public function __construct(private Client $salesforce) {}
+    public function __construct(private SalesforceApi $salesforce) {}
 
     public function fromApplication(Application $application): array
     {
@@ -39,7 +39,7 @@ class TROGenerator
         }
 
         $ownerId = Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", function () use ($application) {
-            $response = $this->salesforce->query("SELECT Id FROM User WHERE NodifiUserId__c = '{$application->owner_user_id}' AND IsActive = true");
+            $response = $this->salesforce->executeQueryRaw("SELECT Id FROM User WHERE NodifiUserId__c = '{$application->owner_user_id}' AND IsActive = true");
 
             return data_get($response, 'records.0.Id');
         });

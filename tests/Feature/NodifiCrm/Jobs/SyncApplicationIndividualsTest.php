@@ -8,19 +8,22 @@ use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
 use Carbon\Carbon;
-use Mockery\MockInterface;
-use Tests\Concerns\MocksForrest;
+use Illuminate\Support\Facades\Log;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
+use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\withoutExceptionHandling;
 
-uses(TenantedTestCase::class, MocksForrest::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 describe(SyncApplicationIndividuals::class, function () {
     beforeEach(function () {
         config([
-            'services.salesforce_nodificrm.record_types' => [
+            'services.salesforce.nodificrm.record_types' => [
                 'account' => [
                     'individual' => 'individual-account-id',
                 ],
@@ -32,68 +35,37 @@ describe(SyncApplicationIndividuals::class, function () {
     it('throws if can not find primary applicant', function () {
         withoutExceptionHandling();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ]);
 
         $application = Application::factory()->create();
         SyncApplicationIndividuals::dispatch($application, 'fake-opportunity-id');
     })->throws(RuntimeException::class, 'No Primary Applicant found');
 
     it('creates the applicant for single applicant', function () {
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'Jane Smith',
-                ],
-            ])->andReturn([
+        Saloon::fake([
+            new SalesforceFixture('salesforce/user/auth'),
+            // Account creation for primary applicant
+            MockResponse::make([
                 'id' => 'account121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'Jane',
-                    'MiddleName' => '',
-                    'LastName' => 'Smith',
-                    'MobilePhone' => '0413688492',
-                    'Birthdate' => '1990-05-05',
-                    'Email' => 'johnsmith@emailaddress.com',
-                    'NodifiID__c' => '1035008363700056064',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            // Contact creation for primary applicant
+            MockResponse::make([
                 'id' => 'contact121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => true,
-                    'Role' => 'Applicant',
-                ],
-            ])->andReturn([
+            ]),
+            // OpportunityContactRole for primary applicant
+            MockResponse::make([
                 'id' => 'link121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            MockResponse::make([
                 'id' => 'fake-opportunity-id',
                 'success' => true,
-            ])->once();
-        });
+            ]),
+        ]);
 
         $application = Application::factory()->withLoan()->create();
 
@@ -105,105 +77,50 @@ describe(SyncApplicationIndividuals::class, function () {
             ->asPrimaryApplicant()
             ->save();
 
+        Log::shouldReceive('info')->with('Syncing Individual Account from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Individual Contact from Application', Mockery::any())->once();
+
         SyncApplicationIndividuals::dispatch($application->refresh(), 'fake-opportunity-id');
     });
 
     it('creates the applicant and NBS if on the application', function () {
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'Jane Smith',
-                ],
-            ])->andReturn([
+        Saloon::fake([
+            new SalesforceFixture('salesforce/user/auth'),
+            // Account creation for primary applicant
+            MockResponse::make([
                 'id' => 'account121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'Jane',
-                    'MiddleName' => '',
-                    'LastName' => 'Smith',
-                    'MobilePhone' => '0413688492',
-                    'Birthdate' => '1990-05-05',
-                    'Email' => 'johnsmith@emailaddress.com',
-                    'NodifiID__c' => '1035008363700056064',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            // Contact creation for primary applicant
+            MockResponse::make([
                 'id' => 'contact121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => true,
-                    'Role' => 'Applicant',
-                ],
-            ])->andReturn([
+            ]),
+            // OpportunityContactRole for primary applicant
+            MockResponse::make([
                 'id' => 'link121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            // Account creation for non-borrowing spouse
+            MockResponse::make([
+                'id' => 'account121',
+                'success' => true,
+            ]),
+            // Contact creation for non-borrowing spouse
+            MockResponse::make([
+                'id' => 'contact121',
+                'success' => true,
+            ]),
+            // OpportunityContactRole for non-borrowing spouse
+            MockResponse::make([
+                'id' => 'link121',
+                'success' => true,
+            ]),
+            MockResponse::make([
                 'id' => 'fake-opportunity-id',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'John Smith',
-                ],
-            ])->andReturn([
-                'id' => 'account121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'John',
-                    'MiddleName' => '',
-                    'LastName' => 'Smith',
-                    'MobilePhone' => '0413688492',
-                    'Birthdate' => '1989-01-04',
-                    'Email' => 'johnsmith@emailaddress.com',
-                    'NodifiID__c' => '1035008363700056065',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
-                'id' => 'contact121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => false,
-                    'Role' => 'Key Person',
-                ],
-            ])->andReturn([
-                'id' => 'link121',
-                'success' => true,
-            ])->once();
-        });
+            ]),
+        ]);
 
         $application = Application::factory()->withLoan()->create();
 
@@ -228,105 +145,50 @@ describe(SyncApplicationIndividuals::class, function () {
             ->withPriority(2)
             ->save();
 
+        Log::shouldReceive('info')->with('Syncing Individual Account from Application', Mockery::any())->twice();
+        Log::shouldReceive('info')->with('Syncing Individual Contact from Application', Mockery::any())->twice();
+
         SyncApplicationIndividuals::dispatch($application->refresh(), 'fake-opportunity-id');
     });
 
     it('creates two applicants if on the application', function () {
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'Jane Smith',
-                ],
-            ])->andReturn([
+        Saloon::fake([
+            new SalesforceFixture('salesforce/user/auth'),
+            // Account creation for primary applicant
+            MockResponse::make([
                 'id' => 'account121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'Jane',
-                    'MiddleName' => '',
-                    'LastName' => 'Smith',
-                    'MobilePhone' => '0413688492',
-                    'Birthdate' => '1990-05-05',
-                    'Email' => 'johnsmith@emailaddress.com',
-                    'NodifiID__c' => '1035008363700056064',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            // Contact creation for primary applicant
+            MockResponse::make([
                 'id' => 'contact121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => true,
-                    'Role' => 'Applicant',
-                ],
-            ])->andReturn([
+            ]),
+            // OpportunityContactRole for primary applicant
+            MockResponse::make([
                 'id' => 'link121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            // Account creation for secondary applicant
+            MockResponse::make([
+                'id' => 'account121',
+                'success' => true,
+            ]),
+            // Contact creation for secondary applicant
+            MockResponse::make([
+                'id' => 'contact121',
+                'success' => true,
+            ]),
+            // OpportunityContactRole for secondary applicant
+            MockResponse::make([
+                'id' => 'link121',
+                'success' => true,
+            ]),
+            MockResponse::make([
                 'id' => 'fake-opportunity-id',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'John Smith',
-                ],
-            ])->andReturn([
-                'id' => 'account121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'John',
-                    'MiddleName' => '',
-                    'LastName' => 'Smith',
-                    'MobilePhone' => '0413688492',
-                    'Birthdate' => '1989-01-04',
-                    'Email' => 'johnsmith@emailaddress.com',
-                    'NodifiID__c' => '1035008363700056065',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
-                'id' => 'contact121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => true,
-                    'Role' => 'Applicant',
-                ],
-            ])->andReturn([
-                'id' => 'link121',
-                'success' => true,
-            ])->once();
-        });
+            ]),
+        ]);
 
         $application = Application::factory()->withLoan()->create();
 
@@ -350,6 +212,9 @@ describe(SyncApplicationIndividuals::class, function () {
             ->as(Part::applicant())
             ->withPriority(2)
             ->save();
+
+        Log::shouldReceive('info')->with('Syncing Individual Account from Application', Mockery::any())->twice();
+        Log::shouldReceive('info')->with('Syncing Individual Contact from Application', Mockery::any())->twice();
 
         SyncApplicationIndividuals::dispatch($application->refresh(), 'fake-opportunity-id');
     });

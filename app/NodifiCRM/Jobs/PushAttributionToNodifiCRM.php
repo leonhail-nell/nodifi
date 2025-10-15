@@ -9,7 +9,8 @@ use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
+use Saloon\Exceptions\Request\RequestException;
 
 class PushAttributionToNodifiCRM extends NodifiCrmJob implements ShouldQueue
 {
@@ -17,23 +18,18 @@ class PushAttributionToNodifiCRM extends NodifiCrmJob implements ShouldQueue
 
     public function __construct(public AttributionData $data) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
-        try {
-            $payload = array_filter($this->data->toArray());
+        $payload = array_filter($this->data->toArray());
 
+        try {
             Log::info('Push Attribution to NodifiCRM', ['data' => $payload]);
 
-            $response = $salesforce->sobjects('Inbound_Attribution_Event__c', [
-                'method' => 'POST',
-                'body' => $payload,
-            ]);
+            $response = $salesforce->createRecord('Inbound_Attribution_Event__c', $payload);
 
-            if (data_get($response, 'success') === true) {
-                Log::info('Attribution pushed to NodifiCRM', ['response' => $response, 'data' => $payload]);
-            } else {
-                Log::info('Attribution not pushed to NodifiCRM', ['response' => $response, 'data' => $payload]);
-            }
+            Log::info('Attribution pushed to NodifiCRM', ['response' => $response, 'data' => $payload]);
+        } catch (RequestException $e) {
+            Log::info('Attribution not pushed to NodifiCRM', ['response' => $e->getResponse()->body(), 'data' => $payload]);
         } catch (Exception $e) {
             Log::error('Error pushing attribution to NodifiCrm', [
                 'message' => $e->getMessage(),

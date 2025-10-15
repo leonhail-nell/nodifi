@@ -135,10 +135,10 @@ describe(GetGuarantorRoleTreeController::class, function () {
 
     it('does not return guarantors for commercial application', function () {
         $this->application = Application::factory()
-        ->commercialEntity()
-        ->create([
-            'owner_user_id' => $this->actor->id,
-        ]);
+            ->commercialEntity()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
 
         AddApplicationPart::make($this->application)
             ->add(Business::factory()->companyPartner()->create())
@@ -164,10 +164,10 @@ describe(GetGuarantorRoleTreeController::class, function () {
 
     it('does not return guarantors for consumer individual application', function () {
         $this->application = Application::factory()
-        ->consumerIndividual()
-        ->create([
-            'owner_user_id' => $this->actor->id,
-        ]);
+            ->consumerIndividual()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
 
         AddApplicationPart::make($this->application)
             ->add(Business::factory()->companyPartner()->create())

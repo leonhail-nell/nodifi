@@ -14,6 +14,10 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    test()->travelTo('2025-09-28 15:53:00');
+});
+
 it('does not accept terms if the flag is false', function () {
     $request = DocumentCollectionRequest::factory()->create();
 

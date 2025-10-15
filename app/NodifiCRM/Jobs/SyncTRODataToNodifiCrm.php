@@ -9,7 +9,7 @@ use App\NodifiCRM\Data\TROGenerator;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
@@ -17,7 +17,7 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function __construct(public Application $application) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         $troGenerator = new TROGenerator($salesforce);
 
@@ -33,7 +33,7 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $opportunityId = data_get($salesforce->query(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id');
+        $opportunityId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id');
 
         if (is_null($opportunityId)) {
             Log::warning('This application has no related Opportunity.', [
@@ -49,10 +49,28 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 'loan_id' => $this->application->loan->id,
             ]);
 
-            $salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/{$this->application->id}", [
-                'method' => 'PATCH',
-                'body' => $troGenerator->fromApplication($this->application),
-            ]);
+            // Upsert by external ID using custom request
+            $data = $troGenerator->fromApplication($this->application);
+
+            // Try to find existing record first
+            $existingRecords = $salesforce->searchObjectWhereProperties(
+                'TRO_Nodifi_Loan_and_Application__c',
+                ['Source_Application_ID__c' => $this->application->id],
+                ['Id']
+            );
+
+            if (! empty($existingRecords)) {
+                // Update existing record
+                $salesforce->updateRecord(
+                    'TRO_Nodifi_Loan_and_Application__c',
+                    $existingRecords[0]['Id'],
+                    $data
+                );
+            } else {
+                // Create new record
+                $data['Source_Application_ID__c'] = $this->application->id;
+                $salesforce->createRecord('TRO_Nodifi_Loan_and_Application__c', $data);
+            }
         } catch (Exception $e) {
             Log::error("Failed to upsert TRO object for Application {$this->application->id}: {$e->getMessage()}", $troGenerator->fromApplication($this->application));
 

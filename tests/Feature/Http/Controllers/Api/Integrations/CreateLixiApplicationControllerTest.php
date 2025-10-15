@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\ClientApi\Scope;
 use App\Enums\RequestHeader;
 use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
@@ -10,8 +11,10 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -155,6 +158,11 @@ describe(CreateLixiApplicationController::class, function () {
     });
 
     it('handles self employed application', function () {
+        Queue::fake([
+            CreateFoldersForApplication::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         /** @var \App\Models\Passport\Client */
         $client = test()->createClient();
 

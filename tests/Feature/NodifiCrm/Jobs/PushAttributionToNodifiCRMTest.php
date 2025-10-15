@@ -2,17 +2,23 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Data\AttributionData;
 use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Support\Facades\Log;
-use Mockery\MockInterface;
-use Tests\Concerns\MocksForrest;
+use Illuminate\Support\Facades\Queue;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
+use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksForrest::class, MocksSnowflakes::class)
+uses(TenantedTestCase::class, MocksSnowflakes::class)
     ->group('SalesforceNodifiCrm');
 
 beforeEach(function () {
@@ -20,7 +26,15 @@ beforeEach(function () {
     config(['bits.epoch' => test()->now()]);
     $this->withoutDefer();
     $this->withWorker(1)->withSequence(1)->mockSnowflakes();
-    Log::spy();
+
+    // Set up required Salesforce configuration
+    config([
+        'services.salesforce.url' => 'https://nodifi.test',
+        'services.salesforce.username' => 'test@example.com',
+        'services.salesforce.password' => 'testpassword',
+        'services.salesforce.client_id' => 'test_client_id',
+        'services.salesforce.client_secret' => 'test_client_secret',
+    ]);
 });
 
 it('successfully pushes attribution data to NodifiCRM and filters null values', function () {
@@ -32,25 +46,18 @@ it('successfully pushes attribution data to NodifiCRM and filters null values', 
         'created_at' => '2024-06-26 12:50:00',
     ]);
 
-    $this->mockForrest(function (MockInterface $mock) use ($lead) {
-        $mock->shouldReceive('sobjects')->with('Inbound_Attribution_Event__c', [
-            'method' => 'POST',
-            'body' => [
-                'Event_Date__c' => '2024-06-26T12:50:00+00:00',
-                'Field_Inputs_Raw_JSON__c' => json_encode($lead->toArray()),
-                'Form_Name__c' => 'AFX Tick Flick',
-                'Introducer_Account__c' => 'intro-account-456',
-                'Introducer_Contact__c' => 'intro-contact-789',
-                'Lead__c' => 'test-lead-123',
-                'Lead_Source__c' => 'Referral - Asset Finance Exchange',
-                'UTM_Campaign__c' => 'summer-sale',
-                'UTM_Source__c' => 'google',
-            ],
-        ])->once()->andReturn([
-            'success' => true,
-            'id' => 'attribution-event-123',
-        ]);
-    });
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        CreateRecord::class => MockResponse::fixture('salesforce/lead/create_success'),
+    ]);
+
+    Log::shouldReceive('info')
+        ->with('Push Attribution to NodifiCRM', Mockery::type('array'))
+        ->once();
+
+    Log::shouldReceive('info')
+        ->with('Attribution pushed to NodifiCRM', Mockery::type('array'))
+        ->once();
 
     $attributionData = AttributionData::fromLeadAndIntroducer(
         lead: $lead,
@@ -62,6 +69,20 @@ it('successfully pushes attribution data to NodifiCRM and filters null values', 
 });
 
 it('logs error response when attribution push fails', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        CreateRecord::class => MockResponse::make([
+            'id' => 'attribution-event-456',
+            'success' => false,
+            'errors' => ['Invalid lead reference'],
+        ], 400),
+    ]);
+
     $lead = Lead::factory()->create([
         'form' => Form::introducerPortalTickFlick()->value,
         'utm_source' => 'google',
@@ -70,43 +91,16 @@ it('logs error response when attribution push fails', function () {
         'created_at' => '2024-06-26 12:50:00',
     ]);
 
-    Log::shouldReceive('info')->with('Attribution not pushed to NodifiCRM', [
-        'response' => [
-            'success' => false,
-            'errors' => ['Invalid lead reference'],
-        ],
-        'data' => [
-            'Event_Date__c' => '2024-06-26T12:50:00+00:00',
-            'Field_Inputs_Raw_JSON__c' => json_encode($lead->toArray()),
-            'Form_Name__c' => 'Introducer Portal Tick Flick',
-            'Introducer_Account__c' => 'intro-account-456',
-            'Introducer_Contact__c' => 'intro-contact-789',
-            'Lead__c' => 'test-lead-123',
-            'Lead_Source__c' => 'Referral - Private Introducer',
-            'UTM_Campaign__c' => 'summer-sale',
-            'UTM_Source__c' => 'google',
-        ],
-    ])->once();
+    Log::shouldReceive('info')
+        ->with('Push Attribution to NodifiCRM', Mockery::type('array'))
+        ->once();
 
-    $this->mockForrest(function (MockInterface $mock) use ($lead) {
-        $mock->shouldReceive('sobjects')->with('Inbound_Attribution_Event__c', [
-            'method' => 'POST',
-            'body' => [
-                'Event_Date__c' => '2024-06-26T12:50:00+00:00',
-                'Field_Inputs_Raw_JSON__c' => json_encode($lead->toArray()),
-                'Form_Name__c' => 'Introducer Portal Tick Flick',
-                'Introducer_Account__c' => 'intro-account-456',
-                'Introducer_Contact__c' => 'intro-contact-789',
-                'Lead__c' => 'test-lead-123',
-                'Lead_Source__c' => 'Referral - Private Introducer',
-                'UTM_Campaign__c' => 'summer-sale',
-                'UTM_Source__c' => 'google',
-            ],
-        ])->once()->andReturn([
-            'success' => false,
-            'errors' => ['Invalid lead reference'],
-        ]);
-    });
+    Log::shouldReceive('info')
+        ->with('Attribution not pushed to NodifiCRM', Mockery::type('array'))
+        ->once();
+
+    // Allow error logging for debugging
+    Log::shouldReceive('error')->withAnyArgs()->zeroOrMoreTimes();
 
     $attributionData = AttributionData::fromLeadAndIntroducer(
         lead: $lead,

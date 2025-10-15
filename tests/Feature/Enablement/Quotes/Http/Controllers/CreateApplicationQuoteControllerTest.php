@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\QuoteSourceType;
 use App\Models\Application\Application;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -33,6 +36,11 @@ it('creates a lender comparison', function () {
 });
 
 it('creates a loan calculator', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $application = Application::factory()->commercialEntity()->create([
         'owner_user_id' => $actor = $this->resolveActor('user'),
     ]);

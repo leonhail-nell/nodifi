@@ -10,18 +10,18 @@ use App\NodifiCRM\Data\Contact;
 use App\NodifiCRM\Data\OpportunityContactRoleData;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncApplicationIndividuals extends NodifiCrmJob implements ShouldQueue
 {
     public $queue = 'nodificrm';
 
-    private Client $salesforceClient;
+    private SalesforceApi $salesforceClient;
 
     public function __construct(public Application $application, public string $opportunityId) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         $this->salesforceClient = $salesforce;
 
@@ -40,12 +40,12 @@ class SyncApplicationIndividuals extends NodifiCrmJob implements ShouldQueue
     {
         Log::info('Syncing Individual Account from Application', [
             'data' => $accountData = [
-                'RecordTypeId' => config('services.salesforce_nodificrm.record_types.account.individual'),
+                'RecordTypeId' => config('services.salesforce.nodificrm.record_types.account.individual'),
                 'Name' => $person->name,
             ],
         ]);
 
-        $response = $this->salesforceClient->sobjects('Account', ['method' => 'POST', 'body' => $accountData]);
+        $response = $this->salesforceClient->createRecord('Account', $accountData);
         $individualAccountId = $this->throwOrGetResponseId($response, 'Failed to Create Individual Account');
 
         if ($isPrimaryApplicant) {
@@ -56,34 +56,28 @@ class SyncApplicationIndividuals extends NodifiCrmJob implements ShouldQueue
             'data' => $contactData = Contact::fromPerson($person, $individualAccountId)->toArray(),
         ]);
 
-        $response = $this->salesforceClient->sobjects('Contact', ['method' => 'POST', 'body' => $contactData]);
+        $response = $this->salesforceClient->createRecord('Contact', $contactData);
         $individualContactId = $this->throwOrGetResponseId($response, 'Failed to Create Individual Contact');
 
-        $response = $this->salesforceClient->sobjects('OpportunityContactRole', [
-            'method' => 'POST',
-            'body' => (new OpportunityContactRoleData(
-                contactId: $individualContactId,
-                opportunityId: $this->opportunityId,
-                isPrimary: $person->isApplicant()
-            ))->toArray(),
-        ]);
+        $response = $this->salesforceClient->createRecord('OpportunityContactRole', (new OpportunityContactRoleData(
+            contactId: $individualContactId,
+            opportunityId: $this->opportunityId,
+            isPrimary: $person->isApplicant()
+        ))->toArray());
         $this->throwOrGetResponseId($response, 'Failed to Link Contact to an Opportunity');
     }
 
-    private function throwOrGetResponseId(string|array $response, ?string $exceptionMessage): string
+    private function throwOrGetResponseId(?array $response, ?string $exceptionMessage): string
     {
-        throw_unless(data_get($response, 'success'), new RuntimeException($exceptionMessage ?? 'Salesforce response did not return successfully'));
+        throw_unless($response && data_get($response, 'success'), new RuntimeException($exceptionMessage ?? 'Salesforce response did not return successfully'));
 
         return data_get($response, 'id');
     }
 
     private function updatePrimaryAccountOnOpportunity(string $accountId): void
     {
-        $this->salesforceClient->sobjects("Opportunity/{$this->opportunityId}", [
-            'method' => 'PATCH',
-            'body' => [
-                'AccountId' => $accountId,
-            ],
+        $this->salesforceClient->updateRecord('Opportunity', $this->opportunityId, [
+            'AccountId' => $accountId,
         ]);
     }
 }

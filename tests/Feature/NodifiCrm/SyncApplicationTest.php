@@ -16,48 +16,56 @@ use App\User;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
-use Tests\Concerns\MocksForrest;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\PendingRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksForrest::class,
-)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 it('syncs application information to a single opportunity without referrer group', function () {
-    $this->mockForrest(function ($mock) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
-                    ],
-                    'Id' => '7385783',
-                    'BrokerGroupID__c' => '420',
-                ],
-            ],
-        ]);
+    $updateRequestData = null;
 
-        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
-            'method' => 'PATCH',
-            'body' => [
-                'Lender__c' => 'ANZ',
-                'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 66419.0,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'SettlementDate__c' => '2024-02-28',
-                'LoanTerm__c' => 72,
-                'BalloonAmount__c' => 999.99,
-                'ApprovalDate__c' => '2024-04-19',
-                'PartnerSplit__c' => 39000.0,
-            ],
-        ])->once();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")) {
+                return MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                    ],
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+        UpdateRecord::class => function ($request) use (&$updateRequestData) {
+            $updateRequestData = $request->getRequest()->body()->all();
+
+            return MockResponse::make(['success' => true]);
+        },
+    ]);
 
     $lender = Lender::firstWhere('slug', 'anz');
 
@@ -82,6 +90,20 @@ it('syncs application information to a single opportunity without referrer group
     ])->save();
 
     SyncApplicationToNodifiCrm::dispatch($application);
+
+    // Assert the correct opportunity data was sent
+    expect($updateRequestData)->toBe([
+        'Lender__c' => 'ANZ',
+        'Amount' => 6673.23, // actual_broker_commission_inc_gst + actual_broker_fee
+        'NetAmountFinanced__c' => 66419.0, // factory default from LoanFactory consumerIndividual
+        'StageName' => 'Draft', // application status
+        'SubStage__c' => 'Active', // ApplicationStage::active() maps to SubStage::Active
+        'SettlementDate__c' => '2024-02-28',
+        'LoanTerm__c' => 72,
+        'BalloonAmount__c' => 999.99,
+        'ApprovalDate__c' => '2024-04-19',
+        'PartnerSplit__c' => 39000.0, // factory default from LoanFactory consumerIndividual
+    ]);
 });
 
 it('only syncs to NodifiCRM', function (Crm $crm, bool $sync) {
@@ -118,38 +140,44 @@ it('only syncs to NodifiCRM', function (Crm $crm, bool $sync) {
 });
 
 it('syncs application information to an opportunity with no settlement date', function () {
-    $this->mockForrest(function ($mock) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
-                    ],
-                    'Id' => '7385783',
-                    'BrokerGroupID__c' => '420',
-                ],
-            ],
-        ]);
+    $updateRequestData = null;
 
-        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
-            'method' => 'PATCH',
-            'body' => [
-                'Lender__c' => 'ANZ',
-                'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 66419.0,
-                'StageName' => 'Draft',
-                'SubStage__c' => 'Active',
-                'SettlementDate__c' => null,
-                'LoanTerm__c' => 60,
-                'BalloonAmount__c' => null,
-                'ApprovalDate__c' => '2024-04-19',
-                'PartnerSplit__c' => 39000.0,
-            ],
-        ])->once();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")) {
+                return MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                    ],
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+        UpdateRecord::class => function ($request) use (&$updateRequestData) {
+            $updateRequestData = $request->getRequest()->body()->all();
+
+            return MockResponse::make(['success' => true]);
+        },
+    ]);
 
     $lender = Lender::firstWhere('slug', 'anz');
 
@@ -173,17 +201,47 @@ it('syncs application information to an opportunity with no settlement date', fu
     ])->save();
 
     SyncApplicationToNodifiCrm::dispatch($application);
+
+    // Assert the correct opportunity data was sent with null settlement date
+    expect($updateRequestData)->toBe([
+        'Lender__c' => 'ANZ',
+        'Amount' => 6673.23, // actual_broker_commission_inc_gst + actual_broker_fee
+        'NetAmountFinanced__c' => 66419.0, // factory default from LoanFactory consumerIndividual
+        'StageName' => 'Draft',
+        'SubStage__c' => 'Active', // ApplicationStage::active() maps to SubStage::Active
+        'SettlementDate__c' => null, // no settlement date
+        'LoanTerm__c' => 60,
+        'BalloonAmount__c' => null, // null balloon
+        'ApprovalDate__c' => '2024-04-19',
+        'PartnerSplit__c' => 39000.0, // factory default
+    ]);
 });
 
 it('handles when no opportunity is not found', function () {
     Log::shouldReceive('info')->with('No opportunities with an application id (25) could be found.')->once();
-    $this->mockForrest(function ($mock) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")->andReturn([
-            'totalSize' => 0,
-            'done' => true,
-            'records' => [],
-        ]);
-    });
+
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")) {
+                return MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+    ]);
 
     $application = Application::factory()->consumerIndividual()->createQuietly([
         'id' => 25,
@@ -198,38 +256,53 @@ it('handles when no opportunity is not found', function () {
 });
 
 it('throws an error when more then two opportunity are found', function () {
-    $this->mockForrest(function ($mock) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")->andReturn([
-            'totalSize' => 3,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")) {
+                return MockResponse::make([
+                    'totalSize' => 3,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385784',
+                            ],
+                            'Id' => '7385784',
+                            'BrokerGroupID__c' => '520',
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385785',
+                            ],
+                            'Id' => '7385785',
+                            'BrokerGroupID__c' => '620',
+                        ],
                     ],
-                    'Id' => '7385783',
-                    'BrokerGroupID__c' => '420',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385784',
-                    ],
-                    'Id' => '7385784',
-                    'BrokerGroupID__c' => '520',
-                ],
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385785',
-                    ],
-                    'Id' => '7385785',
-                    'BrokerGroupID__c' => '620',
-                ],
-            ],
-        ]);
-    });
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+    ]);
 
     $application = Application::factory()->consumerIndividual()->createQuietly([
         'id' => 25,
@@ -249,38 +322,43 @@ it('maps a stage to valid substages', function (
     string $salesforceStatus,
     string $salesforceStage,
 ) {
-    $this->mockForrest(function ($mock) use ($salesforceStatus, $salesforceStage) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
-                    ],
-                    'Id' => '7385783',
-                    'BrokerGroupID__c' => '420',
-                ],
-            ],
-        ]);
+    $updateRequestData = null;
 
-        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
-            'method' => 'PATCH',
-            'body' => [
-                'Lender__c' => 'ANZ',
-                'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 39000.0,
-                'StageName' => $salesforceStatus,
-                'SubStage__c' => $salesforceStage,
-                'SettlementDate__c' => null,
-                'LoanTerm__c' => 72,
-                'BalloonAmount__c' => 999.99,
-                'ApprovalDate__c' => null,
-                'PartnerSplit__c' => 39000.0,
-            ],
-        ])->once();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+            $query = $request->query()->get('q', '');
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")) {
+                return MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                    ],
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+        UpdateRecord::class => function ($request) use (&$updateRequestData) {
+            $updateRequestData = $request->getRequest()->body()->all();
+
+            return MockResponse::make(['success' => true]);
+        },
+    ]);
 
     $lender = Lender::firstWhere('slug', 'anz');
 
@@ -301,6 +379,16 @@ it('maps a stage to valid substages', function (
     ])->saveQuietly();
 
     SyncApplicationToNodifiCrm::dispatch($application);
+
+    // Assert the correct stage mapping was applied
+    expect($updateRequestData['StageName'])->toBe($salesforceStatus);
+    expect($updateRequestData['SubStage__c'])->toBe($salesforceStage);
+
+    // Also verify other expected fields are present
+    expect($updateRequestData)->toHaveKeys([
+        'Lender__c', 'Amount', 'NetAmountFinanced__c', 'StageName', 'SubStage__c',
+        'SettlementDate__c', 'LoanTerm__c', 'BalloonAmount__c', 'ApprovalDate__c', 'PartnerSplit__c',
+    ]);
 })->with([
     'Closed Won' => [
         fn () => ApplicationStatus::closedWon(),
@@ -341,41 +429,44 @@ it('maps a stage to valid substages', function (
 ]);
 
 it('syncs the co-pilot relevant application data into NodifiCRM when referred by matches opportunity ID', function () {
-    $this->mockForrest(function ($mock) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '885042140821524480'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
-                    ],
-                    'Id' => '7385783',
-                    'BrokerGroupID__c' => '420',
-                ],
-            ],
-        ]);
+    $updateRequestData = null;
 
-        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
-            'method' => 'PATCH',
-            'body' => [
-                'CoPilotActive__c' => true,
-                'ReferralHubOwner__c' => 'Ruben Quinn',
-                'ReferralHubName__c' => 'LMGAF Co-Pilot',
-                'BrokerGroupID__c' => '420',
-                'StageName' => 'Submitted',
-                'EnquiryNumber__c' => 'levin-id',
-                'Lender__c' => 'Commonwealth Bank',
-                'Amount' => 6_673.23,
-                'NetAmountFinanced__c' => 10_000,
-                'SettlementDate__c' => null,
-                'LoanTerm__c' => 72,
-                'BalloonAmount__c' => 999.99,
-                'ApprovalDate__c' => null,
-            ],
-        ])->once();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '885042140821524480'")) {
+                return MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                    ],
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+        UpdateRecord::class => function ($request) use (&$updateRequestData) {
+            $updateRequestData = $request->getRequest()->body()->all();
+
+            return MockResponse::make(['success' => true]);
+        },
+    ]);
 
     $coPilotHub = ReferralHub::factory()
         ->open()
@@ -447,68 +538,110 @@ it('syncs the co-pilot relevant application data into NodifiCRM when referred by
     );
 
     SyncApplicationToNodifiCrm::dispatch($application->refresh());
+
+    // Assert that co-pilot data was sent to the matching referrer group opportunity
+    expect($updateRequestData)->toBe([
+        'CoPilotActive__c' => true,
+        'ReferralHubOwner__c' => 'Ruben Quinn',
+        'ReferralHubName__c' => 'LMGAF Co-Pilot',
+        'BrokerGroupID__c' => '420',
+        'StageName' => 'Submitted', // Review status maps to Submitted in CoPilotStatus
+        'EnquiryNumber__c' => 'levin-id',
+        'Lender__c' => 'Commonwealth Bank',
+        'Amount' => 6673.23,
+        'NetAmountFinanced__c' => 10000.0,
+        'SettlementDate__c' => null,
+        'LoanTerm__c' => 72,
+        'BalloonAmount__c' => 999.99,
+        'ApprovalDate__c' => null,
+    ]);
 });
 
 it('syncs a co-pilot application into NodifiCRM when both referrer and hub opportunity exists', function () {
-    $this->mockForrest(function ($mock) {
-        $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '885042140821524480'")->andReturn([
-            'totalSize' => 2,
-            'done' => true,
-            'records' => [
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+    $updateCount = 0;
+
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            return MockResponse::make(match (true) {
+                str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '885042140821524480'") => [
+                    'totalSize' => 2,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385784',
+                            ],
+                            'Id' => '7385784',
+                            'BrokerGroupID__c' => '520',
+                        ],
                     ],
-                    'Id' => '7385783',
+                ],
+                default => [
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ],
+            });
+        },
+        UpdateRecord::class => function (PendingRequest $request) use (&$updateCount) {
+            $updateCount++;
+
+            $expectedData = match ($request->getRequest()->resolveEndpoint()) {
+                'sobjects/Opportunity/7385783' => [
+                    'CoPilotActive__c' => true,
+                    'ReferralHubOwner__c' => 'Ruben Quinn',
+                    'ReferralHubName__c' => 'LMGAF Co-Pilot',
                     'BrokerGroupID__c' => '420',
+                    'StageName' => 'Submitted',
+                    'EnquiryNumber__c' => 'levin-id',
+                    'Lender__c' => 'Commonwealth Bank',
+                    'Amount' => 6_673.23,
+                    'NetAmountFinanced__c' => 10_000.0,
+                    'SettlementDate__c' => null,
+                    'LoanTerm__c' => 72,
+                    'BalloonAmount__c' => 999.99,
+                    'ApprovalDate__c' => null,
                 ],
-                [
-                    'attributes' => [
-                        'type' => 'Opportunity',
-                        'url' => '/services/data/v61.0/sobjects/Opportunity/7385784',
-                    ],
-                    'Id' => '7385784',
-                    'BrokerGroupID__c' => '520',
+                'sobjects/Opportunity/7385784' => [
+                    'Lender__c' => 'Commonwealth Bank',
+                    'Amount' => 6_673.23,
+                    'NetAmountFinanced__c' => 10_000.0,
+                    'StageName' => 'Review',
+                    'SubStage__c' => 'Active',
+                    'SettlementDate__c' => null,
+                    'LoanTerm__c' => 72,
+                    'BalloonAmount__c' => 999.99,
+                    'ApprovalDate__c' => null,
+                    'PartnerSplit__c' => 0.0,
                 ],
-            ],
-        ]);
+                default => throw new Exception("Unexpected opportunity ID: {$request->id}")
+            };
 
-        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
-            'method' => 'PATCH',
-            'body' => [
-                'CoPilotActive__c' => true,
-                'ReferralHubOwner__c' => 'Ruben Quinn',
-                'ReferralHubName__c' => 'LMGAF Co-Pilot',
-                'BrokerGroupID__c' => '420',
-                'StageName' => 'Submitted',
-                'EnquiryNumber__c' => 'levin-id',
-                'Lender__c' => 'Commonwealth Bank',
-                'Amount' => 6_673.23,
-                'NetAmountFinanced__c' => 10_000,
-                'SettlementDate__c' => null,
-                'LoanTerm__c' => 72,
-                'BalloonAmount__c' => 999.99,
-                'ApprovalDate__c' => null,
-            ],
-        ])->once();
+            expect($request->getRequest()->body()->all())->toBe($expectedData);
 
-        $mock->shouldReceive('sobjects')->with('Opportunity/7385784', [
-            'method' => 'PATCH',
-            'body' => [
-                'Lender__c' => 'Commonwealth Bank',
-                'Amount' => 6_673.23,
-                'NetAmountFinanced__c' => 10_000,
-                'StageName' => 'Review',
-                'SubStage__c' => 'Active',
-                'SettlementDate__c' => null,
-                'LoanTerm__c' => 72,
-                'BalloonAmount__c' => 999.99,
-                'ApprovalDate__c' => null,
-                'PartnerSplit__c' => 0.0,
-            ],
-        ])->once();
-    });
+            return MockResponse::make([
+                'success' => true,
+            ]);
+        },
+    ]);
 
     $coPilotHub = ReferralHub::factory()
         ->open()
@@ -580,4 +713,6 @@ it('syncs a co-pilot application into NodifiCRM when both referrer and hub oppor
     );
 
     SyncApplicationToNodifiCrm::dispatch($application->refresh());
+
+    expect($updateCount)->toBe(2);
 });

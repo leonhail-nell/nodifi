@@ -8,7 +8,12 @@ use App\Models\Application\Note;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\User;
 use Illuminate\Support\Facades\Log;
-use Mockery\MockInterface;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\PendingRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -18,9 +23,12 @@ uses(TenantedTestCase::class, MocksSnowflakes::class)
     ->group('SalesforceNodifiCrm');
 
 it('does not sync if application group does not use NodifiCRM', function () {
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+    ]);
 
     $application = Application::factory()
         ->for(Group::factory()->mycrm()->create())
@@ -35,19 +43,31 @@ it('does not sync if application group does not use NodifiCRM', function () {
 
     SyncNoteToNodifiCrm::dispatch($application, $note);
 
-    Log::shouldReceive('info')->never();
+    Saloon::assertNotSent(CreateRecord::class);
 });
 
 it('throws if no nodifiCrmId is present', function () {
     withoutExceptionHandling();
 
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '885043203943370752'")->andReturn([
-            'totalSize' => 0,
-            'done' => true,
-            'records' => [],
-        ])->once();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+            expect($query)->toBe("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '885043203943370752'");
+
+            return MockResponse::make([
+                'totalSize' => 0,
+                'done' => true,
+                'records' => [],
+            ]);
+        },
+    ]);
 
     $application = Application::factory()
         ->for(Group::factory()->nodifiCrm()->create())
@@ -66,29 +86,38 @@ it('throws if no nodifiCrmId is present', function () {
 })->throws(RuntimeException::class, 'NodifiCRM ID is not set on the application or lead.');
 
 it('syncs note with various subject/content', function (string $subject, string $content) {
-    $this->mockForrest(function (MockInterface $mock) use ($subject, $content) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '885043203943370752'")->andReturn([
-            'totalSize' => 1,
-            'done' => true,
-            'records' => [
-                [
-                    'Id' => 'abc123DEf',
-                ],
-            ],
-        ])->once();
+    $capturedNoteData = null;
 
-        $mock->shouldReceive('sobjects')->with('File_Note__c', [
-            'method' => 'POST',
-            'body' => [
-                'Subject__c' => $subject ?: 'Broker Note',
-                'Note_Body__c' => $content ?: 'No text provided',
-                'Related_Opportunity__c' => 'abc123DEf',
-                'Is_Public__c' => true,
-            ],
-        ])->once()->andReturn([
-            'success' => true,
-        ]);
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+            expect($query)->toBe("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '885043203943370752'");
+
+            return MockResponse::make([
+                'totalSize' => 1,
+                'done' => true,
+                'records' => [
+                    [
+                        'Id' => 'abc123DEf',
+                    ],
+                ],
+            ]);
+        },
+        CreateRecord::class => function ($request) use (&$capturedNoteData) {
+            $capturedNoteData = $request->body()->all();
+
+            return MockResponse::make([
+                'success' => true,
+            ]);
+        },
+    ]);
 
     $application = Application::factory()
         ->for(Group::factory()->nodifiCrm()->create())
@@ -106,6 +135,13 @@ it('syncs note with various subject/content', function (string $subject, string 
         ]);
 
     SyncNoteToNodifiCrm::dispatchSync($application, $note);
+
+    expect($capturedNoteData)->toBe([
+        'Subject__c' => $subject ?: 'Broker Note',
+        'Note_Body__c' => $content ?: 'No text provided',
+        'Related_Opportunity__c' => 'abc123DEf',
+        'Is_Public__c' => true,
+    ]);
 })->with([
     ['Submission Notes', 'Some content'],
     ['', 'Some content'],
@@ -114,9 +150,12 @@ it('syncs note with various subject/content', function (string $subject, string 
 ]);
 
 it('does not sync if note is not public', function () {
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+    ]);
 
     $application = Application::factory()
         ->for(Group::factory()->nodifiCrm()->create())
@@ -131,4 +170,6 @@ it('does not sync if note is not public', function () {
     Log::shouldReceive('info')->once();
 
     SyncNoteToNodifiCrm::dispatchSync($application, $note);
+
+    Saloon::assertNotSent(CreateRecord::class);
 });

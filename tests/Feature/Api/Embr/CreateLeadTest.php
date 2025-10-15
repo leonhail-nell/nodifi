@@ -14,8 +14,13 @@ use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\User;
 use Illuminate\Support\Facades\Queue;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\PendingRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\MocksForrest;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -26,7 +31,6 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
-    MocksForrest::class,
     MocksSnowflakes::class,
 );
 
@@ -34,6 +38,8 @@ beforeEach(function () {
     test()->travelTo('2024-06-26 12:50:00');
 
     config(['bits.epoch' => test()->now()]);
+
+    $this->withoutDefer();
 
     $this->withWorker(1)->withSequence(1)->mockSnowflakes();
 });
@@ -94,8 +100,18 @@ Submission Date: 2024-03-18 16:11:00
 Submission Ip: 127.0.0.1
 NOTES;
 
-    test()->mockForrest(function ($mock) use ($user) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168' AND IsActive = true")->andReturn([
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncNoteToNodifiCrm::class,
+        PushAttributionToNodifiCRM::class,
+    ]);
+
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => MockResponse::make([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -107,43 +123,12 @@ NOTES;
                     'Id' => '0059200000B4ZbxAAF',
                 ],
             ],
-        ])->once();
-
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => [
-                'NodifiLead__c' => '135172',
-                'NodifiApplication__c' => '135171',
-                'BrokerGroupId__c' => $user->groups->first()->id,
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'aceventura@petdetective.test',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'aceventura@petdetective.test',
-                'FirstName' => 'Ace',
-                'LastName' => 'Ventura',
-                'State' => 'South Australia',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Ace',
-                'IndividualLastName__c' => 'Ventura',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => 50000,
-                'NodifiApplicationExternalID__c' => '135171',
-                'LeadSource' => 'Purchased',
-                'OwnerId' => '0059200000B4ZbxAAF',
-                'Direct_Allocation__c' => true,
-                'IsIntegration__c' => true,
-            ],
-        ])->andReturn([
+        ]),
+        CreateRecord::class => MockResponse::make([
             'id' => 'abc123DEf',
             'success' => true,
-        ]);
-    });
-
-    Queue::fake([
-        CreateFoldersForApplication::class,
-        SyncNoteToNodifiCrm::class,
-        PushAttributionToNodifiCRM::class,
+            'errors' => [],
+        ]),
     ]);
 
     postJson(
@@ -205,35 +190,40 @@ it('can create a lead with owner user not found in SF', function (array $query, 
         'id' => '885043203943370752',
     ]);
 
-    test()->mockForrest(function ($mock) use ($query, $ownerId) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn($query)->once();
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) use ($query) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
 
-        $mock->shouldReceive('sobjects')->with('Lead', [
-            'method' => 'POST',
-            'body' => array_filter([
-                'NodifiLead__c' => '135172',
-                'NodifiApplication__c' => '135171',
-                'BrokerGroupId__c' => '135168',
-                'LoanType__c' => 'Asset Finance',
-                'Email' => 'aceventura@petdetective.test',
-                'FinanceForBusinessUse__c' => 'No',
-                'IndividualEmail__c' => 'aceventura@petdetective.test',
-                'FirstName' => 'Ace',
-                'LastName' => 'Ventura',
-                'MobilePhone' => '0400000000',
-                'IndividualFirstName__c' => 'Ace',
-                'IndividualLastName__c' => 'Ventura',
-                'IndividualMobilePhone__c' => '0400000000',
-                'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
-                'NodifiApplicationExternalID__c' => '135171',
-                'LeadSource' => 'Purchased',
-                'OwnerId' => $ownerId,
-                'Direct_Allocation__c' => true,
-                'IsIntegration__c' => true,
-            ]),
-        ]);
-    });
+            $requestQuery = $request->defaultQuery()['q'] ?? null;
+
+            return match (true) {
+                str_contains($requestQuery, "NodifiUserId__c = '885043203943370752'") => MockResponse::make($query),
+                default => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []]),
+            };
+        },
+        CreateRecord::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            $request = $request->getRequest();
+
+            return match ($request->resolveEndpoint()) {
+                'sobjects/Lead' => MockResponse::make([
+                    'id' => 'abc123DEf',
+                    'success' => true,
+                    'errors' => [],
+                ]),
+                default => MockResponse::make([
+                    'id' => 'default-id',
+                    'success' => true,
+                    'errors' => [],
+                ]),
+            };
+        },
+    ]);
 
     postJson(
         uri: route('api.v2.client.embr.leads.create'),

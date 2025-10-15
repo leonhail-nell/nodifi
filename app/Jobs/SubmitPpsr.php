@@ -7,7 +7,6 @@ namespace App\Jobs;
 use App\Equifax\Enums\PpsrFileDescription;
 use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\Status;
-use App\Equifax\Ppsr\Data\RegistrationNumberBodyData;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Data\SerialNumberBodyData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;

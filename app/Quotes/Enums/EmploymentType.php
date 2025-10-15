@@ -24,12 +24,12 @@ enum EmploymentType: string
     {
         return $this === self::Casual;
     }
-    
+
     public function isPartTime(): bool
     {
         return $this === self::PartTime;
     }
-    
+
     public function isCasual(): bool
     {
         return $this === self::Casual;

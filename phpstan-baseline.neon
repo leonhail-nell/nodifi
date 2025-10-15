@@ -2977,12 +2977,6 @@ parameters:
 			path: app/Console/Commands/RepopulateHemsTables.php
 
 		-
-			message: '#^Call to an undefined method Omniphx\\Forrest\\Client\:\:jobs\(\)\.$#'
-			identifier: method.notFound
-			count: 3
-			path: app/Console/Commands/SyncApplicationsToNodifiCRM.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -19757,18 +19751,6 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
-
-		-
-			message: '#^Call to function is_null\(\) with array\|string will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 2
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
-			message: '#^Call to function is_null\(\) with array\|string will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 2
-			path: app/NodifiCRM/Jobs/SyncPrivateIntroducer.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

@@ -91,7 +91,7 @@ beforeEach(function () {
         ->toLoan()
         ->as(Kinds\Part::guarantor())
         ->save();
-    
+
     // Guarantor 1.
     $guarantor2Part = AddApplicationPart::make($this->application)
         ->add($this->guarantor2 = Person::factory()->create())

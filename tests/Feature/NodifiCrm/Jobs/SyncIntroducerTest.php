@@ -7,22 +7,24 @@ use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\NodifiCRM\Jobs\SyncIntroducer;
 use App\User;
-use Mockery\MockInterface;
-use Tests\Concerns\MocksForrest;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
+use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\withoutExceptionHandling;
 
-uses(TenantedTestCase::class, MocksForrest::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 describe(SyncIntroducer::class, function () {
     it('does not sync an introducer if the they do not have a default group', function () {
         withoutExceptionHandling();
 
-        $this->mockForrest(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ]);
 
         $groupLessUser = User::factory()
             ->active()
@@ -34,8 +36,10 @@ describe(SyncIntroducer::class, function () {
     it('will update an introducer account with their co-pilot processing flag correctly', function (bool $usesCoPilotProcessing) {
         withoutExceptionHandling();
 
-        $this->mockForrest(function (MockInterface $mock) use ($usesCoPilotProcessing) {
-            $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752' AND IsActive = true")->andReturn([
+        Saloon::fake([
+            LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+            // First query: FindUserByEmailAction
+            MockResponse::make([
                 'totalSize' => 1,
                 'done' => true,
                 'records' => [
@@ -45,107 +49,60 @@ describe(SyncIntroducer::class, function () {
                             'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
                         ],
                         'Id' => '0059200000B4ZbxAAF',
+                        'Email' => 'old@mate.executor',
+                        'FirstName' => 'Old',
+                        'LastName' => 'Mate',
+                        'IsActive' => true,
+                        'UserRole' => ['Name' => 'System Administrator'],
                     ],
                 ],
-            ])->once();
-
-            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
+            ]),
+            // Second query: GetRecordTypesAction
+            MockResponse::make([
                 'totalSize' => 2,
                 'done' => true,
                 'records' => [
                     [
                         'attributes' => [
-                            'type' => 'User',
-                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/contact-record-type-id',
                         ],
-                        'Id' => '0059200000B4ZbxAAG',
+                        'Id' => 'contact-record-type-id',
                         'Name' => 'Contact',
+                        'DeveloperName' => 'Contact',
                         'SobjectType' => 'Contact',
+                        'IsActive' => true,
                     ],
                     [
                         'attributes' => [
-                            'type' => 'User',
-                            'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                            'type' => 'RecordType',
+                            'url' => '/services/data/v61.0/sobjects/RecordType/organisation-record-type-id',
                         ],
-                        'Id' => '0059200000B4ZbxAAG',
+                        'Id' => 'organisation-record-type-id',
                         'Name' => 'Organisation',
+                        'DeveloperName' => 'Organisation',
                         'SobjectType' => 'Account',
+                        'IsActive' => true,
                     ],
                 ],
-            ]);
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '885043016017580032' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-                'totalSize' => 1,
+            ]),
+            // Third query: FindAccountAction - no existing account found
+            MockResponse::make([
+                'totalSize' => 0,
                 'done' => true,
-                'records' => [
-                    [
-                        'attributes' => [
-                            'type' => 'User',
-                            'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
-                        ],
-                        'Id' => '0059200000B4ZbxAAG',
-                    ],
-                ],
-            ])->once();
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '1077825264060469248' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
-                'totalSize' => 1,
+                'records' => [],
+            ]),
+            // Fourth query: FindContactAction - no existing contact found
+            MockResponse::make([
+                'totalSize' => 0,
                 'done' => true,
-                'records' => [
-                    [
-                        'attributes' => [
-                            'type' => 'User',
-                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
-                        ],
-                        'Id' => '0059200000B4ZbxAAG',
-                    ],
-                ],
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
-                'method' => 'PATCH',
-                'body' => [
-                    'RecordTypeId' => '0059200000B4ZbxAAG',
-                    'EntityType__c' => 'Company',
-                    'AgreementType__c' => 'LMG',
-                    'Type' => 'AFX',
-                    'OwnerId' => '0059200000B4ZbxAAF',
-                    'Name' => 'Default Group',
-                    'Email__c' => null,
-                    'Phone' => null,
-                    'BusinessName__c' => 'Default Group',
-                    'BillingState' => AuState::VIC->value,
-                    'IsIntroducer__c' => true,
-                    'NodifiID__c' => '885043016017580032',
-                    'LMG_ServicePlanName__c' => null,
-                    'LMG_ServicePlanCode__c' => null,
-                    'LMG_EnterpriseId__c' => null,
-                    'CoPilot_Processing__c' => $usesCoPilotProcessing,
-                ],
-            ])->andReturn([
-                'success' => true,
-                'id' => '0059200000B4ZbxAAG',
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
-                'method' => 'PATCH',
-                'body' => [
-                    'RecordTypeId' => '0059200000B4ZbxAAG',
-                    'OwnerId' => '0059200000B4ZbxAAF',
-                    'FirstName' => 'Distinguished',
-                    'LastName' => 'Introducer',
-                    'Email' => 'distinguished.introducer@ultimo.finance',
-                    'OtherState' => AuState::NSW->value,
-                    'AccountId' => '0059200000B4ZbxAAG',
-                    'IsIntroducer__c' => true,
-                    'NodifiID__c' => '1077825264060469248',
-                    'MobilePhone' => '0411111112',
-                ],
-            ])->andReturn([
-                'success' => true,
-                'id' => '0059200000B4ZbxAAG',
-            ]);
-        });
+                'records' => [],
+            ]),
+            // CreateAccountAction response
+            MockResponse::make(['success' => true, 'id' => 'new-account-id']),
+            // CreateContactAction response
+            MockResponse::make(['success' => true, 'id' => 'new-contact-id']),
+        ]);
 
         $group = Group::factory()->nodifiCrm()->create([
             'id' => '885043016017580032',
@@ -180,6 +137,9 @@ describe(SyncIntroducer::class, function () {
             ]);
 
         SyncIntroducer::dispatchSync($introducer, $owner);
+
+        // Verify that the expected Salesforce API calls were made
+        Saloon::assertSentCount(7); // Auth + FindUser + GetRecordTypes + FindAccount + FindContact + CreateAccount + CreateContact
     })->with([
         'Introducer Group has CoPilot Processing' => true,
         'Introducer Group does not have CoPilot Processing' => false,

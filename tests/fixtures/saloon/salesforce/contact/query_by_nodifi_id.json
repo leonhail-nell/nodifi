@@ -1,0 +1,9 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Thu, 03 Apr 2025 06:59:22 GMT",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "data": "{\"totalSize\":1,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Contact\",\"url\":\"/services/data/v51.0/sobjects/Contact/0059200000B4ZbxAAG\"},\"Id\":\"0059200000B4ZbxAAG\"}]}"
+}

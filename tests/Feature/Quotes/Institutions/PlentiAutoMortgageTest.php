@@ -73,7 +73,7 @@ describe(PlentiAutoMortgage::class, function () {
         'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
         'No inputs' => ['', 0.0],
     ]);
-    
+
     it('correctly assesses employment', function (
         ?string $employmentType,
         ?int $termCurrentEmployment,

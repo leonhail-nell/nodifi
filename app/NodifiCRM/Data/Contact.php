@@ -24,7 +24,7 @@ final readonly class Contact implements Arrayable
     public static function fromPerson(Person $person, string $accountId): self
     {
         return new self(
-            recordTypeId: config('services.salesforce_nodificrm.record_types.contact'),
+            recordTypeId: config('services.salesforce.nodificrm.record_types.contact'),
             firstName: $person->first_name,
             middleName: $person->middle_name,
             lastName: $person->last_name,

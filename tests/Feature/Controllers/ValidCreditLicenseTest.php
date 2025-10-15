@@ -14,13 +14,12 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
 use Symfony\Component\HttpFoundation\Response;
-use Tests\Concerns\MocksForrest;
+
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    MocksForrest::class,
 )->group('DocumentGeneration', 'DocumentGeneration-PrivacyDisclosure');
 
 beforeEach(fn () => Passport::actingAs($this->resolveActor('admin')));

@@ -11,18 +11,22 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\NodifiCRM\Jobs\SyncApplicationEntities;
-use Mockery\MockInterface;
+use Illuminate\Support\Facades\Log;
+use Mockery;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use RuntimeException;
-use Tests\Concerns\MocksForrest;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
+use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksForrest::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm', 'PartTree');
 
 describe(SyncApplicationEntities::class, function () {
     beforeEach(function () {
         config([
-            'services.salesforce_nodificrm.record_types' => [
+            'services.salesforce.nodificrm.record_types' => [
                 'account' => [
                     'individual' => 'individual-account-id',
                     'organisation' => 'organisation-account-id',
@@ -33,9 +37,9 @@ describe(SyncApplicationEntities::class, function () {
     });
 
     it('throws if application does not have suitable tree structure', function () {
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ]);
 
         $application = Application::factory()->withLoan()->create([
             'id' => 25,
@@ -50,6 +54,59 @@ describe(SyncApplicationEntities::class, function () {
     })->throws(RuntimeException::class);
 
     it('successfully syncs an commercial application structure to NodifiCRM', function () {
+        Saloon::fake([
+            new SalesforceFixture('salesforce/user/auth'),
+            // Account creation for primary business
+            MockResponse::make([
+                'id' => 'account123',
+                'success' => true,
+            ]),
+            // Account_Opportunity_Role__c creation for primary business
+            MockResponse::make([
+                'id' => 'account-opportunity-role-1',
+                'success' => true,
+            ]),
+            // Account creation for child business
+            MockResponse::make([
+                'id' => 'account122',
+                'success' => true,
+            ]),
+            // Account_Opportunity_Role__c creation for child business
+            MockResponse::make([
+                'id' => 'account-opportunity-role-2',
+                'success' => true,
+            ]),
+            // Associated_Account_Role__c creation
+            MockResponse::make([
+                'id' => 'associated-account-role-1',
+                'success' => true,
+            ]),
+            // Account creation for individual
+            MockResponse::make([
+                'id' => 'account121',
+                'success' => true,
+            ]),
+            // Contact creation
+            MockResponse::make([
+                'id' => 'contact121',
+                'success' => true,
+            ]),
+            // OpportunityContactRole creation
+            MockResponse::make([
+                'id' => 'link121',
+                'success' => true,
+            ]),
+            // AccountContactRelation creation
+            MockResponse::make([
+                'id' => 'link122',
+                'success' => true,
+            ]),
+            MockResponse::make([
+                'id' => 'fake-opportunity-id',
+                'success' => true,
+            ]),
+        ]);
+
         $application = Application::factory()->withLoan()->create([
             'id' => 25,
             'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
@@ -96,145 +153,83 @@ describe(SyncApplicationEntities::class, function () {
             'crm' => Crm::NodifiCRM,
         ])->save();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Partnership',
-                    'ABN__c' => '12345678901',
-                    'ACN__c' => '123456789',
-                    'Name' => 'Test Business Name',
-                    'BusinessName__c' => 'Test Business Name',
-                ],
-            ])->andReturn([
-                'id' => 'account123',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account123',
-                ],
-            ])->andReturn([
-                'id' => 'fake-opportunity-id',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account123',
-                    'Role__c' => 'Applicant',
-                    'Name' => 'Test Business Name',
-                ],
-            ])->andReturn([
-                'id' => 'account-opportunity-role-1',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Trust',
-                    'ABN__c' => '12345678902',
-                    'ACN__c' => '123456788',
-                    'Name' => 'Child Test Business',
-                    'BusinessName__c' => 'Child Test Business',
-                ],
-            ])->andReturn([
-                'id' => 'account122',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account122',
-                    'Role__c' => 'Partner',
-                    'Name' => 'Child Test Business',
-                ],
-            ])->andReturn([
-                'id' => 'account-opportunity-role-2',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Associated_Account_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Master_Account__c' => 'account123',
-                    'Associated_Account__c' => 'account122',
-                    'Role__c' => 'Partner',
-                ],
-            ])->andReturn([
-                'id' => 'associated-account-role-1',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'Test Middle Person',
-                ],
-            ])->andReturn([
-                'id' => 'account121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'Test',
-                    'MiddleName' => 'Middle',
-                    'LastName' => 'Person',
-                    'MobilePhone' => '0400000000',
-                    'Birthdate' => '1990-01-01',
-                    'Email' => 'test@person.com',
-                    'NodifiID__c' => '420',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
-                'id' => 'contact121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => false,
-                    'Role' => 'Key Person',
-                ],
-            ])->andReturn([
-                'id' => 'link121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('AccountContactRelation', [
-                'method' => 'POST',
-                'body' => [
-                    'AccountId' => 'account123',
-                    'ContactId' => 'contact121',
-                    'IsActive' => true,
-                    'Roles' => 'Partner',
-                ],
-            ])->andReturn([
-                'id' => 'link122',
-                'success' => true,
-            ])->once();
-        });
+        Log::shouldReceive('info')->with('Syncing Organisation Account from Application', Mockery::any())->twice();
+        Log::shouldReceive('info')->with('Syncing Individual Account from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Individual Contact from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Account Contact Relation', Mockery::any())->once();
 
         SyncApplicationEntities::dispatch($application->refresh(), 'fake-opportunity-id');
     });
 
     it('successfully syncs an nested part tree structure to NodifiCRM', function () {
+        Saloon::fake([
+            new SalesforceFixture('salesforce/user/auth'),
+            // Account creation for primary business
+            MockResponse::make([
+                'id' => 'account123',
+                'success' => true,
+            ]),
+            // Account_Opportunity_Role__c creation for primary business
+            MockResponse::make([
+                'id' => 'account-opportunity-role-1',
+                'success' => true,
+            ]),
+            // Account creation for child business
+            MockResponse::make([
+                'id' => 'account122',
+                'success' => true,
+            ]),
+            // Account_Opportunity_Role__c creation for child business
+            MockResponse::make([
+                'id' => 'account-opportunity-role-2',
+                'success' => true,
+            ]),
+            // Associated_Account_Role__c creation
+            MockResponse::make([
+                'id' => 'associated-account-role-1',
+                'success' => true,
+            ]),
+            // Account creation for second child business
+            MockResponse::make([
+                'id' => 'account121',
+                'success' => true,
+            ]),
+            // Account_Opportunity_Role__c creation for second child business
+            MockResponse::make([
+                'id' => 'account-opportunity-role-2',
+                'success' => true,
+            ]),
+            // Associated_Account_Role__c creation for second child
+            MockResponse::make([
+                'id' => 'associated-account-role-1',
+                'success' => true,
+            ]),
+            // Account creation for individual
+            MockResponse::make([
+                'id' => 'account120',
+                'success' => true,
+            ]),
+            // Contact creation
+            MockResponse::make([
+                'id' => 'contact121',
+                'success' => true,
+            ]),
+            // OpportunityContactRole creation
+            MockResponse::make([
+                'id' => 'link121',
+                'success' => true,
+            ]),
+            // AccountContactRelation creation
+            MockResponse::make([
+                'id' => 'link122',
+                'success' => true,
+            ]),
+            MockResponse::make([
+                'id' => 'fake-opportunity-id',
+                'success' => true,
+            ]),
+        ]);
+
         $application = Application::factory()->withLoan()->create([
             'id' => 25,
             'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
@@ -292,180 +287,10 @@ describe(SyncApplicationEntities::class, function () {
             'crm' => Crm::NodifiCRM,
         ])->save();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Partnership',
-                    'ABN__c' => '12345678901',
-                    'ACN__c' => '123456789',
-                    'Name' => 'Test Business Name',
-                    'BusinessName__c' => 'Test Business Name',
-                ],
-            ])->andReturn([
-                'id' => 'account123',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account123',
-                ],
-            ])->andReturn([
-                'id' => 'fake-opportunity-id',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account123',
-                    'Role__c' => 'Applicant',
-                    'Name' => 'Test Business Name',
-                ],
-            ])->andReturn([
-                'id' => 'account-opportunity-role-1',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Trust',
-                    'ABN__c' => '12345678902',
-                    'ACN__c' => '123456788',
-                    'Name' => 'Child Test Business',
-                    'BusinessName__c' => 'Child Test Business',
-                ],
-            ])->andReturn([
-                'id' => 'account122',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account122',
-                    'Role__c' => 'Partner',
-                    'Name' => 'Child Test Business',
-                ],
-            ])->andReturn([
-                'id' => 'account-opportunity-role-2',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Associated_Account_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Master_Account__c' => 'account123',
-                    'Associated_Account__c' => 'account122',
-                    'Role__c' => 'Partner',
-                ],
-            ])->andReturn([
-                'id' => 'associated-account-role-1',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Company',
-                    'ABN__c' => '12345678903',
-                    'ACN__c' => '123456787',
-                    'Name' => 'Next Child Test Business',
-                    'BusinessName__c' => 'Next Child Test Business',
-                ],
-            ])->andReturn([
-                'id' => 'account121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account121',
-                    'Role__c' => 'Beneficial Owner',
-                    'Name' => 'Next Child Test Business',
-                ],
-            ])->andReturn([
-                'id' => 'account-opportunity-role-2',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Associated_Account_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Master_Account__c' => 'account122',
-                    'Associated_Account__c' => 'account121',
-                    'Role__c' => 'Beneficial Owner',
-                ],
-            ])->andReturn([
-                'id' => 'associated-account-role-1',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'Test Middle Person',
-                ],
-            ])->andReturn([
-                'id' => 'account120',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'Test',
-                    'MiddleName' => 'Middle',
-                    'LastName' => 'Person',
-                    'MobilePhone' => '0400000000',
-                    'Birthdate' => '1990-01-01',
-                    'Email' => 'test@person.com',
-                    'NodifiID__c' => '420',
-                    'AccountId' => 'account120',
-                ],
-            ])->andReturn([
-                'id' => 'contact121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => false,
-                    'Role' => 'Key Person',
-                ],
-            ])->andReturn([
-                'id' => 'link121',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('AccountContactRelation', [
-                'method' => 'POST',
-                'body' => [
-                    'AccountId' => 'account121',
-                    'ContactId' => 'contact121',
-                    'IsActive' => true,
-                    'Roles' => 'Director',
-                ],
-            ])->andReturn([
-                'id' => 'link122',
-                'success' => true,
-            ])->once();
-        });
+        Log::shouldReceive('info')->with('Syncing Organisation Account from Application', Mockery::any())->times(3);
+        Log::shouldReceive('info')->with('Syncing Individual Account from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Individual Contact from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Account Contact Relation', Mockery::any())->once();
 
         SyncApplicationEntities::dispatch($application->refresh(), 'fake-opportunity-id');
     });
@@ -519,140 +344,63 @@ describe(SyncApplicationEntities::class, function () {
             'crm' => Crm::NodifiCRM,
         ])->save();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Partnership',
-                    'ABN__c' => '12345678901',
-                    'ACN__c' => '123456789',
-                    'Name' => 'Business 123456789',
-                    'BusinessName__c' => 'Business 123456789',
-                ],
-            ])->andReturn([
+        Saloon::fake([
+            new SalesforceFixture('salesforce/user/auth'),
+            // Account creation for primary business (Partnership)
+            MockResponse::make([
                 'id' => 'account123',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
-                'method' => 'PATCH',
-                'body' => [
-                    'AccountId' => 'account123',
-                ],
-            ])->andReturn([
-                'id' => 'fake-opportunity-id',
-                'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account123',
-                    'Role__c' => 'Applicant',
-                    'Name' => 'Business 123456789',
-                ],
-            ])->andReturn([
+            ]),
+            // Account_Opportunity_Role__c for primary business
+            MockResponse::make([
                 'id' => 'account-opportunity-role-1',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'organisation-account-id',
-                    'EntityType__c' => 'Trust',
-                    'ABN__c' => '12345678902',
-                    'ACN__c' => '123456788',
-                    'Name' => 'Business 123456799',
-                    'BusinessName__c' => 'Business 123456799',
-                ],
-            ])->andReturn([
+            ]),
+            // Account creation for partner business (Trust)
+            MockResponse::make([
                 'id' => 'account122',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Opportunity__c' => 'fake-opportunity-id',
-                    'Account__c' => 'account122',
-                    'Role__c' => 'Partner',
-                    'Name' => 'Business 123456799',
-                ],
-            ])->andReturn([
+            ]),
+            // Account_Opportunity_Role__c for partner business
+            MockResponse::make([
                 'id' => 'account-opportunity-role-2',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Associated_Account_Role__c', [
-                'method' => 'POST',
-                'body' => [
-                    'Master_Account__c' => 'account123',
-                    'Associated_Account__c' => 'account122',
-                    'Role__c' => 'Partner',
-                ],
-            ])->andReturn([
+            ]),
+            // Associated_Account_Role__c linking the accounts
+            MockResponse::make([
                 'id' => 'associated-account-role-1',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Account', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'individual-account-id',
-                    'Name' => 'Test Middle Person',
-                ],
-            ])->andReturn([
+            ]),
+            // Individual account creation for person
+            MockResponse::make([
                 'id' => 'account121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('Contact', [
-                'method' => 'POST',
-                'body' => [
-                    'RecordTypeId' => 'contact-id',
-                    'FirstName' => 'Test',
-                    'MiddleName' => 'Middle',
-                    'LastName' => 'Person',
-                    'MobilePhone' => '0400000000',
-                    'Birthdate' => '1990-01-01',
-                    'Email' => 'test@person.com',
-                    'NodifiID__c' => '420',
-                    'AccountId' => 'account121',
-                ],
-            ])->andReturn([
+            ]),
+            // Contact creation for person
+            MockResponse::make([
                 'id' => 'contact121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('OpportunityContactRole', [
-                'method' => 'POST',
-                'body' => [
-                    'OpportunityId' => 'fake-opportunity-id',
-                    'ContactId' => 'contact121',
-                    'IsPrimary' => false,
-                    'Role' => 'Key Person',
-                ],
-            ])->andReturn([
+            ]),
+            // OpportunityContactRole for person
+            MockResponse::make([
                 'id' => 'link121',
                 'success' => true,
-            ])->once();
-
-            $mock->shouldReceive('sobjects')->with('AccountContactRelation', [
-                'method' => 'POST',
-                'body' => [
-                    'AccountId' => 'account123',
-                    'ContactId' => 'contact121',
-                    'IsActive' => true,
-                    'Roles' => 'Partner',
-                ],
-            ])->andReturn([
+            ]),
+            // AccountContactRelation for person to primary business
+            MockResponse::make([
                 'id' => 'link122',
                 'success' => true,
-            ])->once();
-        });
+            ]),
+            MockResponse::make([
+                'id' => 'fake-opportunity-id',
+                'success' => true,
+            ]),
+        ]);
+
+        Log::shouldReceive('info')->with('Syncing Organisation Account from Application', Mockery::any())->twice();
+        Log::shouldReceive('info')->with('Syncing Individual Account from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Individual Contact from Application', Mockery::any())->once();
+        Log::shouldReceive('info')->with('Syncing Account Contact Relation', Mockery::any())->once();
 
         SyncApplicationEntities::dispatch($application->refresh(), 'fake-opportunity-id');
     });

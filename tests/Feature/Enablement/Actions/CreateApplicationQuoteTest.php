@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Enablement\Actions;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Calculators\Enums\CalculatorType;
 use App\Enablement\Quotes\Actions\CreateApplicationQuote;
 use App\Enablement\Quotes\Exceptions\QuoteException;
@@ -35,12 +36,14 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Carbon\CarbonImmutable;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Lottery;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
@@ -147,6 +150,11 @@ it('fails to create a quote if the application is unowned', function () {
 );
 
 it('creates a quote if the application is closed', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $application = Application::factory()
         ->consumerIndividual()
         ->owned()
@@ -168,6 +176,11 @@ it('creates a quote if the application is closed', function () {
 });
 
 it('creates a loan calculator', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $application = Application::factory()
         ->owned()
         ->consumerIndividual()
@@ -190,6 +203,11 @@ it('creates a loan calculator', function () {
 });
 
 it('creates a loan calculator that is seperate from the one attached to the loan.', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application = Application::factory()
             ->owned()
@@ -206,6 +224,11 @@ it('creates a loan calculator that is seperate from the one attached to the loan
 });
 
 it('creates a commercial lender comparison', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: Application::factory()
             ->owned()
@@ -218,6 +241,11 @@ it('creates a commercial lender comparison', function () {
 });
 
 it('creates a consumer lender comparison', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: Application::factory()
             ->owned()
@@ -317,6 +345,11 @@ it('creates an application quote from multiple securities', function () {
 });
 
 it('sets the product type from the application when creating a loan calculator', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $application = Application::factory()
         ->owned()
         ->consumerIndividual()
@@ -337,6 +370,11 @@ it('sets the product type from the application when creating a loan calculator',
 });
 
 it('sets a default product type when the application product type is business funding when creating a loan calculator', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $application = Application::factory()
         ->owned()
         ->commercialEntity()
@@ -357,6 +395,11 @@ it('sets a default product type when the application product type is business fu
 });
 
 it('sets a default product type when the application product type is not set when creating a loan calculator', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     $application = Application::factory()
         ->owned()
         ->consumerIndividual()
@@ -415,6 +458,11 @@ it('will default loan term if unable to map to valid term', function () {
 });
 
 it('maps the lender when creating a loan calculator quote', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+        SyncTRODataToNodifiCrm::class,
+    ]);
+
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()
         ->consumerIndividual()

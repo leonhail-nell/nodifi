@@ -11,16 +11,16 @@ use App\Nodifi\Enum\Kinds\FinancialLog as FinancialLogKind;
 use App\User;
 use App\Webhooks\Enums\ReferralType;
 use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
-use Mockery\MockInterface;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\PendingRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Spatie\WebhookServer\CallWebhookJob;
-use Tests\Concerns\MocksForrest;
-use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    MocksGuzzle::class,
-    MocksForrest::class,
 );
 
 beforeEach(function () {
@@ -73,17 +73,59 @@ describe(DispatchFinancialLogWebhook::class, function () {
             'kind_id' => FinancialLogKind::aggregatorCommission(),
         ]);
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock
-                ->shouldReceive('query')
-                ->with('SELECT Id from Opportunity WHERE NodifiApplication__c = \'1031150455346032640\'')
-                ->andReturn($this->createSuccessfulNodifiCrmQueryResult('Opportunity', '0059200000B4ZbxBAT'));
+        // Mock Salesforce API responses using Saloon
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://nodificrm--uat.sandbox.my.salesforce.com',
+                'token_type' => 'Bearer',
+                'expires_in' => 3600,
+            ]),
+            ExecuteQuery::class => function (PendingRequest $request) {
+                /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+                $request = $request->getRequest();
 
-            $mock
-                ->shouldReceive('query')
-                ->with('SELECT Id from FinanceLog__x WHERE Id__c = \'1234567891011121314\'')
-                ->andReturn($this->createSuccessfulNodifiCrmQueryResult('FinanceLog__x', '0059200000B4ZbxCOW'));
-        });
+                $query = $request->defaultQuery()['q'] ?? null;
+
+                if (str_contains($query, "SELECT Id from Opportunity WHERE NodifiApplication__c = '1031150455346032640'")) {
+                    return MockResponse::make([
+                        'totalSize' => 1,
+                        'done' => true,
+                        'records' => [
+                            [
+                                'attributes' => [
+                                    'type' => 'Opportunity',
+                                    'url' => '/services/data/v63.0/sobjects/Opportunity/0059200000B4ZbxBAT',
+                                ],
+                                'Id' => '0059200000B4ZbxBAT',
+                            ],
+                        ],
+                    ]);
+                }
+
+                if (str_contains($query, "SELECT Id from FinanceLog__x WHERE Id__c = '1234567891011121314'")) {
+                    return MockResponse::make([
+                        'totalSize' => 1,
+                        'done' => true,
+                        'records' => [
+                            [
+                                'attributes' => [
+                                    'type' => 'FinanceLog__x',
+                                    'url' => '/services/data/v63.0/sobjects/FinanceLog__x/0059200000B4ZbxCOW',
+                                ],
+                                'Id' => '0059200000B4ZbxCOW',
+                            ],
+                        ],
+                    ]);
+                }
+
+                return MockResponse::make([
+                    'totalSize' => 0,
+                    'done' => true,
+                    'records' => [],
+                ], 404);
+            },
+        ]);
 
         DispatchFinancialLogWebhook::dispatch($financialLog, $type);
 
@@ -125,16 +167,31 @@ describe(DispatchFinancialLogWebhook::class, function () {
                 'referred_to_id' => ReferralHub::factory()->create(),
             ]);
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock
-                ->shouldReceive('query')
-                ->with('SELECT Id from FinanceLog__x WHERE Id__c = \'1234567891011121314\'')
-                ->andReturn([
-                    'totalSize' => 0,
-                    'done' => true,
-                    'records' => [],
-                ]);
-        });
+        // Mock Salesforce API to return empty results for FinanceLog query
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_access_token',
+                'instance_url' => 'https://nodificrm--uat.sandbox.my.salesforce.com',
+                'token_type' => 'Bearer',
+                'expires_in' => 3600,
+            ]),
+            ExecuteQuery::class => function (PendingRequest $request) {
+                /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+                $request = $request->getRequest();
+
+                $query = $request->defaultQuery()['q'] ?? null;
+
+                if (str_contains($query, 'SELECT Id from FinanceLog__x WHERE Id__c = \'1234567891011121314\'')) {
+                    return MockResponse::make([
+                        'totalSize' => 0,
+                        'done' => true,
+                        'records' => [],
+                    ]);
+                }
+
+                return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+            },
+        ]);
 
         WebhookSubscription::factory()->create([
             'events' => ['financial_log.created'],

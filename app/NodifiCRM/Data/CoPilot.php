@@ -50,7 +50,7 @@ final readonly class CoPilot implements Arrayable
             brokerGroupId: $application->group_id,
             referralType: ($application->lead?->form?->isLoanOptions() ?? false) ? null : $application->referral_type->value,
             closeDate: $application->closed_date?->format('Y-m-d') ?? Carbon::now()->addDays(30)->format('Y-m-d'),
-            recordTypeId: config('services.salesforce_nodificrm.record_types.finance_opportunity'),
+            recordTypeId: config('services.salesforce.nodificrm.record_types.finance_opportunity'),
             leadSource: $application->lead?->form?->toLeadSource() ?? LeadSource::Other,
         );
     }

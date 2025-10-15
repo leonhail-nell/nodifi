@@ -25,4 +25,5 @@ return [
     App\Providers\InsightsServiceProvider::class,
     App\Providers\BladeDirectivesProvider::class,
     App\Providers\DirectIntegrationsProvider::class,
+    App\Gateways\MockGatewayServiceProvider::class,
 ];

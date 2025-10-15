@@ -1,0 +1,9 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Thu, 03 Apr 2025 06:59:22 GMT",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "data": "{\"totalSize\":2,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"RecordType\",\"url\":\"/services/data/v51.0/sobjects/RecordType/0129200000AvOPgAAN\"},\"Id\":\"0129200000AvOPgAAN\",\"Name\":\"Contact\",\"DeveloperName\":\"Contact\",\"SobjectType\":\"Contact\",\"IsActive\":true},{\"attributes\":{\"type\":\"RecordType\",\"url\":\"/services/data/v51.0/sobjects/RecordType/0129200000AvOPgAAM\"},\"Id\":\"0129200000AvOPgAAM\",\"Name\":\"Organisation\",\"DeveloperName\":\"Organisation\",\"SobjectType\":\"Account\",\"IsActive\":true}]}"
+}

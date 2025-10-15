@@ -14,6 +14,10 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    test()->travelTo('2025-09-28 15:53:00');
+});
+
 describe(SyncDocumentCollectionRequest::class, function () {
     it('syncs subjects to an empty document collection request', function () {
         $documentCollectionRequest = DocumentCollectionRequest::factory()

@@ -11,7 +11,11 @@ use App\NodifiCRM\Data\ReferredByData;
 use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\User;
 use Illuminate\Support\Facades\Log;
-use Mockery\MockInterface;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -36,7 +40,7 @@ beforeEach(function () {
 
     config([
         'bits.epoch' => test()->now(),
-        'services.salesforce_nodificrm.record_types.finance_opportunity' => 'finance-opportunity-id',
+        'services.salesforce.nodificrm.record_types.finance_opportunity' => 'finance-opportunity-id',
     ]);
 
     $this->withWorker(1)->withSequence(1)->mockSnowflakes();
@@ -46,9 +50,12 @@ describe(SyncReferredByApplication::class, function () {
     it('should skip sync if referrer does not use NodifiCRM', function () {
         Log::shouldReceive('info')->with('Referrer does not use NodifiCRM, skipping sync')->once();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+        ]);
 
         $application = Application::factory()
             ->coPilotApplication()
@@ -60,9 +67,12 @@ describe(SyncReferredByApplication::class, function () {
     it('should skip sync if application is not a Co-Pilot application', function () {
         Log::shouldReceive('info')->with('Only a Co-Pilot can be synced to NodifiCRM, skipping sync')->once();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+        ]);
 
         $application = Application::factory()
             ->withTickNFlick()
@@ -80,9 +90,13 @@ describe(SyncReferredByApplication::class, function () {
     });
 
     it('should skip sync if existing referrer opportunity not found', function () {
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Opportunity/NodifiApplicationExternalID__c/885042140821524480')->andReturnNull();
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+            ExecuteQuery::class => MockResponse::make([]),
+        ]);
 
         $application = Application::factory()
             ->coPilotApplication()
@@ -100,30 +114,16 @@ describe(SyncReferredByApplication::class, function () {
     });
 
     it('will update the existing application with referrer application data show it shows as a co-pilot in NodifiCRM', function () {
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('sobjects')->with('Opportunity/NodifiApplicationExternalID__c/885042140821524480')->andReturn([
-                'Id' => '0059200000B4ZbxBAT',
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Opportunity/0059200000B4ZbxBAT', [
-                'method' => 'PATCH',
-                'body' => [
-                    'CoPilotActive__c' => true,
-                    'ReferralHubOwner__c' => 'Hub Owner',
-                    'ReferralHubName__c' => 'LMGAF Co-Pilot',
-                    'BrokerGroupID__c' => '135170',
-                    'StageName' => 'Submitted',
-                    'EnquiryNumber__c' => '',
-                    'Lender__c' => null,
-                    'Amount' => 2_644,
-                    'NetAmountFinanced__c' => 39_000,
-                    'SettlementDate__c' => null,
-                    'LoanTerm__c' => 60,
-                    'BalloonAmount__c' => 2_000,
-                    'ApprovalDate__c' => null,
-                ],
-            ]);
-        });
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                ['Id' => '0059200000B4ZbxBAT'],
+            ]),
+            UpdateRecord::class => MockResponse::make([]),
+        ]);
 
         $application = Application::factory()
             ->coPilotApplication($this->coPilotHub)

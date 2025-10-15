@@ -310,8 +310,8 @@ it('identifies correct external link for a business', function (?Crm $crm, array
     'Nodifi CRM' => [
         'crm' => Crm::NodifiCRM,
         'config' => [
-            'services.salesforce_nodificrm.base_url' => 'https://nodificrm.test',
-            'services.salesforce_nodificrm.links.contact_account' => '/r/Account/{accountId}',
+            'services.salesforce.nodificrm.base_url' => 'https://nodificrm.test',
+            'services.salesforce.nodificrm.links.contact_account' => '/r/Account/{accountId}',
         ],
         'expected' => 'https://nodificrm.test/r/Account/91827364'],
     'None set' => [

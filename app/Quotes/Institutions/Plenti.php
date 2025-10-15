@@ -3,7 +3,6 @@
 namespace App\Quotes\Institutions;
 
 use App\Quotes\Data\Input;
-use App\Quotes\Enums\EmploymentType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Plenti\Definitions;

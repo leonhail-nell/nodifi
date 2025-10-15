@@ -144,7 +144,7 @@ class Box
             ->replaceMatches('/[\/\\\\]/', '-')
             ->replaceMatches('/[\x{10000}-\x{10FFFF}]/u', '-')
             ->trim()
-            ->replaceMatches('/^\.+$/', '-') 
+            ->replaceMatches('/^\.+$/', '-')
             ->value();
     }
 }

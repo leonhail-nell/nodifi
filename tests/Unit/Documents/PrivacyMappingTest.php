@@ -13,17 +13,14 @@ use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksForrest;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksForrest::class,
-)->group(
-    'DocumentGeneration',
-    'DocumentGeneration-PrivacyDisclosure'
-);
+uses(TenantedTestCase::class)
+    ->group(
+        'DocumentGeneration',
+        'DocumentGeneration-PrivacyDisclosure'
+    );
 
 /**
  * These tests interact with SalesForce with "live" (test) data that

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\PositiveSalaryPackaging\Jobs;
 
 use App\User;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncIntroducer extends PspJob implements ShouldQueue
@@ -17,44 +17,49 @@ class SyncIntroducer extends PspJob implements ShouldQueue
 
     public function __construct(public User $introducer) {}
 
-    public function handle(Client $salesforce): void
-    {
-        $ownerId = config('forrest.psp_credentials.default_owner_id');
+    public function handle(
+        SalesforceApi $salesforce,
+        #[Config('services.salesforce.instances.psp.default_owner_id')] ?string $ownerId,
+    ): void {
         throw_unless(filled($ownerId), new RuntimeException('No default owner found in config'));
+        throw_unless($this->introducer->defaultGroup, new RuntimeException('No default group found for introducer'));
 
-        $accountRecordTypeId = data_get($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Account'"), 'records.0.Id');
+        // Get record types using raw queries (PSP-specific names)
+        $accountRecordTypeId = data_get($salesforce->executeQueryRaw("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Account'"), 'records.0.Id');
         throw_unless(filled($accountRecordTypeId), new RuntimeException('No Assister Referrer Account RecordType found.'));
 
-        $contactRecordTypeId = data_get($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'"), 'records.0.Id');
-        throw_unless(filled($accountRecordTypeId), new RuntimeException('No Assister Referrer Contact RecordType found.'));
+        $contactRecordTypeId = data_get($salesforce->executeQueryRaw("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'"), 'records.0.Id');
+        throw_unless(filled($contactRecordTypeId), new RuntimeException('No Assister Referrer Contact RecordType found.'));
 
-        $introducerAccountId = data_get($salesforce->query("SELECT Id FROM Account WHERE AFXID__c = '{$this->introducer->default_group_id}'"), 'records.0.Id');
-        $introducerContactId = data_get($salesforce->query("SELECT Id FROM Contact WHERE AFXID__c = '{$this->introducer->id}'"), 'records.0.Id');
+        // Find existing records using raw queries (PSP-specific AFXID__c field)
+        $introducerAccountId = data_get($salesforce->executeQueryRaw("SELECT Id FROM Account WHERE AFXID__c = '{$this->introducer->default_group_id}'"), 'records.0.Id');
+        $introducerContactId = data_get($salesforce->executeQueryRaw("SELECT Id FROM Contact WHERE AFXID__c = '{$this->introducer->id}'"), 'records.0.Id');
 
+        // Prepare account data
         $accountData = [
-            'Name' => $this->introducer->defaultGroup?->name,
-            'Phone' => $this->introducer->defaultGroup?->phone,
+            'Name' => $this->introducer->defaultGroup->name,
+            'Phone' => $this->introducer->defaultGroup->phone,
             'RecordTypeId' => $accountRecordTypeId,
             'OwnerId' => $ownerId,
-            'BillingState' => $this->introducer->defaultGroup?->state?->value,
-            'BillingPostalCode' => $this->introducer->defaultGroup?->postcode,
+            'BillingState' => $this->introducer->defaultGroup->state?->value,
+            'BillingPostalCode' => $this->introducer->defaultGroup->postcode,
             'AFXID__c' => $this->introducer->default_group_id,
         ];
 
         Log::info('Syncing PSP Introducer Account', $accountData);
 
-        /** @var array|string|null $response */
-        $response = is_null($introducerAccountId)
-            ? $salesforce->sobjects('Account', ['method' => 'POST', 'body' => $accountData])
-            : $salesforce->sobjects("Account/{$introducerAccountId}", ['method' => 'PATCH', 'body' => Arr::except($accountData, ['OwnerId'])]);
+        // Create or update account
+        $response = $introducerAccountId
+            ? $salesforce->updateRecord('Account', $introducerAccountId, collect($accountData)->except(['OwnerId'])->toArray())
+            : $salesforce->createRecord('Account', $accountData);
 
-        // Patch response will return a 204 so null body
         throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update PSP Account'));
 
-        if (filled($response)) {
-            $introducerAccountId = data_get($response, 'id');
+        if (filled($response) && isset($response['id'])) {
+            $introducerAccountId = $response['id'];
         }
 
+        // Prepare contact data
         $contactData = [
             'AccountId' => $introducerAccountId,
             'FirstName' => $this->introducer->first_name,
@@ -68,12 +73,11 @@ class SyncIntroducer extends PspJob implements ShouldQueue
 
         Log::info('Syncing Introducer Contact', $contactData);
 
-        /** @var array|string|null $response */
-        $response = is_null($introducerContactId)
-            ? $salesforce->sobjects('Contact', ['method' => 'POST', 'body' => $contactData])
-            : $salesforce->sobjects("Contact/{$introducerContactId}", ['method' => 'PATCH', 'body' => Arr::except($contactData, ['OwnerId'])]);
+        // Create or update contact
+        $response = $introducerContactId
+            ? $salesforce->updateRecord('Contact', $introducerContactId, collect($contactData)->except(['OwnerId'])->toArray())
+            : $salesforce->createRecord('Contact', $contactData);
 
-        // Patch response will return a 204 so null body
         throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Contact'));
     }
 }

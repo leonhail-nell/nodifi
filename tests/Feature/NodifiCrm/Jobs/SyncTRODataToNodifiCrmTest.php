@@ -12,15 +12,29 @@ use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Date;
 use Illuminate\Support\Facades\Log;
-use Mockery\MockInterface;
-use Tests\Concerns\MocksForrest;
+use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
+use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksForrest::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm', 'AmortisationCalculator');
 
 describe(SyncTRODataToNodifiCrm::class, function () {
     it('will not proceed if application has no opportunity', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 0,
+                'done' => true,
+                'records' => [],
+            ]),
+        ]);
+
         $lender = Lender::firstWhere('slug', 'anz');
         $user = User::factory()->create(['id' => 1234]);
 
@@ -42,16 +56,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
             'actual_balloon' => 999.99,
         ])->save();
 
-        $this->mockNodifiCrm(function (MockInterface $mock) {
-            $mock->shouldReceive('query')->with("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '25'")->andReturn([
-                'totalSize' => 0,
-                'done' => true,
-                'records' => [],
-            ])->once();
-
-            $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '1234'")->never();
-            $mock->shouldReceive('sobjects')->withSomeOfArgs('TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/25')->never();
-        });
+        $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
 
         Log::shouldReceive('info')->never();
         Log::shouldReceive('warning')->with('This application has no related Opportunity.', ['application' => '25'])->once();
@@ -60,6 +65,13 @@ describe(SyncTRODataToNodifiCrm::class, function () {
     });
 
     it('will not proceed if application owner doesnt use nodificrm', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+        ]);
+
         $user = User::factory()->create(['id' => 1234]);
 
         $user->defaultGroup()->associate(Group::factory()->create(['crm' => Crm::MyCRM]))->save();
@@ -71,12 +83,10 @@ describe(SyncTRODataToNodifiCrm::class, function () {
 
         $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
 
-        $this->mockForrest(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
-
         Log::shouldReceive('info')->never();
 
         SyncTRODataToNodifiCrm::dispatch($application);
+
+        Saloon::assertNotSent(ExecuteQuery::class);
     });
 });

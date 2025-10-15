@@ -96,7 +96,7 @@ class SalesforceAccountProvisionService extends Service
 
     private function setClassVars()
     {
-        $this->config = config('salesforce');
+        $this->config = config('services.salesforce.instances.legacy');
 
         $this->api_url = $this->config['api_url'];
         $this->path = $this->config['path'];

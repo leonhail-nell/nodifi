@@ -15,7 +15,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Omniphx\Forrest\Client;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use Ramsey\Uuid\UuidInterface;
 use RuntimeException;
 
@@ -28,14 +28,14 @@ final class DispatchFinancialLogWebhook implements ShouldQueue
      */
     use DispatchesWebhook;
 
-    private Client $salesforce;
+    private SalesforceApi $salesforce;
 
     public function __construct(
         private readonly FinancialLog $financialLog,
         private readonly ReferralType $type,
     ) {}
 
-    public function handle(Client $salesforce): void
+    public function handle(SalesforceApi $salesforce): void
     {
         $this->salesforce = $salesforce;
 
@@ -101,7 +101,7 @@ final class DispatchFinancialLogWebhook implements ShouldQueue
 
     private function getOrThrow(string $query): string
     {
-        $result = $this->salesforce->query($query);
+        $result = $this->salesforce->executeQueryRaw($query);
 
         $id = data_get($result, 'records.0.Id');
 
