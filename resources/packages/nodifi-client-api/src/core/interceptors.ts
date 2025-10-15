@@ -37,7 +37,7 @@ export const setupInterceptors = (
         if (authInstance && !error.config.isRetry) {
           await authInstance.csrf();
 
-          axiosInstance.request({
+          return await axiosInstance.request({
             ...error.config,
             isRetry: true,
           });
