@@ -50,15 +50,16 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
 
         Log::info('Syncing Introducer Account', $accountData);
 
-        $response = is_null($introducerAccountId)
-            ? $salesforce->createRecord('Account', $accountData)
-            : $salesforce->updateRecord('Account', $introducerAccountId, $accountData);
+        if (is_null($introducerAccountId)) {
+            $response = $salesforce->createRecord('Account', $accountData);
 
-        // Update response will return success flag, create will return success flag with id
-        throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Account'));
+            // Create response will return a success flag
+            throw_unless(data_get($response, 'success'), 'Failed to create private introducer account.');
 
-        if (filled($response)) {
             $introducerAccountId = data_get($response, 'id');
+        } else {
+            // Update will return 204 (thus no body, which returns as empty array), or throw an exception
+            $salesforce->updateRecord('Account', $introducerAccountId, $accountData);
         }
 
         $contactData = [
