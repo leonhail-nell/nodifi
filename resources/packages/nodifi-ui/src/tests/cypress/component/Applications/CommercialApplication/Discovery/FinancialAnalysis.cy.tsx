@@ -47,7 +47,7 @@ describe('Financial analysis', () => {
   });
 
   it('can render and save the cash flow page', () => {
-    cy.clickByData('cash-flow-tab').click();
+    cy.clickByData('cash-flow-tab');
     cy.contains('h2', 'Cash Flow').should('exist');
     cy.clickByData('cashFlowCharts.receivableDays');
     cy.clickByData('cashFlowCharts.inventoryDays');
@@ -60,7 +60,7 @@ describe('Financial analysis', () => {
   });
 
   it('can render and save the funding and debt servicing page', () => {
-    cy.clickByData('funding-debt-servicing-tab').click();
+    cy.clickByData('funding-debt-servicing-tab');
     cy.contains('h2', 'Funding and Debt Servicing').should('exist');
     cy.clickByData('fundingAndServicingCharts.debtToAssets');
     cy.clickByData('fundingAndServicingCharts.debtToEquity');
@@ -73,7 +73,7 @@ describe('Financial analysis', () => {
   });
 
   it('can render and save the business value page', () => {
-    cy.clickByData('business-value-tab').click();
+    cy.clickByData('business-value-tab');
     cy.contains('h2', 'Business Value').should('exist');
     cy.textBoxField('businessValue').clear().type('Sample data');
     cy.clickByData('primaryAction');
@@ -82,7 +82,7 @@ describe('Financial analysis', () => {
   });
 
   it('can render and save the industry analysis page', () => {
-    cy.clickByData('industry-analysis-tab').click();
+    cy.clickByData('industry-analysis-tab');
     cy.contains('h2', 'Industry Analysis').should('exist');
     cy.textBoxField('industryAnalysis').clear().type('Sample data');
     cy.clickByData('primaryAction');
@@ -91,7 +91,7 @@ describe('Financial analysis', () => {
   });
 
   it('can render and save the observations page', () => {
-    cy.clickByData('observations-tab').click();
+    cy.clickByData('observations-tab');
     cy.contains('h2', 'Observations').should('exist');
     cy.textBoxField('observations').clear().type('Sample data');
     cy.clickByData('primaryAction');

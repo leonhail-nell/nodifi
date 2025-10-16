@@ -57,7 +57,7 @@ export const ApplicationNavigationProvider = () => {
           />
         )}
 
-        <Stack sx={{ maxHeight: '100vh', flexGrow: 1, overflow: 'auto' }}>
+        <Stack key={pathname} sx={{ maxHeight: '100vh', flexGrow: 1, overflow: 'auto' }}>
           <Outlet />
         </Stack>
       </Stack>
