@@ -48,7 +48,7 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
             'NodifiID__c' => $this->introducer->businessHash(),
         ];
 
-        Log::info('Syncing Introducer Account', $accountData);
+        Log::info('Syncing Private Introducer Account', $accountData);
 
         if (is_null($introducerAccountId)) {
             $response = $salesforce->createRecord('Account', $accountData);
@@ -74,12 +74,16 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
             'NodifiID__c' => $this->introducer->individualHash(),
         ];
 
-        Log::info('Syncing Introducer Contact', $contactData);
+        Log::info('Syncing Private Introducer Contact', $contactData);
 
-        $response = is_null($introducerContactId)
-            ? $salesforce->createRecord('Contact', $contactData)
-            : $salesforce->updateRecord('Contact', $introducerContactId, $contactData);
+        if (is_null($introducerContactId)) {
+            $response = $salesforce->createRecord('Contact', $contactData);
 
-        throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Contact'));
+            // Create response will return a success flag
+            throw_unless(data_get($response, 'success'), new RuntimeException('Failed to create private introducer contact.'));
+        } else {
+            // Update will return 204 (thus no body, which returns as empty array), or throw an exception
+            $salesforce->updateRecord('Contact', $introducerContactId, $contactData);
+        }
     }
 }
