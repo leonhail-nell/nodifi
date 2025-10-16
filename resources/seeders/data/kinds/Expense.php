@@ -38,5 +38,5 @@ return [
     ['id' => '32', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'HECS-Help'],
     ['id' => '33', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'Other Expense'],
     ['id' => '34', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'Outstanding Taxation'],
-    ['id' => '35', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'Buy Now Pay Later'],
+    ['id' => '35', 	'active' => 1, 	'parent_kind_id' => '10', 	'name' => 'Buy Now Pay Later'],
 ];

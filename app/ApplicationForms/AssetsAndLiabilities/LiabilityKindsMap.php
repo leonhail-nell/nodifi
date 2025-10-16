@@ -35,6 +35,7 @@ class LiabilityKindsMap
             Kinds\Liability::lineOfCreditUnsecured(),
             Kinds\Liability::overdraft(),
             Kinds\Liability::storeCard(),
+            Kinds\Liability::buyNowPayLater(),
         ];
     }
 

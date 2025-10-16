@@ -73,6 +73,7 @@ export const EditAssetsAndLiabilitiesComponentMapperForm = ({
     case NodifiEnumKindsLiability.HECSHELP:
     case NodifiEnumKindsLiability.OutstandingTaxation:
     case NodifiEnumKindsLiability.OtherLiability:
+    case NodifiEnumKindsLiability.BuyNowPayLater:
       return <EditLiabilityForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
     case NodifiEnumKindsAsset.PropertyOwnerOccupied:
     case NodifiEnumKindsAsset.OwnerOccupied:

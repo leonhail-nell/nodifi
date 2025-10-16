@@ -88,6 +88,7 @@ export const LiabilityForm = ({ applicants, kind, hideToBePaidOut = false }: Lia
               NodifiEnumKindsLiability.Overdraft,
               NodifiEnumKindsLiability.StoreCard,
               NodifiEnumKindsLiability.LineOfCreditUnsecured,
+              NodifiEnumKindsLiability.BuyNowPayLater,
             ],
             kind
           ) && (

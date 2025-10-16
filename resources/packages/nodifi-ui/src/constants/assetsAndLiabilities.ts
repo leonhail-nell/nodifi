@@ -365,6 +365,11 @@ export const subtitleMap = (kind?: string) => {
         t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
         t(NodifiEnumKindsLiability.OtherLiability, { ns: 'kinds' }),
       ].join(' - ');
+    case NodifiEnumKindsLiability.BuyNowPayLater:
+      return [
+        t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.BuyNowPayLater, { ns: 'kinds' }),
+      ].join(' - ');
     default:
       return '';
   }
@@ -1215,6 +1220,15 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
               subtitle: subtitleMap(NodifiEnumKindsLiability.StoreCard),
             },
           },
+          {
+            id: 'buy-now-pay-later',
+            label: 'Buy Now Pay Later',
+            value: {
+              kind: NodifiEnumKindsLiability.BuyNowPayLater,
+              type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
+              subtitle: subtitleMap(NodifiEnumKindsLiability.BuyNowPayLater),
+            },
+          },
         ],
       },
       {
@@ -1450,6 +1464,7 @@ export const owingKinds = [
   NodifiEnumKindsAsset.OtherNotListed,
   NodifiEnumKindsAsset.Machinery,
   NodifiEnumKindsLiability.CreditCard,
+  NodifiEnumKindsLiability.BuyNowPayLater,
   NodifiEnumKindsLiability.FuelCard,
   NodifiEnumKindsLiability.LineOfCreditUnsecured,
   NodifiEnumKindsLiability.Overdraft,
@@ -1502,6 +1517,7 @@ export const borrowedKinds = [
   NodifiEnumKindsAsset.SolarEquipment,
   NodifiEnumKindsAsset.OtherNotListed,
   NodifiEnumKindsLiability.CreditCard,
+  NodifiEnumKindsLiability.BuyNowPayLater,
   NodifiEnumKindsLiability.FuelCard,
   NodifiEnumKindsLiability.LineOfCreditUnsecured,
   NodifiEnumKindsLiability.Overdraft,
@@ -1553,6 +1569,7 @@ export const monthlyExpenseKinds = [
   NodifiEnumKindsAsset.OtherNotListed,
   NodifiEnumKindsAsset.Machinery,
   NodifiEnumKindsLiability.CreditCard,
+  NodifiEnumKindsLiability.BuyNowPayLater,
   NodifiEnumKindsLiability.FuelCard,
   NodifiEnumKindsLiability.LineOfCreditUnsecured,
   NodifiEnumKindsLiability.Overdraft,

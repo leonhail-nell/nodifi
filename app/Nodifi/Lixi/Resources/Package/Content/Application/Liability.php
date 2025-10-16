@@ -273,7 +273,8 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
                 LiabilityType::creditCard(),
                 LiabilityType::lineOfCredit(),
                 LiabilityType::overdraft(),
-                LiabilityType::storeCard()
+                LiabilityType::storeCard(),
+                LiabilityType::buyNowPayLater(),
             ),
             fn (Collection $collection) => $collection->merge(['credit_limit' => $this->creditLimit]),
             fn (Collection $collection) => $collection->merge(['amount_financed' => $this->creditLimit]),

@@ -158,4 +158,6 @@ dataset('liabilityTypeProvider', function () {
     yield 'Lease' => [LiabilityType::lease(), 'amount_financed'];
 
     yield 'Personal Loan' => [LiabilityType::personalLoan(), 'amount_financed'];
+
+    yield 'Buy Now Pay Later' => [LiabilityType::buyNowPayLater(), 'credit_limit'];
 });
