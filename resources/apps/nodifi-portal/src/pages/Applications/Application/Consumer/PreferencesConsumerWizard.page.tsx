@@ -27,7 +27,7 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const PreferencesWizardSteps = {
+const PreferencesWizardSteps = {
   initialPreferences: 'initialPreferences',
   customerPriorities: 'customerPriorities',
 } as const;

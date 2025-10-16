@@ -26,7 +26,7 @@ import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../..
 import { EquifaxThemeProvider } from '../../../../../themes';
 import { PurchaseParentKind } from '../../../../../types';
 
-export const AddSecurity = () => {
+const AddSecurity = () => {
   const { application } = useParams();
   const { mutate: addSecurity, isLoading: isAddingSecurity } = useAddSecurity();
   const { addNotification } = useNotifications();

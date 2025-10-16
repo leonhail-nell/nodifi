@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { ApplicationDetailsContent, PageContainer, PageContent, PageLoader } from '../../../../components';
 import { useApplicationDetails } from '../../../../hooks';
 
-export const ApplicationDetails = () => {
+const ApplicationDetails = () => {
   const { application } = useParams();
   const { data: applicationDetailsData, isFetching: isFetchingApplicationDetails } = useApplicationDetails(application);
 

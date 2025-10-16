@@ -14,7 +14,7 @@ import {
 } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
 
-export const Amortisation = () => {
+const Amortisation = () => {
   const { application } = useParams();
   const { data, isLoading } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const { mutate: downloadCsv } = useDownloadAmortisationCalculator();

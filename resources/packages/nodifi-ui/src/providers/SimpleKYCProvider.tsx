@@ -13,7 +13,7 @@ interface SimpleKYCContextInterface {
   isReady?: boolean;
 }
 
-export const SimpleKYCHubContext = createContext<SimpleKYCContextInterface | null>(null);
+const SimpleKYCHubContext = createContext<SimpleKYCContextInterface | null>(null);
 
 export const SimpleKYCProvider = (): ReactElement => {
   const { data: currentUser, isSuccess: isCurrentUserSuccess } = useCurrentUser();

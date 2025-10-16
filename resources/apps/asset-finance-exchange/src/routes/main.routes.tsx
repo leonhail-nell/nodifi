@@ -17,7 +17,7 @@ import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authenticationRoutes.routes';
 import { paths } from './paths';
 
-export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
+const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     errorElement: <ErrorLayout />,
     element: <HandleViteModuleError />,

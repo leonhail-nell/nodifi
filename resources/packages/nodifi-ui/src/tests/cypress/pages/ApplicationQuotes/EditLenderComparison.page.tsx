@@ -41,7 +41,7 @@ import { QuoteFormSchemaType, quoteFormSchema } from '../../../../schemas';
 import { SelectedApplicationQuote } from '../../../../types';
 import { transformQuoteForMutation } from '../../../../utils';
 
-export const EditLenderComparison = () => {
+const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {

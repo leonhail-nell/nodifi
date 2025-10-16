@@ -13,7 +13,7 @@ import {
 } from '../../../../components';
 import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '../../../../hooks';
 
-export const ApplicationLayout = (): ReactElement => {
+const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();
   const { data: applicationData, isLoading } = useApplication(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();

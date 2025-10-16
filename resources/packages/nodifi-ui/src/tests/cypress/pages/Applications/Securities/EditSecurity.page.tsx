@@ -31,7 +31,7 @@ import { useNotifications } from '../../../../../providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../../../schemas';
 import { EquifaxThemeProvider } from '../../../../../themes';
 
-export const EditSecurity = () => {
+const EditSecurity = () => {
   const { application, security } = useParams();
   const {
     data: securityData,

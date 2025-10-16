@@ -5,7 +5,7 @@ import { defaultStatementOfPositionItem } from '../../constants';
 import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
 import { BaseCalculatorInput } from '../../types';
 
-export const transformStatementOfPositionCalculator = (
+const transformStatementOfPositionCalculator = (
   data: App.Calculators.Data.CalculatorData & {
     input: BaseCalculatorInput & App.Calculators.StatementsOfPosition.Data.Input;
   }

@@ -18,7 +18,7 @@ import { businessApplicationLoader } from './loaders/businessApplicationLoader';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 import { paths } from './paths';
 
-export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
+const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     errorElement: <ErrorLayout />,
     element: <HandleViteModuleError />,

@@ -19,7 +19,7 @@ export interface NavigationItemProps extends Omit<ListItemProps, 'onClick'> {
   isComplete?: boolean;
 }
 
-export const NavigationListItem = styled(ListItem, {
+const NavigationListItem = styled(ListItem, {
   shouldForwardProp: (prop) => prop !== 'isActive',
 })<{ isActive?: boolean }>(({ theme, isActive }) => ({
   backgroundColor: isActive ? theme.palette.primary.lighter : theme.palette.grey[200],

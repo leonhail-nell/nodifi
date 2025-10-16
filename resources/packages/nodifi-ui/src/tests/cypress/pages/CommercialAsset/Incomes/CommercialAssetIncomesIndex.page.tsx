@@ -2,7 +2,7 @@ import { Stack } from '@mui/material';
 import { PageContainer, PageHeader, PageTitle } from '../../../../../components';
 import { IncomeIndex } from '../../ConsumerAsset/Income/IncomeIndex.page';
 
-export const CommercialAssetIncomesIndex = () => {
+const CommercialAssetIncomesIndex = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>

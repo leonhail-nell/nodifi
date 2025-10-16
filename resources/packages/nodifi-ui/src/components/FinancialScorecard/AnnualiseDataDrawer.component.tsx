@@ -49,9 +49,7 @@ const ResetAnnualisedButton = memo(({ onClick }: { onClick: () => void }) => {
   );
 });
 
-export const transformResponse = (
-  data: App.Calculators.FinancialScorecards.Data.Period
-): Partial<PeriodFormSchemaType> => {
+const transformResponse = (data: App.Calculators.FinancialScorecards.Data.Period): Partial<PeriodFormSchemaType> => {
   return {
     year: data?.year,
     dataType: data?.dataType,

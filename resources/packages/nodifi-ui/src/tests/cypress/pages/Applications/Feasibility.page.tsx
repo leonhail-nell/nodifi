@@ -3,7 +3,7 @@ import { Button, Stack } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { FeasibilityTable, PageContentActions } from '../../../../components';
 
-export const Feasibility = () => {
+const Feasibility = () => {
   return (
     <Stack spacing={2}>
       <PageContentActions marginTop={2}>

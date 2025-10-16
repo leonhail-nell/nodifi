@@ -13,7 +13,7 @@ import {
   useRouteLoaderData,
 } from '@nodifi/ui';
 
-export const Marketplace = () => {
+const Marketplace = () => {
   const { isMyCRM } = useRouteLoaderData<CrmLoaderData>(paths.marketplace.path);
 
   return (

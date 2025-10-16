@@ -3,7 +3,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { PageLoader } from '../../../../components';
 import { useNode } from '../../../../hooks';
 
-export const RoleTreeEditDetailsLoader = () => {
+const RoleTreeEditDetailsLoader = () => {
   const { application, node: nodeId } = useParams();
   const { data: node, isFetching } = useNode(application, nodeId, { useErrorBoundary: true });
 

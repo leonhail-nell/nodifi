@@ -21,7 +21,7 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const NodeBusinessIncome = () => {
+const NodeBusinessIncome = () => {
   const navigate = useNavigate();
   const { application, structure, node: nodeId } = useParams();
   const { onBackNavigation, backNavigationLabel } = useNavigation({

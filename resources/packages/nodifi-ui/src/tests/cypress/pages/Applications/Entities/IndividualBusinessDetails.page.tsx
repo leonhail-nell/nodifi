@@ -15,11 +15,7 @@ import {
 } from '../../../../../components';
 import { useApplication, useGetIndividualBusinessDetails } from '../../../../../hooks';
 
-export const IndividualBusinessDetails = ({
-  node,
-}: {
-  node: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
-}) => {
+const IndividualBusinessDetails = ({ node }: { node: App.ApplicationForms.RoleTree.Data.Responses.NodeData }) => {
   const { application, structure } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: individualBusinessData, isLoading } = useGetIndividualBusinessDetails(application, node.entity.id, {

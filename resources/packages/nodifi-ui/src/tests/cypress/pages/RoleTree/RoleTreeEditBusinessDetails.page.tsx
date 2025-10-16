@@ -32,7 +32,7 @@ import { useNotifications } from '../../../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../../schemas';
 import { EquifaxThemeProvider } from '../../../../themes';
 
-export const RoleTreeEditBusinessDetails = () => {
+const RoleTreeEditBusinessDetails = () => {
   const navigate = useNavigate();
   const { isCommercial } = useApplicationType();
   const { application, node: nodeId } = useParams();

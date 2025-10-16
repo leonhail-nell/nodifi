@@ -12,7 +12,7 @@ import {
   useSubmitToLender,
 } from '../../../../hooks';
 
-export const SubmitViaApi = (): ReactElement => {
+const SubmitViaApi = (): ReactElement => {
   const { application } = useParams();
   const [loading, setLoading] = useState(false);
   const [authToken, setAuthToken] = useState<string | null>();

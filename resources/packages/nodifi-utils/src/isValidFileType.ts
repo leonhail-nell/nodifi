@@ -1,4 +1,4 @@
-export const VALID_FILE_TYPES = {
+const VALID_FILE_TYPES = {
   'application/pdf': 'pdf',
   'text/csv': 'csv',
 } as const;

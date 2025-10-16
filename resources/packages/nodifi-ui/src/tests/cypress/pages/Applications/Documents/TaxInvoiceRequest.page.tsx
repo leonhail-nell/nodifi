@@ -9,7 +9,7 @@ import {
   TaxInvoice,
 } from '../../../../../components';
 
-export const TaxInvoiceRequestIndex = () => {
+const TaxInvoiceRequestIndex = () => {
   const { application } = useParams();
 
   return (

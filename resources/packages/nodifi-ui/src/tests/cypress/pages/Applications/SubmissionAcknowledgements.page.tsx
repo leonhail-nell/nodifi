@@ -17,7 +17,7 @@ type SubmissionAcknowledgementsProps = {
   };
 };
 
-export const SubmissionAcknowledgements = ({
+const SubmissionAcknowledgements = ({
   submissionAcknowledgements,
   submissionErrors,
 }: SubmissionAcknowledgementsProps): ReactElement => {

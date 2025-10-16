@@ -106,7 +106,7 @@ type SplitsRowProps = {
   columns: Record<KeyOfAssetsAndLiabilitiesTableColumnConfig, Omit<ColumnConfig, 'name'>>;
 };
 
-export const SplitsRow = ({ row, columns }: SplitsRowProps) => {
+const SplitsRow = ({ row, columns }: SplitsRowProps) => {
   return (
     <TableRow
       sx={{

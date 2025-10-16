@@ -36,7 +36,7 @@ import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../../.
 import { EquifaxThemeProvider } from '../../../../themes';
 import { EquifaxApplyPersonData } from '../../../../types';
 
-export const RoleTreeEditPersonDetails = () => {
+const RoleTreeEditPersonDetails = () => {
   const navigate = useNavigate();
   const { isCommercial } = useApplicationType();
   const { addNotification } = useNotifications();

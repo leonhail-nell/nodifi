@@ -24,7 +24,7 @@ type EntityStructureAddIndividualSpvProps = {
   };
 };
 
-export const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAddIndividualSpvProps) => {
+const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStructureAddIndividualSpvProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { mutate, isLoading } = useAddIndividualSpv();

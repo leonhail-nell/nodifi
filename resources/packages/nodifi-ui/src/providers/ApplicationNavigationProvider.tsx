@@ -14,7 +14,7 @@ interface ApplicationNavigationContextInterface {
   structure?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 }
 
-export const ApplicationNavigationContext = createContext<ApplicationNavigationContextInterface | null>(null);
+const ApplicationNavigationContext = createContext<ApplicationNavigationContextInterface | null>(null);
 
 export const ApplicationNavigationProvider = () => {
   const { pathname } = useLocation();

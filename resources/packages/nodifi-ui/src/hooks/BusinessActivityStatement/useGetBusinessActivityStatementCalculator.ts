@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { BaseCalculatorInput } from '../../types';
 import { BusinessActivityStatementCalculatorFormSchemaType } from '../useBusinessActivityStatementForm';
 
-export const transformBusinessActivityStatementCalculator = (
+const transformBusinessActivityStatementCalculator = (
   data: App.Calculators.Data.CalculatorData & {
     input: BaseCalculatorInput & App.Calculators.BusinessActivityStatements.Data.BasCalculatorInput;
   }

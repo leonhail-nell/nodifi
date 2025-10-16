@@ -21,7 +21,7 @@ import { quotesRoutes } from './quotes.routes';
 import { systemManagementRoutes } from './systemManagement.routes';
 import { toolsRoutes } from './tools.routes';
 
-export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
+const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     errorElement: <ErrorLayout />,
     element: <HandleViteModuleError />,

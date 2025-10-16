@@ -30,7 +30,7 @@ import {
 } from '../../../../../schemas';
 import { IStep } from '../../../../../types';
 
-export const PreferencesWizardSteps = {
+const PreferencesWizardSteps = {
   initialPreferences: 'initialPreferences',
   customerPriorities: 'customerPriorities',
 } as const;

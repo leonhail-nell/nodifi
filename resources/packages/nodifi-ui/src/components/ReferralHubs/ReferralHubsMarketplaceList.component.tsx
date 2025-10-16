@@ -42,7 +42,7 @@ const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   height: '100%',
 }));
 
-export const ReferralHubNavigationCard = ({
+const ReferralHubNavigationCard = ({
   logo,
   name,
   phone,

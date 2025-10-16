@@ -4,21 +4,6 @@ import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlin
 import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
 
-export const availabilityTypes = {
-  open: 'Open',
-  closed: 'Closed',
-} as const;
-
-export const ApplicationLayoutEvent = {
-  HideNavigation: 'hide-inertia-navigation',
-} as const;
-
-export const NodifiIntegrations = {
-  salesforce: 'salesforce',
-  mycrm: 'mycrm',
-  nodifi: 'nodifi',
-} as const;
-
 export const navigationItems = [
   { route: 'new-referral', label: 'New Referral', icon: ForwardToInboxOutlinedIcon },
   { route: 'create-copilot', label: 'Create Co-Pilot', icon: NoteAddOutlinedIcon },

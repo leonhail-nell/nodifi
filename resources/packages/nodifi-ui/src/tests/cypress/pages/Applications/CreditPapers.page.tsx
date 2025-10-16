@@ -6,7 +6,7 @@ import { CreditPapersTable, PageContainer, PageContent, PageContentActions } fro
 import { useApplication, useCreateCreditPaper } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
 
-export const CreditPapers = () => {
+const CreditPapers = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { application: applicationGuid } = useParams();

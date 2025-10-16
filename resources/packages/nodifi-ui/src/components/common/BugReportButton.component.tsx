@@ -2,7 +2,7 @@ import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import { ListItem, ListItemButton, ListItemIcon, ListItemProps, ListItemText, Typography, styled } from '@mui/material';
 import { useBugReport } from '../../hooks';
 
-export const BugFeedbackListItem = styled(ListItem)(({ theme }) => ({
+const BugFeedbackListItem = styled(ListItem)(({ theme }) => ({
   backgroundColor: theme.palette.info.main,
   color: theme.palette.common.white,
   borderRadius: theme.spacing(1),

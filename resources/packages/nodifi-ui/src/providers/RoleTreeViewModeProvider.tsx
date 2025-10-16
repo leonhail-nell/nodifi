@@ -9,7 +9,7 @@ const defaultRoleTreeViewModeContext: RoleTreeViewModeProviderContext = {
   isTreeView: false,
 };
 
-export const RoleTreeViewModeContext = createContext<RoleTreeViewModeProviderContext>(defaultRoleTreeViewModeContext);
+const RoleTreeViewModeContext = createContext<RoleTreeViewModeProviderContext>(defaultRoleTreeViewModeContext);
 
 export const RoleTreeViewModeProvider = (): ReactElement => {
   const [viewMode, setViewMode] = useState<RoleTreeViewMode>('list');

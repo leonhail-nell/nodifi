@@ -4,7 +4,7 @@ import { PageLoader } from '../../../../components';
 import { useApplication, useCurrentUser, useGetLenderFlow } from '../../../../hooks';
 import { useAuthTokenContext } from '../../../../providers';
 
-export const SubmitToLender = (): ReactElement => {
+const SubmitToLender = (): ReactElement => {
   const { authToken } = useAuthTokenContext();
   const { application } = useParams();
   const { data: currentUser, isLoading: isLoadingCurrentUser } = useCurrentUser();

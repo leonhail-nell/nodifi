@@ -10,7 +10,7 @@ interface ApplicationLoaderProps {
   application?: string;
 }
 
-export const fetchPrimaryScenario = async ({ queryClient, application }: ApplicationLoaderProps) =>
+const fetchPrimaryScenario = async ({ queryClient, application }: ApplicationLoaderProps) =>
   await queryClient.fetchQuery<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData | null>({
     queryKey: queryKeys.applications.forms.commercialScenarios.primary(application || ''),
     queryFn: async () => {

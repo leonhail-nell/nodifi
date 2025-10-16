@@ -3,7 +3,7 @@ import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { ApplicationQuotesTable, PageContainer, PageContent, PageContentActions } from '../../../../components';
 
-export const Quotes = () => {
+const Quotes = () => {
   const navigate = useNavigate();
 
   return (

@@ -22,7 +22,7 @@ import {
 import { useNotifications } from '../../../../../providers';
 import { ExpensesSchemaType, expensesSchema } from '../../../../../schemas';
 
-export const CommercialAssetExpensesIndex = () => {
+const CommercialAssetExpensesIndex = () => {
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();

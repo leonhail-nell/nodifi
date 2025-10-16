@@ -45,7 +45,7 @@ import { StructuredPaymentPeriodsRequest } from '../../../../hooks/AmortisationC
 import { useNotifications } from '../../../../providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '../../../../schemas';
 
-export const EditLoanCalculator = () => {
+const EditLoanCalculator = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {

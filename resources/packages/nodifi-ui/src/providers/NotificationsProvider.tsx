@@ -17,7 +17,7 @@ type NodifiNotification = {
   code?: number;
 };
 
-export const NotificationsContext = createContext<NotificationsProviderContext | null>(null);
+const NotificationsContext = createContext<NotificationsProviderContext | null>(null);
 
 export const NotificationsProvider = ({ children }: NotificationsProviderProps): ReactElement => {
   const [notifications, setNotifications] = useState<NodifiNotification[]>([]);

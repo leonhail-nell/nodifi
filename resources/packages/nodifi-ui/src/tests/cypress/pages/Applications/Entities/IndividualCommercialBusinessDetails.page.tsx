@@ -13,7 +13,7 @@ import {
 } from '../../../../../components';
 import { useApplication, useGetIndividualBusinessDetails } from '../../../../../hooks';
 
-export const IndividualCommercialBusinessDetails = ({
+const IndividualCommercialBusinessDetails = ({
   node,
 }: {
   node: App.ApplicationForms.RoleTree.Data.Responses.NodeData;

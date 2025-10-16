@@ -6,12 +6,10 @@ import { useModal } from '../../../../hooks';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 import { FeasibilityFilters } from './FeasibilityTable.component';
 
-export const FeasibilityIndexFilterFields = {
+const FeasibilityIndexFilterFields = {
   tool: 'tool',
   createdAt: 'createdAt',
 };
-
-export const FEASIBILITY_FILTER_TOOL_DEFAULT_VALUE = 'All Tools';
 
 export interface FeasibilityIndexFilterProps {
   filters: FeasibilityFilters;

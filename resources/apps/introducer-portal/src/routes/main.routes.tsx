@@ -8,7 +8,7 @@ import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-do
 import { authenticationRoutes } from './authenticationRoutes.routes';
 import { paths } from './paths';
 
-export const mainRoutes = (): RouteObject[] => [
+const mainRoutes = (): RouteObject[] => [
   {
     errorElement: <ErrorLayout />,
     element: <HandleViteModuleError />,

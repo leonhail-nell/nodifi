@@ -19,10 +19,7 @@ type EntityStructureSelectEntityProps = {
   };
 };
 
-export const EntityStructureSelectEntity = ({
-  title = 'Add Entity',
-  backButtonProps,
-}: EntityStructureSelectEntityProps) => {
+const EntityStructureSelectEntity = ({ title = 'Add Entity', backButtonProps }: EntityStructureSelectEntityProps) => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>

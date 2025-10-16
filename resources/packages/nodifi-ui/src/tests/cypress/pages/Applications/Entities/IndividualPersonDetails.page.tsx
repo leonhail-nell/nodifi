@@ -19,7 +19,7 @@ import {
 } from '../../../../../components';
 import { useApplication, useGetIndividualPersonDetails } from '../../../../../hooks';
 
-export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.RoleTree.Data.Responses.NodeData }) => {
+const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.RoleTree.Data.Responses.NodeData }) => {
   const { application, structure } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: individualPersonData, isLoading } = useGetIndividualPersonDetails(application, node?.entity.id, {

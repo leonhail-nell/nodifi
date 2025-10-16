@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { BaseCalculatorInput } from '../../types';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
 
-export const transformPropertyDevelopmentFundingWorksheetCalculator = (
+const transformPropertyDevelopmentFundingWorksheetCalculator = (
   data: App.Calculators.Data.CalculatorData & {
     input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Input;
   }

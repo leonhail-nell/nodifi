@@ -21,7 +21,7 @@ import {
 } from '../../../../../hooks';
 import { useNotifications } from '../../../../../providers';
 
-export const AssetsAndLiabilitiesOverview = () => {
+const AssetsAndLiabilitiesOverview = () => {
   const { application, node: nodeId } = useParams();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();

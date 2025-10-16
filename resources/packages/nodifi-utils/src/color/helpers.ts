@@ -1,4 +1,4 @@
-export function luminanceFromRGB(r: number, g: number, b: number) {
+function luminanceFromRGB(r: number, g: number, b: number) {
   const [R, G, B]: number[] = [r, g, b].map((c) => {
     c /= 255;
     return c < 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -27,7 +27,7 @@ export function lightnessFromHSLum(H: number, S: number, Lum: number) {
   return values.indexOf(lowest);
 }
 
-export function hexToRGB(H: string) {
+function hexToRGB(H: string) {
   if (H.length === 6 && !H.startsWith(`#`)) {
     H = `#${H}`;
   }
@@ -105,7 +105,7 @@ export function hexToHSL(hex: string): { h: number; s: number; l: number } {
   return color;
 }
 
-export function HSLtoRGB(h: number, s: number, l: number) {
+function HSLtoRGB(h: number, s: number, l: number) {
   s /= 100;
   l /= 100;
 
@@ -163,7 +163,7 @@ export function HSLToHex(h: number, s: number, l: number): string {
   return `#${f(0)}${f(8)}${f(4)}`;
 }
 
-export function round(value: number, precision = 0) {
+function round(value: number, precision = 0) {
   const multiplier = Math.pow(10, precision);
   return Math.round(value * multiplier) / multiplier;
 }

@@ -1,6 +1,6 @@
 import { patternFormatter } from 'react-number-format';
 
-export const AustraliaPhonePatterns = {
+const AustraliaPhonePatterns = {
   mobileDefault: '#### ### ###', // 04XX XXX XXX
   landlineDefault: '## #### ####', // 0X XXXX XXXX
   businessDefault: '#### ### ###', // 1300 XXX XXX

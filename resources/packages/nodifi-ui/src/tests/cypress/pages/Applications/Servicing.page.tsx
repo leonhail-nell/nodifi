@@ -13,7 +13,7 @@ import {
 } from '../../../../components';
 import { useGetServicingDetails } from '../../../../hooks';
 
-export const Servicing = () => {
+const Servicing = () => {
   const { application } = useParams();
   const { isFetching } = useGetServicingDetails(application, { useErrorBoundary: true });
 

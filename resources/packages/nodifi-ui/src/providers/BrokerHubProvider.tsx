@@ -27,7 +27,7 @@ interface BrokerHubContextInterface {
   setLoanCategory: (loanCategory: TypeOfNodifiEnumValuesAppLoanType | TypeOfNodifiBrokerBibleEnumsLoanType) => void;
 }
 
-export const BrokerHubContext = createContext<BrokerHubContextInterface | null>(null);
+const BrokerHubContext = createContext<BrokerHubContextInterface | null>(null);
 
 export const BrokerHubProvider = (): ReactElement => {
   const [applicantType, setApplicantType] = useState<TypeOfNodifiBrokerBibleEnumsApplicantType | null>();

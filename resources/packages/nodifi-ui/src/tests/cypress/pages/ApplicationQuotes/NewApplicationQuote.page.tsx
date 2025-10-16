@@ -7,7 +7,7 @@ import {
   PageTitle,
 } from '../../../../components';
 
-export const NewApplicationQuote = () => {
+const NewApplicationQuote = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>

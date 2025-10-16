@@ -15,7 +15,7 @@ interface TextEditorFieldProviderProps extends TextEditorFieldProps {
   children: ReactNode;
 }
 
-export const TextEditorFieldContext = createContext<TextEditorFieldContextInterface | null>(null);
+const TextEditorFieldContext = createContext<TextEditorFieldContextInterface | null>(null);
 
 export const TextEditorFieldProvider = ({
   children,

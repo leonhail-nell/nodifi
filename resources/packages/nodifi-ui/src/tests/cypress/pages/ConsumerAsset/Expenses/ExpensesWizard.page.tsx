@@ -22,7 +22,7 @@ type Step = {
   subtitle: string;
 };
 
-export const ExpensesWizardSteps = {
+const ExpensesWizardSteps = {
   propertyExpenses: 'propertyExpenses',
   utilitiesAndCommunications: 'utilitiesAndCommunications',
   insurances: 'insurances',

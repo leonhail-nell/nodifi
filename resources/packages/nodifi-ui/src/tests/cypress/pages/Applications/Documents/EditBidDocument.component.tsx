@@ -7,7 +7,7 @@ import {
   PageTitle,
 } from '../../../../../components';
 
-export const EditBidDocument = () => {
+const EditBidDocument = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>

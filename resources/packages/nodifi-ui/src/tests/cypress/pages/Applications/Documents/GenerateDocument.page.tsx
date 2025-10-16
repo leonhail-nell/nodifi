@@ -9,7 +9,7 @@ import {
   PageTitle,
 } from '../../../../../components';
 
-export const GenerateDocument = () => {
+const GenerateDocument = () => {
   return (
     <PageContainer size={'sm'}>
       <PageHeader>

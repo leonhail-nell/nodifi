@@ -20,7 +20,7 @@ import { useDeleteSecurity, useGetPolicy, useModal, useUpdatePolicy } from '../.
 import { useNotifications } from '../../../../../providers';
 import { PolicyEditFormSchemaType, policyEditFormSchema } from '../../../../../schemas';
 
-export const EditPolicy = () => {
+const EditPolicy = () => {
   const { application, policy } = useParams();
   const {
     data: policyData,

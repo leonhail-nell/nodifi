@@ -10,7 +10,7 @@ export interface CreateSmsRequest extends CreateSmsSchemaType {
   smsSender: string;
 }
 
-export const pushNewOptimisticSms = (
+const pushNewOptimisticSms = (
   queryClient: QueryClient,
   rowsPerPage: number,
   newSms: CreateSmsRequest,
@@ -47,7 +47,7 @@ export const pushNewOptimisticSms = (
   );
 };
 
-export const updatePendingSms = (
+const updatePendingSms = (
   queryClient: QueryClient,
   rowsPerPage: number,
   newSms: CreateSmsRequest,
@@ -76,7 +76,7 @@ export const updatePendingSms = (
   );
 };
 
-export const createSmsData = (
+const createSmsData = (
   newSms: CreateSmsRequest,
   existingSms?: App.SMS.Data.Responses.SmsData
 ): App.SMS.Data.Responses.SmsData => {

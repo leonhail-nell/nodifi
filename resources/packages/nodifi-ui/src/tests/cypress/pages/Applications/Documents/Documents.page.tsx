@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ContentExplorer, PageContainer, PageContent, PageContentActions } from '../../../../../components';
 import { useApplicationType, useGetApplicationFiles } from '../../../../../hooks';
 
-export const Documents = () => {
+const Documents = () => {
   const navigate = useNavigate();
   const { application } = useParams();
   const { data, isLoading, isSuccess } = useGetApplicationFiles(application);

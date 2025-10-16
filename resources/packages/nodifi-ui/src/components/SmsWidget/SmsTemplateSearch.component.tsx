@@ -22,7 +22,7 @@ export interface SmsTemplateSearchProps {
   onClick?: (template: App.SMS.Data.Responses.Template) => void;
 }
 
-export const SmsTemplateRow = memo(({ row }: { row: App.SMS.Data.Responses.Template }) => {
+const SmsTemplateRow = memo(({ row }: { row: App.SMS.Data.Responses.Template }) => {
   return (
     <ListItem disablePadding>
       <ListItemText

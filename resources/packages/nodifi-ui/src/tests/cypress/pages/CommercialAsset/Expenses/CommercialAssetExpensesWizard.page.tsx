@@ -31,7 +31,7 @@ import { useNotifications } from '../../../../../providers';
 import { ExpensesSchemaType, expensesSchema } from '../../../../../schemas';
 import { ExpenseStep, ExpensesWizardStepper } from '../../../../../types';
 
-export const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
+const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { data, isSuccess } = useMonthlyLivingExpensesForPerson(application, node?.entity.id);

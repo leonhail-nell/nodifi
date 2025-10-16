@@ -54,7 +54,7 @@ export type SortableItemProps<T> = SelectorItem<T> & {
   containerId: string;
 };
 
-export const itemKeys = <I extends object>(items: I): (keyof I)[] => {
+const itemKeys = <I extends object>(items: I): (keyof I)[] => {
   return Object.keys(items) as (keyof I)[];
 };
 

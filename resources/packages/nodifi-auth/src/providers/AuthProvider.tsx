@@ -1,7 +1,7 @@
 import { createContext, FC, useContext, useEffect, useMemo } from "react";
+import { registerAuthInstance } from "../core/init";
 import { useAuthClient } from "../hooks/useAuthClient";
 import { AuthContextType, AuthProviderProps } from "../types/auth.types";
-import { registerAuthInstance } from "../core/init";
 
 export const AuthProvider: FC<AuthProviderProps> = ({
   checkOnInit = true,
@@ -74,9 +74,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
   );
 };
 
-export const AuthContext = createContext<AuthContextType | undefined>(
-  undefined,
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);

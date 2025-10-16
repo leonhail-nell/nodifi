@@ -12,7 +12,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactNode, createContext, useMemo, useState } from 'react';
+import { ReactNode, useMemo, useState } from 'react';
 import { NodifiIntegrations } from '..';
 import { useEmbed } from '../hooks';
 import { ThemeProvider, afxPalette, mycrmPalette, salesforcePalette } from '../themes';
@@ -24,8 +24,6 @@ interface BaseProvidersInterface {
   children?: ReactNode;
   afx?: boolean;
 }
-
-export const BaseProvidersContext = createContext<BaseProvidersInterface | null>(null);
 
 export const BaseProvider = ({ token, children, afx }: BaseProvidersInterface) => {
   const { isContext } = useEmbed();

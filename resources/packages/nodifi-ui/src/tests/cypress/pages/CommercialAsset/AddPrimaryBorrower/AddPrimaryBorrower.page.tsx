@@ -16,7 +16,7 @@ import { useAddPrimaryBorrower, useExistingBusinesses, useGetPrimaryBorrower } f
 import { useNotifications } from '../../../../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../../../schemas';
 
-export const AddPrimaryBorrower = () => {
+const AddPrimaryBorrower = () => {
   const { application } = useParams();
   const { mutate: addPrimaryBorrower, isLoading: addPrimaryBorrowerIsLoading } = useAddPrimaryBorrower();
   const { data: primaryBorrower, isFetching, isSuccess } = useGetPrimaryBorrower(application);

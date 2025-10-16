@@ -17,7 +17,7 @@ interface ServicingExerciseTableProps {
   surplusOrDeficit?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise;
 }
 
-export const StyledTableFooter = styled(TableFooter)(() => ({
+const StyledTableFooter = styled(TableFooter)(() => ({
   '& .MuiTableRow-root .MuiTableCell-root': {
     background: 'none',
     borderBottom: 'none',

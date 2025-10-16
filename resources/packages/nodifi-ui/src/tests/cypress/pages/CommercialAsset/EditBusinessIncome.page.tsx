@@ -28,7 +28,7 @@ export type EditBusinessIncomeType = {
   profitBeforeTaxAnnual: string;
 };
 
-export const EditBusinessIncome = () => {
+const EditBusinessIncome = () => {
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);
   const navigate = useNavigate();

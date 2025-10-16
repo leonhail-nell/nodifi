@@ -22,7 +22,7 @@ import { useCurrentUser, useDownloadBrokerageAndOriginationFeeInvoice } from '..
 import { useNotifications } from '../../../../../providers';
 import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '../../../../../schemas';
 
-export const BrokerageAndOriginationFeeInvoiceIndex = () => {
+const BrokerageAndOriginationFeeInvoiceIndex = () => {
   const { data: currentUser, isSuccess } = useCurrentUser();
   const { application } = useParams();
   const { mutate: downloadBrokerage, isLoading: downloadBrokerageIsLoading } =

@@ -15,7 +15,7 @@ import {
 import { useMemo } from 'react';
 import { FormProvider, useWatch } from 'react-hook-form';
 
-export const PropertyDevelopmentFundingWorksheet = () => {
+const PropertyDevelopmentFundingWorksheet = () => {
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
   const { methods } = usePropertyDevelopmentFundingWorksheetForm();
 

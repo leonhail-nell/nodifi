@@ -5,7 +5,7 @@ import { Outlet, useNavigate, useParams } from 'react-router-dom';
 import { PageLoader } from '../../../../../components';
 import { useEntitiesLayoutRoute, useRoleTree } from '../../../../../hooks';
 
-export const EntitiesLayout = () => {
+const EntitiesLayout = () => {
   const { application, structure } = useParams();
   const { data: roleTree, isLoading } = useRoleTree(application);
   const { isRoute } = useEntitiesLayoutRoute();

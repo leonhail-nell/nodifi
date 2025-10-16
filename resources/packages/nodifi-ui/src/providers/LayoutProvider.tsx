@@ -8,7 +8,7 @@ import {
   RegisterModalFn,
 } from '../types';
 
-export const LayoutContext = createContext<LayoutProviderContext | null>(null);
+const LayoutContext = createContext<LayoutProviderContext | null>(null);
 
 export const LayoutProvider = ({ children }: LayoutProviderProps): ReactElement => {
   const [modals, setModals] = useState<Modals>();

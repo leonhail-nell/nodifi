@@ -5,7 +5,7 @@ import 'reactflow/dist/style.css';
 import { PageLoader, RoleTree } from '../../../../../components';
 import { useCurrentUser, useNode } from '../../../../../hooks';
 
-export const Entities = () => {
+const Entities = () => {
   const { application, structure } = useParams();
 
   const [setSelected] = useOutletContext<[Dispatch<SetStateAction<string>>]>();

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '../../schemas';
 import { BaseCalculatorInput } from '../../types';
 
-export const transformWeightAverageLeaseExpiryCalculator = (
+const transformWeightAverageLeaseExpiryCalculator = (
   data: App.Calculators.Data.CalculatorData & {
     input: BaseCalculatorInput & App.Calculators.WALE.Data.Input;
   }

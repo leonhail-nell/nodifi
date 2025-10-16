@@ -10,7 +10,7 @@ interface ProfitCalculationSummaryProps {
   profitCalculations?: App.Calculators.PropertyDevelopmentFundingWorksheets.Data.ProfitCalculations;
 }
 
-export const StyledHeadingRow = styled(TableRow)({
+const StyledHeadingRow = styled(TableRow)({
   '&.MuiTableRow-root': { backgroundColor: 'transparent' },
   '& > .MuiTableCell-root': {
     backgroundColor: 'transparent',
@@ -19,7 +19,7 @@ export const StyledHeadingRow = styled(TableRow)({
   },
 });
 
-export const TableHeader = ({ children }: { children: ReactNode }) => (
+const TableHeader = ({ children }: { children: ReactNode }) => (
   <TableHead>
     <StyledHeadingRow>
       <TableCell colSpan={2}>{children}</TableCell>

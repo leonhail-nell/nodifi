@@ -33,7 +33,7 @@ export const pepperConsumerSchema = z.object({
   terms: z.string(),
 });
 
-export const pepperCommercialSchema = z.object({});
+const pepperCommercialSchema = z.object({});
 
 export const lenderSpecificDataSchema = z.union([
   // All schemas that can be submitted as lender-specific data.

@@ -12,7 +12,7 @@ import { useCreateBusinessActivityStatementCalculator } from './BusinessActivity
 import { useEditBusinessActivityStatementCalculator } from './BusinessActivityStatement/useEditBusinessActivityStatementCalculator';
 import { useGetBusinessActivityStatementCalculator } from './BusinessActivityStatement/useGetBusinessActivityStatementCalculator';
 
-export const businessActivityStatementCalculatorFormSchema = z.object({
+const businessActivityStatementCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.BusinessActivityStatement),
   parties: z.array(partySchema),
   input: businessActivityStatementFormSchema,

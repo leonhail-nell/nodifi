@@ -6,7 +6,7 @@ import { StyledTableRow } from '../Tables/StyledTableRow.component';
 export interface WaleCalculationProps {
   waleTotal?: App.Calculators.WALE.Data.WaleTotal;
 }
-export const StyledTableHead = styled(TableHead)({
+const StyledTableHead = styled(TableHead)({
   '&.MuiTableHead-root > .MuiTableRow-root': { backgroundColor: 'transparent' },
   '& .MuiTableCell-head': {
     backgroundColor: 'transparent',
@@ -14,7 +14,7 @@ export const StyledTableHead = styled(TableHead)({
   },
 });
 
-export const ResultTableHeader = ({ children }: { children: ReactNode }) => (
+const ResultTableHeader = ({ children }: { children: ReactNode }) => (
   <StyledTableHead>
     <StyledTableRow>
       <TableCell colSpan={2}>{children}</TableCell>

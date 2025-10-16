@@ -10,7 +10,7 @@ const defaultPlatformContext: PlatformProviderContext = {
   isAfx: false,
 };
 
-export const PlatformContext = createContext<PlatformProviderContext>(defaultPlatformContext);
+const PlatformContext = createContext<PlatformProviderContext>(defaultPlatformContext);
 
 export const PlatformProvider = ({ children, platform }: PlatformProviderProps): ReactElement => {
   const contextValue = useMemo(

@@ -19,7 +19,7 @@ import { useAddPerson, useApplicationType, useExistingPeople } from '../../../..
 import { useNotifications } from '../../../../providers';
 import { AddPersonSchemaType, addPersonSchema } from '../../../../schemas';
 
-export const RoleTreeAddPerson = () => {
+const RoleTreeAddPerson = () => {
   const { application, node } = useParams();
   const { isCommercial } = useApplicationType();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();

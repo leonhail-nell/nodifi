@@ -10,7 +10,7 @@ import { useCreatePropertyDevelopmentFundingWorksheetCalculator } from './useCre
 import { useEditPropertyDevelopmentFundingWorksheetCalculator } from './useEditPropertyDevelopmentFundingWorksheetCalculator';
 import { useGetPropertyDevelopmentFundingWorksheetCalculator } from './useGetPropertyDevelopmentFundingWorksheetCalculator';
 
-export const propertyDevelopmentFundingWorksheetCalculatorFormSchema = z.object({
+const propertyDevelopmentFundingWorksheetCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet),
   parties: z.array(partySchema),
   input: propertyDevelopmentFundingWorksheetFormSchema,

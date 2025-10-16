@@ -7,7 +7,7 @@ import { BaseDrawer, Logo, PageLoader, StyledTableRow } from '../../../component
 import { BaseDrawerSizes, LenderLogosFromSlug, Modal } from '../../../constants';
 import { useGetSupportedDirectIntegrations, useModal } from '../../../hooks';
 
-export const DirectIntegrationsDrawerIcon = ({ check }: { check: boolean }) => {
+const DirectIntegrationsDrawerIcon = ({ check }: { check: boolean }) => {
   return check ? <CheckIcon fontSize="medium" color={'success'} /> : <CloseIcon fontSize="medium" color={'error'} />;
 };
 

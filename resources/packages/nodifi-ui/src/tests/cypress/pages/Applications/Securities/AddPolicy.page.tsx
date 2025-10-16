@@ -22,7 +22,7 @@ import { useAddPolicy } from '../../../../../hooks';
 import { useNotifications } from '../../../../../providers';
 import { PolicyEditFormSchemaType, policyEditFormSchema } from '../../../../../schemas';
 
-export const AddPolicy = () => {
+const AddPolicy = () => {
   const { application } = useParams();
   const { mutate: addPolicy, isLoading: isAddingPolicy } = useAddPolicy();
   const { addNotification } = useNotifications();

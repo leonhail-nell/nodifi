@@ -15,7 +15,7 @@ import { useCreateFinancialScorecardCalculator } from './useCreateFinancialScore
 import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator';
 
-export const summarisedFinancialsSchema = z
+const summarisedFinancialsSchema = z
   .object({
     method: z.enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual]),
     dataSource: z.enum([CalculatorsEnumsDataSource.All, CalculatorsEnumsDataSource.Manual]).or(z.null()),
@@ -33,7 +33,7 @@ export const summarisedFinancialsSchema = z
 
 export type SummarisedFinancialsSchemaType = z.infer<typeof summarisedFinancialsSchema>;
 
-export const transformToScorecardDataRequest = (data?: SummarisedFinancialsSchemaType) => {
+const transformToScorecardDataRequest = (data?: SummarisedFinancialsSchemaType) => {
   return {
     type: CalculatorsEnumsCalculatorType.FinancialScorecard,
     parties: [],

@@ -28,7 +28,7 @@ type Node = {
   renderControl?: false | ReactNode;
 };
 
-export const NodeBack = ({ onClick }: { onClick?: () => void }) => {
+const NodeBack = ({ onClick }: { onClick?: () => void }) => {
   return (
     <Stack
       onClick={onClick}
@@ -77,7 +77,7 @@ const NodeCard = styled(Stack, { shouldForwardProp: (prop) => prop !== 'primary'
   })
 );
 
-export const NodeCardContent = ({ onClick, children }: { onClick: () => void; children?: ReactNode[] }) => {
+const NodeCardContent = ({ onClick, children }: { onClick: () => void; children?: ReactNode[] }) => {
   return (
     <Stack
       spacing={0.75}
@@ -95,7 +95,7 @@ export const NodeCardContent = ({ onClick, children }: { onClick: () => void; ch
   );
 };
 
-export const NodeCardDetails = ({
+const NodeCardDetails = ({
   details,
   privacyStatus,
   factFindStatus,
@@ -214,7 +214,7 @@ export const NodeCardDetails = ({
   );
 };
 
-export const NodeCardFooter = ({ children }: { children: string }) => {
+const NodeCardFooter = ({ children }: { children: string }) => {
   return (
     <Stack
       className="nodeCardFooter"

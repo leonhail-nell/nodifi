@@ -18,7 +18,7 @@ import { useAddBusiness, useApplicationType, useExistingBusinesses } from '../..
 import { useNotifications } from '../../../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../../schemas';
 
-export const RoleTreeAddBusiness = () => {
+const RoleTreeAddBusiness = () => {
   const { application, node } = useParams();
   const { isCommercial } = useApplicationType();
   const navigate = useNavigate();

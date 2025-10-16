@@ -9,7 +9,7 @@ import {
 } from '../../../../components';
 import { useAvailableScorecards, useDebtServicingRatios, usePrimaryScenario } from '../../../../hooks';
 
-export const PrimaryScenarioDetails = () => {
+const PrimaryScenarioDetails = () => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { data: scenario, isLoading: primaryScenarioIsLoading, isError } = usePrimaryScenario(application);

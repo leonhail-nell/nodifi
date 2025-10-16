@@ -46,7 +46,6 @@ import people from './people.json';
 import person from './person.json';
 import preferencesAndPriorities from './preferencesAndPriorities.json';
 import primaryEntity from './primaryEntity.json';
-import privacyRecipients from './privacyRecipients.json';
 import quotes from './quotes.json';
 import recipients from './recipients.json';
 import references from './references.json';
@@ -121,7 +120,6 @@ export {
   person,
   preferencesAndPriorities,
   primaryEntity,
-  privacyRecipients,
   quotes,
   recipients,
   references,
