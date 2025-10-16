@@ -19,6 +19,9 @@ export const useUpdateLenderSpecificData = () => {
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'direct-integrations', 'lender-specific-data'],
       });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'direct-integrations', 'current'],
+      });
     },
   });
 };

@@ -18,6 +18,31 @@ export const PepperConsumerForm = ({ setHandleSubmit }: LenderSpecificFormProps)
   const methods = useForm<PepperConsumerSchemaType>({
     resolver: zodResolver(pepperConsumerSchema),
     mode: 'onBlur',
+    defaultValues: {
+      hasAcceptedTerms: false,
+      lenderNotes: '',
+      accountName: '',
+      accountBsb: '',
+      accountNumber: '',
+      people: [],
+      submissionTarget: null,
+      riskTier: null,
+      whyDoesThisLoanTermSuitYourRequirements: null,
+      whyDoesThisLoanTermSuitYourRequirementsOther: '',
+      whatAreYouLookingForInYourLoan: [],
+      whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan: null,
+      anyForeseeableChangesImpactingLoanRepayment: null,
+      howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange: '',
+      areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm: null,
+      doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan:
+        null,
+      whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment: null,
+      whyAreYouLookingAtRefinancing: '',
+      whyAreYouLookingAtRefinancingOther: '',
+      isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: null,
+      howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore: '',
+      howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther: '',
+    },
     ...(data && {
       values: {
         ...data,

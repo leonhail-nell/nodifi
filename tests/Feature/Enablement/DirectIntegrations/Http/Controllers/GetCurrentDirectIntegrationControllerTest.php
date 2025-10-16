@@ -6,12 +6,15 @@ use App\Enablement\DirectIntegrations\Enums\DirectIntegrationStepStatus;
 use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
+use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Support\Specifications\Services;
+use App\User;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -147,5 +150,75 @@ it('returns invalid step status for validation for a lender with lender-specific
             'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+        ]);
+});
+
+it('returns submission summary details', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $application = Application::factory()
+        ->owned($owner)
+        ->withLoan([
+            'actual_lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first()->id,
+            'finance_for_business_purposes' => YesNo::No->value,
+            'loan_type' => LoanType::assetFinance(),
+            'actual_lender_reference' => 'TEST-3000',
+            'actual_broker_commission_inc_gst' => '1000000',
+            'actual_required_loan_amount' => '1500000',
+            'actual_term_months' => LoanTerm::TERM_24_MONTHS,
+            'actual_payment_terms' => PaymentTerm::inArrears(),
+            'actual_customer_rate' => 12.5,
+            'actual_base_rate' => 10.5,
+            'actual_broker_fee' => 200,
+            'actual_bank_fees' => 100,
+            'actual_balloon' => 180000,
+            'balloon_percentage' => 12,
+        ])
+        ->create();
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
+            'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'submissionSummary' => [
+                'loanWriterEmail' => 'test@gmail.com',
+                'applicationNumber' => 'TEST-3000',
+                'term' => '24 Months In Arrears',
+                'customerRate' => 12.5,
+                'baseRate' => 10.5,
+                'originationFee' => [
+                    'value' => '200.00',
+                    'currency' => '$200.00',
+                ],
+                'establishmentFee' => [
+                    'value' => '100.00',
+                    'currency' => '$100.00',
+                ],
+                'brokerageIncGst' => [
+                    'value' => '1000000.00',
+                    'currency' => '$1,000,000.00',
+                ],
+                'requiredAmount' => [
+                    'value' => '1500000.00',
+                    'currency' => '$1,500,000.00',
+                ],
+                'balloon' => [
+                    'method' => '$',
+                    'amount' => [
+                        'value' => '180000.00',
+                        'currency' => '$180,000.00',
+                    ],
+                    'percentage' => '12',
+                ],
+            ],
         ]);
 });

@@ -13,6 +13,7 @@ import { PageContainer } from '../../../common/Page/PageContainer.component';
 import { PageContent } from '../../../common/Page/PageContent.component';
 import { PageHeader } from '../../../common/Page/PageHeader.component';
 import { PageTitle } from '../../../common/Page/PageTitle.component';
+import { SubmissionSummary } from '../SubmissionSummary.component';
 import { PepperConsumerForm } from './PepperConsumerForm/PepperConsumerForm.component';
 
 const LenderSpecificDataFormComponents: Record<
@@ -89,6 +90,7 @@ export const LenderSpecificDataPageContent = () => {
         flexGrow={1}
         isLoading={!isDirectIntegrationSuccess || !isLenderSpecificDataSuccess || !LenderForm}
       >
+        <SubmissionSummary />
         <Divider />
 
         {LenderForm && <LenderForm setHandleSubmit={setSubmissionHandler} />}
