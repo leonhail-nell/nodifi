@@ -94,7 +94,7 @@ it('returns the correct data structure for a loan', function () {
             ->totalUpfrontFees->value->toBe('4300.00')
             ->maturityDate->toBe('2031-02-02')
             ->balloon->method->toBe(FinancialMethod::Percentage->value)
-            ->balloon->amount->value->toBe('3200.01')
+            ->balloon->amount->value->toBe('3650.01')
             ->balloon->percentage->toBe(10)
             ->brokerageMethod->toBe(BrokerageMethod::ExGstDollar->value)
             ->brokerageIncGst->method->toBe(FinancialMethod::Dollar->value)

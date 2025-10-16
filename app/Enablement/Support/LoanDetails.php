@@ -282,7 +282,7 @@ final class LoanDetails
         return FixedPayment::forMethod(
             method: $this->balloonMethod,
             amount: $this->balloonAmount,
-            ofAmount: $this->requestedLoanAmount,
+            ofAmount: $this->amountFinanced(),
             percentage: BigDecimal::of($this->balloonPercentage ?: 0)
         );
     }
