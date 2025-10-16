@@ -335,7 +335,7 @@ jobs:
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
-          bun run --filter @nodifi/ui test
+          bun run --filter @nodifi/utils test
   lint:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
