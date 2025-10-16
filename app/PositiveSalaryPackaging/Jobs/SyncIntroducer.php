@@ -49,14 +49,14 @@ class SyncIntroducer extends PspJob implements ShouldQueue
         Log::info('Syncing PSP Introducer Account', $accountData);
 
         // Create or update account
-        $response = $introducerAccountId
-            ? $salesforce->updateRecord('Account', $introducerAccountId, collect($accountData)->except(['OwnerId'])->toArray())
-            : $salesforce->createRecord('Account', $accountData);
+        if (! $introducerAccountId) {
+            $response = $salesforce->createRecord('Account', $accountData);
 
-        throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update PSP Account'));
+            throw_unless(data_get($response, 'success'), 'Failed to create PSP account.');
 
-        if (filled($response) && isset($response['id'])) {
             $introducerAccountId = $response['id'];
+        } else {
+            $salesforce->updateRecord('Account', $introducerAccountId, collect($accountData)->except(['OwnerId'])->toArray());
         }
 
         // Prepare contact data
@@ -74,10 +74,12 @@ class SyncIntroducer extends PspJob implements ShouldQueue
         Log::info('Syncing Introducer Contact', $contactData);
 
         // Create or update contact
-        $response = $introducerContactId
-            ? $salesforce->updateRecord('Contact', $introducerContactId, collect($contactData)->except(['OwnerId'])->toArray())
-            : $salesforce->createRecord('Contact', $contactData);
+        if (! $introducerContactId) {
+            $response = $salesforce->createRecord('Contact', $contactData);
 
-        throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Contact'));
+            throw_unless(data_get($response, 'success'), 'Failed to create PSP contact.');
+        } else {
+            $salesforce->updateRecord('Contact', $introducerContactId, collect($contactData)->except(['OwnerId'])->toArray());
+        }
     }
 }
