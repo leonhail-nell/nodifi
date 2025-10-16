@@ -82,11 +82,10 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         ]);
 
         try {
-            $salesforceUser = $findUser->__invoke($this->lead->application->owner->email);
+            $salesforceUser = $findUser->__invoke($this->lead->application->owner->id);
         } catch (UnexpectedRecordsException $e) {
             Log::error('Could not identify Salesforce user for lead owner', [
                 'owner_id' => $this->lead->application->owner->id,
-                'email' => $this->lead->application->owner->email,
                 'message' => $e->getMessage(),
             ]);
 
