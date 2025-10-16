@@ -119,11 +119,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 $data['IntroducerAccount__c'] = $introducer->defaultGroup?->nodificrm_id;
                 $data['Introducer__c'] = $introducer->nodificrm_id;
             }
-        }
-
-        $privateIntroducer = IntroducerData::fromLead($this->lead);
-
-        if ($privateIntroducer->shouldCreate()) {
+        } elseif (($privateIntroducer = IntroducerData::fromLead($this->lead))->shouldCreate()) {
             SyncPrivateIntroducer::dispatchSync($privateIntroducer, $this->lead->application->owner);
 
             try {

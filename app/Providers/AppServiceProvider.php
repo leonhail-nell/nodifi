@@ -144,7 +144,7 @@ class AppServiceProvider extends ServiceProvider
         $payload = json_decode($event->job->getRawBody());
         $data = unserialize($payload->data->command);
 
-        if (is_array($data->data) && isset($data->data[0])) {
+        if (property_exists($data, 'data') && is_array($data->data) && isset($data->data[0])) {
             return [
                 'app_id' => $data->data[0]->flowStatus->application->id,
                 'app_guid' => $data->data[0]->flowStatus->application->guid,
