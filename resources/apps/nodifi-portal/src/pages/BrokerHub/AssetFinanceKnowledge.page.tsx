@@ -1,10 +1,14 @@
 import { paths } from '@/routes/paths';
 import { Box, Stack } from '@mui/material';
-import { AiChat, KnowledgeBaseChatFeatureButton } from '@nodifi/insights';
+import {
+  AiChat,
+  KnowledgeBaseChatFeatureButton,
+  KnowledgeBaseChatProvider,
+  useKnowledgeBaseChat,
+} from '@nodifi/insights';
 import {
   BrokerHubAssetFinancePageContent,
   InsightsThemeProvider,
-  KnowledgeBaseChatProvider,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -12,7 +16,6 @@ import {
   PageTitle,
   useBrokerHubContext,
   useFeatureAccess,
-  useKnowledgeBaseChat,
 } from '@nodifi/ui';
 import { AssetFinanceKnowledgeNavigation } from './AssetFinanceKnowledgeNavigation.page';
 

@@ -1,12 +1,8 @@
 import { useAuth } from '@nodifi/auth';
-import {
-  getValidKnowledgeBaseChatLayout,
-  KnowledgeBaseChatHasSeenWelcomeStorageKey,
-  KnowledgeBaseChatLayout,
-  KnowledgeBaseChatLayoutStorageKey,
-  KnowledgeBaseChatLayoutType,
-} from '@nodifi/insights';
 import { createContext, ReactNode, useCallback, useContext, useMemo, useState } from 'react';
+import { KnowledgeBaseChatLayout, KnowledgeBaseChatLayoutType } from '../constants/insights';
+import { getValidKnowledgeBaseChatLayout } from '../utils/isKnowledgeBaseChatLayout';
+import { KnowledgeBaseChatHasSeenWelcomeStorageKey, KnowledgeBaseChatLayoutStorageKey } from '../utils/storageKeys';
 
 type KnowledgeBaseChatContextType = {
   layout: KnowledgeBaseChatLayoutType;
@@ -21,16 +17,6 @@ type KnowledgeBaseChatContextType = {
 };
 
 const KnowledgeBaseChatContext = createContext<KnowledgeBaseChatContextType | undefined>(undefined);
-
-export const useKnowledgeBaseChat = () => {
-  const context = useContext(KnowledgeBaseChatContext);
-
-  if (!context) {
-    throw new Error('useKnowledgeBaseChat must be used within KnowledgeBaseChatProvider');
-  }
-
-  return context;
-};
 
 export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();
@@ -105,4 +91,14 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
   );
 
   return <KnowledgeBaseChatContext.Provider value={value}>{children}</KnowledgeBaseChatContext.Provider>;
+};
+
+export const useKnowledgeBaseChat = () => {
+  const context = useContext(KnowledgeBaseChatContext);
+
+  if (!context) {
+    throw new Error('useKnowledgeBaseChat must be used within KnowledgeBaseChatProvider');
+  }
+
+  return context;
 };

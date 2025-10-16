@@ -2,7 +2,6 @@ export { ApplicationNavigationProvider, useApplicationNavigationContext } from '
 export { AuthTokenProvider, useAuthTokenContext } from './AuthTokenProvider';
 export { BaseProvider } from './BaseProvider';
 export { BrokerHubProvider, useBrokerHubContext } from './BrokerHubProvider';
-export { KnowledgeBaseChatProvider, useKnowledgeBaseChat } from './KnowledgeBaseChatProvider';
 export { LayoutProvider, useLayoutProvider } from './LayoutProvider';
 export { NavigationProvider, useNavigation } from './NavigationProvider';
 export { NotificationsProvider, useNotifications } from './NotificationsProvider';

@@ -16,4 +16,7 @@ export { KnowledgeBaseChatHasSeenWelcomeStorageKey, KnowledgeBaseChatLayoutStora
 export { KnowledgeBaseChatLayout } from './constants/insights';
 export type { KnowledgeBaseChatLayoutType } from './constants/insights';
 
+// Providers
+export { KnowledgeBaseChatProvider, useKnowledgeBaseChat } from './providers/KnowledgeBaseChatProvider';
+
 export type { NodifiInsightsItem } from './types';

@@ -1,7 +1,7 @@
 import { useChat } from '@ai-sdk/react';
 import { Box, Container, Stack, Typography } from '@mui/material';
 import { InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
-import { useIsFirstRender, useKnowledgeBaseChat } from '@nodifi/ui';
+import { useIsFirstRender } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, KeyboardEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
@@ -9,6 +9,7 @@ import { ChatStatus } from '../../constants/insights';
 import { useCreateInteractionMessageFeedback } from '../../hooks/useCreateInteractionMessageFeedback';
 import { useDeleteInteractionMessageFeedback } from '../../hooks/useDeleteInteractionMessageFeedback';
 import { useUpdateInteractionMessageFeedback } from '../../hooks/useUpdateInteractionMessageFeedback';
+import { useKnowledgeBaseChat } from '../../providers/KnowledgeBaseChatProvider';
 import { getCsrfToken } from '../../utils/getCsrfToken';
 import { AiChatHeader } from './AiChatHeader.component';
 import { AiChatInputForm } from './AiChatInputForm.component';

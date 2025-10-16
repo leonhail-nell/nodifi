@@ -2,10 +2,11 @@ import AspectRatio from '@mui/icons-material/AspectRatio';
 import MenuOpen from '@mui/icons-material/MenuOpen';
 import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
 import { Box, Stack, Typography } from '@mui/material';
-import { RadioButton, RadioButtonField, useKnowledgeBaseChat } from '@nodifi/ui';
+import { RadioButton, RadioButtonField } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { KnowledgeBaseChatLayout } from '../../constants/insights';
+import { useKnowledgeBaseChat } from '../../providers/KnowledgeBaseChatProvider';
 
 export const AiChatWelcomeScreen = () => {
   const { handleFullscreen, handleClose, handleExitFullscreen, isFullscreen, handleSetSeenWelcome, layout } =
