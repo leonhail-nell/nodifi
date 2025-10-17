@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Models\Model;
+use App\Observers\Application\PlatformDomainObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -13,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read \App\Models\Application\Platform $platform
  * @property-read \App\Models\Application\Group|null $group
  */
+#[ObservedBy(PlatformDomainObserver::class)]
 class PlatformDomain extends Model
 {
     use HasFactory;

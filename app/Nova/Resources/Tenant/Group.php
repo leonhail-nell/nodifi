@@ -198,6 +198,8 @@ class Group extends Resource
                 ->hideWhenCreating()
                 ->hideWhenUpdating(),
 
+            HasMany::make('Platform Domains')->hideWhenCreating(),
+
             DateTime::make('Created At')
                 ->readonly()
                 ->onlyOnDetail()

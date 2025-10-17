@@ -606,7 +606,7 @@ it('disallows invitee as application owner in owned application', function () {
 
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()->guest()->create();
-    $username = 'dev.pgatest.852942001275138051';
+    $username = 'dev.pgatest.852942001275138052';
 
     // We know that this is the next Snowflake in sequence
     $this
@@ -631,7 +631,7 @@ it('disallows invitee as application owner in owned application', function () {
     /** @var \App\User $user */
     $user = User::with('groups', 'roles', 'userSetting')->firstWhere('username', $username);
 
-    expect($user)->id->toBe('852942001275138051');
+    expect($user)->id->toBe('852942001275138052');
 
     // set the owner of the application
     $application->owner()->associate($user)->save();

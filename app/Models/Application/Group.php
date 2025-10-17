@@ -233,6 +233,11 @@ class Group extends Model implements LodataReadonly
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    public function platformDomains(): HasMany
+    {
+        return $this->hasMany(PlatformDomain::class);
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
      */

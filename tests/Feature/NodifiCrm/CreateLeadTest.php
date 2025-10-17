@@ -80,6 +80,7 @@ it('pushes a lead into salesforce', function () {
     $application->forceFill(['group_id' => $group->id])->save();
 
     Lead::factory()->withoutApplication()->create([
+        'id' => 135173,
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',
@@ -172,6 +173,7 @@ it('pushes a lead with no found owner user from SF', function (array $response) 
     Log::shouldReceive('error')->with('Could not identify Salesforce user for lead owner', Mockery::any())->once();
 
     Lead::factory()->withoutApplication()->create([
+        'id' => 135170,
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',
@@ -254,6 +256,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
         ]);
 
     Lead::factory()->withoutApplication()->create([
+        'id' => 135173,
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',
@@ -454,7 +457,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
         ]);
 
     Lead::factory()->withoutApplication()->create([
-        'id' => '135173',
+        'id' => 135173,
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',

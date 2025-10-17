@@ -145,7 +145,7 @@ class UserFactory extends Factory
     public function withDefaultGroup(array $properties = [])
     {
         return $this->afterCreating(function (User $user) use ($properties) {
-            tap(Group::factory()->create($properties), function ($group) use ($user) {
+            tap(Group::factory()->createQuietly($properties), function ($group) use ($user) {
                 $user->groups()->attach($group);
                 $user->defaultGroup()->associate($group)->save();
             });
