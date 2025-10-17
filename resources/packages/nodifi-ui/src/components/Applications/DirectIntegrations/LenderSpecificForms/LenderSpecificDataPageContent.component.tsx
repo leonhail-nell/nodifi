@@ -94,22 +94,6 @@ export const LenderSpecificDataPageContent = () => {
         <Divider />
 
         {LenderForm && <LenderForm setHandleSubmit={setSubmissionHandler} />}
-
-        {isLenderSpecificDataSuccess && !!lenderSpecificData.validation.length && (
-          <Alert severity="info">
-            <Stack spacing={2}>
-              <Typography variant="body2">
-                Please note there are invalid fields which are required prior to submission:
-              </Typography>
-
-              <Stack>
-                {lenderSpecificData.validation.map((message, index) => (
-                  <Typography key={index}>{message.message}</Typography>
-                ))}
-              </Stack>
-            </Stack>
-          </Alert>
-        )}
       </PageContent>
 
       <PageActions
@@ -121,6 +105,25 @@ export const LenderSpecificDataPageContent = () => {
             loading: isSavingChanges,
           },
         }}
+        bottomContent={
+          <>
+            {isLenderSpecificDataSuccess && !!lenderSpecificData.validation.length && (
+              <Alert severity="info">
+                <Stack spacing={2}>
+                  <Typography variant="body2">
+                    Please note there are invalid fields which are required prior to submission:
+                  </Typography>
+
+                  <Stack>
+                    {lenderSpecificData.validation.map((message, index) => (
+                      <Typography key={index}>{message.message}</Typography>
+                    ))}
+                  </Stack>
+                </Stack>
+              </Alert>
+            )}
+          </>
+        }
       />
     </PageContainer>
   );

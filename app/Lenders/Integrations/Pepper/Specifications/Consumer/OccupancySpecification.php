@@ -60,7 +60,7 @@ class OccupancySpecification extends ValidatorSpecification
                 'required',
                 'integer',
                 'min:0',
-                'max:100',
+                'max:1200',
             ],
             'Situation' => [
                 'required',
@@ -107,6 +107,9 @@ class OccupancySpecification extends ValidatorSpecification
             'Current Address' => [
                 'accepted' => 'Current address for applicant is less than 1 month.',
             ],
+            'Term in Months' => [
+                'max' => 'The occupancy\'s duration cannot exceed 1,200 months.',
+            ],
         ];
     }
 
@@ -116,6 +119,12 @@ class OccupancySpecification extends ValidatorSpecification
         string $errorName,
         string $errorMessage,
     ): SpecificationMessage {
-        return $message->model($this->occupancy);
+        $name = vsprintf('%s Address', [
+            $this->occupancy->occupancy_situation ?: 'Unknown',
+        ]);
+
+        return $message
+            ->model($this->occupancy)
+            ->name("{$message->name} ({$name})", $message->message);
     }
 }

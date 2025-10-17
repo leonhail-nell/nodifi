@@ -12,6 +12,7 @@ export const pepperConsumerSchema = z.object({
   submissionTarget: z.nativeEnum(LendersIntegrationsPepperEnumSubmissionTarget).nullable(),
   riskTier: z.nativeEnum(LendersIntegrationsPepperEnumRiskTier).nullable(),
   hasAcceptedTerms: z.boolean(),
+  whatIsThePurposeOfThisApplication: z.string(),
   whyDoesThisLoanTermSuitYourRequirements: z.string().nullable(),
   whyDoesThisLoanTermSuitYourRequirementsOther: z.string(),
   whatAreYouLookingForInYourLoan: z.array(z.string()),

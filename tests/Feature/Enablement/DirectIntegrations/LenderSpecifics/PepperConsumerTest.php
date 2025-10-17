@@ -175,7 +175,7 @@ it('returns lender-specific data', function () {
         'lender_pepper_residency' => ResidencyStatus::citizen()->value,
     ]);
 
-    $income = $application->primaryApplicant()->incomes()->save(Income::factory()->create([
+    $income = $application->primaryApplicant()->incomes()->save(Income::factory()->current()->create([
         'kind_id' => Kinds\Income::PAYGEmployment(),
         'job_title' => 'My Job',
         'employer_name' => 'Bob the Boss',

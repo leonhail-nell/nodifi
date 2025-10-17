@@ -19,6 +19,7 @@ export const PepperConsumerForm = ({ setHandleSubmit }: LenderSpecificFormProps)
     resolver: zodResolver(pepperConsumerSchema),
     mode: 'onBlur',
     defaultValues: {
+      terms: '',
       hasAcceptedTerms: false,
       lenderNotes: '',
       accountName: '',

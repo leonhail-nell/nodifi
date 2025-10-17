@@ -63,6 +63,13 @@ class LoanSpecification extends ValidatorSpecification
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'Bank Account BSB' => 'bank account BSB',
+        ];
+    }
+
     public function messages(): array
     {
         return [

@@ -16,7 +16,7 @@ export const SubmissionSummary = () => {
 
   return (
     <Stack spacing={2}>
-      <LayoutGrid spacing={2} breakPoints={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
+      <LayoutGrid spacing={2} breakPoints={{ sm: 6, md: 4, lg: 3, xl: 2 }}>
         <KeyValue keyText={'Loan Writer Email'} valueText={data?.submissionSummary.loanWriterEmail} />
         {data?.submissionSummary.applicationNumber && (
           <KeyValue keyText={'Application Number'} valueText={data.submissionSummary.applicationNumber} />

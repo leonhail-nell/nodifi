@@ -5,7 +5,9 @@ import { CheckboxField } from '../../../../../components';
 import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
 
 export const DisclaimersSection = () => {
-  const { control, getValues } = useFormContext<PepperConsumerSchemaType>();
+  const { control, watch } = useFormContext<PepperConsumerSchemaType>();
+
+  const terms = watch('terms');
 
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
@@ -13,21 +15,23 @@ export const DisclaimersSection = () => {
         <Typography variant="h3">Disclaimers</Typography>
       </Stack>
       <Stack direction={{ sm: 'column', md: 'row' }} flexGrow={1} spacing={3}>
-        <FormControlLabel
-          label={
-            <Box
-              dangerouslySetInnerHTML={{ __html: marked.parse(getValues('terms') ?? '') }}
-              sx={{
-                whiteSpace: 'break-spaces',
-                '& > p:first-of-type': {
-                  marginTop: 0,
-                },
-              }}
-            />
-          }
-          data-testid={`hasAcceptedTerms`}
-          control={<CheckboxField control={control} name={`hasAcceptedTerms`} sx={{ alignSelf: 'start' }} />}
-        />
+        {terms && (
+          <FormControlLabel
+            label={
+              <Box
+                dangerouslySetInnerHTML={{ __html: marked.parse(terms) }}
+                sx={{
+                  whiteSpace: 'break-spaces',
+                  '& > p:first-of-type': {
+                    marginTop: 0,
+                  },
+                }}
+              />
+            }
+            data-testid={`hasAcceptedTerms`}
+            control={<CheckboxField control={control} name={'hasAcceptedTerms'} sx={{ alignSelf: 'start' }} />}
+          />
+        )}
       </Stack>
     </Stack>
   );

@@ -118,7 +118,7 @@ class ApplicantSpecification extends ValidatorSpecification
                 ),
             ],
             'Complete Drivers Licence' => [
-                'accepted',
+                'declined',
             ],
             'Passport Number' => [
                 'nullable',
@@ -142,7 +142,7 @@ class ApplicantSpecification extends ValidatorSpecification
                 'max:100',
             ],
             'Complete Passport' => [
-                'accepted',
+                'declined',
             ],
             'Address History' => [
                 'accepted',

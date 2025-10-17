@@ -25,8 +25,8 @@ class PepperConsumerIncomeData extends Data
     {
         return new self(
             id: $income->id,
-            jobTitle: $income->job_title ?: '',
-            employerName: $income->employer_name ?: '',
+            jobTitle: $income->occupation ?: '',
+            employerName: $income->entityName() ?: '',
             occupation: Occupation::tryFromNull($income->lender_pepper_occupation),
             industry: IndustryType::tryFromNull($income->lender_pepper_industry),
         );

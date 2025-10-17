@@ -33,6 +33,7 @@ class EmploymentSpecification extends ValidatorSpecification
             ],
             'End Date' => [
                 'required_if:Situation,Previous',
+                'nullable',
                 'date',
             ],
             'Time in Months' => [
@@ -58,24 +59,28 @@ class EmploymentSpecification extends ValidatorSpecification
             ],
             'Street Number' => [
                 Rule::requiredIf($this->employment->isCurrent()),
+                'nullable',
                 'string',
                 'regex:/^[^|]*$/',
                 'max:30',
             ],
             'Street Name' => [
                 Rule::requiredIf($this->employment->isCurrent()),
+                'nullable',
                 'string',
                 'regex:/^[^|]*$/',
                 'max:30',
             ],
             'Street Type' => [
                 Rule::requiredIf($this->employment->isCurrent()),
+                'nullable',
                 'string',
                 'regex:/^[^|]*$/',
                 'max:30',
             ],
             'State' => [
                 Rule::requiredIf($this->employment->isCurrent()),
+                'nullable',
                 'string',
                 new AcceptedEnum(State::class),
             ],
@@ -87,9 +92,9 @@ class EmploymentSpecification extends ValidatorSpecification
             ],
             'ABN' => [
                 Rule::requiredIf($this->employment->isSelfEmployed()),
+                'nullable',
                 'string',
                 'regex:/^[^|]*$/',
-                'size:14',
             ],
             'Landline' => [
                 'nullable',

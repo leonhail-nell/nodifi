@@ -286,6 +286,11 @@ it('maps all groups for an entity type', function () {
 
     $income = $application->primaryApplicant()->incomes->first();
 
+    $income->update([
+        'job_title' => 'Bug Wrangler',
+        'employer_name' => 'Foo Company',
+    ]);
+
     $message = new SpecificationMessage(
         specification: 'TestSpecification',
         name: 'test',
@@ -296,6 +301,6 @@ it('maps all groups for an entity type', function () {
     $validationGroups = ValidationGroups::fromMessage($message, $application);
 
     expect($validationGroups->primaryGroup())->toBe($application->primaryApplicant()->display_name);
-    expect($validationGroups->secondaryGroup())->toBe($income->income_kind->label);
+    expect($validationGroups->secondaryGroup())->toBe('Bug Wrangler - Foo Company');
     expect($validationGroups->hasSecondaryGroup())->toBeTrue();
 });

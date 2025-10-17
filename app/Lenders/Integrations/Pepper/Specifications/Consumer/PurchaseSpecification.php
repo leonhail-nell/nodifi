@@ -102,8 +102,8 @@ class PurchaseSpecification extends ValidatorSpecification
             'Year of Manufacture' => $this->purchase->year_of_manufacture,
             'Serial Number' => $this->purchase->serial_number,
             'Hours' => $this->purchase->hours,
-            'New Purchase Age' => Date::now()->year - $this->purchase->year_of_manufacture >= 3
-                && Condition::tryFrom($this->purchase->condition)?->isNew(),
+            'New Purchase Age' => ! (Date::now()->year - $this->purchase->year_of_manufacture > 3
+                && Condition::tryFrom($this->purchase->condition)?->isNew()),
         ];
     }
 
@@ -120,7 +120,7 @@ class PurchaseSpecification extends ValidatorSpecification
     {
         return [
             'New Purchase Age' => [
-                'accepted' => 'Model year can not be more then 3 years old for an Asset Purchase',
+                'accepted' => 'Model year can not be more then 3 years old for a new asset purchase.',
             ],
             'Variant' => [
                 'regex' => 'The :attribute cannot contain the "|" character.',

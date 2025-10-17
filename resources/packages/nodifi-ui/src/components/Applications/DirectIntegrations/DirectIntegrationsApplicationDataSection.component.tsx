@@ -17,7 +17,7 @@ export const DirectIntegrationsApplicationDataSection = ({
 
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-      <Stack spacing={2} width={300}>
+      <Stack minWidth={300} maxWidth={300}>
         <Typography variant="h3">Application Data</Typography>
         <Typography color="text.secondary">
           Please ensure all warnings

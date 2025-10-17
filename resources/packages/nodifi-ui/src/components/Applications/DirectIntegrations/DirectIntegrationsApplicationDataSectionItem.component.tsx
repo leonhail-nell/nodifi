@@ -13,7 +13,7 @@ export const DirectIntegrationsApplicationDataSectionItem = ({
   return (
     <Stack>
       <Stack direction="row" spacing={2}>
-        <Stack minWidth={300}>
+        <Stack minWidth={300} maxWidth={300}>
           <Typography variant={hasSubSections ? 'h6' : 'body2'} color={hasSubSections ? 'inherit' : 'text.secondary'}>
             {section.title}
           </Typography>
@@ -44,7 +44,7 @@ export const DirectIntegrationsApplicationDataSectionItem = ({
       {hasSubSections &&
         section.sections.map((subSection, index) => (
           <Stack direction="row" spacing={2} key={subSection.title} mb={index + 1 < section.sections.length ? 2 : 0}>
-            <Stack minWidth={300}>
+            <Stack minWidth={300} maxWidth={300}>
               <Typography variant="body2" color="text.secondary">
                 {subSection.title}
               </Typography>

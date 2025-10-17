@@ -32,19 +32,16 @@ class LiabilitySpecification extends ValidatorSpecification
             ],
             'Amount Financed' => [
                 'nullable',
-                'numeric',
                 'min:0',
                 'max:10000000',
             ],
             'Amount Owing' => [
                 'nullable',
-                'numeric',
                 'min:0',
                 'max:10000000',
             ],
             'Payment Amount' => [
                 'nullable',
-                'numeric',
                 'min:0',
                 'max:10000000',
             ],

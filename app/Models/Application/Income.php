@@ -33,6 +33,8 @@ use Illuminate\Support\Str;
  * @property-read \Carbon\CarbonInterval $duration
  * @property-read int $months_active
  * @property-read int $duration_in_months
+ * @property-read string $occupation
+ * @property-read string $display_name
  */
 class Income extends Model
 {
@@ -486,6 +488,18 @@ class Income extends Model
                 ),
                 default => CarbonInterval::years(0),
             },
+        );
+    }
+
+    protected function displayName(): Attribute
+    {
+        return Attribute::get(
+            fn () => collect([
+                $this->isPAYGEmployment() || $this->isSelfEmployed() ? $this->occupation : null,
+                $this->entityName(),
+            ])->filter()->join(' - ')
+                ?: $this->kind?->name
+                ?: "Income {$this->id}",
         );
     }
 }

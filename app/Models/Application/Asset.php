@@ -279,12 +279,12 @@ class Asset extends Model implements Nameable
         ]);
     }
 
-    public function name(): ?string
+    public function name(): string
     {
-        return vsprintf('%s%s', [
-            $this->asset_kind->label,
-            $this->address ? sprintf(' - %s', $this->address->address_line1) : null,
-        ]);
+        return collect([
+            $this->asset_kind?->label,
+            $this->address?->address_line1,
+        ])->filter()->join(' - ');
     }
 
     public function isOwnerOccupied(): bool

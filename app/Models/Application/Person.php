@@ -671,7 +671,8 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     {
         return Str::of($this->passport_expiry)->isNotEmpty()
             || Str::of($this->passport_number)->isNotEmpty()
-            || Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
+            || Str::of((string) $this->passport_country_of_issue)->isNotEmpty()
+            || Str::of((string) $this->passport_issue_date)->isNotEmpty();
     }
 
     public function isProofOfAgePopulated(): bool

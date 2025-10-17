@@ -9817,12 +9817,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Income\:\:\$occupation\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
-
-		-
 			message: '#^Cannot access property \$complete on App\\Models\\Application\\Address\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -14786,12 +14780,6 @@ parameters:
 
 		-
 			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Asset.php
-
-		-
-			message: '#^Cannot access property \$label on App\\Nodifi\\Enum\\Kinds\\Asset\|null\.$#'
 			identifier: property.nonObject
 			count: 1
 			path: app/Models/Application/Asset.php

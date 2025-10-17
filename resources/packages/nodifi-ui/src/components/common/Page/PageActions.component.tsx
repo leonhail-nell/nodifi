@@ -4,6 +4,7 @@ import {
   Button,
   ButtonProps,
   Divider,
+  Stack,
   SxProps,
   Theme,
   Toolbar,
@@ -21,6 +22,7 @@ type ActionProps = {
 
 export interface PageActionsProps extends AppBarProps {
   children?: ReactNode;
+  bottomContent?: ReactNode;
   title?: string;
   actionsSx?: SxProps<Theme>;
   actions?: ModalActions[];
@@ -37,6 +39,7 @@ export const PageActions = ({
   tertiaryAction,
   quaternaryAction,
   isFullWidth = false,
+  bottomContent,
   ...rest
 }: PageActionsProps) => {
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
@@ -111,6 +114,10 @@ export const PageActions = ({
           </>
         )}
       </Toolbar>
+
+      <Stack px={{ sm: 2 }} pb={{ sm: 2 }}>
+        {bottomContent}
+      </Stack>
     </AppBar>
   );
 };

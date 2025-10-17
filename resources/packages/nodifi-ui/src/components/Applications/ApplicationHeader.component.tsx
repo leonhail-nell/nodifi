@@ -163,6 +163,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             {
               label: 'Submit via API',
               onClick: handleDirectSubmit,
+              disabled: applicationData?.closed,
+              tooltip: applicationData?.closed ? 'Application status is Closed' : '',
             },
           ]
         : []),
@@ -209,6 +211,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       isSubmitApiStatusFetching,
       showSubmitViaApiButton,
       applicationData?.applicationUserContext?.isEditApplicationDisabled,
+      applicationData?.closed,
       handleEditApplication,
       handleOpenMenu,
       handleDirectSubmit,

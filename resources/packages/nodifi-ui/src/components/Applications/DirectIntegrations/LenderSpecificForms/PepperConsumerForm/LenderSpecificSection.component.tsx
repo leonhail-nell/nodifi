@@ -23,6 +23,7 @@ import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificD
 export const LenderSpecificSection = () => {
   const { control, register, watch, setValue, getValues } = useFormContext<PepperConsumerSchemaType>();
 
+  const whatIsThePurposeOfThisApplication = watch('whatIsThePurposeOfThisApplication');
   const whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue = watch(
     'whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan'
   );
@@ -90,7 +91,7 @@ export const LenderSpecificSection = () => {
 
         <Stack>
           <Typography variant="label">What is the purpose of this application?</Typography>
-          <Typography>&mdash;</Typography>
+          <Typography>{whatIsThePurposeOfThisApplication}</Typography>
         </Stack>
 
         <Stack>

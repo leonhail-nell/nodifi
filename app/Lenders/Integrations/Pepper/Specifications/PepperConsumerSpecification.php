@@ -14,7 +14,6 @@ use App\Lenders\Integrations\Pepper\Specifications\Consumer\LivingExpensesSpecif
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\OccupancySpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\PurchaseSpecification;
 use App\Models\Application\Application;
-use App\Nodifi\Support\Specifications\Contracts;
 use App\Nodifi\Support\Specifications\Specification;
 
 class PepperConsumerSpecification extends Specification
@@ -25,80 +24,68 @@ class PepperConsumerSpecification extends Specification
 
     public function run(): array
     {
-        return (new ApplicationSpecification($this->application))
+        $purchase = $this->application->primaryPurchase();
+
+        $primaryApplicant = $this->application->primaryApplicant();
+
+        $secondaryPerson = $this->application->secondaryPerson();
+
+        return new ApplicationSpecification($this->application)
             ->and(new LivingExpensesSpecification($this->application))
-            ->and($this->purchaseSpecifications())
-            ->and($this->primaryApplicantSpecifications())
-            ->and($this->secondaryPersonSpecifications())
+            ->if(filled($purchase), function () use ($purchase) {
+                /** @var \App\Models\Application\Purchase $purchase */
+                return new PurchaseSpecification($purchase);
+            })
+            ->if(filled($primaryApplicant), function () use ($primaryApplicant) {
+                /** @var \App\Models\Application\Person $primaryApplicant */
+                return new ApplicantSpecification($primaryApplicant)
+                    ->and($primaryApplicant
+                        ->occupancies
+                        ->map(fn ($occupancy) => new OccupancySpecification($occupancy))
+                    )
+                    ->and($primaryApplicant
+                        ->employments
+                        ->map(fn ($employment) => new EmploymentSpecification($employment))
+                    )
+                    ->and($primaryApplicant
+                        ->incomes
+                        ->reject->isPrevious()
+                        ->map(fn ($income) => new IncomeSpecification($income))
+                    )
+                    ->and($primaryApplicant
+                        ->assets
+                        ->map(fn ($asset) => new AssetSpecification($asset))
+                    )
+                    ->and($primaryApplicant
+                        ->liabilities
+                        ->map(fn ($liability) => new LiabilitySpecification($liability))
+                    );
+            })
+            ->if(filled($secondaryPerson), function () use ($secondaryPerson) {
+                /** @var \App\Models\Application\Person $secondaryPerson */
+                return (new ApplicantSpecification($secondaryPerson))
+                    ->and($secondaryPerson
+                        ->occupancies
+                        ->map(fn ($occupancy) => new OccupancySpecification($occupancy))
+                    )
+                    ->and($secondaryPerson
+                        ->employments
+                        ->map(fn ($employment) => new EmploymentSpecification($employment))
+                    )
+                    ->if($secondaryPerson->isBorrower(), $secondaryPerson
+                        ->incomes
+                        ->filter->isCurrent()
+                        ->map(fn ($income) => new IncomeSpecification($income))
+                    )
+                    ->and($secondaryPerson
+                        ->assets
+                        ->map(fn ($asset) => new AssetSpecification($asset))
+                    )
+                    ->and($secondaryPerson
+                        ->liabilities
+                        ->map(fn ($liability) => new LiabilitySpecification($liability))
+                    );
+            })
             ->run();
-    }
-
-    public function primaryApplicantSpecifications(): ?Contracts\Specification
-    {
-        if (is_null($person = $this->application->primaryApplicant())) {
-            return null;
-        }
-
-        return (new ApplicantSpecification($person))
-            ->and($person
-                ->occupancies
-                ->map(fn ($occupancy) => new OccupancySpecification($occupancy))
-            )
-            ->and($person
-                ->employments
-                ->map(fn ($employment) => new EmploymentSpecification($employment))
-            )
-            ->and($person
-                ->incomes
-                ->filter->isCurrent()
-                ->map(fn ($income) => new IncomeSpecification($income))
-            )
-            ->and($person
-                ->assets
-                ->map(fn ($asset) => new AssetSpecification($asset))
-            )
-            ->and($person
-                ->liabilities
-                ->map(fn ($liability) => new LiabilitySpecification($liability))
-            );
-    }
-
-    private function purchaseSpecifications(): ?Contracts\Specification
-    {
-        if (is_null($purchase = $this->application->primaryPurchase())) {
-            return null;
-        }
-
-        return new PurchaseSpecification($purchase);
-    }
-
-    private function secondaryPersonSpecifications(): ?Contracts\Specification
-    {
-        if (is_null($person = $this->application->secondaryPerson())) {
-            return null;
-        }
-
-        return (new ApplicantSpecification($person))
-            ->and($person
-                ->occupancies
-                ->map(fn ($occupancy) => new OccupancySpecification($occupancy))
-            )
-            ->and($person
-                ->employments
-                ->map(fn ($employment) => new EmploymentSpecification($employment))
-            )
-            ->if($person->isBorrower(), $person
-                ->incomes
-                ->filter->isCurrent()
-                ->map(fn ($income) => new IncomeSpecification($income))
-            )
-            ->and($person
-                ->assets
-                ->map(fn ($asset) => new AssetSpecification($asset))
-            )
-            ->and($person
-                ->liabilities
-                ->map(fn ($liability) => new LiabilitySpecification($liability))
-            );
     }
 }

@@ -40,6 +40,11 @@ it('groups by location, primary, and secondary group', function () {
 
     $income = $application->primaryApplicant()->incomes->first();
 
+    $income->update([
+        'job_title' => 'Bug Wrangler',
+        'employer_name' => 'Foo Company',
+    ]);
+
     $result = SpecificationResult::fail([
         new SpecificationMessage(
             specification: 'TestSpecification',
@@ -75,7 +80,7 @@ it('groups by location, primary, and secondary group', function () {
         ->locations->{1}->sections->{0}->requiredData->toBeEmpty()
         ->locations->{1}->sections->{0}->messages->toHaveCount(0)
         ->locations->{1}->sections->{0}->sections->toHaveCount(1)
-        ->locations->{1}->sections->{0}->sections->{0}->title->toBe($income->income_kind->label)
+        ->locations->{1}->sections->{0}->sections->{0}->title->toBe('Bug Wrangler - Foo Company')
         ->locations->{1}->sections->{0}->sections->{0}->requiredData->toBeEmpty()
         ->locations->{1}->sections->{0}->sections->{0}->messages->toHaveCount(1)
         ->locations->{1}->sections->{0}->sections->{0}->messages->{0}->name->toBe('Message 2')

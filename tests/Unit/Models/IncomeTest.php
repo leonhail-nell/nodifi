@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\NoIncomeReason;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
@@ -260,6 +261,64 @@ it('returns the income duration', function (Income $income, string $days) {
         '0 seconds',
     ],
 ]);
+
+it('identifies the display name for good data', function () {
+    $income = Income::factory()->create([
+        'kind_id' => IncomeKind::PAYGEmployment()->value,
+        'job_title' => 'Bug Wrangler',
+        'employer_name' => 'Foo Company',
+    ]);
+
+    expect($income->display_name)->toBe('Bug Wrangler - Foo Company');
+});
+
+it('identifies the display name with no name', function () {
+    $income = Income::factory()->create([
+        'kind_id' => IncomeKind::PAYGEmployment()->value,
+        'job_title' => null,
+        'employer_name' => null,
+    ]);
+
+    expect($income->display_name)->toBe('PAYG Employment');
+});
+
+it('identifies the display name with no kind', function () {
+    $income = Income::factory()->create([
+        'kind_id' => null,
+        'job_title' => null,
+        'employer_name' => null,
+    ]);
+
+    expect($income->display_name)->toBe('Income '.$income->id);
+});
+
+it('identifies the display name for self employed', function () {
+    $income = Income::factory()->create([
+        'kind_id' => IncomeKind::selfEmployed(),
+        'business_name' => 'My Company',
+        'nature_of_business' => 'Testing Services',
+    ]);
+
+    expect($income->display_name)->toBe('Testing Services - My Company');
+});
+
+it('identifies the display name for no income', function () {
+    $income = Income::factory()->create([
+        'kind_id' => IncomeKind::noIncome()->value,
+        'no_income_reason' => NoIncomeReason::Prison->value,
+    ]);
+
+    expect($income->display_name)->toBe('Prison');
+});
+
+it('identifies the display name when no description is provided', function () {
+    $income = Income::factory()->create([
+        'kind_id' => IncomeKind::noIncome()->value,
+        'no_income_reason' => null,
+    ]);
+
+    expect($income->display_name)->toBe('No Income');
+});
 
 dataset('centrelinkProvider', function () {
     return [

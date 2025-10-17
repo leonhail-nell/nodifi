@@ -11,6 +11,7 @@ use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\BalloonRepaymentIntent;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRepaymentMethod;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRequirement;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanTermSuitability;
+use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\PurposeOfApplication;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RepaymentImpact;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
@@ -35,6 +36,7 @@ class PepperConsumerData extends LenderSpecificFormData
         public ?SubmissionTarget $submissionTarget,
         public ?RiskTier $riskTier,
 
+        public PurposeOfApplication $whatIsThePurposeOfThisApplication,
         public ?LoanTermSuitability $whyDoesThisLoanTermSuitYourRequirements,
         public string $whyDoesThisLoanTermSuitYourRequirementsOther,
         /** @var \App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRequirement[] $whatAreYouLookingForInYourLoan */
@@ -93,6 +95,7 @@ class PepperConsumerData extends LenderSpecificFormData
                 : null,
             riskTier: RiskTier::tryFromNull($application->loan?->lender_pepper_risk_tier),
 
+            whatIsThePurposeOfThisApplication: PurposeOfApplication::fromApplication($application),
             whyDoesThisLoanTermSuitYourRequirements: LoanTermSuitability::tryFromNull($primaryPerson?->lender_pepper_term_suit),
             whyDoesThisLoanTermSuitYourRequirementsOther: $primaryPerson?->lender_pepper_term_suit_details ?: '',
             whatAreYouLookingForInYourLoan: collect($primaryPerson?->lender_pepper_loan_looking_for)

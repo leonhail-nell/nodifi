@@ -122,7 +122,7 @@ class ValidationGroups
                 ->application
                 ->purchases
                 ->first->hasKey($this->message->entity->id)
-                ?->description ?: '',
+                ?->formatted_description ?: '',
             Occupancy::class => $this
                 ->application
                 ->occupancies
@@ -191,8 +191,7 @@ class ValidationGroups
                 ->application
                 ->incomes
                 ->first->hasKey($this->message->entity->id)
-                ?->income_kind
-                ?->label ?: '',
+                ?->display_name ?: '',
             Asset::class => $this
                 ->application
                 ->assets

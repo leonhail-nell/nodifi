@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enablement\DirectIntegrations\Enums\DirectIntegrationStepStatus;
 use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
+use App\Enums\Applications\ProductType;
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
@@ -161,6 +162,7 @@ it('returns submission summary details', function () {
     $application = Application::factory()
         ->owned($owner)
         ->withLoan([
+            'product_type' => ProductType::PersonalLoan,
             'actual_lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first()->id,
             'finance_for_business_purposes' => YesNo::No->value,
             'loan_type' => LoanType::assetFinance(),

@@ -45,6 +45,7 @@ class PepperConsumerPersonData extends Data
             residencyStatus: ResidencyStatus::tryFromNull($person->lender_pepper_residency),
             incomes: $person
                 ->incomes
+                ->reject->isPrevious()
                 ->filter->hasKind(
                     Kinds\Income::PAYGEmployment(),
                     Kinds\Income::selfEmployed(),

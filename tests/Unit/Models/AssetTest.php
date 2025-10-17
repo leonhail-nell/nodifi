@@ -46,6 +46,20 @@ it('identifies the asset name', function () {
     $this->assertSame('Owner Occupied - 262 Marion Road', $asset->name());
 });
 
+it('identifies the asset name with no address', function () {
+    $asset = Asset::factory()->ownerOccupied()->for(Address::factory()->new([
+        'street_number' => null,
+        'street_name' => null,
+        'street_type' => null,
+    ]))->create();
+
+    $this->assertSame('Owner Occupied', $asset->name());
+
+    $asset = Asset::factory()->ownerOccupied()->create();
+
+    $this->assertSame('Owner Occupied', $asset->name());
+});
+
 it('identifies the address is outside australia', function () {
     $asset = Asset::factory()->ownerOccupied()->for(Address::factory()->new([
         'state' => (string) Values\State::outsideAustralia(),

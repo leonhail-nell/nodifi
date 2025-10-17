@@ -225,8 +225,12 @@ const Validation = () => {
           <DirectIntegrationsValidationMessage validationIssues={validationData.application.validationIssues} />
           <Divider />
           <DirectIntegrationsComplianceSection />
-          <Divider />
-          <DirectIntegrationsApplicationDataSection onEdit={handleEdit} />
+          {!!validationData.application.locations.length && (
+            <>
+              <Divider />
+              <DirectIntegrationsApplicationDataSection onEdit={handleEdit} />
+            </>
+          )}
         </PageContent>
       )}
     </PageContainer>

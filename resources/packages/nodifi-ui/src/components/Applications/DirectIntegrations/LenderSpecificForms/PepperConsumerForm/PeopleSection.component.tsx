@@ -35,7 +35,9 @@ export const PeopleSection = () => {
                   <Typography variant="small">{person.role}</Typography>
                 </Stack>
                 <Typography variant="small">
-                  {person.mobileNumber} • {person.email}
+                  {person.mobileNumber ?? '-'}
+                  {person.mobileNumber && person.email && <> • </>}
+                  {person.email}
                 </Typography>
               </Stack>
             </Stack>
@@ -64,9 +66,9 @@ export const PeopleSection = () => {
             {person.incomes.map((income, incomeIndex) => (
               <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 4 }} key={income.id}>
                 <LayoutGridItem size={{ xs: 12, md: 4 }}>
-                  <Typography variant="h6">{income.jobTitle}</Typography>
+                  <Typography variant="h6">{income.jobTitle || 'Unnamed Occupation'}</Typography>
                   <Typography variant="body2" color="text.secondary">
-                    {income.employerName}
+                    {income.employerName || 'Unnamed Employer'}
                   </Typography>
                 </LayoutGridItem>
                 <LayoutGridItem size={{ xs: 12, md: 8 }}>

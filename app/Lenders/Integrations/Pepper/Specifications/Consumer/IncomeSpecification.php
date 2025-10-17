@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 use App\Rules\AcceptedEnum;
+use Illuminate\Validation\Rule;
 
 class IncomeSpecification extends ValidatorSpecification
 {
@@ -30,7 +31,8 @@ class IncomeSpecification extends ValidatorSpecification
                 'min:0',
             ],
             'Frequency' => [
-                'required_with:Amount',
+                Rule::requiredIf(fn () => $this->income->income_amount),
+                'nullable',
                 new AcceptedEnum(Frequency::class),
             ],
         ];
