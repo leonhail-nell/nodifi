@@ -66,6 +66,8 @@ enum SubStage: string
 
     case WaitingOnDocs = 'Waiting on Docs';
 
+    case WithSourcingAgent = 'With Sourcing Agent';
+
     public static function tryFromApplicationStage(?ApplicationStage $stage): ?self
     {
         return match ($stage) {
@@ -101,6 +103,7 @@ enum SubStage: string
             ApplicationStage::new() => self::New,
             ApplicationStage::attemptedContact() => self::AttemptedContact,
             ApplicationStage::ownerAssigned() => self::OwnerAssigned,
+            ApplicationStage::withSourcingAgent() => self::WithSourcingAgent,
             default => null,
         };
     }

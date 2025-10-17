@@ -58,6 +58,7 @@ class ApplicationStatus extends Value
                 ApplicationStage::finalModificationsRFS(),
                 ApplicationStage::finalModificationsWOAA(),
                 ApplicationStage::finalModificationsApproved(),
+                ApplicationStage::withSourcingAgent(),
             ],
             ApplicationStatus::committed() => [
                 ApplicationStage::loanDocsRequested(),

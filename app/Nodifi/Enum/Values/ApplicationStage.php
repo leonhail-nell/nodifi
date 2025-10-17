@@ -63,6 +63,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self closedLost()
  * @method static self closedWon()
  * @method static self attemptedContact()
+ * @method static self withSourcingAgent()
  * @method static bool isActive(int|string $value = null)
  * @method static bool isSubmittingToTarget(int|string $value = null)
  * @method static bool isSubmissionToTargetFailed(int|string $value = null)
@@ -119,6 +120,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isClosedWon(int|string $value = null)
  * @method static bool isNew(int|string $value = null)
  * @method static bool isAttemptedContact(int|string $value = null)
+ * @method static bool isWithSourcingAgent(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
