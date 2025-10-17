@@ -1036,6 +1036,7 @@ return [
         'Closed Won',
         'New',
         'Attempted Contact',
+        'With Sourcing Agent',
     ],
     'lender_submission_statuses' => [
         'Lender Submission Dispatched',

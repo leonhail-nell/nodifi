@@ -426,6 +426,12 @@ it('maps a stage to valid substages', function (
         'Approved',
         'Resubmission Requested',
     ],
+    'With Sourcing Agent' => [
+        fn () => ApplicationStatus::approved(),
+        fn () => ApplicationStage::withSourcingAgent(),
+        'Approved',
+        'With Sourcing Agent',
+    ],
 ]);
 
 it('syncs the co-pilot relevant application data into NodifiCRM when referred by matches opportunity ID', function () {
