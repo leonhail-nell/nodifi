@@ -19,6 +19,7 @@ export const MaskedPhoneField = <
   control,
   name,
   onChange,
+  slotProps,
   ...rest
 }: MaskedPhoneFieldProps<TFieldValues, TName>) => {
   return (
@@ -35,8 +36,10 @@ export const MaskedPhoneField = <
             setFormState(removeNonNumeric(e.target.value));
           }}
           slotProps={{
+            ...slotProps,
             htmlInput: {
               inputMode: 'tel',
+              ...slotProps?.htmlInput,
             },
           }}
           {...field}

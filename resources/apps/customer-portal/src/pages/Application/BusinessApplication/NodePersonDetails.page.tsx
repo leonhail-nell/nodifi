@@ -1,8 +1,8 @@
+import { PersonalDetails } from '@/components/Application/Individual/PersonalDetails.component';
 import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
-  CustomerPersonalDetails,
   editPersonDetailsSchema,
   EditPersonDetailsSchemaType,
   PageActions,
@@ -107,7 +107,7 @@ const NodePersonDetails = () => {
 
       <PageContent isLoading={!!isFetching}>
         <FormProvider {...methods}>
-          <CustomerPersonalDetails
+          <PersonalDetails
             applicationId={application}
             personId={node.entity.id}
             driversLicenceState={person?.idInformation.driversLicence.state || undefined}

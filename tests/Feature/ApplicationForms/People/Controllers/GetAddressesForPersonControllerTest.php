@@ -100,6 +100,7 @@ describe('the get addresses for person controller endpoint', function () {
                 ->and($response->json())
                 ->toHaveKeys(['totalOccupancyTime', 'addresses'])
                 ->addresses->toHaveCount(3)
+                ->hasSufficientHistory->toBeTrue()
                 ->totalOccupancyTime->toBe('15 years, 7 months')
             );
     });
@@ -116,6 +117,7 @@ describe('the get addresses for person controller endpoint', function () {
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->totalOccupancyTime->toBe('15 years, 7 months')
                 ->addresses->toHaveCount(3)
+                ->hasSufficientHistory->toBeTrue()
                 ->addresses->{0}->startDate->toBe('2020-01-02')
                 ->addresses->{1}->startDate->toBe('2020-01-01')
                 ->addresses->{2}->startDate->toBe('2010-01-01')

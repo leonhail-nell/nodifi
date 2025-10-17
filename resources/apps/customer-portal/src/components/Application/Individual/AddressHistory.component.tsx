@@ -1,18 +1,18 @@
+import { ValidatedKeyValue } from '@/components/common/ValidKeyValue.component';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
+import { DateFormat, LayoutGrid, StyledListItem } from '@nodifi/ui';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
-import { KeyValue, LayoutGrid, StyledListItem } from '../../../components';
-import { DateFormat } from '../../../constants';
 
-export interface CustomerAddressHistoryProps {
+export interface AddressHistoryProps {
   addressHistory?: App.ApplicationForms.People.Data.Responses.PersonOccupancyHistoryData;
   onAddAddress?: () => void;
   onEdit?: (id: string | null) => void;
 }
 
-export const CustomerAddressHistory = ({ addressHistory, onAddAddress, onEdit }: CustomerAddressHistoryProps) => {
+export const AddressHistory = ({ addressHistory, onAddAddress, onEdit }: AddressHistoryProps) => {
   const addresses = useMemo(() => addressHistory?.addresses, [addressHistory]);
 
   const getDateText = useCallback((to?: string | null, from?: string | null, isCurrent: boolean = false) => {
@@ -54,7 +54,11 @@ export const CustomerAddressHistory = ({ addressHistory, onAddAddress, onEdit }:
       </Stack>
 
       <Stack spacing={0.5} justifyContent={'space-between'} direction={'row'} alignItems={'start'}>
-        <KeyValue keyText={'Total History'} valueText={addressHistory?.totalOccupancyTime} />
+        <ValidatedKeyValue
+          keyText={'Total History'}
+          valueText={addressHistory?.totalOccupancyTime}
+          isValid={addressHistory?.hasSufficientHistory ?? false}
+        />
 
         <Button startIcon={<Add />} onClick={onAddAddress} variant={'contained'}>
           Address

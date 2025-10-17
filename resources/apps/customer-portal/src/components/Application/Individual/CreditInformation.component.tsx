@@ -1,19 +1,24 @@
 import { Stack, ToggleButton, Typography } from '@mui/material';
 import { EnumsApplicationsBankruptcyClaimed } from '@nodifi/types';
+import {
+  BankruptcyPart9Options,
+  BankruptcyStatusOptions,
+  CreditDefaultOptions,
+  CreditInformationSchemaType,
+  DateFormat,
+  DatePickerField,
+  FieldWrapper,
+  LayoutGrid,
+  ToggleButtonField,
+} from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { BankruptcyPart9Options, BankruptcyStatusOptions, CreditDefaultOptions, DateFormat } from '../../../constants';
-import { CreditInformationSchemaType } from '../../../schemas';
-import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
-import { DatePickerField } from '../../Forms/DatePickerField.component';
-import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
-export type CustomerCreditInformation = {
+export interface ICreditInformation {
   creditInformation: CreditInformationSchemaType;
-};
+}
 
-export const CustomerCreditInformation = () => {
+export const CreditInformation = () => {
   const {
     formState: { errors },
     control,

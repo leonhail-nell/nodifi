@@ -1,18 +1,22 @@
 import { Stack } from '@mui/material';
 import { TypeOfNodifiEnumValuesCountry, TypeOfNodifiEnumValuesState } from '@nodifi/types';
+import {
+  CitizenshipInformation,
+  Dependants,
+  EditAddressDrawer,
+  Modal,
+  PeopleDetails,
+  useDeleteAddress,
+  useModal,
+  useNotifications,
+  usePersonAddresses,
+} from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
-import { Modal } from '../../../constants';
-import { useDeleteAddress, useModal, usePersonAddresses } from '../../../hooks';
-import { useNotifications } from '../../../providers';
-import { CitizenshipInformation } from './CitizenshipInformation.component';
-import { CustomerAddressHistory } from './CustomerAddressHistory.component';
-import { CustomerCreditInformation } from './CustomerCreditInformation.component';
-import { CustomerIdInformation } from './CustomerIdInformation.component';
-import { Dependants } from './Dependants.component';
-import { EditAddressDrawer } from './EditAddressDrawer.component';
-import { PeopleDetails } from './PeopleDetails.component';
+import { AddressHistory } from './AddressHistory.component';
+import { CreditInformation } from './CreditInformation.component';
+import { IdInformation } from './IdInformation.component';
 
-export const CustomerPersonalDetails = ({
+export const PersonalDetails = ({
   applicationId,
   personId,
   passportCountryOfIssue,
@@ -82,20 +86,16 @@ export const CustomerPersonalDetails = ({
 
       <CitizenshipInformation />
 
-      <CustomerIdInformation
+      <IdInformation
         applicationId={applicationId}
         personId={personId}
         driversLicenceState={driversLicenceState}
         passportCountryOfIssue={passportCountryOfIssue}
       />
 
-      <CustomerCreditInformation />
+      <CreditInformation />
 
-      <CustomerAddressHistory
-        addressHistory={addressHistory}
-        onEdit={handleOpenEditAddress}
-        onAddAddress={openAddAddress}
-      />
+      <AddressHistory addressHistory={addressHistory} onEdit={handleOpenEditAddress} onAddAddress={openAddAddress} />
 
       <EditAddressDrawer
         applicationId={applicationId}

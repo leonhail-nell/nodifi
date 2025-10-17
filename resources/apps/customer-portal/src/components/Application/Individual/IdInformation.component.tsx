@@ -1,3 +1,4 @@
+import { ValidatedKeyValue } from '@/components/common/ValidKeyValue.component';
 import Add from '@mui/icons-material/Add';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
@@ -7,16 +8,17 @@ import {
   TypeOfNodifiEnumValuesCountry,
   TypeOfNodifiEnumValuesState,
 } from '@nodifi/types';
+import { LayoutGrid } from '@nodifi/ui';
+import { IdInformationDrawer } from '@nodifi/ui/src/components/Blocks/People/IdInformationDrawer.component';
+import { StyledListItem } from '@nodifi/ui/src/components/common/StyledListItem.component';
+import { Modal } from '@nodifi/ui/src/constants';
+import { useDeletePersonIdInformation, useModal, useUpdatePerson } from '@nodifi/ui/src/hooks';
+import { useNotifications } from '@nodifi/ui/src/providers';
+import { EditPersonDetailsSchemaType } from '@nodifi/ui/src/schemas';
 import { useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { Modal } from '../../../constants';
-import { useDeletePersonIdInformation, useModal, useUpdatePerson } from '../../../hooks';
-import { useNotifications } from '../../../providers';
-import { EditPersonDetailsSchemaType } from '../../../schemas';
-import { StyledListItem } from '../../common/StyledListItem.component';
-import { IdInformationDrawer } from './IdInformationDrawer.component';
 
-export const CustomerIdInformation = ({
+export const IdInformation = ({
   applicationId,
   personId,
   driversLicenceState,
@@ -138,22 +140,35 @@ export const CustomerIdInformation = ({
     [hasDriversLicenseInformation, hasMedicareInformation, hasPassportInformation, hasProofOfAgeInformation]
   );
 
+  const calculatedRecords = useMemo(
+    () =>
+      Number(hasDriversLicenseInformation) +
+      Number(hasMedicareInformation) +
+      Number(hasPassportInformation) +
+      Number(hasProofOfAgeInformation),
+    [hasDriversLicenseInformation, hasMedicareInformation, hasPassportInformation, hasProofOfAgeInformation]
+  );
+
   return (
     <Stack spacing={1.5}>
-      <Stack spacing={1} justifyContent={'space-between'} direction={{ xs: 'column', sm: 'row' }} alignItems={'start'}>
-        <Stack spacing={1} marginBottom={1}>
+      <LayoutGrid breakPoints={{ xs: 12, md: 6 }} rowSpacing={2} columnSpacing={3}>
+        <Stack spacing={0.5}>
           <Typography variant={'h3'}>ID Information</Typography>
           <Typography color={'textSecondary'}>Please add 2 or more types of identification documents.</Typography>
         </Stack>
-        <Button
-          startIcon={<Add />}
-          onClick={() => handleDrawerOpen(null)}
-          variant={'contained'}
-          disabled={addIdentificationDisabled}
-        >
-          Identification
-        </Button>
-      </Stack>
+        <Stack spacing={0.5} justifyContent={'space-between'} direction={'row'} alignItems={'start'}>
+          <ValidatedKeyValue keyText={'Records'} valueText={calculatedRecords} isValid={calculatedRecords > 2} />
+
+          <Button
+            startIcon={<Add />}
+            onClick={() => handleDrawerOpen(null)}
+            variant={'contained'}
+            disabled={addIdentificationDisabled}
+          >
+            Identification
+          </Button>
+        </Stack>
+      </LayoutGrid>
 
       <List disablePadding>
         {hasDriversLicenseInformation && (

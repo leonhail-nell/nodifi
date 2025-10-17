@@ -1,6 +1,6 @@
 import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
-import { KeyValue, Motion, StyledTableRow, TableRowCollapse } from '@nodifi/ui';
+import { KeyValue, LayoutGrid, Motion, StyledTableRow, TableRowCollapse } from '@nodifi/ui';
 import {
   assetKinds,
   AssetsAndLiabilitiesTableSections,
@@ -85,37 +85,27 @@ export const AssetsAndLiabilitiesTable = ({
                           }}
                         >
                           <TableBody onClick={() => onClickRow(row.id || '', row.kind || '')}>
-                            <StyledTableRow noBorderBottom>
-                              <TableCell>
-                                <Stack>
-                                  <Typography variant={'body2'}>{row.details1}</Typography>
-                                  {row.details3 !== '' && (
-                                    <Typography variant={'small'} color={'textSecondary'} noWrap>
-                                      {row.details3}
-                                    </Typography>
-                                  )}
-                                </Stack>
-                              </TableCell>
-                            </StyledTableRow>
-                            <StyledTableRow>
-                              {itemExists(assetKinds, row.kind) && (
-                                <TableCell>
+                            <Stack spacing={2} padding={{ xs: 1.5, sm: 2 }}>
+                              <Stack>
+                                <Typography variant={'body2'}>{row.details1}</Typography>
+                                {row.details3 !== '' && (
+                                  <Typography variant={'small'} color={'textSecondary'} noWrap>
+                                    {row.details3}
+                                  </Typography>
+                                )}
+                              </Stack>
+                              <LayoutGrid breakPoints={{ xs: 4 }} spacing={{ xs: 0.5, sm: 1.5 }}>
+                                {itemExists(assetKinds, row.kind) && (
                                   <KeyValue keyText={'Asset Value'} valueText={row.assetValue.currency} />
-                                </TableCell>
-                              )}
-                              {itemExists(owingKinds, row.kind) && (
-                                <TableCell colSpan={itemExists(monthlyExpenseKinds, row.kind) ? 1 : 2}>
+                                )}
+                                {itemExists(owingKinds, row.kind) && (
                                   <KeyValue keyText={'Owing'} valueText={row.owing.currency} />
-                                </TableCell>
-                              )}
-                              {itemExists(monthlyExpenseKinds, row.kind) && (
-                                <TableCell
-                                  colSpan={itemExists(owingKinds, row.kind) && itemExists(assetKinds, row.kind) ? 1 : 2}
-                                >
+                                )}
+                                {itemExists(monthlyExpenseKinds, row.kind) && (
                                   <KeyValue keyText={'Monthly Expense'} valueText={row.monthlyExpense.currency} />
-                                </TableCell>
-                              )}
-                            </StyledTableRow>
+                                )}
+                              </LayoutGrid>
+                            </Stack>
                           </TableBody>
                         </Table>
                       </TableContainer>

@@ -14,9 +14,12 @@ class PersonOccupancyHistoryData extends Data
 {
     use FormatsIntervals;
 
+    private const REQUIRED_OCCUPANCY_HISTORY = 3;
+
     public function __construct(
-        public string $totalOccupancyTime,
         public array $addresses,
+        public string $totalOccupancyTime,
+        public bool $hasSufficientHistory = false,
     ) {}
 
     public static function fromPerson(Person $person): self
@@ -32,7 +35,8 @@ class PersonOccupancyHistoryData extends Data
             addresses: $occupancies
                 ->map(OccupancyData::fromOccupancy(...))
                 ->toArray(),
-            totalOccupancyTime: self::toYearsMonths($person->total_occupancy_duration)
+            totalOccupancyTime: self::toYearsMonths($person->total_occupancy_duration),
+            hasSufficientHistory: $person->total_occupancy_duration->y >= self::REQUIRED_OCCUPANCY_HISTORY,
         );
     }
 }

@@ -183,6 +183,7 @@ export const PeopleDetails = () => {
                 slotProps={{
                   htmlInput: {
                     autocomplete: 'off',
+                    inputMode: 'email',
                   },
                 }}
                 id={'email'}

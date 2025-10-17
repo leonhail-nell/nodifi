@@ -1,3 +1,4 @@
+import { PersonalDetails } from '@/components/Application/Individual/PersonalDetails.component';
 import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -5,7 +6,6 @@ import { Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   BaseDialog,
-  CustomerPersonalDetails,
   DeleteDialog,
   editPersonDetailsSchema,
   EditPersonDetailsSchemaType,
@@ -238,7 +238,7 @@ const PersonDetails = () => {
 
       <FormProvider {...methods}>
         <PageContent isLoading={!!isFetching} spacing={2}>
-          <CustomerPersonalDetails
+          <PersonalDetails
             applicationId={application}
             personId={person}
             driversLicenceState={personData?.idInformation.driversLicence.state || undefined}

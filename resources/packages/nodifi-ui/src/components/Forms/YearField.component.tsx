@@ -7,5 +7,15 @@ export const YearField = <
 >(
   props: Omit<MaskedFieldProps<TFieldValues, TName>, 'format'>
 ) => {
-  return <MaskedField format={'####'} {...props} />;
+  return (
+    <MaskedField
+      format={'####'}
+      slotProps={{
+        htmlInput: {
+          inputMode: 'number',
+        },
+      }}
+      {...props}
+    />
+  );
 };
