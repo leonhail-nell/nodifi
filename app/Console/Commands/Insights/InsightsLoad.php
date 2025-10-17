@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Console\Commands\Insights;
 
 use App\Models\Application\InsightsKnowledgeBaseChange;
+use App\Models\Knowledge\Lender;
 use App\Nodifi\BrokerBible\Actions\DownloadProductBibleSheets;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Console\Command;
@@ -47,10 +48,16 @@ final class InsightsLoad extends Command
             foreach ($parser->records() as $lender) {
                 $name = $lender['lender']['name'];
 
+                $lenderModel = Lender::firstWhere('name', $name);
+
                 foreach ($lender['facets'] as $facet) {
                     // We need to explicitly set the source for No Doc facets as the parser doesn't do this for us
                     if ($facet['loan_type'] === 'No Doc') {
                         $facet['source'] = 'Lender Policies';
+                    }
+
+                    if ($lenderModel?->active_to?->isNowOrPast()) {
+                        continue;
                     }
 
                     $this->createInsightKnowledgeBaseChange($name, $facet);
