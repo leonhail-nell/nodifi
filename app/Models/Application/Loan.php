@@ -2,7 +2,6 @@
 
 namespace App\Models\Application;
 
-use App\Calculators\Constants;
 use App\Casts;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Enablement\Support\LoanDetails;
@@ -36,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * @property-read \App\Nodifi\Money\Money $total_commissions
@@ -523,12 +523,9 @@ class Loan extends Model
      */
     public function balloon(): Attribute
     {
-        return Attribute::get(fn () => FixedPayment::forMethod(
-            method: $this->balloon_method,
-            amount: Money::make($this->actual_balloon),
-            ofAmount: Money::make($this->actual_required_loan_amount),
-            percentage: BigDecimal::of($this->balloon_percentage ?: 0)
-        ));
+        return Attribute::get(fn () => LoanDetails::fromApplication(
+            $this->application ?: throw new RuntimeException('No application attached to loan.')
+        )->balloon());
     }
 
     /**
@@ -536,12 +533,9 @@ class Loan extends Model
      */
     public function brokerageIncGst(): Attribute
     {
-        return Attribute::get(fn () => FixedPayment::forMethod(
-            method: $this->brokerage_method,
-            amount: Money::make($this->actual_broker_commission_inc_gst),
-            ofAmount: Money::make($this->actual_required_loan_amount),
-            percentage: BigDecimal::of($this->brokerage_percentage ?: 0),
-        ));
+        return Attribute::get(fn () => LoanDetails::fromApplication(
+            $this->application ?: throw new RuntimeException('No application attached to loan.')
+        )->brokerageIncGst());
     }
 
     /**
@@ -549,14 +543,9 @@ class Loan extends Model
      */
     public function brokerageExGst(): Attribute
     {
-        return Attribute::get(fn () => FixedPayment::forMethod(
-            method: $this->brokerage_method,
-            amount: Money::make($this->actual_broker_commission_inc_gst)->removeGst(),
-            ofAmount: Money::make($this->actual_required_loan_amount),
-            percentage: BigDecimal::of($this->brokerage_percentage ?: 0)
-                ->dividedBy(11, Constants::DEFAULT_SCALE, RoundingMode::HALF_UP)
-                ->multipliedBy(10),
-        ));
+        return Attribute::get(fn () => LoanDetails::fromApplication(
+            $this->application ?: throw new RuntimeException('No application attached to loan.')
+        )->brokerageExGst());
     }
 
     public function isPolicyProductType(): bool

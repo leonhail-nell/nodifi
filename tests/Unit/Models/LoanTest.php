@@ -537,7 +537,8 @@ it('returns valid balloons', function (
     ?float $expectedPercentage,
     FinancialMethod $expectedMethod,
 ) {
-    expect(Loan::factory()->create([
+    expect(Loan::factory()->withApplication()->create([
+        'product_type' => ProductType::PersonalLoan,
         'actual_required_loan_amount' => 1_000,
         'actual_balloon' => $amount,
         'balloon_percentage' => $percentage,
@@ -585,7 +586,8 @@ it('calculates brokerage from brokerage fields', function (
     float $expectedBrokeragePercentageIncGst,
 ) {
     /** @var \App\Models\Application\Loan $loan */
-    $loan = Loan::factory()->create([
+    $loan = Loan::factory()->withApplication()->create([
+        'product_type' => ProductType::PersonalLoan,
         'actual_required_loan_amount' => $loanAmount,
         'actual_broker_commission_inc_gst' => $brokerageAmountIncGst,
         'brokerage_percentage' => $brokeragePercentageIncGst,
