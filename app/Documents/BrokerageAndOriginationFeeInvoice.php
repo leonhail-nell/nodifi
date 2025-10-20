@@ -68,7 +68,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
     {
         return [
             'isDraft' => $this->isDraft,
-            'logoPath' => $this->groupDocumentLogoUrl($this->application->group),
+            'logoPath' => $this->groupDocumentLogoUrl($this->application->group) ?: resource_path('/img/logos/lmgaf.png'),
             'invoiceToName' => $this->invoiceToName(),
             'invoiceToAddress' => $this->invoiceToAddress(),
             'invoiceToAbn' => $this->invoiceToAbn(),

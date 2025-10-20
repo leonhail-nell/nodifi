@@ -409,6 +409,54 @@ it('sets the business client name correctly', function (
     'Both null' => [null, null, ''],
 ]);
 
+it('sets dark logo path when its available in group settings', function (): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->withLargeDarkLogo('dark/path')->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'USER INPUT OF THE TESTY TEST',
+        accountBsb: '032999',
+        accountNumber: '999994'
+    );
+
+    expect($brokerageForCustomerDocument->data())
+        ->logoPath->toContain('/storage/dark/path');
+});
+
+it('sets to default when logo theme its not available in group settings', function (): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'USER INPUT OF THE TESTY TEST',
+        accountBsb: '032999',
+        accountNumber: '999994'
+    );
+
+    expect($brokerageForCustomerDocument->data())
+        ->logoPath->toContain('/img/logos/lmgaf.png');
+});
+
 function removeEnvironmentData(array $data)
 {
     unset($data['logoPath']);
