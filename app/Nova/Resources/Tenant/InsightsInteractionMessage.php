@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Code;
 use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
@@ -134,8 +135,11 @@ class InsightsInteractionMessage extends Resource
                 ->readonly()
                 ->onlyOnDetail(),
 
-            DateTime::make('Updated At')
+            DateTime::make('Created At')
                 ->sortable()
+                ->readonly(),
+
+            HasOne::make('Feedback', 'feedback', InsightsInteractionMessageFeedback::class)
                 ->readonly(),
         ];
     }

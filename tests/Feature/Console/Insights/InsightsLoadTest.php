@@ -10,10 +10,15 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Sleep;
 use Mockery\MockInterface;
+use Tests\Concerns\HasNodifiKnowledge;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksGuzzle::class);
+uses(
+    TenantedTestCase::class,
+    MocksGuzzle::class,
+    HasNodifiKnowledge::class
+);
 
 beforeEach(function () {
     config([

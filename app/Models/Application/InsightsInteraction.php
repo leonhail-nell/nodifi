@@ -14,12 +14,14 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $messages
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $conversation_messages
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $system_messages
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessageFeedback> $feedback
  */
 class InsightsInteraction extends Model
 {
@@ -65,6 +67,19 @@ class InsightsInteraction extends Model
     public function messages(): HasMany
     {
         return $this->hasMany(InsightsInteractionMessage::class, 'interaction_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\InsightsInteractionMessageFeedback, \App\Models\Application\InsightsInteractionMessage, $this>
+     */
+    public function feedback(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            InsightsInteractionMessageFeedback::class,
+            InsightsInteractionMessage::class,
+            'interaction_id',
+            'insights_interaction_message_id',
+        );
     }
 
     protected function conversationMessages(): Attribute

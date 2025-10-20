@@ -10,10 +10,11 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\HasMany;
+use Laravel\Nova\Fields\HasManyThrough;
 use Laravel\Nova\Fields\ID;
-use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Str;
 
 class InsightsInteraction extends Resource
 {
@@ -100,15 +101,8 @@ class InsightsInteraction extends Resource
                 ->sortable()
                 ->readonly(),
 
-            Text::make('Session ID', 'session_id')
-                ->sortable()
-                ->readonly(),
-
-            Text::make('LLM Model', 'llm_model')
-                ->sortable()
-                ->readonly(),
-
-            Text::make('Knowledge Base', 'knowledge_base')
+            Text::make('Title', 'title')
+                ->displayUsing(fn (?string $value) => $value ? Str::limit($value, 100) : null)
                 ->sortable()
                 ->readonly(),
 
@@ -122,6 +116,9 @@ class InsightsInteraction extends Resource
 
             HasMany::make('Messages', 'messages', \App\Nova\Resources\Tenant\InsightsInteractionMessage::class)
                 ->singularLabel('Message'),
+
+            HasManyThrough::make('Feedback', 'feedback', \App\Nova\Resources\Tenant\InsightsInteractionMessageFeedback::class)
+                ->singularLabel('Feedback'),
         ];
     }
 
