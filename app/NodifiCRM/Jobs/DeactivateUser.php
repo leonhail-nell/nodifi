@@ -6,6 +6,7 @@ namespace App\NodifiCRM\Jobs;
 
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use Saloon\Exceptions\Request\RequestException;
@@ -29,6 +30,8 @@ class DeactivateUser extends NodifiCrmJob implements ShouldQueue
             Log::info('Successfully deactivated user in NodifiCRM', [
                 'user_id' => $this->user->id,
             ]);
+
+            Cache::forget("nodificrm.userId.{$this->user->id}");
         } catch (RequestException $e) {
             Log::warning('Unable to deactivate user in NodifiCRM', [
                 'user_id' => $this->user->id,

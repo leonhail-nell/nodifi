@@ -25,6 +25,10 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
+        if (! $this->application->owner->active ?: false) {
+            return;
+        }
+
         if (is_null($this->application->loan)) {
             Log::warning('This application has no loan attached, it may be a Draft application and so may be an unexpanded.', [
                 'application' => $this->application->id,

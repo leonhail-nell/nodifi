@@ -36,7 +36,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
         ]);
 
         $lender = Lender::firstWhere('slug', 'anz');
-        $user = User::factory()->create(['id' => 1234]);
+        $user = User::factory()->active()->create(['id' => 1234]);
 
         $user->defaultGroup()->associate(Group::factory()->create(['crm' => Crm::NodifiCRM]))->save();
 
@@ -77,6 +77,32 @@ describe(SyncTRODataToNodifiCrm::class, function () {
         $user->defaultGroup()->associate(Group::factory()->create(['crm' => Crm::MyCRM]))->save();
 
         $application = Application::factory()->consumerIndividual()->create([
+            'id' => 25,
+            'owner_user_id' => $user,
+        ]);
+
+        $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
+
+        Log::shouldReceive('info')->never();
+
+        SyncTRODataToNodifiCrm::dispatch($application);
+
+        Saloon::assertNotSent(ExecuteQuery::class);
+    });
+
+    it('will not proceed if application owner is inactive', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+        ]);
+
+        $user = User::factory()->inactive()->create(['id' => 1234]);
+
+        $user->defaultGroup()->associate(Group::factory()->create(['crm' => Crm::MyCRM]))->save();
+
+        $application = Application::factory()->create([
             'id' => 25,
             'owner_user_id' => $user,
         ]);
