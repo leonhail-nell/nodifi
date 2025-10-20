@@ -66,8 +66,8 @@ class CreateSalesforceApplicationRequest extends FormRequest
             'applicationType' => [
                 'required',
                 function (string $attribute, mixed $value, Closure $fail): void {
-                    if (is_null(ApplicationType::tryFrom($value))) {
-                        $fail('Invalid :attribute `:value` specified.');
+                    if (is_null(ApplicationType::tryFromNull($value))) {
+                        $fail("Invalid :attribute `{$value}` specified.");
                     }
                 },
             ],
@@ -207,7 +207,11 @@ class CreateSalesforceApplicationRequest extends FormRequest
     {
         return [
             function (Validator $validator) {
-                $type = ApplicationType::from($this->input('applicationType'));
+                $type = ApplicationType::tryFromNull($this->input('applicationType'));
+
+                if (is_null($type)) {
+                    return;
+                }
 
                 $applicant = match (true) {
                     $type->isConsumerIndividual(),

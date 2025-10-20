@@ -1462,4 +1462,46 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->status->toBe(Values\ApplicationStatus::review())
             ->stage->toBe(Values\ApplicationStage::applicationReview());
     });
+
+    it('validates the application type', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.applications.store', [
+            'userId' => $user->id,
+            'groupId' => $user->groups->first()->id,
+            'financeForBusinessPurposes' => false,
+            'opportunityId' => 'abc123def456',
+            'applicationType' => 'foo',
+            'status' => 'Review',
+            'stage' => 'Application Review',
+            'people' => [
+                [
+                    'firstName' => 'Testy',
+                    'middleName' => 'van der',
+                    'lastName' => 'Test',
+                    'dateOfBirth' => '1970-01-01',
+                    'email' => 'testy.test@nodifi.test',
+                    'mobilePhone' => '0498765432',
+                    'isApplicant' => true,
+                    'driversLicenceNumber' => '123456789',
+                    'driversLicenceCardNumber' => 'AB12345',
+                    'driversLicenceState' => 'South Australia',
+                    'driversLicenceExpiry' => '2025-12-31',
+                    'residentialAddress' => [
+                        'streetNumber' => 1,
+                        'streetName' => 'Testing',
+                        'streetType' => 'Street',
+                        'suburb' => 'Testingtohn',
+                        'state' => 'SA',
+                        'postcode' => '5000',
+                        'country' => 'Australia',
+                    ],
+                ],
+            ],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['applicationType']);
+
+        assertDatabaseCount(Application::class, 0);
+    });
 });
