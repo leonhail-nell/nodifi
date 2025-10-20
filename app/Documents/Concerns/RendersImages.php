@@ -27,7 +27,7 @@ trait RendersImages
             : '';
     }
 
-    protected static function groupPortalLogoUrl(?Group $group): string
+    protected static function groupDocumentLogoUrl(?Group $group): string
     {
         $uri = $group
             ?->settings

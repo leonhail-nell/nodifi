@@ -5,15 +5,19 @@ declare(strict_types=1);
 namespace App\Documents;
 
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
+use App\Models\Application\Group;
 
 class PropertyDevelopmentFundingWorksheet implements CanGeneratePdf, Document
 {
+    use RendersImages;
+
     public function __construct(
         private Input $input,
-        private ?string $logoPath,
+        private ?Group $group,
     ) {}
 
     public function name(): string
@@ -29,7 +33,7 @@ class PropertyDevelopmentFundingWorksheet implements CanGeneratePdf, Document
     public function data(): array
     {
         return [
-            'logoPath' => $this->logoPath ?: '',
+            'logoPath' => $this->groupDocumentLogoUrl($this->group),
             'calculatorName' => $this->input->calculatorName,
             'input' => $this->input,
             'id' => 'standalone',

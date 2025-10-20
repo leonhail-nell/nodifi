@@ -49,7 +49,7 @@ class SubmitCompanyFileCurrent implements ShouldQueue
 
             $this->report->pdf_path = $documents->generatePdf(new CompanyFileCurrent(
                 companyFileCurrentData: $dto,
-                logoPath: $this->report->user?->defaultGroup?->logoPath(),
+                group: $this->report->user?->defaultGroup,
             ))->save(
                 sprintf('equifax/cfc/%s/%s.pdf', $dto->equifaxId, 'Company File Current of '.$dto->company->number)
             );

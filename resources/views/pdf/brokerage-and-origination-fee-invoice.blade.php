@@ -23,7 +23,7 @@
         <table style="margin-bottom: 54px;">
             <tr>
                 <td>
-                    <img class="width-auto" style="height: 45px;" src="{{ $logoPath }}" />
+                    <img style="width: 120px; height: 45px; object-fit: contain; object-position: left center; display: block;" src="@inlinedImage($logoPath)" />
                 </td>
                 <td>
                     <p class="text-right font-bold">{{ $businessName }}</p>

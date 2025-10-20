@@ -57,7 +57,7 @@ class AmortisationSchedule implements CanGeneratePdf, Document
         $group = $this->application->group;
 
         return [
-            'logoPath' => $this->applicationLogoUrl($this->application),
+            'logoPath' => $this->groupDocumentLogoUrl($group),
             'application' => $this->application,
             'calculator' => AmortisationCalculator::fromInput($input->toInput()),
             'entityName' => $group->name ?? 'No Entity Provided',

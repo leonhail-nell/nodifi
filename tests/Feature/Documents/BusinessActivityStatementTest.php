@@ -20,7 +20,7 @@ it('generates a business activity statement', function () {
 
     $document = new BusinessActivityStatement(
         input: Calculator::factory()->make()->input,
-        logoPath: null
+        group: null
     );
 
     $documents = app(Documents::class);

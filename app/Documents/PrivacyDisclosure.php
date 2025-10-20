@@ -60,7 +60,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
             isCommercial: $application->application_form_type === ApplicationFormType::Commercial,
         );
 
-        $privacy->logoUrl = $privacy->applicationLogoUrl($application);
+        $privacy->logoUrl = $privacy->groupDocumentLogoUrl($application->group);
 
         return $privacy;
     }

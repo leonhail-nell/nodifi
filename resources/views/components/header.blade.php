@@ -1,8 +1,8 @@
 <!-- START header -->
 <div class="row">
-    <div class="col-6" style="height: 45px;">
+    <div class="col-6" style="height: 70px;">
         @if ($logo)
-            <img class="width-auto" style="height: 45px;" src="{{ $logo }}" />
+            <img style="width: 165px; height: 70px; object-fit: contain; object-position: left center; display: block;" src="@inlinedImage($logo)" />
         @endif
     </div>
 

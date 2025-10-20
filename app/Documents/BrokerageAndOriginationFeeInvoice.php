@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
@@ -26,7 +27,7 @@ use DateTimeInterface;
 
 class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 {
-    use GeneratesPdfUrl;
+    use GeneratesPdfUrl, RendersImages;
 
     private Person|Business|null $primaryApplicant;
 
@@ -67,7 +68,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
     {
         return [
             'isDraft' => $this->isDraft,
-            'logoPath' => $this->application->group->settings->theme->logoPath ? self::fileUrl($this->application->group->settings->theme->logoPath) : resource_path('/img/logos/lmgaf.png'),
+            'logoPath' => $this->groupDocumentLogoUrl($this->application->group),
             'invoiceToName' => $this->invoiceToName(),
             'invoiceToAddress' => $this->invoiceToAddress(),
             'invoiceToAbn' => $this->invoiceToAbn(),

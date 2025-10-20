@@ -128,9 +128,7 @@ $base_color = $pdfData['broker']['branding_color'];
         <div class="img-wrap">
 
             @if( isset($pdfData['broker']['logo_url']) && $pdfData['broker']['logo_url'] )
-
-            <img src="{{ $pdfData['broker']['logo_url'] }}" width="160">
-
+                <img style="width: 160px; height: 70px; object-fit: contain; object-position: left center; display: block;" src="@inlinedImage($pdfData['broker']['logo_url'])" />
             @endif
 
         </div>

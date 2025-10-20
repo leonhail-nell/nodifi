@@ -1,7 +1,7 @@
 <section id="toc-calculator-{{ $calculatorId }}" class="property-development-funding-worksheet" style="margin-bottom: 2rem;">
     <div class="section-header no-page-break section-header-tool">
         @if ($logoPath)
-            <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />
+            <img style="width: 165px; height: 80px; object-fit: contain; object-position: left center; display: block;" src="@inlinedImage($logoPath)" />
         @endif
         <h1>Property Development Funding Worksheet</h1>
         <p>{{ $calculatorName }}</p>

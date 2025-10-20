@@ -3,6 +3,7 @@
 namespace Tests\Feature\Controllers\PrivacyDisclosures;
 
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -14,7 +15,10 @@ uses(TenantedTestCase::class)
 it('can download pdf with valid BSB number', function (string $bsbNumber) {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $app = Application::factory()->owned($user)->create();
+    $app = Application::factory()
+        ->owned($user)
+        ->for(Group::factory()->canOwnApplications()->withThemeLogo('some/path'))
+        ->create();
 
     getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
         'applicationGuid' => $app->guid,

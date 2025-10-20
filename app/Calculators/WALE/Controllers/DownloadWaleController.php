@@ -18,7 +18,7 @@ class DownloadWaleController
         return $documents
             ->generatePdf(new WeightedAverageLeaseExpiry(
                 input: Input::fromWaleCalculatorRequest($request),
-                logoPath: $request->user()?->defaultGroup?->logoPath(),
+                group: $request->user()?->defaultGroup,
             ))
             ->download();
     }

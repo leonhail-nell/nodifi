@@ -44,7 +44,7 @@ class IndicativeFinanceQuote implements CanGeneratePdf, Document
             'id' => $this->quoteSetting->id,
             'quoteId' => sprintf('#%s - %s', $this->quoteSetting->id, $this->quoteSetting->name),
             'generatedAt' => $this->generatedAt,
-            'logoPath' => $this->groupLogoUrl($this->group),
+            'logoPath' => $this->groupDocumentLogoUrl($this->group),
             'licenseeName' => $this->group?->name ?: '',
             'licenseeAbn' => $this->group?->abn ?: '',
             'quoteSettingData' => $this->quoteSettingData,

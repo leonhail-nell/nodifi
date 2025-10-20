@@ -23,7 +23,7 @@ class DownloadPersonStatementOfPositionController
             ->generatePdf(new StatementOfPosition(
                 name: (filled($person) ? $person->name : $application->name) ?: 'Applicant',
                 input: $this->getInput($application, $person),
-                logoPath: Auth::user()?->defaultGroup?->logoPath(),
+                group: Auth::user()?->defaultGroup,
             ))
             ->download();
     }

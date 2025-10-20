@@ -105,7 +105,7 @@ describe(BuildBestInterestDutyDocument::class, function () {
             ->creditType->toBe('')
             ->legal_entity_name->toBe('Some Broker Group')
             ->branding_color->toBe('#477C73')
-            ->logo_url->toBeNull()
+            ->logo_url->toBe('')
             ->document_name->toBe('Game Plan');
     });
 

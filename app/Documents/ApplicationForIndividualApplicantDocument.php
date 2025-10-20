@@ -79,7 +79,7 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
         $showGuarantorAndRelatedPeople = $guarantorAndRelatedPeople->isNotEmpty() && $this->application->isCommercialIndividual();
 
         return [
-            'logoPath' => $this->applicationLogoUrl($this->application),
+            'logoPath' => $this->groupDocumentLogoUrl($group),
             'licenseeName' => $group->name ?? 'No Licencee Provided',
             'licenseeAbn' => filled($group?->abn)
                 ? Abn::make($group->abn)->formatted

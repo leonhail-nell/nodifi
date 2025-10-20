@@ -7,6 +7,7 @@ use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice\DownloadDocumentController;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -17,7 +18,7 @@ uses(TenantedTestCase::class)
 
 describe(DownloadDocumentController::class, function () {
     it('authenticates the brokerage and origination invoice fee', function () {
-        $application = Application::factory()->owned()->create();
+        $application = Application::factory()->owned()->for(Group::factory()->canOwnApplications()->withThemeLogo('some/path'))->create();
 
         getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', $application->guid))
             ->assertUnauthorized();
@@ -48,7 +49,7 @@ describe(DownloadDocumentController::class, function () {
     it('fails to downloads brokerage and origination invoice fee pdf for application with invalid data', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
 
-        $application = Application::factory()->owned($user)->create();
+        $application = Application::factory()->owned($user)->for(Group::factory()->canOwnApplications()->withThemeLogo('some/path'))->create();
 
         getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
             'applicationGuid' => $application->guid,
@@ -74,7 +75,7 @@ describe(DownloadDocumentController::class, function () {
     it('downloads brokerage and origination invoice fee pdf for application with valid data', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
 
-        $application = Application::factory()->owned($user)->create();
+        $application = Application::factory()->owned($user)->for(Group::factory()->canOwnApplications()->withThemeLogo('some/path'))->create();
 
         getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
             'applicationGuid' => $application->guid,

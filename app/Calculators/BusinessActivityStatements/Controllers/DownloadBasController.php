@@ -18,7 +18,7 @@ class DownloadBasController
         return $documents
             ->generatePdf(new BusinessActivityStatement(
                 input: BasCalculatorInput::fromRequest($request),
-                logoPath: $request->user()?->defaultGroup?->logoPath(),
+                group: $request->user()?->defaultGroup,
             ))
             ->download();
     }

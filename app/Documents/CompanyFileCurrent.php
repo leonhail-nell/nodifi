@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyFileCurrentData;
+use App\Models\Application\Group;
 
 class CompanyFileCurrent implements CanGeneratePdf, Document
 {
+    use RendersImages;
+
     public function __construct(
-        private ?string $logoPath,
+        private ?Group $group,
         private CompanyFileCurrentData $companyFileCurrentData,
     ) {}
 
@@ -29,7 +33,7 @@ class CompanyFileCurrent implements CanGeneratePdf, Document
     public function data(): array
     {
         return [
-            'logoPath' => $this->logoPath ?: '',
+            'logoPath' => $this->groupDocumentLogoUrl($this->group),
             'companyFileCurrentData' => $this->companyFileCurrentData,
         ];
     }

@@ -38,7 +38,7 @@ it('returns the logo for use in an introducer portal', function () {
         ->withThemeLogo('some/path')
         ->create();
 
-    expect($this->groupPortalLogoUrl($group))->toBe('/storage/correct/path');
+    expect($this->groupDocumentLogoUrl($group))->toBe('/storage/correct/path');
 });
 
 it('defaults the introducer portal logo to the mycrm logo', function () {
@@ -48,5 +48,34 @@ it('defaults the introducer portal logo to the mycrm logo', function () {
         ->withThemeLogo('some/path')
         ->create();
 
-    expect($this->groupPortalLogoUrl($group))->toBe('/storage/some/path');
+    expect($this->groupDocumentLogoUrl($group))->toBe('/storage/some/path');
+});
+
+it('uses dark logo for documents when available', function () {
+    Storage::fake();
+
+    $group = Group::factory()
+        ->withLargeDarkLogo('dark/path')
+        ->withThemeLogo('some/path')
+        ->create();
+
+    expect($this->groupDocumentLogoUrl($group))->toBe('/storage/dark/path');
+});
+
+it('falls back to regular logo for documents when dark logo missing', function () {
+    Storage::fake();
+
+    $group = Group::factory()
+        ->withThemeLogo('some/path')
+        ->create();
+
+    expect($this->groupDocumentLogoUrl($group))->toBe('/storage/some/path');
+});
+
+it('returns empty string for document logo when no logos available', function () {
+    Storage::fake();
+
+    $group = Group::factory()->create();
+
+    expect($this->groupDocumentLogoUrl($group))->toBe('');
 });

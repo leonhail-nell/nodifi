@@ -5,14 +5,18 @@ declare(strict_types=1);
 namespace App\Documents;
 
 use App\Calculators\WALE\Data\Input;
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
+use App\Models\Application\Group;
 
 class WeightedAverageLeaseExpiry implements CanGeneratePdf, Document
 {
+    use RendersImages;
+
     public function __construct(
-        private ?string $logoPath,
+        private ?Group $group,
         private Input $input,
     ) {}
 
@@ -29,7 +33,7 @@ class WeightedAverageLeaseExpiry implements CanGeneratePdf, Document
     public function data(): array
     {
         return [
-            'logoPath' => $this->logoPath ?: '',
+            'logoPath' => $this->groupDocumentLogoUrl($this->group),
             'calculatorName' => $this->input->name,
             'input' => $this->input,
             'id' => 'standalone',

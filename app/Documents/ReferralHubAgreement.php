@@ -43,7 +43,7 @@ final readonly class ReferralHubAgreement implements CanGeneratePdf, Document
 
         return [
             'title' => $this->name(),
-            'logoPath' => $this->groupLogoUrl($this->agreement->referralHub->group),
+            'logoPath' => $this->groupDocumentLogoUrl($this->agreement->referralHub->group),
             'referralHubName' => $this->agreement->referralHub->name,
             'referralHubExecutorName' => $this->agreement->referralHub->group->referralAgreementExecutors()->first()->name,
             'brokerGroupName' => $this->agreement->group->name,

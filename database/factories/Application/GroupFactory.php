@@ -218,4 +218,12 @@ class GroupFactory extends Factory
             $group->save();
         });
     }
+
+    public function withLargeDarkLogo(string $path = ''): self
+    {
+        return $this->afterCreating(function (Models\Group $group) use ($path) {
+            $group->settings->theme->largeDarkLogo = $path ?: fake()->imageUrl();
+            $group->save();
+        });
+    }
 }

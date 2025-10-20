@@ -22,7 +22,7 @@ class DownloadBusinessStatementOfPositionController
             ->generatePdf(new StatementOfPosition(
                 name: $business->name ?: 'Business',
                 input: Input::fromBusiness($business),
-                logoPath: Auth::user()?->defaultGroup?->logoPath(),
+                group: Auth::user()?->defaultGroup,
             ))
             ->download();
     }

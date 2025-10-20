@@ -33,7 +33,7 @@ class ClientExperienceDetailsData extends Data
 
         return new self(
             brandColour: $group->settings->theme->primaryColour ?? config('platforms.nodifi.tertiary_colour'),
-            brandLogo: self::groupPortalLogoUrl($group),
+            brandLogo: self::groupDocumentLogoUrl($group),
             brokerName: $broker->name ?? '',
             brokerEmail: $broker->email ?? '',
             brokerPhone: AustralianPhoneNumber::format($broker->phone ?? ''),

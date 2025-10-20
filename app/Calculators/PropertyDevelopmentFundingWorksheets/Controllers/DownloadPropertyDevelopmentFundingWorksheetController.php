@@ -19,7 +19,7 @@ class DownloadPropertyDevelopmentFundingWorksheetController
         return $documents
             ->generatePdf(new PropertyDevelopmentFundingWorksheet(
                 input: Input::fromPropertyDevelopmentFundingWorksheetRequest($request),
-                logoPath: Auth::user()?->defaultGroup?->logoPath(),
+                group: Auth::user()?->defaultGroup,
             ))
             ->download();
     }
