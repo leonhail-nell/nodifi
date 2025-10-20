@@ -74,7 +74,7 @@ final class ConverseWithBedrock
 
     private function constructMessage(string $content, Collection $retrieveResults, InsightsInteraction $interaction): array
     {
-        $isFirstMessage = $interaction->messages->isEmpty();
+        $isFirstMessage = $interaction->conversation_messages->isEmpty();
 
         $prompt = $isFirstMessage
             ? $this->renderInitialPrompt($content, $retrieveResults, $interaction)
