@@ -197,20 +197,12 @@ export const EditAddressDrawer = forwardRef<AddressFormMethods, EditAddressDrawe
               data,
             },
             {
-              onSuccess: handleSuccessfulMutation,
+              onSuccess: close,
             }
           ),
         (errors) => console.error('Form errors: ', errors)
       )();
-    }, [
-      applicationId,
-      personId,
-      addressId,
-      handleSubmit,
-      addNotification,
-      updateAddressMutation,
-      handleSuccessfulMutation,
-    ]);
+    }, [applicationId, personId, addressId, handleSubmit, addNotification, updateAddressMutation, close]);
 
     const handleSave = useCallback(() => {
       if (addAddress) {
