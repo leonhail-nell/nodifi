@@ -204,4 +204,33 @@ describe(AssociateNonRealEstateAssets::class, function () {
             'asset_value' => 1_000.0,
         ]);
     });
+
+    it('truncates asset data when saving to the database', function () {
+        $package = new LixiPackage($this->fixture('lixi/package/mycrm-2521439-long-asset-properties'));
+
+        $traveler = LixiTraveler::make()
+            ->setApplication($application = Application::factory()->create())
+            ->setLixiPackage($package);
+
+        $traveler->setFamResource(
+            'Family_5163091',
+            $application->people()->create()->getKey(),
+        );
+
+        $traveler->setFamResource(
+            'Family_5163092',
+            $application->people()->create()->getKey(),
+        );
+
+        $this->invokeAction(AssociateNonRealEstateAssets::class, $traveler);
+
+        expect($application
+            ->refresh()
+            ->assets()
+            ->where('bank_account_name', 'Account with Long Name')
+            ->first()
+        )
+            ->bank_account_number->toBe('This is a really l')
+            ->bsb_number->toBe('This is a really l');
+    });
 });

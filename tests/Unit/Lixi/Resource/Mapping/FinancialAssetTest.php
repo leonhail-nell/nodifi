@@ -52,6 +52,22 @@ it('correctly maps a financial asset with known institution', function (
     ],
 ]);
 
+it('maps long bank account numbers', function () {
+    $asset = new FinancialAsset(array_merge($this->fixture('financial-asset'), [
+        'AccountNumber' => [
+            '@AccountName' => 'This is a really long name that wont fit.',
+            '@AccountNumber' => 'This is a really long name that wont fit.',
+            '@BSB' => 'This is a really long name that wont fit.',
+        ],
+    ]));
+
+    expect($asset->toNodifi())->toMatchArray([
+        'bank_account_name' => 'This is a really long name that wont fit.',
+        'bank_account_number' => 'This is a really l',
+        'bsb_number' => 'This is a really l',
+    ]);
+});
+
 it('correctly maps the financial and other institution', function (
     ?FinancialInstitution $lixiFin,
     ?string $lixiOtherFin,

@@ -9,6 +9,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\FinancialInstitution;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount\BranchDomicile;
+use Illuminate\Support\Str;
 
 class FinancialAccount extends LixiDataTransferObject
 {
@@ -43,8 +44,12 @@ class FinancialAccount extends LixiDataTransferObject
             'financial_institution' => $this->financialInstitutionName(),
             'other_institution' => $this->otherFinancialInstitutionName(),
             'bank_account_name' => $this->accountName,
-            'bank_account_number' => $this->accountNumber,
-            'bsb_number' => $this->BSB,
+            'bank_account_number' => filled($this->accountNumber)
+                ? Str::limit($this->accountNumber, 18, '')
+                : null,
+            'bsb_number' => filled($this->BSB)
+                ? Str::limit($this->BSB, 18, '')
+                : null,
         ];
     }
 

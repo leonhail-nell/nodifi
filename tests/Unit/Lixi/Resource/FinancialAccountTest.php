@@ -114,6 +114,18 @@ it('handles bank account not set', function () {
     ]))->toNodifi());
 });
 
+it('handles long bank account numbers', function () {
+    Assert::assertArraySubset([
+        'bank_account_name' => 'This is a really long name that wont fit.',
+        'bank_account_number' => 'This is a really l',
+        'bsb_number' => 'This is a really l',
+    ], (new FinancialAccount([
+        '@AccountName' => 'This is a really long name that wont fit.',
+        '@AccountNumber' => 'This is a really long name that wont fit.',
+        '@BSB' => 'This is a really long name that wont fit.',
+    ]))->toNodifi());
+});
+
 dataset('accountNumberProvider', function () {
     yield 'ANZ' => ['ANZ Bank', null, 'ANZ'];
 

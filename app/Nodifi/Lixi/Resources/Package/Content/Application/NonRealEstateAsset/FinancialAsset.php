@@ -12,6 +12,7 @@ use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset\Shares;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
+use Illuminate\Support\Str;
 
 class FinancialAsset extends LixiDataTransferObject implements AssetDescriptor
 {
@@ -45,9 +46,13 @@ class FinancialAsset extends LixiDataTransferObject implements AssetDescriptor
         return [
             'financial_institution' => $this->accountNumber?->financialInstitutionName(),
             'other_institution' => $this->accountNumber?->otherFinancialInstitutionName(),
-            'bank_account_name' => $this->accountNumber?->accountName ?: null,
-            'bank_account_number' => $this->accountNumber?->accountNumber ?: null,
-            'bsb_number' => $this->accountNumber?->BSB ?: null,
+            'bank_account_name' => $this->accountNumber?->accountName,
+            'bank_account_number' => filled($this->accountNumber?->accountNumber)
+                ? Str::limit($this->accountNumber->accountNumber, 18, '')
+                : null,
+            'bsb_number' => filled($this->accountNumber?->BSB)
+                ? Str::limit($this->accountNumber->BSB, 18, '')
+                : null,
         ];
     }
 
