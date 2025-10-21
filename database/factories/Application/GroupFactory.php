@@ -36,11 +36,11 @@ class GroupFactory extends Factory
         ]);
     }
 
-    public function introducer(string $domain = 'portal.introducer.test')
+    public function introducer(string $domain = 'portal.introducer.test', ?string $name = null)
     {
         return $this->state([
             'crm' => null,
-            'destination_group_id' => Models\Group::factory(),
+            'destination_group_id' => Models\Group::factory(filled($name) ? ['name' => $name] : []),
             'platform' => Platform::IntroducerPortal,
         ])->afterCreating(function (Models\Group $group) use ($domain) {
             Models\PlatformDomain::firstWhere('domain', $domain)?->group()->associate($group->destination_group_id)->save();

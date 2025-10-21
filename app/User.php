@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Auth\Concerns\TwoFactorAuthenticatable;
 use App\Enums\Platform;
 use App\Events\User\Saved;
 use App\Lodata\LodataReadonly;
@@ -44,7 +45,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Pennant\Concerns\HasFeatures;
 use RuntimeException;

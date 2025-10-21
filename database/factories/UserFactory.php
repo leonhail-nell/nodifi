@@ -170,10 +170,10 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function introducer(string $domain = 'portal.introducer.test')
+    public function introducer(string $domain = 'portal.introducer.test', string $name = 'TestCo')
     {
         return $this->state([
-            'default_group_id' => Group::factory()->introducer($domain),
+            'default_group_id' => Group::factory(['name' => $name])->introducer($domain, $name),
             'platform' => Platform::IntroducerPortal,
         ]);
     }
@@ -186,10 +186,10 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function customer(string $domain = 'portal.customer.test')
+    public function customer(string $domain = 'portal.customer.test', string $name = 'TestCo')
     {
         return $this->state([
-            'default_group_id' => Group::factory()->customer($domain),
+            'default_group_id' => Group::factory(['name' => $name])->customer($domain),
             'platform' => Platform::CustomerPortal,
         ]);
     }

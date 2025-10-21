@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\Fortify\ConfirmTwoFactor;
 use App\Enums\Crm;
+use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Support\Facades\Hash;
@@ -163,6 +164,26 @@ describe('Enforce two-factor using Fortify', function () {
         ])
             ->assertRedirect('two-factor-setup');
     });
+
+    it('identifies application name correctly for portals', function ($portal, $expected, $method) {
+        config(['features.enforce_2fa.enabled' => true]);
+
+        $user = User::factory()->{$method}()
+            ->create([
+                'username' => "testing.2fa.{$method}",
+                'active' => true,
+                'password' => Hash::make('secret'),
+            ]);
+
+        app(EnableTwoFactorAuthentication::class)->__invoke($user);
+
+        expect(urldecode($user->twoFactorQrCodeUrl()))->toContain($expected);
+    })->with([
+        [Platform::CustomerPortal->value, 'TestCo Customer Portal', 'customer'],
+        [Platform::IntroducerPortal->value, 'TestCo Referral Portal', 'introducer'],
+        [Platform::Afx->value, 'Asset Finance Exchange', 'afx'],
+        [Platform::Nodifi->value, 'Nodifi', 'nodifi'],
+    ]);
 
     function enable2fa(User $user): void
     {
