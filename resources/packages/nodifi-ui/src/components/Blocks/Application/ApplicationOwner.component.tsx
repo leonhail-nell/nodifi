@@ -19,15 +19,11 @@ export type ApplicationOwnerAccess = {
   defaultUserGroupId: string;
 };
 
-export interface ApplicationOwnerProps {
+interface ApplicationOwnerProps {
   fieldBreakpoints?: LayoutGridProps['breakPoints'];
   otherUserFieldBreakpoints?: LayoutGridProps['breakPoints'];
   access: ApplicationOwnerAccess;
 }
-
-export type ApplicationOwnerForm = {
-  applicationOwner: ApplicationOwnerSchemaType;
-};
 
 export const ApplicationOwner = ({
   fieldBreakpoints = { xs: 6 },

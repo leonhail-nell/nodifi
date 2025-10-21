@@ -19,7 +19,7 @@ import { DeleteDialog } from '../../common/DeleteDialog.component';
 import { PageActions } from '../../common/Page/PageActions.component';
 import { AssetAndLiabilityForm } from './AssetAndLiabilityForm.component';
 
-export type EditAssetAndLiabilitiesFormProps = {
+type EditAssetAndLiabilitiesFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   backButtonProps: {

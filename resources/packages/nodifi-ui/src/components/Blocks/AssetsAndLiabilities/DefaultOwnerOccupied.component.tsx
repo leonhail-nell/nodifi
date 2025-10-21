@@ -8,7 +8,7 @@ import { MortgageOwnerOccupiedAssetDetailsForm } from './MortgageOwnerOccupiedAs
 import { MortgageOwnerOccupiedLiabilityDetailsForm } from './MortgageOwnerOccupiedLiabilityDetailsForm.component';
 import { UnmappedLiabilitiesTable } from './UnmappedLiabilitiesTable.component';
 
-export type DefaultOwnerOccupiedProps = {
+type DefaultOwnerOccupiedProps = {
   control: Control<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>;
   unmappedLiabilities: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData[];
 };

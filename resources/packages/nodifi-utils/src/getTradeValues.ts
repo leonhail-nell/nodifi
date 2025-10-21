@@ -1,6 +1,6 @@
 import currency from 'currency.js';
 
-export type TradeTableData = {
+type TradeTableData = {
   id: number;
   key: `Glass' value` | 'KM Adjustment' | 'Adjusted Values';
   tradeLow: string;

@@ -9,7 +9,7 @@ import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component
 import { ToggleButtonField } from '../../../Forms/ToggleButtonField.component';
 import { PersonalDetailsForm } from './PersonalDetailsForm.component';
 
-export interface PersonAddProps {
+interface PersonAddProps {
   showRoleField?: boolean;
   existingPeople?: App.ApplicationForms.Data.Responses.PersonData[];
   isSpv?: boolean;

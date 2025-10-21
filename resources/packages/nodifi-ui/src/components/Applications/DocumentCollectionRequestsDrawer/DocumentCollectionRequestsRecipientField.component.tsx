@@ -7,7 +7,7 @@ import { DocumentCollectionSendToOptionsType } from '../../../types';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DocumentCollectionRequestsRecipientListItem } from './DocumentCollectionRequestsRecipientListItem.component';
 
-export interface DocumentCollectionRequestsRecipientFieldProps {
+interface DocumentCollectionRequestsRecipientFieldProps {
   options: DocumentCollectionSendToOptionsType[];
   onChange: () => void;
 }

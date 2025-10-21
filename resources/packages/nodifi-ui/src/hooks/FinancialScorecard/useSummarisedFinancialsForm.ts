@@ -31,7 +31,7 @@ const summarisedFinancialsSchema = z
     }
   });
 
-export type SummarisedFinancialsSchemaType = z.infer<typeof summarisedFinancialsSchema>;
+type SummarisedFinancialsSchemaType = z.infer<typeof summarisedFinancialsSchema>;
 
 const transformToScorecardDataRequest = (data?: SummarisedFinancialsSchemaType) => {
   return {

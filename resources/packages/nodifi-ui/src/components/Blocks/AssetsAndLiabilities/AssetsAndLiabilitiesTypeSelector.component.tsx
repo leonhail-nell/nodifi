@@ -6,7 +6,7 @@ import {
   AccordionSelectorProps,
 } from '../../common/AccordionSelector/AccordionSelector.component';
 
-export interface AssetsAndLiabilitiesTypeSelectorProps {
+interface AssetsAndLiabilitiesTypeSelectorProps {
   noChildren: boolean;
   onSelected: AccordionSelectorProps<AssetsAndLiabilitiesTypeSelectorValue>['onClick'];
 }

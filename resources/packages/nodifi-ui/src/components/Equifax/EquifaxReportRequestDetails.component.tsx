@@ -15,7 +15,7 @@ export type EquifaxReportRequestDetails = {
   reportRequestDetails: EquifaxReportRequestDetailsSchemaType;
 };
 
-export interface EquifaxReportRequestDetailsProps {
+interface EquifaxReportRequestDetailsProps {
   isScoreseeker?: boolean;
   breakPoints?: LayoutGridProps['breakPoints'];
 }

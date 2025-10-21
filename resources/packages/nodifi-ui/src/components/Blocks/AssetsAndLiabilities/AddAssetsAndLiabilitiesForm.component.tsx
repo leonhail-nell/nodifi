@@ -13,7 +13,7 @@ import { AddAssetsAndLiabilitiesComponentMapperFormProps } from '../../../types'
 import { PageActions } from '../../common/Page/PageActions.component';
 import { AssetAndLiabilityForm } from './AssetAndLiabilityForm.component';
 
-export type AddAssetAndLiabilityFormProps = {
+type AddAssetAndLiabilityFormProps = {
   kind: string;
   liability?: string;
 } & AddAssetsAndLiabilitiesComponentMapperFormProps;

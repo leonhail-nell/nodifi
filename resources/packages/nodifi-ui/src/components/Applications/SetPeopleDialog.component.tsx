@@ -14,7 +14,7 @@ import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface SetPeopleDialogProps {
+interface SetPeopleDialogProps {
   isForBusinessUse: boolean;
   onSubmit: (data: SetPeopleSchemaType) => void;
 }

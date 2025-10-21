@@ -3,7 +3,7 @@ import { formatCurrency } from '@nodifi/utils';
 import { Control, FieldPath, FieldValues } from 'react-hook-form';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
 
-export interface ExpenseItemProps<T extends FieldValues> {
+interface ExpenseItemProps<T extends FieldValues> {
   title: string;
   control: Control<T>;
   name: FieldPath<T>;

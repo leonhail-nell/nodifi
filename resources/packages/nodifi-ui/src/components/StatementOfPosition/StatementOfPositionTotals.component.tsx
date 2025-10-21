@@ -21,7 +21,7 @@ const StyledTableContainer = styled(TableContainer)<StyledTableContainerProps>((
   },
 }));
 
-export interface StatementOfPositionTotalsProps {
+interface StatementOfPositionTotalsProps {
   netPosition?: string;
   assetsAmount?: string;
   liabilitiesAmount?: string;

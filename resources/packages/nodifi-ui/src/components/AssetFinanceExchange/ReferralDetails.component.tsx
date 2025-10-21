@@ -8,7 +8,7 @@ import { PageTitle } from '../common/Page/PageTitle.component';
 import { ClientDetails } from './ClientDetails.component';
 import { LendingRequirements } from './LendingRequirements.component';
 
-export interface ReferralDetailsProps {
+interface ReferralDetailsProps {
   referral: App.PartnerPortal.Referrals.Data.Responses.ReferralData;
   hideSubmittedTo?: boolean;
   showMobileRecentActivity?: boolean;

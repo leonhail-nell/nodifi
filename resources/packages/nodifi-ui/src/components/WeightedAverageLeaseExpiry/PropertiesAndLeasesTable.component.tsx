@@ -10,7 +10,7 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
-export interface PropertiesAndLeasesTableProps {
+interface PropertiesAndLeasesTableProps {
   leaseTotals?: App.Calculators.WALE.Data.LeaseTotal[];
 }
 

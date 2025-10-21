@@ -1,7 +1,7 @@
 import { Button, ButtonProps, Typography } from '@mui/material';
 import { useMemo } from 'react';
 
-export interface MenuButtonProps extends ButtonProps {
+interface MenuButtonProps extends ButtonProps {
   data: string[];
 }
 

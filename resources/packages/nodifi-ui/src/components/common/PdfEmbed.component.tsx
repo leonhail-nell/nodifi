@@ -1,7 +1,7 @@
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Button, Link, Stack, Typography } from '@mui/material';
 
-export interface PdfEmbedProps {
+interface PdfEmbedProps {
   file: string;
   filename: string;
 }

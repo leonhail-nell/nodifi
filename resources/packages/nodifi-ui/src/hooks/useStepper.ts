@@ -20,8 +20,8 @@ import { useCallback, useMemo, useState } from 'react';
 //   },
 // });
 
-export type StepName<T> = Extract<keyof T, string>;
-export type StepValue<T> = T[StepName<T>];
+type StepName<T> = Extract<keyof T, string>;
+type StepValue<T> = T[StepName<T>];
 
 export interface UseStepperReturn<T extends Record<string, unknown>> {
   /** Index of the current step. */

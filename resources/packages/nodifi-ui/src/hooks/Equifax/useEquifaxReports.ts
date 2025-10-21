@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { EquifaxReportHistoryQuery, EquifaxReportHistoryResponseMeta } from '../../types';
 
-export interface EquifaxReportResponse {
+interface EquifaxReportResponse {
   data: App.Equifax.Data.EquifaxReportData[];
   links: unknown;
   meta: EquifaxReportHistoryResponseMeta;

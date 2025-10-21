@@ -3,7 +3,7 @@ import { t } from '@nodifi/i18n';
 import { Motion } from '../../../components';
 import { TypeOfDocumentCollectionEntityOptions, TypeOfDocumentCollectionIndividualOptions } from '../../../types';
 
-export interface DocumentCollectionCheckBoxLabelProps {
+interface DocumentCollectionCheckBoxLabelProps {
   option: TypeOfDocumentCollectionEntityOptions | TypeOfDocumentCollectionIndividualOptions;
   showDescription: boolean;
   isBusiness: boolean;

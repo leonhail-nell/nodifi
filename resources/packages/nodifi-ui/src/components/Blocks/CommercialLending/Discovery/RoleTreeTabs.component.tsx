@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import 'reactflow/dist/style.css';
 import { ConsolidatedGroupTab } from '../../../../constants';
 
-export interface RoleTreeTabsProps {
+interface RoleTreeTabsProps {
   structures?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
 }
 

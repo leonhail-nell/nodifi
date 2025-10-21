@@ -12,7 +12,7 @@ import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
-export type AmortisationCalculatorFundingRequirementsProps = {
+type AmortisationCalculatorFundingRequirementsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   type: TypeOfEnumsApplicationsProductType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;

@@ -25,7 +25,7 @@ export type EquifaxReportsScoreSeekerOptions = {
   scoreSeekerOptions: EquifaxReportsScoreSeekerOptionsSchemaType;
 };
 
-export interface EquifaxReportsScoreSeekerOptionsProps {
+interface EquifaxReportsScoreSeekerOptionsProps {
   breakPoints?: LayoutGridProps['breakPoints'];
 }
 

@@ -6,7 +6,7 @@ import { CreateSmsSchemaType } from '../../schemas';
 import { CreateSmsContactDetails } from './CreateSmsContactDetails.component';
 import { CreateSmsFooter } from './CreateSmsFooter.component';
 
-export interface CreateSmsProps extends StackProps {
+interface CreateSmsProps extends StackProps {
   recipients?: App.SMS.Data.Responses.RecipientData[];
   senderId?: string;
   onClickSend?: () => void;

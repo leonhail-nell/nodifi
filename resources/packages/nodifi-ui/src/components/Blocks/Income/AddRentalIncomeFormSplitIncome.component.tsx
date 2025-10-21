@@ -19,7 +19,7 @@ import { PercentageField } from '../../Forms/PercentageField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
-export type AddRentalIncomeFormSplitIncomeProps = {
+type AddRentalIncomeFormSplitIncomeProps = {
   applicantOneName?: string;
   applicantTwoName?: string;
   showSplitIncomeSection: boolean;

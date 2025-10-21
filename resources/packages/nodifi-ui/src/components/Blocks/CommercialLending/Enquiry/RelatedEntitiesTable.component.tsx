@@ -2,7 +2,7 @@ import { Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } f
 import { memo } from 'react';
 import { PageLoader } from '../../../common/Page/PageLoader';
 
-export interface RelatedEntitiesTableProps {
+interface RelatedEntitiesTableProps {
   relatedEntities: App.Data.Applications.BusinessData[];
   isRelatedEntitiesSuccess?: boolean;
   isRelatedEntitiesLoading?: boolean;

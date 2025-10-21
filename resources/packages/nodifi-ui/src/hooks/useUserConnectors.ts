@@ -5,13 +5,13 @@ interface UserConnectorsQuery {
   [query: string]: string | undefined;
 }
 
-export interface UserConnectorsData {
+interface UserConnectorsData {
   id: string;
   type: string;
   'owner-user-id': string;
 }
 
-export interface UserConnectorsResponse {
+interface UserConnectorsResponse {
   data: UserConnectorsData[];
 }
 

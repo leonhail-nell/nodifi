@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 
-export interface NavigationItemProps extends Omit<ListItemProps, 'onClick'> {
+interface NavigationItemProps extends Omit<ListItemProps, 'onClick'> {
   title: string;
   onClick?: ListItemButtonProps['onClick'];
   icon?: typeof SvgIcon;

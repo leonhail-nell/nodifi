@@ -9,7 +9,7 @@ import { MouseEvent, useCallback } from 'react';
 import { useToggleApplicationLocked, useToggleFactFindAccess } from '../../hooks';
 import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
 
-export interface ApplicationStatusStageProps {
+interface ApplicationStatusStageProps {
   application: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData | null;
     type: TypeOfNodifiEnumValuesAppLoanType;

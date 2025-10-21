@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { SmsStatusLabel } from './SmsStatusLabel.component';
 
-export interface SmsBubbleProps {
+interface SmsBubbleProps {
   sms: App.SMS.Data.Responses.SmsMessageData;
 }
 

@@ -66,7 +66,7 @@ const TextEditorContainer = styled(Box, {
   },
 }));
 
-export interface TextEditorFieldContentProps {
+interface TextEditorFieldContentProps {
   innerRef: ForwardedRef<HTMLDivElement | null>;
   error?: boolean;
 }

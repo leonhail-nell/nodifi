@@ -9,7 +9,7 @@ import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { CustomerOwnerOccupied } from './CustomerOwnerOccupied.component';
 import { DefaultOwnerOccupied } from './DefaultOwnerOccupied.component';
 
-export type MortgageOwnerOccupiedFormProps = {
+type MortgageOwnerOccupiedFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   unmappedLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData[];
   isCustomerPortal: boolean;

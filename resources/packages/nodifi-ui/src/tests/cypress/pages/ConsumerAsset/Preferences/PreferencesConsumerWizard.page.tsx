@@ -35,14 +35,14 @@ const PreferencesWizardSteps = {
   customerPriorities: 'customerPriorities',
 } as const;
 
-export type PreferencesWizardStepsType = keyof typeof PreferencesWizardSteps;
+type PreferencesWizardStepsType = keyof typeof PreferencesWizardSteps;
 
-export interface PreferencesWizardStep extends IStep {
+interface PreferencesWizardStep extends IStep {
   step: PreferencesWizardStepsType;
   subtitle?: string;
 }
 
-export type PreferencesWizardStepper = {
+type PreferencesWizardStepper = {
   [key in PreferencesWizardStepsType]: PreferencesWizardStep;
 };
 

@@ -21,14 +21,6 @@ import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export type EditBusinessIncomeType = {
-  incomeVerificationMethod: string | null;
-  reportingPeriod: string | null;
-  revenue: string;
-  depreciation: string;
-  profitBeforeTaxAnnual: string;
-};
-
 const EditBusinessIncome = () => {
   const { application, structure, node: nodeId } = useParams();
   const { isIndividualForBusiness } = useApplicationType();

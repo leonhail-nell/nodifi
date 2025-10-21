@@ -23,7 +23,7 @@
  */
 import { Container, ContainerProps, useMediaQuery } from '@mui/material';
 
-export interface PageContainerProps extends Omit<ContainerProps, 'maxWidth'> {
+interface PageContainerProps extends Omit<ContainerProps, 'maxWidth'> {
   size?: ContainerProps['maxWidth'];
 }
 

@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
 import { BaseDialog, BaseDialogProps } from './BaseDialog/BaseDialog.component';
 
-export interface ErrorDialogProps extends BaseDialogProps {
+interface ErrorDialogProps extends BaseDialogProps {
   title: string;
   description?: string;
   primaryActionText?: string;

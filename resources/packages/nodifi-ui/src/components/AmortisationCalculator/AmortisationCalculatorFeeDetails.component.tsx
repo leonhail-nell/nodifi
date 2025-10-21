@@ -7,7 +7,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export type AmortisationCalculatorFeeDetailsProps = {
+type AmortisationCalculatorFeeDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   setValue: UseFormSetValue<AmortisationCalculatorFormSchemaType>;
   watch: UseFormWatch<AmortisationCalculatorFormSchemaType>;

@@ -4,12 +4,7 @@ import { GroupItem } from '@nodifi/types';
 import { marked } from 'marked';
 import { BaseDrawerSizes, Modal } from '../../../../constants';
 import { useModal } from '../../../../hooks';
-import { QuoteFormSchemaType } from '../../../../schemas';
 import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
-
-export interface SaveAsQuoteDrawerProps {
-  onSave: (quote: QuoteFormSchemaType) => Promise<void> | void;
-}
 
 export const LenderKnowledgeDrawer = ({ selectedLenderKnowledge }: { selectedLenderKnowledge?: GroupItem }) => {
   const [, closeLenderKnowledge, lenderKnowledgeIsOpen] = useModal(Modal.QuoteResultsLenderKnowledge);

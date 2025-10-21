@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
-export interface PersonalDetailsProps {
+interface PersonalDetailsProps {
   person: App.Enablement.Data.Responses.PersonDetailsData;
 }
 

@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 import { Paginator } from '../../types';
 
-export interface useGetQuotesParams {
+interface useGetQuotesParams {
   filter?: string;
   page?: number;
   rowsPerPage?: number;

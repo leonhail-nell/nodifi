@@ -7,7 +7,7 @@ import { useModal } from '../../hooks';
 import { BASCalculatorQuarterOption } from '../../types';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
-export interface BASCalculatorDrawerProps {
+interface BASCalculatorDrawerProps {
   onSave: (quarters: BASCalculatorQuarterOption[]) => void;
 }
 

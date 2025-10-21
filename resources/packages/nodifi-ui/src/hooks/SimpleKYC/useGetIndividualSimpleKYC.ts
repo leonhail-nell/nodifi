@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 import { SimpleKYCData } from '../../types';
 
-export interface GetIndividualSimpleKYCResponse {
+interface GetIndividualSimpleKYCResponse {
   data: SimpleKYCData;
 }
 

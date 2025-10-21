@@ -34,7 +34,7 @@ import { ReactNode, useCallback, useMemo, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export type AvailableToolsType = Exclude<
+type AvailableToolsType = Exclude<
   KeyOfCalculatorsEnumsCalculatorType,
   'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule' | 'AmortisationCalculator'
 >;

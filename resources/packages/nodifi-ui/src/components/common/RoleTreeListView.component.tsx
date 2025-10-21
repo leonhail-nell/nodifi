@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import { useRoleTreeViewModeContext } from '../../providers';
 import { RoleTreeListNode } from './RoleTreeListNode.component';
 
-export interface RoleTreeListViewProps {
+interface RoleTreeListViewProps {
   roleTree?: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData;
   currentStructureId: string;
   createSpvRoute: string;

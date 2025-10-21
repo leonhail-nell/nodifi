@@ -2,7 +2,7 @@ import { Stack, Typography } from '@mui/material';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
-export interface LendingRequirementsProps {
+interface LendingRequirementsProps {
   referral: App.PartnerPortal.Referrals.Data.Responses.ReferralData;
 }
 

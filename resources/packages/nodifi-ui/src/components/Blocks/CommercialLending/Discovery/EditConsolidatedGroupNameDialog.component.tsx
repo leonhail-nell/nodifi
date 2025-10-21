@@ -8,7 +8,7 @@ import { EditConsolidatedGroupNameSchemaType, editConsolidatedGroupNameSchema } 
 import { BaseDialog, BaseDialogProps } from '../../../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface EditConsolidatedGroupNameDialogProps extends BaseDialogProps {
+interface EditConsolidatedGroupNameDialogProps extends BaseDialogProps {
   title: string;
   name: string;
   description?: string;

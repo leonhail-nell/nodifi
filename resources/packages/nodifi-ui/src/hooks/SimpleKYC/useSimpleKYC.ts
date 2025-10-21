@@ -6,7 +6,7 @@ export interface SimpleKYCQuery {
   [query: string]: string | number;
 }
 
-export interface SimpleKYCResponse {
+interface SimpleKYCResponse {
   data: SimpleKYCData[];
   links: unknown;
   meta: SimpleKYCResponseMeta;

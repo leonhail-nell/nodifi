@@ -1,4 +1,4 @@
-export type FilterObject = {
+type FilterObject = {
   active: boolean;
   value?: string[] | string | null;
 };

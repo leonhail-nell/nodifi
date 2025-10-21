@@ -17,7 +17,7 @@ import { PageOptionsDefault } from '../../constants';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 import { ParseNameSearchResultsInterface } from './AbnLookup.component';
 
-export interface AbnLookupTableProps {
+interface AbnLookupTableProps {
   page: number;
   rowsPerPage: number;
   total: number;

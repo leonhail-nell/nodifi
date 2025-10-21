@@ -9,7 +9,7 @@ import { KeyValue } from '../../../common/KeyValue.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
 
-export interface PrimaryEntitySummaryProps {
+interface PrimaryEntitySummaryProps {
   openModal: () => void;
   activeBorrower?: App.ApplicationForms.Data.Responses.BusinessData | null;
 }

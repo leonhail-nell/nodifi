@@ -90,8 +90,6 @@ declare module '@mui/material' {
   }
 }
 
-export type ThemeMode = 'light' | 'dark';
-
 const PRIMARY = getColorSwatches('#201547');
 const SECONDARY = getColorSwatches('#685BC7');
 const TERTIARY = getColorSwatches('#009CDE');

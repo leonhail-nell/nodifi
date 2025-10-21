@@ -6,7 +6,7 @@ import { formatPhoneWithPattern } from '@nodifi/utils';
 import { IndividualDetailsStatusVariant } from '../../constants';
 import { useApplication, useFeatureAccess, useIndividualDetails } from '../../hooks';
 
-export interface IndividualDetailsProps {
+interface IndividualDetailsProps {
   application?: string;
   applicantType?: TypeOfNodifiEnumApplicantType | null;
 }

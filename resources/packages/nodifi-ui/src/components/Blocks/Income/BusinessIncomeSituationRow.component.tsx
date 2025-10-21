@@ -2,7 +2,7 @@ import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
 
-export type BusinessIncomeSituationRowProps = {
+type BusinessIncomeSituationRowProps = {
   incomeSituation: string | null;
   reportingPeriod: string | null;
   revenue?: string;

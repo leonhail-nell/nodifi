@@ -2,7 +2,7 @@ import { Stack, Typography } from '@mui/material';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { AnnualisedDataCommentsFields } from './AnnualisedDataCommentsFields.component';
 
-export interface AnnualisedDataCommentsDrawerProps {
+interface AnnualisedDataCommentsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   currentPeriodIndex: number;

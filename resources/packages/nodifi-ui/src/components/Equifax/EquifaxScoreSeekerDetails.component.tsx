@@ -6,7 +6,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { MasterScaleRange } from '../common/MasterScaleRange.component';
 
-export interface EquifaxScoreSeekerDetailsProps {
+interface EquifaxScoreSeekerDetailsProps {
   data: App.Equifax.Data.ScoreSeeker.Responses.ScoreSeekerData & {
     accountType?: App.Equifax.Data.ConsumerAccountType;
   };

@@ -23,7 +23,7 @@ type Actions = {
   disabled?: boolean;
 };
 
-export interface SplitButtonProps extends ComponentPropsWithoutRef<typeof ButtonGroup> {
+interface SplitButtonProps extends ComponentPropsWithoutRef<typeof ButtonGroup> {
   buttonText: string;
   buttonProps?: ButtonProps;
   actions?: Actions[];

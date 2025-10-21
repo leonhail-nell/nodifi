@@ -1,7 +1,7 @@
 import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import { Box, Card, CardProps, Stack, styled } from '@mui/material';
 
-export interface ReferralOtherPartnerCardProps {
+interface ReferralOtherPartnerCardProps {
   referralHub: App.ReferralHubs.Data.ReferralHubData;
   onClick: () => void;
 }

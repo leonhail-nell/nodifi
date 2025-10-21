@@ -34,7 +34,7 @@ import { AnnualiseDataDrawer } from './AnnualiseDataDrawer.component';
 import { AnnualisedDataCommentsDrawer } from './AnnualisedDataCommentsDrawer.component';
 import { IncomeAdjustmentDrawer } from './IncomeAdjustmentDrawer.component';
 
-export interface FinancialScorecardTableProps {
+interface FinancialScorecardTableProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
   annualisedDrawerMethods: UseModalReturn;
   commentaryDrawerMethods: UseModalReturn;

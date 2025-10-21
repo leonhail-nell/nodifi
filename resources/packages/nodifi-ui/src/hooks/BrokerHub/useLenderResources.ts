@@ -8,7 +8,7 @@ import {
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
-export interface LenderResourcesQuery {
+interface LenderResourcesQuery {
   type?: 'knowledge' | 'lender_hub';
   loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
   applicantType?: TypeOfNodifiBrokerBibleEnumsApplicantType | null;

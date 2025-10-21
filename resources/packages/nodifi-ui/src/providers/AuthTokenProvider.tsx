@@ -1,11 +1,11 @@
 import { createContext, ReactNode, useContext, useMemo } from 'react';
 
-export interface AuthTokenProviderProps {
+interface AuthTokenProviderProps {
   authToken?: string;
   children: ReactNode;
 }
 
-export type AuthTokenContext = {
+type AuthTokenContext = {
   authToken?: string;
 };
 

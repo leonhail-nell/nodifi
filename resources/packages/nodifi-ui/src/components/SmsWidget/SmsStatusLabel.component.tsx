@@ -4,7 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { SMSEnumsSmsStatus, TypeOfSMSEnumsSmsStatus } from '@nodifi/types';
 import { SmsStatusText } from '../../constants';
 
-export interface SmsStatusLabelProps {
+interface SmsStatusLabelProps {
   status: TypeOfSMSEnumsSmsStatus;
 }
 

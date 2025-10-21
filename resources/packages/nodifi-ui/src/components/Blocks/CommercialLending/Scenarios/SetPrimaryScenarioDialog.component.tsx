@@ -3,7 +3,7 @@ import { Modal } from '../../../../constants';
 import { useModal } from '../../../../hooks';
 import { BaseDialog } from '../../../common/BaseDialog/BaseDialog.component';
 
-export interface SetPrimaryScenarioDialogProps {
+interface SetPrimaryScenarioDialogProps {
   title: string;
   isLoading: boolean;
   onSetPrimary: () => void;

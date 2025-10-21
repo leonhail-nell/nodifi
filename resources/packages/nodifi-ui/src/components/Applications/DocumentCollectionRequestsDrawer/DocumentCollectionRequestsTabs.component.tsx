@@ -2,7 +2,7 @@ import CheckOutlined from '@mui/icons-material/CheckOutlined';
 import { Box, Stack, Typography } from '@mui/material';
 import Tab, { TabOwnProps } from '@mui/material/Tab';
 
-export interface DocumentCollectionRequestsTabsProps extends TabOwnProps {
+interface DocumentCollectionRequestsTabsProps extends TabOwnProps {
   label: string;
   isHeading?: boolean;
   isChecked?: boolean;

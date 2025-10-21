@@ -19,7 +19,7 @@ import { ApplicationHeaderMenu } from './ApplicationHeaderMenu.component';
 import { ApplicationStatusStage } from './ApplicationStatusStage.component';
 import { ApplicationType } from './ApplicationType.component';
 
-export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
+interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
   application?: string;
 }
 

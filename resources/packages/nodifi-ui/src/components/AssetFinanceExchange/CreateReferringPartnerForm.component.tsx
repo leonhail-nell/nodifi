@@ -4,7 +4,7 @@ import { CreateReferringPartnerFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface CreateReferringPartnerFormProps {
+interface CreateReferringPartnerFormProps {
   groupListData: App.Data.Groups.GroupListData[];
   groupsFetching: boolean;
   referrersList: App.ReferralHubs.Data.Responses.ReferrerData[];

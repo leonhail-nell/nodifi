@@ -10,7 +10,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { ReferralOtherPartnerCard } from './ReferralOtherPartnerCard.component';
 import { ReferralPartnerCard } from './ReferralPartnerCard.component';
 
-export interface CreateReferralSummaryFormProps {
+interface CreateReferralSummaryFormProps {
   selectedReferralHub?: App.ReferralHubs.Data.ReferralHubData;
   referralHubsList: App.ReferralHubs.Data.ReferralHubData[];
   otherReferralHubsList?: App.ReferralHubs.Data.ReferralHubData[];

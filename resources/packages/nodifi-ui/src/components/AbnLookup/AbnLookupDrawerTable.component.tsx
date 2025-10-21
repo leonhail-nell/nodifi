@@ -26,7 +26,7 @@ import { StyledTableRow } from '../Tables/StyledTableRow.component';
 import { TableRowCollapse } from '../Tables/TableRowCollapse.component';
 import { ParseNameSearchResultsInterface } from './AbnLookup.component';
 
-export interface SearchABNTableProps {
+interface SearchABNTableProps {
   nameResults: ParseNameSearchResultsInterface[];
   isLoading?: boolean;
   selected?: string;

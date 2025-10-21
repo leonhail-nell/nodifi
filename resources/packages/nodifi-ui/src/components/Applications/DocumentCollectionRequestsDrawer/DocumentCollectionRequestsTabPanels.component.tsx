@@ -28,7 +28,7 @@ import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DocumentCollectionCheckBoxLabel } from './DocumentCollectionCheckBoxLabel.component';
 
-export interface DocumentCollectionRequestsTabPanelsProps extends TabPanelProps {
+interface DocumentCollectionRequestsTabPanelsProps extends TabPanelProps {
   index: number;
   title: string;
   showIdentificationDocuments: boolean;

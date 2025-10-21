@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 import { CalculatorTableContainer } from '../common/CalculatorTableContainer.component';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
-export interface WaleCalculationProps {
+interface WaleCalculationProps {
   waleTotal?: App.Calculators.WALE.Data.WaleTotal;
 }
 const StyledTableHead = styled(TableHead)({

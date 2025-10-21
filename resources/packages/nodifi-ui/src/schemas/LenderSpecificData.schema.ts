@@ -44,4 +44,3 @@ export const lenderSpecificDataSchema = z.union([
 
 export type LenderSpecificDataSchemaType = z.infer<typeof lenderSpecificDataSchema>;
 export type PepperConsumerSchemaType = z.infer<typeof pepperConsumerSchema>;
-export type PepperCommercialSchemaType = z.infer<typeof pepperCommercialSchema>;

@@ -3,7 +3,7 @@ import { SMSEnumsSmsStatus, TypeOfSMSEnumsSmsStatus } from '@nodifi/types';
 import { QueryClient, useMutation, useQueryClient } from '@tanstack/react-query';
 import { CreateSmsSchemaType } from '../../schemas';
 
-export interface CreateSmsRequest extends CreateSmsSchemaType {
+interface CreateSmsRequest extends CreateSmsSchemaType {
   id?: string;
   recipientName?: string | null;
   status?: TypeOfSMSEnumsSmsStatus;

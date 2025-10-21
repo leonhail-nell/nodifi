@@ -11,7 +11,7 @@ const FeasibilityIndexFilterFields = {
   createdAt: 'createdAt',
 };
 
-export interface FeasibilityIndexFilterProps {
+interface FeasibilityIndexFilterProps {
   filters: FeasibilityFilters;
   onChange: (filters: FeasibilityFilters) => void;
   anchorEl?: HTMLElement;

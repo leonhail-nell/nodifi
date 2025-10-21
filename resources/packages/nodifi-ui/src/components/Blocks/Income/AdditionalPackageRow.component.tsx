@@ -2,7 +2,7 @@ import { Stack, Typography } from '@mui/material';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
-export type AdditionalPackageRowProps = {
+type AdditionalPackageRowProps = {
   overtimePay?: string;
   bonus?: string;
   commission?: string;

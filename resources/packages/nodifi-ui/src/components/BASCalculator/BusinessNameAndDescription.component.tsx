@@ -5,7 +5,7 @@ import { BusinessActivityStatementFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface BusinessNameAndDescriptionProps {
+interface BusinessNameAndDescriptionProps {
   existingBusinesses?: App.Calculators.Data.PartyData[];
 }
 

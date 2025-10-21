@@ -3,7 +3,7 @@ import { NodifiEnumKindsReferenceType } from '../../types';
 import { AccordionSelectorItem } from '../common/AccordionSelector/AccordionSelector.component';
 import { ItemSelector } from '../common/ItemSelector.component';
 
-export interface ReferencesTypeSelectorProps {
+interface ReferencesTypeSelectorProps {
   onSelected: (item: AccordionSelectorItem<NodifiEnumKindsReferenceType>) => void;
 }
 

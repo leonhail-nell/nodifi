@@ -9,7 +9,7 @@ import { CheckButtonField } from '../Forms/CheckButtonField/CheckButtonField.com
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { SendDocumentsIndividualDetails } from './SendDocumentsIndividualDetails.component';
 
-export interface SendDocumentsDialogProps {
+interface SendDocumentsDialogProps {
   application: App.Data.Applications.ApplicationData;
   people: App.Enablement.Data.IndividualDetailsData[];
   onSubmit: (data: { documents: string[]; sendBy: string[]; individuals: string[] }) => void;

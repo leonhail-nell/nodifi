@@ -14,7 +14,7 @@ import { DeleteDialog } from '../../../common/DeleteDialog.component';
 import { PageLoader } from '../../../common/Page/PageLoader';
 import { SortableHeadCell, SortableTableHead } from '../../../common/SortableTableHead.component';
 
-export interface KeyContactTableProps {
+interface KeyContactTableProps {
   keyContacts: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData[];
   isKeyContactsSuccess?: boolean;
   isKeyContactsLoading?: boolean;

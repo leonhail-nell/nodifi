@@ -3,7 +3,7 @@ import { ComponentProps, useMemo } from 'react';
 import { palette } from '../../../themes/palette';
 import { useCheckButtonGroupContext } from './CheckButtonGroupContext';
 
-export interface CheckButtonProps extends Omit<ComponentProps<typeof Button>, 'value'> {
+interface CheckButtonProps extends Omit<ComponentProps<typeof Button>, 'value'> {
   value: string;
   title: string;
   subtitle?: string;

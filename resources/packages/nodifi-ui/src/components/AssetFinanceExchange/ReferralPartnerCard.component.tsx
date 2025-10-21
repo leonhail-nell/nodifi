@@ -1,6 +1,6 @@
 import { Box, Card, CardProps, Chip, Stack, Typography, styled } from '@mui/material';
 
-export interface ReferralPartnerCardProps {
+interface ReferralPartnerCardProps {
   referralHub: App.ReferralHubs.Data.ReferralHubData;
   selected?: string;
   onSelect: (selected?: string) => void;

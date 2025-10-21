@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export interface DeleteAddressParams {
+interface DeleteAddressParams {
   application: string;
   person: string;
   occupancy?: string;

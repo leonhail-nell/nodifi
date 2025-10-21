@@ -10,7 +10,7 @@ import { PropertyInvestmentIncomeDetailsForm } from './PropertyInvestmentIncomeD
 import { PropertyInvestmentLiabilityDetailsForm } from './PropertyInvestmentLiabilityDetailsForm.component';
 import { UnmappedLiabilitiesTable } from './UnmappedLiabilitiesTable.component';
 
-export type DefaultPropertyInvestmentProps = {
+type DefaultPropertyInvestmentProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   control: Control<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>;
   getValues: UseFormGetValues<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>;

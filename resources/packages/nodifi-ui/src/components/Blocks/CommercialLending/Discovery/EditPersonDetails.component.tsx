@@ -13,7 +13,7 @@ import { EditAddressDrawer } from '../../People/EditAddressDrawer.component';
 import { IdInformation } from '../../People/IdInformation.component';
 import { PeopleDetails } from '../../People/PeopleDetails.component';
 
-export interface EditPersonDetailsProps {
+interface EditPersonDetailsProps {
   addresses?: App.ApplicationForms.People.Data.Responses.OccupancyData[];
   onDeleteAddress?: AddressHistoryProps['onDelete'];
 }

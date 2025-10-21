@@ -2,7 +2,7 @@ import { ReactElement } from 'react';
 import { Control, Controller, ControllerProps, FieldPath, FieldValues } from 'react-hook-form';
 import { CheckButtonGroup } from './CheckButtonGroup.component';
 
-export interface CheckButtonFieldProps<
+interface CheckButtonFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > {

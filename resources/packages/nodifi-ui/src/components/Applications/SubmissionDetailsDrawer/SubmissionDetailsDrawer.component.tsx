@@ -10,7 +10,7 @@ import { DateFormat, Modal } from '../../../constants';
 import { useModal } from '../../../hooks';
 import { LenderSubmissionDataWithResponseType } from '../../../types';
 
-export interface SubmissionDetailsDrawerProps {
+interface SubmissionDetailsDrawerProps {
   submission: LenderSubmissionDataWithResponseType | null;
 }
 

@@ -2,7 +2,7 @@ import { Box, Stack } from '@mui/material';
 import { ComponentPropsWithoutRef, useMemo } from 'react';
 import { KeyValue } from '../common/KeyValue.component';
 
-export interface VehicleDetailsStackProps extends ComponentPropsWithoutRef<typeof Stack> {
+interface VehicleDetailsStackProps extends ComponentPropsWithoutRef<typeof Stack> {
   selectedVehicle: App.Data.GlassGuide.AutoDetailsData;
   vehicleSpec: App.Data.GlassGuide.AutoDetailsSpecificationData;
 }

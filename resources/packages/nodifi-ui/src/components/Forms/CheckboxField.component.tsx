@@ -1,7 +1,7 @@
 import { Checkbox, CheckboxProps } from '@mui/material';
 import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
 
-export interface CheckboxFieldProps<
+interface CheckboxFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > extends Omit<CheckboxProps, 'name' | 'onChange'> {

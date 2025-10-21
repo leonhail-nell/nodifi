@@ -21,7 +21,7 @@ const transformRequest = ({
   };
 };
 
-export type GetAmortisationCalculatorResponse = {
+type GetAmortisationCalculatorResponse = {
   input: App.Calculators.StructuredPayments.Data.AmortisationFormData;
   output: App.Calculators.StructuredPayments.Data.Output;
 };

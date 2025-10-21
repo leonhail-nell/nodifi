@@ -13,7 +13,7 @@ import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
-export type AmortisationCalculatorDetailsProps = {
+type AmortisationCalculatorDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   lenders?: App.Data.LenderData[];
   type: TypeOfEnumsApplicationsProductType;

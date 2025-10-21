@@ -2,7 +2,7 @@ import { Menu, MenuItem } from '@mui/material';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPart, TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
 import { Link } from 'react-router-dom';
 
-export interface NodeMenuProps {
+interface NodeMenuProps {
   nodeId: string;
   type: Exclude<TypeOfNodifiEnumKindsBusiness, '5-1'>;
   anchorEl: HTMLElement | null;

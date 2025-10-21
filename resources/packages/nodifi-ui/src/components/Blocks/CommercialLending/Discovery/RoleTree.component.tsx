@@ -7,7 +7,7 @@ import { CustomerReadOnlyNode } from './CustomerReadOnlyNode.component';
 import { ReadOnlyNode } from './ReadOnlyNode.component';
 import { RoleTreeNode } from './RoleTreeNode.component';
 
-export type RoleTreeNodeType = 'roleTreeNode' | 'readOnlyNode' | 'customerReadOnlyNode';
+type RoleTreeNodeType = 'roleTreeNode' | 'readOnlyNode' | 'customerReadOnlyNode';
 
 interface RoleTreeProps {
   data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;

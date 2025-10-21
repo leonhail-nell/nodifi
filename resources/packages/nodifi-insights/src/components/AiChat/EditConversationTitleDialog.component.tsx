@@ -3,7 +3,7 @@ import { BaseDialog, BaseDialogProps } from '@nodifi/ui';
 import { useForm } from 'react-hook-form';
 import { useUpdateInteraction } from '../../hooks/useUpdateInteraction';
 
-export interface EditConversationTitleDialogProps extends BaseDialogProps {
+interface EditConversationTitleDialogProps extends BaseDialogProps {
   interaction?: App.Insights.Data.Responses.InteractionData;
   onClose: () => void;
   onRename?: () => void;

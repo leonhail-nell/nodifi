@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 
 export type FieldValue = string;
 
-export interface InsightDataItem {
+interface InsightDataItem {
   value: FieldValue;
   label?: string;
   onAccept: (value: FieldValue) => void;
@@ -19,13 +19,13 @@ export interface NodifiInsightsItem {
   items: InsightDataItem[];
 }
 
-export interface NodifiInsightsConfigItem {
+interface NodifiInsightsConfigItem {
   label?: string;
   fieldId: string;
   onAccept?: (value: FieldValue) => void;
 }
 
-export interface NodifiInsightsFieldMapping {
+interface NodifiInsightsFieldMapping {
   type: TypeOfInsightsEnumsInsightType;
   label?: string;
   items?: NodifiInsightsConfigItem[];

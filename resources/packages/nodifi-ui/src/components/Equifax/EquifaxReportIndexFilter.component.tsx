@@ -19,7 +19,7 @@ const EquifaxFilterFields = {
   dateFrom: 'dateFrom',
   dateTo: 'dateTo',
 };
-export interface EquifaxReportIndexFilterProps {
+interface EquifaxReportIndexFilterProps {
   filters: EquifaxFilters;
   onChange: (filters: EquifaxFilters) => void;
   anchorEl?: HTMLElement;

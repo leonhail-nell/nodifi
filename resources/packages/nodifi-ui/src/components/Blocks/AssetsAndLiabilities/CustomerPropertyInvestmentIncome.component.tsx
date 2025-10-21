@@ -26,7 +26,7 @@ import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
-export type CustomerInvestmentPropertyIncomeFormProps = {
+type CustomerInvestmentPropertyIncomeFormProps = {
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
 };
 

@@ -9,7 +9,7 @@ export interface PaletteConfig {
   lMax?: number;
 }
 
-export interface SwatchValue {
+interface SwatchValue {
   hex: string;
   stop: number;
   hue: number;

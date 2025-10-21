@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';
 
-export interface AgreementUpdateDialogProps extends BaseDialogProps {
+interface AgreementUpdateDialogProps extends BaseDialogProps {
   title: string;
   onClose: () => void;
   onSendAgreement: () => void;

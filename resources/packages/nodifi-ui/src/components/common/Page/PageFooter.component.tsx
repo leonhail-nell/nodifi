@@ -1,7 +1,7 @@
 import { Stack } from '@mui/material';
 import { ComponentProps, ReactNode } from 'react';
 
-export interface PageFooterProps extends ComponentProps<typeof Stack> {
+interface PageFooterProps extends ComponentProps<typeof Stack> {
   children: ReactNode;
 }
 

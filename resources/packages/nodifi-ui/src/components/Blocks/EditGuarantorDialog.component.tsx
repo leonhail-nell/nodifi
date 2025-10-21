@@ -6,7 +6,7 @@ import { useUpdateGuarantor } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';
 
-export interface EditGuarantorDialogProps extends BaseDialogProps {
+interface EditGuarantorDialogProps extends BaseDialogProps {
   title: string;
   purpose: string;
   description?: string;

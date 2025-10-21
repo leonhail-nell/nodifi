@@ -3,7 +3,7 @@ import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';
 import { UnableToSetLenderContent } from './UnableToSetLenderContent.component';
 
-export interface UnableToSetLenderDialogProps extends BaseDialogProps {
+interface UnableToSetLenderDialogProps extends BaseDialogProps {
   title: string;
   productType: TypeOfEnumsApplicationsProductType;
   onClose: () => void;

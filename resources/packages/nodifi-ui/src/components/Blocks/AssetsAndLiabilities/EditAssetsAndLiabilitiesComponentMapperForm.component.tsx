@@ -6,7 +6,7 @@ import { EditInvestmentForm } from './EditInvestmentForm.component';
 import { EditLiabilityForm } from './EditLiabilityForm.component';
 import { EditOwnerOccupiedForm } from './EditOwnerOccupiedForm.component';
 
-export type EditAssetsAndLiabilitiesComponentMapperFormProps = { kind: string } & Pick<
+type EditAssetsAndLiabilitiesComponentMapperFormProps = { kind: string } & Pick<
   ComponentMapperProps,
   'applicants' | 'backButtonProps'
 >;

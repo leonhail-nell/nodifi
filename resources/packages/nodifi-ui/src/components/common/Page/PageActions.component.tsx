@@ -20,7 +20,7 @@ type ActionProps = {
   onClick: () => void;
 };
 
-export interface PageActionsProps extends AppBarProps {
+interface PageActionsProps extends AppBarProps {
   children?: ReactNode;
   bottomContent?: ReactNode;
   title?: string;

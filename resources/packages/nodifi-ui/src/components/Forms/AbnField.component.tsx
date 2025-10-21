@@ -4,7 +4,7 @@ import { Control, FieldPath, FieldValues } from 'react-hook-form';
 import { PatternFormatProps } from 'react-number-format';
 import { MaskedField } from './MaskedField.component';
 
-export interface AbnFieldProps<
+interface AbnFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > extends Omit<PatternFormatProps<TextFieldProps>, 'name' | 'format' | 'onChange'> {

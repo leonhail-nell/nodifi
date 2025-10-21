@@ -5,7 +5,7 @@ import { WeightedAverageLeaseExpiryFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface WaleNameAndDescriptionProps {
+interface WaleNameAndDescriptionProps {
   existingBusinesses?: App.Calculators.Data.PartyData[];
 }
 

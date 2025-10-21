@@ -2,7 +2,7 @@ import MoreTime from '@mui/icons-material/MoreTime';
 import { TableCell, TableHead, TableRow, Tooltip } from '@mui/material';
 import { FinancialAnalysisTableData } from '../../../../types';
 
-export interface AnalysisHeaderProps {
+interface AnalysisHeaderProps {
   headers?: FinancialAnalysisTableData['headers'];
 }
 

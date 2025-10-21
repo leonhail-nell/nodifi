@@ -3,7 +3,7 @@ import { formatPhoneWithPattern } from '@nodifi/utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
-export type ContactInformationRowProps = {
+type ContactInformationRowProps = {
   contactName: string;
   contactMobile: string;
   contactLandline: string;

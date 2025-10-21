@@ -5,7 +5,7 @@ import { useCopy } from '../../hooks';
 import { TaxInvoiceRequestInvoiceTo, TypeOfTaxInvoiceRequestInvoiceTo } from '../../types';
 import { StyledCard } from '../Cards/StyledCard.component';
 
-export interface TaxInvoiceRequestCopyProps {
+interface TaxInvoiceRequestCopyProps {
   invoiceTo: TypeOfTaxInvoiceRequestInvoiceTo;
   replyTo: App.Data.UserListData | null;
   customer?: App.Data.Document.CustomerData | null;

@@ -7,7 +7,7 @@ import { Button, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '
 import { useFeatureAccess } from '@nodifi/ui';
 import { MouseEvent, useCallback, useState } from 'react';
 
-export type AiChatMenuProps = {
+type AiChatMenuProps = {
   onClickOptions?: () => void;
   onClickHistory?: () => void;
   onClickNewConversation?: () => void;

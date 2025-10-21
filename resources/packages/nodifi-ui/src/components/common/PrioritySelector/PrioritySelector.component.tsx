@@ -18,19 +18,19 @@ import { Item } from './SortableItem.component';
 export const CONTAINER_HEIGHT = 271 as const;
 export const ITEM_HEIGHT = 54 as const;
 
-export interface PrioritySelectorProps<T> {
+interface PrioritySelectorProps<T> {
   onChange?: (values: SelectorItem<T>[]) => void;
   rootLabel?: string;
   containerLabel?: string;
   options: Items<T>;
 }
 
-export type SelectorItem<T> = {
+type SelectorItem<T> = {
   id: string;
   value: T;
 };
 
-export type Items<T> = {
+type Items<T> = {
   root: SelectorItem<T>[];
   container: SelectorItem<T>[];
 };

@@ -22,7 +22,7 @@ export type FilterType = {
   status: StatusFilterOptionsType;
 };
 
-export interface ActiveFilterProps {
+interface ActiveFilterProps {
   filters: FilterType;
   onChange: (data: FilterType) => void;
 }

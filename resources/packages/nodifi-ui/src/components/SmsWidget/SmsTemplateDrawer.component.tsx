@@ -1,7 +1,7 @@
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { SmsTemplateSearch } from './SmsTemplateSearch.component';
 
-export interface SmsTemplateDrawerProps {
+interface SmsTemplateDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   onTemplateClick?: (template: App.SMS.Data.Responses.Template) => void;

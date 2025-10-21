@@ -24,7 +24,7 @@ import { PercentageField } from '../../Forms/PercentageField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
-export type PropertyInvestmentIncomeDetailsFormProps = {
+type PropertyInvestmentIncomeDetailsFormProps = {
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   applicantOneName?: string;
   applicantTwoName?: string;

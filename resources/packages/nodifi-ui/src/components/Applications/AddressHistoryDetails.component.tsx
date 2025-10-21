@@ -13,7 +13,7 @@ import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { format } from 'date-fns';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
-export interface AddressDetailsProps {
+interface AddressDetailsProps {
   addressHistory: App.Enablement.Data.Responses.AddressHistoryData;
 }
 

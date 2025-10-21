@@ -1,20 +1,7 @@
 import { Contact } from '@nodifi/types';
 import { BrokerHubCards, PageContainer, PageHeader, PageTitle } from '@nodifi/ui';
-
-export interface AppLoanTypeChipProp {
-  tag: string;
-}
-
-export interface ResourcesProps {
-  boxFolderId: string;
-}
-
 export interface IndividualContactsData {
   [key: string]: Contact[];
-}
-
-export interface IndividualContactsProps {
-  contacts: IndividualContactsData;
 }
 
 export interface BusinessContactsProps {

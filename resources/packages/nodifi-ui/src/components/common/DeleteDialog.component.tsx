@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
 import { BaseDialog, BaseDialogProps } from './BaseDialog/BaseDialog.component';
 
-export interface DeleteDialogProps extends BaseDialogProps {
+interface DeleteDialogProps extends BaseDialogProps {
   title: string;
   description?: string;
   isLoading?: boolean;

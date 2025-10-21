@@ -3,7 +3,7 @@ import { formatPhoneWithPattern } from '@nodifi/utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
-export interface ClientDetailsProps {
+interface ClientDetailsProps {
   client: App.PartnerPortal.Referrals.Data.Responses.ClientData;
 }
 

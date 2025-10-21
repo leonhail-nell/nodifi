@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 
-export type UseValidateParamsReturn<Key extends string = string> = {
+type UseValidateParamsReturn<Key extends string = string> = {
   readonly [key in Key]: string;
 };
 

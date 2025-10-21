@@ -33,7 +33,7 @@ import {
 import { mapWithIndexAndFilterInvalidRows } from '../../../../../hooks/PropertyDevelopmentFundingWorksheet/usePropertyDevelopmentFundingWorksheet';
 import { useNotifications } from '../../../../../providers';
 
-export type AvailableToolsType = Exclude<
+type AvailableToolsType = Exclude<
   KeyOfCalculatorsEnumsCalculatorType,
   'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule' | 'AmortisationCalculator'
 >;

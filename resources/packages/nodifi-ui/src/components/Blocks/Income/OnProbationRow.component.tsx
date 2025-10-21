@@ -1,7 +1,7 @@
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
-export type OnProbationRowProps = {
+type OnProbationRowProps = {
   onProbation: boolean | null;
 };
 

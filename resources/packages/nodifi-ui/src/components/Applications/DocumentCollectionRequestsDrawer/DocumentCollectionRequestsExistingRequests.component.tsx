@@ -18,7 +18,7 @@ import { useNotifications } from '../../../providers';
 import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface DocumentCollectionRequestsExistingRequestsProps extends RadioGroupProps {
+interface DocumentCollectionRequestsExistingRequestsProps extends RadioGroupProps {
   options: App.DocumentCollection.Data.Responses.ExistingRequestData[];
   onReset?: () => void;
   onChangeRequest?: (existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData | null) => void;

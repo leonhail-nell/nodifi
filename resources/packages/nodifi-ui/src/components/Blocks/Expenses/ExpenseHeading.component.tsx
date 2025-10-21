@@ -2,7 +2,7 @@ import { Stack, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { ComponentProps } from 'react';
 
-export interface ExpenseHeadingProps extends ComponentProps<typeof Stack> {
+interface ExpenseHeadingProps extends ComponentProps<typeof Stack> {
   title: string;
   value: string;
   background?: boolean;

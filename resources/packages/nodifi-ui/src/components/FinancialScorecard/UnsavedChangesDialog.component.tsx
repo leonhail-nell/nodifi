@@ -3,7 +3,7 @@ import { useBlocker } from 'react-router-dom';
 import { UnsavedChangesDialogContent } from '../../constants';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
-export interface UnsavedChangesDialogProps {
+interface UnsavedChangesDialogProps {
   title?: string;
   subTitle?: string;
   description?: string;

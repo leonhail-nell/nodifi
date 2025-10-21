@@ -6,7 +6,7 @@ import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedField } from '../Forms/MaskedField.component';
 
-export interface EquifaxBeneficialOwnershipFormProps {
+interface EquifaxBeneficialOwnershipFormProps {
   breakPoints?: LayoutGridProps['breakPoints'];
 }
 

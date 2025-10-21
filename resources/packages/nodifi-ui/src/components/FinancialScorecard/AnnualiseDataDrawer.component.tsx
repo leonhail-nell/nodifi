@@ -31,7 +31,7 @@ type ScorecardFormState = [
   Dispatch<SetStateAction<{ input: FinancialScorecardFormSchemaType } | undefined>>,
 ];
 
-export interface AnnualisedDataDrawerProps {
+interface AnnualisedDataDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   currentPeriodIndex: number;

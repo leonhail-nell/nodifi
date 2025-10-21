@@ -39,7 +39,7 @@ const transformRequest = (form: SaveScenarioFacilitySchemaType): CreateScenarioF
   },
 });
 
-export interface UpdateScenarioFacilityParams extends CreateScenarioFacilityParams {
+interface UpdateScenarioFacilityParams extends CreateScenarioFacilityParams {
   scenarioFacility?: string;
 }
 

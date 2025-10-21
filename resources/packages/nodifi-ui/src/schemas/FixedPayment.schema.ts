@@ -6,5 +6,3 @@ export const fixedPaymentSchema = z.object({
   amount: z.string(),
   percentage: z.string(),
 });
-
-export type FixedPaymentSchema = z.infer<typeof fixedPaymentSchema>;

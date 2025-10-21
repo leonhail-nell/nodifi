@@ -1,16 +1,16 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 
-export interface GenerateAppFromSimpleKYCRequest {
+interface GenerateAppFromSimpleKYCRequest {
   group: string;
 }
 
-export interface GenerateAppFromSimpleKYCData {
+interface GenerateAppFromSimpleKYCData {
   id: string;
   name: string;
   links: unknown;
 }
-export interface GenerateAppFromSimpleKYCResponse {
+interface GenerateAppFromSimpleKYCResponse {
   data: GenerateAppFromSimpleKYCData;
 }
 

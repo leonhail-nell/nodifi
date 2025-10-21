@@ -9,7 +9,7 @@ import { EquifaxManualAddressForm } from './EquifaxManualAddressForm.component';
 
 const ADDRESS_FIELD_DEFAULT = 'address';
 
-export interface EquifaxAddressFielddProps extends FieldWrapperProps {
+interface EquifaxAddressFielddProps extends FieldWrapperProps {
   name?: string;
   breakPoints?: LayoutGridProps['breakPoints'];
 }

@@ -22,7 +22,7 @@ export interface ActionsProps {
   onClick: () => void;
 }
 
-export interface ActionsMenuProps extends BoxProps {
+interface ActionsMenuProps extends BoxProps {
   actions?: ActionsProps[];
   size?: SvgIconProps['fontSize'] | number;
 }

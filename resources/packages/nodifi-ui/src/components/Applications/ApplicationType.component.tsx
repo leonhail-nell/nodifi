@@ -2,7 +2,7 @@ import { Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { TypeOfNodifiEnumValuesApplicationType } from '@nodifi/types';
 
-export interface ApplicationTypeProps {
+interface ApplicationTypeProps {
   applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
   isCoPilot?: boolean;
 }

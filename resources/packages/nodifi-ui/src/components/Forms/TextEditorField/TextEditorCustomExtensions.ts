@@ -15,7 +15,7 @@ export enum LinkMenuState {
   visible,
 }
 
-export type LinkMenuHandlerStorage = {
+type LinkMenuHandlerStorage = {
   state: LinkMenuState;
 };
 

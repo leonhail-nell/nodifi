@@ -4,7 +4,7 @@ import { Button, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { SMS_MAGIC_MAX_CHARACTERS_PER_SMS } from '../../constants';
 
-export interface CreateSmsFooterProps {
+interface CreateSmsFooterProps {
   messageContent: string;
   onClickSend?: () => void;
   onClickTemplate?: () => void;

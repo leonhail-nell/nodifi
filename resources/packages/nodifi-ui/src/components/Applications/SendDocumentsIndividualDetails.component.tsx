@@ -2,7 +2,7 @@ import { Checkbox, Chip, ListItem, ListItemButton, ListItemIcon, ListItemText, S
 import { IndividualDetailsStatusVariant } from '../../constants';
 import { KeyValue } from '../common/KeyValue.component';
 
-export interface SendDocumentsIndividualDetailsProps {
+interface SendDocumentsIndividualDetailsProps {
   individual: App.Enablement.Data.IndividualDetailsData;
   checked: boolean;
   onChange: (id: string) => void;

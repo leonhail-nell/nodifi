@@ -13,7 +13,7 @@ import { LayoutGrid, LayoutGridProps } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { PdfEmbed } from '../common/PdfEmbed.component';
 
-export interface EquifaxPPSRDetailsProps {
+interface EquifaxPPSRDetailsProps {
   breakPoints?: LayoutGridProps['breakPoints'];
   equifaxId: string | null;
   date: string;

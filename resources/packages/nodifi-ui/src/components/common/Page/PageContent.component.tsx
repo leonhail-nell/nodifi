@@ -1,7 +1,7 @@
 import { Box, CircularProgress, Stack } from '@mui/material';
 import { ComponentProps, ReactNode } from 'react';
 
-export interface PageContentProps extends ComponentProps<typeof Stack> {
+interface PageContentProps extends ComponentProps<typeof Stack> {
   isLoading?: boolean;
   children: ReactNode;
 }

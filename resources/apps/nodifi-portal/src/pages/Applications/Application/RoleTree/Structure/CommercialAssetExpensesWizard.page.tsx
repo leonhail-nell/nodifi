@@ -45,9 +45,9 @@ const ExpensesWizardSteps = {
   otherGeneralLiving: 'otherGeneralLiving',
 } as const;
 
-export type ExpensesWizardStepsType = keyof typeof ExpensesWizardSteps;
+type ExpensesWizardStepsType = keyof typeof ExpensesWizardSteps;
 
-export type ExpensesWizardStepper = {
+type ExpensesWizardStepper = {
   [Key in ExpensesWizardStepsType]: Step;
 };
 

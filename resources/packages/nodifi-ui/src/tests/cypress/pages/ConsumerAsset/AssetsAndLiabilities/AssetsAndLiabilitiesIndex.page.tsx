@@ -4,7 +4,7 @@ import { AssetsAndLiabilitiesTable, PageLoader } from '../../../../../components
 import { useAssetsAndLiabilities, useDownloadPersonStatementOfPosition } from '../../../../../hooks';
 import { useNotifications } from '../../../../../providers';
 
-export interface AssetsAndLiabilitiesIndexProps {
+interface AssetsAndLiabilitiesIndexProps {
   household?: boolean;
 }
 

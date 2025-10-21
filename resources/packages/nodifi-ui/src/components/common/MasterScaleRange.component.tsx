@@ -2,7 +2,7 @@ import { Box, Stack, Typography, alpha } from '@mui/material';
 import { useMemo } from 'react';
 import { MAX_RANGE, MIN_RANGE, NEGATIVE_RANGE, SLIDER_WIDTH, masterScaleRanges } from '../../constants';
 
-export interface MasterScaleRangeProps {
+interface MasterScaleRangeProps {
   value: number;
 }
 

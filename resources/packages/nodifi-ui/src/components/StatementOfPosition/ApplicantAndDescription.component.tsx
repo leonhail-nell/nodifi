@@ -9,7 +9,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { PrefillAssetsLiabilitiesDialog } from './PrefillAssetsLiabilitiesDialog.component';
 
-export interface ApplicantAndDescriptionProps {
+interface ApplicantAndDescriptionProps {
   availableApplicants?: App.Calculators.Data.PartyData[];
 }
 

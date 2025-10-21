@@ -21,7 +21,7 @@ export type EquifaxReportsApplyOptions = {
   reportsApplyOptions: EquifaxReportsApplyOptionsSchemaType;
 };
 
-export interface EquifaxReportsApplyOptionsProps {
+interface EquifaxReportsApplyOptionsProps {
   breakPoints?: LayoutGridProps['breakPoints'];
 }
 

@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
 
-export interface UseGetReferralHubsProps {
+interface UseGetReferralHubsProps {
   loanType?: TypeOfEnumsReferralHubsReferralHubLoanType;
   perPage?: number;
   hasAgreement?: boolean;

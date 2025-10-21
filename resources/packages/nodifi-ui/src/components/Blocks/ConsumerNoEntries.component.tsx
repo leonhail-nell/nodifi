@@ -2,7 +2,7 @@ import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
 
-export interface ConsumerNoEntriesProps extends ComponentPropsWithoutRef<typeof Stack> {
+interface ConsumerNoEntriesProps extends ComponentPropsWithoutRef<typeof Stack> {
   title: string;
   description: string;
   buttonLabel: string;

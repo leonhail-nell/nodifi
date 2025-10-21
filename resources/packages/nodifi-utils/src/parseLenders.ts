@@ -6,7 +6,7 @@ import {
   TypeOfNodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
 
-export interface ParseLendersInterface {
+interface ParseLendersInterface {
   lenders?: LenderResource[];
   applicantType?: TypeOfNodifiBrokerBibleEnumsApplicantType | null;
   loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;

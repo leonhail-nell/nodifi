@@ -1,6 +1,6 @@
 import { Box, BoxProps } from '@mui/material';
 
-export interface LogoProps extends BoxProps {
+interface LogoProps extends BoxProps {
   src: string;
   alt?: string;
 }

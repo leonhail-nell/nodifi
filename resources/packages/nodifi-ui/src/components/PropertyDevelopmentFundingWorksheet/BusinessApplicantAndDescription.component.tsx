@@ -5,7 +5,7 @@ import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface BusinessApplicantAndDescriptionProps {
+interface BusinessApplicantAndDescriptionProps {
   existingBusinesses?: App.Calculators.Data.PartyData[];
 }
 

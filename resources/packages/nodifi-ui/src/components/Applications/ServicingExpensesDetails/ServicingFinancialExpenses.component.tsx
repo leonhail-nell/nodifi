@@ -2,7 +2,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/mat
 import { t } from '@nodifi/i18n';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
-export type ServicingFinancialExpensesProps = {
+type ServicingFinancialExpensesProps = {
   expenses?: App.Data.Applications.TotalExpensesData;
 };
 

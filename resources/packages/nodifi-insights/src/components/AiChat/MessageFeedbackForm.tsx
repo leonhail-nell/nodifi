@@ -3,7 +3,7 @@ import { Button, IconButton, InputBase, Stack, Typography } from '@mui/material'
 import { EasingValue, Motion } from '@nodifi/ui';
 import { useLayoutEffect, useRef, useState } from 'react';
 
-export type MessageFeedbackFormProps = {
+type MessageFeedbackFormProps = {
   editPaneRef?: React.RefObject<HTMLDivElement>;
   onClose: () => void;
   onSubmit: (comment: string) => void;

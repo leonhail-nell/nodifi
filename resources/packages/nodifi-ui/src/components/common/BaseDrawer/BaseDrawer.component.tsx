@@ -8,13 +8,13 @@ import { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { ModalActions } from '../../../types';
 import { BaseDrawerHeader } from './BaseDrawerHeader.component';
 
-export type Action = {
+type Action = {
   icon?: typeof SvgIcon;
   text: string;
   onClick: () => void;
 };
 
-export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer> {
+interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer> {
   children?: ReactNode;
   onClose: () => void;
   title?: string;

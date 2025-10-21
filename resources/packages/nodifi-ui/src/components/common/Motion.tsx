@@ -1,7 +1,7 @@
 import { AnimatePresence, MotionProps as FramerMotionProps, motion } from 'framer-motion';
 import { MotionDefaults, MotionDirection, MotionVariants, TypeOfEasingValue } from '../../constants';
 
-export interface MotionProps extends FramerMotionProps {
+interface MotionProps extends FramerMotionProps {
   children: React.ReactNode;
   type?: keyof typeof MotionVariants;
   value?: string | number;

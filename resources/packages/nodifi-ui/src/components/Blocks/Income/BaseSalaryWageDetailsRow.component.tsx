@@ -4,7 +4,7 @@ import { itemDoesNotExist, itemExists } from '@nodifi/utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
-export type BaseSalaryWageDetailsRowProps = {
+type BaseSalaryWageDetailsRowProps = {
   kind: string;
   netStandardPay?: string;
   incomePeriod: string | null;

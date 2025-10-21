@@ -3,7 +3,7 @@ import { filterCommercialEntities, getBusinessPrimaryLabel, getBusinessSecondary
 import { memo, useMemo, useState } from 'react';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface EntitySearchProps {
+interface EntitySearchProps {
   entities?: App.ApplicationForms.Data.Responses.BusinessData[];
   onClick: (business: App.ApplicationForms.Data.Responses.BusinessData) => void;
 }

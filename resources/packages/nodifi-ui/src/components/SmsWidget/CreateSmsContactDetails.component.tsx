@@ -17,7 +17,7 @@ import { AustralianMobilePatterns } from '../../constants';
 import { CreateSmsSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
-export interface CreateSmsContactDetailsProps {
+interface CreateSmsContactDetailsProps {
   recipients: App.SMS.Data.Responses.RecipientData[];
   senderId: string;
 }

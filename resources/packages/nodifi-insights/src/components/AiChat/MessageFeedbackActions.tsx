@@ -4,7 +4,7 @@ import { InsightsEnumsFeedbackRating, TypeOfInsightsEnumsFeedbackRating } from '
 import { UIMessage } from 'ai';
 import { FeedbackButton } from './FeedbackButton.component';
 
-export type MessageFeedbackActionsProps = {
+type MessageFeedbackActionsProps = {
   message: UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>;
   onClickFeedback: (rating: TypeOfInsightsEnumsFeedbackRating) => void;
   onClickCopyResponse: () => void;

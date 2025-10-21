@@ -17,7 +17,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { Motion } from '../common/Motion';
 
-export interface SmsTemplateSearchProps {
+interface SmsTemplateSearchProps {
   categories?: App.SMS.Data.Responses.TemplateCategory[];
   onClick?: (template: App.SMS.Data.Responses.Template) => void;
 }

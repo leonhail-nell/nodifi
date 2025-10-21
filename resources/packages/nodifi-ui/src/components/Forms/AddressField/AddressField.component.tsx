@@ -9,7 +9,7 @@ import { ManualAddressForm } from './ManualAddressForm.component';
 
 const ADDRESS_FIELD_DEFAULT = 'address';
 
-export interface AddressFieldProps extends FieldWrapperProps {
+interface AddressFieldProps extends FieldWrapperProps {
   name?: string;
   breakPoints?: LayoutGridProps['breakPoints'];
   showManualAddress?: boolean;

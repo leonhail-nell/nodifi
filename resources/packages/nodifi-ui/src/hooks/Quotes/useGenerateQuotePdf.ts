@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
 import { useDownload } from '../useDownload';
 
-export type GenerateQuotePdfRequest = {
+type GenerateQuotePdfRequest = {
   id: string;
   lenders: string[];
 };

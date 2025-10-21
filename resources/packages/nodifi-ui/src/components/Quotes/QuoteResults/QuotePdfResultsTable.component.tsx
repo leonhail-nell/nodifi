@@ -144,7 +144,7 @@ const QuoteTableHeader = (props: QuoteResultsTableHeaderProps) => {
   );
 };
 
-export interface QuoteResultsTableData {
+interface QuoteResultsTableData {
   lender: string;
   lenderAlgoSlug: string;
   repayments: string;

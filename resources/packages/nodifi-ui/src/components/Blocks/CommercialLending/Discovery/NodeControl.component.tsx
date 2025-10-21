@@ -5,7 +5,7 @@ import { useMenu } from '../../../../hooks';
 import { Motion } from '../../../common/Motion';
 import { NodeMenu } from './NodeMenu.component';
 
-export interface NodeControlProps {
+interface NodeControlProps {
   type: Exclude<TypeOfNodifiEnumKindsBusiness, '5-1'>;
   nodeId: string;
   sx: BoxProps['sx'];

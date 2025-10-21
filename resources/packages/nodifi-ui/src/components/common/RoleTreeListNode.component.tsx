@@ -14,7 +14,7 @@ import { EditSpvDialog } from '../Blocks/CommercialLending/Discovery/EditSpvDial
 import { NodeMenu } from '../Blocks/CommercialLending/Discovery/NodeMenu.component';
 import { DeleteDialog } from './DeleteDialog.component';
 
-export interface RoleTreeListNodeProps {
+interface RoleTreeListNodeProps {
   node: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
   depth: number;
   isPrimaryStructure: boolean;

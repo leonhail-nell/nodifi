@@ -2,7 +2,7 @@ import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
-export type PrimaryEntityRequiredPromptProps = {
+type PrimaryEntityRequiredPromptProps = {
   title?: string;
   description?: string;
   buttonText?: string;

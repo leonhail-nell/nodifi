@@ -20,14 +20,6 @@ import {
 import { useNotifications } from '../../../../providers';
 import { EditBusinessIncomeFormSchemaType, editBusinessIncomeFormSchema } from '../../../../schemas';
 
-export type EditBusinessIncomeType = {
-  incomeVerificationMethod: string | null;
-  reportingPeriod: string | null;
-  revenue: string;
-  depreciation: string;
-  profitBeforeTaxAnnual: string;
-};
-
 const EditBusinessIncome = () => {
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);

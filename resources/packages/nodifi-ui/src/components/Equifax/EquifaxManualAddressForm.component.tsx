@@ -8,7 +8,7 @@ import { EquifaxAddressFieldFormSchemaType } from '../../schemas';
 import { LayoutGridProps } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
-export interface EquifaxManualAddressFormProps {
+interface EquifaxManualAddressFormProps {
   name: string;
   breakPoints?: LayoutGridProps['breakPoints'];
 }

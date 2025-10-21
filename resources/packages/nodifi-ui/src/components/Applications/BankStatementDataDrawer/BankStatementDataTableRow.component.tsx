@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 import { Control, Controller, FieldPath, FieldValue, FieldValues, useFormContext } from 'react-hook-form';
 import { CurrencyField, StyledTableRow } from '../../../components';
 import { BankStatementToggleOptions } from '../../../constants';
-export interface BankStatementDataTableRowProps<T extends FieldValues> {
+interface BankStatementDataTableRowProps<T extends FieldValues> {
   title: string;
   control: Control<T>;
   name: FieldPath<T>;

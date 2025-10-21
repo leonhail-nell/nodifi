@@ -8,7 +8,7 @@ import { LayoutGridProps } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../MaskedNumberField.component';
 
-export interface ManualAddressFormProps {
+interface ManualAddressFormProps {
   name: string;
   breakPoints?: LayoutGridProps['breakPoints'];
 }

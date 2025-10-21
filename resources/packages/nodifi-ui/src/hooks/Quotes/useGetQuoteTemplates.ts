@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
 
-export interface UseGetQuotesParams {
+interface UseGetQuotesParams {
   filter?: string;
   user?: string;
   template?: 1 | 0;

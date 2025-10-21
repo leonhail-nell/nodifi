@@ -13,7 +13,7 @@ import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 import { MortgageOwnerOccupiedLiabilityDetailsForm } from './MortgageOwnerOccupiedLiabilityDetailsForm.component';
 
-export type CustomerOwnerOccupiedProps = {
+type CustomerOwnerOccupiedProps = {
   control: Control<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>;
   errors: FieldErrors<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>;
 };

@@ -3,12 +3,12 @@ import { NodifiEnumKindsPurchase, TypeOfNodifiEnumKindsPurchase } from '@nodifi/
 import { PurchaseParentKind } from '../../types';
 import { AccordionSelector, AccordionSelectorItem } from '../common/AccordionSelector/AccordionSelector.component';
 
-export type TypeSelectorValue = {
+type TypeSelectorValue = {
   kind: Partial<TypeOfNodifiEnumKindsPurchase>;
   parentKind: PurchaseParentKind;
 };
 
-export interface PolicyTypeSelectorProps {
+interface PolicyTypeSelectorProps {
   onSelected: (item: AccordionSelectorItem<TypeSelectorValue>) => void;
 }
 

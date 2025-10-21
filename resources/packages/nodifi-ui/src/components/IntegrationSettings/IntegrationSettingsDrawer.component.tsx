@@ -14,7 +14,7 @@ import { DeleteDialog } from '../common/DeleteDialog.component';
 import { PageLoader } from '../common/Page/PageLoader';
 import { IntegrationSettings } from './IntegrationSettings.component';
 
-export interface IntegrationSettingsDrawerProps {
+interface IntegrationSettingsDrawerProps {
   connectorType?: string;
 }
 

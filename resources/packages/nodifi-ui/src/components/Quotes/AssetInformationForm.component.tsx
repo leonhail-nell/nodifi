@@ -34,7 +34,7 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { YearField } from '../Forms/YearField.component';
 import { GlassGuide } from '../GlassGuide/GlassGuide.component';
 
-export type AssetSubTypeOption = {
+type AssetSubTypeOption = {
   label: string;
   value: TypeOfEnumsQuoteAssetTypeLeisure & TypeOfEnumsQuoteAssetPurchaseType & TypeOfEnumsQuoteAssetTypeOtherEquipment;
 };
