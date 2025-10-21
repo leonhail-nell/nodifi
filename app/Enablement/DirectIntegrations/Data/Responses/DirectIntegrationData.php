@@ -18,5 +18,7 @@ class DirectIntegrationData extends Data
         public DirectIntegrationStepStatus $lenderSpecificDataStatus,
         public DirectIntegrationStepStatus $lenderSubmissionStatus,
         public SubmissionSummaryData $submissionSummary,
+        public bool $hasCredentials,
+        public bool $hasSuccessfulSubmission,
     ) {}
 }

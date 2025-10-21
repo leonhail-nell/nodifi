@@ -10,6 +10,7 @@ use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Models\Application\Connector;
 use App\Models\Application\Lender;
 use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Values\LoanType;
@@ -151,6 +152,177 @@ it('returns invalid step status for validation for a lender with lender-specific
             'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+        ]);
+});
+
+it('returns valid status for lender submission step when all previous steps and credentials are valid', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $owner->ownedConnectors()->save(
+        Connector::factory()->active()->pepperConsumer()->make()
+    );
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    actingAs($application->owner);
+
+    $primaryApplicant = $application->primaryApplicant();
+
+    $primaryApplicant->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->signed()->make()
+    );
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
+            'validationStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Valid->value,
+            'hasCredentials' => true,
+        ]);
+});
+
+it('returns invalid status for lender submission step when all previous steps are valid but invalid credentials', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    actingAs($application->owner);
+
+    $primaryApplicant = $application->primaryApplicant();
+
+    $primaryApplicant->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->signed()->make()
+    );
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
+            'validationStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'hasCredentials' => false,
+        ]);
+});
+
+it('returns false when there is no existing successful submission', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    actingAs($application->owner);
+
+    $primaryApplicant = $application->primaryApplicant();
+
+    $primaryApplicant->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->signed()->make()
+    );
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
+            'validationStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'hasCredentials' => false,
+            'hasSuccessfulSubmission' => false,
+        ]);
+});
+
+it('returns true when there is existing successful submission', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withActiveLenderSubmission(LenderSlug::Pepper)
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    actingAs($application->owner);
+
+    $primaryApplicant = $application->primaryApplicant();
+
+    $primaryApplicant->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->signed()->make()
+    );
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
+            'validationStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
+            'hasCredentials' => false,
+            'hasSuccessfulSubmission' => true,
         ]);
 });
 

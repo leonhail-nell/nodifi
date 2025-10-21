@@ -1,25 +1,25 @@
-import { Box, Divider } from '@mui/material';
-import { PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import {
+  LenderSubmissionPageContent,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useGetCurrentDirectIntegration,
+} from '@nodifi/ui';
+import { useParams } from 'react-router-dom';
 
 const LenderSubmission = () => {
+  const { application } = useParams();
+  const { isLoading: isDirectIntegrationLoading } = useGetCurrentDirectIntegration(application);
+
   return (
     <PageContainer>
-      <PageHeader>
+      <PageHeader mt={0}>
         <PageTitle title={'Lender Submission'} />
       </PageHeader>
-      <PageContent>
-        <Divider />
-        <Box height={'1500px'}></Box>
+      <PageContent flexGrow={1} isLoading={isDirectIntegrationLoading}>
+        <LenderSubmissionPageContent />
       </PageContent>
-      <PageActions
-        primaryAction={{
-          text: 'Submit Application',
-          onClick: () => {},
-          buttonProps: {
-            disabled: false,
-          },
-        }}
-      />
     </PageContainer>
   );
 };
