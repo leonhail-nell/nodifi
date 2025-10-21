@@ -17,7 +17,7 @@ import { EquifaxBusinessReportSearchSchemaType } from '../../schemas';
 import { EquifaxApplyBusinessData, EquifaxSearchTypeOptions } from '../../types';
 import { EquifaxOrganisationListItem } from './EquifaxOrganisationListItem.component';
 
-interface EquifaxBusinessReportForm {
+interface IEquifaxBusinessReportForm {
   control: Control<EquifaxBusinessReportSearchSchemaType>;
   handleProductSelection: (product: App.Equifax.Data.ProductData) => void;
   handleSearch: () => void;
@@ -45,7 +45,7 @@ export const EquifaxBusinessReportForm = ({
   setValue,
   register,
   resetField,
-}: EquifaxBusinessReportForm) => {
+}: IEquifaxBusinessReportForm) => {
   const { errors } = useFormState({ control });
   const typeWatch = useWatch({ control, name: 'searchMethod' });
   const [activeOrganisation, setActiveOrganisation] =

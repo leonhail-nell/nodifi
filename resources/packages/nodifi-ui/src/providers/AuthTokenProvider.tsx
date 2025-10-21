@@ -5,14 +5,14 @@ interface AuthTokenProviderProps {
   children: ReactNode;
 }
 
-type AuthTokenContext = {
+interface IAuthTokenContext {
   authToken?: string;
-};
+}
 
-export const AuthTokenContext = createContext<AuthTokenContext | null>(null);
+export const AuthTokenContext = createContext<IAuthTokenContext | null>(null);
 
 export const useAuthTokenContext = () => {
-  const context = useContext(AuthTokenContext) as AuthTokenContext | null;
+  const context = useContext(AuthTokenContext) as IAuthTokenContext | null;
 
   if (!context) {
     throw new Error('useAuthTokenContext must be used within a AuthTokenProvider');

@@ -45,7 +45,7 @@ export const UnmappedLiabilitiesTable = ({ liabilities, onClick }: UnmappedLiabi
           </TableHead>
           <TableBody>
             {liabilities.map((liability) => (
-              <StyledTableRow noHover>
+              <StyledTableRow key={liability.id} noHover>
                 <TableCell>{t(`kinds:${liability.kind}`)}</TableCell>
                 <TableCell>{liability.amountFinanced?.currency ?? formatCurrency(0)}</TableCell>
                 <TableCell>{liability.amountOwing?.currency ?? formatCurrency(0)}</TableCell>

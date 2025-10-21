@@ -141,6 +141,7 @@ export const EquifaxReportSelector = ({
             >
               {otherProducts?.map((product: App.Equifax.Data.ProductData) => (
                 <MenuItem
+                  key={product.title}
                   onClick={() => onClick?.(product)}
                   sx={{
                     justifyContent: 'stretch',

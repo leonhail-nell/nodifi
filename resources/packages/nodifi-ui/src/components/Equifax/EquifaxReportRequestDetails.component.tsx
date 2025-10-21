@@ -11,10 +11,6 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 import { EquifaxAddressField } from './EquifaxAddressField.component';
 
-export type EquifaxReportRequestDetails = {
-  reportRequestDetails: EquifaxReportRequestDetailsSchemaType;
-};
-
 interface EquifaxReportRequestDetailsProps {
   isScoreseeker?: boolean;
   breakPoints?: LayoutGridProps['breakPoints'];

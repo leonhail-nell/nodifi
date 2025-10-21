@@ -40,10 +40,6 @@ const LenderOption = memo(({ option, ...props }: { option: LenderOptionType }) =
   );
 });
 
-export type LendersBanking = {
-  lendersBanking: LendersBankingSchemaType;
-};
-
 export const LendersBanking = () => {
   const {
     formState: { errors },

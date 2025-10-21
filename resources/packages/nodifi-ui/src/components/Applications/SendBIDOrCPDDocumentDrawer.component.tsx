@@ -34,7 +34,7 @@ export const SendBIDOrCPDDocumentDrawer = ({
       }}
     >
       {people.map((person) => (
-        <ListItem disablePadding divider>
+        <ListItem key={person.id} disablePadding divider>
           <ListItemButton
             onClick={() =>
               setSelectedApplicants((previousSelectedApplicants) => {

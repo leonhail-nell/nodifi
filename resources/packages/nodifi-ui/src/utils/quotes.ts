@@ -55,7 +55,7 @@ export const transformRunQuoteResponse = (
       originationFee: data.requestedBrokerFee ?? '',
       customerRateReduction: data.customerDiscountRate ?? '',
       preferredRate: data.preferredRate ?? '',
-      brokerageAmount: String(data.brokerageAmount) ?? '',
+      brokerageAmount: String(data.brokerageAmount),
       brokerageMethod: (data.brokerageMethod as TypeOfBrokerageMethods) ?? BrokerageMethods.dollar,
       incomeVerificationMethod: data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
     },

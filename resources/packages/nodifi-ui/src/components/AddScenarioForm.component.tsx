@@ -6,10 +6,6 @@ import { LayoutGridItem } from './common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from './Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from './Forms/ToggleButtonField.component';
 
-export type AddScenarioForm = {
-  scenarioForm: AddScenarioFormSchemaType;
-};
-
 export const AddScenarioForm = ({ isCommercial }: { isCommercial: boolean }) => {
   const {
     register,

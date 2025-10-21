@@ -549,6 +549,7 @@ export const FinancialScorecardTable = ({
               </TableCell>
               {scorecardData?.periods.map((period, periodIndex) => (
                 <TableCell
+                  key={period.year}
                   width={DEFAULT_COLUMN_WIDTH}
                   align={'right'}
                   data-testid={`income-adjustment-row-${index}-period-adjustment-cell-${periodIndex}`}

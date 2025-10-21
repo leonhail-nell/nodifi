@@ -147,7 +147,7 @@ export const SendBankStatementRequestDrawer = () => {
 
   const existingAccessOptions = useMemo(
     () =>
-      !!selectedRecipient
+      selectedRecipient
         ? Object.values(selectedRecipient.existingRequests).filter(
             (existingRequest) =>
               !existingRequest.isExpired && !existingRequest.isRevoked && !existingRequest.isCompleted
@@ -176,7 +176,7 @@ export const SendBankStatementRequestDrawer = () => {
 
   const handleChangeExisitingAccess = useCallback(
     (existingAccess: App.BankStatements.Data.ExistingRequestData | null) => {
-      if (!!existingAccess) {
+      if (existingAccess) {
         setValue('requestType', existingAccess.requestType);
         setValue('statementPeriod', `${existingAccess.statementPeriod}`);
         if (existingAccess.requestType === BankStatementsEnumsRequestType.Individual) {
@@ -350,12 +350,12 @@ export const SendBankStatementRequestDrawer = () => {
       open={isOpen}
       onClose={handleClose}
       primaryAction={{
-        text: !!selectedExisitingAccess ? 'Re-Send Request' : 'Send Request',
-        onClick: !!selectedExisitingAccess ? handleResendRequest : handleSendRequest,
+        text: selectedExisitingAccess ? 'Re-Send Request' : 'Send Request',
+        onClick: selectedExisitingAccess ? handleResendRequest : handleSendRequest,
         buttonProps: {
           disabled: !selectedRecipient || isSubjectsMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
           loading: isOperationLoading,
-          'data-dd-action-name': !!selectedExisitingAccess
+          'data-dd-action-name': selectedExisitingAccess
             ? 'Re-Send Bank Statement Request'
             : 'Send Bank Statement Request',
         },
@@ -486,8 +486,14 @@ export const SendBankStatementRequestDrawer = () => {
                     }}
                   >
                     {existingAccessOptions.map((request) => (
-                      <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} pl={2}>
-                        <FormControlLabel key={request.id} value={request.id} control={<Radio />} label={''} />
+                      <Stack
+                        key={request.id}
+                        direction={'row'}
+                        alignItems={'center'}
+                        justifyContent={'space-between'}
+                        pl={2}
+                      >
+                        <FormControlLabel value={request.id} control={<Radio />} label={''} />
                         <Stack flex={2} mr={2}>
                           <Typography variant="small" color="textPrimary" fontWeight="strong">
                             {Object.values(request.subjects)

@@ -38,7 +38,7 @@ export const ApplicationStatusStage = ({
     toggleFactFindAccess({ application: guid });
   }, [guid, toggleFactFindAccess]);
 
-  if (!!applicationUserContext?.isEditApplicationDisabled) {
+  if (applicationUserContext?.isEditApplicationDisabled) {
     return (
       <Stack spacing={1} direction={'row'} alignItems={'center'} mt={1}>
         <Typography variant="h6">{coPilotStatus}</Typography>

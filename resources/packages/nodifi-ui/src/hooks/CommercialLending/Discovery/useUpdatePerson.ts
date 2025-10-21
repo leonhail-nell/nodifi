@@ -3,12 +3,12 @@ import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
 
-type useUpdatePerson = {
+interface IUseUpdatePerson {
   onSuccess?: () => void;
   onError?: () => void;
-};
+}
 
-export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) => {
+export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) => {
   const queryClient = useQueryClient();
 
   return useMutation({

@@ -7,10 +7,6 @@ import { AddressField } from '../../../Forms/AddressField/AddressField.component
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../../../Forms/MaskedPhoneField.component';
 
-export type PersonalDetailsForm = {
-  personalDetails: PersonalDetailsFormSchemaType;
-};
-
 export const PersonalDetailsForm = () => {
   const {
     formState: { errors },

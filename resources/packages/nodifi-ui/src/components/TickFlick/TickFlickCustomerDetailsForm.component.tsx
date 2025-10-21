@@ -5,9 +5,9 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export type TickFlickCustomerDetailsForm = {
+export interface ITickFlickCustomerDetailsForm {
   customerDetails: TickFlickCustomerDetailsFormSchemaType;
-};
+}
 
 export const TickFlickCustomerDetailsForm = () => {
   const {

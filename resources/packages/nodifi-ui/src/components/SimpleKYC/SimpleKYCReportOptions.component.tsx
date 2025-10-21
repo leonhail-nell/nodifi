@@ -28,7 +28,7 @@ export const SimpleKYCReportOptions = ({ value, onClick }: SimpleKYCReportOption
       >
         <Stack direction="row" spacing={2} padding={2} alignItems="center" justifyContent="space-between">
           <Stack>
-            {value == ReportOptions.RunFill ? (
+            {value === ReportOptions.RunFill ? (
               <Box
                 component={'span'}
                 display={'block'}
@@ -74,7 +74,7 @@ export const SimpleKYCReportOptions = ({ value, onClick }: SimpleKYCReportOption
       >
         <Stack direction="row" spacing={2} padding={2} alignItems="center" justifyContent="space-between">
           <Stack>
-            {value == ReportOptions.RunReview ? (
+            {value === ReportOptions.RunReview ? (
               <Box
                 component={'span'}
                 display={'block'}

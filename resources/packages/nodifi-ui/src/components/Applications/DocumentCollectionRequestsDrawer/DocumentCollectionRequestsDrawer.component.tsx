@@ -250,12 +250,12 @@ export const DocumentCollectionRequestsDrawer = () => {
       open={isOpen}
       onClose={handleClose}
       primaryAction={{
-        text: !!selectedExistingRequest ? 'Re-Send Request' : 'Send Request',
-        onClick: () => (!!selectedExistingRequest ? handleUpdateRequest(true) : handleSendRequest()),
+        text: selectedExistingRequest ? 'Re-Send Request' : 'Send Request',
+        onClick: () => (selectedExistingRequest ? handleUpdateRequest(true) : handleSendRequest()),
         buttonProps: {
           disabled: !isValid || !recipientValue || !isConfigurationFilled || isOperationLoading,
           loading: isOperationLoading,
-          'data-dd-action-name': !!selectedExistingRequest
+          'data-dd-action-name': selectedExistingRequest
             ? 'Re-Send Document Collection Request'
             : 'Send Document Collection Request',
         },

@@ -1,15 +1,15 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-type useToggleFactFindAccess = {
+interface IUseToggleFactFindAccess {
   application?: string;
-};
+}
 
 export const useToggleFactFindAccess = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ application }: useToggleFactFindAccess) =>
+    mutationFn: ({ application }: IUseToggleFactFindAccess) =>
       clientApi.patch(`applications/${application}/enablement/client-portal/toggle-fact-find-access`),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'details'] });

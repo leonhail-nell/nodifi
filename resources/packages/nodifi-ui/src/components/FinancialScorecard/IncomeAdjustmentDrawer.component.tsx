@@ -12,7 +12,7 @@ import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-interface IncomeAdjustmentDrawer {
+interface IIncomeAdjustmentDrawer {
   onCancel: (data: IncomeExpenseAdjustmentSchemaType['incomeAdjustments']) => void;
   onDelete: (id: string) => void;
   onClose?: () => void;
@@ -25,7 +25,7 @@ export const IncomeAdjustmentDrawer = ({
   onDelete,
   incomeAdjustments = [],
   periods = [],
-}: IncomeAdjustmentDrawer) => {
+}: IIncomeAdjustmentDrawer) => {
   const [, close, isOpen] = useModal(Modal.IncomeExpenseAdjustmentDrawer);
 
   const methods = useForm<IncomeExpenseAdjustmentSchemaType>({

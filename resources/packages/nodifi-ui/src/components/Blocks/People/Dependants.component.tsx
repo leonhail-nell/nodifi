@@ -6,7 +6,7 @@ import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../../Forms/MaskedNumberField.component';
 
-export type Dependants = {
+export type IDependants = {
   dependants: DependantsSchemaType;
 };
 
@@ -15,7 +15,7 @@ export const Dependants = ({ showDescription }: { showDescription?: boolean }) =
     watch,
     control,
     formState: { errors },
-  } = useFormContext<Dependants>();
+  } = useFormContext<IDependants>();
 
   const { fields, append, remove } = useFieldArray({
     control,

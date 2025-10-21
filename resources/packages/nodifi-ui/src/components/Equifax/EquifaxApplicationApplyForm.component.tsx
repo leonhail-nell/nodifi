@@ -169,6 +169,7 @@ export const EquifaxApplicationApplyForm = ({
                 <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={1} paddingInline={1}>
                   {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
                     <Controller
+                      key={scorecard}
                       name={`scorecardId`}
                       control={control}
                       render={({ field: { onChange, ...field } }) => (

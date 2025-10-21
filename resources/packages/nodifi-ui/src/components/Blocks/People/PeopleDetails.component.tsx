@@ -11,10 +11,6 @@ import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
-export type PeopleDetails = {
-  personalDetails: PeopleDetailsSchemaType;
-};
-
 export const PeopleDetails = () => {
   const {
     formState: { errors },

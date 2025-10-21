@@ -17,12 +17,12 @@ import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component
 import { MaskedField } from '../../../Forms/MaskedField.component';
 import { TextEditorField } from '../../../Forms/TextEditorField/TextEditorField.component';
 
-type CommercialEntityForm = {
+interface ICommercialEntityForm {
   enableSearch?: boolean;
   isTrust?: boolean;
-};
+}
 
-export const CommercialEntityForm = ({ isTrust, enableSearch = false }: CommercialEntityForm) => {
+export const CommercialEntityForm = ({ isTrust, enableSearch = false }: ICommercialEntityForm) => {
   const [open, close] = useModal(Modal.SearchAbnDrawer);
   const { isNodifi } = usePlatformContext();
 

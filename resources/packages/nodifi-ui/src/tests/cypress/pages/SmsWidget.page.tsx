@@ -76,7 +76,7 @@ export const SmsWidgetPage = () => {
         console.error('Form errors: ', errors);
       }
     )();
-  }, [addNotification, handleSubmit, recipients, reset, sendSms, , isSendSmsLoading, sms?.smsSender]);
+  }, [addNotification, handleSubmit, recipients, reset, sendSms, isSendSmsLoading, sms?.smsSender]);
 
   const handleLoadNextPage = useCallback(() => {
     setRowsPerPage((prev) => prev + 50);

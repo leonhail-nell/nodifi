@@ -52,7 +52,7 @@ export const ApiSubmissions = () => {
                     <TableCell width={'25%'}>{submission.lender.name}</TableCell>
                     <TableCell width={'25%'}>{submission.submittedBy?.name ?? '-'}</TableCell>
                     <TableCell width={'15%'}>
-                      {!!submission.externalReference ? submission.externalReference : '-'}
+                      {submission.externalReference ? submission.externalReference : '-'}
                     </TableCell>
                     <TableCell width={'25%'}>
                       <Typography variant="small" color="text.secondary">

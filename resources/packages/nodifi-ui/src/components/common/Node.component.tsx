@@ -12,7 +12,7 @@ import { formatAbn, formatAcn, formatPhoneWithPattern, NODE_HEIGHT, NODE_WIDTH }
 import { ReactNode } from 'react';
 import { NodeData } from '../../types';
 
-type Node = {
+interface INode {
   data: NodeData;
   onClick?: () => void;
   onClickBack?: () => void;
@@ -26,7 +26,7 @@ type Node = {
   renderTopHandle?: ReactNode;
   renderBottomHandle?: ReactNode;
   renderControl?: false | ReactNode;
-};
+}
 
 const NodeBack = ({ onClick }: { onClick?: () => void }) => {
   return (
@@ -252,7 +252,7 @@ export const Node = ({
   hideDeleteAction = false,
   roleTreeNode = false,
   data,
-}: Node) => {
+}: INode) => {
   const {
     entityName,
     nodeId,

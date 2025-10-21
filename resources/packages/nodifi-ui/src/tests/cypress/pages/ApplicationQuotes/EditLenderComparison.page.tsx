@@ -250,7 +250,7 @@ const EditLenderComparison = () => {
 
   const handleClickRowResult = useCallback(
     (row: QuoteResultsTableData) => {
-      if (!!application?.applicationUserContext?.isEditApplicationDisabled) {
+      if (application?.applicationUserContext?.isEditApplicationDisabled) {
         addNotification({
           severity: 'warning',
           description: 'Unable to set the lender while application disabled.',

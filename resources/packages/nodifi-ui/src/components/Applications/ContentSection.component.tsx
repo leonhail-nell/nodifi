@@ -54,7 +54,7 @@ export const ContentSection = ({
   children,
   ...rest
 }: ContentSectionPanelProps): ReactElement => {
-  const computedEnabled = !!onEnabled ? enabled : true;
+  const computedEnabled = onEnabled ? enabled : true;
   return (
     <StyledAccordion
       onChange={(_, isExpanded) => {

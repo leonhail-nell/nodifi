@@ -17,10 +17,6 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 const MAX_SELECTED_SCORECARD = 3;
 
-export type EquifaxReportsApplyOptions = {
-  reportsApplyOptions: EquifaxReportsApplyOptionsSchemaType;
-};
-
 interface EquifaxReportsApplyOptionsProps {
   breakPoints?: LayoutGridProps['breakPoints'];
 }

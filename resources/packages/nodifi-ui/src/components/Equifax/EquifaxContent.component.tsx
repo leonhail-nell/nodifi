@@ -67,7 +67,7 @@ export const EquifaxContent = () => {
               <TabPanel value={EquifaxTabs.AvailableReports} sx={{ padding: 0 }}>
                 <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }} paddingTop={2}>
                   {availableProducts.map((product) => (
-                    <EquifaxReportCard product={product} onClick={handleNavigate} />
+                    <EquifaxReportCard key={product.title} product={product} onClick={handleNavigate} />
                   ))}
                 </LayoutGrid>
               </TabPanel>
@@ -104,7 +104,7 @@ export const EquifaxContent = () => {
 
             <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }} paddingTop={2}>
               {availableProducts.map((product) => (
-                <EquifaxReportCard product={product} />
+                <EquifaxReportCard key={product.title} product={product} />
               ))}
             </LayoutGrid>
           </PageContent>

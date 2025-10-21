@@ -3,7 +3,7 @@ import { FieldPath, FieldValues } from 'react-hook-form';
 import { CheckboxField } from './CheckboxField.component';
 import { CurrencyField, CurrencyFieldProps } from './CurrencyField.component';
 
-export interface CurrencyFieldWithCheckbox<
+export interface ICurrencyFieldWithCheckbox<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > extends CurrencyFieldProps<TFieldValues, TName> {
@@ -18,7 +18,7 @@ export const CurrencyFieldWithCheckbox = <
   checkboxName,
   checkboxLabel,
   ...rest
-}: CurrencyFieldWithCheckbox<TFieldValues, TName>) => {
+}: ICurrencyFieldWithCheckbox<TFieldValues, TName>) => {
   return (
     <CurrencyField
       {...rest}

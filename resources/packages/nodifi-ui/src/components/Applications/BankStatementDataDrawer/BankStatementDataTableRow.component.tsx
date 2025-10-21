@@ -63,6 +63,7 @@ export const BankStatementDataTableRow = <T extends FieldValues>({
             >
               {Object.values(BankStatementToggleOptions).map((option) => (
                 <ToggleButton
+                  key={option}
                   value={option}
                   disabled={option === BankStatementToggleOptions.bankStatement && !bankStatementValue}
                   sx={(theme) => ({

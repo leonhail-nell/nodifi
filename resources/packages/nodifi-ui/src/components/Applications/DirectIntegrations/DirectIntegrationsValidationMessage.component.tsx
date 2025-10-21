@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 export const DirectIntegrationsValidationMessage = ({ validationIssues }: { validationIssues: number }) => {
   const validation = useMemo(
     () =>
-      !!validationIssues
+      validationIssues
         ? {
             icon: WarningAmber,
             message: `${validationIssues} Validation ${validationIssues > 1 ? 'issues' : 'issue'} found.`,
@@ -19,7 +19,7 @@ export const DirectIntegrationsValidationMessage = ({ validationIssues }: { vali
   );
   return (
     <Stack spacing={2}>
-      <Alert severity={!!validationIssues ? 'warning' : 'info'} icon={<validation.icon fontSize={'small'} />}>
+      <Alert severity={validationIssues ? 'warning' : 'info'} icon={<validation.icon fontSize={'small'} />}>
         <Typography>{validation.message}</Typography>
       </Alert>
       <Typography>Please review any validation issues prior to submitting the application.</Typography>

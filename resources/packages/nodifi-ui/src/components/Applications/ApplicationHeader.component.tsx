@@ -113,7 +113,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      if (!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
+      if (applicationData?.applicationUserContext?.isEditApplicationDisabled) {
         return;
       }
 
@@ -131,7 +131,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const handleEditStatus = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      if (!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
+      if (applicationData?.applicationUserContext?.isEditApplicationDisabled) {
         return;
       }
 

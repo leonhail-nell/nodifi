@@ -10,9 +10,9 @@ import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
-export type VendorDetails = {
+export interface IVendorDetails {
   vendorDetails: VendorDetailsSchemaType;
-};
+}
 
 export const VendorDetails = () => {
   const {
@@ -55,7 +55,7 @@ export const VendorDetails = () => {
 
   const handleVendorTypeChange = useCallback(
     (_: unknown, value: TypeOfEnumsPurchasesVendorType) => {
-      if (value == EnumsPurchasesVendorType.Private) {
+      if (value === EnumsPurchasesVendorType.Private) {
         setValue('vendorDetails.vendorBusiness', '');
       }
     },

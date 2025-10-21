@@ -210,7 +210,7 @@ export const EquifaxBusinessReportDrawer = ({
               <Stack spacing={3}>
                 <EquifaxThemeProvider>
                   {availableProducts.map((product) => (
-                    <EquifaxReportCard product={product} onClick={handleProductSelection} />
+                    <EquifaxReportCard key={product.title} product={product} onClick={handleProductSelection} />
                   ))}
                 </EquifaxThemeProvider>
               </Stack>

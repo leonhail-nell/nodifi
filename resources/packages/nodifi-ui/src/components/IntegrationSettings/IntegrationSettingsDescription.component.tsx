@@ -16,20 +16,20 @@ import { WisrSettingsDescription } from './LenderSettingsDescription/WisrSetting
 
 export const IntegrationSettingsDescription = ({ connectorTypeSlug }: { connectorTypeSlug: string }) => {
   const InformationForms = new Map<string, ReactElement>([
-    [EnumsConnectorTypeSlug.SocietyOne, <SocietyOneSettingsDescription />],
-    [EnumsConnectorTypeSlug.Morris, <MorrisSettingsDescription />],
-    [EnumsConnectorTypeSlug.FinanceOne, <FinanceOneSettingsDescription />],
-    [EnumsConnectorTypeSlug.Capital, <CapitalSettingsDescription />],
-    [EnumsConnectorTypeSlug.Macquarie, <MacquarieSettingsDescription />],
-    [EnumsConnectorTypeSlug.Money3, <Money3SettingsDescription />],
-    [EnumsConnectorTypeSlug.MoneyPlace, <MoneyPlaceSettingsDescription />],
-    [EnumsConnectorTypeSlug.NowFinance, <NowFinanceSettingsDescription />],
-    [EnumsConnectorTypeSlug.Pepper, <PepperSettingsDescription />],
-    [EnumsConnectorTypeSlug.PlentiSecured, <PlentiSettingsDescription isSecured />],
-    [EnumsConnectorTypeSlug.PlentiUnsecured, <PlentiSettingsDescription />],
-    [EnumsConnectorTypeSlug.SimpleKyc, <SimpleKycSettingsDescription />],
-    [EnumsConnectorTypeSlug.Westpac, <WestpacSettingsDescription />],
-    [EnumsConnectorTypeSlug.Wisr, <WisrSettingsDescription />],
+    [EnumsConnectorTypeSlug.SocietyOne, <SocietyOneSettingsDescription key="society-one" />],
+    [EnumsConnectorTypeSlug.Morris, <MorrisSettingsDescription key="morris" />],
+    [EnumsConnectorTypeSlug.FinanceOne, <FinanceOneSettingsDescription key="finance-one" />],
+    [EnumsConnectorTypeSlug.Capital, <CapitalSettingsDescription key="capital" />],
+    [EnumsConnectorTypeSlug.Macquarie, <MacquarieSettingsDescription key="macquarie" />],
+    [EnumsConnectorTypeSlug.Money3, <Money3SettingsDescription key="money3" />],
+    [EnumsConnectorTypeSlug.MoneyPlace, <MoneyPlaceSettingsDescription key="money-place" />],
+    [EnumsConnectorTypeSlug.NowFinance, <NowFinanceSettingsDescription key="now-finance" />],
+    [EnumsConnectorTypeSlug.Pepper, <PepperSettingsDescription key="pepper" />],
+    [EnumsConnectorTypeSlug.PlentiSecured, <PlentiSettingsDescription key="plenti-secured" isSecured />],
+    [EnumsConnectorTypeSlug.PlentiUnsecured, <PlentiSettingsDescription key="plenti-unsecured" />],
+    [EnumsConnectorTypeSlug.SimpleKyc, <SimpleKycSettingsDescription key="simple-kyc" />],
+    [EnumsConnectorTypeSlug.Westpac, <WestpacSettingsDescription key="westpac" />],
+    [EnumsConnectorTypeSlug.Wisr, <WisrSettingsDescription key="wisr" />],
   ]);
 
   return InformationForms.get(connectorTypeSlug) || null;

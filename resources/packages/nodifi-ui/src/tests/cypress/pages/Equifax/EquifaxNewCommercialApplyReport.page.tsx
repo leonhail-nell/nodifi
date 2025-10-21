@@ -31,6 +31,8 @@ const newScoreSeekerReportSchema = z.object({
   reportRequestDetails: EquifaxReportRequestDetailsSchema,
 });
 
+type NewScoreSeekerReportType = z.infer<typeof newScoreSeekerReportSchema>;
+
 export const EquifaxNewCommercialApplyReportPage = () => {
   const [loading, setLoading] = useState(false);
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
@@ -38,7 +40,7 @@ export const EquifaxNewCommercialApplyReportPage = () => {
   const params = useParams();
   const { data: reportData, isSuccess } = useEquifaxGetApplyReport(params?.id);
 
-  const methods = useForm<EquifaxReportsApplyOptions & EquifaxReportRequestDetails>({
+  const methods = useForm<NewScoreSeekerReportType>({
     resolver: zodResolver(newScoreSeekerReportSchema),
     defaultValues: {
       reportsApplyOptions: {
@@ -100,7 +102,7 @@ export const EquifaxNewCommercialApplyReportPage = () => {
 
   const reportMethodValue = watch('reportRequestDetails.reportMethod');
 
-  const handleRunReport = async (values: EquifaxReportsApplyOptions & EquifaxReportRequestDetails) => {
+  const handleRunReport = async (values: NewScoreSeekerReportType) => {
     const { previousAddress } = values.reportRequestDetails;
 
     setLoading(true);

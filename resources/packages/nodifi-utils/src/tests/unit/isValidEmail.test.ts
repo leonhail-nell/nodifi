@@ -8,6 +8,6 @@ describe('isValidEmail function', () => {
     expect(isValidEmail('123456')).toBe(false);
     expect(isValidEmail('john_doe15@lmg.broker')).toBe(true);
     expect(isValidEmail('firstname+lastname@example.com')).toBe(true);
-    expect(isValidEmail('()<>[]:;@\,!\"example.com')).toBe(true);
+    expect(isValidEmail('()<>[]:;@,!"example.com')).toBe(true);
   });
 });

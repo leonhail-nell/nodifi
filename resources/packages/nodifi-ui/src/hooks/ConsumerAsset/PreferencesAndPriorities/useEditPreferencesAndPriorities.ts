@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-type EditPreferencesAndPrioritiesRequest = {
+interface IEditPreferencesAndPrioritiesRequest {
   application: string;
   preferences?: {
     preferredLoanAmount: string;
@@ -19,19 +19,19 @@ type EditPreferencesAndPrioritiesRequest = {
     customerPriorities: string[];
     otherCustomerPriorities: string;
   };
-};
+}
 
-type useEditPreferencesAndPriorities = {
+interface IUseEditPreferencesAndPriorities {
   onSuccess?: () => void;
   onError?: () => void;
-};
+}
 
-export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: useEditPreferencesAndPriorities = {}) => {
+export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: IUseEditPreferencesAndPriorities = {}) => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useEditPreferencesAndPriorities'],
-    mutationFn: ({ application, preferences, priorities }: EditPreferencesAndPrioritiesRequest) =>
+    mutationFn: ({ application, preferences, priorities }: IEditPreferencesAndPrioritiesRequest) =>
       clientApi.patch(`applications/${application}/forms/preferences-and-priorities`, {
         preferences,
         priorities,

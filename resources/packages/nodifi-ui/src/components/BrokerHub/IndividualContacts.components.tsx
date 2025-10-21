@@ -66,7 +66,7 @@ export const IndividualContacts = ({ contacts }: IndividualContactsProps) => {
             <LayoutGrid spacing={{ xs: 2, sm: 4 }} breakPoints={{ xs: 12, md: 6 }}>
               {filteredContacts[name]?.map((item: Contact) => {
                 return (
-                  <Stack spacing={2}>
+                  <Stack key={item.email} spacing={2}>
                     <Stack direction="row" spacing={2}>
                       <Stack sx={{ flex: 1 }} spacing={1}>
                         <Typography variant="body2">{item.name}</Typography>

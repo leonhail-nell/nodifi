@@ -86,7 +86,7 @@ export const FinancialScorecardReadOnly = ({ scorecardData }: FinancialScorecard
             <Typography variant="body2">Net Profit Before Tax</Typography>
           </TableCell>
           {periods.map((period) => (
-            <TableCell>
+            <TableCell key={period.year}>
               <Typography align="right">{period.netProfitBeforeTax.currency}</Typography>
             </TableCell>
           ))}
@@ -169,7 +169,7 @@ export const FinancialScorecardReadOnly = ({ scorecardData }: FinancialScorecard
               <Box paddingLeft={3}>{collectedIncomeAdjustment.description}</Box>
             </TableCell>
             {periods.map((period) => (
-              <TableCell width={DEFAULT_COLUMN_WIDTH} align={'right'}>
+              <TableCell key={period.year} width={DEFAULT_COLUMN_WIDTH} align={'right'}>
                 {period.incomeExpenseAdjustments?.find((adjustment) => adjustment.id === collectedIncomeAdjustment.id)
                   ?.amount?.currency ?? '$0'}
               </TableCell>

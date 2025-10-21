@@ -7,10 +7,6 @@ import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component
 import { MaskedNumberField } from '../../../Forms/MaskedNumberField.component';
 import { TextEditorField } from '../../../Forms/TextEditorField/TextEditorField.component';
 
-export type QuestionnaireBlock = {
-  questionBlock: QuestionnaireBlockSchemaType;
-};
-
 export const QuestionnaireBlock = () => {
   const {
     formState: { errors },

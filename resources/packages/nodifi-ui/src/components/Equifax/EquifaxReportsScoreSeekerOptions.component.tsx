@@ -21,10 +21,6 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 const MAX_SELECTED_SCORECARD = 3;
 
-export type EquifaxReportsScoreSeekerOptions = {
-  scoreSeekerOptions: EquifaxReportsScoreSeekerOptionsSchemaType;
-};
-
 interface EquifaxReportsScoreSeekerOptionsProps {
   breakPoints?: LayoutGridProps['breakPoints'];
 }

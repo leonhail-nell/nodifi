@@ -3,12 +3,8 @@ import { formatCurrency } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { PurchasePriceSchemaType, SecuritiesEditFormSchemaType } from '../../../schemas';
+import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
-
-export type PurchasePrice = {
-  purchasePrice: PurchasePriceSchemaType;
-};
 
 export const PurchasePrice = () => {
   const { control, register, watch, setValue } = useFormContext<SecuritiesEditFormSchemaType>();

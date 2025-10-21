@@ -19,7 +19,7 @@ export const IncomeSummaryTable = ({ incomes = [] }: IncomeSummaryTableProps) =>
           </TableRow>
         </TableHead>
         <TableBody>
-          {!!incomes.length ? (
+          {incomes.length ? (
             incomes.map((income) => (
               <StyledTableRow noHover noCursor key={income.id}>
                 <TableCell>{income.situation && t(income.situation, { ns: 'incomeSituationTypes' })}</TableCell>

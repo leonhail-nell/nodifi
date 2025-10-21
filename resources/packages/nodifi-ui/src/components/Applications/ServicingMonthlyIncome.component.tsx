@@ -26,7 +26,7 @@ export const ServicingMonthlyIncome = () => {
         </TableHead>
         <TableBody>
           {servicingDetails?.incomes.map((income) => (
-            <StyledTableRow noCursor noHover>
+            <StyledTableRow key={income.name} noCursor noHover>
               <TableCell>{income.name}</TableCell>
               <TableCell align={'right'}>{income.totalPrimaryIncome?.currency}</TableCell>
               <TableCell align={'right'}>{income.totalSecondaryIncome?.currency}</TableCell>

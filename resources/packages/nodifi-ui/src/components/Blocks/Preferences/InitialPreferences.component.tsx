@@ -9,10 +9,6 @@ import { CurrencyField } from '../../Forms/CurrencyField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
-export type InitialPreferences = {
-  initialPreferences: InitialPreferencesSchemaType;
-};
-
 type InitialPreferencesProps = {
   loanType?: App.Data.Applications.LoanData['loanType'];
 };

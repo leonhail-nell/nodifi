@@ -1,14 +1,14 @@
 import { MouseEvent, createContext, useContext } from 'react';
 
-export type CheckButtonGroupContext = {
+export interface ICheckButtonGroupContext {
   onChange?: (event: MouseEvent<HTMLButtonElement>, buttonValue: string) => void;
   value: string[];
-};
+}
 
-export const CheckButtonGroupContext = createContext<CheckButtonGroupContext | null>(null);
+export const CheckButtonGroupContext = createContext<ICheckButtonGroupContext | null>(null);
 
 export const useCheckButtonGroupContext = () => {
-  const context = useContext(CheckButtonGroupContext) as CheckButtonGroupContext | null;
+  const context = useContext(CheckButtonGroupContext) as ICheckButtonGroupContext | null;
 
   if (!context) {
     throw new Error('useCheckButtonGroupContext must be used within a CheckButtonGroupProvider');

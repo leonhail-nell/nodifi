@@ -180,24 +180,22 @@ export const EditBidSecondaryLenderDrawer = () => {
               )}
             />
 
-            {true && (
-              <FieldWrapper
-                fieldId={'balloon'}
-                label={'Balloon'}
-                error={!!errors.balloon}
-                errorMessage={errors.balloon?.message}
-                renderField={(error, id) => (
-                  <CurrencyField
-                    id={id}
-                    control={control}
-                    name={'balloon'}
-                    error={error}
-                    decimalScale={2}
-                    placeholder={'0.00'}
-                  />
-                )}
-              />
-            )}
+            <FieldWrapper
+              fieldId={'balloon'}
+              label={'Balloon'}
+              error={!!errors.balloon}
+              errorMessage={errors.balloon?.message}
+              renderField={(error, id) => (
+                <CurrencyField
+                  id={id}
+                  control={control}
+                  name={'balloon'}
+                  error={error}
+                  decimalScale={2}
+                  placeholder={'0.00'}
+                />
+              )}
+            />
 
             <FieldWrapper
               fieldId={'customerRate'}
@@ -234,32 +232,30 @@ export const EditBidSecondaryLenderDrawer = () => {
               )}
             />
 
-            {true && (
-              <FieldWrapper
-                fieldId={'paymentTerms'}
-                label={'Payment Terms'}
-                error={!!errors.paymentTerms}
-                errorMessage={errors.paymentTerms?.message}
-                renderField={(error, id) => (
-                  <Controller
-                    control={control}
-                    name={'paymentTerms'}
-                    render={({ field: { ref, onChange, value, ...field } }) => (
-                      <Autocomplete
-                        id={id}
-                        onChange={(_, data) => {
-                          onChange(data?.value ?? null);
-                        }}
-                        value={PaymentTermOptions?.find((option) => option.value === value) ?? null}
-                        isOptionEqualToValue={(option, value) => option.value === value?.value}
-                        options={PaymentTermOptions}
-                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                      />
-                    )}
-                  />
-                )}
-              />
-            )}
+            <FieldWrapper
+              fieldId={'paymentTerms'}
+              label={'Payment Terms'}
+              error={!!errors.paymentTerms}
+              errorMessage={errors.paymentTerms?.message}
+              renderField={(error, id) => (
+                <Controller
+                  control={control}
+                  name={'paymentTerms'}
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id={id}
+                      onChange={(_, data) => {
+                        onChange(data?.value ?? null);
+                      }}
+                      value={PaymentTermOptions?.find((option) => option.value === value) ?? null}
+                      isOptionEqualToValue={(option, value) => option.value === value?.value}
+                      options={PaymentTermOptions}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                    />
+                  )}
+                />
+              )}
+            />
 
             <FieldWrapper
               fieldId={'monthlyAccountFees'}

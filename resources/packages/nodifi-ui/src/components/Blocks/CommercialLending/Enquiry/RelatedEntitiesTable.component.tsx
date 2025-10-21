@@ -9,28 +9,28 @@ interface RelatedEntitiesTableProps {
   isRelatedEntitiesError?: boolean;
 }
 
+const RelatedEntityRow = memo(({ row }: { row: App.Data.Applications.BusinessData }) => {
+  return (
+    <TableRow>
+      <TableCell>
+        <Typography>{row.registeredBusinessName}</Typography>
+      </TableCell>
+      <TableCell>
+        <Typography>{row.kind?.name}</Typography>
+      </TableCell>
+      <TableCell>
+        <Typography>{row.natureOfBusiness}</Typography>
+      </TableCell>
+    </TableRow>
+  );
+});
+
 export const RelatedEntitiesTable = ({
   relatedEntities,
   isRelatedEntitiesError,
   isRelatedEntitiesLoading,
   isRelatedEntitiesSuccess,
 }: RelatedEntitiesTableProps) => {
-  const RelatedEntityRow = memo(({ row }: { row: App.Data.Applications.BusinessData }) => {
-    return (
-      <TableRow>
-        <TableCell>
-          <Typography>{row.registeredBusinessName}</Typography>
-        </TableCell>
-        <TableCell>
-          <Typography>{row.kind?.name}</Typography>
-        </TableCell>
-        <TableCell>
-          <Typography>{row.natureOfBusiness}</Typography>
-        </TableCell>
-      </TableRow>
-    );
-  });
-
   return (
     <Stack direction={'column'} justifyContent={'space-between'} spacing={2}>
       <Typography variant={'h4'}>Related Entities</Typography>
@@ -70,7 +70,7 @@ export const RelatedEntitiesTable = ({
 
           {isRelatedEntitiesSuccess &&
             !!relatedEntities.length &&
-            relatedEntities.map((entity) => <RelatedEntityRow row={entity} />)}
+            relatedEntities.map((entity) => <RelatedEntityRow key={entity.id} row={entity} />)}
         </TableBody>
       </Table>
     </Stack>

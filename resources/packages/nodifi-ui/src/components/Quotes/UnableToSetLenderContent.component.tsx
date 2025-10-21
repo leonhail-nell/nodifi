@@ -5,11 +5,11 @@ import { useMemo } from 'react';
 import { CalculatorProductTypes } from '../../constants';
 import { useApplicationType } from '../../hooks';
 
-interface UnableToSetLenderContentProps {
+interface IUnableToSetLenderContentProps {
   productType: TypeOfEnumsApplicationsProductType;
 }
 
-export const UnableToSetLenderContent = ({ productType }: UnableToSetLenderContentProps) => {
+export const UnableToSetLenderContent = ({ productType }: IUnableToSetLenderContentProps) => {
   const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness } = useApplicationType();
 
   const applicationType = useMemo(() => {
@@ -41,7 +41,7 @@ export const UnableToSetLenderContent = ({ productType }: UnableToSetLenderConte
         };
       }
 
-      if (calculatorProductType(productType) == CalculatorProductTypes.commercial && isIndividualNotForBusiness) {
+      if (calculatorProductType(productType) === CalculatorProductTypes.commercial && isIndividualNotForBusiness) {
         return {
           productType: CalculatorProductTypes.consumer,
           applicationType: 'for business use.',

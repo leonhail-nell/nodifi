@@ -1,4 +1,4 @@
-import { ButtonProps as MUIButtonProps } from '@mui/material';
+import { ButtonProps as MUIButtonProps } from "@mui/material";
 
 export type DataAttributes = {
   [key: `data-${string}`]: string | boolean | number | undefined;

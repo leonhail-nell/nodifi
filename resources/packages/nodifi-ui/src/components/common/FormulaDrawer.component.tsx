@@ -65,7 +65,7 @@ export const FormulaDrawer = () => {
         <Divider />
         <Stack>
           {filteredFormulas?.map((formula: App.Data.FormulaData) => (
-            <ListItem divider sx={{ px: 3 }}>
+            <ListItem key={formula.title} divider sx={{ px: 3 }}>
               <ListItemText>
                 <Typography variant="body2">{formula.title}</Typography>
                 {formula?.subtitle && <Typography variant="small">{formula.subtitle}</Typography>}

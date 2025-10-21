@@ -6,9 +6,9 @@ type TypeSelectorValue = {
   parentKind: TypeOfNodifiEnumKindsIncome;
 };
 
-type IncomeTypeSelector = {
+interface IIncomeTypeSelector {
   onSelected?: (item: AccordionSelectorItem<TypeSelectorValue>) => void;
-};
+}
 
 export const incomeTypes: AccordionSelectorItem<TypeSelectorValue>[] = [
   {
@@ -235,6 +235,6 @@ export const incomeTypes: AccordionSelectorItem<TypeSelectorValue>[] = [
   },
 ];
 
-export const IncomeTypeSelector = ({ onSelected }: IncomeTypeSelector) => {
+export const IncomeTypeSelector = ({ onSelected }: IIncomeTypeSelector) => {
   return <AccordionSelector items={incomeTypes} onClick={onSelected} collapsed />;
 };

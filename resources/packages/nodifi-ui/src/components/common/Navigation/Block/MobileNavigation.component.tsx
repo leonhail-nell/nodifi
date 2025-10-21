@@ -13,7 +13,7 @@ interface StyledMobileNavigationProps {
   pattern?: string;
 }
 
-interface StyledMobileNavigationItem {
+interface IStyledMobileNavigationItem {
   currentPage?: string;
   route?: string;
 }
@@ -39,7 +39,7 @@ const StyledMobileNavigation = styled(Stack, {
 
 const StyledMobileNavigationItem = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
-})<StyledMobileNavigationItem>(({ theme, currentPage, route }) => ({
+})<IStyledMobileNavigationItem>(({ theme, currentPage, route }) => ({
   backgroundColor: currentPage && currentPage === route ? theme.palette.grey[300] : 'transparent',
   color: theme.palette.text.primary,
   alignItems: 'center',
