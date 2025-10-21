@@ -72,8 +72,9 @@ describe(DecomposeQuery::class, function () {
         $result = new DecomposeQuery($bedrockClient)->__invoke('Can a 20 year old on Centrelink apply for a car loan?', $interaction);
 
         expect($result)
-            ->toHaveCount(2)
-            ->and($result->first())->toBe('Can a 20 year old apply for a car loan')
+            ->toHaveCount(3)
+            ->and($result->first())->toBe('Can a 20 year old on Centrelink apply for a car loan?')
+            ->and($result->get(1))->toBe('Can a 20 year old apply for a car loan')
             ->and($result->last())->toBe('Can someone on Centrelink apply for a car loan');
     });
 
@@ -96,8 +97,9 @@ describe(DecomposeQuery::class, function () {
         $result = new DecomposeQuery($bedrockClient)->__invoke('What are the car loan requirements?', $interaction);
 
         expect($result)
-            ->toHaveCount(1)
-            ->and($result->first())->toBe('What are the car loan requirements');
+            ->toHaveCount(2)
+            ->and($result->first())->toBe('What are the car loan requirements?')
+            ->and($result->get(1))->toBe('What are the car loan requirements');
     });
 
     it('falls back to original query when response is empty', function () {
@@ -150,12 +152,13 @@ describe(DecomposeQuery::class, function () {
             createBedrockResponse($structuredResponse),
         ]);
 
-        $result = new DecomposeQuery($bedrockClient)->__invoke('multiline test query', $interaction);
+        $result = new DecomposeQuery($bedrockClient)->__invoke('multiline test query - complex user query', $interaction);
 
         expect($result)
-            ->toHaveCount(3)
-            ->and($result->first())->toBe('Multiline test query')
-            ->and($result->get(1))->toBe("First query with\nmultiple lines")
+            ->toHaveCount(4)
+            ->and($result->first())->toBe('multiline test query - complex user query')
+            ->and($result->get(1))->toBe('Multiline test query')
+            ->and($result->get(2))->toBe("First query with\nmultiple lines")
             ->and($result->last())->toBe('Second query');
     });
 
@@ -198,9 +201,10 @@ describe(DecomposeQuery::class, function () {
         $result = new DecomposeQuery($bedrockClient)->__invoke('test with empty queries', $interaction);
 
         expect($result)
-            ->toHaveCount(3)
-            ->and($result->first())->toBe('Valid query')
-            ->and($result->get(1))->toBe('Valid query 1')
+            ->toHaveCount(4)
+            ->and($result->first())->toBe('test with empty queries')
+            ->and($result->get(1))->toBe('Valid query')
+            ->and($result->get(2))->toBe('Valid query 1')
             ->and($result->last())->toBe('Another valid query');
     });
 

@@ -80,24 +80,26 @@ final readonly class DecomposeQuery
         ])->render();
     }
 
-    private function parseDecompositionResponse(string $responseContent, string $fallbackQuery): Collection
+    private function parseDecompositionResponse(string $responseContent, string $userQuery): Collection
     {
+        $fallbackQuery = collect([$userQuery]);
+
         Log::info('Decomposed response content', ['content' => $responseContent]);
 
         if (empty($responseContent)) {
             Log::warning('Empty decomposition response, using fallback query');
 
-            return collect([$fallbackQuery]);
+            return $fallbackQuery;
         }
 
         $xmlContent = "<root>{$responseContent}</root>";
 
         try {
             $reader = XmlReader::fromString($xmlContent);
-            $queryValues = collect($reader->value('generated_queries')->get());
+            $generatedQueries = collect($reader->value('generated_queries')->get());
             $standaloneQuestion = collect($reader->value('standalone_question')->get());
 
-            $subQueries = $queryValues->pluck('query')
+            $subQueries = $generatedQueries->pluck('query')
                 ->flatten()
                 ->map(fn ($query) => trim($query))
                 ->filter()
@@ -105,16 +107,20 @@ final readonly class DecomposeQuery
 
             if ($subQueries->isEmpty()) {
                 Log::warning('No sub-queries extracted, using original query only', [
-                    'original_query' => $fallbackQuery,
+                    'original_query' => $userQuery,
                 ]);
 
-                return collect([$fallbackQuery]);
+                return $fallbackQuery;
             }
 
-            $allQueries = $standaloneQuestion->concat($subQueries)->unique()->values();
+            $allQueries = $fallbackQuery
+                ->concat($standaloneQuestion)
+                ->concat($subQueries)
+                ->unique()
+                ->values();
 
             Log::info('Query decomposition completed', [
-                'standalone_query' => $fallbackQuery,
+                'standalone_query' => $userQuery,
                 'sub_queries' => $subQueries->toArray(),
                 'total_queries' => $allQueries->count(),
                 'queries_for_retrieval' => $allQueries->toArray(),
@@ -125,10 +131,10 @@ final readonly class DecomposeQuery
             Log::error('Failed to parse decomposition XML response', [
                 'error' => $e->getMessage(),
                 'content' => $responseContent,
-                'fallback_query' => $fallbackQuery,
+                'fallback_query' => $userQuery,
             ]);
 
-            return collect([$fallbackQuery]);
+            return $fallbackQuery;
         }
     }
 }
