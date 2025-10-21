@@ -1209,3 +1209,46 @@ it('creates an opportunity in NodifiCRM when comes through as a Loan Options wit
 
     expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
 });
+
+it('prevents syncing the opportunity if the referred to hub does not have an group app manager', function () {
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+    ]);
+
+    $hubWithoutGam = ReferralHub::factory()
+        ->open()
+        ->supportsCoPilots()
+        ->withLoanType(ReferralHubLoanType::CommercialAsset)
+        ->for(Group::factory()->nodifiCrm()->create()) // Group without GAM
+        ->create([
+            'name' => 'Hub Without GAM',
+        ]);
+
+    $introducer = User::factory()->create([
+        'id' => '885043203943370752',
+        'first_name' => 'Distinguished',
+        'last_name' => 'Introducer',
+        'email' => 'distinguished.introducer@lmgaf.test',
+    ]);
+
+    $application = Application::factory()->create([
+        'id' => '885042140821524480',
+        'owner_user_id' => $this->owner->id,
+        'group_id' => $this->coPilotHub->group->id,
+        'referred_by_id' => $introducer->id,
+        'referred_to_id' => $hubWithoutGam->id,
+    ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'Yes',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => '0400000000',
+        'purchase_1_purchase_price' => 32000,
+        'form' => Form::afxCoPilot()->value,
+        'application_id' => $application->id,
+    ]);
+
+    PushApplicationToNodifiCrm::dispatchSync($application);
+})->throws(RuntimeException::class, 'Referred Application requires Group App Manager on referral hub group');

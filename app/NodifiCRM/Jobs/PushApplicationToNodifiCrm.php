@@ -49,9 +49,13 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
         $introducerAccountId = null;
         $introducerContactId = null;
 
-        if (filled($this->application->referredBy)) {
-            $ownerId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $this->application->owner_user_id)), 'records.0.Id');
-            SyncIntroducer::dispatchSync($introducer = $this->application->referredBy, $this->application->owner);
+        if (filled($this->application->referredBy) && filled($this->application->referredTo)) {
+            $gamOwner = $this->application->referredTo->group->groupAppManagers()->first();
+
+            throw_unless(filled($gamOwner), new RuntimeException('Referred Application requires Group App Manager on referral hub group'));
+
+            $ownerId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s' AND IsActive = true", $gamOwner->id)), 'records.0.Id');
+            SyncIntroducer::dispatchSync($introducer = $this->application->referredBy, $gamOwner);
 
             $introducerAccountId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id ?? '', $ownerId)), 'records.0.Id');
             $introducerContactId = data_get($salesforce->executeQueryRaw(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
