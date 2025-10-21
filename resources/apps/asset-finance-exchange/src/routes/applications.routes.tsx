@@ -4,7 +4,6 @@ import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
 import { businessRoutes } from './business.routes';
 import { commercialRoutes } from './commercial.routes';
-import { directIntegrationsRoutes } from './directIntegrations.routes';
 import { individualRoutes } from './individual.routes';
 import { applicationLoader } from './loaders/applicationLoader';
 import { applicationQuoteLoader } from './loaders/applicationQuoteLoader';
@@ -247,7 +246,6 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         path: paths.applications.application.smsWidget.path,
         lazy: async () => await import('@/pages/Applications/Application/SmsWidget.page').then(convertModule()),
       },
-      ...directIntegrationsRoutes({ queryClient }),
     ],
   },
 ];
