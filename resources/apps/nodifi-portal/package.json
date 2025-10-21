@@ -14,6 +14,7 @@
     "@nodifi/client-api": "*",
     "@nodifi/datadog": "*",
     "@nodifi/i18n": "*",
+    "@nodifi/pages": "*",
     "@nodifi/types": "*",
     "@nodifi/ui": "*",
     "@nodifi/utils": "*",

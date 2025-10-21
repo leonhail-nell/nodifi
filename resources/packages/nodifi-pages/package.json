@@ -1,0 +1,23 @@
+{
+  "name": "@nodifi/pages",
+  "private": true,
+  "version": "1.0.1",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nodifi/types": "*"
+  },
+  "devDependencies": {
+    "@nodifi/eslint": "*",
+    "@nodifi/tsconfig": "*"
+  },
+  "exports": {
+    "./*": {
+      "types": "./src/*.tsx",
+      "default": "./src/*"
+    }
+  }
+}

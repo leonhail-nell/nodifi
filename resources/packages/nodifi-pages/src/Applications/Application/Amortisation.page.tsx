@@ -96,4 +96,5 @@ const Amortisation = () => {
   );
 };
 
+export const Component = Amortisation;
 export default Amortisation;

@@ -18,4 +18,5 @@ const LoanDetails = () => {
   );
 };
 
+export const Component = LoanDetails;
 export default LoanDetails;

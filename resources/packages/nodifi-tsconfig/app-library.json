@@ -27,6 +27,11 @@
     "jsxImportSource": "react",
     "allowJs": true,
     "esModuleInterop": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "paths": {
+      "@nodifi/pages/*": [
+        "../../packages/nodifi-pages/src/*"
+      ]
+    }
   }
 }
