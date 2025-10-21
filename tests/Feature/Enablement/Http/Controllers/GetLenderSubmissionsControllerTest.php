@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\GetLenderSubmissionsController;
+use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
@@ -65,7 +66,7 @@ describe(GetLenderSubmissionsController::class, function () {
         $user->defaultGroup->settings->canSubmitCoPilot = true;
         $user->defaultGroup->save();
 
-        $user->features()->activate(NewSubmitViaApi::class);
+        $user->features()->activate(DirectIntegrations::class);
 
         Passport::actingAs($user);
 

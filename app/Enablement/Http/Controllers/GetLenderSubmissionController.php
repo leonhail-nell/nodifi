@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Controllers;
 
 use App\Data\Applications\LenderSubmissionData;
+use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
@@ -21,7 +22,11 @@ final readonly class GetLenderSubmissionController
         /** @var \App\User $user */
         $user = $request->user();
 
-        Gate::allowIf($user->features()->active(NewSubmitViaApi::class));
+        Gate::allowIf($user->features()->someAreActive([
+            NewSubmitViaApi::class,
+            DirectIntegrations::class,
+        ]));
+
         Gate::denyIf($application->isCoPilotReferredBy($user));
 
         return LenderSubmissionData::fromLenderSubmission($lenderSubmission);

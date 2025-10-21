@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Data\Applications\ApplicationData;
+use App\Enums\LenderSlug;
 use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
@@ -123,4 +124,14 @@ it('shows fact find as false when user is attached with fact find disabled', fun
     $data = ApplicationData::from($application);
 
     expect($data->showFactFind)->toBeFalse();
+});
+
+it('resolves if an application has lender submissions', function () {
+    expect(ApplicationData::from(Application::factory()->withActiveLenderSubmission(LenderSlug::Pepper)->create()))
+        ->hasLenderSubmissions
+        ->toBeTrue();
+
+    expect(ApplicationData::from(Application::factory()->create()))
+        ->hasLenderSubmissions
+        ->toBeFalse();
 });

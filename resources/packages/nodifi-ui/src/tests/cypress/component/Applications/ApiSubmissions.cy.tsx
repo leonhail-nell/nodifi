@@ -16,6 +16,12 @@ describe('API Submissions', () => {
           },
         });
       }),
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          hasLenderSubmissions: true,
+        });
+      }),
     ]);
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
@@ -56,6 +62,12 @@ describe('API Submissions', () => {
               newSubmitViaApi: true,
             },
           },
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          hasLenderSubmissions: true,
         });
       }),
     ]);

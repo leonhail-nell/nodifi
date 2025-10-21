@@ -75,6 +75,7 @@ class ApplicationData extends Data
         public ?Crm $crm,
         public ApplicationFormType $applicationFormType,
         public bool $isDirectSubmissionSupported,
+        public bool $hasLenderSubmissions,
         public ?ApplicationUserContext $applicationUserContext = null,
     ) {}
 
@@ -133,6 +134,7 @@ class ApplicationData extends Data
             $application->application_form_type ?? ApplicationFormType::Individual,
             collect((new ResolveSupportedDirectIntegrations())->__invoke())
                 ->contains->isSupportedBy($application),
+            $application->lenderSubmissions()->exists(),
         );
     }
 
@@ -188,6 +190,7 @@ class ApplicationData extends Data
             crm: $this->crm,
             applicationFormType: $this->applicationFormType,
             isDirectSubmissionSupported: $this->isDirectSubmissionSupported,
+            hasLenderSubmissions: $this->hasLenderSubmissions,
             applicationUserContext: ApplicationUserContext::fromApplicationAndUser($application, $user),
         );
     }
