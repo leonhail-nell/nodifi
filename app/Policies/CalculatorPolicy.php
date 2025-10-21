@@ -26,7 +26,7 @@ class CalculatorPolicy extends FamResourcePolicy
 
     private function hasAccessToLoanCalculator(User $user, Calculator $calculator): bool
     {
-        return $calculator->user?->id === $user->id &&
+        return Calculator::whereId($calculator->id)->accessible($user)->exists() &&
             $calculator->isAmortisationCalculator() &&
             is_null($calculator->application);
     }

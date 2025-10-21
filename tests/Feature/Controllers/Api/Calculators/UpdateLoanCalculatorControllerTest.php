@@ -7,6 +7,7 @@ use App\Calculators\LoanCalculators\Controllers\UpdateLoanCalculatorController;
 use App\Enums\Applications\ProductType;
 use App\Models\Application as Models;
 use App\Models\Application\Calculator;
+use App\Models\Application\Group;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -76,29 +77,12 @@ describe(UpdateLoanCalculatorController::class, function () {
         )->assertUnauthorized();
     });
 
-    it('disallows user updating not owned calculator', function () {
-        Passport::actingAs($this->resolveActor('user'));
-
-        $calculator = Calculator::factory()
-            ->for(User::factory()->create())
-            ->amortisation()
-            ->create(['application_id' => null]);
-
-        patchJson(
-            uri: route('api.v2.loan-calculators.update', [
-                'calculator' => $calculator->id,
-            ]),
-            data: $this->input
-        )->assertForbidden();
-    });
-
     it('disallows user updating a non-amortisation calculator', function () {
         Passport::actingAs($this->resolveActor('user'));
 
         $calculator = Calculator::factory()
             ->financialScorecard()
             ->for(User::factory()->create())
-            ->amortisation()
             ->create(['application_id' => null]);
 
         patchJson(
@@ -142,5 +126,63 @@ describe(UpdateLoanCalculatorController::class, function () {
                     ->additional_payment_amount->toBe(0.0)
                     ->additional_payment_includes_regular->toBeFalse();
             });
+    });
+
+    it('allows user updates a non owned loan calculator', function () {
+        Passport::actingAs($this->resolveActor('group_app_manager'));
+
+        $calculator = Calculator::factory([
+            'input' => null,
+            'type' => CalculatorType::AmortisationCalculator,
+        ])
+            ->for($this->resolveActor('user'))
+            ->create(['application_id' => null]);
+
+        patchJson(
+            uri: route('api.v2.loan-calculators.update', [
+                'calculator' => $calculator->id,
+            ]),
+            data: $this->input
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                $schedule = Models\AmortisationSchedule::where('calculator_id', $response->json('id'))->get();
+
+                expect($schedule)->toHaveCount(60);
+
+                expect($schedule->first())
+                    ->payment_date->toDateString()->toBe('2024-09-06')
+                    ->period->toBe(1)
+                    ->principal->toBe(785.9)
+                    ->interest->toBe(331.43)
+                    ->remaining_principal->toBe(64_214.1)
+                    ->running_balance->toBe(75_922.47)
+                    ->amount->toBe(1_117.33)
+                    ->additional_payment_amount->toBe(0.0)
+                    ->additional_payment_includes_regular->toBeFalse();
+            });
+    });
+
+    it('prevents non-group users from updating a loan calculator', function () {
+        $currentUser = $this->resolveActor('group_app_manager');
+        $currentUser->groups()->delete();
+        $currentUser->groups()->attach($group = Group::factory()->nodifi()->create());
+        $currentUser->defaultGroup()->associate($group)->save();
+
+        Passport::actingAs($currentUser);
+
+        $calculator = Calculator::factory([
+            'input' => null,
+            'type' => CalculatorType::AmortisationCalculator,
+        ])
+            ->for($this->resolveActor('user'))
+            ->create(['application_id' => null]);
+
+        patchJson(
+            uri: route('api.v2.loan-calculators.update', [
+                'calculator' => $calculator->id,
+            ]),
+            data: $this->input
+        )->assertForbidden();
     });
 });

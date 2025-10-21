@@ -68,7 +68,6 @@ describe(DeleteLoanCalculatorController::class, function () {
         $calculator = Calculator::factory()
             ->financialScorecard()
             ->for(User::factory()->create())
-            ->amortisation()
             ->create(['application_id' => null]);
 
         deleteJson(route('api.v2.loan-calculators.delete', [
