@@ -49,6 +49,8 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property string $guid
@@ -82,6 +84,7 @@ class Application extends Model
     use CastsEnums;
     use HasFactory;
     use HasSnowflakes;
+    use LogsActivity;
 
     // default `type`
     const TYPE = 'applications';
@@ -795,6 +798,14 @@ class Application extends Model
     public function documentCollectionRequests(): HasMany
     {
         return $this->hasMany(DocumentCollectionRequest::class);
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}")
+            ->logAll()
+            ->logOnlyDirty();
     }
 
     /**

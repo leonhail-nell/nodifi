@@ -47,7 +47,7 @@ it('identifies invalid target enum value', function (): void {
     /** @var \App\Models\Application\Application $application */
     $application = tap(Application::factory()->make()->setRawAttributes([
         'target' => 'Invalid',
-    ]), fn (Application $application) => $application->save());
+    ]), fn (Application $application) => $application->disableLogging()->save());
 
     $this->expectException(BadMethodCallException::class);
 
@@ -106,7 +106,7 @@ it('identifies invalid stage enum value', function (): void {
         Application::factory()->create(),
         fn (Application $application) => $application->setRawAttributes([
             'stage' => 'Invalid',
-        ])->save()
+        ])->disableLogging()->save()
     );
 
     $this->expectException(BadMethodCallException::class);

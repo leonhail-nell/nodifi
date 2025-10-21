@@ -1024,6 +1024,48 @@ CREATE TABLE `equifax_reports` (
   CONSTRAINT `equifax_reports_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `equifax_reports_businesses`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `equifax_reports_businesses` (
+  `equifax_report_id` bigint unsigned NOT NULL,
+  `business_id` bigint unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`equifax_report_id`,`business_id`),
+  KEY `equifax_reports_businesses_business_id_foreign` (`business_id`),
+  CONSTRAINT `equifax_reports_businesses_business_id_foreign` FOREIGN KEY (`business_id`) REFERENCES `businesses` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `equifax_reports_businesses_equifax_report_id_foreign` FOREIGN KEY (`equifax_report_id`) REFERENCES `equifax_reports` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `equifax_reports_people`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `equifax_reports_people` (
+  `equifax_report_id` bigint unsigned NOT NULL,
+  `person_id` bigint unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`equifax_report_id`,`person_id`),
+  KEY `equifax_reports_people_person_id_foreign` (`person_id`),
+  CONSTRAINT `equifax_reports_people_equifax_report_id_foreign` FOREIGN KEY (`equifax_report_id`) REFERENCES `equifax_reports` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `equifax_reports_people_person_id_foreign` FOREIGN KEY (`person_id`) REFERENCES `people` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `equifax_reports_purchases`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `equifax_reports_purchases` (
+  `equifax_report_id` bigint unsigned NOT NULL,
+  `purchase_id` bigint unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`equifax_report_id`,`purchase_id`),
+  KEY `equifax_reports_purchases_purchase_id_foreign` (`purchase_id`),
+  CONSTRAINT `equifax_reports_purchases_equifax_report_id_foreign` FOREIGN KEY (`equifax_report_id`) REFERENCES `equifax_reports` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `equifax_reports_purchases_purchase_id_foreign` FOREIGN KEY (`purchase_id`) REFERENCES `purchases` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `event_logs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -1800,15 +1842,19 @@ DROP TABLE IF EXISTS `insights`;
 CREATE TABLE `insights` (
   `id` bigint unsigned NOT NULL,
   `application_id` bigint unsigned NOT NULL,
+  `for_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `for_id` bigint unsigned NOT NULL DEFAULT '0',
   `data_source` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_hidden` tinyint(1) NOT NULL DEFAULT '0',
+  `is_applied` tinyint(1) NOT NULL DEFAULT '0',
   `data` json NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `insights_to_application` (`application_id`),
+  KEY `insights_for_type_for_id_index` (`for_type`,`for_id`),
   CONSTRAINT `insights_to_application` FOREIGN KEY (`application_id`) REFERENCES `applications` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1838,6 +1884,8 @@ CREATE TABLE `insights_interaction_messages` (
   `interaction_id` bigint unsigned NOT NULL,
   `role` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `input_token_count` int unsigned DEFAULT NULL,
+  `output_token_count` int unsigned DEFAULT NULL,
   `request` json DEFAULT NULL,
   `response` json DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -1857,8 +1905,10 @@ CREATE TABLE `insights_interactions` (
   `insight` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `llm_model` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `knowledge_base` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` text COLLATE utf8mb4_unicode_ci,
   `system_role` text COLLATE utf8mb4_unicode_ci,
   `task_prompt` text COLLATE utf8mb4_unicode_ci,
+  `pinned` tinyint(1) DEFAULT NULL,
   `session_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -1875,6 +1925,7 @@ DROP TABLE IF EXISTS `insights_knowledge_base_changes`;
 CREATE TABLE `insights_knowledge_base_changes` (
   `hash_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `lender` text COLLATE utf8mb4_unicode_ci,
+  `source` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `applicant_type` text COLLATE utf8mb4_unicode_ci,
   `loan_type` text COLLATE utf8mb4_unicode_ci,
   `classification` text COLLATE utf8mb4_unicode_ci,
@@ -1892,6 +1943,7 @@ DROP TABLE IF EXISTS `insights_knowledge_base_documents`;
 CREATE TABLE `insights_knowledge_base_documents` (
   `hash_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `lender` text COLLATE utf8mb4_unicode_ci,
+  `source` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `applicant_type` text COLLATE utf8mb4_unicode_ci,
   `loan_type` text COLLATE utf8mb4_unicode_ci,
   `classification` text COLLATE utf8mb4_unicode_ci,
@@ -3951,4 +4003,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (422,'2025_08_21_04
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (423,'2025_08_28_000212_remove_insights_interaction_prompts_table',1);
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (424,'2025_09_03_create_insights_interaction_message_feedback_table',1);
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (425,'2025_09_08032184_add_task_prompt_and_system_role_to_insights_interactions',1);
-INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (426,'2025_09_24_151337_update_unique_slug_active_to_groups_table',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (426,'2025_09_22_031555_create_equifax_relationship_tables',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (427,'2025_09_24_151337_update_unique_slug_active_to_groups_table',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (428,'2025_09_25_044808_add_pinned_column_to_insights_interactions_table',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (429,'2025_09_26_050821_add_auto_apply_boolean_to_insights',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (430,'2025_09_29_060006_add_purpose_to_insight_knowledge_base_changes_and_documents',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (431,'2025_10_01_001443_add_input_and_output_token_count_to_insights_interaction_message_table',1);
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES (432,'2025_10_01_070450_add_polymorphic_columns_to_insights_table',1);
