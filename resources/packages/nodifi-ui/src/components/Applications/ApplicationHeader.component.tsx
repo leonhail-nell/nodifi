@@ -14,6 +14,7 @@ import {
   useSubmitApiStatus,
   useSubmitCoPilotApplication,
 } from '../../hooks';
+import { usePlatformContext } from '../../providers';
 import { PageTitle } from '../common/Page/PageTitle.component';
 import { ApplicationHeaderMenu } from './ApplicationHeaderMenu.component';
 import { ApplicationStatusStage } from './ApplicationStatusStage.component';
@@ -40,6 +41,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   );
 
   const { isAccessible, currentUser } = useFeatureAccess();
+  const { isNodifi } = usePlatformContext();
   const navigate = useNavigate();
 
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
@@ -73,7 +75,10 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     isAccessible,
   ]);
 
-  const showDirectIntegrationsButton = useMemo(() => isAccessible('directIntegrations'), [isAccessible]);
+  const showDirectIntegrationsButton = useMemo(
+    () => isAccessible('directIntegrations') && isNodifi,
+    [isAccessible, isNodifi]
+  );
 
   const showCoPilotButton = useMemo(() => {
     return (
