@@ -8,13 +8,14 @@ use App\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
+use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Database\Seeders\Scenarios\SoleTraderWithDealerMotorVehicleSale;
-
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
 use Tests\Concerns\MocksSnowflakes;
@@ -455,6 +456,79 @@ it('sets to default when logo theme its not available in group settings', functi
 
     expect($brokerageForCustomerDocument->data())
         ->logoPath->toContain('/img/logos/lmgaf.png');
+});
+
+it('correctly computes total ex GST', function (
+    BrokerageAndOriginationInvoiceType $invoiceType,
+    float $priceIncGst,
+    string $expectedTotalExGst,
+    string $expectedTotalGst,
+    string $expectedTotal,
+): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: $invoiceType,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make($priceIncGst),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->totalExGst->toBe($expectedTotalExGst)
+        ->totalGst->toBe($expectedTotalGst)
+        ->total->toBe($expectedTotal);
+})->with([
+    'With decimal values 896.88' => [BrokerageAndOriginationInvoiceType::Brokerage, 896.88, '$815.35', '$81.53', '$896.88'],
+    'Origination fee' => [BrokerageAndOriginationInvoiceType::Origination, 896.88, '$815.35', '$81.53', '$896.88'],
+    'Rebate fee' => [BrokerageAndOriginationInvoiceType::Rebate, 896.88, '$815.35', '$81.53', '$896.88'],
+    'With whole number 123' => [BrokerageAndOriginationInvoiceType::Brokerage, 123, '$111.82', '$11.18', '$123.00'],
+    'With zero 0' => [BrokerageAndOriginationInvoiceType::Brokerage, 0, '$0.00', '$0.00', '$0.00'],
+]);
+
+it("calculates the loan brokerage excluding gst from the loan if the price equals to the loan's brokerage amount", function (): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $application->loan->forceFill([
+        'product_type' => ProductType::PersonalLoan,
+        'actual_required_loan_amount' => 30_211.5,
+        'brokerage_method' => FinancialMethod::Percentage,
+        'brokerage_gst_method' => GstMethod::ExGst,
+        'brokerage_percentage' => 2.64,
+        'actual_broker_commission_inc_gst' => 797.58,
+    ])->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: $application->loan->brokerage_inc_gst->amount,
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->totalExGst->toBe(new Money(725.08)->toDollars())
+        ->totalGst->toBe(new Money(72.5)->toDollars())
+        ->total->toBe(new Money(797.58)->toDollars());
 });
 
 function removeEnvironmentData(array $data)

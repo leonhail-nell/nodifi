@@ -8,7 +8,6 @@ use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
-use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
@@ -22,7 +21,6 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Nodifi\Money\Money;
-use Brick\Math\RoundingMode;
 use DateTimeInterface;
 
 class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
@@ -75,10 +73,8 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'invoiceDate' => $this->invoiceDate->format('d/m/Y'),
             'referenceNumber' => $this->invoiceReference,
             'lineItemDescription' => $this->lineItemDescription,
-            'totalExGst' => (filled($this->application->loan?->brokerage_ex_gst)) ?
-                LoanDetails::fromApplication($this->application)->brokerageExGst()->amount->toDollars()
-                : null,
-            'totalGst' => $this->totalGst(),
+            'totalExGst' => $this->totalExGst()->toDollars(),
+            'totalGst' => $this->totalGst()->toDollars(),
             'total' => $this->priceIncGst->toDollars(),
             'accountName' => $this->application->group->account_name ?? $this->accountName,
             'accountBsb' => $this->application->group->bsb_number ?? $this->accountBsb,
@@ -163,13 +159,19 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         return $this->primaryApplicant?->fullname() ?: '';
     }
 
-    private function totalGst(): string
+    private function totalExGst(): Money
     {
-        return Money::make(
-            $this->priceIncGst
-                ->getAmount()
-                ->toBigDecimal()
-                ->dividedBy(11, 4, RoundingMode::HALF_UP)->toFloat()
-        )->toDollars();
+        // In some situations, the total excluding GST will be calculated with a 1 cent different to the loan due
+        // to rounding with a lack of precision when calculating brokerage from a percentage. For this reason,
+        // when the invoice amount is derived from the loan, we use the loan's calculated "Ex GST" value.
+        return $this->invoiceType === BrokerageAndOriginationInvoiceType::Brokerage &&
+            $this->application->loan?->brokerage_inc_gst->amount->isEqualTo($this->priceIncGst)
+            ? $this->application->loan->brokerage_ex_gst->amount
+            : $this->priceIncGst->removeGst();
+    }
+
+    private function totalGst(): Money
+    {
+        return $this->priceIncGst->minus($this->totalExGst());
     }
 }
