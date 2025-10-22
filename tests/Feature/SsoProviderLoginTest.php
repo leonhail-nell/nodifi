@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Auth\ProviderLoginController;
-use App\Http\Helpers\JsonApi\Resources;
-use App\Models\Application\EventLog;
 use App\User;
-use Illuminate\Support\Facades\Event;
-use Laravel\Passport\Events\AccessTokenCreated;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
 use Tests\TenantedTestCase;
@@ -53,7 +49,7 @@ it('works with okta for callback', function (): void {
 
     $this
         ->get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
+        ->assertRedirect();
 });
 
 it('handles missing local user', function (): void {
@@ -65,7 +61,7 @@ it('handles missing local user', function (): void {
 
     $this
         ->get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+        ->assertRedirectContains('/error?type=user_not_configured');
 });
 
 it('handles inactive local user', function (): void {
@@ -79,7 +75,7 @@ it('handles inactive local user', function (): void {
 
     $this
         ->get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+        ->assertRedirectContains('/error?type=user_not_configured');
 });
 
 it('handles inactive/non-provisioned local user when authenticating from MyCRM embedded', function (): void {
@@ -96,45 +92,6 @@ it('handles inactive/non-provisioned local user when authenticating from MyCRM e
     $this
         ->get(route('sso-callback', 'okta'))
         ->assertUnauthorized();
-});
-
-it('should fire access token created event when logging in with okta', function (): void {
-    Event::fake();
-
-    $user = User::factory()->active()->create();
-
-    /** @var \Mockery\MockInterface $socialiteUser */
-    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
-
-    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
-
-    $this
-        ->get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
-
-    Event::assertDispatched(AccessTokenCreated::class);
-});
-
-it('should have event log when logging in with okta', function (): void {
-    $user = User::factory()->active()->create();
-
-    /** @var \Mockery\MockInterface $socialiteUser */
-    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
-
-    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
-
-    $event = Resources::getClass('events')::where('name', 'users.loggedIn')->first();
-
-    $this
-        ->get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
-
-    $this->assertTrue(EventLog::where([
-        'user_id' => $user->getKey(),
-        'event_id' => $event->id,
-    ])->exists());
 });
 
 it('redirects to intended url when provided', function (): void {

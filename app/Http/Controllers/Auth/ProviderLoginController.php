@@ -52,7 +52,7 @@ class ProviderLoginController
             return $this->loginFailed();
         }
 
-        return $this->login($localUser, $provider);
+        return $this->login($localUser);
     }
 
     /**
@@ -118,29 +118,13 @@ class ProviderLoginController
         return $localUser;
     }
 
-    /**
-     * Create a new access token for the given user.
-     */
-    private function getAccessToken(User $localUser, string $provider): string
+    private function login(User $user)
     {
-        return $localUser->createToken("{$provider} authentication")->accessToken;
-    }
+        Auth::login($user);
 
-    private function login(User $user, string $provider)
-    {
-        if (redirect()->getIntendedUrl()) {
-            Auth::login($user);
-
-            return redirect()
-                ->intended()
-                ->with(self::HAS_COMPLETED_OAUTH_FLAG, true);
-        }
-
-        return redirect()->away(
-            getNodifiCloudUrl("/login/{$provider}/redirect", [
-                'access_token' => $this->getAccessToken($user, $provider),
-            ])
-        );
+        return redirect()
+            ->intended('/applications')
+            ->with(self::HAS_COMPLETED_OAUTH_FLAG, true);
     }
 
     private function loginFailed()
