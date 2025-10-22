@@ -1,4 +1,14 @@
-import { Box, Checkbox, Stack, styled, Tooltip, tooltipClasses, TooltipProps, Typography } from '@mui/material';
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+  Stack,
+  styled,
+  Tooltip,
+  tooltipClasses,
+  TooltipProps,
+  Typography,
+} from '@mui/material';
 import { useState } from 'react';
 import { useNodifiInsightsReportData } from '../hooks/useNodifiInsightsReportData.hook';
 import { NodifiInsightsItem, NodifiInsightsProps } from '../types';
@@ -65,14 +75,17 @@ export const NodifiInsights = ({ tooltip, application, filter, config }: NodifiI
 
       {!showNotification && (
         <Stack direction="row" alignItems="center">
-          <Checkbox
-            checked={showHidden}
-            sx={{ '& svg': { color: 'lightgray' } }}
-            onClick={() => setShowHidden(!showHidden)}
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={showHidden}
+                size={'small'}
+                sx={{ '& svg': { color: 'lightgray' }, color: 'lightgray' }}
+                onClick={() => setShowHidden(!showHidden)}
+              />
+            }
+            label={<Typography color={'lightgray'}>Show Hidden</Typography>}
           />
-          <Typography variant="caption" color={'textDisabled'}>
-            Show Hidden
-          </Typography>
         </Stack>
       )}
     </Stack>

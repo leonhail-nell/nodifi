@@ -1,4 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { DateFormat } from '@nodifi/ui';
+import { format, isValid, parseISO } from 'date-fns';
 import { useMemo } from 'react';
 import { NodifiInsightsItem } from '../types';
 
@@ -13,8 +15,12 @@ export const DefaultInsightsContent = ({ insight }: { insight: NodifiInsightsIte
           <Stack direction="row" spacing={0.5} alignItems={'center'}>
             {insight.items.map((item, index) => (
               <Box key={`insight-item-${index}`} px={1.5}>
-                <Typography variant={'caption'}>{item.label}</Typography>
-                <Typography variant={'body1'}>{item.value}</Typography>
+                <Typography fontSize={(theme) => ({ fontSize: theme.spacing(1.5) })} color={'textSecondary'}>
+                  {item.label}
+                </Typography>
+                <Typography fontSize={(theme) => ({ fontSize: theme.spacing(1.5) })}>
+                  {isValid(parseISO(item.value)) ? format(item.value, DateFormat.DAY_MONTH_YEAR) : item.value}
+                </Typography>
               </Box>
             ))}
           </Stack>

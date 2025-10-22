@@ -33,7 +33,7 @@ export const useNodifiInsightsReportData = ({
           .map((dataItem) => {
             const matchedItem = configItem?.items?.find((item) => item.fieldId === dataItem.field);
 
-            if (!matchedItem) return null;
+            if (!matchedItem || !dataItem.value) return null;
 
             return {
               value: dataItem.value ?? '',
