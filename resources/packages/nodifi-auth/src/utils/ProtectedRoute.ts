@@ -13,12 +13,15 @@ export const ProtectedRoute = ({
   onUnAuthenticated,
 }: ProtectedRouteProps) => {
   const { authenticated, isLoading } = useAuth();
-
   if (isLoading) {
     return onLoading;
   }
 
   if (!authenticated) {
+    console.log(
+      `User is not authenticated, redirecting to login from current path: ${window.location.pathname}`,
+    );
+
     return onUnAuthenticated;
   }
 

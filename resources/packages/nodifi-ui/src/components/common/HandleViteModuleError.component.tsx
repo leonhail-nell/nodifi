@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useCurrentUser } from '../..';
 
 export const HandleViteModuleError = () => {
   const [moduleError, setModuleError] = useState(false);
   const location = useLocation();
+  const { isMyCRM } = useCurrentUser();
 
   useEffect(() => {
     const handleError = (e: Event) => {
@@ -19,7 +21,9 @@ export const HandleViteModuleError = () => {
   }, [location.pathname]);
 
   if (moduleError) {
-    window.location.replace(location.pathname);
+    const locationRedirect = isMyCRM ? `${location.pathname}?embed=mycrm` : location.pathname;
+
+    window.location.replace(locationRedirect);
     return null;
   }
 
