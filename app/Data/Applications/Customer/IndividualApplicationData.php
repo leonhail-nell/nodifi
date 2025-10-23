@@ -24,6 +24,7 @@ final class IndividualApplicationData extends Data
         public array $applicants,
         /** @var \App\BankStatements\Data\Responses\ClientExistingRequestRowData[] $existingRequests */
         public array $bankStatementRequests,
+        public bool $isSoleTrader,
         public bool $factFindLocked,
         public bool $showFactFind,
         public ?DateTimeImmutable $createdAt,
@@ -50,6 +51,7 @@ final class IndividualApplicationData extends Data
                 ->values()
                 ->toArray()
                 ?: [],
+            isSoleTrader: $application->isCommercial(),
             factFindLocked: $application->fact_find_locked,
             showFactFind: $applicationUser->fact_find_enabled ?: false,
             createdAt: $application->created_at,

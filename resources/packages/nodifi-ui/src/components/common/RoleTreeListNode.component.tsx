@@ -153,7 +153,7 @@ export const RoleTreeListNode = ({
         sx={{
           position: 'relative',
           display: 'block',
-          marginY: 2,
+          marginY: { xs: 1, md: 2 },
           ...(depth > 0 && {
             ':before': {
               content: '""',
@@ -189,7 +189,7 @@ export const RoleTreeListNode = ({
             flexGrow={1}
             direction={{ xs: 'column', md: 'row' }}
             alignItems={{ xs: 'stretch', md: 'center' }}
-            spacing={1.5}
+            spacing={{ xs: 0.5, md: 1.5 }}
           >
             <Box
               onClick={isReadOnly ? undefined : handleNodeClick}
@@ -242,7 +242,12 @@ export const RoleTreeListNode = ({
               </Stack>
             </Box>
 
-            <Stack spacing={1} direction={'row'} alignSelf={{ xs: 'flex-end', md: 'center' }} sx={{ zIndex: 3 }}>
+            <Stack
+              spacing={{ xs: 0.5, md: 1 }}
+              direction={'row'}
+              alignSelf={{ xs: 'flex-end', md: 'center' }}
+              sx={{ zIndex: 3 }}
+            >
               <IconButton
                 disabled={isReadOnly}
                 onClick={handleClick}

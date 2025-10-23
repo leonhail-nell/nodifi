@@ -82,11 +82,13 @@ export const BusinessApplicationDefaultView = () => {
       return;
     }
     submitApplication(application, {
-      onSuccess: () =>
+      onSuccess: () => {
         addNotification({
           severity: 'success',
           title: 'Application submitted successfully.',
-        }),
+        });
+        navigate(paths.applications.href());
+      },
       onError: () =>
         addNotification({
           severity: 'error',

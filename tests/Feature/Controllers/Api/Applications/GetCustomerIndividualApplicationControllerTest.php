@@ -38,7 +38,7 @@ describe(GetCustomerIndividualApplicationController::class, function () {
     it('returns correct data structure for linked user', function () {
         $this->actor = $this->resolveActor('user');
 
-        $application = Application::factory()->withLoan()->create([
+        $application = Application::factory()->consumerIndividualNbs()->create([
             'owner_user_id' => $this->actor->id,
         ]);
 
@@ -56,6 +56,34 @@ describe(GetCustomerIndividualApplicationController::class, function () {
                     ->status->toBe($application->status?->value)
                     ->applicants->toBeArray()
                     ->bankStatementRequests->toBeArray()
+                    ->isSoleTrader->toBeFalse()
+                    ->factFindLocked->toBeFalse()
+                    ->showFactFind->toBeTrue()
+                    ->createdAt->toBeString();
+            });
+    });
+
+    it('returns correct data structure for sole trader application', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->commercialSoleTrader()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $application->users()->attach($this->actor, ['person_id' => $application->people()->first()->id, 'fact_find_enabled' => true]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.individual-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) use ($application) {
+                expect($response->json())
+                    ->id->toBe($application->id)
+                    ->guid->toBe($application->guid)
+                    ->status->toBe($application->status?->value)
+                    ->applicants->toBeArray()
+                    ->bankStatementRequests->toBeArray()
+                    ->isSoleTrader->toBeTrue()
                     ->factFindLocked->toBeFalse()
                     ->showFactFind->toBeTrue()
                     ->createdAt->toBeString();

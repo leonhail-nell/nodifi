@@ -12,7 +12,6 @@ import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import {
-  LayoutGrid,
   PageContainer,
   PageContent,
   PageHeader,
@@ -52,11 +51,13 @@ const IndividualApplicationHome = () => {
       return;
     }
     submitApplication(application, {
-      onSuccess: () =>
+      onSuccess: () => {
         addNotification({
           severity: 'success',
           title: 'Application submitted successfully.',
-        }),
+        });
+        navigate(paths.applications.href());
+      },
       onError: () =>
         addNotification({
           severity: 'error',
@@ -74,7 +75,7 @@ const IndividualApplicationHome = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'md'}>
+    <PageContainer disableGutters={false} size={'sm'}>
       <PageHeader marginBottom={4}>
         <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
@@ -104,7 +105,7 @@ const IndividualApplicationHome = () => {
         {applicationData.factFindLocked && (
           <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
             <Stack>
-              Application Locked
+              Application Submitted
               <Typography color={'inherit'}>
                 This application is locked and can not be edited at this time, please contact your broker if you need to
                 make edits.
@@ -119,7 +120,7 @@ const IndividualApplicationHome = () => {
               Once you&apos;ve entered all your information, please be sure to finalise your application by submitting
               it to your broker below.
             </Typography>
-            <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={3} justifyItems={'stretch'}>
+            <Stack spacing={3} justifyItems={'stretch'}>
               {applicationData.applicants?.map((applicant, index) => (
                 <StyledCard key={index}>
                   <Stack mb={2} spacing={2} direction={'row'} alignItems={'center'}>
@@ -158,42 +159,33 @@ const IndividualApplicationHome = () => {
                 </StyledCard>
               ))}
 
-              {applicationData.applicants?.length && applicationData.applicants.length <= 1 && (
-                <ButtonBase
-                  to={paths.applications.application.individual.people.create.href(application)}
-                  component={Link}
-                  disabled={applicationData.factFindLocked}
-                  sx={(theme) => ({
-                    width: '100%',
-                    height: '100%',
-                    minHeight: 200,
-                    backgroundColor: theme.palette.grey[50],
-                    borderRadius: 2,
-                    '&:hover': {
-                      backgroundColor: alpha(theme.palette.primary.main, 0.04),
-                    },
-                  })}
-                >
-                  <Stack justifyContent={'center'} alignItems={'center'}>
-                    <Typography fontWeight={500}>Add Applicant</Typography>
-
-                    <Typography fontWeight={500}>Or</Typography>
-
-                    <Typography fontWeight={500}>Non Borrowing Spouse</Typography>
-                  </Stack>
-                </ButtonBase>
-              )}
-            </LayoutGrid>
+              {!applicationData.isSoleTrader &&
+                applicationData.applicants?.length &&
+                applicationData.applicants.length <= 1 && (
+                  <ButtonBase
+                    to={paths.applications.application.individual.people.create.href(application)}
+                    component={Link}
+                    disabled={applicationData.factFindLocked}
+                    sx={(theme) => ({
+                      width: '100%',
+                      minHeight: 80,
+                      backgroundColor: theme.palette.grey[50],
+                      borderRadius: 2,
+                      '&:hover': {
+                        backgroundColor: alpha(theme.palette.primary.main, 0.04),
+                      },
+                    })}
+                  >
+                    <Stack justifyContent={'center'} alignItems={'center'}>
+                      <Typography fontWeight={500}>Add Applicant Or Non Borrowing Spouse</Typography>
+                    </Stack>
+                  </ButtonBase>
+                )}
+            </Stack>
 
             <Typography variant={'h4'}>Household Details</Typography>
 
-            <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={{ xs: 0, sm: 2 }}
-              width={'100%'}
-              justifyContent={'stretch'}
-              divider={<Divider />}
-            >
+            <Stack width={'100%'} justifyContent={'stretch'} divider={<Divider />}>
               <ApplicationHomeNavButton
                 icon={<HouseOutlined />}
                 label={'Assets & Liabilities'}
@@ -215,7 +207,7 @@ const IndividualApplicationHome = () => {
           <Stack spacing={2}>
             <Typography variant={'h4'}>Bank Statements</Typography>
 
-            <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
+            <Stack spacing={3}>
               <Stack spacing={1}>
                 <Typography color={'textSecondary'} variant={'small'}>
                   As part of the application process we need to collect bank statements as supporting documents in order
@@ -232,7 +224,7 @@ const IndividualApplicationHome = () => {
                 </Typography>
               </Stack>
 
-              <Stack spacing={1} divider={<Divider />}>
+              <Stack divider={<Divider />}>
                 {applicationData.bankStatementRequests.map((request) => (
                   <BankStatementNavButton
                     key={request.id}
@@ -244,7 +236,7 @@ const IndividualApplicationHome = () => {
                   />
                 ))}
               </Stack>
-            </LayoutGrid>
+            </Stack>
           </Stack>
         )}
 
