@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM;
 
-use App\Enums\MyCRM\RequestHeader;
+use App\Enums\RequestHeader;
 use App\MyCRM\Exceptions\MyCrmRequestException;
 use Illuminate\Container\Attributes\Config;
 use RuntimeException;
@@ -127,7 +127,7 @@ class MyCrm extends Connector
         if ((! isset($this->userId) || blank($this->userId)) &&
             ! $request->getAuthenticator() instanceof NullAuthenticator
         ) {
-            throw new RuntimeException(sprintf('`%s` header is not set', RequestHeader::OnBehalfOfUser->value));
+            throw new RuntimeException(sprintf('`%s` header is not set', RequestHeader::MyCrmOnBehalfOfUser->value));
         }
 
         return parent::send($request, $mockClient, $handleRetry);
@@ -136,7 +136,7 @@ class MyCrm extends Connector
     protected function defaultHeaders(): array
     {
         return array_filter([
-            RequestHeader::OnBehalfOfUser->value => isset($this->userId) ? $this->userId : null,
+            RequestHeader::MyCrmOnBehalfOfUser->value => isset($this->userId) ? $this->userId : null,
         ]);
     }
 

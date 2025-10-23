@@ -42,6 +42,7 @@ use App\Http\Controllers\CreditProposalDisclosureController;
 use App\Http\Controllers\GenerateCreditProposalDisclosure;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
+use App\Http\Controllers\LixiTransactionServiceController;
 use App\Http\Controllers\NodifiCxController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\SimpleKycPdfReport;
@@ -190,6 +191,7 @@ Route::middleware([
                 Route::post('transfer-application', [TransferApplicationController::class, 'transfer'])
                     ->name('transfer-application');
 
+                Route::post('/lixi-transaction', LixiTransactionServiceController::class)->name('run-lixi-transaction');
                 Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
             });
 

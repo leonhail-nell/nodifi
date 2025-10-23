@@ -244,7 +244,6 @@ it('requires a valid group that can own applications is present', function () {
     Passport::actingAs($actor = $this->resolveActor('admin'));
 
     $this
-        ->withoutExceptionHandling()
         ->postJson(route('run-service', 'lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [

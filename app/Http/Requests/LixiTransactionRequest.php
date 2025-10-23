@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\MyCRM\RequestHeader;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Enums\RequestHeader;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -13,7 +13,11 @@ use App\Nodifi\Lixi\Enum\ReferralType as EnumReferralType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
 use App\Rules\ValidLixiPackage;
 use App\User;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class LixiTransactionRequest extends FormRequest
@@ -31,7 +35,7 @@ class LixiTransactionRequest extends FormRequest
             'lixi' => [
                 'required',
                 'array',
-                new ValidLixiPackage(),
+                new ValidLixiPackage('lixi.'),
             ],
             'lixi.Package.SchemaVersion.@LIXITransactionType' => [
                 Rule::in(SupportedTransactionType::cases()),
@@ -115,6 +119,28 @@ class LixiTransactionRequest extends FormRequest
             'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
             'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),
         ];
+    }
+
+    public function requestId(): ?string
+    {
+        return $this->header(RequestHeader::RequestId->value);
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        Log::warning("Invalid Lixi transaction request. {$validator->getMessageBag()->first()}", [
+            'request-id' => $this->requestId(),
+            // This could be a ValidationException or it could be some other
+            // framework exception, which we should still catch for debug.
+            'errors' => $validator->errors()->all(),
+        ]);
+
+        Storage::put(
+            "lixi-request-{$this->requestId()}",
+            Crypt::encryptString($this->getContent())
+        );
+
+        parent::failedValidation($validator);
     }
 
     protected function prepareForValidation()

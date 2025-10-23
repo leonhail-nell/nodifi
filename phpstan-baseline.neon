@@ -19039,30 +19039,6 @@ parameters:
 			path: app/Nodifi/Services/LenderSubmitService.php
 
 		-
-			message: '#^Cannot call method toJson\(\) on App\\User\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/LixiTransactionService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/LixiTransactionService.php
-
-		-
-			message: '#^Property App\\Nodifi\\Services\\LixiTransactionService\:\:\$group \(App\\Models\\Application\\Group\) does not accept App\\Models\\Application\\Group\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Group\>\|null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: app/Nodifi/Services/LixiTransactionService.php
-
-		-
-			message: '#^Property App\\Nodifi\\Services\\LixiTransactionService\:\:\$referralHub \(App\\Models\\Application\\ReferralHub\|null\) does not accept App\\Models\\Application\\ReferralHub\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\ReferralHub\>\|null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: app/Nodifi/Services/LixiTransactionService.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Enums\MyCRM\RequestHeader;
+use App\Enums\RequestHeader;
 use App\MyCRM\Data\Contacts\People\CreatePersonData;
 use App\MyCRM\Exceptions\MyCrmRequestException;
 use App\MyCRM\MyCrm;
@@ -27,7 +27,7 @@ describe(MyCrm::class, function () {
 
     it('requires a x-on-behalf-of-user-id header be set when sending requests', function () {
         test()->mycrmClient()->send(new AuthenticatedPingRequest());
-    })->throws(RuntimeException::class, sprintf('`%s` header is not set', RequestHeader::OnBehalfOfUser->value));
+    })->throws(RuntimeException::class, sprintf('`%s` header is not set', RequestHeader::MyCrmOnBehalfOfUser->value));
 
     it('sends a request when the x-on-behalf-of-user-id header is set', function () {
         $connector = test()->mycrmClient([

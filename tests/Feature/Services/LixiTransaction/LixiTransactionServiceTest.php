@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Enums\MyCRM\RequestHeader;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
-use App\Enums\RequestHeader as EnumsRequestHeader;
+use App\Enums\RequestHeader;
 use App\Events\Lead\Created;
-use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
@@ -40,8 +38,6 @@ uses(
 )->group('Services', 'Lixi');
 
 it('can ingest a lixi package', function () {
-    Event::fake(TriggeredService::class);
-
     /** @var \App\User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
     $actor->userSetting->update([
@@ -83,10 +79,6 @@ it('can ingest a lixi package', function () {
             expect($application->users()->where('user_id', $actor->getKey())->count())->toBe(1);
         }
     );
-
-    Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
-        return $event->eventName === 'run.lixiTransaction';
-    });
 });
 
 it('sets the target correctly', function (
@@ -96,7 +88,6 @@ it('sets the target correctly', function (
     array $applicationFields,
 ) {
     Storage::fake();
-    Event::fake(TriggeredService::class);
 
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
@@ -137,8 +128,6 @@ it('sets the target correctly', function (
 })->with('sourceExternalReferenceProvider');
 
 it('only attaches the request user if the setting is enabled', function () {
-    Event::fake(TriggeredService::class);
-
     /** @var \App\User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
     $actor->userSetting->update(['attach_to_users_on_applications_created' => 0]);
@@ -170,10 +159,6 @@ it('only attaches the request user if the setting is enabled', function () {
             expect($application->users()->where('user_id', $actor->getKey())->count())->toBe(0);
         }
     );
-
-    Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
-        return $event->eventName === 'run.lixiTransaction';
-    });
 });
 
 it('defaults to consumer asset finance when loan type is not specified', function () {
@@ -287,7 +272,6 @@ it('creates an empty people record if no person applicant resources exist', func
 
 it('creates an application resource for a valid package', function () {
     Storage::fake();
-    Event::fake(TriggeredService::class);
 
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
@@ -367,13 +351,12 @@ it('creates an application resource for a valid package', function () {
 
     expect($application->leads()->doesntExist())->toBeTrue();
 
-    Storage::assertExists("lixi-request-{$response->headers->get(EnumsRequestHeader::RequestId->value)}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 it('identifies a tick n flick application', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -451,7 +434,7 @@ it('identifies a tick n flick application', function () {
         'purchase_1_purchase_price' => 15000,
     ])->whereNotNull('notes')->exists())->toBeTrue();
 
-    Storage::assertExists("lixi-request-{$response->headers->get(EnumsRequestHeader::RequestId->value)}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 
     Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
 });
@@ -459,7 +442,6 @@ it('identifies a tick n flick application', function () {
 it('identifies a tick n flick company application', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -536,7 +518,7 @@ it('identifies a tick n flick company application', function () {
         'notes' => 'Business Application: Company 1',
     ]);
 
-    Storage::assertExists("lixi-request-{$response->headers->get(EnumsRequestHeader::RequestId->value)}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 
     Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
 });
@@ -544,7 +526,6 @@ it('identifies a tick n flick company application', function () {
 it('preferences tick n flick when introducer and loan writer are present', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -605,7 +586,6 @@ it('preferences tick n flick when introducer and loan writer are present', funct
 it('requires one of loan writer or introducer', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -658,7 +638,6 @@ it('requires one of loan writer or introducer', function () {
 
 it('requires a valid person applicant is specified', function (callable $destructor, string $errorKey) {
     Storage::fake();
-    Event::fake(TriggeredService::class);
 
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
@@ -697,7 +676,6 @@ it('requires a valid person applicant is specified', function (callable $destruc
 
 it('requires a valid company applicant is specified', function (callable $destructor, string $errorKey) {
     Storage::fake();
-    Event::fake(TriggeredService::class);
 
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
@@ -739,7 +717,6 @@ it('requires a valid company applicant is specified', function (callable $destru
 
 it('requires a valid trust applicant is specified', function (callable $destructor, string $errorKey) {
     Storage::fake();
-    Event::fake(TriggeredService::class);
 
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
@@ -783,7 +760,6 @@ it('requires a valid trust applicant is specified', function (callable $destruct
 it('correctly sets the part when application is company', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -829,7 +805,6 @@ it('correctly sets the part when application is company', function () {
 it('assigns a referral hub referral to that hub', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -876,7 +851,6 @@ it('assigns a referral hub referral to that hub', function () {
 it('will assign the correct referral type to the lead when coming from MyCRM', function (?int $referralTypeId, string $form) {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -932,7 +906,6 @@ it('will assign the correct referral type to the lead when coming from MyCRM', f
 it('will create a co-pilot correctly from MyCRM', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -984,7 +957,6 @@ it('will create a co-pilot correctly from MyCRM', function () {
 
 it('will create a commercial lending application', function () {
     Storage::fake();
-    Event::fake(TriggeredService::class);
 
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
@@ -1049,7 +1021,6 @@ it('will create a commercial lending application', function () {
 it('will throw a validation error if a non-expected referral type id is provided', function () {
     Storage::fake();
     Event::fake([
-        TriggeredService::class,
         Created::class,
     ]);
 
@@ -1114,7 +1085,7 @@ it('will throw a validation error for invalid loans.loanType', function () {
         ->assertJson(fn (AssertableJson $json) => $json->has(
             'errors',
             fn (AssertableJson $json) => $json->has('loans.loanType')->etc()
-        ))
+        )->etc())
         ->assertUnprocessable();
 
     assertDatabaseCount(Application::class, 0);

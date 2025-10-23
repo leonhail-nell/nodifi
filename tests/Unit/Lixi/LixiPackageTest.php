@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Nodifi\Lixi\Enum\FeeType;
+use App\Nodifi\Lixi\Exceptions\PackageValidationException;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Attachment;
@@ -23,7 +24,6 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use App\Nodifi\Lixi\Resources\Types\Address;
 use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
-use Illuminate\Validation\ValidationException;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
@@ -159,7 +159,7 @@ describe(LixiPackage::class, function () {
         Arr::forget($fixture, 'Package.Content.Application.CompanyApplicant');
 
         (new LixiPackage($fixture))->applicant();
-    })->throws(ValidationException::class, 'Unable to determine loan applicant from package content.');
+    })->throws(PackageValidationException::class, 'Unable to determine loan applicant from package content.');
 
     it('can extract quoted fees from lixi package', function (FeeType $type, ?float $expected, ?float $monthly) {
         $package = new LixiPackage([

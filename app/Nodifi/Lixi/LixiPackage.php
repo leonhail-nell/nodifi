@@ -8,6 +8,7 @@ use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Enum\ApplicantType;
 use App\Nodifi\Lixi\Enum\FeeType;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
+use App\Nodifi\Lixi\Exceptions\PackageValidationException;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
@@ -15,7 +16,6 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee;
 use Illuminate\Support\Collection;
-use Illuminate\Validation\ValidationException;
 use RecursiveArrayIterator;
 use RecursiveIteratorIterator;
 
@@ -44,7 +44,7 @@ class LixiPackage
     }
 
     /**
-     * @throws \InvalidArgumentException If we are unable to identify a primary applicant
+     * @throws \App\Nodifi\Lixi\Exceptions\PackageValidationException If we are unable to identify a primary applicant
      */
     public function applicant(): Applicant
     {
@@ -52,9 +52,7 @@ class LixiPackage
             $this->application()->personApplicant ?: [],
             $this->application()->companyApplicant ?: [],
             $this->application()->trustApplicant ?: [],
-        ))->firstWhere('applicantType', ApplicantType::borrower()->value) ?: throw ValidationException::withMessages([
-            'lixi.Package.Content.Application.Applicant' => 'Unable to determine loan applicant from package content.',
-        ]);
+        ))->firstWhere('applicantType', ApplicantType::borrower()->value) ?: throw PackageValidationException::missingApplicant();
     }
 
     /**

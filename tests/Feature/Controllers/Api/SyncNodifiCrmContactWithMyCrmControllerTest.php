@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Enums\MyCRM\RequestHeader;
+use App\Enums\RequestHeader;
 use App\Http\Controllers\Api\Application\SyncNodifiCrmContactWithMyCrmController;
 use App\Http\Responses\BadRequestResponse;
 use App\MyCRM\Enums\ContactType;
@@ -300,7 +300,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class, // This is called twice, but cached token used second time
             function (CreatePersonContactRequest $request) {
-                expect($request)->toHaveHeader(RequestHeader::OnBehalfOfUser, 12093487);
+                expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
 
                 AssertableJson::fromArray($request->body()->all())
                     ->where('email', 'new.broker@nodifi.test')
@@ -553,7 +553,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class,
             function (UpdatePersonContactRequest $request) {
-                expect($request)->toHaveHeader(RequestHeader::OnBehalfOfUser, 12093487);
+                expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
 
                 AssertableJson::fromArray($request->body()->all())
                     ->where('email', 'existing.broker@nodifi.test')
@@ -574,7 +574,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 return true;
             },
             function (UpdatePersonSegmentationRequest $request) {
-                expect($request)->toHaveHeader(RequestHeader::OnBehalfOfUser, 12093487);
+                expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
 
                 AssertableJson::fromArray($request->body()->all())
                     ->has('categories', 1)
@@ -697,7 +697,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class,
             function (CreateEntityContactRequest $request) {
-                expect($request)->toHaveHeader(RequestHeader::OnBehalfOfUser, 12093487);
+                expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
 
                 AssertableJson::fromArray($request->body()->all())
                     ->where('type', EntityType::Company->value)
@@ -757,7 +757,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class,
             function (UpdateEntityContactRequest $request) {
-                expect($request)->toHaveHeader(RequestHeader::OnBehalfOfUser, 12093487);
+                expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
 
                 AssertableJson::fromArray($request->body()->all())
                     ->where('businessNumber', null)
