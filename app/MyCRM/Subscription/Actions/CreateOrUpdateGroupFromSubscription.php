@@ -21,7 +21,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
 
     public function __construct(private UpdateGroupLogo $updateGroupLogo) {}
 
-    public function __invoke(Subscription $subscription): void
+    public function __invoke(Subscription $subscription): int
     {
         $group = $this->ensureGroupExists($subscription);
 
@@ -32,6 +32,8 @@ final readonly class CreateOrUpdateGroupFromSubscription
         $group->save();
 
         $this->ensureGroupLogoUpdated($group, $subscription->business);
+
+        return (int) $group->id;
     }
 
     private function ensureGroupExists(Subscription $subscription): Group

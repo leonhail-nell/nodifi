@@ -19147,30 +19147,6 @@ parameters:
 			path: app/Nodifi/Services/SMSService.php
 
 		-
-			message: '#^Cannot call method getBody\(\) on Psr\\Http\\Message\\ResponseInterface\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/SalesforceAccountProvisionService.php
-
-		-
-			message: '#^Cannot call method getReasonPhrase\(\) on Psr\\Http\\Message\\ResponseInterface\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/SalesforceAccountProvisionService.php
-
-		-
-			message: '#^Cannot call method getStatusCode\(\) on Psr\\Http\\Message\\ResponseInterface\|null\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: app/Nodifi/Services/SalesforceAccountProvisionService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/SalesforceAccountProvisionService.php
-
-		-
 			message: '#^Cannot access property \$file_path on App\\Models\\Application\\Application\|null\.$#'
 			identifier: property.nonObject
 			count: 1

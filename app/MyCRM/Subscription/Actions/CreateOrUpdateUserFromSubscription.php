@@ -14,7 +14,7 @@ use RuntimeException;
 
 final readonly class CreateOrUpdateUserFromSubscription
 {
-    public function __invoke(Subscription $subscription): void
+    public function __invoke(Subscription $subscription): int
     {
         $group = Group::firstWhere('mycrm_id', $subscription->business->inboundPartnerId);
 
@@ -26,6 +26,8 @@ final readonly class CreateOrUpdateUserFromSubscription
         $this->ensureUserSettingsExist($user, $subscription);
 
         $user->save();
+
+        return (int) $user->id;
     }
 
     private function ensureUserExists(Group $group, Subscription $subscription): User

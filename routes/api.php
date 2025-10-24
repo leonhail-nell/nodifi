@@ -13,6 +13,7 @@
 
 use App\Csp\AutomaticPolicy;
 use App\Enums\ClientApi\Scope;
+use App\Http\Controllers\AccountProvisionServiceController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -192,6 +193,7 @@ Route::middleware([
                     ->name('transfer-application');
 
                 Route::post('/lixi-transaction', LixiTransactionServiceController::class)->name('run-lixi-transaction');
+                Route::post('/salesforce-account-provision', AccountProvisionServiceController::class)->name('run-salesforce-account-provision');
                 Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
             });
 

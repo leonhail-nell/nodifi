@@ -22,7 +22,6 @@ class NodifiServicesController extends Controller
         'AppCloneService',
         'MakeFileService',
         'CalculateService',
-        'SalesforceAccountProvisionService',
         'LenderSubmitService',
         'RegisterUserService',
         'AdoptApplicationService',

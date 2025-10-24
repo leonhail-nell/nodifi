@@ -37,9 +37,9 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+        $groupId = app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
 
-        expect($group = Group::firstWhere('mycrm_id', '27523'))
+        expect($group = Group::find($groupId))
             ->not()->toBeNull()
             ->mycrm_id->toBe('27523')
             ->name->toBe('One Ledger Finance Pty Ltd')
@@ -79,9 +79,9 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+        $userId = app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect(User::firstWhere('mycrm_id', '7018590'))
+        expect(User::find($userId))
             ->not()->toBeNull()
             ->groups->count()->toBe(1)
             ->default_group_id->toBe($group->id)
@@ -101,9 +101,10 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+        $userId = app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect(User::firstWhere('mycrm_id', '7018590'))
+        expect(User::find($userId))
+            ->mycrm_id->toBe('7018590')
             ->hasRole(RoleName::GroupAppManager)->toBeTrue()
             ->userSetting->introducer_support->toBeTruthy();
     });
@@ -118,8 +119,7 @@ describe('it can process subscriptions from mycrm', function () {
 
         app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect(User::firstWhere('mycrm_id', '7018590'))
-            ->wasRecentlyCreated->toBeFalse();
+        expect(User::where('mycrm_id', '7018590')->count())->toBe(1);
     });
 
     it('sets calculated user settings', function () {
@@ -176,9 +176,9 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+        $groupId = app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
 
-        expect($group = Group::firstWhere('mycrm_id', '27523'))
+        expect($group = Group::find($groupId))
             ->not()->toBeNull()
             ->mycrm_id->toBe('27523')
             ->name->toBe('One Ledger Finance Pty Ltd')
@@ -201,9 +201,9 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+        $groupId = app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
 
-        expect($group = Group::firstWhere('mycrm_id', '27523'))
+        expect($group = Group::find($groupId))
             ->not()->toBeNull()
             ->mycrm_id->toBe('27523')
             ->name->toBe('One Ledger Finance Pty Ltd')
@@ -226,12 +226,15 @@ describe('it can process subscriptions from mycrm', function () {
     });
 
     it('resubscriptions only adds role, never remove', function () {
-        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+
         $data = test()->fixture('mycrm/subscription/package');
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
-        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect($user = User::firstWhere('mycrm_id', '7018590'))
+        $userId = app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect($user = User::find($userId))
+            ->mycrm_id->toBe('7018590')
             ->hasRole(RoleName::GroupAppManager)->toBeTrue()
             ->hasRole(RoleName::TenantAppManager)->toBeFalsy()
             ->userSetting->introducer_support->toBeTruthy();
@@ -242,24 +245,27 @@ describe('it can process subscriptions from mycrm', function () {
         expect($user->hasRole(RoleName::TenantAppManager))->toBeTruthy();
 
         app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+        $user->refresh();
 
         expect($user->hasRole(RoleName::TenantAppManager))->toBeTruthy();
     });
 
     it('does not update the username on resubscription', function () {
-        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
         $data = test()->fixture('mycrm/subscription/package');
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
-        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect($user = User::firstWhere('mycrm_id', '7018590'))
+        $userId = app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect($user = User::find($userId))
+            ->mycrm_id->toBe('7018590')
             ->username->toBe('aXXe@oXXXXXXXXXXXX.Xu');
 
         $user->update(['username' => 'APPS.1234']);
 
         app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect($user->username)->toBe('APPS.1234');
+        expect($user->fresh()->username)->toBe('APPS.1234');
     });
 
     it('handles a missing logo', function () {
@@ -269,9 +275,10 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+        $groupId = app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
 
-        expect($group = Group::firstWhere('mycrm_id', '27523'))
+        expect($group = Group::find($groupId))
+            ->mycrm_id->toBe('27523')
             ->not()->toBeNull()
             ->settings->theme->logoPath->toBeNull();
     });
@@ -289,9 +296,10 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+        $userId = app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
 
-        expect(User::firstWhere('mycrm_id', '7018590'))
+        expect(User::find($userId))
+            ->mycrm_id->toBe('7018590')
             ->active->toEqual($expected);
     })->with([
         'Active User' => [true, 1],
@@ -303,9 +311,10 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+        $groupId = app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
 
-        expect(Group::firstWhere('mycrm_id', '27523'))
+        expect(Group::find($groupId))
+            ->mycrm_id->toBe('27523')
             ->not()->toBeNull()
             ->address->toBe('100 Collins Street');
     });
@@ -317,9 +326,10 @@ describe('it can process subscriptions from mycrm', function () {
 
         $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
 
-        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+        $groupId = app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
 
-        expect(Group::firstWhere('mycrm_id', '27523'))
+        expect(Group::find($groupId))
+            ->mycrm_id->toBe('27523')
             ->not()->toBeNull()
             ->active->toBe($expected);
     })->with([

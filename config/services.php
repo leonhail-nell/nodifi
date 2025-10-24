@@ -129,17 +129,6 @@ return [
                 'instance_url' => env('SALESFORCE_PSP_INSTANCE_URL', ''),
                 'default_owner_id' => env('SALESFORCE_PSP_DEFAULT_OWNER_ID'),
             ],
-
-            'legacy' => [
-                'username' => env('SALESFORCE_USERNAME'),
-                'password' => env('SALESFORCE_PASSWORD'),
-                'api_disabled' => env('SALESFORCE_API_DISABLED', false),
-                'api_url' => env('SALESFORCE_API_URL', 'https://positive-group.my.salesforce.com/services'),
-                'client_id' => env('SALESFORCE_API_CLIENT_ID'),
-                'client_secret' => env('SALESFORCE_API_CLIENT_SECRET'),
-                'path' => env('SALESFORCE_API_LM_ENDPOINT'), // note: This path is for loan market only (as of time of coding). We'll need to update this as the need arise.
-                'redirect' => env('SALESFORCE_REDIRECT_URL'),
-            ],
         ],
     ],
 
