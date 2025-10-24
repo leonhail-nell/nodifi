@@ -8,15 +8,15 @@ use InvalidArgumentException;
 
 enum CacheKey: string
 {
-    case NodifiCrmAccessToken = 'salesforce:nodificrm:access_token';
+    case NodifiCrmCredentials = 'salesforce:nodificrm:credentials';
 
-    case PspAccessToken = 'salesforce:psp:access_token';
+    case PspCredentials = 'salesforce:psp:credentials';
 
     public static function forInstance(string $instance): self
     {
         return match ($instance) {
-            'nodificrm' => self::NodifiCrmAccessToken,
-            'psp' => self::PspAccessToken,
+            'nodificrm' => self::NodifiCrmCredentials,
+            'psp' => self::PspCredentials,
             default => throw new InvalidArgumentException("Unknown Salesforce instance: {$instance}"),
         };
     }

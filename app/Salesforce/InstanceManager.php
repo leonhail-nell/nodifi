@@ -7,6 +7,7 @@ namespace App\Salesforce;
 use App\Salesforce\Enums\CacheKey;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
 use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
@@ -45,16 +46,24 @@ class InstanceManager
             $config['version'] ?? null,
         ]));
 
-        if ($token = $this->app['cache']->get($config['cache_key'])) {
+        if ($credentials = $this->app['cache']->get($config['cache_key'])) {
+            ['token' => $token, 'instance_url' => $instanceUrl] = Crypt::decrypt($credentials);
+
             $salesforce->setConnector(new SalesforceApiConnector());
             $salesforce->restoreAccessToken($token);
+            $salesforce->setInstanceUrl($instanceUrl);
         } else {
-            $this->app['cache']->put($config['cache_key'], $salesforce->login(
+            $token = $salesforce->login(
                 $config['username'],
                 $config['password'],
                 $config['client_id'],
                 $config['client_secret'],
-            ), Date::now()->addMinutes(55));
+            );
+
+            $this->app['cache']->put($config['cache_key'], Crypt::encrypt([
+                'token' => $token,
+                'instance_url' => $salesforce->getInstanceUrl(),
+            ]), Date::now()->addMinutes(55));
         }
 
         return $salesforce;

@@ -6,6 +6,7 @@ use App\Salesforce\Actions\SalesforceAction;
 use App\Salesforce\Enums\CacheKey;
 use App\Salesforce\Enums\SalesforceObject;
 use App\Salesforce\Exceptions\UnexpectedRecordsException;
+use Illuminate\Support\Facades\Crypt;
 use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
@@ -34,7 +35,10 @@ describe(SalesforceApi::class, function () {
     });
 
     it('uses cached access token when available', function () {
-        cache()->put(CacheKey::NodifiCrmAccessToken->value, 'cached_access_token');
+        cache()->put(CacheKey::NodifiCrmCredentials->value, Crypt::encrypt([
+            'token' => 'cached_access_token',
+            'instance_url' => 'https://salesforce.test/cached',
+        ]));
 
         Saloon::fake([]);
 
@@ -42,6 +46,7 @@ describe(SalesforceApi::class, function () {
 
         expect($salesforce)
             ->getConnector()->toBeInstanceOf(SalesforceApiConnector::class)
+            ->getConnector()->resolveBaseUrl()->toStartWith('https://salesforce.test/cached')
             ->and($salesforce->getConnector()->getAuthenticator())
             ->toBeInstanceOf(TokenAuthenticator::class)
             ->token->toBe('cached_access_token');
