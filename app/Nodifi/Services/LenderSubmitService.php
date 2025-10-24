@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Features\DirectIntegrations;
 use App\Lender\Submit;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
@@ -22,7 +23,12 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function qualify()
     {
-        $this->checkActiveLenderSubmission();
+        /** @var \App\User $user */
+        $user = static::$request->user();
+
+        if ($user->features()->inactive(DirectIntegrations::class)) {
+            $this->checkActiveLenderSubmission();
+        }
     }
 
     protected function submit()

@@ -6,11 +6,11 @@ import {
   PageHeader,
   PageTitle,
   useGetCurrentDirectIntegration,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
 
 const LenderSubmission = () => {
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { isLoading: isDirectIntegrationLoading } = useGetCurrentDirectIntegration(application);
 
   return (

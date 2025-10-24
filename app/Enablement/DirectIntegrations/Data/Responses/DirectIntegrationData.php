@@ -13,6 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class DirectIntegrationData extends Data
 {
     public function __construct(
+        public string $lenderName,
         public ?LenderSpecificForm $lenderSpecificForm,
         public DirectIntegrationStepStatus $validationStatus,
         public DirectIntegrationStepStatus $lenderSpecificDataStatus,

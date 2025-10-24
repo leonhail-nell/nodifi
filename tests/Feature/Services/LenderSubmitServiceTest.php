@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\LenderSlug;
 use App\Enums\RequestHeader;
 use App\Events\Services\TriggeredService;
+use App\Features\DirectIntegrations;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
 use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as PepperSubmitCommercialApp;
@@ -982,6 +983,44 @@ it('allows to resubmit a lender when the previous lender submission is failed', 
                 'application' => $application->guid,
             ],
         ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('message');
+
+    expect($message)->toBe('Lender Submission Successful');
+    expect($application->lenderSubmissions()->active()->count())->toBe(1);
+    expect($previousLenderSubmission->fresh()->active)->toBe(0);
+    expect($application->lenderSubmissions->last()->status)->toBe(LenderSubmissionStatus::lenderSubmissionSuccessful());
+});
+
+it('allows to resubmit even with existing successful submission', function (): void {
+    $this->mockGuzzle([
+        new Response(200),
+    ]);
+
+    $this->travelTo('2022-08-29');
+
+    Event::fake(TriggeredService::class);
+
+    $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
+        return new FakeSubmitApplication($parameters['application']);
+    });
+
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+
+    /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
+    $previousLenderSubmission = LenderSubmission::factory()->activeLender(LenderSlug::NowFinance)->create();
+    $previousLenderSubmission->application()->associate($application)->save();
+
+    $user = $this->resolveActor('admin');
+    Feature::for($user)->activate(DirectIntegrations::class);
+
+    $message = $this
+        ->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], $this->authenticateAs($user))
         ->assertOk()
         ->json('message');
 

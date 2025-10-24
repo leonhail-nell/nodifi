@@ -359,6 +359,8 @@ it('returns submission summary details', function () {
     ]))
         ->assertOk()
         ->assertJson([
+            'lenderName' => Lender::whereSlug(LenderSlug::Pepper)->first()->name,
+
             'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
             'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,

@@ -30,6 +30,7 @@ class GetCurrentDirectIntegrationController
         $hasCredentials = (bool) rescue(fn () => Credentials::forApplication($application), false, report: false);
 
         return new DirectIntegrationData(
+            lenderName: $application->loan?->actualLender?->name ?: '',
             lenderSpecificForm: $lenderSpecifics?->form(),
             validationStatus: $validationStatus,
             lenderSpecificDataStatus: $lenderSpecificDataStatus,
