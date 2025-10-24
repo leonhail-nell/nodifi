@@ -158,8 +158,12 @@
                                 @foreach($quoteSettingData->selectedLenders as $lender)
                                   <tr>
                                       <td>
+                                          @if (file_exists('assets/lender/img/'.$lender->logoClass.'.png'))
                                           <img src="{{ url('assets/lender/img/'.$lender->logoClass.'.png') }}" class="height-auto" style="max-height: 12px; max-width: 70px;">
-                                      </td>
+                                          @elseif(file_exists('assets/lender/img/'.$lender->logoClass.'.svg'))
+                                          <img src="{{ url('assets/lender/img/'.$lender->logoClass.'.svg') }}" class="height-auto" style="max-height: 12px; max-width: 70px;">  
+                                          @endif  
+                                        </td>
                                       <td>
                                           {{$lender->termInMonths}} Months
                                       </td>
