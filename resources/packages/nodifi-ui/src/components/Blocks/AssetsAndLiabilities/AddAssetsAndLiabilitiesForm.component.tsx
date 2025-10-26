@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateAssetWithLiability, useGetUnmappedLiabilities } from '../../../hooks';
 import { useNotifications, usePlatformContext } from '../../../providers';
 import {
@@ -29,6 +29,7 @@ export const AddAssetsAndLiabilitiesForm = ({
 }: AddAssetAndLiabilityFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const location = useLocation();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
   const { mutate: createAssetWithLiability, isLoading: createAssetWithLiabilityIsLoading } =
@@ -160,6 +161,14 @@ export const AddAssetsAndLiabilitiesForm = ({
     () => !isCommercialLending && !isCustomerPortal,
     [isCommercialLending, isCustomerPortal]
   );
+
+  useEffect(() => {
+    if (!location.state) return;
+
+    setValue('liability.financialInstitution', location.state.financialInstitution);
+    setValue('liability.otherInstitution', location.state.otherInstitution);
+    setValue('liability.amountOwing', location.state.amount);
+  }, [location, setValue]);
 
   return (
     <Stack height={'100%'}>

@@ -1,3 +1,4 @@
+import { InsightsEnumsInsightType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import {
   FieldValue,
@@ -22,7 +23,16 @@ export const useNodifiInsightsReportData = ({
     const configTypes = config.map((c) => c.type);
 
     return insightsData
-      .filter((insight) => configTypes.includes(insight.type))
+      .filter((insight, index, array) => {
+        if (!configTypes.includes(insight.type)) return false;
+
+        if (insight.type === InsightsEnumsInsightType.CreditScore) {
+          const firstIndex = array.findIndex((i) => i.type === InsightsEnumsInsightType.CreditScore);
+          return index === firstIndex;
+        }
+
+        return true;
+      })
       .filter(filter ?? (() => true))
       .flatMap((insight) => {
         const configItem = config.find((c) => c.type === insight.type);

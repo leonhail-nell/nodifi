@@ -1,9 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateInvestmentProperty, useGetUnmappedLiabilities } from '../../../hooks';
 import { useNotifications, usePlatformContext } from '../../../providers';
 import {
@@ -27,6 +27,7 @@ export const AddInvestmentForm = ({
   onSuccess,
 }: AddInvestmentFormProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
@@ -69,7 +70,7 @@ export const AddInvestmentForm = ({
     },
     mode: 'onBlur',
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setValue } = methods;
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -120,6 +121,12 @@ export const AddInvestmentForm = ({
     () => !isCommercialLending && !isCustomerPortal,
     [isCommercialLending, isCustomerPortal]
   );
+
+  useEffect(() => {
+    if (!location.state) return;
+
+    setValue('value', location.state.amount);
+  }, [location, setValue]);
 
   return (
     <Stack height={'100%'}>

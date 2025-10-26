@@ -17,7 +17,6 @@ import {
   PageTitleProps,
   useApplicants,
   useAssetsAndLiabilities,
-  useCreateLiability,
   useDownloadPersonStatementOfPosition,
   useFeatureAccess,
   useNotifications,
@@ -37,7 +36,6 @@ const AssetsAndLiabilitiesIndex = () => {
   const { addNotification } = useNotifications();
   const { mutate: downloadPersonPdf } = useDownloadPersonStatementOfPosition();
   const { data: applicants, isSuccess: isSuccessApplicants } = useApplicants(application, { useErrorBoundary: true });
-  const { mutate: addLiability } = useCreateLiability();
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
   const { isAccessible } = useFeatureAccess();
 
@@ -68,25 +66,13 @@ const AssetsAndLiabilitiesIndex = () => {
     (insight?: NodifiInsightsItem) => {
       if (!application || !insight) return;
 
-      addLiability({
-        application,
-        data: {
-          assignedTo: [insight.forId],
-          assignedToKind: '4-1',
-          kind: insight.items.find((i) => i.label === 'liability')?.value || '',
-          description: '',
-          amountOwing: insight.items.find((i) => i.label === 'amount')?.value || '',
-          creditLimit: '',
-          amountFinanced: '',
-          financialInstitution: insight.items.find((i) => i.label === 'financialInstitution')?.value || null,
-          otherInstitution: insight.items.find((i) => i.label === 'otherInstitution')?.value || '',
-          toBePaidOut: null,
-          paymentAmount: '',
-          paymentFrequency: null,
-        },
-      });
+      const amount = insight.items.find((i) => i.label === 'amount')?.value || '';
+      const financialInstitution = insight.items.find((i) => i.label === 'financialInstitution')?.value || null;
+      const otherInstitution = insight.items.find((i) => i.label === 'otherInstitution')?.value || '';
+
+      return navigate(`./create`, { state: { amount, financialInstitution, otherInstitution } });
     },
-    [application, addLiability]
+    [application, navigate]
   );
 
   useEffect(() => {

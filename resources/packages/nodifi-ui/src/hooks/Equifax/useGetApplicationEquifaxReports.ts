@@ -1,5 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { EquifaxEnumsStatus } from '@nodifi/types';
+import { queryKeys } from '@nodifi/utils';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 export const useGetApplicationEquifaxReports = (
@@ -35,6 +36,9 @@ export const useGetApplicationEquifaxReports = (
     refetchIntervalInBackground: true,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'insights'] });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.people.show(application ?? '', filter?.personId ?? ''),
+      });
     },
     enabled: !!application && enabled,
   });

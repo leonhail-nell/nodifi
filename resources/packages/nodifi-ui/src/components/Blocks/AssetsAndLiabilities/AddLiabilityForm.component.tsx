@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateLiability } from '../../../hooks';
 import { useNotifications, usePlatformContext } from '../../../providers';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '../../../schemas';
@@ -21,6 +21,7 @@ export const AddLiabilityForm = ({
   onSuccess,
 }: AddLiabilityFormProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
@@ -45,7 +46,7 @@ export const AddLiabilityForm = ({
     },
     mode: 'onBlur',
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setValue } = methods;
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -82,6 +83,14 @@ export const AddLiabilityForm = ({
     () => !isCommercialLending && !isCustomerPortal,
     [isCommercialLending, isCustomerPortal]
   );
+
+  useEffect(() => {
+    if (!location.state) return;
+
+    setValue('financialInstitution', location.state.financialInstitution);
+    setValue('otherInstitution', location.state.otherInstitution);
+    setValue('amountOwing', location.state.amount);
+  }, [location, setValue]);
 
   return (
     <Stack height={'100%'}>
