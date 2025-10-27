@@ -39,15 +39,6 @@ export const DirectIntegrationsSideNavigation = () => {
           directIntegrationsCurrentData?.lenderSpecificDataStatus ===
           EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
       },
-      {
-        label: 'Lender Submission',
-        to: './lender-submission',
-        value: 'lender-submission',
-        icon: SendOutlinedIcon,
-        isValid:
-          directIntegrationsCurrentData?.lenderSubmissionStatus ===
-          EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
-      },
     ],
     [directIntegrationsCurrentData]
   );
@@ -65,14 +56,13 @@ export const DirectIntegrationsSideNavigation = () => {
   return (
     <Stack spacing={2}>
       <Stack
-        spacing={2}
         width={230}
         sx={{
           position: 'sticky',
           top: 0,
         }}
       >
-        <Stack>
+        <Stack mb={2}>
           <Typography variant="h6" color="text.secondary">
             Lender
           </Typography>
@@ -89,8 +79,7 @@ export const DirectIntegrationsSideNavigation = () => {
             />
           </Stack>
         </Stack>
-        <Divider />
-
+        <Divider sx={{ mb: 1 }} />
         <TabContext value={tabValue}>
           <TabList
             onChange={(_, value) => setTabValue(value)}
@@ -100,15 +89,13 @@ export const DirectIntegrationsSideNavigation = () => {
             }}
             orientation="vertical"
           >
-            {tabs.map((tab, index) => (
+            {tabs.map((tab) => (
               <Tab
                 key={tab.value}
                 sx={{
                   textTransform: 'none',
                   px: 0,
                   alignItems: 'start',
-                  borderTop: tabs.length === index + 1 ? '1px solid' : 'none',
-                  borderColor: 'divider',
                 }}
                 to={tab.to}
                 value={tab.value}
@@ -132,6 +119,35 @@ export const DirectIntegrationsSideNavigation = () => {
                 }
               />
             ))}
+            <Tab sx={{ borderTop: '1px solid', borderColor: 'divider', p: 0, my: 1 }} disabled />
+            <Tab
+              sx={{
+                textTransform: 'none',
+                px: 0,
+                alignItems: 'start',
+              }}
+              to={'./lender-submission'}
+              value={'lender-submission'}
+              component={Link}
+              label={
+                <Stack direction={'row'} spacing={1}>
+                  <Box width={21} height={21}>
+                    <SendOutlinedIcon fontSize="small" />
+                  </Box>
+                  <Typography color="inherit" noWrap textOverflow={'ellipsis'} textAlign={'left'} width={160}>
+                    Lender Submission
+                  </Typography>
+                  <Box width={21} height={21}>
+                    {directIntegrationsCurrentData?.lenderSubmissionStatus ===
+                    EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid ? (
+                      <CheckOutlined fontSize="small" color="success" />
+                    ) : (
+                      <WarningAmber fontSize="small" color="warning" />
+                    )}
+                  </Box>
+                </Stack>
+              }
+            />
           </TabList>
         </TabContext>
       </Stack>
