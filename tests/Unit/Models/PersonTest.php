@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CommitToTerm;
 use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
@@ -1330,3 +1331,65 @@ it('resolves the sent status of a credit guide and quote', function (Person $per
         fn () => null,
     ],
 ]);
+
+it('resolves a manually signed bid status', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 1,
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->create();
+
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $application->primaryApplicant(),
+        TermSlug::BidDocumentManuallySigned
+    );
+
+    expect($application->primaryApplicant()->bid_status)
+        ->toBe(IndividualDetailsStatus::ManuallySigned);
+});
+
+it('resolves a null bid status if the application is not bid', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 0,
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->create();
+
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $application->primaryApplicant(),
+        TermSlug::BidDocumentManuallySigned
+    );
+
+    expect($application->primaryApplicant()->bid_status)
+        ->toBeNull();
+});
+
+it('falls back to the applications bid status if the person has not manually signed the bid', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 1,
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->create();
+
+    expect($application->primaryApplicant()->bid_status)
+        ->toBe(IndividualDetailsStatus::NotSent);
+});

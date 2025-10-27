@@ -39,7 +39,7 @@ class IndividualDetailsData extends Data
             privacyStatementStatus: $person->privacy_disclosure_status,
             creditGuideStatus: $person->credit_guide_and_quote_status,
             factFindStatus: $person->fact_find_status,
-            bidStatus: $person->application?->bid_status,
+            bidStatus: $person->bid_status,
             cpdStatus: $person->application?->cpd_status,
             brokerAcknowledgementStatus: $person->broker_acknowledgement_status,
         );

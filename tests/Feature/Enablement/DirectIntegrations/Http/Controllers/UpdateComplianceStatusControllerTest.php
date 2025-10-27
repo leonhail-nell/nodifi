@@ -59,7 +59,7 @@ it('rejects a term', function () {
     $person = $application->primaryApplicant();
 
     CommitToTerm::shouldBeInvoked()
-        ->once()
+        ->twice()
         ->withArgs(fn (
             $applicationArg,
             $committerArg,
@@ -69,7 +69,7 @@ it('rejects a term', function () {
         ) => $applicationArg->is($application)
             && $committerArg->is($actor)
             && $committedArg->is($person)
-            && $termSlugArg === TermSlug::PrivacyManuallySigned
+            && ($termSlugArg === TermSlug::PrivacyManuallySigned || $termSlugArg === TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)
             && ! $isTermAcceptedArg
         );
 
@@ -113,4 +113,93 @@ it('fails with a bad request', function () {
             'term',
             'accepted',
         ]);
+});
+
+it('disables both privacy and credit guide commitments when disabling the privacy manual signed status', function () {
+    $application = Application::factory()
+        ->owned($actor = test()->resolveActor('user'))
+        ->consumerIndividual()
+        ->create();
+
+    $person = $application->primaryApplicant();
+
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $person,
+        TermSlug::PrivacyManuallySigned,
+    );
+
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $person,
+        TermSlug::PrivacyAndCreditGuideQuoteManuallySigned,
+    );
+
+    actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.direct-integrations.compliance-status.update', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'personId' => $person->id,
+            'term' => ComplianceTerm::Privacy->value,
+            'accepted' => false,
+        ],
+    )->assertNoContent();
+
+    expect($person->refresh()->commitments->filter->hasTerm(TermSlug::PrivacyManuallySigned)->isEmpty())->toBeTrue();
+    expect($person->commitments->filter->hasTerm(TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)->isEmpty())->toBeTrue();
+});
+
+it('enables both privacy and credit guide when enabling privacy and credit guide', function () {
+    $application = Application::factory()
+        ->owned($actor = test()->resolveActor('user'))
+        ->consumerIndividual()
+        ->create();
+
+    $person = $application->primaryApplicant();
+
+    actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.direct-integrations.compliance-status.update', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'personId' => $person->id,
+            'term' => ComplianceTerm::PrivacyAndCreditGuideQuote->value,
+            'accepted' => true,
+        ],
+    )->assertNoContent();
+
+    expect($person->refresh()->commitments->filter->hasTerm(TermSlug::PrivacyManuallySigned)->isEmpty())->toBeFalse();
+    expect($person->commitments->filter->hasTerm(TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)->isEmpty())->toBeFalse();
+});
+
+it('only commits to privacy when commiting to the privacy terms', function () {
+    $application = Application::factory()
+        ->owned($actor = test()->resolveActor('user'))
+        ->consumerIndividual()
+        ->create();
+
+    $person = $application->primaryApplicant();
+
+    actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.direct-integrations.compliance-status.update', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'personId' => $person->id,
+            'term' => ComplianceTerm::Privacy->value,
+            'accepted' => true,
+        ],
+    )->assertNoContent();
+
+    expect($person->refresh()->commitments->filter->hasTerm(TermSlug::PrivacyManuallySigned)->isEmpty())->toBeFalse();
+    expect($person->commitments->filter->hasTerm(TermSlug::PrivacyAndCreditGuideQuoteManuallySigned)->isEmpty())->toBeTrue();
 });

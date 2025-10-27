@@ -63,6 +63,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $fact_find_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $broker_acknowledgement_status
  * @property-read string|null $external_link
  * @property-read bool $fact_find_enabled
@@ -1149,6 +1150,20 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
             ->wherePivot('application_id', $this->application_id)
             ->first()
             ?->pivot->fact_find_enabled ?? false
+        );
+    }
+
+    protected function bidStatus(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                ! $this->application?->requiresBid() => null,
+                $this
+                    ->commitments
+                    ->filter->hasTerm(TermSlug::BidDocumentManuallySigned)
+                    ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
+                default => $this->application->bid_status,
+            },
         );
     }
 }

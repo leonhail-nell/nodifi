@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CommitToTerm;
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ProductType;
@@ -16,7 +17,6 @@ use App\Models\Application\Bid;
 use App\Models\Application\Business;
 use App\Models\Application\Calculation;
 use App\Models\Application\Calculator;
-use App\Models\Application\Commitment;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
@@ -30,7 +30,6 @@ use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Models\Application\Purchase;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\Term;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -1547,6 +1546,7 @@ it('resolves the sent status of a bid document', function (
     ]);
 
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor)
         ->has($bid)
         ->create();
@@ -1594,18 +1594,67 @@ it('resolves the status of a manually signed bid document', function () {
     ]);
 
     $application = Application::factory()
+        ->consumerIndividual()
         ->owned($actor)
         ->create();
 
-    $term = Term::forSlug(TermSlug::BidDocumentManuallySigned)->first();
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $application->primaryApplicant(),
+        TermSlug::BidDocumentManuallySigned
+    );
 
-    $commitment = Commitment::factory()->create([
-        'id' => '123',
+    expect($application->bid_status)->toBe(IndividualDetailsStatus::ManuallySigned);
+});
+
+it('does not resolve the status of a manually signed bid document when a user has not manually signed', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => true,
     ]);
 
-    $commitment->terms()->attach($term);
+    $application = Application::factory()
+        ->consumerIndividualNbs()
+        ->owned($actor)
+        ->create();
 
-    $application->commitments()->save($commitment);
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $application->primaryApplicant(),
+        TermSlug::BidDocumentManuallySigned
+    );
+
+    expect($application->bid_status)->toBe(IndividualDetailsStatus::NotSent);
+});
+
+it('resolves the status of a manually signed bid document when all users have manually signed', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => true,
+    ]);
+
+    $application = Application::factory()
+        ->consumerIndividualNbs()
+        ->owned($actor)
+        ->create();
+
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $application->primaryApplicant(),
+        TermSlug::BidDocumentManuallySigned
+    );
+
+    app(CommitToTerm::class)->__invoke(
+        $application,
+        $actor,
+        $application->secondaryPerson(),
+        TermSlug::BidDocumentManuallySigned
+    );
 
     expect($application->bid_status)->toBe(IndividualDetailsStatus::ManuallySigned);
 });

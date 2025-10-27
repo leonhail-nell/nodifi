@@ -17,15 +17,17 @@ class UpdateComplianceStatusController
         UpdateComplianceStatusRequest $request,
         CommitToTerm $commitToTerm,
     ) {
-        $commitToTerm(
-            application: $application,
-            committer: $request->authenticatedUser(),
-            committed: Person::query()
-                ->whereId($request->input('personId'))
-                ->firstOrFail(),
-            termSlug: ComplianceTerm::from($request->input('term'))->toTermSlug(),
-            isTermAccepted: $request->boolean('accepted'),
-        );
+        ComplianceTerm::from($request->input('term'))
+            ->termsToUpdate($request->boolean('accepted'))
+            ->each(fn (ComplianceTerm $term) => $commitToTerm(
+                application: $application,
+                committer: $request->authenticatedUser(),
+                committed: Person::query()
+                    ->whereId($request->input('personId'))
+                    ->firstOrFail(),
+                termSlug: $term->toTermSlug(),
+                isTermAccepted: $request->boolean('accepted'),
+            ));
 
         return response()->noContent();
     }

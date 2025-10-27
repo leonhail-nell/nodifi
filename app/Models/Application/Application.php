@@ -1829,18 +1829,23 @@ class Application extends Model
 
     protected function bidStatus(): Attribute
     {
-        return Attribute::make(
-            get: fn () => match (true) {
+        return Attribute::get(function () {
+            $people = $this->peopleOnPartTree();
+
+            return match (true) {
                 ! $this->requiresBid() => null,
-                $this
-                    ->commitments
-                    ->filter->hasTerm(TermSlug::BidDocumentManuallySigned)
-                    ->isNotEmpty() => IndividualDetailsStatus::ManuallySigned,
+                $people->isNotEmpty() && $people
+                    ->reject(fn ($person) => $person
+                        ->commitments
+                        ->filter->hasTerm(TermSlug::BidDocumentManuallySigned)
+                        ->isNotEmpty()
+                    )
+                    ->isEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->bid?->isSent() => IndividualDetailsStatus::Sent,
                 default => IndividualDetailsStatus::NotSent,
-            },
-        );
+            };
+        });
     }
 
     protected function cpdStatus(): Attribute
