@@ -88,5 +88,23 @@ class StringableServiceProvider extends ServiceProvider
                     fn () => new Stringable()
                 );
         });
+
+        Stringable::macro('stripHtml', function () {
+            /** @var \Illuminate\Support\Stringable $this */
+            $withNewlines = preg_replace(
+                '/(<(?:br\/|br|\/p|\/h1|\/h2|\/h3|\/h4|\/h5|\/h6)>)/',
+                '${1}'.PHP_EOL,
+                $this->value, // @phpstan-ignore-line
+            );
+
+            $withoutTags = strip_tags($withNewlines ?: '');
+
+            return new Stringable(rtrim($withoutTags ?: ''));
+        });
+
+        Stringable::macro('stripUnicode', function () {
+            /** @var \Illuminate\Support\Stringable $this */
+            return new Stringable(preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $this->value) ?: ''); // @phpstan-ignore-line
+        });
     }
 }

@@ -20,7 +20,6 @@ trait MapsToLender
             return constant("{$class}::{$current}");
         }
 
-        // @phpstan-ignore-next-line
         return static::tryFrom(static::resolveValue(
             $current ? Arr::get(static::map(), $current, static::lenderDefault()) : static::lenderDefault()
         ));
@@ -31,10 +30,10 @@ trait MapsToLender
         return null;
     }
 
-    protected static function resolveValue(UnitEnum|BaseEnum|string|null $value): ?string
+    protected static function resolveValue(UnitEnum|BaseEnum|string|null $value): string
     {
         return match (true) {
-            $value instanceof BackedEnum => $value->value,
+            $value instanceof BackedEnum => (string) $value->value,
             $value instanceof UnitEnum => $value->name,
             $value instanceof BaseEnum => (string) $value,
             default => $value ?: ''

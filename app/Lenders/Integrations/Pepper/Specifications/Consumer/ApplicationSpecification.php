@@ -7,8 +7,11 @@ namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 use App\Enablement\Support\LoanDetails;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetCategory;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 class ApplicationSpecification extends ValidatorSpecification
@@ -34,6 +37,11 @@ class ApplicationSpecification extends ValidatorSpecification
             ],
             'Sale Type' => [
                 'required',
+                Rule::in([
+                    SaleType::dealer(),
+                    SaleType::privateSale(),
+                    SaleType::refinance(),
+                ]),
             ],
             'Customer Rate' => [
                 'nullable',
@@ -89,7 +97,10 @@ class ApplicationSpecification extends ValidatorSpecification
         $details = LoanDetails::fromApplication($this->application);
 
         return [
-            'Lender Notes' => $this->application->loan?->submission_comments,
+            'Lender Notes' => Str::of($this->application->loan?->submission_comments ?: '')
+                ->stripHtml()
+                ->stripUnicode()
+                ->toString(),
             'Primary Person' => $this->application->primaryApplicant(),
             'One Purchase' => $this->application->purchases->count(),
             'Sale Type' => $this->application->loan?->sale_type,
@@ -117,6 +128,9 @@ class ApplicationSpecification extends ValidatorSpecification
             ],
             'Term with Balloon' => [
                 'accepted' => 'Balloons are not allowed on a Pepper loan term greater than 60 months.',
+            ],
+            'Sale Type' => [
+                'in' => 'The :attribute must be "Dealer", "Private Sale", or "Refinance".',
             ],
         ];
     }

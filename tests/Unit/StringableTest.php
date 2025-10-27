@@ -160,4 +160,27 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of(' 105 230 00 ')->toAcn()->toString());
         $this->assertSame('', Str::of('cd105 ef 20 020g hi')->toAcn()->toString());
     }
+
+    #[Test]
+    public function it_strips_html_tags(): void
+    {
+        $this->assertSame("Test\nTest", Str::of('<p>Test</p><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of('<h1>Test</h1><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of('<h2>Test</h2><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of('<h3>Test</h3><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of('<h4>Test</h4><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of('<h5>Test</h5><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of('<h6>Test</h6><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame("Test\n\n\nTest", Str::of('<h6>Test</h6><br/><br><p>Test</p>')->stripHtml()->toString());
+        $this->assertSame('TestTest', Str::of('<span>Test</span><script>Test</script><img src="https://test.test.com" />')->stripHtml()->toString());
+        $this->assertSame("Test\nTest", Str::of("Test\nTest")->stripHtml()->toString());
+        $this->assertSame("😎Test\n😎😎\n😎😎Test😎", Str::of("😎<p>Test\n😎😎</p><span>😎😎Test</span>😎")->stripHtml()->toString());
+    }
+
+    #[Test]
+    public function it_strips_unicode(): void
+    {
+        $this->assertSame("Test\nTest", Str::of("😎Test\n😎😎😎😎Test😎")->stripUnicode()->toString());
+        $this->assertSame("Test\nTest", Str::of("Test\nTest")->stripUnicode()->toString());
+    }
 }

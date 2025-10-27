@@ -6865,12 +6865,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/Basis.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\Basis\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/Basis.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -6885,12 +6879,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\BenefitType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/BenefitType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\BenefitType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/BenefitType.php
 
@@ -6913,12 +6901,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/CreditFacility.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\CreditFacility\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/CreditFacility.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -6933,12 +6915,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\ExpenseType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/ExpenseType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\ExpenseType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/ExpenseType.php
 
@@ -6961,12 +6937,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/Frequency.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\Frequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/Frequency.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -6981,12 +6951,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\Gender\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/Gender.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\Gender\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/Gender.php
 
@@ -7009,12 +6973,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/IncomeType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\IncomeType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/IncomeType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7029,12 +6987,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\LoanPurpose\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/LoanPurpose.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\LoanPurpose\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/LoanPurpose.php
 
@@ -7057,12 +7009,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/MaritalStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\MaritalStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/MaritalStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7077,12 +7023,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\MotorBikeType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/MotorBikeType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\MotorBikeType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/MotorBikeType.php
 
@@ -7105,12 +7045,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/RecreationalAssetType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\RecreationalAssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/RecreationalAssetType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7125,12 +7059,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\ResidentialStatus\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/ResidentialStatus.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\ResidentialStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/ResidentialStatus.php
 
@@ -7153,12 +7081,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/StandardLiability.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\StandardLiability\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/StandardLiability.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7173,12 +7095,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\State\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/State.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/State.php
 
@@ -7207,12 +7123,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/VisaType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\VisaType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/VisaType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7227,12 +7137,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\FinanceOne\\Enum\\WaterCraftType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Enum/WaterCraftType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\FinanceOne\\Enum\\WaterCraftType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/WaterCraftType.php
 
@@ -8197,12 +8101,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ApplicantType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ApplicantType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ApplicantType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8217,12 +8115,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\ApplicationType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ApplicationType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ApplicationType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/ApplicationType.php
 
@@ -8245,12 +8137,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/AssetSubtype.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\AssetSubtype\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/AssetSubtype.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8265,12 +8151,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\Basis\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/Basis.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\Basis\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/Basis.php
 
@@ -8294,12 +8174,6 @@ parameters:
 
 		-
 			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\BodyType\:\:nodifiEnum\(\) should return class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\> but returns string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/BodyType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\BodyType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/BodyType.php
@@ -8329,12 +8203,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/BrokerageType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\BrokerageType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/BrokerageType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8349,12 +8217,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\Condition\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/Condition.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\Condition\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/Condition.php
 
@@ -8383,12 +8245,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ContractType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ContractType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ContractType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8403,12 +8259,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\EmploymentType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/EmploymentType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\EmploymentType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/EmploymentType.php
 
@@ -8431,12 +8281,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/FinanceType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\FinanceType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/FinanceType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8455,12 +8299,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/FinancialAssetType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\FinancialAssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/FinancialAssetType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8475,12 +8313,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\FinancialLiabilityType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/FinancialLiabilityType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\FinancialLiabilityType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/FinancialLiabilityType.php
 
@@ -8509,12 +8341,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/FinancialStatementApplication.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\FinancialStatementApplication\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/FinancialStatementApplication.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8529,12 +8355,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\Financier\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/Financier.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\Financier\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/Financier.php
 
@@ -8558,12 +8378,6 @@ parameters:
 
 		-
 			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\HouseholdReason\:\:nodifiEnum\(\) should return class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\> but returns string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/HouseholdReason.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\HouseholdReason\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/HouseholdReason.php
@@ -8593,12 +8407,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/IndividualApplicantType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\IndividualApplicantType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/IndividualApplicantType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8618,12 +8426,6 @@ parameters:
 
 		-
 			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\LicenceType\:\:nodifiEnum\(\) should return class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\> but returns string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/LicenceType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\LicenceType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/LicenceType.php
@@ -8653,12 +8455,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/LvrBand.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\LvrBand\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/LvrBand.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8677,12 +8473,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/MaritalStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\MaritalStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/MaritalStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8697,12 +8487,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\PaymentFrequency\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/PaymentFrequency.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\PaymentFrequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/PaymentFrequency.php
 
@@ -8731,12 +8515,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ReplacementStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ReplacementStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ReplacementStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8751,12 +8529,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\ResidentialStatus\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ResidentialStatus.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ResidentialStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidentialStatus.php
 
@@ -8780,12 +8552,6 @@ parameters:
 
 		-
 			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ResidualMode\:\:nodifiEnum\(\) should return class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\> but returns string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ResidualMode.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ResidualMode\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidualMode.php
@@ -8815,12 +8581,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidualType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\ResidualType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/ResidualType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8835,12 +8595,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\SaleType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/SaleType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\SaleType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/SaleType.php
 
@@ -8869,12 +8623,6 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/SolveFor.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\SolveFor\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/SolveFor.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8889,12 +8637,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Macquarie\\Enum\\State\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Enum/State.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Macquarie\\Enum\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/State.php
 
@@ -9277,12 +9019,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/AddressType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\AddressType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/AddressType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9301,12 +9037,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/AssetType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\AssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/AssetType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9321,12 +9051,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Money3\\Enum\\EmploymentStatus\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/EmploymentStatus.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\EmploymentStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/EmploymentStatus.php
 
@@ -9355,12 +9079,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/ExpenseType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\ExpenseType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/ExpenseType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9375,12 +9093,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Money3\\Enum\\Frequency\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/Frequency.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\Frequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/Frequency.php
 
@@ -9403,12 +9115,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/Gender.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\Gender\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/Gender.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9423,12 +9129,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Money3\\Enum\\IncomeType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/IncomeType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\IncomeType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/IncomeType.php
 
@@ -9451,12 +9151,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/LiabilityType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\LiabilityType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/LiabilityType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9471,12 +9165,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Money3\\Enum\\LoanType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/LoanType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\LoanType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/LoanType.php
 
@@ -9499,12 +9187,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/MaritalStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\MaritalStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/MaritalStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9523,12 +9205,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/ResidentialStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\ResidentialStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/ResidentialStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9543,12 +9219,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Money3\\Enum\\State\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Money3/Enum/State.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Money3\\Enum\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/State.php
 
@@ -9985,12 +9655,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/AddressStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\AddressStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/AddressStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10005,12 +9669,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\MoneyPlace\\Enum\\AssetPurchaseType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/AssetPurchaseType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\AssetPurchaseType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/AssetPurchaseType.php
 
@@ -10033,12 +9691,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/CreditCardIssuer.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\CreditCardIssuer\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/CreditCardIssuer.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10053,12 +9705,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\MoneyPlace\\Enum\\Employment\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/Employment.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\Employment\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/Employment.php
 
@@ -10081,12 +9727,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/Frequency.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\Frequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/Frequency.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10101,12 +9741,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\MoneyPlace\\Enum\\IncomeSource\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/IncomeSource.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\IncomeSource\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/IncomeSource.php
 
@@ -10129,12 +9763,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanLender.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\LoanLender\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanLender.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10153,12 +9781,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\LoanType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10173,12 +9795,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\MoneyPlace\\Enum\\MaritalStatus\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/MaritalStatus.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\MaritalStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/MaritalStatus.php
 
@@ -10213,12 +9829,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/Purpose.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\Purpose\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/Purpose.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -10233,12 +9843,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\MoneyPlace\\Enum\\State\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Enum/State.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\MoneyPlace\\Enum\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/State.php
 
@@ -11389,24 +10993,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability/Liability.php
 
 		-
-			message: '#^Cannot access property \$lender_pepper_risk_tier on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php
-
-		-
-			message: '#^Cannot access property \$sale_type on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php
-
-		-
-			message: '#^Cannot access property \$submission_comments on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php
-
-		-
 			message: '#^Parameter \#1 \$loan of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Consumer\\FinancialDetails\:\:fromModel\(\) expects App\\Models\\Application\\Loan, App\\Models\\Application\\Loan\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11420,12 +11006,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$person of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Consumer\\PrimaryIndividualApplicant\:\:fromModel\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Person\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Spatie\\Enum\\Enum\:\:from\(\) expects int\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php
@@ -11479,12 +11059,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/ApplicationType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\ApplicationType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/ApplicationType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11499,12 +11073,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\BikeType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/BikeType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\BikeType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/BikeType.php
 
@@ -11527,12 +11095,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetCategory.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Commercial\\AssetCategory\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetCategory.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11547,12 +11109,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Commercial\\AssetType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Commercial\\AssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetType.php
 
@@ -11581,12 +11137,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/RelationshipType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Commercial\\RelationshipType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Commercial/RelationshipType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11601,12 +11151,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\ApplicantAssetType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/ApplicantAssetType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\ApplicantAssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/ApplicantAssetType.php
 
@@ -11629,12 +11173,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetCategory.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\AssetCategory\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetCategory.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11649,12 +11187,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\AssetType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\AssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetType.php
 
@@ -11683,12 +11215,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/EmploymentType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\EmploymentType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/EmploymentType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11707,12 +11233,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\IncomeStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11727,12 +11247,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\IncomeType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\IncomeType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeType.php
 
@@ -11761,12 +11275,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/OtherExpensesLiabilities.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\OtherExpensesLiabilities\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/OtherExpensesLiabilities.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11781,12 +11289,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Frequency\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Frequency.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Frequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Frequency.php
 
@@ -11809,12 +11311,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Gender.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Gender\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Gender.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11829,12 +11325,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\LiabilitiesExpenses\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/LiabilitiesExpenses.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\LiabilitiesExpenses\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/LiabilitiesExpenses.php
 
@@ -11857,12 +11347,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/LiabilityType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\LiabilityType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/LiabilityType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11881,12 +11365,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/MaritalStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\MaritalStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/MaritalStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11901,12 +11379,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\ResidentialStatus\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/ResidentialStatus.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\ResidentialStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/ResidentialStatus.php
 
@@ -11941,12 +11413,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/RiskTier.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\RiskTier\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/RiskTier.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11965,12 +11431,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/State.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/State.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -11985,12 +11445,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\Pepper\\Enum\\SupplierType\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/SupplierType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\SupplierType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/SupplierType.php
 
@@ -12751,12 +12205,6 @@ parameters:
 			path: app/Lenders/Integrations/SocietyOne/Enum/DebtRepaymentFrequency.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\SocietyOne\\Enum\\DebtRepaymentFrequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/SocietyOne/Enum/DebtRepaymentFrequency.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -12771,12 +12219,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Lenders\\Integrations\\SocietyOne\\Enum\\RepaymentFrequency\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/SocietyOne/Enum/RepaymentFrequency.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\SocietyOne\\Enum\\RepaymentFrequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/SocietyOne/Enum/RepaymentFrequency.php
 
@@ -13309,12 +12751,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Address/ResidentialStatus.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Address\\ResidentialStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Address/ResidentialStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13339,12 +12775,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Agricultural/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Agricultural\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Agricultural/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13369,12 +12799,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantRole.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\ApplicantRole\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/ApplicantRole.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13399,12 +12823,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\ApplicantType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/ApplicantType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13429,12 +12847,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Asset/AssetType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Asset\\AssetType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Asset/AssetType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13459,12 +12871,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Condition.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Condition\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Condition.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13489,12 +12895,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/EarthMovingFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\EarthMovingFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/EarthMovingFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13519,12 +12919,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/EmploymentType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\EmploymentType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/EmploymentType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13549,12 +12943,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/FinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\FinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/FinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13579,12 +12967,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/GeneralPlantEquipment/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\GeneralPlantEquipment\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/GeneralPlantEquipment/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13609,12 +12991,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/ITandAVFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\ITandAVFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/ITandAVFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13639,12 +13015,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Lender/LenderName.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Lender\\LenderName\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Lender/LenderName.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13669,12 +13039,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Liability/LiabilityType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Liability\\LiabilityType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Liability/LiabilityType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13699,12 +13063,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Loan/FinanceType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Loan\\FinanceType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Loan/FinanceType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13729,12 +13087,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MaritalStatus/MaritalStatusName.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\MaritalStatus\\MaritalStatusName\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/MaritalStatus/MaritalStatusName.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13759,12 +13111,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MaterialHandlingFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\MaterialHandlingFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/MaterialHandlingFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13789,12 +13135,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MedicalFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\MedicalFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/MedicalFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13819,12 +13159,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MobileComputingFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\MobileComputingFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/MobileComputingFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13849,12 +13183,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MotorVehicleCarExistLoan/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\MotorVehicleCarExistLoan\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/MotorVehicleCarExistLoan/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13879,12 +13207,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/OfficeEquipmentFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\OfficeEquipmentFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/OfficeEquipmentFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13909,12 +13231,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/OtherFinancedGood/SubFinancedGoodType.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\OtherFinancedGood\\SubFinancedGoodType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/OtherFinancedGood/SubFinancedGoodType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13939,12 +13255,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/PeriodUnit.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\PaymentPeriod\\PeriodUnit\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/PeriodUnit.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13969,12 +13279,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/RepaymentIn.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\PaymentPeriod\\RepaymentIn\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/RepaymentIn.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -13999,12 +13303,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Sex.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\Sex\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Sex.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -14029,12 +13327,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/State.php
 
 		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/State.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -14055,12 +13347,6 @@ parameters:
 		-
 			message: '#^Instanceof between string and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/SupplierType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Westpac\\Enum\\SupplierType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/SupplierType.php
 
@@ -16507,12 +15793,6 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Plenti/OwnershipStatus.php
 
 		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Plenti\\OwnershipStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Plenti/OwnershipStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16543,12 +15823,6 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/EmploymentStatus.php
 
 		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\EmploymentStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/EmploymentStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16573,12 +15847,6 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Frequency.php
 
 		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\Frequency\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/Frequency.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16599,12 +15867,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\Income\\Source\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/Income/Source.php
-
-		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\Income\\Source\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Income/Source.php
 
@@ -16639,12 +15901,6 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/LoanPurpose.php
 
 		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\LoanPurpose\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/LoanPurpose.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16665,12 +15921,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\MaritalStatus\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/MaritalStatus.php
-
-		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\MaritalStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/MaritalStatus.php
 
@@ -16705,12 +15955,6 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/ResidencyStatus.php
 
 		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\ResidencyStatus\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/ResidencyStatus.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16735,12 +15979,6 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/SaleType.php
 
 		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\SaleType\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/SaleType.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{class\-string\<App\\Nodifi\\Enum\\Enum\|UnitEnum\>, ''tryFrom''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16761,12 +15999,6 @@ parameters:
 		-
 			message: '#^Instanceof between class\-string\<static\(App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\State\)\> and UnitEnum will always evaluate to false\.$#'
 			identifier: instanceof.alwaysFalse
-			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/State.php
-
-		-
-			message: '#^Method App\\Nodifi\\Enum\\Values\\Lookups\\Wisr\\State\:\:resolveValue\(\) should return string\|null but returns int\|string\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/State.php
 

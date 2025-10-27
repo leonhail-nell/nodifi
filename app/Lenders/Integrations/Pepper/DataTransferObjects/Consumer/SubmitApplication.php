@@ -11,6 +11,8 @@ use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
+use Illuminate\Support\Str;
+use InvalidArgumentException;
 
 final class SubmitApplication extends DataTransferObject
 {
@@ -46,7 +48,7 @@ final class SubmitApplication extends DataTransferObject
 
     public PrimaryIndividualApplicant $primaryIndividualApplicant;
 
-    public RiskTier $riskTier;
+    public ?RiskTier $riskTier;
 
     public Serviceability $serviceability;
 
@@ -65,8 +67,8 @@ final class SubmitApplication extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'supplierType' => SupplierType::from($parameters['supplierType']),
-            'riskTier' => RiskTier::from($parameters['riskTier']),
+            'supplierType' => SupplierType::from($parameters['supplierType'] ?? ''),
+            'riskTier' => RiskTier::tryFrom($parameters['riskTier'] ?? ''),
         ]));
     }
 
@@ -81,14 +83,18 @@ final class SubmitApplication extends DataTransferObject
             'brokerDeclaration' => TermsAndConditions::fromApplication($application)->brokerDeclaration,
             'brokersReference' => $application->guid,
             'financialDetails' => FinancialDetails::fromModel($application->loan),
-            'messageToCreditAnalyst' => $application->loan->submission_comments,
+            'messageToCreditAnalyst' => Str::of($application->loan?->submission_comments ?: '')
+                ->stripHtml()
+                ->stripUnicode()
+                ->toString(),
             'paymentDetails' => PaymentDetails::fromLoan($application->loan),
             'primaryIndividualApplicant' => PrimaryIndividualApplicant::fromModel(
                 $application->people->first->isPrimaryApplicant(),
             ),
-            'riskTier' => RiskTier::from($application->loan->lender_pepper_risk_tier),
+            'riskTier' => RiskTier::tryFrom($application->loan?->lender_pepper_risk_tier ?: ''),
             'serviceability' => Serviceability::fromModel($application),
-            'supplierType' => SupplierType::fromNodifi($application->loan->sale_type),
+            'supplierType' => SupplierType::fromNodifi($application->loan?->sale_type)
+                ?: throw new InvalidArgumentException('The `supplierType` must not be null.'),
         ]);
     }
 
