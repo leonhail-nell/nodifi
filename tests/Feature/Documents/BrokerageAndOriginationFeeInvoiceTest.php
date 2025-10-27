@@ -13,6 +13,7 @@ use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Database\Seeders\Scenarios\SoleTraderWithDealerMotorVehicleSale;
@@ -132,6 +133,50 @@ it('handles null applicant', function () {
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $document);
     expect(removeEnvironmentData($document->data()))->toMatchSnapshot();
+});
+
+it('handles null lender address', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+
+    Lender::firstWhere('slug', LenderSlug::Westpac)->address()->delete();
+
+    $document = new BrokerageAndOriginationFeeInvoice(
+        application: $application->refresh(),
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Lender,
+        invoiceDate: Date::now(),
+        invoiceReference: '#NULL-FOO',
+        lineItemDescription: 'Beep Boop',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect($document->data()['invoiceToAddress'])->toBe('');
+});
+
+it('handles null customer address', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->primaryApplicant()->occupancies()->delete();
+
+    $document = new BrokerageAndOriginationFeeInvoice(
+        application: $application->refresh(),
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#NULL-FOO',
+        lineItemDescription: 'Beep Boop',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect($document->data()['invoiceToAddress'])->toBe('[No Applicant Address]');
 });
 
 it('creates drafts', function () {

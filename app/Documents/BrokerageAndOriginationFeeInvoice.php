@@ -136,14 +136,11 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
     private function invoiceToAddress(): string
     {
         if ($this->invoiceTo === BrokerageAndOriginationInvoiceTarget::Lender) {
-            return $this->lender->address->fullAddress();
+            return $this->lender->address?->fullAddress() ?: '';
         }
 
-        if (filled($this->primaryApplicant) && filled($this->primaryApplicant->current_address)) {
-            return $this->primaryApplicant->current_address?->fullAddress();
-        }
-
-        return '[No Applicant Address]';
+        return $this->primaryApplicant?->current_address?->fullAddress()
+            ?: '[No Applicant Address]';
     }
 
     private function clientName(): string
