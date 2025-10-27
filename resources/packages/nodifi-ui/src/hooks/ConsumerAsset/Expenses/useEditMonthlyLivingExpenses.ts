@@ -28,7 +28,7 @@ export const useEditMonthlyLivingExpenses = ({ onSuccess, onError }: UseEditMont
       }),
     onSuccess: (_, { application }) => {
       onSuccess?.();
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
     onError: () => onError?.(),
   });

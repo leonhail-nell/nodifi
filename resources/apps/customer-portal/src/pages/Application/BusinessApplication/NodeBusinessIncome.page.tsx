@@ -10,20 +10,23 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  UnsavedChangesDialog,
   useBusiness,
   useCreateOrUpdateBusinessIncome,
   useEntityStructureBusinessIncome,
   useNavigation,
   useNode,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const NodeBusinessIncome = () => {
+  const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
-  const { application, structure, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
@@ -57,11 +60,11 @@ const NodeBusinessIncome = () => {
   const {
     handleSubmit,
     control,
-    formState: { isDirty },
+    formState: { isDirty, isValid },
   } = methods;
 
   const handleSave = useCallback(() => {
-    if (!application || !structure || !nodeId || !isDirty) {
+    if (!isDirty) {
       return;
     }
 
@@ -110,14 +113,15 @@ const NodeBusinessIncome = () => {
     structure,
   ]);
 
-  if (!application || !structure || !nodeId || !node.data?.entity.id) {
-    console.error('Missing required parameters: application, structure, node, or business ID');
-
+  if (!node.data?.entity.id) {
+    console.error('Missing required parameters: Business ID');
     return null;
   }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
+      <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
+
       <PageHeader>
         <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Business Income'} subtitle={business?.legalEntityName} />
@@ -129,19 +133,28 @@ const NodeBusinessIncome = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Save',
-          onClick: handleSave,
+          text: 'Next',
+          onClick: () =>
+            navigate(
+              paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+                application,
+                structure,
+                nodeId
+              )
+            ),
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () =>
+          onClick: () => {
+            ignoreValidationBlockRef.current = true;
             navigate(
               paths.applications.application.business.entities.structure.node.details.href(
                 application,
                 structure,
                 nodeId
               )
-            ),
+            );
+          },
         }}
       />
     </PageContainer>

@@ -17,6 +17,7 @@ import {
   PageHeader,
   PageTitle,
   PeopleActions,
+  UnsavedChangesDialog,
   useApplicants,
   useChangePersonRole,
   useModal,
@@ -25,16 +26,18 @@ import {
   usePerson,
   useRemovePerson,
   useUpdatePerson,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const PersonDetails = () => {
+  const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
-  const { application, person } = useParams();
+  const { application, person } = useValidatedParams(['application', 'person']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.application.href(application || '')),
+    onNavigate: () => navigate(paths.applications.application.href(application)),
     navigateLabel: 'Application',
   });
 
@@ -104,26 +107,18 @@ const PersonDetails = () => {
 
   const {
     handleSubmit,
-    formState: { isDirty },
+    formState: { isValid, isDirty },
   } = methods;
 
   const handleUpdate = () => {
     if (!isDirty) {
       return;
     }
-
-    if (!application || !personData?.id) {
-      return addNotification({
-        title: 'Application or person ID is missing',
-        severity: 'error',
-      });
-    }
-
     handleSubmit(
       (data) => {
         updatePerson({
           application,
-          person: personData?.id || '',
+          person,
           data: {
             ...data,
           },
@@ -134,10 +129,6 @@ const PersonDetails = () => {
   };
 
   const handleChangeToApplicant = useCallback(() => {
-    if (!application || !person) {
-      return;
-    }
-
     changePersonRole(
       { application, person, partKind: NodifiEnumKindsPart.Applicant },
       {
@@ -148,17 +139,14 @@ const PersonDetails = () => {
         onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
       }
     );
-  }, [application, person, changePersonRole, addNotification, closeApplicantDialog]);
+  }, [changePersonRole, application, person, addNotification, closeApplicantDialog]);
 
   const handleRemoveFromApplication = useCallback(() => {
-    if (!application || !person) {
-      return;
-    }
-
     removePerson(
       { application, person },
       {
         onSuccess: () => {
+          ignoreValidationBlockRef.current = true;
           navigate(paths.applications.application.individual.href(application));
           closeRemoveFromApplication();
         },
@@ -168,10 +156,6 @@ const PersonDetails = () => {
   }, [application, person, removePerson, navigate, closeRemoveFromApplication, addNotification]);
 
   const handleChangeToNonBorrowingSpouse = useCallback(() => {
-    if (!application || !person) {
-      return;
-    }
-
     changePersonRole(
       {
         application,
@@ -224,15 +208,15 @@ const PersonDetails = () => {
     [isApplicantsSuccess, greaterThanOneApplicant, allPeopleAreApplicants, applicantIsNonBorrowingSpouse]
   );
 
-  if (!application || !activePersonNode || !person) {
-    return null;
-  }
-
   return (
     <PageContainer disableGutters={false} size={'lg'}>
+      <UnsavedChangesDialog
+        shouldBlock={() => !isValid && !ignoreValidationBlockRef.current}
+        onNavigate={handleUpdate}
+      />
+
       <PageHeader>
         <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
         <PageTitle title={activePersonNode?.entity.name} subtitle={activePersonNode?.kind.name} />
       </PageHeader>
 
@@ -258,12 +242,15 @@ const PersonDetails = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Save',
-          onClick: handleUpdate,
+          text: 'Next',
+          onClick: () => navigate(paths.applications.application.individual.income.person.href(application, person)),
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.individual.href(application)),
+          onClick: () => {
+            ignoreValidationBlockRef.current = true;
+            navigate(paths.applications.application.individual.href(application));
+          },
         }}
       />
 

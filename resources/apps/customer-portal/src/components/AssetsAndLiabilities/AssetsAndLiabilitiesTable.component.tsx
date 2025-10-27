@@ -85,7 +85,7 @@ export const AssetsAndLiabilitiesTable = ({
                           }}
                         >
                           <TableBody onClick={() => onClickRow(row.id || '', row.kind || '')}>
-                            <Stack spacing={2} padding={{ xs: 1.5, sm: 2 }}>
+                            <Stack spacing={1} paddingX={2} paddingY={1.5}>
                               <Stack>
                                 <Typography variant={'body2'}>{row.details1}</Typography>
                                 {row.details3 !== '' && (
@@ -96,13 +96,28 @@ export const AssetsAndLiabilitiesTable = ({
                               </Stack>
                               <LayoutGrid breakPoints={{ xs: 4 }} spacing={{ xs: 0.5, sm: 1.5 }}>
                                 {itemExists(assetKinds, row.kind) && (
-                                  <KeyValue keyText={'Asset Value'} valueText={row.assetValue.currency} />
+                                  <KeyValue
+                                    keyText={'Asset Value'}
+                                    keyProps={{ fontSize: '12px' }}
+                                    valueText={row.assetValue.currency}
+                                    valueProps={{ fontSize: '12px' }}
+                                  />
                                 )}
                                 {itemExists(owingKinds, row.kind) && (
-                                  <KeyValue keyText={'Owing'} valueText={row.owing.currency} />
+                                  <KeyValue
+                                    keyText={'Owing'}
+                                    keyProps={{ fontSize: '12px' }}
+                                    valueText={row.owing.currency}
+                                    valueProps={{ fontSize: '12px' }}
+                                  />
                                 )}
                                 {itemExists(monthlyExpenseKinds, row.kind) && (
-                                  <KeyValue keyText={'Monthly Expense'} valueText={row.monthlyExpense.currency} />
+                                  <KeyValue
+                                    keyText={'Monthly Expense'}
+                                    keyProps={{ fontSize: '12px' }}
+                                    valueText={row.monthlyExpense.currency}
+                                    valueProps={{ fontSize: '12px' }}
+                                  />
                                 )}
                               </LayoutGrid>
                             </Stack>

@@ -11,18 +11,22 @@ import {
   PageHeader,
   PageTitle,
   RoleTreeEditBusinessFormDefaults,
+  UnsavedChangesDialog,
   useBusiness,
   useNavigation,
   useNode,
   useNotifications,
   useUpdateBusiness,
+  useValidatedParams,
 } from '@nodifi/ui';
+import { useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const NodeBusinessDetails = () => {
+  const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
-  const { application, structure, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
@@ -45,12 +49,13 @@ const NodeBusinessDetails = () => {
     mode: 'onBlur',
     ...(isSuccess ? { values: business } : {}),
   });
-  const { handleSubmit } = methods;
+  const {
+    handleSubmit,
+    formState: { isValid, isDirty },
+  } = methods;
 
   const handleSave = () => {
-    if (!application || !nodeId || !structure) {
-      console.error('Missing required parameters: application, node, or structure');
-
+    if (!isDirty) {
       return;
     }
 
@@ -83,14 +88,10 @@ const NodeBusinessDetails = () => {
     )();
   };
 
-  if (!application || !nodeId || !structure) {
-    console.error('Missing required parameters: application, node, or structure');
-
-    return null;
-  }
-
   return (
     <PageContainer disableGutters={false} size={'lg'}>
+      <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
+
       <PageHeader>
         <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Edit Business Details'} />
@@ -104,22 +105,31 @@ const NodeBusinessDetails = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Save',
-          onClick: handleSave,
+          text: 'Next',
+          onClick: () =>
+            navigate(
+              paths.applications.application.business.entities.structure.node.income.business.href(
+                application,
+                structure,
+                nodeId
+              )
+            ),
           buttonProps: {
             loading: isPending,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () =>
+          onClick: () => {
+            ignoreValidationBlockRef.current = true;
             navigate(
               paths.applications.application.business.entities.structure.node.details.href(
                 application,
                 structure,
                 nodeId
               )
-            ),
+            );
+          },
         }}
       />
     </PageContainer>

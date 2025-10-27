@@ -11,26 +11,29 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  UnsavedChangesDialog,
   useEditMonthlyLivingExpenses,
   useMonthlyLivingExpenses,
   useNavigation,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const Expenses = () => {
+  const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.application.individual.href(application || '')),
+    onNavigate: () => navigate(paths.applications.application.individual.href(application)),
     navigateLabel: 'Application',
   });
 
   const { addNotification } = useNotifications();
   const { data, isSuccess, isLoading: isMonthlyLivingExpensesLoading } = useMonthlyLivingExpenses(application);
-  const { mutate: editMonthlyLivingExpenses, isPending: updateLivingExpensesIsLoading } = useEditMonthlyLivingExpenses({
+  const { mutate: editMonthlyLivingExpenses } = useEditMonthlyLivingExpenses({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
   });
@@ -91,33 +94,29 @@ const Expenses = () => {
     resolver: zodResolver(expensesSchema),
     ...(isSuccess && { values: data }),
   });
+
   const {
     handleSubmit,
-    formState: { isDirty },
+    formState: { isValid, isDirty },
   } = methods;
 
   const handleSave = useCallback(() => {
-    if (!application) {
-      console.error('No application ID found');
-      return;
-    }
+    handleSubmit(
+      (data) => {
+        if (!isDirty || ignoreValidationBlockRef.current) {
+          return;
+        }
 
-    if (isDirty) {
-      handleSubmit(
-        (data) => {
-          editMonthlyLivingExpenses({ application, data });
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
-    }
+        editMonthlyLivingExpenses({ application, data });
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
-
-  if (!application) {
-    return null;
-  }
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
+      <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
+
       <PageHeader spacing={2}>
         <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
@@ -137,12 +136,14 @@ const Expenses = () => {
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
-          buttonProps: { loading: updateLivingExpensesIsLoading },
+          onClick: () => navigate(paths.applications.application.individual.href(application)),
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.individual.href(application)),
+          onClick: () => {
+            ignoreValidationBlockRef.current = true;
+            navigate(paths.applications.application.individual.href(application));
+          },
         }}
       />
     </PageContainer>

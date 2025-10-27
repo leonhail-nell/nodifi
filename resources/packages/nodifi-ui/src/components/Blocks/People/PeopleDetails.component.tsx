@@ -190,57 +190,63 @@ export const PeopleDetails = () => {
           />
         </LayoutGridItem>
 
-        <FieldWrapper
-          fieldId={'gender'}
-          label={'Gender'}
-          error={!!errors.personalDetails?.gender}
-          errorMessage={errors.personalDetails?.gender?.message}
-          renderField={() => (
-            <ToggleButtonField id="gender" name="personalDetails.gender" control={control} clearable>
-              {GenderOptions.map((option) => (
-                <ToggleButton key={option.value} value={option.value}>
-                  {option.label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonField>
-          )}
-        />
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, xl: 3 }}>
+          <FieldWrapper
+            fieldId={'gender'}
+            label={'Gender'}
+            error={!!errors.personalDetails?.gender}
+            errorMessage={errors.personalDetails?.gender?.message}
+            renderField={() => (
+              <ToggleButtonField id="gender" name="personalDetails.gender" control={control} clearable>
+                {GenderOptions.map((option) => (
+                  <ToggleButton key={option.value} value={option.value}>
+                    {option.label}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonField>
+            )}
+          />
+        </LayoutGridItem>
 
-        <FieldWrapper
-          fieldId={'maritalStatus'}
-          label={'Marital Status'}
-          error={!!errors.personalDetails?.maritalStatus}
-          errorMessage={errors.personalDetails?.maritalStatus?.message}
-          renderField={() => (
-            <ToggleButtonField id="maritalStatus" name="personalDetails.maritalStatus" control={control} clearable>
-              {MartialStatusOptions.map((option) => (
-                <ToggleButton key={option.value} value={option.value}>
-                  {option.label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonField>
-          )}
-        />
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, xl: 3 }}>
+          <FieldWrapper
+            fieldId={'maritalStatus'}
+            label={'Marital Status'}
+            error={!!errors.personalDetails?.maritalStatus}
+            errorMessage={errors.personalDetails?.maritalStatus?.message}
+            renderField={() => (
+              <ToggleButtonField id="maritalStatus" name="personalDetails.maritalStatus" control={control} clearable>
+                {MartialStatusOptions.map((option) => (
+                  <ToggleButton key={option.value} value={option.value}>
+                    {option.label}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonField>
+            )}
+          />
+        </LayoutGridItem>
 
-        <FieldWrapper
-          fieldId={'knownByPreviousName'}
-          label={'Known by previous name?'}
-          error={!!errors.personalDetails?.knownByPreviousName}
-          errorMessage={errors.personalDetails?.knownByPreviousName?.message}
-          renderField={() => (
-            <ToggleButtonField
-              name="personalDetails.knownByPreviousName"
-              control={control}
-              onChange={(_e, value) => handleChangeKnownByPreviousName(value)}
-            >
-              {YesNoOptions.map((option) => (
-                <ToggleButton key={option.label} value={option.value}>
-                  {option.label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonField>
-          )}
-        />
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, xl: 3 }}>
+          <FieldWrapper
+            fieldId={'knownByPreviousName'}
+            label={'Known by previous name?'}
+            error={!!errors.personalDetails?.knownByPreviousName}
+            errorMessage={errors.personalDetails?.knownByPreviousName?.message}
+            renderField={() => (
+              <ToggleButtonField
+                name="personalDetails.knownByPreviousName"
+                control={control}
+                onChange={(_e, value) => handleChangeKnownByPreviousName(value)}
+              >
+                {YesNoOptions.map((option) => (
+                  <ToggleButton key={option.label} value={option.value}>
+                    {option.label}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonField>
+            )}
+          />
+        </LayoutGridItem>
       </LayoutGrid>
 
       {knownByPreviousNameValue && (

@@ -15,14 +15,15 @@ import {
   useAddPersonConsumer,
   useNavigation,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const CreatePerson = () => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => navigate(paths.applications.application.individual.href(application || '')),
     navigateLabel: 'Application',
@@ -50,8 +51,6 @@ const CreatePerson = () => {
   const { control, register, handleSubmit } = methods;
 
   const handleAddPerson = useCallback(() => {
-    if (!application) return;
-
     handleSubmit(
       (data) =>
         addPersonConsumer(
@@ -68,10 +67,6 @@ const CreatePerson = () => {
       (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, addPersonConsumer, application, handleSubmit, navigate]);
-
-  if (!application) {
-    return null;
-  }
 
   return (
     <PageContainer disableGutters={false} size={'md'}>
@@ -95,6 +90,11 @@ const CreatePerson = () => {
         primaryAction={{
           text: 'Add Person',
           onClick: handleAddPerson,
+        }}
+        secondaryAction={{
+          text: 'Skip',
+          onClick: () =>
+            navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(application)),
         }}
       />
     </PageContainer>

@@ -159,28 +159,26 @@ const IndividualApplicationHome = () => {
                 </StyledCard>
               ))}
 
-              {!applicationData.isSoleTrader &&
-                applicationData.applicants?.length &&
-                applicationData.applicants.length <= 1 && (
-                  <ButtonBase
-                    to={paths.applications.application.individual.people.create.href(application)}
-                    component={Link}
-                    disabled={applicationData.factFindLocked}
-                    sx={(theme) => ({
-                      width: '100%',
-                      minHeight: 80,
-                      backgroundColor: theme.palette.grey[50],
-                      borderRadius: 2,
-                      '&:hover': {
-                        backgroundColor: alpha(theme.palette.primary.main, 0.04),
-                      },
-                    })}
-                  >
-                    <Stack justifyContent={'center'} alignItems={'center'}>
-                      <Typography fontWeight={500}>Add Applicant Or Non Borrowing Spouse</Typography>
-                    </Stack>
-                  </ButtonBase>
-                )}
+              {!applicationData.isSoleTrader && (applicationData.applicants.length ?? 0) <= 1 && (
+                <ButtonBase
+                  to={paths.applications.application.individual.people.create.href(application)}
+                  component={Link}
+                  disabled={applicationData.factFindLocked}
+                  sx={(theme) => ({
+                    width: '100%',
+                    minHeight: 80,
+                    backgroundColor: theme.palette.grey[50],
+                    borderRadius: 2,
+                    '&:hover': {
+                      backgroundColor: alpha(theme.palette.primary.main, 0.04),
+                    },
+                  })}
+                >
+                  <Stack justifyContent={'center'} alignItems={'center'}>
+                    <Typography fontWeight={500}>Add Applicant Or Non Borrowing Spouse</Typography>
+                  </Stack>
+                </ButtonBase>
+              )}
             </Stack>
 
             <Typography variant={'h4'}>Household Details</Typography>

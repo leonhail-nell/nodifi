@@ -2,13 +2,22 @@ import { AssetsAndLiabilitiesEmpty } from '@/components/AssetsAndLiabilities/Ass
 import { AssetsAndLiabilitiesIndex } from '@/components/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.component';
 import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
-import { PageContainer, PageContent, PageHeader, PageTitle, useAssetsAndLiabilities, useNavigation } from '@nodifi/ui';
+import {
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useAssetsAndLiabilities,
+  useNavigation,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const AssetsAndLiabilitiesDetails = () => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => navigate(paths.applications.application.individual.href(application || '')),
     navigateLabel: 'Application',
@@ -24,28 +33,14 @@ const AssetsAndLiabilitiesDetails = () => {
 
   const handleClickRow = useCallback(
     (id: string, kindId: string) => {
-      if (!application) {
-        console.error('Missing application id');
-        return;
-      }
-
       navigate(paths.applications.application.individual.assetsAndLiabilities.edit.href(application, id, kindId));
     },
     [application, navigate]
   );
 
   const handleAddClick = useCallback(() => {
-    if (!application) {
-      console.error('Missing application id');
-      return;
-    }
-
     navigate(paths.applications.application.individual.assetsAndLiabilities.create.href(application));
   }, [application, navigate]);
-
-  if (!application) {
-    return null;
-  }
 
   return (
     <PageContainer disableGutters={false} size={'lg'}>
@@ -66,6 +61,13 @@ const AssetsAndLiabilitiesDetails = () => {
           />
         )}
       </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Next',
+          onClick: () => navigate(paths.applications.application.individual.expenses.href(application)),
+        }}
+      />
     </PageContainer>
   );
 };

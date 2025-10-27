@@ -157,7 +157,7 @@ export const IdInformation = ({
           <Typography color={'textSecondary'}>Please add 2 or more types of identification documents.</Typography>
         </Stack>
         <Stack spacing={0.5} justifyContent={'space-between'} direction={'row'} alignItems={'start'}>
-          <ValidatedKeyValue keyText={'Records'} valueText={calculatedRecords} isValid={calculatedRecords > 2} />
+          <ValidatedKeyValue keyText={'Records'} valueText={`${calculatedRecords}`} isValid={calculatedRecords >= 2} />
 
           <Button
             startIcon={<Add />}

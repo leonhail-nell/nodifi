@@ -4,6 +4,7 @@ import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { paths } from '@/routes/paths';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import {
+  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
@@ -12,22 +13,19 @@ import {
   useNavigation,
   useNode,
   usePersonAssetsAndLiabilities,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const NodeAssetsAndLiabilities = () => {
   const navigate = useNavigate();
-  const { application, structure, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { data: node } = useNode(application, nodeId);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
-        paths.applications.application.business.entities.structure.node.details.href(
-          application || '',
-          structure || '',
-          nodeId || ''
-        )
+        paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
       ),
     navigateLabel: 'Entity Overview',
   });
@@ -98,12 +96,6 @@ const NodeAssetsAndLiabilities = () => {
     );
   }, [application, navigate, node?.entity.id, nodeId, structure]);
 
-  if (!application || !structure || !node || !nodeId) {
-    console.error('Missing application, structure, or node');
-
-    return null;
-  }
-
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -131,6 +123,22 @@ const NodeAssetsAndLiabilities = () => {
           )
         )}
       </PageContent>
+
+      {isPerson && (
+        <PageActions
+          primaryAction={{
+            text: 'Next',
+            onClick: () =>
+              navigate(
+                paths.applications.application.business.entities.structure.node.expenses.href(
+                  application,
+                  structure,
+                  nodeId
+                )
+              ),
+          }}
+        />
+      )}
     </PageContainer>
   );
 };
