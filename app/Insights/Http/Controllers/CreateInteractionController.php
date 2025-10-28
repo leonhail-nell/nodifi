@@ -10,6 +10,7 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Http\Requests\CreateInteractionRequest;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 
 final readonly class CreateInteractionController
 {
@@ -27,6 +28,7 @@ final readonly class CreateInteractionController
             knowledgeBase: $request->enum('knowledgeBase', KnowledgeBase::class),
             systemRole: $request->input('systemRole'),
             taskPrompt: $request->input('taskPrompt'),
+            applicationTypes: $request->enums('applicationType', ApplicationType::class)
         ));
     }
 }

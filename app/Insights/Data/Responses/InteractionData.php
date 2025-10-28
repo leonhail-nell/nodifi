@@ -9,6 +9,7 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -25,6 +26,7 @@ final class InteractionData extends Data
         public array $messages,
         public ?string $taskPrompt,
         public ?string $systemRole,
+        public ?ApplicationType $applicationType,
     ) {}
 
     public static function fromInteraction(InsightsInteraction $interaction): self
@@ -46,6 +48,7 @@ final class InteractionData extends Data
                 ->all(),
             taskPrompt: $interaction->task_prompt,
             systemRole: $interaction->system_role,
+            applicationType: $interaction->application_types?->first()
         );
     }
 }

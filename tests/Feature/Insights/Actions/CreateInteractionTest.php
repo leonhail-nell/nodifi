@@ -7,6 +7,7 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -19,6 +20,7 @@ describe(CreateInteraction::class, function () {
             insight: Insight::KnowledgeBase,
             systemRole: 'You are a helpful assistant.',
             taskPrompt: 'Help the user with their tasks.',
+            applicationTypes: [ApplicationType::ConsumerAsset],
         ))
             ->toBeInstanceOf(InsightsInteraction::class)
             ->user->toBeInstanceOf(User::class)
@@ -32,6 +34,7 @@ describe(CreateInteraction::class, function () {
         expect(app(CreateInteraction::class)->__invoke(
             createdBy: User::factory()->create(),
             insight: Insight::KnowledgeBase,
+            applicationTypes: [ApplicationType::ConsumerAsset],
         ))
             ->toBeInstanceOf(InsightsInteraction::class)
             ->user->toBeInstanceOf(User::class)

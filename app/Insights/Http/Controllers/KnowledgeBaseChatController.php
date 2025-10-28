@@ -15,6 +15,7 @@ use App\Insights\Enums\LlmModel;
 use App\Insights\Enums\Role;
 use App\Insights\Http\Requests\KnowledgeBaseChatRequest;
 use App\Models\Application\InsightsInteraction;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -42,11 +43,19 @@ final readonly class KnowledgeBaseChatController
                 knowledgeBase: KnowledgeBase::LenderFacets,
                 systemRole: $request->input('systemRole'),
                 taskPrompt: $request->input('taskPrompt'),
+                applicationTypes: $request->enums('applicationType', ApplicationType::class),
             );
 
         $queries = $this->decomposeQuery->__invoke($request->input('content'), $interaction);
 
-        $retrieveResults = $this->retrieveQueries->__invoke($queries, KnowledgeBase::LenderFacets);
+        /** @var \App\Nodifi\BrokerBible\Enums\ApplicationType $applicationType */
+        $applicationType = $interaction->application_types?->first() ?? ApplicationType::ConsumerAsset;
+
+        $retrieveResults = $this->retrieveQueries->__invoke(
+            queries: $queries,
+            knowledgeBase: KnowledgeBase::LenderFacets,
+            applicationType: $applicationType
+        );
 
         return response()->stream(
             function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {

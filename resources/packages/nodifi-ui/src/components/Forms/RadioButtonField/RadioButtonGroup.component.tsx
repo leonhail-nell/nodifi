@@ -1,4 +1,3 @@
-import { Stack, StackProps } from '@mui/material';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
 import { RadioButtonGroupContext } from './RadioButtonGroupContext';
 
@@ -6,10 +5,9 @@ export type RadioButtonGroupProps = {
   onChange?: (event: MouseEvent<HTMLButtonElement>, value: string) => void;
   value: string;
   children: ReactElement[] | ReactElement;
-  sx?: StackProps['sx'];
 };
 
-export const RadioButtonGroup = ({ value, onChange, children, sx }: RadioButtonGroupProps) => {
+export const RadioButtonGroup = ({ value, onChange, children }: RadioButtonGroupProps) => {
   const handleChange = useCallback(
     (event: MouseEvent<HTMLButtonElement>, buttonValue: string) => {
       if (!onChange) {
@@ -29,11 +27,5 @@ export const RadioButtonGroup = ({ value, onChange, children, sx }: RadioButtonG
     [handleChange, value]
   );
 
-  return (
-    <RadioButtonGroupContext.Provider value={context}>
-      <Stack spacing={1} direction={'column'} sx={sx}>
-        {children}
-      </Stack>
-    </RadioButtonGroupContext.Provider>
-  );
+  return <RadioButtonGroupContext.Provider value={context}>{children}</RadioButtonGroupContext.Provider>;
 };

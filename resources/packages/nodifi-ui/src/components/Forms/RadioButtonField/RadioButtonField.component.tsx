@@ -1,4 +1,3 @@
-import { StackProps } from '@mui/material';
 import { ReactElement } from 'react';
 import { Control, Controller, ControllerProps, FieldPath, FieldValues } from 'react-hook-form';
 import { RadioButtonGroup } from './RadioButtonGroup.component';
@@ -11,8 +10,7 @@ export interface RadioButtonFieldProps<
   onChange?: (value: string) => void;
   control: Control<TFieldValues>;
   shouldUnregister?: ControllerProps['shouldUnregister'];
-  children: ReactElement[];
-  sx?: StackProps['sx'];
+  children: ReactElement[] | ReactElement;
 }
 
 export const RadioButtonField = <
@@ -24,7 +22,6 @@ export const RadioButtonField = <
   onChange,
   children,
   shouldUnregister,
-  sx,
 }: RadioButtonFieldProps<TFieldValues, TName>) => {
   return (
     <Controller
@@ -38,7 +35,6 @@ export const RadioButtonField = <
             onChange?.(value);
             fieldOnChange(value);
           }}
-          sx={sx}
         >
           {children}
         </RadioButtonGroup>

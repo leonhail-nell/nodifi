@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Insights\Actions\RetrieveQueries;
 use App\Insights\Enums\KnowledgeBase;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
@@ -50,7 +51,7 @@ describe(RetrieveQueries::class, function () {
     it('returns empty collection when given empty queries', function () {
         $bedrockClient = createBedrockAgentClient([]);
 
-        $result = new RetrieveQueries($bedrockClient)->__invoke(collect(), KnowledgeBase::LenderFacets);
+        $result = new RetrieveQueries($bedrockClient)->__invoke(collect(), KnowledgeBase::LenderFacets, ApplicationType::ConsumerAsset);
 
         expect($result)->toBeEmpty();
     });
@@ -74,7 +75,7 @@ describe(RetrieveQueries::class, function () {
 
         $bedrockClient = createBedrockAgentClient([$query1Response, $query2Response]);
         $queries = collect(['query 1', 'query 2']);
-        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets);
+        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets, ApplicationType::ConsumerAsset);
 
         expect($result)
             ->toHaveCount(2)
@@ -101,7 +102,7 @@ describe(RetrieveQueries::class, function () {
 
         $bedrockClient = createBedrockAgentClient([$query1Response, $query2Response]);
         $queries = collect(['query 1', 'query 2']);
-        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets);
+        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets, ApplicationType::ConsumerAsset);
 
         expect($result)
             ->toHaveCount(1)
@@ -125,7 +126,7 @@ describe(RetrieveQueries::class, function () {
 
         $bedrockClient = createBedrockAgentClient([$queryResponse]);
         $queries = collect(['test query']);
-        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets);
+        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets, ApplicationType::ConsumerAsset);
 
         expect($result)->toHaveCount(1);
     });
@@ -141,7 +142,7 @@ describe(RetrieveQueries::class, function () {
 
         $bedrockClient = createBedrockAgentClient([$queryResponse]);
         $queries = collect(['single query']);
-        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets);
+        $result = new RetrieveQueries($bedrockClient)->__invoke($queries, KnowledgeBase::LenderFacets, ApplicationType::ConsumerAsset);
 
         expect($result)
             ->toHaveCount(1)

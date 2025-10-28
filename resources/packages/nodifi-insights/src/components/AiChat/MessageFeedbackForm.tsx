@@ -42,7 +42,7 @@ export const MessageFeedbackForm = ({
     <Motion
       type={'grow'}
       animate={!!isOpen}
-      value={'120px'}
+      value={'135px'}
       initial={{ height: '0px' }}
       style={{ overflow: 'hidden' }}
       ease={EasingValue.Spring}
@@ -73,6 +73,8 @@ export const MessageFeedbackForm = ({
           inputRef={editPaneRef}
           sx={{ paddingLeft: 0.5 }}
           value={comment}
+          multiline
+          rows={2}
           onChange={(e) => setComment(e.target.value)}
           disabled={isSubmitting}
           placeholder="Your feedback..."

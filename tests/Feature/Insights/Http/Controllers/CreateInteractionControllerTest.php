@@ -7,6 +7,7 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Http\Controllers\CreateInteractionController;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -44,6 +45,7 @@ describe(CreateInteractionController::class, function () {
                 ->has('systemRole')
                 ->has('title')
                 ->has('pinned')
+                ->has('applicationType', null)
             );
     });
 
@@ -56,6 +58,7 @@ describe(CreateInteractionController::class, function () {
                 'insight' => Insight::KnowledgeBase,
                 'llmModel' => LlmModel::ClaudeSonnet4,
                 'knowledgeBase' => KnowledgeBase::LenderFacets,
+                'applicationType' => ApplicationType::NoDoc->value,
             ]
         )
             ->assertCreated()
@@ -65,6 +68,7 @@ describe(CreateInteractionController::class, function () {
                 ->where('llmModel', LlmModel::ClaudeSonnet4)
                 ->where('knowledgeBase', KnowledgeBase::LenderFacets)
                 ->where('messages', [])
+                ->where('applicationType', ApplicationType::NoDoc->value)
                 ->has('taskPrompt')
                 ->has('systemRole')
                 ->has('title')

@@ -56,6 +56,7 @@ describe(UpdateInteractionController::class, function () {
                 ->where('taskPrompt', null)
                 ->where('title', null)
                 ->where('pinned', true)
+                ->where('applicationType', null)
                 ->has('messages')
             );
 
@@ -87,6 +88,7 @@ describe(UpdateInteractionController::class, function () {
                 ->where('taskPrompt', null)
                 ->where('title', $newTitle)
                 ->where('pinned', false)
+                ->where('applicationType', null)
                 ->has('messages')
             );
 
@@ -116,6 +118,7 @@ describe(UpdateInteractionController::class, function () {
                 ->where('taskPrompt', null)
                 ->where('title', null)
                 ->where('pinned', false)
+                ->where('applicationType', null)
                 ->has('messages')
             );
 
@@ -153,6 +156,7 @@ describe(UpdateInteractionController::class, function () {
                 ->where('taskPrompt', null)
                 ->where('title', $newTitle)
                 ->where('pinned', true)
+                ->where('applicationType', null)
                 ->has('messages')
             );
 

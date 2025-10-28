@@ -1,40 +1,60 @@
-import AspectRatio from '@mui/icons-material/AspectRatio';
-import MenuOpen from '@mui/icons-material/MenuOpen';
-import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
-import { Box, Stack, Typography } from '@mui/material';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Box, Chip, Divider, Grid2 as Grid, Stack, Typography } from '@mui/material';
+import { NodifiBrokerBibleEnumsApplicationType, TypeOfNodifiBrokerBibleEnumsApplicationType } from '@nodifi/types';
 import { RadioButton, RadioButtonField } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { KnowledgeBaseChatLayout } from '../../constants/insights';
-import { useKnowledgeBaseChat } from '../../providers/KnowledgeBaseChatProvider';
+import z from 'zod';
 
-export const AiChatWelcomeScreen = () => {
-  const { handleFullscreen, handleClose, handleExitFullscreen, isFullscreen, handleSetSeenWelcome, layout } =
-    useKnowledgeBaseChat();
+type AiChatWelcomeScreenProps = {
+  onChange?: (value: TypeOfNodifiBrokerBibleEnumsApplicationType) => void;
+  defaultSelection: TypeOfNodifiBrokerBibleEnumsApplicationType;
+};
 
-  const { control } = useForm({
+export const AiChatWelcomeScreen = ({ defaultSelection, onChange }: AiChatWelcomeScreenProps) => {
+  const { control, watch } = useForm({
     defaultValues: {
-      defaultState: layout,
+      type: defaultSelection,
+      subType: NodifiBrokerBibleEnumsApplicationType.CommercialAsset,
     },
+    resolver: zodResolver(
+      z.object({
+        type: z.nativeEnum(NodifiBrokerBibleEnumsApplicationType),
+        subType: z.nativeEnum(NodifiBrokerBibleEnumsApplicationType),
+      })
+    ),
   });
 
-  const handleChange = useCallback(
-    (value: string) => {
+  const applicationType = useCallback(
+    (
+      value: TypeOfNodifiBrokerBibleEnumsApplicationType,
+      subType: string
+    ): TypeOfNodifiBrokerBibleEnumsApplicationType => {
       switch (value) {
-        case KnowledgeBaseChatLayout.Fullscreen:
-          handleFullscreen();
-          break;
-        case KnowledgeBaseChatLayout.SideBySide:
-          handleExitFullscreen();
-          break;
-        case KnowledgeBaseChatLayout.Minimised:
-          handleClose();
-          handleSetSeenWelcome();
-          break;
+        case NodifiBrokerBibleEnumsApplicationType.ConsumerAsset:
+        case NodifiBrokerBibleEnumsApplicationType.BusinessFunding:
+        case NodifiBrokerBibleEnumsApplicationType.PersonalLoan:
+          return value;
+        case NodifiBrokerBibleEnumsApplicationType.CommercialAsset:
+          return subType === NodifiBrokerBibleEnumsApplicationType.NoDoc
+            ? NodifiBrokerBibleEnumsApplicationType.NoDoc
+            : NodifiBrokerBibleEnumsApplicationType.CommercialAsset;
+        default:
+          throw new Error('Invalid application type selected');
       }
     },
-    [handleClose, handleExitFullscreen, handleSetSeenWelcome, handleFullscreen]
+    []
   );
+
+  const handleChangeType = useCallback(
+    (type: TypeOfNodifiBrokerBibleEnumsApplicationType, subType: TypeOfNodifiBrokerBibleEnumsApplicationType) => {
+      onChange?.(applicationType(type, subType));
+    },
+    [applicationType, onChange]
+  );
+
+  const type = watch('type');
+  const subType = watch('subType');
 
   return (
     <Box>
@@ -60,33 +80,73 @@ export const AiChatWelcomeScreen = () => {
         </Typography>
       </Stack>
 
+      <Stack spacing={1} mb={5}>
+        <Box>
+          <Chip label="Alpha Release" variant={'light'} color={'warning'} sx={{ borderRadius: 1 }} />
+        </Box>
+
+        <Typography variant={'small'} color={'text.secondary'}>
+          The product is in development double-check responses provided.
+        </Typography>
+
+        <Typography variant={'small'} color={'text.secondary'}>
+          Please provide feedback on responses given with the 👍 / 👎 actions. This feedback goes straight to our
+          product team.
+        </Typography>
+      </Stack>
+
       <Stack spacing={1}>
-        <Stack spacing={1} direction={'column'}>
+        <Stack spacing={1.5} direction={'column'}>
           <RadioButtonField
             control={control}
-            name="defaultState"
-            onChange={handleChange}
-            sx={{
-              direction: isFullscreen ? 'row' : 'column',
-              width: '100%',
-            }}
+            name="type"
+            onChange={(v) => handleChangeType(v as TypeOfNodifiBrokerBibleEnumsApplicationType, subType)}
           >
-            <RadioButton value={KnowledgeBaseChatLayout.Fullscreen} title="Fullscreen Chat" endIcon={<AspectRatio />} />
+            <Grid container spacing={1}>
+              <Grid size={6}>
+                <RadioButton value={NodifiBrokerBibleEnumsApplicationType.ConsumerAsset} title="Consumer Asset" />
+              </Grid>
 
-            <RadioButton
-              value={KnowledgeBaseChatLayout.SideBySide}
-              title="Side by Side"
-              endIcon={<ViewSidebarOutlined />}
-            />
+              <Grid size={6}>
+                <RadioButton value={NodifiBrokerBibleEnumsApplicationType.CommercialAsset} title="Commercial Asset" />
+              </Grid>
 
-            <RadioButton value={KnowledgeBaseChatLayout.Minimised} title="Minimised Chat" endIcon={<MenuOpen />} />
+              <Grid size={6}>
+                <RadioButton value={NodifiBrokerBibleEnumsApplicationType.PersonalLoan} title="Consumer Unsecured" />
+              </Grid>
+
+              <Grid size={6}>
+                <RadioButton
+                  value={NodifiBrokerBibleEnumsApplicationType.BusinessFunding}
+                  title="Unsecured Business Funding"
+                />
+              </Grid>
+            </Grid>
           </RadioButtonField>
-        </Stack>
 
-        <Typography variant={'small'}>
-          Choose how you would like to interact with Asset Knowledge and Nodifi insights, you can change your preference
-          later by going to preferences{' '}
-        </Typography>
+          <Stack
+            spacing={1.5}
+            style={{ display: type === NodifiBrokerBibleEnumsApplicationType.CommercialAsset ? 'flex' : 'none' }}
+          >
+            <Divider />
+
+            <RadioButtonField
+              control={control}
+              name="subType"
+              onChange={(v) => handleChangeType(type, v as TypeOfNodifiBrokerBibleEnumsApplicationType)}
+            >
+              <Grid container spacing={1}>
+                <Grid size={6}>
+                  <RadioButton value={NodifiBrokerBibleEnumsApplicationType.CommercialAsset} title="Full Doc" />
+                </Grid>
+
+                <Grid size={6}>
+                  <RadioButton value={NodifiBrokerBibleEnumsApplicationType.NoDoc} title="No Doc" />
+                </Grid>
+              </Grid>
+            </RadioButtonField>
+          </Stack>
+        </Stack>
       </Stack>
     </Box>
   );

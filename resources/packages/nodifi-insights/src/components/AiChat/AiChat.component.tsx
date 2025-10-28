@@ -1,6 +1,11 @@
 import { useChat } from '@ai-sdk/react';
-import { Box, Container, Stack, Typography } from '@mui/material';
-import { InsightsEnumsRole, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
+import { Container, Stack, Typography } from '@mui/material';
+import {
+  InsightsEnumsRole,
+  NodifiBrokerBibleEnumsApplicationType,
+  TypeOfInsightsEnumsFeedbackRating,
+  TypeOfNodifiBrokerBibleEnumsApplicationType,
+} from '@nodifi/types';
 import { useIsFirstRender } from '@nodifi/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
@@ -26,11 +31,13 @@ type AiChatProps = {
 };
 
 export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
-  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose, hasSeenWelcome, handleSetSeenWelcome } =
-    useKnowledgeBaseChat();
+  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose } = useKnowledgeBaseChat();
   const interactionIdRef = useRef(interactionId);
-
+  const [hasSeenWelcome, setHasSeenWelcome] = useState(false);
   const [input, setInput] = useState('');
+  const [applicationType, setApplicationType] = useState<TypeOfNodifiBrokerBibleEnumsApplicationType>(
+    NodifiBrokerBibleEnumsApplicationType.ConsumerAsset
+  );
   const contentRef = useRef<HTMLDivElement>(null);
   const editPaneRef = useRef<HTMLDivElement>(null);
   const [editingMessageId, setEditingMessageId] = useState<string>();
@@ -47,10 +54,10 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   const { mutate: deleteInteractionMessageFeedback } = useDeleteInteractionMessageFeedback();
   const queryClient = useQueryClient();
 
-  const { messages, sendMessage, status, setMessages, regenerate } = useChat({
+  const { messages, sendMessage, status, setMessages, regenerate, stop } = useChat({
     messages: messageHistory,
-    onFinish: ({ message }) => {
-      if (message.metadata?.interactionId !== interactionIdRef.current) {
+    onFinish: ({ message, isAbort }) => {
+      if (message.metadata?.interactionId !== interactionIdRef.current && !isAbort) {
         interactionIdRef.current = message.metadata?.interactionId;
       }
 
@@ -63,6 +70,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       api: `/api/v2/insights/interactions/knowledge-base/chat`,
       headers: {
         'X-XSRF-TOKEN': getCsrfToken(),
+        Accept: 'application/json',
       },
       credentials: 'include',
       prepareSendMessagesRequest: ({ messages, body }) => {
@@ -156,12 +164,16 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   );
 
   const handleNewConversation = useCallback(() => {
+    if (status === ChatStatus.Streaming || status === ChatStatus.Submitted) {
+      stop();
+    }
     interactionIdRef.current = undefined;
     setMessages([]);
     setInput('');
+    setApplicationType(NodifiBrokerBibleEnumsApplicationType.ConsumerAsset);
     setPrompts({ systemRole: null, taskPrompt: null });
-    handleSetSeenWelcome();
-  }, [setMessages, handleSetSeenWelcome]);
+    setHasSeenWelcome(false);
+  }, [setMessages, status, stop]);
 
   const handleClickPromptSettings = useCallback(() => {
     setIsPromptPanelOpen((prev) => !prev);
@@ -191,15 +203,17 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
           createdAt: message.createdAt ? new Date(message.createdAt) : undefined,
         }));
 
+      stop();
+      setApplicationType(interaction.applicationType ?? NodifiBrokerBibleEnumsApplicationType.ConsumerAsset);
       setMessages(messages);
       setPrompts({
         systemRole: interaction.systemRole ?? null,
         taskPrompt: interaction.taskPrompt ?? null,
       });
       interactionIdRef.current = interaction.id;
-      handleSetSeenWelcome();
+      setHasSeenWelcome(true);
     },
-    [handleSetSeenWelcome, setMessages]
+    [setMessages, stop]
   );
 
   const handleSubmitChatForm = useCallback(
@@ -207,7 +221,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       e?.preventDefault();
 
       if (!hasSeenWelcome) {
-        handleSetSeenWelcome();
+        setHasSeenWelcome(true);
       }
 
       if (input.trim()) {
@@ -220,13 +234,14 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
               ...(interactionIdRef.current ? { interactionId: interactionIdRef.current } : {}),
               ...(prompts.systemRole ? { systemRole: prompts.systemRole } : {}),
               ...(prompts.taskPrompt ? { taskPrompt: prompts.taskPrompt } : {}),
+              applicationType,
             },
           }
         );
         setInput('');
       }
     },
-    [handleSetSeenWelcome, hasSeenWelcome, input, prompts.systemRole, prompts.taskPrompt, sendMessage]
+    [applicationType, hasSeenWelcome, input, prompts.systemRole, prompts.taskPrompt, sendMessage]
   );
 
   const handleClickFeedback = useCallback(
@@ -259,55 +274,76 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   }, [isFirstRender, messages, status, editingMessageId]);
 
   return (
-    <Stack flex={1} minHeight={0} height={'100%'} width={'100%'}>
+    <Stack flexGrow={1} minHeight={0} height={'100%'} width={'100%'}>
       <Panel>
-        <Container component={Stack} spacing={2} height={'100%'} minHeight={0} disableGutters justifyContent={'center'}>
-          {hasSeenWelcome ? (
-            <>
-              <Stack spacing={1} ref={contentRef} flex={1} overflow={'auto'}>
-                <AiChatHeader
-                  isFullscreen={isFullscreen}
-                  onFullscreen={handleFullscreen}
-                  onExitFullscreen={handleExitFullscreen}
-                  onClose={handleClose}
-                />
+        {hasSeenWelcome ? (
+          <Container
+            component={Stack}
+            spacing={2}
+            height={'100%'}
+            minHeight={0}
+            disableGutters
+            justifyContent={'center'}
+          >
+            <AiChatHeader
+              applicationType={applicationType}
+              isFullscreen={isFullscreen}
+              onFullscreen={handleFullscreen}
+              onExitFullscreen={handleExitFullscreen}
+              onClose={handleClose}
+            />
 
-                <Box marginRight={8}>
-                  <Typography>
-                    Need to find a lender for your unique situation? Tell me about your scenario and I&apos;ll help you
-                    find a match.
-                  </Typography>
-                </Box>
-
-                <AiChatMessages
-                  messages={messages}
-                  status={status}
-                  editingMessageId={editingMessageId}
-                  editPaneRef={editPaneRef}
-                  isPending={isPending}
-                  onClickFeedback={handleClickFeedback}
-                  onCloseEditPane={handleCloseEditPane}
-                  onUpdateFeedback={handleUpdateInteractionMessageFeedback}
-                  onRetry={regenerate}
-                />
+            <Stack spacing={1} ref={contentRef} flexGrow={1} overflow={'auto'}>
+              <Stack marginRight={8} spacing={1}>
+                <Typography>
+                  Need to find a lender for your unique situation? Tell me about your scenario and I&apos;ll help you
+                  find a match.
+                </Typography>
               </Stack>
 
-              <AiChatInputForm
-                input={input}
+              <AiChatMessages
+                messages={messages}
                 status={status}
-                onInputChange={setInput}
-                onSubmit={handleSubmitChatForm}
-                onClickOptions={handleClickOptions}
-                onClickHistory={handleClickConversationHistory}
-                onClickNewConversation={handleNewConversation}
-                onClickEditPrompt={handleClickPromptSettings}
+                editingMessageId={editingMessageId}
+                editPaneRef={editPaneRef}
+                isPending={isPending}
+                onClickFeedback={handleClickFeedback}
+                onCloseEditPane={handleCloseEditPane}
+                onUpdateFeedback={handleUpdateInteractionMessageFeedback}
+                onRetry={regenerate}
               />
-            </>
-          ) : (
-            <>
-              <Stack spacing={1} overflow={'auto'} justifyContent={'center'}>
-                <AiChatWelcomeScreen />
-              </Stack>
+            </Stack>
+
+            <AiChatInputForm
+              input={input}
+              status={status}
+              onInputChange={setInput}
+              onSubmit={handleSubmitChatForm}
+              onClickOptions={handleClickOptions}
+              onClickHistory={handleClickConversationHistory}
+              onClickNewConversation={handleNewConversation}
+              onClickEditPrompt={handleClickPromptSettings}
+            />
+          </Container>
+        ) : (
+          <Container
+            component={Stack}
+            spacing={2}
+            height={'100%'}
+            minHeight={0}
+            disableGutters
+            justifyContent={'center'}
+          >
+            <AiChatHeader
+              isFullscreen={isFullscreen}
+              onFullscreen={handleFullscreen}
+              onExitFullscreen={handleExitFullscreen}
+              onClose={handleClose}
+              hideTitle
+            />
+
+            <Stack flexGrow={1} spacing={1} overflow={'auto'} justifyContent={'center'}>
+              <AiChatWelcomeScreen defaultSelection={applicationType} onChange={(value) => setApplicationType(value)} />
 
               <AiChatInputForm
                 input={input}
@@ -323,9 +359,9 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
                 onClickNewConversation={handleNewConversation}
                 onClickEditPrompt={handleClickPromptSettings}
               />
-            </>
-          )}
-        </Container>
+            </Stack>
+          </Container>
+        )}
 
         <ConversationHistoryOverlay
           isOpen={isHistoryPanelOpen}

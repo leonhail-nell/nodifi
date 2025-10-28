@@ -33,6 +33,12 @@ export const MessageFeedbackActions = ({
             disabled={isSubmittingFeedback}
           />
         </Tooltip>
+
+        <Tooltip title="Copy Response" placement={'top'}>
+          <IconButton size={'small'} onClick={onClickCopyResponse}>
+            <ContentCopy fontSize={'small'} />
+          </IconButton>
+        </Tooltip>
       </Stack>
     );
   }

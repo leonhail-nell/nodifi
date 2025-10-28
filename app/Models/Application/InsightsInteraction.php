@@ -8,8 +8,10 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Model;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -44,6 +46,7 @@ class InsightsInteraction extends Model
         'insight' => Insight::class,
         'llm_model' => LlmModel::class,
         'pinned' => 'boolean',
+        'application_types' => AsEnumCollection::class.':'.ApplicationType::class,
         'title' => 'string',
         'knowledge_base' => KnowledgeBase::class,
         'system_role' => 'string',

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@nodifi/types": "*"
+    "@nodifi/types": "*",
+    "@nodifi/i18n": "*"
   },
   "devDependencies": {
     "@nodifi/eslint": "*",

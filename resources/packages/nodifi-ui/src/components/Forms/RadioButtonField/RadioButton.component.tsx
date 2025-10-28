@@ -52,7 +52,17 @@ export const RadioButton = ({ value, title, endIcon }: RadioButtonProps) => {
           },
         }}
         checked={value === contextValue}
-        control={<StyleRadio size={'small'} sx={{ paddingLeft: 0 }} />}
+        control={
+          <StyleRadio
+            size={'small'}
+            sx={{
+              paddingX: 0,
+              paddingY: 0,
+              marginY: 1,
+              marginX: 1,
+            }}
+          />
+        }
       />
     </ButtonBase>
   );

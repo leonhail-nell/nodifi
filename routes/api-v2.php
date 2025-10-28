@@ -868,7 +868,6 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
             Route::delete('/{interaction}', Insights\DeleteInteractionController::class)->name('destroy');
             Route::patch('/{interaction}', Insights\UpdateInteractionController::class)->name('update');
-            Route::post('/{interaction}/messages/retrieve-and-converse', Insights\CreateInteractionMessageRetrieveAndConverseController::class)->name('messages.retrieve-and-converse');
             Route::prefix('message')->name('messages.')->group(function () {
                 Route::post('/{interactionMessage}/feedback', Insights\CreateInteractionMessageFeedbackController::class)->name('feedback.store');
                 Route::put('/{interactionMessage}/feedback', Insights\UpdateInteractionMessageFeedbackController::class)->name('feedback.update');

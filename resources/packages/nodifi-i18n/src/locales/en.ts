@@ -8,6 +8,7 @@ import {
   EnumsCommercialLendingFacilityType,
   EnumsReferralType,
   EquifaxEnumsCollateralClass,
+  NodifiBrokerBibleEnumsApplicationType,
   NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
   NodifiEnumKindsExpense,
@@ -622,6 +623,18 @@ export default {
       [EquifaxEnumsCollateralClass.SmallAircraft]: "Serial Number",
       [EquifaxEnumsCollateralClass.TradeMark]: "Serial Number",
       [EquifaxEnumsCollateralClass.Unsupported]: "Serial Number",
+    },
+  },
+  knowledgeBase: {
+    applicationType: {
+      [NodifiBrokerBibleEnumsApplicationType.ConsumerAsset]: "Consumer Asset",
+      [NodifiBrokerBibleEnumsApplicationType.PersonalLoan]:
+        "Consumer Unsecured",
+      [NodifiBrokerBibleEnumsApplicationType.BusinessFunding]:
+        "Unsecured Business Funding",
+      [NodifiBrokerBibleEnumsApplicationType.NoDoc]: "Low Doc",
+      [NodifiBrokerBibleEnumsApplicationType.CommercialAsset]:
+        "Commercial Asset",
     },
   },
 } as const;

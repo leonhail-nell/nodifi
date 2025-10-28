@@ -10,11 +10,15 @@ use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
 use App\User;
 
+/**
+ * @param  array<\App\Nodifi\BrokerBible\Enums\ApplicationType>  $applicationTypes
+ */
 final readonly class CreateInteraction
 {
     public function __invoke(
         User $createdBy,
         Insight $insight,
+        array $applicationTypes,
         ?string $title = null,
         ?LlmModel $llmModel = null,
         ?KnowledgeBase $knowledgeBase = null,
@@ -24,6 +28,7 @@ final readonly class CreateInteraction
         return InsightsInteraction::create([
             'user_id' => $createdBy->id,
             'insight' => $insight,
+            'application_types' => $applicationTypes,
             'title' => is_string($title) ? substr($title, 0, 450) : null,
             'llm_model' => $llmModel ?: LlmModel::default(),
             'knowledge_base' => $knowledgeBase ?: KnowledgeBase::default(),

@@ -6,10 +6,14 @@ namespace App\Insights\Actions;
 
 use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Enums\KnowledgeBase;
+use App\Nodifi\BrokerBible\Enums\ApplicantType;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
+use App\Nodifi\BrokerBible\Enums\LoanType;
 use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use GuzzleHttp\Promise\Utils;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 use Throwable;
 
 final readonly class RetrieveQueries
@@ -18,7 +22,7 @@ final readonly class RetrieveQueries
         private BedrockAgentRuntimeClient $bedrockAgentRuntimeClient,
     ) {}
 
-    public function __invoke(Collection $queries, KnowledgeBase $knowledgeBase): Collection
+    public function __invoke(Collection $queries, KnowledgeBase $knowledgeBase, ApplicationType $applicationType): Collection
     {
         Log::info('Starting retrieval with decomposition', [
             'query_count' => $queries->count(),
@@ -33,9 +37,13 @@ final readonly class RetrieveQueries
         }
 
         try {
-            $results = $this->executeParallelRetrievals($queries, $knowledgeBase);
+            $results = $this->executeParallelRetrievals($queries, $knowledgeBase, $applicationType);
 
             $finalResults = $this->deduplicateResults($results);
+
+            Log::info('Retrieval with decomposition completed', [
+                'results' => $finalResults->toArray(),
+            ]);
 
             return $finalResults;
         } catch (Throwable $e) {
@@ -50,14 +58,14 @@ final readonly class RetrieveQueries
         }
     }
 
-    private function executeParallelRetrievals(Collection $queries, KnowledgeBase $knowledgeBase): Collection
+    private function executeParallelRetrievals(Collection $queries, KnowledgeBase $knowledgeBase, ApplicationType $applicationType): Collection
     {
         Log::debug('Creating parallel retrieval promises', [
             'query_count' => $queries->count(),
         ]);
 
-        $promises = $queries->map(function (string $query) use ($knowledgeBase) {
-            return $this->bedrockAgentRuntimeClient->retrieveAsync($this->buildRetrieveRequest($knowledgeBase, $query));
+        $promises = $queries->map(function (string $query) use ($knowledgeBase, $applicationType) {
+            return $this->bedrockAgentRuntimeClient->retrieveAsync($this->buildRetrieveRequest($knowledgeBase, $query, $applicationType));
         });
 
         $results = Utils::settle($promises->toArray())->wait();
@@ -108,7 +116,7 @@ final readonly class RetrieveQueries
         return $resultsWithSourceId;
     }
 
-    private function buildRetrieveRequest(KnowledgeBase $knowledgeBase, string $content): array
+    private function buildRetrieveRequest(KnowledgeBase $knowledgeBase, string $content, ApplicationType $applicationType): array
     {
         $request = [
             'retrievalQuery' => [
@@ -118,6 +126,7 @@ final readonly class RetrieveQueries
                 'vectorSearchConfiguration' => [
                     'overrideSearchType' => 'HYBRID',
                     'numberOfResults' => 20,
+                    'filter' => $this->filterForApplicationType($applicationType),
                 ],
             ],
             'knowledgeBaseId' => $knowledgeBase->toBedrockKnowledgeBaseId(),
@@ -126,5 +135,39 @@ final readonly class RetrieveQueries
         Log::debug('Built Bedrock retrieve request', $request);
 
         return $request;
+    }
+
+    private function filterForApplicationType(ApplicationType $applicationType): array
+    {
+        [$applicantType, $loanType] = match ($applicationType) {
+            ApplicationType::ConsumerAsset => [ApplicantType::Consumer, LoanType::Secured],
+            ApplicationType::PersonalLoan => [ApplicantType::Consumer, LoanType::Unsecured],
+            ApplicationType::CommercialAsset => [ApplicantType::Commercial, LoanType::Secured],
+            ApplicationType::BusinessFunding => [ApplicantType::Commercial, LoanType::Unsecured],
+            ApplicationType::NoDoc => [ApplicantType::Commercial, LoanType::NoDoc],
+            default => throw new InvalidArgumentException("Unsupported ApplicationType: {$applicationType->value}"),
+        };
+
+        return $this->buildMetadataFilter($applicantType, $loanType);
+    }
+
+    private function buildMetadataFilter(ApplicantType $applicantType, LoanType $loanType): array
+    {
+        return [
+            'andAll' => [
+                [
+                    'equals' => [
+                        'key' => 'applicant_type',
+                        'value' => $applicantType->value,
+                    ],
+                ],
+                [
+                    'equals' => [
+                        'key' => 'loan_type',
+                        'value' => $loanType->value,
+                    ],
+                ],
+            ],
+        ];
     }
 }
