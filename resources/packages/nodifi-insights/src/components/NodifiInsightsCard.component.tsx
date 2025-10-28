@@ -42,6 +42,7 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
               },
             }}
             aria-label="Reject and dismiss"
+            data-dd-action-name="Equifax Insight Dismissed"
           >
             <CloseIcon fontSize="small" />
           </IconButton>
@@ -55,6 +56,7 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
               },
             }}
             aria-label="Accept and populate fields"
+            data-dd-action-name="Equifax Insight Used"
           >
             <CheckIcon fontSize="small" />
           </IconButton>

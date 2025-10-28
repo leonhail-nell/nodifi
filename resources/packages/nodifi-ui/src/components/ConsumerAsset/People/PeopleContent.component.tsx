@@ -179,6 +179,7 @@ export const PeopleContent = () => {
 
   const handleOpenEditAddress = (id?: string | null) => {
     setEditAddressId(id ?? undefined);
+    handleUpdate();
     openEditAddress();
   };
 
@@ -372,10 +373,22 @@ export const PeopleContent = () => {
             ref={addressFormRef}
             addresses={addresses ?? []}
             onEdit={handleOpenEditAddress}
-            onAddAddress={openAddAddress}
-            onCopyExistingAddress={openCopyExistingDrawer}
-            onCopyApplicantAddressHistory={openCopyApplicantDrawer}
-            onDelete={handleDeleteAddress}
+            onAddAddress={() => {
+              handleUpdate();
+              openAddAddress();
+            }}
+            onCopyExistingAddress={() => {
+              handleUpdate();
+              openCopyExistingDrawer();
+            }}
+            onCopyApplicantAddressHistory={() => {
+              handleUpdate();
+              openCopyApplicantDrawer();
+            }}
+            onDelete={() => {
+              handleUpdate();
+              handleDeleteAddress();
+            }}
           />
           <PeopleActions
             onClickChangeToApplicant={handleChangeToApplicant}

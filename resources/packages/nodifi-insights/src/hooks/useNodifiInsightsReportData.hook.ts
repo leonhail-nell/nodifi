@@ -27,8 +27,8 @@ export const useNodifiInsightsReportData = ({
         if (!configTypes.includes(insight.type)) return false;
 
         if (insight.type === InsightsEnumsInsightType.CreditScore) {
-          const firstIndex = array.findIndex((i) => i.type === InsightsEnumsInsightType.CreditScore);
-          return index === firstIndex;
+          const lastIndex = array.findLastIndex((i) => i.type === InsightsEnumsInsightType.CreditScore);
+          return index === lastIndex;
         }
 
         return true;
@@ -93,11 +93,19 @@ export const useNodifiInsightsReportData = ({
     [hideInsight, application]
   );
 
+  const markAsSeen = useCallback(
+    (data: NodifiInsightsItem) => {
+      hideInsight({ application, insight: data.id, forceHide: true });
+    },
+    [hideInsight, application]
+  );
+
   return {
     insightsItems,
     hasInsightsItems,
     showNotification,
     handleAcceptData,
     handleRejectData,
+    markAsSeen,
   };
 };

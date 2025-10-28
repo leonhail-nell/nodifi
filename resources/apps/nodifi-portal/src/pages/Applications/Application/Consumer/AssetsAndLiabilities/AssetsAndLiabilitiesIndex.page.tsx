@@ -66,11 +66,12 @@ const AssetsAndLiabilitiesIndex = () => {
     (insight?: NodifiInsightsItem) => {
       if (!application || !insight) return;
 
+      const kind = insight.items.find((i) => i.label === 'liability')?.value || '';
       const amount = insight.items.find((i) => i.label === 'amount')?.value || '';
       const financialInstitution = insight.items.find((i) => i.label === 'financialInstitution')?.value || null;
       const otherInstitution = insight.items.find((i) => i.label === 'otherInstitution')?.value || '';
 
-      return navigate(`./create`, { state: { amount, financialInstitution, otherInstitution } });
+      return navigate(`./create`, { state: { kind, amount, financialInstitution, otherInstitution } });
     },
     [application, navigate]
   );
@@ -216,6 +217,9 @@ const AssetsAndLiabilitiesIndex = () => {
                     },
                     {
                       fieldId: 'financialInstitution',
+                    },
+                    {
+                      fieldId: 'otherFinancialInstitution',
                     },
                     {
                       fieldId: 'amount',

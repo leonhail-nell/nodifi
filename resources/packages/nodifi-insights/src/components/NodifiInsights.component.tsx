@@ -24,7 +24,7 @@ const NodifiInsightsTooltip = styled(({ className, ...props }: TooltipProps) => 
 }));
 
 export const NodifiInsights = ({ tooltip, application, filter, config }: NodifiInsightsProps) => {
-  const { insightsItems, hasInsightsItems, handleAcceptData, handleRejectData, showNotification } =
+  const { insightsItems, hasInsightsItems, handleAcceptData, handleRejectData, markAsSeen, showNotification } =
     useNodifiInsightsReportData({
       application,
       filter,
@@ -60,6 +60,7 @@ export const NodifiInsights = ({ tooltip, application, filter, config }: NodifiI
           showNotification ? (
             <NodifiInsightsNotification
               title={insight?.label}
+              onRender={() => markAsSeen(insight as NodifiInsightsItem)}
               onClose={() => handleRejectData(insight as NodifiInsightsItem)}
             />
           ) : (

@@ -12,6 +12,7 @@ export { createId } from './createId';
 export { createThemePalette } from './createThemePalette';
 export { crmDataFromUser } from './crmDataFromUser';
 export { dateInUtc } from './dateInUtc';
+export { deepFlatten } from './deepFlatten';
 export { emptyStringToZero } from './emptyStringToZero';
 export { ensurePersonOrBusinessKindId } from './ensurePersonOrBusinessKindId';
 export { filterCommercialEntities } from './filterCommercialEntities';

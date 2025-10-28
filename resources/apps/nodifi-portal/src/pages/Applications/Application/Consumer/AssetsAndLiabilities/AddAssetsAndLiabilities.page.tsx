@@ -3,6 +3,7 @@ import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import {
   AccordionSelectorItem,
   AddAssetsAndLiabilitiesComponentMapperForm,
+  AssetsAndLiabilitiesTypes,
   AssetsAndLiabilitiesTypeSelector,
   AssetsAndLiabilitiesTypeSelectorValue,
   NavigationBack,
@@ -14,11 +15,14 @@ import {
   useNode,
   useApplicants as usePeopleApplicants,
 } from '@nodifi/ui';
-import { useCallback, useMemo, useState } from 'react';
-import { useMatch, useNavigate, useParams } from 'react-router-dom';
+import { deepFlatten } from '@nodifi/utils';
+import { find } from 'lodash';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom';
 
 const AddAssetsAndLiabilities = () => {
   const { application, structure, node: nodeId, person } = useParams();
+  const location = useLocation();
   const { isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
   const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
   const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
@@ -154,6 +158,20 @@ const AddAssetsAndLiabilities = () => {
     setShowSelector(true);
     setCurrentValue(undefined);
   }, [setShowSelector, setCurrentValue]);
+
+  useEffect(() => {
+    if (!location.state) return;
+
+    const flatAssetAndLiabilitiesTypes = deepFlatten<typeof AssetsAndLiabilitiesTypes>(AssetsAndLiabilitiesTypes);
+    const accordionItemFromState = find(
+      flatAssetAndLiabilitiesTypes,
+      (item) => item.value?.kind === location.state.kind
+    );
+
+    if (accordionItemFromState) {
+      handleTypeSelected(accordionItemFromState);
+    }
+  }, [location, handleTypeSelected]);
 
   return (
     <PageContainer size={showSelector ? 'xs' : 'xl'} disableGutters={false}>

@@ -44,6 +44,7 @@ export interface UseReportDataIntegrationReturn {
   showNotification?: boolean;
   handleAcceptData: (data: NodifiInsightsItem) => void;
   handleRejectData: (data: NodifiInsightsItem) => void;
+  markAsSeen: (data: NodifiInsightsItem) => void;
 }
 
 export interface NodifiInsightsProps {
@@ -65,5 +66,6 @@ export interface NodifiInsightsCardProps {
 
 export interface NodifiInsightsNotificationProps {
   title?: string;
+  onRender: () => void;
   onClose: () => void;
 }

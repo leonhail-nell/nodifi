@@ -222,15 +222,6 @@ describe('Individual application', () => {
 
     cy.clickButton('Address');
 
-    cy.worker([
-      http.get(
-        `http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}/addresses`,
-        () => {
-          return HttpResponse.json(addresses.patch);
-        }
-      ),
-    ]);
-
     cy.contains('Add Address').should('be.visible');
 
     cy.getByName('type')
@@ -240,6 +231,15 @@ describe('Individual application', () => {
           cy.contains('li', 'Current').click();
         });
       });
+
+    cy.worker([
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}/addresses`,
+        () => {
+          return HttpResponse.json(addresses.patch);
+        }
+      ),
+    ]);
 
     cy.clickButton('Show Manual Address');
 

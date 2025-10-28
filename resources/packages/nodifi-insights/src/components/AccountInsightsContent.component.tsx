@@ -7,7 +7,8 @@ import { NodifiInsightsItem } from '../types';
 
 export const AccountInsightsContent = ({ insight }: { insight: NodifiInsightsItem }) => {
   const financialInstitution = insight.items.find((item) => item.label === 'financialInstitution')?.value ?? '';
-  const otherFinancialInstitution = insight.items.find((item) => item.label === 'otherFinancialInstitution')?.value;
+  const otherFinancialInstitution =
+    insight.items.find((item) => item.label === 'otherFinancialInstitution')?.value ?? '';
 
   const label = useMemo(() => {
     if (!financialInstitution) {

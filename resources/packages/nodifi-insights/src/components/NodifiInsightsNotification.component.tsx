@@ -1,17 +1,17 @@
 import { Box, Button, CardActions, CardContent, Stack, Typography } from '@mui/material';
-import { useEffect, useRef } from 'react';
+import { useIsFirstRender } from '@nodifi/ui';
+import { useEffect } from 'react';
 import { NodifiInsightsNotificationProps } from '../types';
 import { NodifiInsightsStyledCard } from './NodifiInsightsStyledCard.component';
 
-export const NodifiInsightsNotification = ({ title, onClose }: NodifiInsightsNotificationProps) => {
-  const triggerOnClose = useRef(false);
+export const NodifiInsightsNotification = ({ title, onClose, onRender }: NodifiInsightsNotificationProps) => {
+  const isFirstRender = useIsFirstRender();
 
   useEffect(() => {
-    if (!triggerOnClose.current) {
-      triggerOnClose.current = true;
-      onClose();
+    if (isFirstRender) {
+      onRender();
     }
-  }, [onClose]);
+  }, [isFirstRender, onRender]);
 
   return (
     <NodifiInsightsStyledCard elevation={2} sx={{ width: '100%' }}>

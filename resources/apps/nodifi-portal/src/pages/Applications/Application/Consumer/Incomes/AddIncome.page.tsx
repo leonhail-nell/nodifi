@@ -1,7 +1,7 @@
 import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
-import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import {
   AddEmploymentFormDefaults,
   AddIncomeContent,
@@ -192,6 +192,12 @@ const AddIncome = () => {
       location.state.firstReported ? new Date(location.state.firstReported) : null
     );
     setValue('individualIncome.endDate', location.state.lastReported ? new Date(location.state.lastReported) : null);
+    setValue(
+      'kind',
+      ['SELF EMPLOYED', 'SELFEMPLOYED', 'SELF'].includes(location.state.name)
+        ? NodifiEnumKindsIncome.SelfEmployed
+        : NodifiEnumKindsIncome.PAYGEmployment
+    );
   }, [location, setValue]);
 
   return (
