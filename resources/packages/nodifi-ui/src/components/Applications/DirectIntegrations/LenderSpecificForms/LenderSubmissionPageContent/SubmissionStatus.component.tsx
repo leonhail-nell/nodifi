@@ -214,14 +214,14 @@ export const SubmissionStatus = ({ submissionId, lenderName }: SubmissionStatusP
             {isEmpty(submissionErrors) && lenderSubmissionData.failureReason && (
               <Stack spacing={1}>
                 <Typography>{lenderSubmissionData.failureReason}</Typography>
-                <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                <Typography variant="small" color="error" sx={{ wordBreak: 'break-word', whiteSpace: 'pre' }}>
                   {lenderSubmissionData.humanReadableError || JSON.stringify(lenderSubmissionData.submissionResponse)}
                 </Typography>
               </Stack>
             )}
             {isEmpty(submissionErrors) && !lenderSubmissionData.failureReason && (
               <Box p={2} bgcolor="grey.50" borderRadius={1}>
-                <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                <Typography variant="small" color="error" sx={{ wordBreak: 'break-word', whiteSpace: 'pre' }}>
                   {lenderSubmissionData.humanReadableError || JSON.stringify(lenderSubmissionData.submissionResponse)}
                 </Typography>
               </Box>

@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
 
+use App\Enums\LenderSlug;
+use App\Enums\TermSlug;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\TermsAndConditions;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Application;
@@ -52,7 +53,7 @@ final class SubmitApplication extends DataTransferObject
 
     public Serviceability $serviceability;
 
-    public ?bool $submissionRequired;
+    public bool $submissionRequired;
 
     public ?array $supplierIds;
 
@@ -78,10 +79,24 @@ final class SubmitApplication extends DataTransferObject
             'additionalIndividualApplicant' => ($secondary = $application->people->first->isNonPrimaryApplicant())
                 ? AdditionalIndividualApplicant::fromModel($secondary)
                 : null,
-            'applicationNo' => self::getApplicationNo($application),
+            'submissionRequired' => $application->loan?->lender->pepper->submissionRequired ?: false,
+            'applicationNo' => $application->loan?->lender->pepper->submissionRequired
+                ? $application
+                    ->lenderSubmissions
+                    ->filter->isSuccessful()
+                    ->filter->isForLender(LenderSlug::Pepper)
+                    ->sortByDesc->created_at
+                    ->first()
+                    ?->external_reference
+                : null,
             'assets' => self::getAssets($application),
-            'brokerDeclaration' => TermsAndConditions::fromApplication($application)->brokerDeclaration,
-            'brokersReference' => $application->guid,
+            'brokerDeclaration' => $application
+                ->commitments
+                ->contains->hasTerm(TermSlug::PepperBrokerDeclaration001),
+            'brokersReference' => Str::limit(vsprintf('API-%s (%s)', [
+                $application->display_name,
+                $application->guid,
+            ]), 252),
             'financialDetails' => FinancialDetails::fromModel($application->loan),
             'messageToCreditAnalyst' => Str::of($application->loan?->submission_comments ?: '')
                 ->stripHtml()
@@ -110,15 +125,6 @@ final class SubmitApplication extends DataTransferObject
             ->toArray();
     }
 
-    private static function getApplicationNo(Application $application): ?string
-    {
-        return $application
-            ->lenderSubmissions
-            ->where('active', 1)
-            ->last()
-            ?->external_reference;
-    }
-
     public function withLoanWriter(string $loanWriter): static
     {
         $this->loanWriter = $loanWriter;
@@ -136,6 +142,7 @@ final class SubmitApplication extends DataTransferObject
     public function toArray(): array
     {
         return array_of_strings(parent::toArray(), except: [
+            'submissionRequired',
             'additionalIndividualApplicant',
             'assets',
             'brokerDeclaration',

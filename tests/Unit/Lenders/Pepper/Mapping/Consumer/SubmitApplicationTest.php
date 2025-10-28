@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CommitToTerm;
+use App\Enums\LenderSlug;
+use App\Enums\TermSlug;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\SubmitApplication;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Enum\Values\SaleType;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
@@ -73,3 +79,158 @@ it('resolves the risk tier', function (?string $riskTier, ?string $expected) {
     'garbage' => fn () => ['asdf', null],
     'null' => [null, null],
 ]);
+
+it('formats the brokers reference', function () {
+    $this->application->forceFill([
+        'guid' => 'test-guid',
+    ])->save();
+
+    $this->application->forceFill([
+        'name' => 'test-name',
+    ])->saveQuietly();
+
+    $submission = SubmitApplication::fromModel($this->application);
+
+    expect($submission->brokersReference)->toBe('API-test-name (test-guid)');
+});
+
+it('limits the brokers reference', function () {
+    $this->application->forceFill([
+        'guid' => 'test-guid',
+    ])->save();
+
+    $this->application->forceFill([
+        'name' => str_repeat('a', 255),
+    ])->saveQuietly();
+
+    $submission = SubmitApplication::fromModel($this->application);
+
+    expect($submission->brokersReference)->toBe('API-'.str_repeat('a', 248).'...');
+});
+
+it('resolves the broker declaration', function () {
+    $this->application->commitments()->delete();
+
+    app(CommitToTerm::class)->__invoke(
+        $this->application,
+        $this->application->owner,
+        $this->application->owner,
+        TermSlug::PepperBrokerDeclaration001,
+    );
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->brokerDeclaration)->toBeTrue();
+
+    app(CommitToTerm::class)->__invoke(
+        $this->application,
+        $this->application->owner,
+        $this->application->owner,
+        TermSlug::PepperBrokerDeclaration001,
+        false,
+    );
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->brokerDeclaration)->toBeFalse();
+});
+
+it('provides the previous submission number when submission to credit is requried, and a previous successful pepper submission number exists', function () {
+    $this->application->loan->update([
+        'lender' => [
+            'pepper' => [
+                'submissionRequired' => true,
+            ],
+        ],
+    ]);
+
+    $this->application->lenderSubmissions()->save(LenderSubmission::factory()->active()->create([
+        'lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first(),
+        'external_reference' => 'test-reference',
+        'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+        'created_at' => '2025-01-01',
+    ]));
+
+    $this->application->lenderSubmissions()->save(LenderSubmission::factory()->active()->create([
+        'lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first(),
+        'external_reference' => 'old-test-reference',
+        'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+        'created_at' => '2024-12-12',
+    ]));
+
+    $this->application->lenderSubmissions()->save(LenderSubmission::factory()->active()->create([
+        'lender_id' => Lender::whereSlug(LenderSlug::Plenti)->first(),
+        'external_reference' => 'other-lender-reference',
+        'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+        'created_at' => '2025-02-02',
+    ]));
+
+    $this->application->lenderSubmissions()->save(LenderSubmission::factory()->active()->create([
+        'lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first(),
+        'external_reference' => 'failed-reference',
+        'status' => LenderSubmissionStatus::lenderSubmissionFailed()->value,
+        'created_at' => '2025-03-03',
+    ]));
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->applicationNo)->toBe('test-reference');
+});
+
+it('does not provide the submission number when submission is not required', function () {
+    $this->application->loan->update([
+        'lender' => [
+            'pepper' => [
+                'submissionRequired' => false,
+            ],
+        ],
+    ]);
+
+    $this->application->lenderSubmissions()->save(LenderSubmission::factory()->active()->create([
+        'lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first(),
+        'external_reference' => 'test-reference',
+        'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+        'created_at' => '2025-01-01',
+    ]));
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->applicationNo)->toBeNull();
+});
+
+it('does not provide the submission number when there is none', function () {
+    $this->application->loan->update([
+        'lender' => [
+            'pepper' => [
+                'submissionRequired' => true,
+            ],
+        ],
+    ]);
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->applicationNo)->toBeNull();
+});
+
+it('resolves if the application requires submission', function () {
+    $this->application->loan->update([
+        'lender' => [
+            'pepper' => [],
+        ],
+    ]);
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->submissionRequired)->toBeFalse();
+    expect(SubmitApplication::fromModel($this->application)->toArray()['submissionRequired'])->toBeFalse();
+
+    $this->application->loan->update([
+        'lender' => [
+            'pepper' => [
+                'submissionRequired' => true,
+            ],
+        ],
+    ]);
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->submissionRequired)->toBeTrue();
+    expect(SubmitApplication::fromModel($this->application)->toArray()['submissionRequired'])->toBeTrue();
+
+    $this->application->loan->update([
+        'lender' => [
+            'pepper' => [
+                'submissionRequired' => false,
+            ],
+        ],
+    ]);
+
+    expect(SubmitApplication::fromModel($this->application->refresh())->submissionRequired)->toBeFalse();
+    expect(SubmitApplication::fromModel($this->application)->toArray()['submissionRequired'])->toBeFalse();
+});

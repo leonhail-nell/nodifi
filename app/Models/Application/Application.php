@@ -729,6 +729,9 @@ class Application extends Model
         return $this->hasMany(AssisterSubmission::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\LenderSubmission, $this>
+     */
     public function lenderSubmission(): HasOne
     {
         return $this->lenderSubmissions()->active()->latest()->one();

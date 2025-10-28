@@ -1,0 +1,10 @@
+{
+  "reason": "Lender submission request failed",
+  "status": 500,
+  "headers": {},
+  "response": {
+    "errorCode": "UNEXPECTED_ERROR",
+    "requestId": "932d9410-b2c3-11f0-8c1d-060164a36615",
+    "errorMessage": "Internal Server Error : error submitting request to the service"
+  }
+}

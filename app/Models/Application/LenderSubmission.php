@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Data\UserListData;
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\Pepper\Actions\ExtractErrorFromPepperResponse;
 use App\Lenders\Integrations\Westpac\Actions\ExtractErrorFromWestpacResponse;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
@@ -227,6 +228,16 @@ class LenderSubmission extends Model
         return LenderSubmissionStatus::tryFrom($this->status)?->equals(LenderSubmissionStatus::lenderSubmissionPending()) ?: false;
     }
 
+    public function isSuccessful(): bool
+    {
+        return LenderSubmissionStatus::tryFrom($this->status)?->equals(LenderSubmissionStatus::lenderSubmissionSuccessful()) ?: false;
+    }
+
+    public function isForLender(LenderSlug $lender): bool
+    {
+        return $this->lender?->slug === $lender->value;
+    }
+
     protected function externalIdentifier(): Attribute
     {
         return Attribute::make(
@@ -295,6 +306,8 @@ class LenderSubmission extends Model
             }
 
             return match ($this->lender?->slug) {
+                LenderSlug::Pepper->value => new ExtractErrorFromPepperResponse()
+                    ->__invoke($this->getRawOriginal('external_data') ?: ''),
                 LenderSlug::Westpac->value,
                 LenderSlug::Capital->value => (new ExtractErrorFromWestpacResponse())
                     ->__invoke($this->submission_response['response'] ?? ''),

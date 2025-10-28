@@ -118,7 +118,7 @@
         }
     ],
     "brokerDeclaration": true,
-    "brokersReference": "88d67be1-f4d8-4ae5-bd79-164516520a71",
+    "brokersReference": "API-Kenneth Change and John Smith (88d67be1-f4d8-4ae5-bd79-164516520a71)",
     "financialDetails": {
         "interestRate": 65,
         "loanTermInMonths": "36",
@@ -391,5 +391,6 @@
             }
         ]
     },
+    "submissionRequired": false,
     "supplierType": "AssetSupplier"
 }

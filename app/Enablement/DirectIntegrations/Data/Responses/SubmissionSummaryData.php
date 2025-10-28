@@ -38,8 +38,8 @@ class SubmissionSummaryData extends Data
         ]);
 
         return new self(
-            loanWriterEmail: $application->loan_writer->email ?? '',
-            applicationNumber: $application->loan?->actual_lender_reference,
+            loanWriterEmail: $application->loan_writer?->email ?: '',
+            applicationNumber: $application->lenderSubmission?->external_reference ?: '',
             brokerageIncGst: $details->brokerageIncGst()->amount,
             term: $term,
             requiredAmount: $details->amountRequired(),

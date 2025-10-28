@@ -1,0 +1,47 @@
+{
+  "reason": "Lender submission request failed",
+  "status": 400,
+  "headers": {},
+  "response": {
+    "errorCode": "Submission Failed",
+    "requestId": "68427460-b2d1-11f0-8c1d-060164a36615",
+    "errorMessage": "Credit submission has failed because of following reasons. Please send corrected payload for submission.",
+    "reasonsForSubmissionFailure": [
+      {
+        "errorContext": "",
+        "errorMessage": "Interest rate is not within allowed range for submission",
+        "applicationSection": "Application Details"
+      },
+      {
+        "errorContext": "",
+        "errorMessage": "Total Income must be greater than $0",
+        "applicationSection": "Serviceability"
+      },
+      {
+        "errorContext": "",
+        "errorMessage": "Please review the income, liabilities and expenses entered as servicing capacity is below acceptable limits",
+        "applicationSection": "Serviceability"
+      },
+      {
+        "errorContext": "Test Test",
+        "errorMessage": "Please add Mailing Address",
+        "applicationSection": "Customer Details "
+      },
+      {
+        "errorContext": "Test Test",
+        "errorMessage": "Please enter Industry for Test Job",
+        "applicationSection": "Customer Details "
+      },
+      {
+        "errorContext": "Test Test",
+        "errorMessage": "Please enter Occupation for Test Job",
+        "applicationSection": "Customer Details "
+      },
+      {
+        "errorContext": "Test Test",
+        "errorMessage": "Please provide an answer for all Requirement & Objectives questions",
+        "applicationSection": "Customer Details "
+      }
+    ]
+  }
+}

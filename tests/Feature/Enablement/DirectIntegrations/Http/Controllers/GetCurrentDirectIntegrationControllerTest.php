@@ -338,7 +338,6 @@ it('returns submission summary details', function () {
             'actual_lender_id' => Lender::whereSlug(LenderSlug::Pepper)->first()->id,
             'finance_for_business_purposes' => YesNo::No->value,
             'loan_type' => LoanType::assetFinance(),
-            'actual_lender_reference' => 'TEST-3000',
             'actual_broker_commission_inc_gst' => '1000000',
             'actual_required_loan_amount' => '1500000',
             'actual_term_months' => LoanTerm::TERM_24_MONTHS,
@@ -360,14 +359,13 @@ it('returns submission summary details', function () {
         ->assertOk()
         ->assertJson([
             'lenderName' => Lender::whereSlug(LenderSlug::Pepper)->first()->name,
-
             'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
             'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Invalid->value,
             'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
             'submissionSummary' => [
                 'loanWriterEmail' => 'test@gmail.com',
-                'applicationNumber' => 'TEST-3000',
+                'applicationNumber' => '',
                 'term' => '24 Months In Arrears',
                 'customerRate' => 12.5,
                 'baseRate' => 10.5,

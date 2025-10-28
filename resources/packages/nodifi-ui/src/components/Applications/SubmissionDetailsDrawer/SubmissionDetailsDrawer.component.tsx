@@ -132,13 +132,13 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
               ) : submission.failureReason ? (
                 <Stack spacing={1}>
                   <Typography>{submission.failureReason}</Typography>
-                  <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                  <Typography variant="small" color="error" sx={{ wordBreak: 'break-word', whiteSpace: 'pre' }}>
                     {submission.humanReadableError || JSON.stringify(submission.submissionResponse)}
                   </Typography>
                 </Stack>
               ) : (
                 <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
-                  <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                  <Typography variant="small" color="error" sx={{ wordBreak: 'break-word', whiteSpace: 'pre' }}>
                     {submission.humanReadableError || JSON.stringify(submission.submissionResponse)}
                   </Typography>
                 </Box>
