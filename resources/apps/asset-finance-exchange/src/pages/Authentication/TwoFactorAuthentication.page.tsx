@@ -1,6 +1,6 @@
-import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { TwoFactorAuthenticationForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';

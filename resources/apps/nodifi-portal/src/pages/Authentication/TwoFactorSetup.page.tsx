@@ -1,6 +1,6 @@
 import { nodifiLogos } from '@/constants';
-import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { AuthContainer, PageTitleMeta, TwoFactorRecoveryCodesForm, TwoFactorSetupForm } from '@nodifi/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 

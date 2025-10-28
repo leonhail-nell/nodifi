@@ -1,9 +1,9 @@
 import { clientApi } from '@nodifi/client-api';
+import { crmLoader } from '@nodifi/loaders';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect, RouteObject } from 'react-router-dom';
-import { crmLoader } from './loaders/crmLoader';
-import { paths } from './paths';
 
 export const newReferralRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -31,11 +31,11 @@ export const newReferralRoutes = ({ queryClient }: { queryClient: QueryClient })
       },
       {
         path: paths.newReferral.create.path,
-        lazy: async () => await import('@/pages/NewReferral.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/NewReferral.page').then(convertModule()),
       },
       {
         path: paths.newReferral.wizard.path,
-        lazy: async () => await import('@/pages/NewReferralWizard.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/NewReferralWizard.page').then(convertModule()),
       },
     ],
   },

@@ -1,7 +1,7 @@
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { ErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { RouteObject } from 'react-router-dom';
-import { paths } from './paths';
 
 export const scenariosRoutes = (): RouteObject[] => [
   {
@@ -11,7 +11,7 @@ export const scenariosRoutes = (): RouteObject[] => [
       {
         index: true,
         lazy: async () =>
-          await import('@/pages/Applications/Application/Commercial/Scenarios/ScenariosIndex.page').then(
+          await import('@nodifi/pages/Applications/Application/Commercial/Scenarios/ScenariosIndex.page').then(
             convertModule()
           ),
       },
@@ -21,7 +21,7 @@ export const scenariosRoutes = (): RouteObject[] => [
           {
             index: true,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Commercial/Scenarios/EditScenario.page').then(
+              await import('@nodifi/pages/Applications/Application/Commercial/Scenarios/EditScenario.page').then(
                 convertModule()
               ),
           },
@@ -31,9 +31,9 @@ export const scenariosRoutes = (): RouteObject[] => [
               {
                 index: true,
                 lazy: async () =>
-                  await import('@/pages/Applications/Application/Commercial/Scenarios/EditScenarioEntity.page').then(
-                    convertModule()
-                  ),
+                  await import(
+                    '@nodifi/pages/Applications/Application/Commercial/Scenarios/EditScenarioEntity.page'
+                  ).then(convertModule()),
               },
               {
                 path: paths.applications.application.commercial.scenarios.scenario.entity.facilities.path,
@@ -42,14 +42,14 @@ export const scenariosRoutes = (): RouteObject[] => [
                     index: true,
                     lazy: async () =>
                       await import(
-                        '@/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page'
+                        '@nodifi/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page'
                       ).then(convertModule()),
                   },
                   {
                     path: paths.applications.application.commercial.scenarios.scenario.entity.facilities.facility.path,
                     lazy: async () =>
                       await import(
-                        '@/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page'
+                        '@nodifi/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page'
                       ).then(convertModule()),
                   },
                 ],
@@ -59,16 +59,16 @@ export const scenariosRoutes = (): RouteObject[] => [
           {
             path: paths.applications.application.commercial.scenarios.scenario.create.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Commercial/Scenarios/CreateScenarioEntity.page').then(
-                convertModule()
-              ),
+              await import(
+                '@nodifi/pages/Applications/Application/Commercial/Scenarios/CreateScenarioEntity.page'
+              ).then(convertModule()),
           },
         ],
       },
       {
         path: paths.applications.application.commercial.scenarios.noPrimaryEntity.path,
         lazy: async () =>
-          await import('@/pages/Applications/Application/Commercial/NoPrimaryEntity.page').then(convertModule()),
+          await import('@nodifi/pages/Applications/Application/Commercial/NoPrimaryEntity.page').then(convertModule()),
       },
     ],
   },

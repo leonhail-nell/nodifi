@@ -1,6 +1,6 @@
 import { nodifiLogos } from '@/constants';
-import { paths } from '@/routes/paths';
 import { navigateToRedirectOrFallback, useAuth } from '@nodifi/auth';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { LoginForm, PageTitleMeta, ValidationErrorResponse } from '@nodifi/ui';
 import { isValidationError } from '@nodifi/utils';
 import { useMutation } from '@tanstack/react-query';

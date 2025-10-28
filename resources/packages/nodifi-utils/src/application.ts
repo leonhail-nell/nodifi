@@ -23,6 +23,7 @@ export const fetchApplicationType = async ({ queryClient, application }: Applica
   });
 
   return {
+    isIndividual: applicationData?.applicantType === NodifiEnumApplicantType.Person,
     isIndividualForBusiness:
       applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === true,
     isIndividualNotForBusiness:

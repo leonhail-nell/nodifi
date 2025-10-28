@@ -1,7 +1,7 @@
 import { defaults } from '@/constants';
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Stack } from '@mui/material';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
   PageContainer,
   PageContent,

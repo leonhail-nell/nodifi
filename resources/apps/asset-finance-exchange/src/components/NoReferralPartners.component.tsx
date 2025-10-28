@@ -1,5 +1,5 @@
-import { paths } from '@/routes/paths';
 import { Button, Stack, Typography } from '@mui/material';
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { PageContainer } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 

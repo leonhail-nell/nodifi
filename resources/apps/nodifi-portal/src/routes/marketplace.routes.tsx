@@ -1,9 +1,9 @@
+import { crmLoader } from '@nodifi/loaders';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ReferralHubAgreementCreateErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, RouteObject } from 'react-router-dom';
-import { crmLoader } from './loaders/crmLoader';
-import { paths } from './paths';
 
 export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -13,7 +13,7 @@ export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient })
     children: [
       {
         index: true,
-        lazy: async () => await import('@/pages/Marketplace/Marketplace.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/Marketplace/Marketplace.page').then(convertModule()),
       },
       {
         path: paths.marketplace.referralHub.path,
@@ -26,12 +26,16 @@ export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient })
             path: paths.marketplace.referralHub.agreement.path,
             errorElement: <ReferralHubAgreementCreateErrorBoundary />,
             lazy: async () =>
-              await import('@/pages/Marketplace/ReferralHub/ReferralHubAgreementCreate.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/ReferralHub/ReferralHubAgreementCreate.page').then(
+                convertModule()
+              ),
           },
           {
             path: paths.marketplace.referralHub.executed.path,
             lazy: async () =>
-              await import('@/pages/Marketplace/ReferralHub/ReferralHubAgreementExecuted.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/ReferralHub/ReferralHubAgreementExecuted.page').then(
+                convertModule()
+              ),
           },
         ],
       },
@@ -41,39 +45,40 @@ export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient })
           {
             index: true,
             lazy: async () =>
-              await import('@/pages/Marketplace/Owned/ReferralHubsOwnedAgreements.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/Owned/ReferralHubsOwnedAgreements.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.agreement.path,
             lazy: async () =>
-              await import('@/pages/Marketplace/Owned/ReferralHubAgreementDetails.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/Owned/ReferralHubAgreementDetails.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.agreementUpdate.path,
             lazy: async () =>
-              await import('@/pages/Marketplace/Owned/ReferralHubAgreementUpdate.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/Owned/ReferralHubAgreementUpdate.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.settings.path,
-            lazy: async () => await import('@/pages/Marketplace/Owned/MarketplaceSettings.page').then(convertModule()),
+            lazy: async () =>
+              await import('@nodifi/pages/Marketplace/Owned/MarketplaceSettings.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.editProfile.path,
             lazy: async () =>
-              await import('@/pages/Marketplace/Owned/MarketplaceEditProfile.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/Owned/MarketplaceEditProfile.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.createReferral.path,
-            lazy: async () => await import('@/pages/Marketplace/Owned/CreateReferral.page').then(convertModule()),
+            lazy: async () => await import('@nodifi/pages/Marketplace/Owned/CreateReferral.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.referrals.referral.path,
-            lazy: async () => await import('@/pages/Marketplace/Owned/ViewReferral.page').then(convertModule()),
+            lazy: async () => await import('@nodifi/pages/Marketplace/Owned/ViewReferral.page').then(convertModule()),
           },
           {
             path: paths.marketplace.owned.availability.path,
             lazy: async () =>
-              await import('@/pages/Marketplace/Owned/ReferralHubAvailability.page').then(convertModule()),
+              await import('@nodifi/pages/Marketplace/Owned/ReferralHubAvailability.page').then(convertModule()),
           },
         ],
       },

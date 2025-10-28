@@ -3,7 +3,14 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
 import { Datadog } from '@nodifi/datadog';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
-import { BrandThemeProvider, LayoutProvider, NavigationProvider, NotificationsProvider } from '@nodifi/ui';
+import { EnumsPlatform } from '@nodifi/types';
+import {
+  BrandThemeProvider,
+  LayoutProvider,
+  NavigationProvider,
+  NotificationsProvider,
+  PlatformProvider,
+} from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
@@ -36,13 +43,15 @@ const App = () => {
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
             <BrandThemeProvider resolveFromPortal>
-              <NotificationsProvider>
-                <NavigationProvider>
-                  <LayoutProvider>
-                    <MainRoutesProvider />
-                  </LayoutProvider>
-                </NavigationProvider>
-              </NotificationsProvider>
+              <PlatformProvider platform={EnumsPlatform.IntroducerPortal}>
+                <NotificationsProvider>
+                  <NavigationProvider>
+                    <LayoutProvider>
+                      <MainRoutesProvider />
+                    </LayoutProvider>
+                  </NavigationProvider>
+                </NotificationsProvider>
+              </PlatformProvider>
             </BrandThemeProvider>
           </I18nextProvider>
         </AuthProvider>

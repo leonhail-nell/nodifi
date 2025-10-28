@@ -3,6 +3,8 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
+import { crmLoader } from '@nodifi/loaders';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationErrorBoundary, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
@@ -12,11 +14,9 @@ import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';
 import { brokerHubRoutes } from './brokerHub.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
-import { crmLoader } from './loaders/crmLoader';
 import { marketplaceRoutes } from './marketplace.routes';
 import { newReferralRoutes } from './newReferral.routes';
 import { nodifiCRMRedirectRoutes } from './nodifiCRMRedirect.routes';
-import { paths } from './paths';
 import { quotesRoutes } from './quotes.routes';
 import { systemManagementRoutes } from './systemManagement.routes';
 import { toolsRoutes } from './tools.routes';
@@ -36,7 +36,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       },
       {
         path: paths.clientDocumentSigned.path,
-        lazy: async () => await import('@/pages/ClientDocumentSigned.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/ClientDocumentSigned.page').then(convertModule()),
       },
       ...documentCollectionRoutes({ queryClient }),
       ...bankStatementsRoutes({ queryClient }),
@@ -70,7 +70,8 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   },
                   {
                     path: paths.accountSettings.twoFactorSetup.path,
-                    lazy: async () => await import('@/pages/AccountSettings/TwoFactorSetup.page').then(convertModule()),
+                    lazy: async () =>
+                      await import('@nodifi/pages/AccountSettings/TwoFactorSetup.page').then(convertModule()),
                   },
                 ],
               },
@@ -84,7 +85,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   {
                     path: paths.applications.create.path,
                     lazy: async () =>
-                      await import('@/pages/Applications/Application/Create.page').then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Create.page').then(convertModule()),
                   },
                 ],
               },
@@ -98,14 +99,14 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   {
                     path: paths.afxReferrals.referrals.referral.path,
                     lazy: async () =>
-                      await import('@/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
+                      await import('@nodifi/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
                   },
                 ],
               },
               {
                 path: paths.reportIncident.path,
                 lazy: async () =>
-                  await import('@/pages/SystemManagement/SecurityIncidentReport.page').then(convertModule()),
+                  await import('@nodifi/pages/SystemManagement/SecurityIncidentReport.page').then(convertModule()),
               },
               {
                 id: paths.commercialLendingCreditPaper.path,

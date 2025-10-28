@@ -1,5 +1,5 @@
-import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
+import { introducerPortalPaths as paths } from '@nodifi/paths/apps/introducer-portal.paths';
 import { NavigationBack, PageContainer, PageHeader, TwoFactorRecoveryCodesForm, TwoFactorSetupForm } from '@nodifi/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 

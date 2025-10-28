@@ -1,5 +1,5 @@
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationsList, PageContainer, PageContent, PageHeader, PageTitle, PageTitleProps } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';

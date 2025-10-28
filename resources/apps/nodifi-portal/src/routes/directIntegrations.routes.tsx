@@ -1,10 +1,10 @@
 import { DirectIntegrationsLayout } from '@/components/Layout/DirectIntegrationsLayout.component';
 import { clientApi } from '@nodifi/client-api';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
 import { redirect, RouteObject } from 'react-router-dom';
-import { paths } from './paths';
 
 export const directIntegrationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -54,19 +54,21 @@ export const directIntegrationsRoutes = ({ queryClient }: { queryClient: QueryCl
           {
             path: paths.applications.application.directIntegrations.validation.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/DirectIntegrations/Validation.page').then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/DirectIntegrations/Validation.page').then(
+                convertModule()
+              ),
           },
           {
             path: paths.applications.application.directIntegrations.lenderSpecificData.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/DirectIntegrations/LenderSpecificData.page').then(
+              await import('@nodifi/pages/Applications/Application/DirectIntegrations/LenderSpecificData.page').then(
                 convertModule()
               ),
           },
           {
             path: paths.applications.application.directIntegrations.lenderSubmission.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/DirectIntegrations/LenderSubmission.page').then(
+              await import('@nodifi/pages/Applications/Application/DirectIntegrations/LenderSubmission.page').then(
                 convertModule()
               ),
           },

@@ -1,6 +1,6 @@
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { getSearchParamsFromRequest } from '@nodifi/utils';
 import { LoaderFunctionArgs, redirect } from 'react-router-dom';
-import { paths } from './paths';
 
 export const nodifiCRMRedirectRoutes = () => [
   {

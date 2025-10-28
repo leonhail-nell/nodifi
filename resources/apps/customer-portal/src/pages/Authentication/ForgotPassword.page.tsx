@@ -1,6 +1,6 @@
-import { paths } from '@/routes/paths';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
+import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { ForgotPasswordForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useCallback } from 'react';

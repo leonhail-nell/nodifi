@@ -1,7 +1,7 @@
-import { paths } from '@/routes/paths';
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import { Divider, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { AccountDetails, AccountSecurity, PageContainer, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
 
 const AccountSettings = () => {

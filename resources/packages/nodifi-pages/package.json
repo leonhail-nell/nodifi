@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@nodifi/types": "*"
+    "@nodifi/loaders": "*",
+    "@nodifi/types": "*",
+    "@nodifi/ui": "*"
   },
   "devDependencies": {
     "@nodifi/eslint": "*",

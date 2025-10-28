@@ -1,9 +1,9 @@
 import { clientApi } from '@nodifi/client-api';
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { fetchApplicationType, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router-dom';
-import { paths } from '../paths';
 
 interface RoleTreeEditDetailsLoaderProps {
   queryClient: QueryClient;

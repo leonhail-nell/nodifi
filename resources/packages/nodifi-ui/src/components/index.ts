@@ -895,6 +895,7 @@ export { TwoFactorAuthenticationForm } from './common/Login/TwoFactorAuthenticat
 export { TwoFactorRecoveryCodeForm } from './common/Login/TwoFactorRecoveryCodeForm.component';
 export { TwoFactorRecoveryCodesForm } from './common/Login/TwoFactorRecoveryCodesForm.component';
 export { TwoFactorSetupForm } from './common/Login/TwoFactorSetupForm.component';
+export { NoReferralPartners } from './common/NoReferralPartners.component';
 
 // AccountSettings
 export { AccountDetails } from './AccountSettings/AccountDetails.component';

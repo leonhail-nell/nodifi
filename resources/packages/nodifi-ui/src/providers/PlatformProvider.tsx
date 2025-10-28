@@ -27,7 +27,7 @@ export const PlatformProvider = ({ children, platform }: PlatformProviderProps):
   return <PlatformContext.Provider value={contextValue}>{children}</PlatformContext.Provider>;
 };
 
-export const usePlatformContext = () => {
+export const usePlatformContext = (): PlatformProviderContext => {
   const context = useContext(PlatformContext);
 
   if (!context) {

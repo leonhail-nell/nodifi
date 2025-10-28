@@ -1,4 +1,4 @@
-import { paths } from '@/routes/paths';
+import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { NodifiEnumApplicantType } from '@nodifi/types';
 import { PageLoader, useApplication, useRouteMatch } from '@nodifi/ui';
 import { useMemo } from 'react';

@@ -1,7 +1,7 @@
-import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
 import Send from '@mui/icons-material/Send';
+import { introducerPortalPaths as paths } from '@nodifi/paths/apps/introducer-portal.paths';
 import {
   CreateReferralForm,
   createReferralFormSchema,

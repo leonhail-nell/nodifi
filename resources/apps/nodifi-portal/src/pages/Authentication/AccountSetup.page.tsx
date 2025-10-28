@@ -1,6 +1,6 @@
 import { nodifiLogos } from '@/constants';
-import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { AccountSetupForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';

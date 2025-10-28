@@ -1,3 +1,5 @@
+import { applicationLoader, applicationQuoteLoader, entitiesLoader } from '@nodifi/loaders';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
@@ -6,10 +8,6 @@ import { businessRoutes } from './business.routes';
 import { commercialRoutes } from './commercial.routes';
 import { directIntegrationsRoutes } from './directIntegrations.routes';
 import { individualRoutes } from './individual.routes';
-import { applicationLoader } from './loaders/applicationLoader';
-import { applicationQuoteLoader } from './loaders/applicationQuoteLoader';
-import { entitiesLoader } from './loaders/entitiesLoader';
-import { paths } from './paths';
 
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -28,7 +26,8 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         ],
       },
       {
-        lazy: async () => await import('@/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),
+        lazy: async () =>
+          await import('@nodifi/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),
         children: [
           {
             path: paths.applications.application.loanDetails.path,
@@ -77,7 +76,9 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
               {
                 path: paths.applications.application.entities.structure.path,
                 lazy: async () =>
-                  await import('@/pages/Applications/Application/Entities/EntitiesLayout.page').then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Entities/EntitiesLayout.page').then(
+                    convertModule()
+                  ),
                 children: [
                   {
                     index: true,
@@ -93,7 +94,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
                         index: true,
                         path: paths.applications.application.entities.structure.node.details.path,
                         lazy: async () =>
-                          await import('@/pages/Applications/Application/Entities/NodeDetails.page').then(
+                          await import('@nodifi/pages/Applications/Application/Entities/NodeDetails.page').then(
                             convertModule()
                           ),
                       },
@@ -123,7 +124,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
       {
         path: paths.applications.application.ClientPortalConfiguration.path,
         lazy: async () =>
-          await import('@/pages/Applications/Application/ClientPortalConfiguration.page').then(convertModule()),
+          await import('@nodifi/pages/Applications/Application/ClientPortalConfiguration.page').then(convertModule()),
       },
       {
         path: paths.applications.application.loanCalculator.path,
@@ -222,12 +223,14 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
               {
                 path: paths.applications.application.quotes.quote.lenderComparison.path,
                 lazy: async () =>
-                  await import('@/pages/Applications/Application/EditLenderComparison.page').then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/EditLenderComparison.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.quotes.quote.loanCalculator.path,
                 lazy: async () =>
-                  await import('@/pages/Applications/Application/EditLoanCalculator.page').then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/EditLoanCalculator.page').then(convertModule()),
               },
             ],
           },
@@ -241,20 +244,21 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
       {
         path: paths.applications.application.submissionAcknowledgements.path,
         lazy: async () =>
-          await import('@/pages/Applications/Application/SubmissionAcknowledgements.page').then(convertModule()),
+          await import('@nodifi/pages/Applications/Application/SubmissionAcknowledgements.page').then(convertModule()),
       },
       {
         path: paths.applications.application.submitViaApi.path,
         children: [
           {
             index: true,
-            lazy: async () => await import('@/pages/Applications/Application/SubmitViaApi.page').then(convertModule()),
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/SubmitViaApi.page').then(convertModule()),
           },
 
           {
             path: paths.applications.application.submitViaApi.submission.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/SubmitViaApiResult.page').then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/SubmitViaApiResult.page').then(convertModule()),
           },
         ],
       },

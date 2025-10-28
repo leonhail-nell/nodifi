@@ -1,11 +1,11 @@
 import { GuarantorRoleTreeLayout } from '@/components/Layout/GuarantorRoleTreeLayout.component';
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
 import { businessIncomeLoader } from './loaders/businessIncomeLoader';
 import { guarantorLoader } from './loaders/guarantorLoader';
 import { roleTreeEditDetailsLoader } from './loaders/roleTreeEditDetailsLoader';
-import { paths } from './paths';
 
 export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -26,7 +26,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
               {
                 index: true,
                 lazy: async () =>
-                  await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeIndex.page').then(
+                  await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeIndex.page').then(
                     convertModule()
                   ),
               },
@@ -57,7 +57,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                           .path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page'
+                            '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page'
                           ).then(convertModule()),
                       },
                       {
@@ -65,7 +65,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                           .business.path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page'
+                            '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page'
                           ).then(convertModule()),
                       },
                     ],
@@ -83,7 +83,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                           .business.path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page'
+                            '@nodifi/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page'
                           ).then(convertModule()),
                       },
                       {
@@ -93,9 +93,9 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                           {
                             index: true,
                             lazy: async () =>
-                              await import('@/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page').then(
-                                convertModule()
-                              ),
+                              await import(
+                                '@nodifi/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page'
+                              ).then(convertModule()),
                           },
                           {
                             path: paths.applications.application.individual.guarantor.roleTree.structure.node.income
@@ -104,9 +104,9 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                               {
                                 index: true,
                                 lazy: async () =>
-                                  await import('@/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
-                                    convertModule()
-                                  ),
+                                  await import(
+                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page'
+                                  ).then(convertModule()),
                               },
                             ],
                           },
@@ -118,16 +118,16 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                                 path: paths.applications.application.individual.guarantor.roleTree.structure.node.income
                                   .person.employment.create.path,
                                 lazy: async () =>
-                                  await import('@/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
-                                    convertModule()
-                                  ),
+                                  await import(
+                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page'
+                                  ).then(convertModule()),
                               },
                               {
                                 path: paths.applications.application.individual.guarantor.roleTree.structure.node.income
                                   .person.employment.income.path,
                                 lazy: async () =>
                                   await import(
-                                    '@/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
+                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
                                   ).then(convertModule()),
                               },
                             ],
@@ -140,7 +140,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                                 index: true,
                                 lazy: async () =>
                                   await import(
-                                    '@/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
+                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
                                   ).then(convertModule()),
                               },
                             ],
@@ -157,7 +157,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                         index: true,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page'
+                            '@nodifi/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page'
                           ).then(convertModule()),
                       },
                       {
@@ -169,7 +169,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                               .assetsAndLiabilities.entity.create.path,
                             lazy: async () =>
                               await import(
-                                '@/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page'
+                                '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page'
                               ).then(convertModule()),
                           },
                           {
@@ -185,7 +185,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                                       .assetsAndLiabilities.entity.asset.kind.edit.path,
                                     lazy: async () =>
                                       await import(
-                                        '@/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page'
+                                        '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page'
                                       ).then(convertModule()),
                                   },
                                 ],
@@ -203,7 +203,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                         index: true,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page'
+                            '@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page'
                           ).then(convertModule()),
                       },
                       {
@@ -211,7 +211,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                           .path,
                         lazy: async () =>
                           await import(
-                            '@/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesWizard.page'
+                            '@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesWizard.page'
                           ).then(convertModule()),
                       },
                     ],
@@ -219,17 +219,17 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                   {
                     path: paths.applications.application.individual.guarantor.roleTree.structure.node.personCreate.path,
                     lazy: async () =>
-                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page').then(
-                        convertModule()
-                      ),
+                      await import(
+                        '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page'
+                      ).then(convertModule()),
                   },
                   {
                     path: paths.applications.application.individual.guarantor.roleTree.structure.node.businessCreate
                       .path,
                     lazy: async () =>
-                      await import('@/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page').then(
-                        convertModule()
-                      ),
+                      await import(
+                        '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page'
+                      ).then(convertModule()),
                   },
                 ],
               },
@@ -244,29 +244,31 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
             index: true,
             lazy: async () =>
               await import(
-                '@/pages/Applications/Application/Business/EntityStructure/EntityStructureSelectEntity.page'
+                '@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureSelectEntity.page'
               ).then(convertModule()),
           },
           {
             path: paths.applications.application.individual.guarantor.create.business.path,
             lazy: async () =>
               await import(
-                '@/pages/Applications/Application/Consumer/Guarantor/GuarantorRoleTreeAddBusiness.page'
+                '@nodifi/pages/Applications/Application/Consumer/Guarantor/GuarantorRoleTreeAddBusiness.page'
               ).then(convertModule()),
           },
           {
             path: paths.applications.application.individual.guarantor.create.individual.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Consumer/Guarantor/GuarantorRoleTreeAddPerson.page').then(
-                convertModule()
-              ),
+              await import(
+                '@nodifi/pages/Applications/Application/Consumer/Guarantor/GuarantorRoleTreeAddPerson.page'
+              ).then(convertModule()),
           },
         ],
       },
       {
         path: paths.applications.application.individual.guarantor.noGuarantor.path,
         lazy: async () =>
-          await import('@/pages/Applications/Application/Consumer/Guarantor/NoGuarantor.page').then(convertModule()),
+          await import('@nodifi/pages/Applications/Application/Consumer/Guarantor/NoGuarantor.page').then(
+            convertModule()
+          ),
       },
     ],
   },

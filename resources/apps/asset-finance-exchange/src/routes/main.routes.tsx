@@ -4,6 +4,8 @@ import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
+import { crmLoader } from '@nodifi/loaders';
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import {
   ApplicationErrorBoundary,
   HandleViteModuleError,
@@ -15,7 +17,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authenticationRoutes.routes';
-import { paths } from './paths';
+import { newReferralRoutes } from './newReferral.routes';
 
 const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -46,7 +48,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       },
       {
         path: paths.clientDocumentSigned.path,
-        lazy: async () => await import('@/pages/ClientDocumentSigned.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/ClientDocumentSigned.page').then(convertModule()),
       },
       {
         element: <AuthenticationLayout />,
@@ -73,13 +75,10 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   },
                   {
                     path: paths.dashboard.referrals.referral.path,
-                    lazy: async () => await import('@/pages/ViewReferral.page').then(convertModule()),
+                    lazy: async () =>
+                      await import('@nodifi/pages/Marketplace/Owned/ViewReferral.page').then(convertModule()),
                   },
                 ],
-              },
-              {
-                path: paths.newReferral.path,
-                lazy: async () => await import('@/pages/NewReferralWizard.page').then(convertModule()),
               },
               {
                 path: paths.createCoPilot.path,
@@ -98,31 +97,33 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   },
                   {
                     path: paths.myAccount.twoFactorSetup.path,
-                    lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
+                    lazy: async () => await import('@/pages/Authentication/TwoFactorSetup.page').then(convertModule()),
                   },
                 ],
               },
               {
                 path: paths.marketplace.path,
+                id: paths.marketplace.path,
+                loader: async () => await crmLoader({ queryClient }),
                 children: [
                   {
                     index: true,
-                    lazy: async () => await import('@/pages/Marketplace.page').then(convertModule()),
+                    lazy: async () => await import('@nodifi/pages/Marketplace/Marketplace.page').then(convertModule()),
                   },
                   {
-                    path: paths.marketplace.agreementId.path,
+                    path: paths.marketplace.referralHub.path,
                     children: [
                       {
                         index: true,
-                        element: <Navigate to={paths.marketplace.agreementId.agreement.path} />,
+                        element: <Navigate to={paths.marketplace.referralHub.agreement.path} />,
                       },
                       {
-                        path: paths.marketplace.agreementId.agreement.path,
+                        path: paths.marketplace.referralHub.agreement.path,
                         lazy: async () => await import('@/pages/MarketplaceCreateAgreement.page').then(convertModule()),
                         errorElement: <ReferralHubAgreementCreateErrorBoundary />,
                       },
                       {
-                        path: paths.marketplace.agreementId.executed.path,
+                        path: paths.marketplace.referralHub.executed.path,
                         lazy: async () =>
                           await import('@/pages/MarketplaceAgreementExecuted.page').then(convertModule()),
                       },
@@ -139,6 +140,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                 lazy: async () => await import('@/pages/DataRequest.page').then(convertModule()),
               },
               ...applicationsRoutes({ queryClient }),
+              ...newReferralRoutes({ queryClient }),
             ],
           },
         ],

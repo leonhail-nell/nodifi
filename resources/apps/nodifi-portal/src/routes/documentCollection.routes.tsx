@@ -1,11 +1,11 @@
 import { DocumentCollectionErrorBoundary } from '@/components/DocumentCollectionErrorBoundary.component';
 import { ClientExperienceLayout } from '@/components/Layout/ClientExperienceLayout.component';
 import { clientApi } from '@nodifi/client-api';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
 import { RouteObject } from 'react-router-dom';
-import { paths } from './paths';
 
 export const documentCollectionRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -33,7 +33,7 @@ export const documentCollectionRoutes = ({ queryClient }: { queryClient: QueryCl
           {
             index: true,
             lazy: async () =>
-              await import('@/pages/DocumentCollection/ViewDocumentCollectionRequest.page').then(convertModule()),
+              await import('@nodifi/pages/DocumentCollection/ViewDocumentCollectionRequest.page').then(convertModule()),
           },
         ],
       },

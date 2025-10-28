@@ -1,7 +1,7 @@
-import { CrmLoaderData } from '@/routes/loaders/crmLoader';
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import Settings from '@mui/icons-material/Settings';
+import { CrmLoaderData } from '@nodifi/loaders';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
   CommercialLendingTable,
   PageContainer,

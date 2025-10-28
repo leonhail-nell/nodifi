@@ -1,6 +1,6 @@
 import { NavigationBack } from '@/components/common/NavigationBack.component';
-import { paths } from '@/routes/paths';
 import { useAuth } from '@nodifi/auth';
+import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
   PageContainer,
   PageContent,

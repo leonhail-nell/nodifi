@@ -1,0 +1,20 @@
+{
+  "name": "@nodifi/loaders",
+  "private": true,
+  "version": "1.0.1",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nodifi/client-api": "*",
+    "@nodifi/types": "*"
+  },
+  "devDependencies": {
+    "@nodifi/eslint": "*",
+    "@nodifi/tsconfig": "*"
+  }
+}

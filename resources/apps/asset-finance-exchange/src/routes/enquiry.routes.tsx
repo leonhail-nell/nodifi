@@ -1,7 +1,7 @@
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { ErrorBoundary } from '@nodifi/ui';
 import { convertModule, updateDocumentTitle } from '@nodifi/utils';
 import { RouteObject } from 'react-router-dom';
-import { paths } from './paths';
 
 export const enquiryRoutes = (): RouteObject[] => [
   {
@@ -11,7 +11,9 @@ export const enquiryRoutes = (): RouteObject[] => [
       {
         index: true,
         lazy: async () =>
-          await import('@/pages/Applications/Application/Commercial/Enquiry/EnquiryIndex.page').then(convertModule()),
+          await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/EnquiryIndex.page').then(
+            convertModule()
+          ),
         loader: () => updateDocumentTitle('Credit Paper - Enquiry'),
       },
       {
@@ -20,14 +22,14 @@ export const enquiryRoutes = (): RouteObject[] => [
           {
             path: paths.applications.application.commercial.enquiry.keyContacts.create.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Commercial/Enquiry/AddKeyContact.page').then(
+              await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/AddKeyContact.page').then(
                 convertModule()
               ),
           },
           {
             path: paths.applications.application.commercial.enquiry.keyContacts.edit.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Commercial/Enquiry/EditKeyContact.page').then(
+              await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/EditKeyContact.page').then(
                 convertModule()
               ),
           },
@@ -39,14 +41,14 @@ export const enquiryRoutes = (): RouteObject[] => [
           {
             path: paths.applications.application.commercial.enquiry.primaryEntity.create.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Commercial/Enquiry/AddPrimaryEntity.page').then(
+              await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/AddPrimaryEntity.page').then(
                 convertModule()
               ),
           },
           {
             path: paths.applications.application.commercial.enquiry.primaryEntity.edit.path,
             lazy: async () =>
-              await import('@/pages/Applications/Application/Commercial/Enquiry/AddPrimaryEntity.page').then(
+              await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/AddPrimaryEntity.page').then(
                 convertModule()
               ),
           },

@@ -1,0 +1,35 @@
+{
+  "name": "@nodifi/paths",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nodifi/types": "*"
+  },
+  "devDependencies": {
+    "@nodifi/eslint": "*",
+    "@nodifi/tsconfig": "*"
+  },
+  "exports": {
+    "./types": {
+      "types": "./src/types.ts",
+      "default": "./src/types.ts"
+    },
+    "./apps/*": {
+      "types": "./src/apps/*.ts",
+      "default": "./src/apps/*.ts"
+    },
+    "./shared/*": {
+      "types": "./src/shared/*.ts",
+      "default": "./src/shared/*.ts"
+    },
+    "./core": {
+      "types": "./src/core/index.ts",
+      "default": "./src/core/index.ts"
+    }
+  }
+}

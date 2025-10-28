@@ -15,6 +15,7 @@
     "@nodifi/datadog": "*",
     "@nodifi/i18n": "*",
     "@nodifi/pages": "*",
+    "@nodifi/paths": "*",
     "@nodifi/types": "*",
     "@nodifi/ui": "*",
     "@nodifi/utils": "*",

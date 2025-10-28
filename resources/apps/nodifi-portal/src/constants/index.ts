@@ -1,10 +1,10 @@
-import { paths } from '@/routes/paths';
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlined';
 import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 
 export const defaults = {
   perPage: 100,

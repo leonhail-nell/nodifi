@@ -1,10 +1,10 @@
 import { ClientExperienceLayout } from '@/components/Layout/ClientExperienceLayout.component';
 import { clientApi } from '@nodifi/client-api';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { BankStatementErrorBoundary } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { RouteObject } from 'react-router-dom';
-import { paths } from './paths';
 
 export const bankStatementsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
@@ -23,7 +23,7 @@ export const bankStatementsRoutes = ({ queryClient }: { queryClient: QueryClient
           {
             index: true,
             lazy: async () =>
-              await import('@/pages/BankStatementRequests/ViewBankStatementRequest.page').then(convertModule()),
+              await import('@nodifi/pages/BankStatementRequests/ViewBankStatementRequest.page').then(convertModule()),
           },
         ],
       },

@@ -1,0 +1,58 @@
+import { CrmLoaderData } from '@nodifi/loaders';
+import { tools as paths } from '@nodifi/paths/shared/tools.paths';
+import {
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  PageTitleProps,
+  useRouteLoaderData,
+  useWeightedAverageLeaseExpiryForm,
+  useWeightedAverageLeaseExpiryFormExport,
+  WeightedAverageLeaseExpiryForm,
+} from '@nodifi/ui';
+import { useMemo } from 'react';
+import { FormProvider, useWatch } from 'react-hook-form';
+
+const WeightedAverageLeaseExpiry = () => {
+  const { methods } = useWeightedAverageLeaseExpiryForm();
+  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
+
+  const { handleSubmit } = methods;
+
+  const name = useWatch({
+    control: methods.control,
+    name: 'input.name',
+  });
+
+  const { handleExport, isLoading } = useWeightedAverageLeaseExpiryFormExport(handleSubmit);
+
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'Export',
+        variant: 'light',
+        disabled: name === '',
+        onClick: handleExport,
+        loading: isLoading,
+      },
+    ];
+  }, [name, handleExport, isLoading]);
+
+  return (
+    <PageContainer size={'xl'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
+        <PageTitle title={'Weighted Average Lease Expiry'} actions={pageActions} />
+      </PageHeader>
+      <PageContent>
+        <FormProvider {...methods}>
+          <WeightedAverageLeaseExpiryForm />
+        </FormProvider>
+      </PageContent>
+    </PageContainer>
+  );
+};
+
+export default WeightedAverageLeaseExpiry;

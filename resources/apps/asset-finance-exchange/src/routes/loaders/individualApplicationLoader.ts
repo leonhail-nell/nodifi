@@ -1,7 +1,7 @@
+import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { fetchApplicationType } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router-dom';
-import { paths } from '../paths';
 
 interface IndividualApplicationLoaderProps {
   queryClient: QueryClient;

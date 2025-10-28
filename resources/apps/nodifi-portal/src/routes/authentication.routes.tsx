@@ -1,7 +1,7 @@
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule } from '@nodifi/utils';
 import { validateResetPasswordTokenLoader } from '@nodifi/utils/src/validateResetPasswordTokenLoader';
 import { LoaderFunctionArgs } from 'react-router-dom';
-import { paths } from './paths';
 
 export const authenticationRoutes = () => [
   {

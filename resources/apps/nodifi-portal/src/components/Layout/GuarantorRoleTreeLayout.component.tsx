@@ -1,6 +1,6 @@
-import { paths } from '@/routes/paths';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { PageLoader, useEntityStructureLayoutRoute, useGuarantorRoleTree } from '@nodifi/ui';
 import { getNodeTitle } from '@nodifi/utils';
 import { useState } from 'react';
