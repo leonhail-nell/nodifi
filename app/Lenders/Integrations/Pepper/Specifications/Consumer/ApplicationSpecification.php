@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 use App\Enablement\Support\LoanDetails;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetCategory;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
@@ -33,6 +34,7 @@ class ApplicationSpecification extends ValidatorSpecification
             ],
             'One Purchase' => [
                 'integer',
+                'min:1',
                 'max:1',
             ],
             'Sale Type' => [
@@ -89,6 +91,12 @@ class ApplicationSpecification extends ValidatorSpecification
             'Term with Balloon' => [
                 'accepted',
             ],
+            'Payment Terms' => [
+                'nullable',
+                Rule::in([
+                    PaymentTerm::inArrears(),
+                ]),
+            ],
         ];
     }
 
@@ -114,6 +122,7 @@ class ApplicationSpecification extends ValidatorSpecification
             'Purchase Amount' => $details->amountPurchased()->toFloat(),
             'Deposit' => $details->cashDeposit()->toFloat(),
             'Term with Balloon' => ! ($details->paymentTermInMonths() > 60 && $details->balloon()->amount->isPositive()),
+            'Payment Terms' => $details->paymentTerms,
         ];
     }
 
@@ -125,12 +134,16 @@ class ApplicationSpecification extends ValidatorSpecification
             ],
             'One Purchase' => [
                 'max' => 'Pepper only supports up to one purchase.',
+                'min' => 'A Pepper secured application must have a purchase.',
             ],
             'Term with Balloon' => [
                 'accepted' => 'Balloons are not allowed on a Pepper loan term greater than 60 months.',
             ],
             'Sale Type' => [
                 'in' => 'The :attribute must be "Dealer", "Private Sale", or "Refinance".',
+            ],
+            'Payment Terms' => [
+                'in' => 'The :attribute must be "In Arrears".',
             ],
         ];
     }

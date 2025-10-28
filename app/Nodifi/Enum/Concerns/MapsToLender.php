@@ -14,12 +14,6 @@ trait MapsToLender
     {
         $current = static::resolveValue($enum);
 
-        if (static::class instanceof UnitEnum) {
-            $class = $enum::class;
-
-            return constant("{$class}::{$current}");
-        }
-
         return static::tryFrom(static::resolveValue(
             $current ? Arr::get(static::map(), $current, static::lenderDefault()) : static::lenderDefault()
         ));
@@ -52,6 +46,10 @@ trait MapsToLender
             return constant("{$enum}::{$match}");
         }
 
-        return call_user_func([$this->nodifiEnum(), 'tryFrom'], $match);
+        if (method_exists($this->nodifiEnum(), 'tryFrom')) {
+            return call_user_func(fn (...$params) => $this->nodifiEnum()::tryFrom(...$params), $match);
+        }
+
+        return null;
     }
 }

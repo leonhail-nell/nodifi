@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Enum;
 
-use App\Nodifi\Enum\Concerns\MapsToLender;
-use App\Nodifi\Enum\Contracts\Nodifiable;
 use Spatie\Enum\Enum as BaseEnum;
 
 /**
@@ -18,17 +16,8 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static bool isRefinance(int|string $value = null)
  * @method static bool isOthers(int|string $value = null)
  */
-class ResidualMode extends BaseEnum implements Nodifiable
+class ResidualMode extends BaseEnum
 {
-    use MapsToLender;
-
-    public static function map(): array
-    {
-        return [
-            //
-        ];
-    }
-
     protected static function values(): array
     {
         return [
@@ -37,10 +26,5 @@ class ResidualMode extends BaseEnum implements Nodifiable
             'refinance' => 'REFINANCE',
             'others' => 'OTHERS',
         ];
-    }
-
-    public function nodifiEnum(): string
-    {
-        return '';
     }
 }

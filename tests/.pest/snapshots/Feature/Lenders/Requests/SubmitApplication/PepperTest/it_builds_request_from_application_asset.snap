@@ -120,11 +120,13 @@
     "brokerDeclaration": true,
     "brokersReference": "API-Kenneth Change and John Smith (88d67be1-f4d8-4ae5-bd79-164516520a71)",
     "financialDetails": {
-        "interestRate": 65,
+        "paymentMode": "Arrears",
+        "interestRate": 9.36,
         "loanTermInMonths": "36",
-        "originationFee": 990,
         "paymentFrequency": "Monthly",
-        "paymentMode": "Arrears"
+        "originationFee": 990,
+        "establishmentFee": 123,
+        "establishmentFeeOccurrence": "Financed"
     },
     "loanWriter": "vianca.aquino@positivegroup.com.au",
     "merchant": 7536,

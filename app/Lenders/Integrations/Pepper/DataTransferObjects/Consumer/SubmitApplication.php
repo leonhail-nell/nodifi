@@ -97,7 +97,7 @@ final class SubmitApplication extends DataTransferObject
                 $application->display_name,
                 $application->guid,
             ]), 252),
-            'financialDetails' => FinancialDetails::fromModel($application->loan),
+            'financialDetails' => FinancialDetails::fromModel($application),
             'messageToCreditAnalyst' => Str::of($application->loan?->submission_comments ?: '')
                 ->stripHtml()
                 ->stripUnicode()

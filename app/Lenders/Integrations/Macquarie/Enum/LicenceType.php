@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Enum;
 
-use App\Nodifi\Enum\Concerns\MapsToLender;
-use App\Nodifi\Enum\Contracts\Nodifiable;
 use Spatie\Enum\Enum as BaseEnum;
 
 /**
@@ -20,17 +18,8 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static bool isHeavyVehicle(int|string $value = null)
  * @method static bool isNone(int|string $value = null)
  */
-class LicenceType extends BaseEnum implements Nodifiable
+class LicenceType extends BaseEnum
 {
-    use MapsToLender;
-
-    public static function map(): array
-    {
-        return [
-            //
-        ];
-    }
-
     protected static function values(): array
     {
         return [
@@ -40,10 +29,5 @@ class LicenceType extends BaseEnum implements Nodifiable
             'heavyVehicle' => 'HEAVY_VEHICLE',
             'none' => 'NONE',
         ];
-    }
-
-    public function nodifiEnum(): string
-    {
-        return '';
     }
 }

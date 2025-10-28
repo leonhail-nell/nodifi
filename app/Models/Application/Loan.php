@@ -731,10 +731,10 @@ class Loan extends Model
      */
     protected function actualPaymentTerms(): Attribute
     {
-        return Attribute::get(fn (?string $paymentTerm) => $paymentTerm ?: ($this->finance_for_business_purposes === YesNo::Yes->value
+        return Attribute::get(fn (?string $paymentTerm) => ((string) PaymentTerm::tryFromNull($paymentTerm)) ?: ($this->finance_for_business_purposes === YesNo::Yes->value
             ? (string) PaymentTerm::inAdvance()->value
-            : (string) PaymentTerm::inArrears()->value)
-        );
+            : (string) PaymentTerm::inArrears()->value
+        ));
     }
 
     /**

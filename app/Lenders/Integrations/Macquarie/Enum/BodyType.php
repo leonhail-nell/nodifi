@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Enum;
 
-use App\Nodifi\Enum\Concerns\MapsToLender;
-use App\Nodifi\Enum\Contracts\Nodifiable;
 use Spatie\Enum\Enum as BaseEnum;
 
 /**
@@ -46,17 +44,8 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static bool isTrailer(int|string $value = null)
  * @method static bool isUtility(int|string $value = null)
  */
-class BodyType extends BaseEnum implements Nodifiable
+class BodyType extends BaseEnum
 {
-    use MapsToLender;
-
-    public static function map(): array
-    {
-        return [
-            //
-        ];
-    }
-
     protected static function values(): array
     {
         return [
@@ -79,10 +68,5 @@ class BodyType extends BaseEnum implements Nodifiable
             'trailer' => 'TRAILER',
             'utility' => 'UTILITY',
         ];
-    }
-
-    public function nodifiEnum(): string
-    {
-        return '';
     }
 }
