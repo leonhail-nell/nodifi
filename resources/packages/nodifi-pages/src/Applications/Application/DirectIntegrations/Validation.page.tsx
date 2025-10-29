@@ -26,9 +26,10 @@ import {
   useGetCurrentDirectIntegration,
   useGetDirectIntegrationsValidation,
   useModal,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 type ValidationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 'divider'> & {
   label: string;
@@ -37,8 +38,8 @@ type ValidationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | '
 };
 
 const Validation = () => {
+  const { application } = useValidatedParams('application');
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { isCommercial } = useApplicationType();
   const {
@@ -77,8 +78,14 @@ const Validation = () => {
 
   const handleGenerateCpdd = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      if (!application) return;
-      navigate(paths.applications.application.cpdd.href(application));
+      navigate(paths.applications.application.cpdd.href(application), {
+        state: {
+          backNavigation: {
+            label: 'Direct Integrations',
+            path: paths.applications.application.directIntegrations.validation.href(application),
+          },
+        },
+      });
       handleClose(e);
     },
     [navigate, handleClose, application]
@@ -86,8 +93,14 @@ const Validation = () => {
 
   const handleSendBid = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      if (!application) return;
-      navigate(paths.applications.application.bid.href(application));
+      navigate(paths.applications.application.bid.href(application), {
+        state: {
+          backNavigation: {
+            label: 'Direct Integrations',
+            path: paths.applications.application.directIntegrations.validation.href(application),
+          },
+        },
+      });
       handleClose(e);
     },
     [navigate, handleClose, application]
@@ -144,7 +157,6 @@ const Validation = () => {
   }, [refetchValidation, refetchCurrentData]);
 
   const applicationPaths = useMemo<Record<TypeOfEnablementApplicationValidationEnumsLocation, string> | null>(() => {
-    if (!application) return null;
     return {
       [EnablementApplicationValidationEnumsLocation.Purchases]:
         paths.applications.application.purchases.href(application),
