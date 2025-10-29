@@ -1,5 +1,4 @@
-import PermIdentityOutlinedIcon from '@mui/icons-material/PermIdentityOutlined';
-import { Avatar, Box, Divider, FormControlLabel, Stack, Typography } from '@mui/material';
+import { Box, Divider, FormControlLabel, Stack, Typography } from '@mui/material';
 import {
   LendersIntegrationsPepperEnumConsumerIndustryType,
   LendersIntegrationsPepperEnumOccupation,
@@ -9,6 +8,7 @@ import { marked } from 'marked';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import { AutocompleteField, CheckboxField, FieldWrapper, LayoutGrid, LayoutGridItem } from '../../../../../components';
 import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+import { IndividualDetails } from '../../IndividualDetails.component';
 
 export const PeopleSection = () => {
   const { control } = useFormContext<PepperConsumerSchemaType>();
@@ -25,22 +25,12 @@ export const PeopleSection = () => {
       <Stack flexGrow={1} divider={<Divider />} spacing={3}>
         {fields.map((person, index) => (
           <Stack spacing={2} key={person.id}>
-            <Stack direction="row" alignItems="start" spacing={1}>
-              <Avatar variant="rounded" sx={{ backgroundColor: 'green.50' }}>
-                <PermIdentityOutlinedIcon color="success" />
-              </Avatar>
-              <Stack>
-                <Stack direction={'row'} spacing={2} alignItems={'center'}>
-                  <Typography variant="body2">{person.name}</Typography>
-                  <Typography variant="small">{person.role}</Typography>
-                </Stack>
-                <Typography variant="small">
-                  {person.mobileNumber ?? '-'}
-                  {person.mobileNumber && person.email && <> • </>}
-                  {person.email}
-                </Typography>
-              </Stack>
-            </Stack>
+            <IndividualDetails
+              name={person.name}
+              role={person.role}
+              email={person.email}
+              mobileNumber={person.mobileNumber}
+            />
             <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 4 }} alignItems={'center'}>
               <FieldWrapper
                 fieldId={`people.${index}.residencyStatus`}

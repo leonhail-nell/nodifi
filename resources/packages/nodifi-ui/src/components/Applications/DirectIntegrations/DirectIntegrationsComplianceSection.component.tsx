@@ -1,4 +1,3 @@
-import PermIdentityOutlinedIcon from '@mui/icons-material/PermIdentityOutlined';
 import PrivacyTipOutlinedIcon from '@mui/icons-material/PrivacyTipOutlined';
 import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
 import TaskOutlinedIcon from '@mui/icons-material/TaskOutlined';
@@ -18,6 +17,7 @@ import {
   useUpdateComplianceStatus,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
+import { IndividualDetails } from './IndividualDetails.component';
 
 export const DirectIntegrationsComplianceSection = () => {
   const { application } = useParams();
@@ -78,20 +78,12 @@ export const DirectIntegrationsComplianceSection = () => {
       <Stack spacing={2} divider={<Divider />}>
         {validationData?.compliance.individuals.map((individual) => (
           <Stack key={individual.email} spacing={2}>
-            <Stack direction="row" alignItems="center" spacing={1}>
-              <Avatar variant="rounded" sx={{ backgroundColor: 'green.50' }}>
-                <PermIdentityOutlinedIcon color="success" />
-              </Avatar>
-              <Stack>
-                <Stack direction={'row'} spacing={2} alignItems={'center'}>
-                  <Typography variant="body2">{individual.name}</Typography>
-                  <Typography variant="small">{individual.role}</Typography>
-                </Stack>
-                <Typography variant="small">
-                  {individual.mobileNumber} • {individual.email}
-                </Typography>
-              </Stack>
-            </Stack>
+            <IndividualDetails
+              name={individual.name}
+              role={individual.role}
+              email={individual.email}
+              mobileNumber={individual.mobileNumber}
+            />
             <Stack direction="row" alignItems="center" justifyContent="space-between">
               <Stack direction="row" spacing={2}>
                 {individual.bidStatus && (

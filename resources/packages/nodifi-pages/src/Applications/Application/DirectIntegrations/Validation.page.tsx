@@ -4,6 +4,7 @@ import LoopIcon from '@mui/icons-material/Loop';
 import PrivacyTipOutlinedIcon from '@mui/icons-material/PrivacyTipOutlined';
 import { Divider, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemProps, Stack } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { systemManagement as systemManagementPaths } from '@nodifi/paths/shared/systemManagement.paths';
 import {
   EnablementApplicationValidationEnumsLocation,
   EnablementEnumsComplianceDocumentType,
@@ -47,7 +48,11 @@ const Validation = () => {
     isSuccess: isSuccessValidationData,
     refetch: refetchValidation,
   } = useGetDirectIntegrationsValidation(application);
-  const { refetch: refetchCurrentData } = useGetCurrentDirectIntegration(application);
+  const {
+    data: currentData,
+    refetch: refetchCurrentData,
+    isSuccess: isSuccessCurrentData,
+  } = useGetCurrentDirectIntegration(application);
 
   const navigate = useNavigate();
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
@@ -222,7 +227,14 @@ const Validation = () => {
       </PageHeader>
       {isSuccessValidationData && (
         <PageContent spacing={3}>
-          <DirectIntegrationsValidationMessage validationIssues={validationData.application.validationIssues} />
+          {isSuccessCurrentData && (
+            <DirectIntegrationsValidationMessage
+              validationIssues={validationData.application.validationIssues}
+              lenderName={currentData.lenderName}
+              hasCredentials={currentData.hasCredentials}
+              integrationsPath={systemManagementPaths.systemManagement.integrations.href()}
+            />
+          )}
           <Divider />
           <DirectIntegrationsComplianceSection />
           {!!validationData.application.locations.length && (
