@@ -7,7 +7,6 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\Expense;
-
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
@@ -15,7 +14,6 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\User;
-
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -146,6 +144,7 @@ describe(GetServicingDetailsController::class, function () {
         $application = Application::factory()->withPrimaryIndividualApplicant()->create([
             'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
         ]);
+        $primary = $application->primaryApplicant();
 
         $creditCard = Liability::factory()
             ->creditCard()
@@ -154,10 +153,11 @@ describe(GetServicingDetailsController::class, function () {
             ]);
 
         FinancialObject::from($creditCard)
-            ->addExpense(Expense::factory()->creditCard()->create([
+            ->addExpense($expense1 = Expense::factory()->creditCard()->create([
                 'payment_frequency' => (string) Frequency::monthly(),
             ]), $creditCard)
             ->attachApplication($application);
+        $expense1->people()->attach($primary);
 
         $creditCardToBePaidOut = Liability::factory()
             ->creditCard()
@@ -166,10 +166,11 @@ describe(GetServicingDetailsController::class, function () {
             ]);
 
         FinancialObject::from($creditCardToBePaidOut)
-            ->addExpense(Expense::factory()->creditCard()->create([
+            ->addExpense($expense2 = Expense::factory()->creditCard()->create([
                 'payment_frequency' => (string) Frequency::monthly(),
             ]), $creditCardToBePaidOut)
             ->attachApplication($application);
+        $expense2->people()->attach($primary);
 
         $personalLoan = Liability::factory()
             ->unsecuredPersonalLoan()
@@ -178,10 +179,11 @@ describe(GetServicingDetailsController::class, function () {
             ]);
 
         FinancialObject::from($personalLoan)
-            ->addExpense(Expense::factory()->unsecuredPersonalLoan()->create([
+            ->addExpense($expense3 = Expense::factory()->unsecuredPersonalLoan()->create([
                 'payment_frequency' => (string) Frequency::monthly(),
             ]), $personalLoan)
             ->attachApplication($application);
+        $expense3->people()->attach($primary);
 
         Passport::actingAs($actor);
 

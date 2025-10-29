@@ -41,7 +41,7 @@ final class ServicingDetailsData extends Data
     public static function fromApplication(Application $application): self
     {
         $people = PartTree::make($application)->people();
-        $expenses = $application->expenses;
+        $expenses = $people->flatMap->expenses;
 
         return new self(
             commitment: Money::makeWhen($application->loan?->actual_monthly_payments),

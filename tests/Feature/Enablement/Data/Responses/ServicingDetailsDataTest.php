@@ -7,6 +7,7 @@ use App\Enablement\Data\Responses\ServicingDetailsData;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Tests\TenantedTestCase;
@@ -155,4 +156,24 @@ it('returns an empty data if applicants have no income and expenses', function (
         ->totalSecondaryIncome->toDecimal()->toBe('0.00')
         ->totalIncome->toDecimal()->toBe('0.00')
         ->and($dto->totalExpenses->totalMonthlyExpense->value)->toBe('0.00');
+});
+
+it('excludes orphaned expenses', function () {
+    $person = $this->application->people()->save(
+        Person::factory()->secondaryPerson()->make()
+    );
+    $expense = $this->application->expenses()->save(
+        Expense::factory()->livingExpenses()->make()
+    );
+    $expense->people()->attach($person);
+    $expense->save();
+
+    expect($person->isOrphan())->toBeTrue();
+
+    expect($dto = ServicingDetailsData::fromApplication($this->application))
+        ->toBeInstanceOf(ServicingDetailsData::class)
+        ->and($dto->totalExpenses)
+        ->toBeInstanceOf(TotalExpensesData::class)
+        ->totalLivingExpenses->value->toBe('1000.00')
+        ->totalMonthlyExpense->value->toBe('1000.00');
 });
