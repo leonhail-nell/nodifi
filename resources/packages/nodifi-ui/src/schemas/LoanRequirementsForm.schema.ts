@@ -1,19 +1,18 @@
+import { t } from '@nodifi/i18n';
 import { EnumsFinancialMethod, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
 import z from 'zod';
 
 export const loanRequirementsFormSchema = z.object({
-  purchasePrice: z
-    .string({ invalid_type_error: 'Invalid value', required_error: 'Purchase Price required' })
-    .min(1, 'Purchase Price required'),
+  purchasePrice: z.string().refine((val) => Number.parseFloat(removeNonNumeric(val)) > 0, {
+    message: t('number.greaterThanZero', { ns: 'fields', field: 'Purchase Price' }),
+  }),
   cashDeposit: z.string(),
   tradeInValue: z.string(),
   payoutAmount: z.string(),
-  requiredLoanAmount: z
-    .string({
-      invalid_type_error: 'Invalid value',
-      required_error: 'Required Loan Amount required',
-    })
-    .min(1),
+  requiredLoanAmount: z.string().refine((val) => Number.parseFloat(removeNonNumeric(val)) > 0, {
+    message: t('number.greaterThanZero', { ns: 'fields', field: 'Required Loan Amount' }),
+  }),
   balloon: z.object({
     amount: z.string(),
     method: z.enum([EnumsFinancialMethod.Dollar, EnumsFinancialMethod.Percentage], {

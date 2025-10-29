@@ -55,7 +55,9 @@ export const LoanRequirementsForm = ({
   );
 
   useEffect(() => {
-    setValue('loanRequirements.requiredLoanAmount', transformNumberToCurrency(requiredLoanAmount, { min: -Infinity }));
+    setValue('loanRequirements.requiredLoanAmount', transformNumberToCurrency(requiredLoanAmount, { min: -Infinity }), {
+      shouldValidate: true,
+    });
   }, [requiredLoanAmount, setValue]);
 
   return (
