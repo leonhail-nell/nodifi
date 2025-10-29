@@ -27,7 +27,7 @@ interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
 export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderProps): ReactElement => {
   const { data: user } = useCurrentUser();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const { data: applicationData } = useApplication(application);
+  const { data: applicationData, isFetching: isFetchingApplicationData } = useApplication(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
   const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
   const { isLoading: isSubmittingCoPilot } = useSubmitCoPilotApplication();
@@ -169,6 +169,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
               label: 'Submit via API',
               onClick: handleDirectSubmit,
               disabled: applicationData?.closed,
+              loading: isFetchingApplicationData,
               tooltip: applicationData?.closed ? 'Application status is Closed' : '',
             },
           ]
@@ -222,6 +223,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       handleDirectSubmit,
       isSubmitApiStatusError,
       submitApiStatusError?.response?.data?.message,
+      isFetchingApplicationData,
     ]
   );
 

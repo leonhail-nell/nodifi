@@ -1,5 +1,6 @@
 import PermIdentityOutlinedIcon from '@mui/icons-material/PermIdentityOutlined';
 import { Avatar, Stack, Typography } from '@mui/material';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 
 interface IndividualDetailsProps {
   name: string;
@@ -20,7 +21,7 @@ export const IndividualDetails = ({ name, role, email, mobileNumber }: Individua
           <Typography variant="small">{role}</Typography>
         </Stack>
         <Typography variant="small">
-          {mobileNumber}
+          {formatPhoneWithPattern(mobileNumber)}
           {mobileNumber && email && <> • </>}
           {email}
         </Typography>
