@@ -69,7 +69,7 @@ const AssetsAndLiabilitiesIndex = () => {
       const kind = insight.items.find((i) => i.label === 'liability')?.value || '';
       const amount = insight.items.find((i) => i.label === 'amount')?.value || '';
       const financialInstitution = insight.items.find((i) => i.label === 'financialInstitution')?.value || null;
-      const otherInstitution = insight.items.find((i) => i.label === 'otherInstitution')?.value || '';
+      const otherInstitution = insight.items.find((i) => i.label === 'otherFinancialInstitution')?.value || '';
 
       return navigate(`./create`, { state: { kind, amount, financialInstitution, otherInstitution } });
     },
