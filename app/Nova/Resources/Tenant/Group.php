@@ -14,6 +14,7 @@ use App\Models\Application\Lender;
 use App\Nova\Actions\Tenants\CreateDefaultAgreements;
 use App\Nova\Resource;
 use App\Rules\Abn;
+use Illuminate\Support\Str;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
@@ -62,12 +63,18 @@ class Group extends Resource
             ID::make()->sortable(),
 
             Boolean::make('Active')
-                ->readonly(fn(NovaRequest $request) =>
-                    $request->user()->defaultGroup->usesMyCrm() ||
+                ->readonly(fn (NovaRequest $request) => $request->user()->defaultGroup->usesMyCrm() ||
                     $request->user()->defaultGroup->usesNodifiCrm()
                 ),
 
             Text::make('Name')
+                ->sortable(),
+
+            Text::make('Slug')
+                ->fillUsing(function ($request, $model, $attribute) {
+                    $model->{$attribute} = Str::slug($request->input($attribute));
+                })
+                ->hideFromIndex()
                 ->sortable(),
 
             Select::make('Broker Type')
