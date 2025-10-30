@@ -9,6 +9,7 @@ import {
   ToggleButton,
   Typography,
 } from '@mui/material';
+import { formatCurrency } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { IncomeSplitFormSchemaType, IndividualIncomeDetailsFormSchemaType } from '../../../schemas';
@@ -30,14 +31,18 @@ export const AddRentalIncomeFormSplitIncome = ({
   applicantOneName,
   applicantTwoName,
 }: AddRentalIncomeFormSplitIncomeProps) => {
-  const { control, watch, setValue, getValues } = useFormContext<
-    IndividualIncomeDetailsFormSchemaType & IncomeSplitFormSchemaType
-  >();
+  const {
+    control,
+    watch,
+    setValue,
+    formState: { dirtyFields },
+  } = useFormContext<IndividualIncomeDetailsFormSchemaType & IncomeSplitFormSchemaType>();
 
-  const [splitRentalIncome, incomeAmount, primaryApplicantAmount] = watch([
+  const [splitRentalIncome, incomeAmount, primaryApplicantAmount, primaryApplicantPercentage] = watch([
     'incomeSplit.splitRentalIncome',
     'individualIncomeDetails.incomeAmount',
     'incomeSplit.primaryPerson.amount',
+    'incomeSplit.primaryPerson.percentage',
   ]);
 
   const incomeSplitError = useMemo(
@@ -47,7 +52,7 @@ export const AddRentalIncomeFormSplitIncome = ({
 
   const secondaryApplicantAmount = useMemo(() => {
     const amount = Number(incomeAmount) - Number(primaryApplicantAmount);
-    return isNaN(amount) ? '0' : amount.toFixed();
+    return isNaN(amount) ? '0' : amount.toFixed(2);
   }, [incomeAmount, primaryApplicantAmount]);
 
   const secondaryApplicantPercentage = useMemo(() => {
@@ -72,18 +77,19 @@ export const AddRentalIncomeFormSplitIncome = ({
   );
 
   const handleSplitRentalIncomeChange = useCallback(() => {
-    if (getValues('incomeSplit.splitRentalIncome') === false) {
-      setValue('incomeSplit.primaryPerson.percentage', '100');
-      handlePrimaryApplicantPercentageChange('100');
-    }
-  }, [getValues, setValue, handlePrimaryApplicantPercentageChange]);
+    setValue('incomeSplit.primaryPerson.percentage', '100');
+    handlePrimaryApplicantPercentageChange('100');
+  }, [setValue, handlePrimaryApplicantPercentageChange]);
 
   useEffect(() => {
-    if (incomeAmount) {
-      setValue('incomeSplit.primaryPerson.amount', incomeAmount);
-      setValue('incomeSplit.primaryPerson.percentage', '100');
+    if (dirtyFields.individualIncomeDetails?.incomeAmount) {
+      handlePrimaryApplicantPercentageChange(primaryApplicantPercentage);
     }
-  }, [incomeAmount, setValue]);
+  }, [
+    dirtyFields.individualIncomeDetails?.incomeAmount,
+    primaryApplicantPercentage,
+    handlePrimaryApplicantPercentageChange,
+  ]);
 
   return (
     <Stack spacing={1}>
@@ -133,6 +139,7 @@ export const AddRentalIncomeFormSplitIncome = ({
                           fullWidth
                           control={control}
                           placeholder="0"
+                          decimalScale={2}
                           name={'incomeSplit.primaryPerson.amount'}
                           maxValue={Number(incomeAmount)}
                           onChange={handlePrimaryApplicantAmountChange}
@@ -151,7 +158,7 @@ export const AddRentalIncomeFormSplitIncome = ({
                       <TableCell>
                         <Typography>{applicantTwoName}</Typography>
                       </TableCell>
-                      <TableCell align={'right'}>${secondaryApplicantAmount}</TableCell>
+                      <TableCell align={'right'}>{formatCurrency(secondaryApplicantAmount)}</TableCell>
                       <TableCell align={'right'}>{secondaryApplicantPercentage}%</TableCell>
                     </StyledTableRow>
                   </TableBody>
@@ -159,7 +166,7 @@ export const AddRentalIncomeFormSplitIncome = ({
                     <StyledTableRow noCursor>
                       <TableCell>Total</TableCell>
                       <TableCell align={'right'}>
-                        <Typography variant={'body2'}>${incomeAmount || '0'}</Typography>
+                        <Typography variant={'body2'}>{formatCurrency(incomeAmount)}</Typography>
                       </TableCell>
                       <TableCell align={'right'}>
                         <Typography variant={'body2'}>100%</Typography>
