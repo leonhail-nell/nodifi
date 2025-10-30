@@ -95,10 +95,10 @@ it('does not include drivers licence if drivers licence is not present additiona
     expect(AdditionalIndividualApplicant::fromModel($applicant)->driversLicence)->toBeNull();
 });
 
-it('correctly maps relationship with primary applicant for additional applicant', function (callable $relationshipEnum, string $relationship) {
+it('correctly maps relationship with primary applicant for additional applicant', function (callable $relationshipEnum, string $maritalStatus) {
     $applicant = $this->application->people->first->isNonPrimaryApplicant();
     $applicant->update([
-        'lender_pepper_relationship' => $relationship,
+        'marital_status' => $maritalStatus,
     ]);
 
     EnumAssertions::assertSameEnum(
@@ -110,11 +110,11 @@ it('correctly maps relationship with primary applicant for additional applicant'
 dataset('relationshipProvider', function () {
     yield 'De Facto' => [
         fn () => RelationshipWithPrimaryIndividualApplicant::deFacto(),
-        'Defacto',
+        'DeFacto',
     ];
 
     yield 'Spouse' => [
         fn () => RelationshipWithPrimaryIndividualApplicant::spouse(),
-        'Spouse',
+        'Married',
     ];
 });

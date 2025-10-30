@@ -6,6 +6,8 @@ namespace App\Lenders\Integrations\Pepper\Enum;
 
 use App\Models\Application\Asset;
 use App\Models\Application\Liability;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use InvalidArgumentException;
 
 enum Owner: string
 {
@@ -18,13 +20,15 @@ enum Owner: string
     /**
      * @throws \InvalidArgumentException
      */
-    public static function fromModel(Asset|Liability $entity): ?self
+    public static function fromModel(Asset|Liability $entity): self
     {
+        $fo = FinancialObject::from($entity);
+
         return match (true) {
-            $entity->people->count() > 1 => self::Joint,
-            $entity->people->first()?->isSpouse() => self::CoBorrower,
-            ! empty($entity->people->first()) => self::Primary,
-            default => null
+            $fo->people()->count() > 1 => self::Joint,
+            $fo->people()->first()?->isNonPrimaryApplicant() => self::CoBorrower,
+            $fo->people()->first()?->isPrimaryApplicant() => self::Primary,
+            default => throw new InvalidArgumentException('Financial object must have an owner.'),
         };
     }
 }

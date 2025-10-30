@@ -97,6 +97,9 @@ class ApplicationSpecification extends ValidatorSpecification
                     PaymentTerm::inArrears(),
                 ]),
             ],
+            'Total Income' => [
+                'accepted',
+            ],
         ];
     }
 
@@ -123,6 +126,15 @@ class ApplicationSpecification extends ValidatorSpecification
             'Deposit' => $details->cashDeposit()->toFloat(),
             'Term with Balloon' => ! ($details->paymentTermInMonths() > 60 && $details->balloon()->amount->isPositive()),
             'Payment Terms' => $details->paymentTerms,
+            'Total Income' => $this->application
+                ->peopleOnPartTree()
+                ->filter->isApplicant()
+                ->flatMap->incomes
+                ->reject->isPrevious()
+                ->unique->id
+                ->map->monthly_amount
+                ->map->toFloat()
+                ->sum() > 0,
         ];
     }
 
@@ -144,6 +156,9 @@ class ApplicationSpecification extends ValidatorSpecification
             ],
             'Payment Terms' => [
                 'in' => 'The :attribute must be "In Arrears".',
+            ],
+            'Total Income' => [
+                'accepted' => 'The applicant(s) must have an income greater than $0.',
             ],
         ];
     }

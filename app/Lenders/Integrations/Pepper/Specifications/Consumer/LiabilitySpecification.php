@@ -25,7 +25,7 @@ class LiabilitySpecification extends ValidatorSpecification
                 new AcceptedEnum(Kinds\Liability::class),
             ],
             'Financial Institution' => [
-                'required',
+                $this->liability->liability_kind?->isHECSHELP() ? 'nullable' : 'required',
                 'string',
                 'max:255',
                 'regex:/^[^|]*$/',

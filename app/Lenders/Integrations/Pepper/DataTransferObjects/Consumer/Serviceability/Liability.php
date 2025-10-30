@@ -8,11 +8,9 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Frequency;
 use App\Lenders\Integrations\Pepper\Enum\LiabilityType;
 use App\Lenders\Integrations\Pepper\Enum\Owner;
-use App\Models\Application\Expense as NodifiExpense;
 use App\Models\Application\Liability as NodifiLiability;
-use App\Nodifi\Enum\Values\Frequency as NodifiFrequency;
 use App\Nodifi\Money\Money;
-use App\Nodifi\Support\NormalisePaymentFrequency;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 
 final class Liability extends DataTransferObject
 {
@@ -49,18 +47,19 @@ final class Liability extends DataTransferObject
 
     public static function fromLiability(NodifiLiability $liability): self
     {
+        $fo = FinancialObject::from($liability);
+
         return new self([
-            'description' => $liability->liability_description,
-            'expenseAmount' => $liability->expenses->bcsum(
-                fn (NodifiExpense $expense) => NormalisePaymentFrequency::make(
-                    NodifiFrequency::tryFrom($expense->payment_frequency),
-                    $expense->payment_amount ?: 0,
-                )->toMonthly()
-            ),
-            'expenseFrequency' => Frequency::fromNodifi($liability->expenses->first()?->payment_frequency),
-            'financier' => $liability->financial_institution,
             'liabilityId' => $liability->external_identifier,
-            'limit' => $liability->credit_limit,
+            'description' => $liability->description,
+            'expenseAmount' => $fo
+                ->expenses
+                ->map->monthly_amount
+                ->map->toFloat()
+                ->sum(),
+            'expenseFrequency' => Frequency::monthly(),
+            'financier' => $liability->financial_institution_name,
+            'limit' => $liability->amount_borrowed,
             'outstandingAmount' => $liability->amount_owing,
             'type' => LiabilityType::fromNodifi($liability->liability_kind),
             'owner' => Owner::fromModel($liability),

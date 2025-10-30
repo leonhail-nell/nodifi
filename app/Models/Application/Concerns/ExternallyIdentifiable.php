@@ -17,7 +17,7 @@ trait ExternallyIdentifiable
     protected function externalIdentifier(): Attribute
     {
         return Attribute::make(
-            get: fn () => "{$this->application->guid}-{$this->type}-{$this->getKey()}"
+            get: fn () => "{$this->application?->guid}-{$this->type}-{$this->getKey()}"
         );
     }
 }

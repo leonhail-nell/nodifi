@@ -7,74 +7,154 @@ namespace Tests\Unit\Lenders\Pepper\Mapping;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability\ApplicantAsset;
 use App\Lenders\Integrations\Pepper\Enum\Owner;
 use App\Models\Application\Application;
-use App\Models\Application\Asset as NodifiAsset;
-use App\Models\Application\Loan;
-use PHPUnit\Framework\Attributes\Group;
-use PHPUnit\Framework\Attributes\Test;
+use App\Models\Application\Asset;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use InvalidArgumentException;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
-#[Group('Lenders')]
-#[Group('Lenders-Mapping')]
-#[Group('Lenders-Submission')]
-#[Group('Lenders-Pepper')]
-#[Group('Lenders-Pepper-Mapping')]
-final class ApplicantAssetTest extends ApplicationSubmission
-{
-    #[Test]
-    public function it_returns_asset_owner_if_primary_applicant(): void
-    {
-        $this->application->primaryApplicant()->assets()->delete();
+uses(ApplicationSubmission::class)->group(
+    'Lenders',
+    'Lenders-Mapping',
+    'Lenders-Submission',
+    'Lenders-Pepper',
+    'Lenders-Pepper-Mapping',
+);
 
-        $newAsset = $this->application->primaryApplicant()->assets()->save(
-            NodifiAsset::factory()
-                ->personalAccount()
-                ->for(Application::factory()->has(Loan::factory()->consumerIndividual()))
-                ->create()
-        );
+it('returns asset owner if primary applicant', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->create();
 
-        tap(ApplicantAsset::fromAsset($newAsset), function (ApplicantAsset $asset) {
-            $this->assertArrayHasKey('owner', $asset->toArray());
-            $this->assertSame(Owner::Primary, $asset->owner);
-        });
-    }
+    $application
+        ->primaryApplicant()
+        ->assets()
+        ->delete();
 
-    #[Test]
-    public function it_returns_asset_owner_if_spouse_applicant(): void
-    {
-        $secondaryPerson = $this->application->people->filter->isSpouse()->first();
-        $secondaryPerson->assets()->delete();
+    $newAsset = FinancialObject::empty()
+        ->addAsset(Asset::factory()->businessAccount()->create())
+        ->attachApplication($application)
+        ->attachParty($application->primaryApplicant())
+        ->asset;
 
-        $newAsset = $secondaryPerson->assets()->save(
-            NodifiAsset::factory()
-                ->personalAccount()
-                ->for(Application::factory()->has(Loan::factory()->consumerIndividual()))
-                ->create()
-        );
+    tap(ApplicantAsset::fromAsset($newAsset->refresh()), function (ApplicantAsset $asset) {
+        $this->assertArrayHasKey('owner', $asset->toArray());
+        $this->assertSame(Owner::Primary, $asset->owner);
+    });
+});
 
-        tap(ApplicantAsset::fromAsset($newAsset), function (ApplicantAsset $asset) {
-            $this->assertArrayHasKey('owner', $asset->toArray());
-            $this->assertSame(Owner::CoBorrower, $asset->owner);
-        });
-    }
+it('returns asset owner if secondary applicant', function () {
+    $application = Application::factory()
+        ->consumerJoint()
+        ->create();
 
-    #[Test]
-    public function it_returns_asset_owner_as_joint(): void
-    {
-        $secondaryPerson = $this->application->people->filter->isSpouse()->first();
-        $secondaryPerson->assets()->delete();
-        $this->application->primaryApplicant()->assets()->delete();
+    $application
+        ->secondaryPerson()
+        ->assets()
+        ->delete();
 
-        $sharedAsset = NodifiAsset::factory()
-            ->personalAccount()
-            ->for(Application::factory()->has(Loan::factory()->consumerIndividual()))
-            ->create();
+    $newAsset = FinancialObject::empty()
+        ->addAsset(Asset::factory()->businessAccount()->create())
+        ->attachApplication($application)
+        ->attachParty($application->secondaryPerson())
+        ->asset;
 
-        $secondaryPerson->assets()->save($sharedAsset);
-        $this->application->primaryApplicant()->assets()->save($sharedAsset);
+    tap(ApplicantAsset::fromAsset($newAsset->refresh()), function (ApplicantAsset $asset) {
+        $this->assertArrayHasKey('owner', $asset->toArray());
+        $this->assertSame(Owner::CoBorrower, $asset->owner);
+    });
+});
 
-        tap(ApplicantAsset::fromAsset($sharedAsset), function (ApplicantAsset $asset) {
-            $this->assertArrayHasKey('owner', $asset->toArray());
-            $this->assertSame(Owner::Joint, $asset->owner);
-        });
-    }
-}
+it('fails if the applicant type cannot be resolved', function () {
+    $asset = FinancialObject::empty()
+        ->addAsset(Asset::factory()
+            ->businessAccount()
+            ->create()
+        )
+        ->asset;
+
+    expect(fn () => ApplicantAsset::fromAsset($asset->refresh()))->toThrow(
+        InvalidArgumentException::class,
+        'Financial object must have an owner.',
+    );
+});
+
+it('excludes orphaned people when resolving the owner', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->create();
+
+    $application
+        ->primaryApplicant()
+        ->assets()
+        ->delete();
+
+    $orphan = $application->people()->save(Person::factory()->make());
+
+    $newAsset = FinancialObject::empty()
+        ->addAsset(Asset::factory()->businessAccount()->create())
+        ->attachApplication($application)
+        ->attachParties([
+            $application->primaryApplicant(),
+            $orphan,
+        ])
+        ->asset;
+
+    expect(ApplicantAsset::fromAsset($newAsset->refresh()))->owner->toBe(Owner::Primary);
+});
+
+it('returns asset owner as joint', function () {
+    $application = Application::factory()
+        ->consumerJoint()
+        ->create();
+
+    $application
+        ->secondaryPerson()
+        ->assets()
+        ->delete();
+
+    $sharedAsset = FinancialObject::empty()
+        ->addAsset(Asset::factory()->businessAccount()->create())
+        ->attachApplication($application)
+        ->attachParties([
+            $application->primaryApplicant(),
+            $application->secondaryPerson(),
+        ])
+        ->asset;
+
+    tap(ApplicantAsset::fromAsset($sharedAsset->refresh()), function (ApplicantAsset $asset) {
+        $this->assertArrayHasKey('owner', $asset->toArray());
+        $this->assertSame(Owner::Joint, $asset->owner);
+    });
+});
+
+it('resolves the description when the asset type is "other"', function () {
+    $asset = Asset::factory()
+        ->withApplication()
+        ->withPerson(Person::factory()->applicant()->create())
+        ->create([
+            'kind_id' => Kinds\Asset::managedFunds(),
+            'asset_value' => 123.45,
+        ]);
+
+    expect(ApplicantAsset::fromAsset($asset))->description->toBe(Kinds\Asset::managedFunds()->label);
+    expect(ApplicantAsset::fromAsset($asset)->toArray()['description'])->toBe(Kinds\Asset::managedFunds()->label);
+});
+
+it('resolves the asset value', function (?float $value, float $expected) {
+    $asset = Asset::factory()
+        ->withApplication()
+        ->withPerson(Person::factory()->applicant()->create())
+        ->create([
+            'kind_id' => Kinds\Asset::managedFunds(),
+            'asset_value' => $value,
+        ]);
+
+    expect(ApplicantAsset::fromAsset($asset)->value)->toBe($expected);
+    expect(ApplicantAsset::fromAsset($asset)->toArray()['value'])->toBe($expected);
+})->with([
+    'round up' => [123.455, 123.46],
+    'round down' => [123.454, 123.45],
+    'null' => [null, 0.0],
+]);

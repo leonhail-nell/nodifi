@@ -17,12 +17,12 @@ final class AdditionalIndividualApplicant extends Applicant
 {
     public Addresses $addresses;
 
-    public RelationshipWithPrimaryIndividualApplicant $relationshipWithprimaryIndividualApplicant;
+    public ?RelationshipWithPrimaryIndividualApplicant $relationshipWithprimaryIndividualApplicant;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::from($parameters['relationshipWithprimaryIndividualApplicant']),
+            'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::tryFrom($parameters['relationshipWithprimaryIndividualApplicant']),
         ]));
     }
 
@@ -47,7 +47,7 @@ final class AdditionalIndividualApplicant extends Applicant
             'numberOfDependants' => $person->number_of_dependants,
             'passport' => $person->hasPassport() ? Passport::fromModel($person) : null,
             'privacyFlag' => TermsAndConditions::fromApplication($person->application)->privacyFlag,
-            'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::from($person->lender_pepper_relationship),
+            'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::fromNodifi($person->marital_status),
             'residencyStatus' => ResidencyStatus::from($person->lender_pepper_residency),
             'title' => $person->title,
         ]);

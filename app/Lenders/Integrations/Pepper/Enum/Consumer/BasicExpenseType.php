@@ -27,23 +27,6 @@ use Spatie\Enum\Enum;
  */
 class BasicExpenseType extends Enum
 {
-    public static function fromFieldNamed(string $field): static
-    {
-        return [
-            'lender_pepper_living_basic' => static::basic(),
-            'living_lifestyle' => static::basic(),
-            'lender_pepper_living_clothing' => static::clothing(),
-            'lender_pepper_living_travel' => static::travel(),
-            'lender_pepper_living_utilities' => static::utilities(),
-            'living_utilities_and_rates' => static::utilities(),
-            'living_tv_and_communications' => static::entertainment(),
-            'living_child_care_fees' => static::fees(),
-            'living_education' => static::fees(),
-            'lender_pepper_living_home_insurance' => static::homeInsurance(),
-            'lender_pepper_living_vehicle_insurance' => static::vehicleInsurance(),
-        ][$field] ?? static::basic();
-    }
-
     public static function toLivingExpenseTypes(): array
     {
         return [

@@ -423,6 +423,10 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
         // Incomes
         $primary->incomes()->save(
             $income1 = Income::factory()->currentPaygEmployment()->create([
+                'overtime_pay_monthly_net' => 100,
+                'bonus_monthly_net' => 100,
+                'commission_monthly_net' => 100,
+                'work_allowance_net_monthly' => 100,
                 'abn' => '89105230019',
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
@@ -457,6 +461,10 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         $primary->incomes()->save(
             $income4 = Income::factory()->states([$otherIncomeState])->create([
+                'overtime_pay_monthly_net' => 100,
+                'bonus_monthly_net' => 100,
+                'commission_monthly_net' => 100,
+                'work_allowance_net_monthly' => 100,
                 'abn' => $abn, // finance one wants a valid abn number
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
@@ -485,6 +493,10 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         $primary->incomes()->save(
             $income2 = Income::factory()->states([$otherIncomeState])->create([
+                'overtime_pay_monthly_net' => 100,
+                'bonus_monthly_net' => 100,
+                'commission_monthly_net' => 100,
+                'work_allowance_net_monthly' => 100,
                 'abn' => '85661663681',
                 'employment_contact_person' => 'Abbigail Casper',
                 'employment_contact_phone' => $employmentContactPhone,
@@ -522,6 +534,10 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         $secondary->incomes()->save(
             $income3 = Income::factory()->currentPaygEmployment()->create([
+                'overtime_pay_monthly_net' => 100,
+                'bonus_monthly_net' => 100,
+                'commission_monthly_net' => 100,
+                'work_allowance_net_monthly' => 100,
                 'abn' => '89105230019',
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
@@ -710,14 +726,20 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Income::factory()->create([
                 'kind_id' => KindsIncome::businessIncome()->value,
                 'income_situation' => IncomeSituation::previous()->value,
+                'revenue' => 123.45,
                 'start_date' => '2012-01-01',
                 'end_date' => '2012-12-31',
             ])
         );
         $primaryBusiness->incomes()->save(
             Income::factory()->currentPaygEmployment()->create([
+                'overtime_pay_monthly_net' => 100,
+                'bonus_monthly_net' => 100,
+                'commission_monthly_net' => 100,
+                'work_allowance_net_monthly' => 100,
                 'kind_id' => KindsIncome::businessIncome()->value,
                 'income_situation' => IncomeSituation::current()->value,
+                'revenue' => 678.90,
                 'start_date' => '2018-01-01',
                 'end_date' => null,
                 'gross_annual_income' => 100000,
@@ -728,6 +750,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Income::factory()->create([
                 'kind_id' => KindsIncome::businessIncome()->value,
                 'income_situation' => IncomeSituation::current()->value,
+                'revenue' => 111.11,
                 'start_date' => '2019-01-01',
                 'end_date' => null,
                 'gross_annual_income' => 200000,

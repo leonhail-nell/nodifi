@@ -56,6 +56,11 @@ function pepperApplicationRequestFromApplication(Application $application)
             'serviceability.income.1.incomeId',
             'serviceability.income.2.incomeId',
             'serviceability.applicantAssets.0.applicantAssetId',
+            'serviceability.applicantAssets.1.applicantAssetId',
+            'serviceability.applicantAssets.2.applicantAssetId',
+            'serviceability.liabilities.0.liabilityId',
+            'serviceability.liabilities.1.liabilityId',
+            'serviceability.liabilities.2.liabilityId',
         ]
     );
 

@@ -23,6 +23,7 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static self superannuation()
  * @method static self termDeposit()
  * @method static self toolsTradeEquipment()
+ * @method static self computerElectronics()
  * @method static bool isBoatWatercraft(int|string $value = null)
  * @method static bool isCaravan(int|string $value = null)
  * @method static bool isHomeContents(int|string $value = null)
@@ -36,6 +37,7 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static bool isSuperannuation(int|string $value = null)
  * @method static bool isTermDeposit(int|string $value = null)
  * @method static bool isToolsTradeEquipment(int|string $value = null)
+ * @method static bool isComputerElectronics(int|string $value = null)
  */
 class ApplicantAssetType extends BaseEnum implements Nodifiable
 {
@@ -49,45 +51,48 @@ class ApplicantAssetType extends BaseEnum implements Nodifiable
     public static function map(): array
     {
         return [
-            NodifiAsset::POSSystems()->value => static::other()->value,
-            NodifiAsset::agriculturalMachinery()->value => static::other()->value,
+            NodifiAsset::POSSystems()->value => static::computerElectronics()->value,
+            NodifiAsset::agriculturalMachinery()->value => static::toolsTradeEquipment()->value,
             NodifiAsset::boat()->value => static::boatWatercraft()->value,
             NodifiAsset::bus()->value => static::motorVehicle()->value,
             NodifiAsset::businessAccount()->value => static::savings()->value,
             NodifiAsset::businessEquity()->value => static::other()->value,
             NodifiAsset::camperTrailer()->value => static::caravan()->value,
             NodifiAsset::caravan()->value => static::caravan()->value,
-            NodifiAsset::computerHardware()->value => static::other()->value,
-            NodifiAsset::crane()->value => static::motorVehicle()->value,
+            NodifiAsset::computerHardware()->value => static::computerElectronics()->value,
+            NodifiAsset::crane()->value => static::other()->value,
             NodifiAsset::equipment()->value => static::other()->value,
             NodifiAsset::goodwillOfBusiness()->value => static::other()->value,
             NodifiAsset::homeContents()->value => static::homeContents()->value,
             NodifiAsset::horseFloat()->value => static::other()->value,
-            NodifiAsset::industrialPlantLathesEtc()->value => static::other()->value,
+            NodifiAsset::industrialPlantLathesEtc()->value => static::toolsTradeEquipment()->value,
             NodifiAsset::investmentProperty()->value => static::investmentProperty()->value,
+            NodifiAsset::propertyInvestment()->value => static::investmentProperty()->value,
             NodifiAsset::jetski()->value => static::boatWatercraft()->value,
-            NodifiAsset::lightTrailer()->value => static::other()->value,
+            NodifiAsset::lightTrailer()->value => static::toolsTradeEquipment()->value,
             NodifiAsset::managedFunds()->value => static::other()->value,
-            NodifiAsset::materialHandlingForkLiftsEtc()->value => static::other()->value,
+            NodifiAsset::materialHandlingForkLiftsEtc()->value => static::toolsTradeEquipment()->value,
             NodifiAsset::medicalEquipment()->value => static::other()->value,
             NodifiAsset::motorBike()->value => static::motorBike()->value,
             NodifiAsset::motorHome()->value => static::caravan()->value,
             NodifiAsset::motorVehicle()->value => static::motorVehicle()->value,
-            NodifiAsset::officeEquipmentCopiersEtc()->value => static::other()->value,
+            NodifiAsset::vehicleMotor()->value => static::motorVehicle()->value,
+            NodifiAsset::officeEquipmentCopiersEtc()->value => static::computerElectronics()->value,
             NodifiAsset::otherNotListed()->value => static::other()->value,
-            NodifiAsset::otherVehicle()->value => static::other()->value,
+            NodifiAsset::otherVehicle()->value => static::motorVehicle()->value,
             NodifiAsset::ownerOccupied()->value => static::residentialProperty()->value,
+            NodifiAsset::propertyOwnerOccupied()->value => static::residentialProperty()->value,
             NodifiAsset::personalAccount()->value => static::savings()->value,
             NodifiAsset::primeMover()->value => static::motorVehicle()->value,
             NodifiAsset::rigidTruck45t()->value => static::motorVehicle()->value,
             NodifiAsset::shares()->value => static::shares()->value,
             NodifiAsset::solarEquipment()->value => static::other()->value,
-            NodifiAsset::stock()->value => static::toolsTradeEquipment()->value,
+            NodifiAsset::stock()->value => static::other()->value,
             NodifiAsset::superannuation()->value => static::superannuation()->value,
             NodifiAsset::termDeposit()->value => static::termDeposit()->value,
             NodifiAsset::toolsOfTrade()->value => static::toolsTradeEquipment()->value,
-            NodifiAsset::trailerTruck()->value => static::motorVehicle()->value,
-            NodifiAsset::yellowGoods()->value => static::other()->value,
+            NodifiAsset::trailerTruck()->value => static::other()->value,
+            NodifiAsset::yellowGoods()->value => static::toolsTradeEquipment()->value,
         ];
     }
 
@@ -107,6 +112,7 @@ class ApplicantAssetType extends BaseEnum implements Nodifiable
             'superannuation' => 'Superannuation',
             'termDeposit' => 'Term Deposit',
             'toolsTradeEquipment' => 'Tools/Trade Equipment',
+            'computerElectronics' => 'Computer/Electronics',
         ];
     }
 

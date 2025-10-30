@@ -118,10 +118,18 @@ final readonly class FinancialObject
 
     public function people(): Collection
     {
-        return $this->asset?->people
+        $people = $this->asset?->people
             ?: $this->liabilities->first()?->people
             ?: $this->expenses->first()?->people
             ?: collect();
+
+        return filled($this->application()) && filled($this->application()->loan)
+            ? $this
+                ->application()
+                ->peopleOnPartTree()
+                ->filter(fn ($person) => $people->contains('id', $person->id))
+                ->values()
+            : $people;
     }
 
     public function businesses(): Collection

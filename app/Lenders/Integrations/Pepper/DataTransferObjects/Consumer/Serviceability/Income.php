@@ -6,10 +6,11 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceab
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\IncomeType;
+use App\Lenders\Integrations\Pepper\Enum\Frequency;
 use App\Lenders\Integrations\Pepper\Enum\Owner;
-use App\Models\Application\Income as NodifiEnum;
-use App\Nodifi\Enum\Values\Frequency;
+use App\Models\Application as Models;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FinancialObjects\IncomeSplit;
 
 final class Income extends DataTransferObject
 {
@@ -34,20 +35,26 @@ final class Income extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(NodifiEnum $income): self
+    public static function fromModel(Models\Income $income): self
     {
         $type = IncomeType::fromNodifi($income->income_kind);
 
+        $split = IncomeSplit::make($income);
+
         return new self([
-            'incomeId' => $income->id,
+            'incomeId' => $income->external_identifier,
             'type' => $type,
-            'owner' => $income->people->first->isPrimaryApplicant()
-                ? Owner::Primary
-                : Owner::CoBorrower,
+            'owner' => match (true) {
+                $split->isSplit() && $income->people->contains->isNonPrimaryApplicant() => Owner::Joint,
+                $income->people->contains->isNonPrimaryApplicant() => Owner::CoBorrower,
+                default => Owner::Primary,
+            },
             'frequency' => Frequency::monthly(),
-            'amount' => $income->net_monthly_amount,
+            'amount' => $split->isSplit() && $income->people->contains->isNonBorrower()
+                ? $split->primarySplitMonthlyAmount()
+                : $income->total_monthly_amount,
             'description' => $type?->isOther()
-                ? sprintf('%s %s', $income->additional_notes, $income->income_additional_comments)
+                ? ($income->additional_notes ?: 'Other income.')
                 : null,
         ]);
     }

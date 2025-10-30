@@ -19,7 +19,7 @@
                 }
             ]
         },
-        "relationshipWithprimaryIndividualApplicant": "Spouse",
+        "relationshipWithprimaryIndividualApplicant": "Defacto",
         "applicantNCCP": {
             "whatIsThePurposeOfThisApplication": "Purchase the asset",
             "whyDoesThisLoanTermSuitYourRequirements": "Want the maximum amount of time with the minimum repayment",
@@ -262,6 +262,16 @@
     "serviceability": {
         "applicantAssets": [
             {
+                "type": "Investment Property",
+                "value": 123456,
+                "owner": "Primary"
+            },
+            {
+                "type": "Savings",
+                "value": 54321,
+                "owner": "Primary"
+            },
+            {
                 "type": "Residential Property",
                 "value": 4321,
                 "owner": "Joint"
@@ -314,22 +324,53 @@
                 "type": "Salary",
                 "owner": "Primary",
                 "frequency": "Monthly",
-                "amount": 119442
+                "amount": 119842
             },
             {
                 "type": "Salary",
                 "owner": "Primary",
                 "frequency": "Monthly",
-                "amount": 119442
+                "amount": 119842
             },
             {
                 "type": "Salary",
                 "owner": "Co-borrower",
                 "frequency": "Monthly",
-                "amount": 119442
+                "amount": 119842
             }
         ],
-        "liabilities": [],
+        "liabilities": [
+            {
+                "description": "Mortgage - Investment (Resimac)",
+                "expenseAmount": 1000,
+                "expenseFrequency": "Monthly",
+                "financier": "Resimac",
+                "limit": 54321,
+                "outstandingAmount": 99000,
+                "type": "InvestmentProperties",
+                "owner": "Primary"
+            },
+            {
+                "description": "Credit Card (Latitude)",
+                "expenseAmount": 8666.67,
+                "expenseFrequency": "Monthly",
+                "financier": "Latitude",
+                "limit": 12345,
+                "outstandingAmount": 10000,
+                "type": "Card",
+                "owner": "Primary"
+            },
+            {
+                "description": "Mortgage - Owner Occupied (Resimac)",
+                "expenseAmount": 8666.67,
+                "expenseFrequency": "Monthly",
+                "financier": "Resimac",
+                "limit": 54321,
+                "outstandingAmount": 99000,
+                "type": "Mortgage",
+                "owner": "Joint"
+            }
+        ],
         "otherExpenses": [
             {
                 "type": "OwnerOccupiedExpenses",
@@ -343,6 +384,7 @@
             },
             {
                 "type": "Other",
+                "description": "Other general living expenses.",
                 "amount": 0,
                 "frequency": "Monthly"
             },
@@ -372,6 +414,11 @@
                 "frequency": "Monthly"
             },
             {
+                "type": "PrivateSchoolFees",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
                 "type": "AfterPay",
                 "amount": 0,
                 "frequency": "Monthly"
@@ -383,11 +430,6 @@
             },
             {
                 "type": "EducationLoan",
-                "amount": 0,
-                "frequency": "Monthly"
-            },
-            {
-                "type": "PrivateSchoolFees",
                 "amount": 0,
                 "frequency": "Monthly"
             }

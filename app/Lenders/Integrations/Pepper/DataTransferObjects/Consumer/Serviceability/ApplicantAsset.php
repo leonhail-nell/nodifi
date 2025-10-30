@@ -8,26 +8,27 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\ApplicantAssetType;
 use App\Lenders\Integrations\Pepper\Enum\Owner;
 use App\Models\Application\Asset;
-use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 
 final class ApplicantAsset extends DataTransferObject
 {
     public string $applicantAssetId;
 
-    public ?string $description;
+    public string $description;
 
     public ApplicantAssetType $type;
 
-    public Money $value;
+    public float $value;
 
-    public ?Owner $owner;
+    public Owner $owner;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
             'applicantAssetId' => (string) $parameters['applicantAssetId'],
             'type' => ApplicantAssetType::from($parameters['type']),
-            'value' => Money::make($parameters['value']),
+            'value' => (float) $parameters['value'],
         ]));
     }
 
@@ -38,18 +39,20 @@ final class ApplicantAsset extends DataTransferObject
         return new self([
             'applicantAssetId' => $asset->external_identifier,
             'type' => $type,
-            'value' => $asset->asset_value,
-            'description' => $type?->isOther() ? $asset->asset_kind->label : null,
+            'value' => BigDecimal::of($asset->asset_value ?: 0)
+                ->toScale(2, RoundingMode::HALF_UP)
+                ->toFloat(),
+            'description' => $type?->isOther()
+                ? $asset->asset_kind?->label
+                : '',
             'owner' => Owner::fromModel($asset),
         ]);
     }
 
     public function toArray(): array
     {
-        return array_merge(array_of_strings(parent::toArray(), except: [
+        return array_of_strings(parent::toArray(), except: [
             'value',
-        ]), [
-            'value' => $this->value->toFloat(),
         ]);
     }
 }

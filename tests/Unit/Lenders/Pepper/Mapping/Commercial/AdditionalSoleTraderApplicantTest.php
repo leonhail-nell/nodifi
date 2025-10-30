@@ -41,7 +41,7 @@ it('correctly maps additional applicants individual person', function () {
             [
                 'addresses.currentAddress.addressId', 'applicantAssets.0.applicantAssetId',
                 'applicantId', 'liabilities.0.liabilityId', 'personalDetails.applicantId',
-                'relatedApplicants',
+                'relatedApplicants', 'owner',
             ]
         )
     )->toMatchSnapshot();

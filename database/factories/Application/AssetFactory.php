@@ -50,6 +50,11 @@ class AssetFactory extends Factory
         ]);
     }
 
+    public function withPerson(?Person $person = null)
+    {
+        return $this->afterCreating(fn ($model) => $model->people()->save($person ?: Person::factory()->create()));
+    }
+
     public function investmentProperty()
     {
         return $this->state(fn () => [

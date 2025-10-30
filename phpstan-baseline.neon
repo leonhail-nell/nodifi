@@ -9513,7 +9513,7 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$value of static method Spatie\\Enum\\Enum\:\:from\(\) expects int\|string, string\|null given\.$#'
 			identifier: argument.type
-			count: 2
+			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/AdditionalIndividualApplicant.php
 
 		-
@@ -9679,32 +9679,8 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
 
 		-
-			message: '#^Cannot access property \$application_type on App\\Models\\Application\\Calculation\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
-			message: '#^Cannot call method equals\(\) on App\\Nodifi\\Enum\\Values\\ApplicationType\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
-			message: '#^Cannot call method isPrimaryApplicant\(\) on App\\Models\\Application\\Person\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
 			message: '#^Call to an undefined method Spatie\\Enum\\Enum\|UnitEnum\:\:isOther\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability/ApplicantAsset.php
-
-		-
-			message: '#^Cannot access property \$label on App\\Nodifi\\Enum\\Kinds\\Asset\|null\.$#'
-			identifier: property.nonObject
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability/ApplicantAsset.php
 
@@ -9773,18 +9749,6 @@ parameters:
 			identifier: instanceof.alwaysFalse
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/RelationshipType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\BasicExpenseType\:\:fromFieldNamed\(\) should return static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\BasicExpenseType\) but returns App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\BasicExpenseType\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/BasicExpenseType.php
-
-		-
-			message: '#^Method App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\OtherExpenseType\:\:fromFieldNamed\(\) should return static\(App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\OtherExpenseType\) but returns App\\Lenders\\Integrations\\Pepper\\Enum\\Consumer\\OtherExpenseType\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/Enum/Consumer/OtherExpenseType.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
@@ -11773,12 +11737,6 @@ parameters:
 			path: app/Migration.php
 
 		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Address.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -11899,12 +11857,6 @@ parameters:
 			path: app/Models/Application/Application.php
 
 		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Asset.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -11985,12 +11937,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\:\:\$parentParts\.$#'
 			identifier: property.notFound
-			count: 1
-			path: app/Models/Application/Business.php
-
-		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
 			count: 1
 			path: app/Models/Application/Business.php
 
@@ -12133,12 +12079,6 @@ parameters:
 			path: app/Models/Application/Event.php
 
 		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Expense.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -12197,12 +12137,6 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: app/Models/Application/Group.php
-
-		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Income.php
 
 		-
 			message: '#^Cannot access property \$mobile_phone on App\\Models\\Application\\Person\|null\.$#'
@@ -12287,12 +12221,6 @@ parameters:
 			identifier: argument.type
 			count: 2
 			path: app/Models/Application/LenderSubmission.php
-
-		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Liability.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
@@ -12403,12 +12331,6 @@ parameters:
 			path: app/Models/Application/MappingResult.php
 
 		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Occupancy.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -12441,12 +12363,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\:\:\$parentParts\.$#'
 			identifier: property.notFound
-			count: 1
-			path: app/Models/Application/Person.php
-
-		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
 			count: 1
 			path: app/Models/Application/Person.php
 
@@ -12497,12 +12413,6 @@ parameters:
 			identifier: ternary.alwaysTrue
 			count: 1
 			path: app/Models/Application/Person.php
-
-		-
-			message: '#^Cannot access property \$guid on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Models/Application/Purchase.php
 
 		-
 			message: '#^Cannot access property \$name on App\\Models\\Application\\Kind\|null\.$#'

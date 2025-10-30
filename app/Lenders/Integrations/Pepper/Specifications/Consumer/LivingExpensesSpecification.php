@@ -35,7 +35,19 @@ class LivingExpensesSpecification extends ValidatorSpecification
             'Values' => $livingExpense
                 ?->livingExpenses
                 ->map->monthly_amount
+                ->map->toFloat()
                 ->all() ?: [],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'Values.*' => [
+                'numeric' => 'Living expense must be a number.',
+                'max' => 'Each living expense must be between $0 and $10,000,000.',
+                'min' => 'Each living expense must be between $0 and $10,000,000.',
+            ],
         ];
     }
 

@@ -35,20 +35,6 @@ use Spatie\Enum\Enum;
  */
 class OtherExpenseType extends Enum
 {
-    public static function fromFieldNamed(string $field): static
-    {
-        return [
-            'lender_pepper_living_household' => static::household(),
-            'lender_pepper_living_additional_vehicle' => static::additionalVehicleExpenses(),
-            'lender_pepper_living_owner_occupied' => static::ownerOccupiedExpenses(),
-            'lender_pepper_living_investment' => static::investments(),
-            'living_family_maintenance' => static::alimonyPayment(),
-            'lender_pepper_living_life_insurance' => static::lifeInsurance(),
-            'lender_pepper_living_medical' => static::medical(),
-            'living_other_living_expenses' => static::other(),
-        ][$field] ?? static::other();
-    }
-
     public static function toLivingExpenseTypes(): array
     {
         return [
@@ -84,6 +70,9 @@ class OtherExpenseType extends Enum
             ],
             self::alimonyPayment()->value => [
                 LivingExpenseType::FamilyMaintenance,
+            ],
+            self::privateSchoolFees()->value => [
+                LivingExpenseType::PrivateSchooling,
             ],
             self::afterPay()->value => [],
         ];

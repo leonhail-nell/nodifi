@@ -16,8 +16,7 @@
     "applicantAssets": [
         {
             "type": "Motor Vehicle",
-            "value": 45000,
-            "owner": "Primary"
+            "value": 45000
         }
     ],
     "applicantType": "Individual",
@@ -28,8 +27,7 @@
             "financier": "AMP",
             "limit": 0,
             "outstandingAmount": 10000,
-            "type": "MotorVehicleLoan",
-            "owner": "Primary"
+            "type": "MotorVehicleLoan"
         }
     ],
     "personalDetails": {
