@@ -31,7 +31,7 @@ describe(SendReferralHubAgreementController::class, function () {
         $group = Group::factory()->create();
 
         $group->users()->saveMany([
-            $this->user = User::factory()->groupAppManager()->create([
+            $this->user = User::factory()->groupAppManager()->active()->create([
                 'default_group_id' => $group->id,
             ]),
         ]);

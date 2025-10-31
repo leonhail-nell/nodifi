@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    $this->user = User::factory()->groupAppManager()->withDefaultGroup([
+    $this->user = User::factory()->groupAppManager()->active()->withDefaultGroup([
         'abn' => '55660252451',
         'name' => 'One Ledger Finance Pty Ltd',
         'phone' => '0888888888',

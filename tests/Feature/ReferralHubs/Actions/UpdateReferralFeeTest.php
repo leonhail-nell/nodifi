@@ -34,7 +34,7 @@ describe(UpdateReferralFee::class, function () {
             ->create();
 
         $this->user = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $this->referralHub->group_id,

@@ -142,7 +142,7 @@ describe(CreateReferralController::class, function () {
             ->create();
 
         User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($hub->group)
             ->create([
                 'default_group_id' => $hub->group_id,

@@ -54,7 +54,7 @@ describe(GetReferralHubs::class, function () {
 
         $groupAppManager = User::factory()
             ->hasAttached($group)
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $group->id,
@@ -368,7 +368,7 @@ describe(GetReferralHubs::class, function () {
 
         $groupAppManager = User::factory()
             ->hasAttached($group)
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $group->id,
@@ -399,7 +399,7 @@ describe(GetReferralHubs::class, function () {
 
         $groupAppManager = User::factory()
             ->hasAttached($group)
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $group->id,
@@ -517,7 +517,7 @@ describe(GetReferralHubs::class, function () {
 
         $groupAppManager = User::factory()
             ->hasAttached($group)
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $group->id,

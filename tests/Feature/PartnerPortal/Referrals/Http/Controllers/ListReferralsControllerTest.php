@@ -99,7 +99,7 @@ describe(ListReferralsController::class, function () {
 
         $user = User::factory()
             ->referralAgreementExecutor()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->active()
             ->create([
                 'default_group_id' => $group->id,

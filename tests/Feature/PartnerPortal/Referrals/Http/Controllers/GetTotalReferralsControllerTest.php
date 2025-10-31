@@ -24,7 +24,7 @@ beforeEach(function () {
         ->create();
 
     $this->referralHubOwner = User::factory()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->create([
             'default_group_id' => $this->referralHub->group_id,
         ]);
@@ -98,7 +98,7 @@ describe(GetTotalReferralsController::class, function () {
 
     it('will not allow the group app manager to view the number of referrals not within the same group', function () {
         $user = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->active()
             ->withDefaultGroup()
@@ -188,7 +188,7 @@ describe(GetTotalReferralsController::class, function () {
             ->create();
 
         $referralHubOwner = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->create([
                 'default_group_id' => $this->referralHub->group_id,
             ]);
@@ -221,7 +221,7 @@ describe(GetTotalReferralsController::class, function () {
         $group = Group::factory()->create();
 
         $user = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->active()
             ->create([
@@ -278,7 +278,7 @@ describe(GetTotalReferralsController::class, function () {
 
         $user = User::factory()
             ->referralAgreementExecutor()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->active()
             ->create([
                 'default_group_id' => $group->id,
@@ -323,7 +323,7 @@ describe(GetTotalReferralsController::class, function () {
 
         $user = User::factory()
             ->referralAgreementExecutor()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->active()
             ->create([
                 'default_group_id' => $group->id,

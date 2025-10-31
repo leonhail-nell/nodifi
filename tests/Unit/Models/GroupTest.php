@@ -145,12 +145,36 @@ describe(Group::class, function () {
     it('can find all the group app managers', function () {
         $group = Group::factory()->create();
 
-        $groupAppManager = User::factory()->groupAppManager()->create([
+        $groupAppManager = User::factory()->active()->groupAppManager()->create([
             'default_group_id' => $group->id,
         ]);
 
         $group->users()->saveMany([
             $groupAppManager,
+            ...User::factory(3)->create([
+                'default_group_id' => $group->id,
+            ]),
+        ]);
+
+        expect($group->groupAppManagers())
+            ->toHaveCount(1)
+            ->first()->id->toBe($groupAppManager->id);
+    });
+
+    it('ignores inactive users when finding group app managers', function () {
+        $group = Group::factory()->create();
+
+        $groupAppManager = User::factory()->active()->groupAppManager()->create([
+            'default_group_id' => $group->id,
+        ]);
+
+        $inactiveGroupAppManager = User::factory()->inactive()->groupAppManager()->create([
+            'default_group_id' => $group->id,
+        ]);
+
+        $group->users()->saveMany([
+            $groupAppManager,
+            $inactiveGroupAppManager,
             ...User::factory(3)->create([
                 'default_group_id' => $group->id,
             ]),

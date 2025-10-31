@@ -415,6 +415,7 @@ class Group extends Model implements LodataReadonly
     {
         return $this
             ->users
+            ->filter->active
             ->filter->hasRole(RoleName::GroupAppManager->value);
     }
 

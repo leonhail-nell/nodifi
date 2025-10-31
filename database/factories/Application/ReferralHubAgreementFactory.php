@@ -22,7 +22,7 @@ class ReferralHubAgreementFactory extends Factory
     public function definition(): array
     {
         $group = Group::factory()->create();
-        $groupAppManager = User::factory()->groupAppManager()->create([
+        $groupAppManager = User::factory()->groupAppManager()->active()->create([
             'default_group_id' => $group->id,
         ]);
 

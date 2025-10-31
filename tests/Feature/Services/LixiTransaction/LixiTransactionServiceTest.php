@@ -809,7 +809,7 @@ it('assigns a referral hub referral to that hub', function () {
     ]);
 
     $referralHubGroup = Group::factory()->create();
-    $groupAppManager = User::factory()->groupAppManager()->create([
+    $groupAppManager = User::factory()->groupAppManager()->active()->create([
         'default_group_id' => $referralHubGroup->id,
     ]);
     $referralHubGroup->users()->attach($groupAppManager);
@@ -855,7 +855,7 @@ it('will assign the correct referral type to the lead when coming from MyCRM', f
     ]);
 
     $referralHubGroup = Group::factory()->create();
-    $groupAppManager = User::factory()->groupAppManager()->create([
+    $groupAppManager = User::factory()->groupAppManager()->active()->create([
         'default_group_id' => $referralHubGroup->id,
     ]);
     $referralHubGroup->users()->attach($groupAppManager);
@@ -910,7 +910,7 @@ it('will create a co-pilot correctly from MyCRM', function () {
     ]);
 
     $referralHubGroup = Group::factory()->create();
-    $groupAppManager = User::factory()->groupAppManager()->create([
+    $groupAppManager = User::factory()->groupAppManager()->active()->create([
         'default_group_id' => $referralHubGroup->id,
     ]);
     $referralHubGroup->users()->attach($groupAppManager);
@@ -1025,7 +1025,7 @@ it('will throw a validation error if a non-expected referral type id is provided
     ]);
 
     $referralHubGroup = Group::factory()->create();
-    $groupAppManager = User::factory()->groupAppManager()->create([
+    $groupAppManager = User::factory()->groupAppManager()->active()->create([
         'default_group_id' => $referralHubGroup->id,
     ]);
     $referralHubGroup->users()->attach($groupAppManager);

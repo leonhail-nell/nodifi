@@ -332,7 +332,7 @@ it('will set the state value from the introducer for both the Account & Contact 
 
     User::factory()
         ->hasAttached($group)
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->referralAgreementExecutor()
         ->create([
             'first_name' => 'Old',
@@ -426,7 +426,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
 
     $hubOwner = User::factory()
         ->hasAttached($group)
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->referralAgreementExecutor()
         ->create([
             'first_name' => 'Old',
@@ -588,7 +588,7 @@ it('will not throw an undefined error if introducer default group has no referra
 
     $user = User::factory()
         ->hasAttached($group)
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->create([
             'first_name' => 'Old',
             'last_name' => 'Mate',
@@ -678,7 +678,7 @@ it('will use the nodificrm_id on an introducer user and group without triggering
 
     $owner = User::factory()
         ->hasAttached($group)
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->create([
             'id' => '885043203943370752',
             'first_name' => 'Hub',
@@ -827,7 +827,7 @@ it('will map the introducer contact details correctly', function (
 
     $user = User::factory()
         ->hasAttached($group)
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->create([
             'first_name' => 'Old',
             'last_name' => 'Mate',

@@ -33,7 +33,7 @@ describe(CreateCoPilot::class, function () {
 
     it('will throw an exception if trying to create a sole trader application without a last name', function () {
         ReferralHub::factory()
-            ->for(User::factory()->withDefaultGroup()->groupAppManager()->create()->defaultGroup)
+            ->for(User::factory()->withDefaultGroup()->groupAppManager()->active()->create()->defaultGroup)
             ->supportsCoPilots()
             ->create();
 
@@ -42,7 +42,7 @@ describe(CreateCoPilot::class, function () {
 
     it('will throw an exception if trying to create a corporate entity application without a legal entity name', function () {
         ReferralHub::factory()
-            ->for(User::factory()->withDefaultGroup()->groupAppManager()->create()->defaultGroup)
+            ->for(User::factory()->withDefaultGroup()->groupAppManager()->active()->create()->defaultGroup)
             ->supportsCoPilots()
             ->create();
 
@@ -53,7 +53,7 @@ describe(CreateCoPilot::class, function () {
         Queue::fake();
 
         $referralHub = ReferralHub::factory()
-            ->for(($gam = User::factory()->withDefaultGroup(['crm' => Crm::NodifiCRM])->groupAppManager()->create())->defaultGroup)
+            ->for(($gam = User::factory()->withDefaultGroup(['crm' => Crm::NodifiCRM])->groupAppManager()->active()->create())->defaultGroup)
             ->supportsCoPilots()
             ->create();
 
@@ -83,7 +83,7 @@ describe(CreateCoPilot::class, function () {
         Queue::fake();
 
         $referralHub = ReferralHub::factory()
-            ->for(($gam = User::factory()->withDefaultGroup(['crm' => Crm::NodifiCRM])->groupAppManager()->create())->defaultGroup)
+            ->for(($gam = User::factory()->withDefaultGroup(['crm' => Crm::NodifiCRM])->groupAppManager()->active()->create())->defaultGroup)
             ->supportsCoPilots()
             ->create();
 

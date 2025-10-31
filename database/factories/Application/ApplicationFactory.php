@@ -101,7 +101,7 @@ class ApplicationFactory extends Factory
     public function referred()
     {
         return $this->state(fn () => [
-            'referred_by_id' => User::factory()->withDefaultGroup()->groupAppManager()->referralAgreementExecutor()->create(),
+            'referred_by_id' => User::factory()->withDefaultGroup()->groupAppManager()->active()->referralAgreementExecutor()->create(),
         ]);
     }
 

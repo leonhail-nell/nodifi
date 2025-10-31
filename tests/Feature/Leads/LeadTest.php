@@ -23,7 +23,7 @@ uses(
 it('it processes an unbounce webhook when nested data_json', function () {
     config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
 
-    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
+    $user = User::factory()->groupAppManager()->active()->withDefaultGroup(['id' => 953510603014479872])->create();
 
     $fixture = <<<'EOF'
     page_url=http://apply.onlineloans.com.au/manheim-ef/&page_name=OL x Manheim – Equipment Finance Lead (Basic) – Aug 24&page_id=0ff306df-ff4a-4bd2-8d4a-d61a5c075e30&variant=a&data.json={"time_submitted":["04:40 AM UTC"],"page_uuid":["0ff306df-ff4a-4bd2-8d4a-d61a5c075e30"],"group_id":["953510603014479872"],"email":["sam@samgreenwood.me"],"page_name":["OL x Manheim – Equipment Finance Lead (Basic) – Aug 24"],"date_submitted":["2024-09-10"],"last_name":["Greenwood"],"first_name":["Sam"],"amount":["50000"],"phone":["0423350768"],"state":["SA"],"business_purposes":["1"],"ip_address":["138.217.241.242"],"page_url":["http://apply.onlineloans.com.au/manheim-ef/"],"variant":["a"]}&data.xml=<?xml version="1.0" encoding="UTF-8"?><form_data><time_submitted>04:40 AM UTC</time_submitted><page_uuid>0ff306df-ff4a-4bd2-8d4a-d61a5c075e30</page_uuid><group_id>953510603014479872</group_id><email>sam@samgreenwood.me</email><page_name>OL x Manheim – Equipment Finance Lead (Basic) – Aug 24</page_name><date_submitted>2024-09-10</date_submitted><last_name>Greenwood</last_name><first_name>Sam</first_name><amount>50000</amount><phone>0423350768</phone><state>SA</state><business_purposes>1</business_purposes><ip_address>138.217.241.242</ip_address><page_url>http://apply.onlineloans.com.au/manheim-ef/</page_url><variant>a</variant></form_data>`;
@@ -56,7 +56,7 @@ it('it processes an unbounce webhook when nested data_json', function () {
 it('processes a gravity form webhoook', function () {
     config()->set('webhook-client.configs.1.signing_secret', 'thisisasecret');
 
-    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 12345])->create();
+    $user = User::factory()->groupAppManager()->active()->withDefaultGroup(['id' => 12345])->create();
 
     $data = [
         'first_name' => 'Test',
@@ -96,7 +96,7 @@ it('processes a gravity form webhoook', function () {
 it('processes a gravity form webhook without a postcode', function () {
     config()->set('webhook-client.configs.1.signing_secret', 'thisisasecret');
 
-    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 12345])->create();
+    $user = User::factory()->groupAppManager()->active()->withDefaultGroup(['id' => 12345])->create();
 
     $data = [
         'first_name' => 'Test',
@@ -136,7 +136,7 @@ it('processes a gravity form webhook without a postcode', function () {
 it('handles request without data_json key', function () {
     config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
 
-    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
+    $user = User::factory()->groupAppManager()->active()->withDefaultGroup(['id' => 953510603014479872])->create();
 
     $fixture = <<<'EOF'
     page_url=http://apply.onlineloans.com.au/manheim-ef/&page_name=OL x Manheim – Equipment Finance Lead (Basic) – Aug 24&page_id=0ff306df-ff4a-4bd2-8d4a-d61a5c075e30&variant=a
@@ -173,7 +173,7 @@ it('will not queue the webhook job if request is invalid', function () {
 
     config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
 
-    User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
+    User::factory()->groupAppManager()->active()->withDefaultGroup(['id' => 953510603014479872])->create();
 
     $fixture = <<<'EOF'
     page_url=http://apply.onlineloans.com.au/manheim-ef/&page_name=OL x Manheim – Equipment Finance Lead (Basic) – Aug 24&page_id=0ff306df-ff4a-4bd2-8d4a-d61a5c075e30&variant=a

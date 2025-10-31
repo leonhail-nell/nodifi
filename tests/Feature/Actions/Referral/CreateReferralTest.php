@@ -42,7 +42,7 @@ describe(CreateReferral::class, function () {
             ->create();
 
         $referralHubOwner = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($referralHub->group)
             ->create([
                 'default_group_id' => $referralHub->group_id,
@@ -107,7 +107,7 @@ describe(CreateReferral::class, function () {
             ->create();
 
         $gam = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($referralHub->group)
             ->create([
                 'default_group_id' => $referralHub->group_id,
@@ -178,7 +178,7 @@ describe(CreateReferral::class, function () {
             ->create();
 
         $hubGAM = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($referralHub->group)
             ->create([
                 'default_group_id' => $referralHub->group_id,
@@ -242,7 +242,7 @@ describe(CreateReferral::class, function () {
             ->create();
 
         User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($referralHub->group)
             ->create([
                 'default_group_id' => $referralHub->group_id,

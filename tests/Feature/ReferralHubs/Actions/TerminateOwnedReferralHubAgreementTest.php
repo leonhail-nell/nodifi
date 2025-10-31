@@ -25,7 +25,7 @@ beforeEach(function () {
         ->create();
 
     $this->hubAppManager = User::factory()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->referralAgreementExecutor()
         ->hasAttached($this->hub->group)
         ->create([

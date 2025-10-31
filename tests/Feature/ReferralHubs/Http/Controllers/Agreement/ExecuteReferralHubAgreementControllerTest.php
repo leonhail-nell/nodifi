@@ -31,7 +31,7 @@ beforeEach(function () {
     $group = Group::factory()->withBrokerDetails()->create();
 
     $group->users()->saveMany([
-        $this->user = User::factory()->groupAppManager()->create([
+        $this->user = User::factory()->groupAppManager()->active()->create([
             'default_group_id' => $group->id,
         ]),
     ]);

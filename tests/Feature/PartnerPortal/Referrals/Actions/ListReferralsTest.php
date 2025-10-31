@@ -21,7 +21,7 @@ beforeEach(function () {
         ->create();
 
     $this->referralHubOwner = User::factory()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->create([
             'default_group_id' => $this->referralHub->group_id,
         ]);
@@ -45,7 +45,7 @@ beforeEach(function () {
         ->create();
 
     $this->referralHubOwner2 = User::factory()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->create([
             'default_group_id' => $this->referralHub2->group_id,
         ]);

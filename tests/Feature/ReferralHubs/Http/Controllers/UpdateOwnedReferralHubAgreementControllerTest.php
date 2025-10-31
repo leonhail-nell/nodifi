@@ -56,7 +56,7 @@ describe(UpdateOwnedReferralHubAgreementController::class, function () {
             ->create();
 
         $this->hubAppManager = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->referralAgreementExecutor()
             ->hasAttached($this->referralHub->group)
             ->active()

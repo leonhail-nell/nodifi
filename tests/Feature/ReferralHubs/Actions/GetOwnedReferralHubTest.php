@@ -24,7 +24,7 @@ describe(GetOwnedReferralHub::class, function () {
 
         $user = User::factory()
             ->referralAgreementExecutor()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->create([
                 'default_group_id' => $hub->group_id,
             ]);
@@ -39,7 +39,7 @@ describe(GetOwnedReferralHub::class, function () {
 
         $user = User::factory()
             ->referralAgreementExecutor()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->withDefaultGroup()
             ->create();
 

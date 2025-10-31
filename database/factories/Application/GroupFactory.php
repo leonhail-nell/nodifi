@@ -101,7 +101,7 @@ class GroupFactory extends Factory
     public function withGroupAppManager()
     {
         return $this->afterCreating(fn (Models\Group $group) => $group->users()->save(
-            User::factory()->groupAppManager()->create(['default_group_id' => $group->id])
+            User::factory()->groupAppManager()->active()->create(['default_group_id' => $group->id])
         ));
     }
 

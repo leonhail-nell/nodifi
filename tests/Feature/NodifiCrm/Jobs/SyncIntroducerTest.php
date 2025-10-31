@@ -115,7 +115,7 @@ describe(SyncIntroducer::class, function () {
 
         $owner = User::factory()
             ->withDefaultGroup()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->create([
                 'id' => '885043203943370752',
                 'first_name' => 'Old',

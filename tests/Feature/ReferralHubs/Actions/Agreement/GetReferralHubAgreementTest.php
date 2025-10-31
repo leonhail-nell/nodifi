@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    $this->user = User::factory()->groupAppManager()->create([
+    $this->user = User::factory()->groupAppManager()->active()->create([
         'default_group_id' => Group::factory()->create()->id,
     ]);
 
@@ -24,7 +24,7 @@ beforeEach(function () {
 describe(GetReferralHubAgreement::class, function () {
     it('throws if no default group', function () {
         app(GetReferralHubAgreement::class)->__invoke(
-            User::factory()->groupAppManager()->create([
+            User::factory()->groupAppManager()->active()->create([
                 'default_group_id' => null,
             ]),
             $this->hub,

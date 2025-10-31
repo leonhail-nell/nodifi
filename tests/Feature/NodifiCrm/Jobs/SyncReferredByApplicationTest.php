@@ -80,7 +80,7 @@ describe(SyncReferredByApplication::class, function () {
                 ->withDefaultGroup([
                     'crm' => Crm::NodifiCRM,
                 ])
-                ->groupAppManager()
+                ->groupAppManager()->active()
                 ->referralAgreementExecutor()
                 ->create(),
                 'referredBy'

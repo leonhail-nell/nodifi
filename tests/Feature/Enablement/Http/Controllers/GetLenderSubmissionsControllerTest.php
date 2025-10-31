@@ -48,7 +48,7 @@ describe(GetLenderSubmissionsController::class, function () {
             ->create();
 
         $referralHubOwner = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->create([
                 'default_group_id' => $referralHub->group_id,
             ]);

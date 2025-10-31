@@ -33,7 +33,7 @@ describe(SubmitCoPilotController::class, function () {
             ->create();
 
         $this->referralHubOwner = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->create([
                 'default_group_id' => $this->referralHub->group_id,
             ]);
@@ -198,7 +198,7 @@ describe(SubmitCoPilotController::class, function () {
             ->first();
 
         $hubOwner = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($hub->group)
             ->create([
                 'default_group_id' => $hub->group_id,
@@ -236,7 +236,7 @@ describe(SubmitCoPilotController::class, function () {
             ->first();
 
         $hubOwner = User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($hub->group)
             ->create([
                 'default_group_id' => $hub->group_id,
@@ -274,7 +274,7 @@ describe(SubmitCoPilotController::class, function () {
             ->first();
 
         User::factory()
-            ->groupAppManager()
+            ->groupAppManager()->active()
             ->hasAttached($hub->group)
             ->create([
                 'default_group_id' => $hub->group_id,

@@ -33,7 +33,7 @@ beforeEach(function () {
 
     $this->principal = User::factory()
         ->referralAgreementExecutor()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->hasAttached($this->referralHub->group)
         ->create([
             'default_group_id' => $this->referralHub->group->id,

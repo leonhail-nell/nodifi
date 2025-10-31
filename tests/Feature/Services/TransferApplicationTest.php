@@ -53,7 +53,7 @@ beforeEach(function () {
         ]);
 
     User::factory()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->active()
         ->create([
             'username' => 'testing.transfer.group_app_manager',
@@ -62,7 +62,7 @@ beforeEach(function () {
         ->attach($group);
 
     User::factory()
-        ->groupAppManager()
+        ->groupAppManager()->active()
         ->active()
         ->create([
             'username' => 'testing.transfer_and_testing.group_app_manager',
