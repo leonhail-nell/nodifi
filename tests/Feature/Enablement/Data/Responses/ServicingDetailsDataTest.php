@@ -7,8 +7,10 @@ use App\Enablement\Data\Responses\ServicingDetailsData;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Tests\TenantedTestCase;
 
@@ -176,4 +178,31 @@ it('excludes orphaned expenses', function () {
         ->toBeInstanceOf(TotalExpensesData::class)
         ->totalLivingExpenses->value->toBe('1000.00')
         ->totalMonthlyExpense->value->toBe('1000.00');
+});
+
+it('should not double the sum of financial expenses if joint application', function () {
+    $person = $this->application->people()->save(
+        Person::factory()->secondaryPerson()->make()
+    );
+
+    $part = $this->application->parts()->save(
+        Part::factory()->nonBorrowingSpouse()->make()
+    );
+    $part->parent()->associate($this->application->loan);
+    $part->child()->associate($person);
+    $part->save();
+
+    $expense = $this->application->expenses()->save(
+        Expense::factory()->mortgageOwner()->create([
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 4269.0,
+        ])
+    );
+
+    $expense->people()->attach([$this->application->primaryApplicant(), $person]);
+    $expense->save();
+
+    expect($person->isOrphan())->toBeFalse();
+    expect(ServicingDetailsData::fromApplication($this->application)->totalExpenses->propertyLoans->value)
+        ->toBe('4269.00');
 });
