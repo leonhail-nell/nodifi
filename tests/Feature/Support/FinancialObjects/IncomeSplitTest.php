@@ -128,6 +128,26 @@ describe('IncomeSplit::split()', function () {
                 $secondary->id,
             ]);
     });
+
+    it('splits between the correct people when there are orphans', function () {
+        $application = Application::factory()->create();
+        $income = $application->incomes()->save(Income::factory()->create([
+            'investment_income' => 1000.00,
+        ]));
+        $primary = $application->people()->save(Person::factory()->applicant()->create());
+        $secondaryOrphan = $application->people()->save(Person::factory()->create());
+        $secondary = $application->people()->save(Person::factory()->nonPrimaryApplicant()->create());
+
+        IncomeSplit::make($income)->split(0);
+
+        expect($income->primary_income_split)->toBe(0);
+
+        expect($income->people)
+            ->toHaveCount(1)
+            ->pluck('id')->toArray()->toEqualCanonicalizing([
+                $secondary->id,
+            ]);
+    });
 });
 
 describe('IncomeSplit::assignToPrimary()', function () {

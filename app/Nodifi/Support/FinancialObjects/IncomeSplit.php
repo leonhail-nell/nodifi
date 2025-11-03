@@ -116,7 +116,7 @@ final class IncomeSplit
 
     private function secondaryPerson(): ?Person
     {
-        return $this->income->application?->people->first(fn ($person) => ! $person->isPrimaryApplicant());
+        return $this->income->application?->secondaryPerson();
     }
 
     private function updatePercentage(int $percentage): self
