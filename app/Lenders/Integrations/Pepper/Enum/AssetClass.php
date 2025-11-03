@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Enum;
 
+use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\SaleType;
+use InvalidArgumentException;
 use Spatie\Enum\Enum;
 
 /**
@@ -16,6 +20,20 @@ use Spatie\Enum\Enum;
  */
 class AssetClass extends Enum
 {
+    public static function fromPurchase(Purchase $purchase): self
+    {
+        $saleType = SaleType::tryFromNull($purchase->application?->loan?->sale_type);
+
+        $condition = Condition::tryFromNull($purchase->condition);
+
+        return match (true) {
+            $saleType?->isPrivateSale(),
+            $condition?->isUsed() => self::used(),
+            $condition?->isNew() => self::new(),
+            default => throw new InvalidArgumentException('The `class` must not be null.'),
+        };
+    }
+
     protected static function values(): array
     {
         return [

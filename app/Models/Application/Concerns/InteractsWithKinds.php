@@ -8,7 +8,7 @@ use App\Nodifi\Enum\Kinds;
 
 trait InteractsWithKinds
 {
-    public function hasKind(Kinds\Kind ...$kinds): bool
+    public function hasKind(Kinds\Kind|string ...$kinds): bool
     {
         if (is_null($this->kind_id)) {
             return false;

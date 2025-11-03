@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 
+use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetType;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 use App\Rules\AcceptedEnum;
@@ -20,10 +22,17 @@ class PurchaseSpecification extends ValidatorSpecification
 
     public function rules(): array
     {
+        /** @var \App\Lenders\Integrations\Pepper\Enum\Consumer\AssetType|null $type */
+        $type = AssetType::fromNodifi($this->purchase->kind_id);
+
         return [
             'Type' => [
                 'required',
                 new AcceptedEnum(Kinds\Purchase::class),
+            ],
+            'Condition' => [
+                'required',
+                new AcceptedEnum(Condition::class),
             ],
             'NVIC' => [
                 'nullable',
@@ -31,9 +40,9 @@ class PurchaseSpecification extends ValidatorSpecification
                 'max:50',
             ],
             'HIN' => [
-                'nullable',
+                $type?->hasHin() ? 'required' : 'nullable',
                 'string',
-                'max:25',
+                'between:12,14',
             ],
             'Compliance Date' => [
                 'nullable',
@@ -84,6 +93,9 @@ class PurchaseSpecification extends ValidatorSpecification
             'New Purchase Age' => [
                 'accepted',
             ],
+            'Condition if Private Sale' => [
+                'accepted',
+            ],
         ];
     }
 
@@ -91,6 +103,7 @@ class PurchaseSpecification extends ValidatorSpecification
     {
         return [
             'Type' => $this->purchase->kind_id,
+            'Condition' => $this->purchase->condition,
             'NVIC' => $this->purchase->nvic,
             'HIN' => $this->purchase->hin,
             'Compliance Date' => $this->purchase->compliance_date,
@@ -104,6 +117,8 @@ class PurchaseSpecification extends ValidatorSpecification
             'Hours' => $this->purchase->hours,
             'New Purchase Age' => ! (Date::now()->year - $this->purchase->year_of_manufacture > 3
                 && Condition::tryFrom($this->purchase->condition)?->isNew()),
+            'Condition if Private Sale' => $this->purchase->application?->loan?->sale_type !== SaleType::privateSale()->value
+                || $this->purchase->condition === Condition::used()->value,
         ];
     }
 
@@ -124,6 +139,9 @@ class PurchaseSpecification extends ValidatorSpecification
             ],
             'Variant' => [
                 'regex' => 'The :attribute cannot contain the "|" character.',
+            ],
+            'Condition if Private Sale' => [
+                'accepted' => 'The purchase condition must be "Used" if the sale type is "Private Sale".',
             ],
         ];
     }

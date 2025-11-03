@@ -10,6 +10,7 @@ use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Enum\Values\SaleType;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
@@ -233,4 +234,12 @@ it('resolves if the application requires submission', function () {
 
     expect(SubmitApplication::fromModel($this->application->refresh())->submissionRequired)->toBeFalse();
     expect(SubmitApplication::fromModel($this->application)->toArray()['submissionRequired'])->toBeFalse();
+});
+
+it('resolves a single asset even if there are many', function () {
+    $this->application->purchases()->saveMany(Purchase::factory()->createMany(10));
+
+    expect(SubmitApplication::fromModel($this->application->refresh()))
+        ->assets->toHaveCount(1)
+        ->assets->{0}->description->toBe('2019 TESLA MODEL S TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC');
 });

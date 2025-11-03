@@ -8,6 +8,7 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\AssetClass;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Lenders\Integrations\Pepper\Enum\SubType;
+use App\Models\Application\Purchase;
 
 final class AdditionalAssetDetail extends DataTransferObject
 {
@@ -21,7 +22,7 @@ final class AdditionalAssetDetail extends DataTransferObject
 
     public ?string $model;
 
-    public int $yearOfManufacture;
+    public ?int $yearOfManufacture;
 
     public ?string $vin;
 
@@ -35,10 +36,20 @@ final class AdditionalAssetDetail extends DataTransferObject
 
     public ?string $description;
 
-    public function __construct(array $parameters = [])
+    public static function fromModel(Purchase $purchase): self
     {
-        parent::__construct([
-            'yearOfManufacture' => $parameters['yearOfManufacture'] ?? 0,
+        return new self([
+            'subType' => SubType::fromNodifi($purchase->kind_id),
+            'class' => AssetClass::fromPurchase($purchase),
+            'make' => $purchase->make ?: '',
+            'model' => $purchase->model ?: '',
+            'yearOfManufacture' => $purchase->year_of_manufacture,
+            'vin' => $purchase->vin ?: '',
+            'registrationNumber' => $purchase->registration_number ?: '',
+            'engineNumber' => $purchase->engine_number ?: '',
+            'serialNumber' => $purchase->serial_number ?: '',
+            'registrationState' => State::fromNodifi($purchase->registration_state),
+            'description' => $purchase->formatted_description,
         ]);
     }
 

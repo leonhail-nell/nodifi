@@ -9613,24 +9613,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/ApplicantNccp.php
 
 		-
-			message: '#^Cannot access property \$loan on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Asset.php
-
-		-
-			message: '#^Cannot access property \$requested_balloon on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Asset.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Spatie\\Enum\\Enum\:\:from\(\) expects int\|string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Asset.php
-
-		-
 			message: '#^Cannot call method toFloat\(\) on App\\Nodifi\\Money\\Money\|null\.$#'
 			identifier: method.nonObject
 			count: 1

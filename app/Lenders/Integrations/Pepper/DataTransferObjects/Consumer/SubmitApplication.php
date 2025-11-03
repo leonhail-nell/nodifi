@@ -11,7 +11,6 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Application;
-use App\Models\Application\Purchase;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -118,11 +117,9 @@ final class SubmitApplication extends DataTransferObject
      */
     private static function getAssets(Application $application): array
     {
-        return $application
-            ->purchases
-            ->map(fn (Purchase $purchase) => Asset::fromModel($purchase))
-            ->values()
-            ->toArray();
+        return filled($purchase = $application->primaryPurchase())
+            ? [Asset::fromModel($purchase)]
+            : [];
     }
 
     public function withLoanWriter(string $loanWriter): static

@@ -41,14 +41,19 @@ class AssetType extends BaseEnum implements Nodifiable
     {
         return [
             Purchase::motorVehicle()->value => static::motorvehicle()->value,
-            Purchase::marineEngine()->value => static::boat()->value,
-            Purchase::motorbikeRoadRegistered()->value => static::motorbike()->value,
+            Purchase::bus()->value => static::motorvehicle()->value,
+            Purchase::primeMover()->value => static::motorvehicle()->value,
+            Purchase::trailerTruck()->value => static::motorvehicle()->value,
+            Purchase::crane()->value => static::motorvehicle()->value,
+            Purchase::rigidTruck45t()->value => static::motorvehicle()->value,
+            Purchase::yellowGoods()->value => static::motorvehicle()->value,
             Purchase::motorhome()->value => static::caravan()->value,
+            Purchase::camperTrailer()->value => static::caravan()->value,
+            Purchase::caravan()->value => static::caravan()->value,
+            Purchase::motorbikeRoadRegistered()->value => static::motorbike()->value,
             Purchase::trailBikeUnregistered()->value => static::motorbike()->value,
             Purchase::boatMoared()->value => static::boat()->value,
             Purchase::boatTrailered()->value => static::boat()->value,
-            Purchase::camperTrailer()->value => static::caravan()->value,
-            Purchase::caravan()->value => static::caravan()->value,
             Purchase::jetski()->value => static::personalWatercraft()->value,
         ];
     }
@@ -72,5 +77,23 @@ class AssetType extends BaseEnum implements Nodifiable
     public function nodifiEnum(): string
     {
         return Purchase::class;
+    }
+
+    public function hasHin(): bool
+    {
+        return in_array($this, [
+            self::boat(),
+            self::personalWatercraft(),
+        ]);
+    }
+
+    public function hasVin(): bool
+    {
+        return in_array($this, [
+            self::motorvehicle(),
+            self::caravan(),
+            self::motorbike(),
+            self::horseFloat(),
+        ]);
     }
 }

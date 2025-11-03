@@ -31,16 +31,21 @@ class AssetCategory extends BaseEnum implements Nodifiable
     {
         return [
             Purchase::motorVehicle()->value => static::motorvehicle()->value,
-            Purchase::marineEngine()->value => static::marine()->value,
+            Purchase::bus()->value => static::motorvehicle()->value,
+            Purchase::primeMover()->value => static::motorvehicle()->value,
+            Purchase::trailerTruck()->value => static::motorvehicle()->value,
+            Purchase::crane()->value => static::motorvehicle()->value,
+            Purchase::rigidTruck45t()->value => static::motorvehicle()->value,
+            Purchase::yellowGoods()->value => static::motorvehicle()->value,
             Purchase::motorbikeRoadRegistered()->value => static::motorbike()->value,
-            Purchase::motorhome()->value => static::caravan()->value,
             Purchase::trailBikeUnregistered()->value => static::motorbike()->value,
-            Purchase::boatMoared()->value => static::marine()->value,
-            Purchase::boatTrailered()->value => static::marine()->value,
+            Purchase::motorhome()->value => static::caravan()->value,
             Purchase::camperTrailer()->value => static::caravan()->value,
             Purchase::caravan()->value => static::caravan()->value,
+            Purchase::marineEngine()->value => static::marine()->value,
+            Purchase::boatMoared()->value => static::marine()->value,
+            Purchase::boatTrailered()->value => static::marine()->value,
             Purchase::jetski()->value => static::marine()->value,
-            Purchase::lightTrailer()->value => static::otherGoodsPrimary()->value,
         ];
     }
 
