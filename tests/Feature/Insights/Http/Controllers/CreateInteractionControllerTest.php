@@ -43,6 +43,7 @@ describe(CreateInteractionController::class, function () {
                 ->where('messages', [])
                 ->has('taskPrompt')
                 ->has('systemRole')
+                ->has('temperature')
                 ->has('title')
                 ->has('pinned')
                 ->has('applicationType', null)
@@ -71,6 +72,7 @@ describe(CreateInteractionController::class, function () {
                 ->where('applicationType', ApplicationType::NoDoc->value)
                 ->has('taskPrompt')
                 ->has('systemRole')
+                ->has('temperature')
                 ->has('title')
                 ->has('pinned')
             );

@@ -51,6 +51,7 @@ class InsightsInteraction extends Model
         'knowledge_base' => KnowledgeBase::class,
         'system_role' => 'string',
         'task_prompt' => 'string',
+        'temperature' => 'float',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',

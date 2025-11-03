@@ -61,7 +61,7 @@ final class ConverseWithBedrock
                 ],
             ],
             'inferenceConfig' => [
-                'temperature' => 0,
+                'temperature' => $interaction->temperature ?? 0,
             ],
         ];
 

@@ -44,9 +44,14 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   const [isHistoryPanelOpen, setIsHistoryPanelOpen] = useState(false);
   const [isOptionsPanelOpen, setIsOptionsPanelOpen] = useState(false);
   const [isPromptPanelOpen, setIsPromptPanelOpen] = useState(false);
-  const [prompts, setPrompts] = useState<{ systemRole: string | null; taskPrompt: string | null }>({
+  const [settings, setSettings] = useState<{
+    systemRole: string | null;
+    taskPrompt: string | null;
+    temperature: number;
+  }>({
     systemRole: null,
     taskPrompt: null,
+    temperature: 0,
   });
   const isFirstRender = useIsFirstRender();
   const { mutate: createInteractionMessageFeedback } = useCreateInteractionMessageFeedback();
@@ -132,10 +137,10 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   );
 
   const handleUpdatePrompts = useCallback(
-    (newPrompts: { systemRole: string; taskPrompt: string }) => {
-      setPrompts(newPrompts);
+    (newPrompts: { systemRole: string; taskPrompt: string; temperature: number }) => {
+      setSettings(newPrompts);
     },
-    [setPrompts]
+    []
   );
 
   const handleCreateMessageFeedback = useCallback(
@@ -171,7 +176,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     setMessages([]);
     setInput('');
     setApplicationType(NodifiBrokerBibleEnumsApplicationType.ConsumerAsset);
-    setPrompts({ systemRole: null, taskPrompt: null });
+    setSettings({ systemRole: null, taskPrompt: null, temperature: 0 });
     setHasSeenWelcome(false);
   }, [setMessages, status, stop]);
 
@@ -206,9 +211,10 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       stop();
       setApplicationType(interaction.applicationType ?? NodifiBrokerBibleEnumsApplicationType.ConsumerAsset);
       setMessages(messages);
-      setPrompts({
+      setSettings({
         systemRole: interaction.systemRole ?? null,
         taskPrompt: interaction.taskPrompt ?? null,
+        temperature: interaction.temperature ?? 0,
       });
       interactionIdRef.current = interaction.id;
       setHasSeenWelcome(true);
@@ -232,16 +238,25 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
           {
             body: {
               ...(interactionIdRef.current ? { interactionId: interactionIdRef.current } : {}),
-              ...(prompts.systemRole ? { systemRole: prompts.systemRole } : {}),
-              ...(prompts.taskPrompt ? { taskPrompt: prompts.taskPrompt } : {}),
+              ...(settings.systemRole ? { systemRole: settings.systemRole } : {}),
+              ...(settings.taskPrompt ? { taskPrompt: settings.taskPrompt } : {}),
               applicationType,
+              temperature: settings.temperature,
             },
           }
         );
         setInput('');
       }
     },
-    [applicationType, hasSeenWelcome, input, prompts.systemRole, prompts.taskPrompt, sendMessage]
+    [
+      applicationType,
+      hasSeenWelcome,
+      input,
+      sendMessage,
+      settings.systemRole,
+      settings.taskPrompt,
+      settings.temperature,
+    ]
   );
 
   const handleClickFeedback = useCallback(
@@ -377,8 +392,9 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
           isOpen={isPromptPanelOpen}
           onClose={() => setIsPromptPanelOpen(false)}
           onUpdate={handleUpdatePrompts}
-          systemRole={prompts.systemRole}
-          taskPrompt={prompts.taskPrompt}
+          systemRole={settings.systemRole}
+          taskPrompt={settings.taskPrompt}
+          temperature={settings.temperature}
         />
       </Panel>
     </Stack>

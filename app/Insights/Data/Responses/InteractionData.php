@@ -27,6 +27,7 @@ final class InteractionData extends Data
         public ?string $taskPrompt,
         public ?string $systemRole,
         public ?ApplicationType $applicationType,
+        public ?float $temperature,
     ) {}
 
     public static function fromInteraction(InsightsInteraction $interaction): self
@@ -48,7 +49,8 @@ final class InteractionData extends Data
                 ->all(),
             taskPrompt: $interaction->task_prompt,
             systemRole: $interaction->system_role,
-            applicationType: $interaction->application_types?->first()
+            applicationType: $interaction->application_types?->first(),
+            temperature: $interaction->temperature,
         );
     }
 }

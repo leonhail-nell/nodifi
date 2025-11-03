@@ -1,5 +1,5 @@
 import { Button, Stack, TextField, Typography } from '@mui/material';
-import { FieldWrapper } from '@nodifi/ui';
+import { FieldWrapper, MaskedNumberField } from '@nodifi/ui';
 import { useCallback, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { TextMaxLength } from '../../constants/insights';
@@ -9,15 +9,17 @@ import { Overlay } from './Overlay.component';
 type PromptOverlayProps = {
   isOpen: boolean;
   onClose: () => void;
-  onUpdate?: (prompts: { systemRole: string; taskPrompt: string }) => void;
+  onUpdate?: (prompts: { systemRole: string; taskPrompt: string; temperature: number }) => void;
   disabled?: boolean;
   systemRole?: string | null;
   taskPrompt?: string | null;
+  temperature?: number;
 };
 
 export const PromptOverlay = ({
   systemRole,
   taskPrompt,
+  temperature,
   isOpen,
   onClose,
   onUpdate,
@@ -27,6 +29,7 @@ export const PromptOverlay = ({
 
   const {
     register,
+    control,
     setValue,
     handleSubmit,
     formState: { errors },
@@ -35,17 +38,19 @@ export const PromptOverlay = ({
     defaultValues: {
       systemRole: '',
       taskPrompt: '',
+      temperature: 0,
     },
     values: {
       systemRole: systemRole || defaultPromptsData?.systemRole || '',
       taskPrompt: taskPrompt || defaultPromptsData?.taskPrompt || '',
+      temperature: temperature ?? 0,
     },
   });
 
   const handleSubmitForm = useCallback(() => {
     handleSubmit(
-      ({ systemRole, taskPrompt }) => {
-        onUpdate?.({ systemRole, taskPrompt });
+      ({ systemRole, taskPrompt, temperature }) => {
+        onUpdate?.({ systemRole, taskPrompt, temperature });
       },
       (errors) => console.error('Form errors:', errors)
     )();
@@ -125,6 +130,26 @@ export const PromptOverlay = ({
                 },
               }}
               placeholder={'Define a task prompt'}
+            />
+          )}
+        />
+
+        <FieldWrapper
+          fieldId={'temperature'}
+          label={'Temperature'}
+          error={!!errors.temperature}
+          errorMessage={errors.temperature?.message}
+          helpText={'Temperature setting must be between 0 and 1. Default is 0'}
+          renderField={(error, id) => (
+            <MaskedNumberField
+              id={id}
+              error={error}
+              control={control}
+              name={'temperature'}
+              decimalScale={2}
+              maxValue={1}
+              minValue={0}
+              maxAllowedLength={3}
             />
           )}
         />

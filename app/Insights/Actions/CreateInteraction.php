@@ -24,6 +24,7 @@ final readonly class CreateInteraction
         ?KnowledgeBase $knowledgeBase = null,
         ?string $systemRole = null,
         ?string $taskPrompt = null,
+        ?float $temperature = null,
     ): InsightsInteraction {
         return InsightsInteraction::create([
             'user_id' => $createdBy->id,
@@ -34,6 +35,7 @@ final readonly class CreateInteraction
             'knowledge_base' => $knowledgeBase ?: KnowledgeBase::default(),
             'system_role' => $systemRole,
             'task_prompt' => $taskPrompt,
+            'temperature' => $temperature,
         ]);
     }
 }

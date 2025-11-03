@@ -38,6 +38,12 @@ final class KnowledgeBaseChatRequest extends FormRequest
                 'sometimes',
                 Rule::enum(ApplicationType::class),
             ],
+            'temperature' => [
+                'sometimes',
+                'numeric',
+                'min:0',
+                'max:1',
+            ],
         ];
     }
 }

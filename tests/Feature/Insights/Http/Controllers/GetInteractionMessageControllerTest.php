@@ -56,6 +56,7 @@ describe(GetInteractionMessageController::class, function () {
                 ->where('knowledgeBase', KnowledgeBase::default())
                 ->where('systemRole', null)
                 ->where('taskPrompt', null)
+                ->where('temperature', null)
                 ->where('applicationType', null)
                 ->has('messages.0', fn (AssertableJson $json) => $json
                     ->has('id')

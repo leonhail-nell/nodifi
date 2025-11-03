@@ -44,6 +44,7 @@ final readonly class KnowledgeBaseChatController
                 systemRole: $request->input('systemRole'),
                 taskPrompt: $request->input('taskPrompt'),
                 applicationTypes: $request->enums('applicationType', ApplicationType::class),
+                temperature: $request->has('temperature') ? $request->float('temperature') : null,
             );
 
         $queries = $this->decomposeQuery->__invoke($request->input('content'), $interaction);
