@@ -34,6 +34,8 @@ beforeEach(function () {
         ->owned($this->resolveActor('user'))
         ->create();
 
+    $this->date = Date::today()->endOfYear();
+
     $this->application->getPrimaryPerson()->insights()->saveMany([
         Insight::factory()
             ->onApplication($this->application)
@@ -60,7 +62,25 @@ beforeEach(function () {
                 countryCode: 'AU',
                 type: CurrentPrevious::Current,
                 firstReportedAt: Date::createFromDate(2023, 1, 1),
-                lastReportedAt: Date::createFromDate(2023, 12, 31),
+                lastReportedAt: $this->date,
+            ))->make(),
+
+        Insight::factory()
+            ->onApplication($this->application)
+            ->fromEquifax()
+            ->asAddress(new AddressInsight(
+                property: null,
+                unitNumber: '2',
+                streetNumber: '30A',
+                streetName: 'Old Address Marion',
+                streetType: 'Road',
+                suburb: 'Netley',
+                state: State::southAustralia(),
+                postcode: '5037',
+                countryCode: 'AU',
+                type: CurrentPrevious::Current,
+                firstReportedAt: Date::createFromDate(2019, 1, 1),
+                lastReportedAt: Date::createFromDate(2020, 12, 31),
             ))->make(),
 
         Insight::factory()
@@ -193,7 +213,7 @@ describe(GetInsightsController::class, function () {
                                 ->where('value', '2023-01-01'))
                             ->has('data.7', fn(AssertableJson $json) => $json
                                 ->where('field', 'lastReportedAt')
-                                ->where('value', '2023-12-31'))
+                                ->where('value', $this->date->toDateString()))
                     )
                     ->has(
                         '2',
@@ -337,6 +357,55 @@ describe(GetInsightsController::class, function () {
                         fn(AssertableJson $json) => $json
                             ->where('type', InsightType::DriversLicence->value)
                             ->etc()
+                    )
+            );
+    });
+
+    it('exclude address insights which is older than 4 years', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        getJson(route('api.v2.applications.insights.index', [
+            'application' => $this->application->guid,
+            'type' => [InsightType::Address->value],
+        ]))
+            ->assertOk()
+            ->assertJson(
+                fn(AssertableJson $json) => $json
+                    ->count(1)
+                    ->has(
+                        '0',
+                         fn(AssertableJson $json) => $json
+                            ->has('id')
+                            ->where('for', ForEntity::Person)
+                            ->has('forId')
+                            ->where('dataSource', DataSource::Equifax->value)
+                            ->where('type', InsightType::Address->value)
+                            ->where('isHidden', false)
+                            ->where('isApplied', false)
+                            ->has('data.0', fn(AssertableJson $json) => $json
+                                ->where('field', 'streetNumber')
+                                ->where('value', '1/20A'))
+                            ->has('data.1', fn(AssertableJson $json) => $json
+                                ->where('field', 'streetName')
+                                ->where('value', 'Marion'))
+                            ->has('data.2', fn(AssertableJson $json) => $json
+                                ->where('field', 'streetType')
+                                ->where('value', 'Road'))
+                            ->has('data.3', fn(AssertableJson $json) => $json
+                                ->where('field', 'suburb')
+                                ->where('value', 'Netley'))
+                            ->has('data.4', fn(AssertableJson $json) => $json
+                                ->where('field', 'state')
+                                ->where('value', State::southAustralia()->value))
+                            ->has('data.5', fn(AssertableJson $json) => $json
+                                ->where('field', 'postcode')
+                                ->where('value', '5037'))
+                            ->has('data.6', fn(AssertableJson $json) => $json
+                                ->where('field', 'firstReportedAt')
+                                ->where('value', '2023-01-01'))
+                            ->has('data.7', fn(AssertableJson $json) => $json
+                                ->where('field', 'lastReportedAt')
+                                ->where('value', $this->date->toDateString()))
                     )
             );
     });

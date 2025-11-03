@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @property-read  (\App\Models\Model&\App\Models\Application\Contracts\CanHaveInsights) $for
@@ -99,5 +100,17 @@ class Insight extends Model
     protected function scopeDataSource(Builder $query, DataSource $dataSource): Builder
     {
         return $query->where('data_source', $dataSource);
+    }
+
+    /**
+     * Exclude address insights where the lastReportedAt is older than 4 years
+     */
+    protected function scopeExcludeOldAddressInsights(Builder $query): Builder
+    {
+        return $query->where('type', '!=', InsightType::Address)
+            ->orWhere('type', InsightType::Address)
+            ->where(function (Builder $query) {
+              $query->where('data->data->lastReportedAt', '>=', Date::now()->subYears(4)->format('Y-m-d'));
+            });
     }
 }

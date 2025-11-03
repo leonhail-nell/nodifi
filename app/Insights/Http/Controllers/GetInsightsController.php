@@ -17,6 +17,7 @@ final readonly class GetInsightsController
     ): Collection {
         return $application
             ->insights()
+            ->excludeOldAddressInsights()
             ->when(filled($request->array('type')), fn ($query) => $query->whereIn('type', $request->array('type')))
             ->get()
             ->map(InsightData::fromInsight(...))
