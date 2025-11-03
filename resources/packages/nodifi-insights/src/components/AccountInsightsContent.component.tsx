@@ -19,7 +19,7 @@ export const AccountInsightsContent = ({ insight }: { insight: NodifiInsightsIte
   }, [financialInstitution, insight, otherFinancialInstitution]);
 
   return (
-    <Stack direction={'row'} spacing={1} alignItems="center">
+    <Stack direction={'row'} spacing={1} alignItems="center" justifyContent="space-between">
       <Typography variant="body2">{label}</Typography>
       <Stack direction="row" spacing={0.5} alignItems={'center'}>
         <Box px={1.5}>

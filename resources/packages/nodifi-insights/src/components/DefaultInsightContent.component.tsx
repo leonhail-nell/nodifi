@@ -8,7 +8,7 @@ export const DefaultInsightsContent = ({ insight }: { insight: NodifiInsightsIte
   const isGroupedInsight = useMemo(() => insight.items.length > 1, [insight.items]);
 
   return (
-    <Stack direction={'row'} spacing={1} alignItems="center">
+    <Stack direction={'row'} spacing={1} alignItems="center" justifyContent="space-between">
       {isGroupedInsight ? (
         <>
           <Typography variant="body2">{insight.label}</Typography>

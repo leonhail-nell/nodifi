@@ -26,7 +26,7 @@ export const NodifiInsightsCard = ({ insight, onAccept, onReject }: NodifiInsigh
 
   return (
     <NodifiInsightsStyledCard elevation={2}>
-      <CardContent sx={{ padding: 1.5, paddingTop: 0, paddingBottom: 0 }}>
+      <CardContent sx={{ padding: 1.5, paddingTop: 0, paddingBottom: 0, flexGrow: 1 }}>
         <InsightContent insight={insight} />
       </CardContent>
 

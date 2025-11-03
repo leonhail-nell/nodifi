@@ -6,6 +6,7 @@ export const NodifiInsightsStyledCard = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.grey[50],
   borderRadius: 8,
   minWidth: 'fit-content',
+  width: '100%',
   boxShadow: '0px 5px 16px -10px rgba(69, 63, 199, 0.5)',
   display: 'flex',
   flexDirection: 'row',

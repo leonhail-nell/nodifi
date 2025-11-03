@@ -11,7 +11,7 @@ export const EmploymentInsightContent = ({ insight }: { insight: NodifiInsightsI
   const status = useMemo(() => insight.items.find((item) => item.label === 'Status'), [insight.items]);
 
   return (
-    <Stack direction={'row'} spacing={1} alignItems="center">
+    <Stack direction={'row'} spacing={1} alignItems="center" justifyContent="space-between">
       <Typography variant="body2" sx={{ whiteSpace: 'pre-line' }}>
         {name?.value}
       </Typography>
