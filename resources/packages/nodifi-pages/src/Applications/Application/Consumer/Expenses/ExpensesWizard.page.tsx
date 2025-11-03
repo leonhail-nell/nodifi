@@ -2,8 +2,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
   CommercialAssetExpensesFormDefaults,
+  ExpenseStep,
   ExpensesSchemaType,
   ExpensesWizardContent,
+  ExpensesWizardStepper,
+  ExpensesWizardSteps,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -18,33 +21,15 @@ import {
   useNotifications,
   useStepper,
 } from '@nodifi/ui';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-type Step = {
-  stepName: ExpensesWizardStepsType;
-  subtitle: string;
-};
-
-const ExpensesWizardSteps = {
-  propertyExpenses: 'propertyExpenses',
-  utilitiesAndCommunications: 'utilitiesAndCommunications',
-  insurances: 'insurances',
-  education: 'education',
-  vehicleRunningCosts: 'vehicleRunningCosts',
-  otherGeneralLiving: 'otherGeneralLiving',
-} as const;
-
-type ExpensesWizardStepsType = keyof typeof ExpensesWizardSteps;
-
-type ExpensesWizardStepper = {
-  [Key in ExpensesWizardStepsType]: Step;
-};
-
 const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
   const { application } = useParams();
-  const { data, isSuccess } = useMonthlyLivingExpenses(application);
+  const [queryEnabled, setQueryEnabled] = useState(true);
+  const { data, isSuccess } = useMonthlyLivingExpenses(application, { enabled: queryEnabled });
+
   const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpenses({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
@@ -58,41 +43,59 @@ const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
     mode: 'onBlur',
     ...(isSuccess && { values: data }),
   });
+
   const {
     handleSubmit,
     setFocus,
     formState: { isDirty, isValid },
   } = methods;
 
-  const stepper = useStepper<ExpensesWizardStepper>({
-    propertyExpenses: {
-      stepName: ExpensesWizardSteps.propertyExpenses,
-      subtitle: 'Property Expenses',
-    },
-    utilitiesAndCommunications: {
-      stepName: ExpensesWizardSteps.utilitiesAndCommunications,
-      subtitle: 'Utilities & Communications',
-    },
-    insurances: {
-      stepName: ExpensesWizardSteps.insurances,
-      subtitle: 'Insurances',
-    },
-    education: {
-      stepName: ExpensesWizardSteps.education,
-      subtitle: 'Education',
-    },
-    vehicleRunningCosts: {
-      stepName: ExpensesWizardSteps.vehicleRunningCosts,
-      subtitle: 'Vehicle Running Costs',
-    },
-    otherGeneralLiving: {
-      stepName: ExpensesWizardSteps.otherGeneralLiving,
-      subtitle: 'Other General Living',
-    },
-  });
+  const stepperConfig: ExpensesWizardStepper = useMemo(
+    () => ({
+      propertyExpenses: {
+        stepName: ExpensesWizardSteps.propertyExpenses,
+        subtitle: 'Property Expenses',
+        shouldSkip: !data?.displayableExpenses?.propertyExpenses,
+      },
+      utilitiesAndCommunications: {
+        stepName: ExpensesWizardSteps.utilitiesAndCommunications,
+        subtitle: 'Utilities & Communications',
+        shouldSkip: false,
+      },
+      insurances: {
+        stepName: ExpensesWizardSteps.insurances,
+        subtitle: 'Insurances',
+        shouldSkip: false,
+      },
+      education: {
+        stepName: ExpensesWizardSteps.education,
+        subtitle: 'Education',
+        shouldSkip: false,
+      },
+      vehicleRunningCosts: {
+        stepName: ExpensesWizardSteps.vehicleRunningCosts,
+        subtitle: 'Vehicle Running Costs',
+        shouldSkip: !data?.displayableExpenses?.anyVehicleExpenses,
+      },
+      otherGeneralLiving: {
+        stepName: ExpensesWizardSteps.otherGeneralLiving,
+        subtitle: 'Other General Living',
+        shouldSkip: false,
+      },
+    }),
+    [data?.displayableExpenses?.anyVehicleExpenses, data?.displayableExpenses?.propertyExpenses]
+  );
+
+  const stepper = useStepper(stepperConfig);
+  const stepCount = useMemo(
+    () => Object.values(stepperConfig).filter((step) => !step.shouldSkip).length,
+    [stepperConfig]
+  );
 
   const handleFocusFirstInput = useCallback(
-    (step: Step) => {
+    (step?: ExpenseStep) => {
+      if (!step) return;
+
       if (step.stepName === ExpensesWizardSteps.propertyExpenses) {
         setTimeout(() => {
           setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
@@ -177,8 +180,14 @@ const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
       setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
     }, 100);
 
+    // Prevent refetching after initial load to maintain stepper initial state
+    // Ensures zeroing out values which are hidden otherwise won't be overwritten by a refetch
+    if (isSuccess) {
+      setQueryEnabled(false);
+    }
+
     return () => clearTimeout(initialFocusTimeout);
-  }, [setFocus]);
+  }, [isSuccess, setFocus]);
 
   return (
     <PageContainer size={consumer ? 'md' : 'lg'} disableGutters={false}>
@@ -191,8 +200,8 @@ const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
 
         <PageTitle
           title="Living Expenses"
-          subtitle={stepper.current.subtitle}
-          subaction={<Steps index={stepper.index} steps={6} />}
+          subtitle={stepper.current?.subtitle}
+          subaction={<Steps index={stepper.index} steps={stepCount} />}
         />
       </PageHeader>
 
@@ -200,7 +209,11 @@ const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
 
       <PageContent>
         <FormProvider {...methods}>
-          <ExpensesWizardContent consumer={consumer} stepper={stepper} />
+          <ExpensesWizardContent
+            consumer={consumer}
+            stepper={stepper}
+            displayableExpenses={data?.displayableExpenses}
+          />
         </FormProvider>
       </PageContent>
 

@@ -9,10 +9,12 @@ import { useCallback, useMemo, useState } from 'react';
 //   step1: {
 //     name: 'User Details',
 //     isValid: () => undefined,
+//     shouldSkip: false, // Optional: set to true to exclude step from index
 //   },
 //   step2: {
 //     name: 'Address Details',
 //     isValid: () => undefined,
+//     shouldSkip: someCondition, // Steps with shouldSkip: true are filtered out
 //   },
 //   step3: {
 //     name: 'Confirmation',
@@ -22,6 +24,11 @@ import { useCallback, useMemo, useState } from 'react';
 
 type StepName<T> = Extract<keyof T, string>;
 type StepValue<T> = T[StepName<T>];
+
+export interface StepConfig {
+  shouldSkip?: boolean;
+  [key: string]: unknown;
+}
 
 export interface UseStepperReturn<T extends Record<string, unknown>> {
   /** Index of the current step. */
@@ -60,7 +67,12 @@ export interface UseStepperReturn<T extends Record<string, unknown>> {
 
 export const useStepper = <T extends Record<string, unknown>>(steps: T): UseStepperReturn<T> => {
   const [index, setIndex] = useState(0);
-  const stepNames = useMemo(() => Object.keys(steps), [steps]) as StepName<T>[];
+  const stepNames = useMemo(() => {
+    return Object.keys(steps).filter((key) => {
+      const step = steps[key] as StepConfig;
+      return !step.shouldSkip;
+    });
+  }, [steps]) as StepName<T>[];
   const next = useMemo(() => stepNames[index + 1], [stepNames, index]);
   const previous = useMemo(() => stepNames[index - 1], [stepNames, index]);
 

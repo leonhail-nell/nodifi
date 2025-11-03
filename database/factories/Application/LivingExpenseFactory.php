@@ -154,4 +154,31 @@ class LivingExpenseFactory extends Factory
             'frequency' => Frequency::monthly(),
         ]);
     }
+
+    public function ownerOccupiedPropertyMaintenance(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::OwnerOccupiedPropertyMaintenance,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function investmentPropertyMaintenance(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::InvestmentPropertyMaintenance,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function otherVehicleInsurance(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::OtherVehicleInsurance,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
 }

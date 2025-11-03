@@ -5,7 +5,10 @@ import {
   CommercialAssetExpensesFormDefaults,
   EducationExpenses,
   ExpenseHeading,
+  ExpenseStep,
   ExpensesSchemaType,
+  ExpensesWizardStepper,
+  ExpensesWizardSteps,
   InsuranceExpenses,
   NavigationBack,
   OtherGeneralLivingExpenses,
@@ -27,41 +30,67 @@ import {
   useNotifications,
   useStepper,
 } from '@nodifi/ui';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-
-type Step = {
-  stepName: ExpensesWizardStepsType;
-  subtitle: string;
-};
-
-const ExpensesWizardSteps = {
-  propertyExpenses: 'propertyExpenses',
-  utilitiesAndCommunications: 'utilitiesAndCommunications',
-  insurances: 'insurances',
-  education: 'education',
-  vehicleRunningCosts: 'vehicleRunningCosts',
-  otherGeneralLiving: 'otherGeneralLiving',
-} as const;
-
-type ExpensesWizardStepsType = keyof typeof ExpensesWizardSteps;
-
-type ExpensesWizardStepper = {
-  [Key in ExpensesWizardStepsType]: Step;
-};
 
 const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
   const { application, structure, node: nodeId } = useParams();
   const { isIndividualForBusiness } = useApplicationType();
   const { data: node } = useNode(application, nodeId);
-  const { data, isSuccess } = useMonthlyLivingExpensesForPerson(application, node?.entity.id);
+  const [queryEnabled, setQueryEnabled] = useState(true);
+  const { data, isSuccess } = useMonthlyLivingExpensesForPerson(application, node?.entity.id, {
+    enabled: queryEnabled,
+  });
+
   const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpensesForPerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
   });
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
+
+  const stepperConfig: ExpensesWizardStepper = useMemo(
+    () => ({
+      propertyExpenses: {
+        stepName: ExpensesWizardSteps.propertyExpenses,
+        subtitle: 'Property Expenses',
+        shouldSkip: !data?.displayableExpenses?.propertyExpenses,
+      },
+      utilitiesAndCommunications: {
+        stepName: ExpensesWizardSteps.utilitiesAndCommunications,
+        subtitle: 'Utilities & Communications',
+        shouldSkip: false,
+      },
+      insurances: {
+        stepName: ExpensesWizardSteps.insurances,
+        subtitle: 'Insurances',
+        shouldSkip: false,
+      },
+      education: {
+        stepName: ExpensesWizardSteps.education,
+        subtitle: 'Education',
+        shouldSkip: false,
+      },
+      vehicleRunningCosts: {
+        stepName: ExpensesWizardSteps.vehicleRunningCosts,
+        subtitle: 'Vehicle Running Costs',
+        shouldSkip: !data?.displayableExpenses?.anyVehicleExpenses,
+      },
+      otherGeneralLiving: {
+        stepName: ExpensesWizardSteps.otherGeneralLiving,
+        subtitle: 'Other General Living',
+        shouldSkip: false,
+      },
+    }),
+    [data?.displayableExpenses]
+  );
+
+  const stepper = useStepper(stepperConfig);
+  const stepCount = useMemo(
+    () => Object.values(stepperConfig).filter((step) => !step.shouldSkip).length,
+    [stepperConfig]
+  );
 
   const methods = useForm<ExpensesSchemaType>({
     defaultValues: CommercialAssetExpensesFormDefaults,
@@ -74,33 +103,6 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
     setFocus,
     formState: { isDirty, isValid },
   } = methods;
-
-  const stepper = useStepper<ExpensesWizardStepper>({
-    propertyExpenses: {
-      stepName: ExpensesWizardSteps.propertyExpenses,
-      subtitle: 'Property Expenses',
-    },
-    utilitiesAndCommunications: {
-      stepName: ExpensesWizardSteps.utilitiesAndCommunications,
-      subtitle: 'Utilities & Communications',
-    },
-    insurances: {
-      stepName: ExpensesWizardSteps.insurances,
-      subtitle: 'Insurances',
-    },
-    education: {
-      stepName: ExpensesWizardSteps.education,
-      subtitle: 'Education',
-    },
-    vehicleRunningCosts: {
-      stepName: ExpensesWizardSteps.vehicleRunningCosts,
-      subtitle: 'Vehicle Running Costs',
-    },
-    otherGeneralLiving: {
-      stepName: ExpensesWizardSteps.otherGeneralLiving,
-      subtitle: 'Other General Living',
-    },
-  });
 
   const { back } = useMemo(() => {
     if (isIndividualForBusiness) {
@@ -122,7 +124,9 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
   }, [application, isIndividualForBusiness, structure, nodeId]);
 
   const handleFocusFirstInput = useCallback(
-    (step: Step) => {
+    (step?: ExpenseStep) => {
+      if (!step) return;
+
       if (step.stepName === ExpensesWizardSteps.propertyExpenses) {
         setTimeout(() => {
           setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
@@ -207,8 +211,14 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
       setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
     }, 100);
 
+    // Prevent refetching after initial load to maintain stepper initial state
+    // Ensures zeroing out values which are hidden otherwise won't be overwritten by a refetch
+    if (isSuccess) {
+      setQueryEnabled(false);
+    }
+
     return () => clearTimeout(initialFocusTimeout);
-  }, [setFocus]);
+  }, [isSuccess, setFocus]);
 
   return (
     <PageContainer size={consumer ? 'md' : 'xl'} disableGutters={false}>
@@ -217,8 +227,8 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
 
         <PageTitle
           title="Living Expenses"
-          subtitle={stepper.current.subtitle}
-          subaction={<Steps index={stepper.index} steps={6} />}
+          subtitle={stepper.current?.subtitle}
+          subaction={<Steps index={stepper.index} steps={stepCount} />}
         />
       </PageHeader>
 

@@ -4,6 +4,7 @@ import currency from 'currency.js';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { ExpensesSchemaType } from '../../../schemas';
+import { DisplayableExpenses } from '../../../types';
 import { EducationExpenses } from './EducationExpenses.component';
 import { ExpenseHeading } from './ExpenseHeading.component';
 import { InsuranceExpenses } from './InsuranceExpenses.component';
@@ -17,9 +18,16 @@ export type ExpensesProps = {
   footerTotal?: boolean;
   indent?: boolean;
   readonly?: boolean;
+  displayableExpenses?: DisplayableExpenses;
 };
 
-export const MonthlyLivingExpenses = ({ hideHeaderTotal = false }: { hideHeaderTotal?: boolean }) => {
+export const MonthlyLivingExpenses = ({
+  hideHeaderTotal = false,
+  displayableExpenses,
+}: {
+  hideHeaderTotal?: boolean;
+  displayableExpenses?: DisplayableExpenses;
+}) => {
   const methods = useFormContext<ExpensesSchemaType>();
 
   const values = methods.watch([
@@ -59,15 +67,19 @@ export const MonthlyLivingExpenses = ({ hideHeaderTotal = false }: { hideHeaderT
         sx={{ position: 'sticky', top: 0, zIndex: 1 }}
       />
 
-      <PropertyExpenses headerTotal indent />
+      {displayableExpenses?.propertyExpenses && (
+        <PropertyExpenses headerTotal indent displayableExpenses={displayableExpenses} />
+      )}
 
       <UtilitiesAndCommunicationExpenses headerTotal indent />
 
-      <InsuranceExpenses headerTotal indent />
+      <InsuranceExpenses headerTotal indent displayableExpenses={displayableExpenses} />
 
-      <EducationExpenses headerTotal indent />
+      <EducationExpenses headerTotal indent displayableExpenses={displayableExpenses} />
 
-      <VehicleRunningCostExpenses headerTotal indent />
+      {displayableExpenses?.vehicleExpenses && (
+        <VehicleRunningCostExpenses headerTotal indent displayableExpenses={displayableExpenses} />
+      )}
 
       <OtherGeneralLivingExpenses headerTotal indent />
 

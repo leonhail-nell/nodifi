@@ -153,7 +153,7 @@ export const ExpensesContent = () => {
             <BankStatementDataCard monthlyLivingExpenses={monthlyLivingExpenses} />
           </BankStatementsLoader>
 
-          <MonthlyLivingExpenses />
+          <MonthlyLivingExpenses displayableExpenses={data?.displayableExpenses} />
         </Stack>
       </FormProvider>
     </Stack>

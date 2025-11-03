@@ -85,4 +85,50 @@ class AssetKindsMap
             Kinds\Asset::homeContents(),
         ];
     }
+
+    public static function motorVehicleExpenses(): array
+    {
+        return [
+            Kinds\Asset::vehicleMotor(),
+            Kinds\Asset::motorVehicle(),
+        ];
+    }
+
+    public static function otherVehicleExpenses(): array
+    {
+        return [
+            Kinds\Asset::vehicleOther(),
+            Kinds\Asset::boat(),
+            Kinds\Asset::camperTrailer(),
+            Kinds\Asset::caravan(),
+            Kinds\Asset::heavyVehicles(),
+            Kinds\Asset::primeMover(),
+            Kinds\Asset::rigidTruck45t(),
+            Kinds\Asset::trailerTruck(),
+            Kinds\Asset::bus(),
+            Kinds\Asset::crane(),
+            Kinds\Asset::motorBike(),
+            Kinds\Asset::otherVehicle(),
+            Kinds\Asset::jetski(),
+            Kinds\Asset::motorHome(),
+            Kinds\Asset::lightTrailer(),
+            Kinds\Asset::horseFloat(),
+        ];
+    }
+
+    public static function ownerOccupiedExpenses(): array
+    {
+        return [
+            Kinds\Asset::propertyOwnerOccupied(),
+            Kinds\Asset::ownerOccupied(),
+        ];
+    }
+
+    public static function investmentPropertyExpenses(): array
+    {
+        return [
+            Kinds\Asset::propertyInvestment(),
+            Kinds\Asset::investmentProperty(),
+        ];
+    }
 }

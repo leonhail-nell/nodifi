@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Expenses\Data\Responses;
 
+use App\ApplicationForms\AssetsAndLiabilities\AssetKindsMap;
 use App\Data\Data;
 use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
@@ -54,11 +55,20 @@ final class LivingExpenseData extends Data
         public Money $petCare,
         public Money $familyMaintenance,
         public Money $otherGeneralLiving,
+        public bool $displayOwnerOccupiedExpenses = true,
+        public bool $displayInvestmentPropertyExpenses = true,
+        public bool $displayVehicleExpenses = true,
+        public bool $displayOtherVehicleExpenses = true,
+        public bool $displayDependantExpenses = true,
     ) {}
 
     public static function fromApplication(Application $application): self
     {
-        return self::fromExpense($application->expenses->first->isLivingExpense());
+        return self::fromExpense($application->expenses->first->isLivingExpense())
+            ->withDisplayableExpenses(
+                $application->peopleOnPartTree()->flatMap->assets,
+                $application->peopleOnPartTree()->map->number_of_dependants->sum() > 0,
+            );
     }
 
     public static function fromPerson(Person $person): self
@@ -113,6 +123,9 @@ final class LivingExpenseData extends Data
             petCare: $getAmount(LivingExpenseType::PetCare),
             familyMaintenance: $getAmount(LivingExpenseType::FamilyMaintenance),
             otherGeneralLiving: $getAmount(LivingExpenseType::OtherGeneralLiving),
+        )->withDisplayableExpenses(
+            $person->assets,
+            filled($person->number_of_dependants) && $person->number_of_dependants > 0,
         );
     }
 
@@ -162,6 +175,80 @@ final class LivingExpenseData extends Data
             petCare: $getAmount(LivingExpenseType::PetCare),
             familyMaintenance: $getAmount(LivingExpenseType::FamilyMaintenance),
             otherGeneralLiving: $getAmount(LivingExpenseType::OtherGeneralLiving),
+        );
+    }
+
+    /**
+     * @param  Collection<array-key, \App\Models\Application\Asset>  $assets
+     */
+    public function withDisplayableExpenses(Collection $assets, bool $hasDependents): self
+    {
+        return new self(
+            total: $this->total,
+            ownerOccupiedPropertyMaintenance: $this->ownerOccupiedPropertyMaintenance,
+            ownerOccupiedCouncilRates: $this->ownerOccupiedCouncilRates,
+            displayOwnerOccupiedExpenses: $assets->filter->hasKind(
+                ...AssetKindsMap::ownerOccupiedExpenses()
+            )->isNotEmpty()
+                || $this->ownerOccupiedPropertyMaintenance->isGreaterThan(0)
+                || $this->ownerOccupiedCouncilRates->isGreaterThan(0),
+            investmentPropertyMaintenance: $this->investmentPropertyMaintenance,
+            investmentPropertyCouncilRates: $this->investmentPropertyCouncilRates,
+            displayInvestmentPropertyExpenses: $assets->filter->hasKind(
+                ...AssetKindsMap::investmentPropertyExpenses()
+            )->isNotEmpty()
+                || $this->investmentPropertyMaintenance->isGreaterThan(0)
+                || $this->investmentPropertyCouncilRates->isGreaterThan(0),
+            bodyCorporateStrataLandTax: $this->bodyCorporateStrataLandTax,
+            electricity: $this->electricity,
+            gas: $this->gas,
+            water: $this->water,
+            phoneAndInternet: $this->phoneAndInternet,
+            payTvAndStreamingServices: $this->payTvAndStreamingServices,
+            homeAndContentsInsurance: $this->homeAndContentsInsurance,
+            motorVehicleInsurance: $this->motorVehicleInsurance,
+            otherVehicleInsurance: $this->otherVehicleInsurance,
+            healthInsurance: $this->healthInsurance,
+            sicknessAccidentIncomeLifeInsurance: $this->sicknessAccidentIncomeLifeInsurance,
+            otherInsurance: $this->otherInsurance,
+            earlyChildhoodEducation: $this->earlyChildhoodEducation,
+            publicSchooling: $this->publicSchooling,
+            privateSchooling: $this->privateSchooling,
+            displayDependantExpenses: $hasDependents
+                || $this->earlyChildhoodEducation->isGreaterThan(0)
+                || $this->publicSchooling->isGreaterThan(0)
+                || $this->privateSchooling->isGreaterThan(0),
+            higherEducationAndCourses: $this->higherEducationAndCourses,
+            motorVehicleRegistration: $this->motorVehicleRegistration,
+            motorVehicleMaintenance: $this->motorVehicleMaintenance,
+            motorVehicleFuel: $this->motorVehicleFuel,
+            displayVehicleExpenses: $assets->filter->hasKind(
+                ...AssetKindsMap::motorVehicleExpenses()
+            )->isNotEmpty()
+                || $this->motorVehicleRegistration->isGreaterThan(0)
+                || $this->motorVehicleMaintenance->isGreaterThan(0)
+                || $this->motorVehicleFuel->isGreaterThan(0)
+                || $this->motorVehicleInsurance->isGreaterThan(0),
+            otherVehicleRegistration: $this->otherVehicleRegistration,
+            otherVehicleMaintenance: $this->otherVehicleMaintenance,
+            otherVehicleFuel: $this->otherVehicleFuel,
+            displayOtherVehicleExpenses: $assets->filter->hasKind(
+                ...AssetKindsMap::otherVehicleExpenses()
+            )->isNotEmpty()
+                || $this->otherVehicleRegistration->isGreaterThan(0)
+                || $this->otherVehicleMaintenance->isGreaterThan(0)
+                || $this->otherVehicleFuel->isGreaterThan(0)
+                || $this->otherVehicleInsurance->isGreaterThan(0),
+            groceriesFoodAndAlcohol: $this->groceriesFoodAndAlcohol,
+            clothingAndPersonalCare: $this->clothingAndPersonalCare,
+            medicalAndHealth: $this->medicalAndHealth,
+            recreationAndEntertainment: $this->recreationAndEntertainment,
+            holidaysAndTravel: $this->holidaysAndTravel,
+            gambling: $this->gambling,
+            publicTransportAndParking: $this->publicTransportAndParking,
+            petCare: $this->petCare,
+            familyMaintenance: $this->familyMaintenance,
+            otherGeneralLiving: $this->otherGeneralLiving
         );
     }
 }

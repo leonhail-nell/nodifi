@@ -354,4 +354,11 @@ class PersonFactory extends Factory
             }
         });
     }
+
+    public function withDependents(int $count)
+    {
+        return $this->state(fn () => [
+            'number_of_dependants' => $count,
+        ]);
+    }
 }

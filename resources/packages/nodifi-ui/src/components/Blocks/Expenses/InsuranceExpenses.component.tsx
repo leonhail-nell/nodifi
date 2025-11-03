@@ -7,7 +7,7 @@ import { ExpenseHeading } from './ExpenseHeading.component';
 import { ExpenseItem } from './ExpenseItem.component';
 import { ExpensesProps } from './MonthlyLivingExpenses.component';
 
-export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
+export const InsuranceExpenses = ({ headerTotal, footerTotal, displayableExpenses, ...rest }: ExpensesProps) => {
   const { control, getValues, watch } = useFormContext<ExpensesSchemaType>();
   const expenseValues = watch([
     'insurances.homeAndContentsInsurance',
@@ -32,21 +32,25 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
         {...rest}
       />
 
-      <ExpenseItem
-        control={control}
-        title={'Motor Vehicle Insurance'}
-        name={'insurances.motorVehicleInsurance'}
-        value={getValues('insurances.motorVehicleInsurance')}
-        {...rest}
-      />
+      {displayableExpenses?.vehicleExpenses && (
+        <ExpenseItem
+          control={control}
+          title={'Motor Vehicle Insurance'}
+          name={'insurances.motorVehicleInsurance'}
+          value={getValues('insurances.motorVehicleInsurance')}
+          {...rest}
+        />
+      )}
 
-      <ExpenseItem
-        control={control}
-        title={'Other Vehicle Insurance'}
-        name={'insurances.otherVehicleInsurance'}
-        value={getValues('insurances.otherVehicleInsurance')}
-        {...rest}
-      />
+      {displayableExpenses?.otherVehicleExpenses && (
+        <ExpenseItem
+          control={control}
+          title={'Other Vehicle Insurance'}
+          name={'insurances.otherVehicleInsurance'}
+          value={getValues('insurances.otherVehicleInsurance')}
+          {...rest}
+        />
+      )}
 
       <ExpenseItem
         control={control}

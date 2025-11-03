@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { ExpensesWizardSteps } from '../../../constants';
 import { UseStepperReturn } from '../../../hooks/useStepper';
-import { ExpensesWizardStepper } from '../../../types';
+import { DisplayableExpenses, ExpensesWizardStepper } from '../../../types';
 import { EducationExpenses } from '../../Blocks/Expenses/EducationExpenses.component';
 import { ExpenseHeading } from '../../Blocks/Expenses/ExpenseHeading.component';
 import { InsuranceExpenses } from '../../Blocks/Expenses/InsuranceExpenses.component';
@@ -13,9 +13,10 @@ import { VehicleRunningCostExpenses } from '../../Blocks/Expenses/VehicleRunning
 interface ExpensesWizardContentProps {
   consumer?: boolean;
   stepper: UseStepperReturn<ExpensesWizardStepper>;
+  displayableExpenses?: DisplayableExpenses;
 }
 
-export const ExpensesWizardContent = ({ consumer, stepper }: ExpensesWizardContentProps) => {
+export const ExpensesWizardContent = ({ consumer, stepper, displayableExpenses }: ExpensesWizardContentProps) => {
   return (
     <Stack spacing={3}>
       {consumer && (
@@ -26,13 +27,21 @@ export const ExpensesWizardContent = ({ consumer, stepper }: ExpensesWizardConte
 
       <Box>
         {!consumer && <ExpenseHeading title={'Type'} value={'Monthly Total'} background />}
-        {stepper.isCurrent(ExpensesWizardSteps.propertyExpenses) && <PropertyExpenses footerTotal />}
+        {stepper.isCurrent(ExpensesWizardSteps.propertyExpenses) && (
+          <PropertyExpenses footerTotal displayableExpenses={displayableExpenses} />
+        )}
         {stepper.isCurrent(ExpensesWizardSteps.utilitiesAndCommunications) && (
           <UtilitiesAndCommunicationExpenses footerTotal />
         )}
-        {stepper.isCurrent(ExpensesWizardSteps.insurances) && <InsuranceExpenses footerTotal />}
-        {stepper.isCurrent(ExpensesWizardSteps.education) && <EducationExpenses footerTotal />}
-        {stepper.isCurrent(ExpensesWizardSteps.vehicleRunningCosts) && <VehicleRunningCostExpenses footerTotal />}
+        {stepper.isCurrent(ExpensesWizardSteps.insurances) && (
+          <InsuranceExpenses footerTotal displayableExpenses={displayableExpenses} />
+        )}
+        {stepper.isCurrent(ExpensesWizardSteps.education) && (
+          <EducationExpenses footerTotal displayableExpenses={displayableExpenses} />
+        )}
+        {stepper.isCurrent(ExpensesWizardSteps.vehicleRunningCosts) && (
+          <VehicleRunningCostExpenses footerTotal displayableExpenses={displayableExpenses} />
+        )}
         {stepper.isCurrent(ExpensesWizardSteps.otherGeneralLiving) && <OtherGeneralLivingExpenses footerTotal />}
       </Box>
     </Stack>

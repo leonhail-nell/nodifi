@@ -90,6 +90,7 @@ const CommercialAssetExpensesIndex = () => {
             accommodationExpenses={accommodationExpenses}
             accommodationExpense={accommodationExpense}
             onEditAccommodationExpense={handleEditAccommodationExpense}
+            displayableExpenses={data?.displayableExpenses}
           />
         </FormProvider>
       </PageContent>

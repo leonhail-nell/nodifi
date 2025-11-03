@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useNode } from '../../hooks';
 import { ExpensesSchemaType } from '../../schemas';
+import { DisplayableExpenses } from '../../types';
 import { BankStatementsLoader } from '../BankStatements/BankStatementsLoader.component';
 import { AccommodationExpenses } from '../Blocks/Expenses/AccommodationExpenses.component';
 import { EditAccommodationExpensesDrawer } from '../Blocks/Expenses/EditAccommodationExpensesDrawer.component';
@@ -15,6 +16,7 @@ interface CommercialAssetExpensesIndexContentProps {
   accommodationExpenses?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData[];
   accommodationExpense?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData;
   onEditAccommodationExpense?: (data: App.ApplicationForms.Expenses.Data.Responses.ExpenseData) => void;
+  displayableExpenses?: DisplayableExpenses;
 }
 
 export const CommercialAssetExpensesIndexContent = ({
@@ -22,6 +24,7 @@ export const CommercialAssetExpensesIndexContent = ({
   accommodationExpenses,
   accommodationExpense,
   onEditAccommodationExpense,
+  displayableExpenses,
 }: CommercialAssetExpensesIndexContentProps) => {
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
@@ -67,7 +70,7 @@ export const CommercialAssetExpensesIndexContent = ({
           <BankStatementDataCard monthlyLivingExpenses={monthlyLivingExpenses} />
         </BankStatementsLoader>
 
-        <MonthlyLivingExpenses />
+        <MonthlyLivingExpenses displayableExpenses={displayableExpenses} />
       </Stack>
     </Stack>
   );

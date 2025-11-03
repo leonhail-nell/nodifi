@@ -36,6 +36,7 @@ export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) =
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.clientPortal(application) });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.documentCollection(application) });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.people(application) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.expenses.living(application) });
 
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],

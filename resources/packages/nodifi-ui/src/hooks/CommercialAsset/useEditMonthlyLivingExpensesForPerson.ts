@@ -31,6 +31,7 @@ export const useEditMonthlyLivingExpensesForPerson = ({ onSuccess, onError }: Us
     },
     onSuccess: (_, { application, person }) => {
       onSuccess?.();
+
       queryClient.resetQueries({
         queryKey: queryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
       });

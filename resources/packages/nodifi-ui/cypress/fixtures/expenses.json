@@ -147,7 +147,12 @@
     "otherGeneralLiving": {
       "value": "0.00",
       "currency": "$0.00"
-    }
+    },
+    "displayOwnerOccupiedExpenses": true,
+    "displayInvestmentPropertyExpenses": true,
+    "displayVehicleExpenses": true,
+    "displayOtherVehicleExpenses": true,
+    "displayDependantExpenses": true
   },
   "get": {
     "total": {
@@ -297,7 +302,12 @@
     "otherGeneralLiving": {
       "value": "100.00",
       "currency": "$100.00"
-    }
+    },
+    "displayOwnerOccupiedExpenses": true,
+    "displayInvestmentPropertyExpenses": true,
+    "displayVehicleExpenses": true,
+    "displayOtherVehicleExpenses": true,
+    "displayDependantExpenses": true
   },
   "patch": {
     "total": {
@@ -447,6 +457,11 @@
     "otherGeneralLiving": {
       "value": "100.00",
       "currency": "$100.00"
-    }
+    },
+    "displayOwnerOccupiedExpenses": true,
+    "displayInvestmentPropertyExpenses": true,
+    "displayVehicleExpenses": true,
+    "displayOtherVehicleExpenses": true,
+    "displayDependantExpenses": true
   }
 }

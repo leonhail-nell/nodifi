@@ -160,7 +160,7 @@ const NodePersonExpenses = () => {
 
         <Stack marginX={-2}>
           <FormProvider {...methods}>
-            <MonthlyLivingExpenses />
+            <MonthlyLivingExpenses displayableExpenses={data?.displayableExpenses} />
           </FormProvider>
         </Stack>
       </PageContent>

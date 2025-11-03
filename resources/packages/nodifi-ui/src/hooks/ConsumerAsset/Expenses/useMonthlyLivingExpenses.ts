@@ -1,10 +1,13 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 import { ExpensesSchemaType } from '../../../schemas';
+import { DisplayableExpenses } from '../../../types';
 
 const transformLivingExpensesResponse = (
   data: App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData
-): ExpensesSchemaType => {
+): ExpensesSchemaType & {
+  displayableExpenses: DisplayableExpenses;
+} => {
   const utilisePlaceholder = (value: string) => {
     return value === '0.00' ? '' : value;
   };
@@ -59,10 +62,19 @@ const transformLivingExpensesResponse = (
       familyMaintenance: utilisePlaceholder(data.familyMaintenance.value),
       otherGeneralLiving: utilisePlaceholder(data.otherGeneralLiving.value),
     },
+    displayableExpenses: {
+      dependantExpenses: data.displayDependantExpenses,
+      ownerOccupiedExpenses: data.displayOwnerOccupiedExpenses,
+      investmentPropertyExpenses: data.displayInvestmentPropertyExpenses,
+      propertyExpenses: data.displayOwnerOccupiedExpenses || data.displayInvestmentPropertyExpenses,
+      vehicleExpenses: data.displayVehicleExpenses,
+      otherVehicleExpenses: data.displayOtherVehicleExpenses,
+      anyVehicleExpenses: data.displayVehicleExpenses || data.displayOtherVehicleExpenses,
+    },
   };
 };
 
-export const useMonthlyLivingExpenses = (application?: string) => {
+export const useMonthlyLivingExpenses = (application?: string, options?: { enabled?: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'expenses', 'living'],
     queryFn: () =>
@@ -70,6 +82,6 @@ export const useMonthlyLivingExpenses = (application?: string) => {
         `applications/${application}/forms/expenses/living`
       ),
     select: transformLivingExpensesResponse,
-    enabled: !!application,
+    enabled: !!application && options?.enabled,
   });
 };

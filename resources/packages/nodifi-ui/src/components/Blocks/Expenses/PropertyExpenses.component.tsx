@@ -7,7 +7,7 @@ import { ExpenseHeading } from './ExpenseHeading.component';
 import { ExpenseItem } from './ExpenseItem.component';
 import { ExpensesProps } from './MonthlyLivingExpenses.component';
 
-export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
+export const PropertyExpenses = ({ headerTotal, footerTotal, displayableExpenses, ...rest }: ExpensesProps) => {
   const { getValues, watch, control } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
@@ -24,37 +24,43 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
     <Stack divider={<Divider />}>
       {headerTotal && <ExpenseHeading title={'Property Expenses'} value={total} />}
 
-      <ExpenseItem
-        control={control}
-        title={'Owner Occupied Property Maintenance'}
-        name={'propertyExpenses.ownerOccupiedPropertyMaintenance'}
-        value={getValues('propertyExpenses.ownerOccupiedPropertyMaintenance')}
-        {...rest}
-      />
+      {displayableExpenses?.ownerOccupiedExpenses && (
+        <Stack divider={<Divider />}>
+          <ExpenseItem
+            control={control}
+            title={'Owner Occupied Property Maintenance'}
+            name={'propertyExpenses.ownerOccupiedPropertyMaintenance'}
+            value={getValues('propertyExpenses.ownerOccupiedPropertyMaintenance')}
+            {...rest}
+          />
+          <ExpenseItem
+            control={control}
+            title={'Owner Occupied Council Rates'}
+            name={'propertyExpenses.ownerOccupiedCouncilRates'}
+            value={getValues('propertyExpenses.ownerOccupiedCouncilRates')}
+            {...rest}
+          />
+        </Stack>
+      )}
 
-      <ExpenseItem
-        control={control}
-        title={'Owner Occupied Council Rates'}
-        name={'propertyExpenses.ownerOccupiedCouncilRates'}
-        value={getValues('propertyExpenses.ownerOccupiedCouncilRates')}
-        {...rest}
-      />
-
-      <ExpenseItem
-        control={control}
-        title={'Investment Property Maintenance'}
-        name={'propertyExpenses.investmentPropertyMaintenance'}
-        value={getValues('propertyExpenses.investmentPropertyMaintenance')}
-        {...rest}
-      />
-
-      <ExpenseItem
-        control={control}
-        title={'Investment Property Council Rates'}
-        name={'propertyExpenses.investmentPropertyCouncilRates'}
-        value={getValues('propertyExpenses.investmentPropertyCouncilRates')}
-        {...rest}
-      />
+      {displayableExpenses?.investmentPropertyExpenses && (
+        <Stack divider={<Divider />}>
+          <ExpenseItem
+            control={control}
+            title={'Investment Property Maintenance'}
+            name={'propertyExpenses.investmentPropertyMaintenance'}
+            value={getValues('propertyExpenses.investmentPropertyMaintenance')}
+            {...rest}
+          />
+          <ExpenseItem
+            control={control}
+            title={'Investment Property Council Rates'}
+            name={'propertyExpenses.investmentPropertyCouncilRates'}
+            value={getValues('propertyExpenses.investmentPropertyCouncilRates')}
+            {...rest}
+          />
+        </Stack>
+      )}
 
       <ExpenseItem
         control={control}

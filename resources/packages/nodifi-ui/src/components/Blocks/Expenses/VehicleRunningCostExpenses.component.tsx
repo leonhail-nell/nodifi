@@ -7,7 +7,12 @@ import { ExpenseHeading } from './ExpenseHeading.component';
 import { ExpenseItem } from './ExpenseItem.component';
 import { ExpensesProps } from './MonthlyLivingExpenses.component';
 
-export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
+export const VehicleRunningCostExpenses = ({
+  headerTotal,
+  footerTotal,
+  displayableExpenses,
+  ...rest
+}: ExpensesProps) => {
   const { getValues, control, watch } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
@@ -25,53 +30,57 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
     <Stack divider={<Divider />}>
       {headerTotal && <ExpenseHeading title={'Vehicle Running Costs'} value={total} />}
 
-      <ExpenseItem
-        control={control}
-        title={'Motor Vehicle Registration'}
-        name={'vehicleRunningCosts.motorVehicleRegistration'}
-        value={getValues('vehicleRunningCosts.motorVehicleRegistration')}
-        {...rest}
-      />
+      {displayableExpenses?.vehicleExpenses && (
+        <Stack divider={<Divider />}>
+          <ExpenseItem
+            control={control}
+            title={'Motor Vehicle Registration'}
+            name={'vehicleRunningCosts.motorVehicleRegistration'}
+            value={getValues('vehicleRunningCosts.motorVehicleRegistration')}
+            {...rest}
+          />
+          <ExpenseItem
+            control={control}
+            title={'Motor Vehicle Maintenance'}
+            name={'vehicleRunningCosts.motorVehicleMaintenance'}
+            value={getValues('vehicleRunningCosts.motorVehicleMaintenance')}
+            {...rest}
+          />
+          <ExpenseItem
+            control={control}
+            title={'Motor Vehicle Fuel'}
+            name={'vehicleRunningCosts.motorVehicleFuel'}
+            value={getValues('vehicleRunningCosts.motorVehicleFuel')}
+            {...rest}
+          />
+        </Stack>
+      )}
 
-      <ExpenseItem
-        control={control}
-        title={'Motor Vehicle Maintenance'}
-        name={'vehicleRunningCosts.motorVehicleMaintenance'}
-        value={getValues('vehicleRunningCosts.motorVehicleMaintenance')}
-        {...rest}
-      />
-
-      <ExpenseItem
-        control={control}
-        title={'Motor Vehicle Fuel'}
-        name={'vehicleRunningCosts.motorVehicleFuel'}
-        value={getValues('vehicleRunningCosts.motorVehicleFuel')}
-        {...rest}
-      />
-
-      <ExpenseItem
-        control={control}
-        title={'Other Vehicle Registration'}
-        name={'vehicleRunningCosts.otherVehicleRegistration'}
-        value={getValues('vehicleRunningCosts.otherVehicleRegistration')}
-        {...rest}
-      />
-
-      <ExpenseItem
-        control={control}
-        title={'Other Vehicle Maintenance'}
-        name={'vehicleRunningCosts.otherVehicleMaintenance'}
-        value={getValues('vehicleRunningCosts.otherVehicleMaintenance')}
-        {...rest}
-      />
-
-      <ExpenseItem
-        control={control}
-        title={'Other Vehicle Fuel'}
-        name={'vehicleRunningCosts.otherVehicleFuel'}
-        value={getValues('vehicleRunningCosts.otherVehicleFuel')}
-        {...rest}
-      />
+      {displayableExpenses?.otherVehicleExpenses && (
+        <Stack divider={<Divider />}>
+          <ExpenseItem
+            control={control}
+            title={'Other Vehicle Registration'}
+            name={'vehicleRunningCosts.otherVehicleRegistration'}
+            value={getValues('vehicleRunningCosts.otherVehicleRegistration')}
+            {...rest}
+          />
+          <ExpenseItem
+            control={control}
+            title={'Other Vehicle Maintenance'}
+            name={'vehicleRunningCosts.otherVehicleMaintenance'}
+            value={getValues('vehicleRunningCosts.otherVehicleMaintenance')}
+            {...rest}
+          />
+          <ExpenseItem
+            control={control}
+            title={'Other Vehicle Fuel'}
+            name={'vehicleRunningCosts.otherVehicleFuel'}
+            value={getValues('vehicleRunningCosts.otherVehicleFuel')}
+            {...rest}
+          />
+        </Stack>
+      )}
 
       {footerTotal && <ExpenseHeading title={'Total'} value={total} background />}
     </Stack>

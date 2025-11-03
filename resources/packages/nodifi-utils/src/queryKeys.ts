@@ -56,6 +56,10 @@ export const queryKeys = {
         primary: (application: string) =>
           [...queryKeys.applications.show(application), 'forms', 'commercial-scenarios', 'primary'] as const,
       },
+      expenses: {
+        all: (application: string) => [...queryKeys.applications.show(application), 'forms', 'expenses'] as const,
+        living: (application: string) => [...queryKeys.applications.forms.expenses.all(application), 'living'] as const,
+      },
     },
     enablement: {
       all: (application: string) => [...queryKeys.applications.show(application), 'enablement'] as const,
