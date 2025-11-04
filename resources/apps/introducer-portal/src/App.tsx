@@ -1,3 +1,5 @@
+import '@/css/fonts';
+import '@/css/styles.css';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
