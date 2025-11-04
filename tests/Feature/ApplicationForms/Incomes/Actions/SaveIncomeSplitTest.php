@@ -30,7 +30,7 @@ it('saves the income split', function () {
         $data
     ));
 
-    expect($traveller->income)
+    expect($traveller->income->refresh())
         ->primary_income_split->toBe(30)
         ->people->count()->toBe(2);
 });
@@ -53,7 +53,7 @@ it('ignores the split percentage when there is not two people on the application
         $data
     ));
 
-    expect($traveller->income)
+    expect($traveller->income->refresh())
         ->primary_income_split->toBe(100)
         ->people->count()->toBe(1);
 });
@@ -99,7 +99,169 @@ it('saves a previously split income', function () {
         $data
     ));
 
-    expect($traveller->income)
+    expect($traveller->income->refresh())
         ->primary_income_split->toBe(100)
         ->people->count()->toBe(1);
+});
+
+it('saves rental income to secondary person', function () {
+    $data = IncomeFormData::fromIncome(Income::factory()
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+            'primary_income_split' => 0,
+        ]));
+
+    $application = Application::factory()->consumerNonBorrowingSpouse()->create();
+    $secondaryApplicant = $application->people->first(fn ($person) => ! $person->isPrimaryApplicant());
+
+    $rentalIncome = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $traveller = (new SaveIncomeSplit())->__invoke(new IncomeFormTraveller(
+        $rentalIncome,
+        $data,
+        $secondaryApplicant
+    ));
+
+    expect($traveller->data->incomeSplit)
+        ->primaryPerson->percentage->toBe(0)
+        ->secondaryPerson->percentage->toBe(100);
+
+    expect($traveller->income)
+        ->primary_income_split->toBe(0)
+        ->people->first()->isSecondaryPerson()->toBe(true);
+});
+
+it('assigns the income to the second person if percentage is 0', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $rentalIncome = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $data = IncomeFormData::fromIncome(Income::factory()->centrelink()->create());
+    $data->incomeSplit->splitRentalIncome = true;
+    $data->incomeSplit->primaryPerson->percentage = 0;
+
+    new SaveIncomeSplit()->__invoke(new IncomeFormTraveller(
+        $rentalIncome,
+        $data,
+        $application->primaryApplicant(),
+    ));
+
+    expect($rentalIncome->refresh())
+        ->primary_income_split->toBe(0)
+        ->people->toHaveCount(1)
+        ->people->get(0)->id->toBe($application->secondaryPerson()->id);
+});
+
+it('assigns the income to the primary person if percentage is 100', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $rentalIncome = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $data = IncomeFormData::fromIncome(Income::factory()->centrelink()->create());
+    $data->incomeSplit->splitRentalIncome = true;
+    $data->incomeSplit->primaryPerson->percentage = 100;
+
+    new SaveIncomeSplit()->__invoke(new IncomeFormTraveller(
+        $rentalIncome,
+        $data,
+        $application->primaryApplicant(),
+    ));
+
+    expect($rentalIncome->refresh())
+        ->primary_income_split->toBe(100)
+        ->people->toHaveCount(1)
+        ->people->get(0)->id->toBe($application->primaryApplicant()->id);
+});
+
+it('assigns the income to the second person if income is not split and is for the second person', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $rentalIncome = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $data = IncomeFormData::fromIncome(Income::factory()->centrelink()->create());
+    $data->incomeSplit->splitRentalIncome = false;
+    $data->incomeSplit->primaryPerson->percentage = 50;
+
+    new SaveIncomeSplit()->__invoke(new IncomeFormTraveller(
+        $rentalIncome,
+        $data,
+        $application->secondaryPerson(),
+    ));
+
+    expect($rentalIncome->refresh())
+        ->primary_income_split->toBe(0)
+        ->people->toHaveCount(1)
+        ->people->get(0)->id->toBe($application->secondaryPerson()->id);
+});
+
+it('assigns the income to the primary person if income is not split and is for the primary person', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $rentalIncome = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $data = IncomeFormData::fromIncome(Income::factory()->centrelink()->create());
+    $data->incomeSplit->splitRentalIncome = false;
+    $data->incomeSplit->primaryPerson->percentage = 50;
+
+    new SaveIncomeSplit()->__invoke(new IncomeFormTraveller(
+        $rentalIncome,
+        $data,
+        $application->primaryApplicant(),
+    ));
+
+    expect($rentalIncome->refresh())
+        ->primary_income_split->toBe(100)
+        ->people->toHaveCount(1)
+        ->people->get(0)->id->toBe($application->primaryApplicant()->id);
+});
+
+it('does not split an income if there is only one person on the application', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $rentalIncome = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $data = IncomeFormData::fromIncome(Income::factory()->centrelink()->create());
+    $data->incomeSplit->splitRentalIncome = true;
+    $data->incomeSplit->primaryPerson->percentage = 50;
+
+    new SaveIncomeSplit()->__invoke(new IncomeFormTraveller(
+        $rentalIncome,
+        $data,
+        $application->primaryApplicant(),
+    ));
+
+    expect($rentalIncome->refresh())
+        ->primary_income_split->toBe(100)
+        ->people->toHaveCount(1)
+        ->people->get(0)->id->toBe($application->primaryApplicant()->id);
 });

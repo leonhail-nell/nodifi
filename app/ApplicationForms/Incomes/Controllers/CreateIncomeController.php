@@ -34,7 +34,7 @@ class CreateIncomeController
             IncomeSituation::from($request->input('situation')),
         );
 
-        return Pipeline::send($request->asTraveller($income))
+        return Pipeline::send($request->asTraveller($income, $person))
             ->via('handle')
             ->through([
                 SaveIncomeOverview::class,

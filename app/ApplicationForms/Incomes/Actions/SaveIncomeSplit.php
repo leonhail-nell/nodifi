@@ -16,8 +16,13 @@ class SaveIncomeSplit extends SaveIncomeAction
             return $traveller;
         }
 
+        $default = $traveller->person?->isSecondaryPerson() ? 0 : 100;
+
         IncomeSplit::make($traveller->income)
-            ->split($traveller->data->incomeSplit->primaryPerson->percentage ?: 100);
+            ->split($traveller->data->incomeSplit->splitRentalIncome
+                ? $traveller->data->incomeSplit->primaryPerson->percentage
+                : $default
+            );
 
         return $traveller;
     }

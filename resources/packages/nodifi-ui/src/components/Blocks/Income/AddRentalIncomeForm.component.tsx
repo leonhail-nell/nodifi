@@ -138,6 +138,7 @@ export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormPro
       {twoApplicants && (
         <AddRentalIncomeFormSplitIncome
           showSplitIncomeSection={twoApplicants}
+          primaryApplicant={applicants[0]}
           applicantOneName="Primary Applicant"
           applicantTwoName="Secondary Applicant"
         />

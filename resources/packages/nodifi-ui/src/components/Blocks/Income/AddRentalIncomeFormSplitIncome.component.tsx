@@ -12,6 +12,7 @@ import {
 import { formatCurrency } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { IncomeSplitFormSchemaType, IndividualIncomeDetailsFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
@@ -24,12 +25,14 @@ type AddRentalIncomeFormSplitIncomeProps = {
   applicantOneName?: string;
   applicantTwoName?: string;
   showSplitIncomeSection: boolean;
+  primaryApplicant: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 };
 
 export const AddRentalIncomeFormSplitIncome = ({
   showSplitIncomeSection,
   applicantOneName,
   applicantTwoName,
+  primaryApplicant,
 }: AddRentalIncomeFormSplitIncomeProps) => {
   const {
     control,
@@ -45,6 +48,8 @@ export const AddRentalIncomeFormSplitIncome = ({
     'incomeSplit.primaryPerson.percentage',
   ]);
 
+  const { person: applicantId } = useParams();
+
   const incomeSplitError = useMemo(
     () => Number(primaryApplicantAmount) > Number(incomeAmount),
     [incomeAmount, primaryApplicantAmount]
@@ -59,6 +64,11 @@ export const AddRentalIncomeFormSplitIncome = ({
     const percentage = (Number(secondaryApplicantAmount) / Number(incomeAmount)) * 100;
     return isNaN(percentage) ? '0' : percentage.toFixed(2);
   }, [incomeAmount, secondaryApplicantAmount]);
+
+  const isPrimaryApplicant = useMemo(
+    () => applicantId === primaryApplicant.entity.id,
+    [applicantId, primaryApplicant.entity.id]
+  );
 
   const handlePrimaryApplicantAmountChange = useCallback(
     (value: string) => {
@@ -77,9 +87,9 @@ export const AddRentalIncomeFormSplitIncome = ({
   );
 
   const handleSplitRentalIncomeChange = useCallback(() => {
-    setValue('incomeSplit.primaryPerson.percentage', '100');
-    handlePrimaryApplicantPercentageChange('100');
-  }, [setValue, handlePrimaryApplicantPercentageChange]);
+    setValue('incomeSplit.primaryPerson.percentage', isPrimaryApplicant ? '100' : '0');
+    handlePrimaryApplicantPercentageChange(isPrimaryApplicant ? '100' : '0');
+  }, [setValue, handlePrimaryApplicantPercentageChange, isPrimaryApplicant]);
 
   useEffect(() => {
     if (dirtyFields.individualIncomeDetails?.incomeAmount) {

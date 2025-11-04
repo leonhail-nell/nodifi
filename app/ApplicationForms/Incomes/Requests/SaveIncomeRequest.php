@@ -24,11 +24,12 @@ use Illuminate\Validation\Rules\Enum;
 
 class SaveIncomeRequest extends FormRequest
 {
-    public function asTraveller(Income $income): IncomeFormTraveller
+    public function asTraveller(Income $income, Person $person): IncomeFormTraveller
     {
         return new IncomeFormTraveller(
             income: $income,
-            data: IncomeFormData::fromRequest($this)
+            data: IncomeFormData::fromRequest($this),
+            person: $person,
         );
     }
 
