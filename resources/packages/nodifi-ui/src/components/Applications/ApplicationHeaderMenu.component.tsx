@@ -240,12 +240,16 @@ export const ApplicationHeaderMenu = ({
             },
           ]
         : []),
-      {
-        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
-        label: 'Send Fact Find',
-        onClick: handleSendFactFind,
-        icon: <QuizOutlinedIcon />,
-      },
+      ...(!currentUser?.user.features.clientPortal
+        ? [
+            {
+              disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
+              label: 'Send Fact Find',
+              onClick: handleSendFactFind,
+              icon: <QuizOutlinedIcon />,
+            },
+          ]
+        : []),
       ...(applicationData?.applicationUserContext?.isDocumentCollectionAvailable
         ? [
             {
