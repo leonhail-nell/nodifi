@@ -448,7 +448,7 @@ trait BidPDF
         } else {
             $data['type'] = Helpers::getKindNames($income);
             $data['situation'] = $income->employment_situation;
-            $data['amount'] = $income->net_monthly_amount;
+            $data['amount'] = $income->net_monthly_amount + $income->commission_monthly_net;
         }
 
         return $data;
