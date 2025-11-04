@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Console\Commands\Insights;
 
 use App\Insights\Actions\ConverseWithBedrock;
-use App\Insights\Actions\RetrieveKnowledgeBaseDocuments;
+use App\Insights\Actions\DecomposeQuery;
+use App\Insights\Actions\RetrieveQueries;
 use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
@@ -22,16 +23,19 @@ final class CreateEvaluation extends Command
 {
     protected $signature = 'insights:create-evaluation-output
         {knowledge-base-identifier : The knowledge base identifier to use}
-        {prompt : The ID of the prompt to use when generating a response}
+        {application-type=Consumer Asset : The application type to use}
         {input-file=storage/evaluation/dataset.jsonl : The file to use for processing}
         {output-file=storage/evaluation/dataset_with_outputs.jsonl : The file to write the output to}
     ';
 
     protected $description = 'Creates an evaluation output';
 
+    protected InsightsInteraction $interaction;
+
     public function __construct(
-        private RetrieveKnowledgeBaseDocuments $retrieveKnowledgeBaseDocuments,
         private ConverseWithBedrock $converseWithBedrock,
+        private DecomposeQuery $decomposeQuery,
+        private RetrieveQueries $retrieveQueries,
     ) {
         parent::__construct();
     }
@@ -46,9 +50,19 @@ final class CreateEvaluation extends Command
         $conversations = $this->parseJsonlFile($inputFile);
         $this->info('Parsing complete! Total conversations: '.$conversations->count());
 
-        $processedConversations = $this->processConversations($conversations);
+        $output = DB::transaction(function () use ($conversations) {
+            $this->interaction = $this->createRequiredModels();
 
-        $this->writeJsonlFile($outputFile, $processedConversations);
+            $this->info('Parsing complete! Total conversations: '.$conversations->count());
+
+            $processedConversations = $this->processConversations($conversations);
+
+            DB::rollBack();
+
+            return $processedConversations;
+        });
+
+        $this->writeJsonlFile($outputFile, $output);
         $this->info('Processing complete! Output written to: '.$outputFile);
 
         return self::SUCCESS;
@@ -81,10 +95,21 @@ final class CreateEvaluation extends Command
 
             try {
                 $content = $turn['prompt']['content'][0]['text'];
-                $documents = $this->retrieveKnowledgeBaseDocuments($content);
-                $assistantResponse = $this->generateAssistantResponse($content, $documents);
 
-                $turn['output'] = $this->buildOutputStructure($assistantResponse, $documents);
+                $queries = $this->decomposeQuery->__invoke($content, $this->interaction);
+
+                /** @var \App\Nodifi\BrokerBible\Enums\ApplicationType $applicationType */
+                $applicationType = $this->interaction->application_types?->first() ?? throw new Exception('No application type found');
+
+                $retrieveResults = $this->retrieveQueries->__invoke(
+                    queries: $queries,
+                    knowledgeBase: KnowledgeBase::LenderFacets,
+                    applicationType: $applicationType
+                );
+
+                $assistantResponse = $this->generateAssistantResponse($content, $retrieveResults);
+
+                $turn['output'] = $this->buildOutputStructure($assistantResponse, $retrieveResults);
 
                 $this->info('Turn processed successfully');
 
@@ -97,29 +122,15 @@ final class CreateEvaluation extends Command
         });
     }
 
-    private function retrieveKnowledgeBaseDocuments(string $content): Collection
-    {
-        return $this->retrieveKnowledgeBaseDocuments->__invoke(
-            content: $content,
-            knowledgeBase: KnowledgeBase::LenderFacets
-        );
-    }
-
     private function generateAssistantResponse(string $content, Collection $documents): string
     {
-        return DB::transaction(function () use ($content, $documents) {
-            $interaction = $this->createRequiredModels();
+        $result = $this->converseWithBedrock->converse(
+            content: $content,
+            interaction: $this->interaction,
+            retrieveResults: $documents,
+        );
 
-            $result = $this->converseWithBedrock->converse(
-                content: $content,
-                interaction: $interaction,
-                retrieveResults: $documents,
-            );
-
-            DB::rollBack();
-
-            return $result->get('output')['message']['content'][0]['text'];
-        });
+        return $result->get('output')['message']['content'][0]['text'];
     }
 
     private function createRequiredModels(): InsightsInteraction
@@ -131,6 +142,7 @@ final class CreateEvaluation extends Command
             'insight' => Insight::KnowledgeBase,
             'llm_model' => LlmModel::ClaudeSonnet4,
             'knowledge_base' => KnowledgeBase::LenderFacets,
+            'application_types' => [$this->argument('application-type')],
         ]);
     }
 
@@ -157,7 +169,7 @@ final class CreateEvaluation extends Command
                 'loan_type' => $result->metadata->loanType,
                 'applicant_type' => $result->metadata->applicantType,
             ],
-        ])->toArray();
+        ])->values()->toArray();
     }
 
     private function parseJsonlFile(string $filePath): LazyCollection

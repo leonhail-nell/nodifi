@@ -21,9 +21,9 @@ final class BedrockRetrieveResultMetadata extends Data
     {
         return new self(
             lender: $data['lender'] ?? null,
-            facetName: $data['facet_name'] ?? null,
+            facetName: $data['source'] ?? null,
             sourceId: $data['x-amz-bedrock-kb-chunk-id'] ?? null,
-            facetType: $data['facet_type'] ?? null,
+            facetType: $data['type'] ?? null,
             loanType: $data['loan_type'] ?? null,
             applicantType: $data['applicant_type'] ?? null,
         );
