@@ -1,5 +1,6 @@
 import Clear from '@mui/icons-material/Clear';
 import { Button, IconButton, InputBase, Stack, Typography } from '@mui/material';
+import { InsightsEnumsFeedbackRating, TypeOfInsightsEnumsFeedbackRating } from '@nodifi/types';
 import { EasingValue, Motion } from '@nodifi/ui';
 import { useLayoutEffect, useRef, useState } from 'react';
 
@@ -9,6 +10,7 @@ type MessageFeedbackFormProps = {
   onSubmit: (comment: string) => void;
   isSubmitting?: boolean;
   isOpen?: boolean;
+  rating?: TypeOfInsightsEnumsFeedbackRating | null;
 };
 
 export const MessageFeedbackForm = ({
@@ -17,6 +19,7 @@ export const MessageFeedbackForm = ({
   onSubmit,
   isSubmitting,
   isOpen,
+  rating,
 }: MessageFeedbackFormProps) => {
   const [comment, setComment] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,7 +56,8 @@ export const MessageFeedbackForm = ({
         sx={(theme) => ({
           borderRadius: 2,
           marginTop: 0.5,
-          borderColor: theme.palette.grey[300],
+          borderColor:
+            rating === InsightsEnumsFeedbackRating.Helpful ? theme.palette.success.main : theme.palette.error.main,
           borderWidth: 1,
           borderStyle: 'solid',
           backgroundColor: 'white',
@@ -81,7 +85,13 @@ export const MessageFeedbackForm = ({
         />
 
         <Stack direction={'row-reverse'}>
-          <Button variant={'light'} size={'small'} onClick={handleSubmit} loading={isSubmitting}>
+          <Button
+            variant={'light'}
+            size={'small'}
+            onClick={handleSubmit}
+            loading={isSubmitting}
+            sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}
+          >
             Submit Feedback
           </Button>
         </Stack>

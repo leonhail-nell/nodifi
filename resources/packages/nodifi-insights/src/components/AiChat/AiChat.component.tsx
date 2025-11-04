@@ -31,7 +31,8 @@ type AiChatProps = {
 };
 
 export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
-  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose } = useKnowledgeBaseChat();
+  const { isFullscreen, handleFullscreen, handleExitFullscreen, handleClose, setHasExistingConversation } =
+    useKnowledgeBaseChat();
   const interactionIdRef = useRef(interactionId);
   const [hasSeenWelcome, setHasSeenWelcome] = useState(false);
   const [input, setInput] = useState('');
@@ -178,7 +179,8 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
     setApplicationType(NodifiBrokerBibleEnumsApplicationType.ConsumerAsset);
     setSettings({ systemRole: null, taskPrompt: null, temperature: 0 });
     setHasSeenWelcome(false);
-  }, [setMessages, status, stop]);
+    setHasExistingConversation(false);
+  }, [setMessages, status, stop, setHasExistingConversation]);
 
   const handleClickPromptSettings = useCallback(() => {
     setIsPromptPanelOpen((prev) => !prev);
@@ -218,8 +220,9 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       });
       interactionIdRef.current = interaction.id;
       setHasSeenWelcome(true);
+      setHasExistingConversation(true);
     },
-    [setMessages, stop]
+    [setMessages, stop, setHasExistingConversation]
   );
 
   const handleSubmitChatForm = useCallback(
@@ -246,6 +249,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
           }
         );
         setInput('');
+        setHasExistingConversation(true);
       }
     },
     [
@@ -256,6 +260,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       settings.systemRole,
       settings.taskPrompt,
       settings.temperature,
+      setHasExistingConversation,
     ]
   );
 

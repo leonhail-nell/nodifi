@@ -22,7 +22,7 @@ import { AssetFinanceKnowledgeNavigation } from './AssetFinanceKnowledgeNavigati
 const AssetFinanceKnowledgeContent = () => {
   const { parsedLenders, loanType } = useBrokerHubContext();
   const { isAccessible } = useFeatureAccess();
-  const { isFullscreen, isMinimised, handleOpen } = useKnowledgeBaseChat();
+  const { isFullscreen, isMinimised, handleOpen, hasExistingConversation } = useKnowledgeBaseChat();
 
   if (!loanType) {
     return <AssetFinanceKnowledgeNavigation />;
@@ -48,7 +48,10 @@ const AssetFinanceKnowledgeContent = () => {
 
               {isMinimised && isAccessible('nodifiInsights') && (
                 <InsightsThemeProvider>
-                  <KnowledgeBaseChatFeatureButton onClick={handleOpen} />
+                  <KnowledgeBaseChatFeatureButton
+                    onClick={handleOpen}
+                    hasExistingConversation={hasExistingConversation}
+                  />
                 </InsightsThemeProvider>
               )}
             </Stack>

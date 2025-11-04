@@ -1,24 +1,30 @@
+import MenuOpen from '@mui/icons-material/MenuOpen';
 import Send from '@mui/icons-material/Send';
 import { Box, Button, Stack, Typography } from '@mui/material';
 
 type KnowledgeBaseChatFeatureButtonProps = {
   onClick?: () => void;
+  hasExistingConversation?: boolean;
 };
 
-export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFeatureButtonProps) => {
+export const KnowledgeBaseChatFeatureButton = ({
+  onClick,
+  hasExistingConversation,
+}: KnowledgeBaseChatFeatureButtonProps) => {
   return (
     <Stack
       direction={'row'}
       spacing={2}
-      sx={{
+      sx={(theme) => ({
         cursor: 'pointer',
         height: 50,
         border: '2px solid #4E47D1',
-        borderRadius: 2,
+        borderRadius: 2.5,
         alignItems: 'center',
         minWidth: 400,
         maxWidth: 600,
-      }}
+        backgroundColor: hasExistingConversation ? theme.palette.primary.main : theme.palette.background.paper,
+      })}
       onClick={onClick}
     >
       <Stack
@@ -29,8 +35,7 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
           height: '100%',
           alignItems: 'center',
           backgroundColor: '#1D1A66',
-          borderTopRightRadius: 8,
-          borderBottomRightRadius: 8,
+          borderRadius: 2,
         }}
       >
         <Box component={'img'} src={'/assets/img/nodifi-ai-icon.svg'} sx={{ height: '100%' }} />
@@ -52,11 +57,11 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
             alignSelf: 'center',
             fontSize: 14,
             fontWeight: 500,
-            color: 'text.secondary',
+            color: hasExistingConversation ? 'white' : 'text.secondary',
             paddingRight: 2,
           }}
         >
-          Ask me about lender policies...
+          {hasExistingConversation ? 'Continue Conversation' : 'Ask me about lender policies...'}
         </Typography>
 
         <Button
@@ -66,7 +71,7 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
             height: 34,
             width: 34,
             borderRadius: 2,
-            background: theme.palette.gradients.primary,
+            background: 'white',
             boxShadow: theme.customShadows.primary,
             borderStyle: 'solid',
             borderColor: 'white',
@@ -76,7 +81,11 @@ export const KnowledgeBaseChatFeatureButton = ({ onClick }: KnowledgeBaseChatFea
             minWidth: 'unset',
           })}
         >
-          <Send color={'primary'} fontSize={'small'} />
+          {hasExistingConversation ? (
+            <MenuOpen color={'primary'} fontSize={'small'} />
+          ) : (
+            <Send color={'primary'} fontSize={'small'} />
+          )}
         </Button>
       </Stack>
     </Stack>

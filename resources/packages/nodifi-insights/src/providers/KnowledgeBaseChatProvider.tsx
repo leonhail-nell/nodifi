@@ -9,6 +9,8 @@ type KnowledgeBaseChatContextType = {
   isFullscreen: boolean;
   isMinimised: boolean;
   hasSeenWelcome: boolean;
+  hasExistingConversation: boolean;
+  setHasExistingConversation: (value: boolean) => void;
   handleSetSeenWelcome: () => void;
   handleFullscreen: () => void;
   handleExitFullscreen: () => void;
@@ -26,6 +28,7 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
   const [layout, setLayout] = useState<KnowledgeBaseChatLayoutType>(
     getValidKnowledgeBaseChatLayout(storedLayout) ?? KnowledgeBaseChatLayout.Fullscreen
   );
+  const [hasExistingConversation, setHasExistingConversation] = useState(false);
 
   const hasSeenWelcomeStorageKey = KnowledgeBaseChatHasSeenWelcomeStorageKey(user?.id ?? 'unknown');
   const storedHasSeenWelcome = window.localStorage.getItem(hasSeenWelcomeStorageKey);
@@ -53,7 +56,8 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
 
   const handleOpen = useCallback(() => {
     updateLayout(KnowledgeBaseChatLayout.SideBySide);
-  }, [updateLayout]);
+    setHasExistingConversation(false);
+  }, [updateLayout, setHasExistingConversation]);
 
   const handleSetSeenWelcome = useCallback(() => {
     if (!hasSeenWelcome) {
@@ -71,6 +75,8 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
       isFullscreen,
       isMinimised,
       hasSeenWelcome,
+      hasExistingConversation,
+      setHasExistingConversation,
       handleFullscreen,
       handleExitFullscreen,
       handleClose,
@@ -82,6 +88,8 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
       isFullscreen,
       isMinimised,
       hasSeenWelcome,
+      hasExistingConversation,
+      setHasExistingConversation,
       handleFullscreen,
       handleExitFullscreen,
       handleClose,

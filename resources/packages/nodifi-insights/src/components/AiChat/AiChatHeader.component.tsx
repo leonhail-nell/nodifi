@@ -1,7 +1,7 @@
 import Close from '@mui/icons-material/Close';
 import Fullscreen from '@mui/icons-material/Fullscreen';
 import FullscreenExit from '@mui/icons-material/FullscreenExit';
-import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { Box, IconButton, Stack, styled, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { TypeOfNodifiBrokerBibleEnumsApplicationType } from '../../../../nodifi-types/src';
 
@@ -13,6 +13,32 @@ type AiChatHeaderProps = {
   onClose: () => void;
   hideTitle?: boolean;
 };
+
+const StyledFullscreenIcon = styled(IconButton)(({ theme }) => ({
+  width: 34,
+  height: 34,
+  minWidth: 34,
+  p: 1,
+  background: 'white',
+  boxShadow: theme.customShadows.primary,
+  borderRadius: 8,
+  border: '2px solid white',
+}));
+
+const StyledCloseIcon = styled(IconButton)(({ theme }) => ({
+  width: 34,
+  height: 34,
+  minWidth: 34,
+  p: 1,
+  background: '#DC674A',
+  boxShadow: theme.customShadows.primary,
+  borderRadius: 8,
+  border: `2px solid #E3856E`,
+  color: 'white',
+  ':hover': {
+    backgroundColor: '#DC674A',
+  },
+}));
 
 export const AiChatHeader = ({
   isFullscreen,
@@ -44,20 +70,20 @@ export const AiChatHeader = ({
           </>
         )}
 
-        <Stack direction={'row'} spacing={1} alignItems={'center'} ml={hideTitle ? 'auto' : 0}>
+        <Stack direction={'row'} spacing={0.5} alignItems={'center'} ml={hideTitle ? 'auto' : 0}>
           {isFullscreen ? (
-            <IconButton onClick={onExitFullscreen}>
-              <FullscreenExit />
-            </IconButton>
+            <StyledFullscreenIcon onClick={onExitFullscreen} color={'primary'}>
+              <FullscreenExit fontSize={'small'} />
+            </StyledFullscreenIcon>
           ) : (
-            <IconButton onClick={onFullscreen}>
-              <Fullscreen />
-            </IconButton>
+            <StyledFullscreenIcon onClick={onFullscreen} color={'primary'}>
+              <Fullscreen fontSize={'small'} />
+            </StyledFullscreenIcon>
           )}
 
-          <IconButton onClick={onClose}>
-            <Close />
-          </IconButton>
+          <StyledCloseIcon onClick={onClose} color={'error'}>
+            <Close fontSize={'small'} />
+          </StyledCloseIcon>
         </Stack>
       </Stack>
 

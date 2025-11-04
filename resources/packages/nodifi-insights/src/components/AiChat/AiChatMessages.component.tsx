@@ -87,6 +87,7 @@ export const AiChatMessages = ({
                 onClose={onCloseEditPane}
                 onSubmit={onUpdateFeedback}
                 isSubmitting={isPending}
+                rating={message.metadata?.rating}
               />
             </Fragment>
           );
