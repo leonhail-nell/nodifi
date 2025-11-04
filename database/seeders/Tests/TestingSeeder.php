@@ -4,10 +4,10 @@ namespace Database\Seeders\Tests;
 
 use App\Models\Application\Field;
 use App\Models\Application\Group;
+use App\Models\Application\GroupOrganisation;
 use App\Models\Application\Kind;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Models\Application\Organisation;
 use App\Models\Application\Theme;
 use App\Models\Application\ValidationRule;
 use App\Models\Application\Visa;
@@ -22,7 +22,7 @@ use Laravel\Passport\ClientRepository;
 
 class TestingSeeder extends Seeder
 {
-    protected Organisation $organisation;
+    protected GroupOrganisation $organisation;
 
     protected Theme $theme;
 
@@ -47,7 +47,7 @@ class TestingSeeder extends Seeder
 
     protected function organisation(): self
     {
-        $this->organisation = Organisation::firstOrCreate([
+        $this->organisation = GroupOrganisation::firstOrCreate([
             'id' => 1,
             'name' => 'testing',
             'slug' => 'testing',

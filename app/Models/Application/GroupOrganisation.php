@@ -8,13 +8,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
-class Organisation extends Model
+class GroupOrganisation extends Model
 {
     use HasFactory;
     use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'organisation_id';
+
+    protected $table = 'group_organisations';
 
     /** @var list<string> */
     protected $fillable = [

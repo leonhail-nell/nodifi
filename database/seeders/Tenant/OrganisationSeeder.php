@@ -2,7 +2,7 @@
 
 namespace Database\Seeders\Tenant;
 
-use App\Models\Application\Organisation;
+use App\Models\Application\GroupOrganisation;
 use Illuminate\Database\Seeder;
 
 abstract class OrganisationSeeder extends Seeder
@@ -20,7 +20,7 @@ abstract class OrganisationSeeder extends Seeder
         $data = $this->data();
 
         foreach ($data as $record) {
-            Organisation::updateOrCreate(
+            GroupOrganisation::updateOrCreate(
                 ['slug' => $record['slug']],
                 $record
             );

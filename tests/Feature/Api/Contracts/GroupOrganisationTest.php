@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts;
 
-use App\Models\Application\Organisation;
+use App\Models\Application\GroupOrganisation;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -25,8 +25,8 @@ it('returns the paginated list of organisations', function (): void {
 });
 
 it('checks the schema format of a single organisation', function (): void {
-    /** @var \App\Models\Application\Organisation $organisation */
-    $organisation = Organisation::factory()->create([
+    /** @var \App\Models\Application\GroupOrganisation $organisation */
+    $organisation = GroupOrganisation::factory()->create([
         'slug' => 'my-organisation',
     ]);
 

@@ -155,7 +155,7 @@ return new class() extends Migration
         });
 
         Schema::table('groups', function (Blueprint $table) {
-            $table->dropForeignIdFor(Models\Organisation::class);
+            $table->dropForeignIdFor(Models\GroupOrganisation::class);
         });
 
         Schema::table('lender_quote_algorithms', function (Blueprint $table) {

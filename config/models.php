@@ -211,7 +211,7 @@ return [
         ],
         'organisations' => [
             'name' => 'organisations',
-            'class' => App\Models\Application\Organisation::class,
+            'class' => App\Models\Application\GroupOrganisation::class,
             'foreign_key' => 'organisation_id',
             'reference_prefix' => '19',
         ],

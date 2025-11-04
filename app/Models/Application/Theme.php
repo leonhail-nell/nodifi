@@ -49,11 +49,11 @@ class Theme extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Organisation, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\GroupOrganisation, $this>
      */
     public function organisation(): BelongsTo
     {
-        return $this->belongsTo(Organisation::class);
+        return $this->belongsTo(GroupOrganisation::class);
     }
 
     /**
