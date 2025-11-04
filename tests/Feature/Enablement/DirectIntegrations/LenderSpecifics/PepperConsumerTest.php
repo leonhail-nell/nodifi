@@ -473,12 +473,12 @@ it('handles empty fields', function () {
         ->lender_pepper_loan_looking_for->toBe([])
         ->lender_pepper_change_expected->toBeNull()
         ->lender_pepper_loan_repayment_after_change->toBeNull()
-        ->lender_pepper_increase_loan_amount->toBe(0)
-        ->lender_pepper_is_balloon_payment->toBe(0)
+        ->lender_pepper_increase_loan_amount->toBeNull()
+        ->lender_pepper_is_balloon_payment->toBeNull()
         ->lender_pepper_balloon_payment->toBeNull()
         ->lender_pepper_reduced_payment->toBeNull()
         ->lender_pepper_detailed_reason_for_refinance->toBeNull()
-        ->lender_pepper_is_planning_to_retire->toBe(0)
+        ->lender_pepper_is_planning_to_retire->toBeNull()
         ->lender_pepper_response->toBeNull()
         ->lender_pepper_details->toBeNull();
 
