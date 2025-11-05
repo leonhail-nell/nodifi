@@ -56,8 +56,7 @@ export const KnowledgeBaseChatProvider = ({ children }: { children: ReactNode })
 
   const handleOpen = useCallback(() => {
     updateLayout(KnowledgeBaseChatLayout.SideBySide);
-    setHasExistingConversation(false);
-  }, [updateLayout, setHasExistingConversation]);
+  }, [updateLayout]);
 
   const handleSetSeenWelcome = useCallback(() => {
     if (!hasSeenWelcome) {

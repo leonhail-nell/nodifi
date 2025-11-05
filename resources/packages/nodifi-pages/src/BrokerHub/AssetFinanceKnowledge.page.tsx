@@ -62,12 +62,13 @@ const AssetFinanceKnowledgeContent = () => {
           </PageContent>
         </Stack>
 
-        {!isMinimised && isAccessible('nodifiInsights') && (
+        {isAccessible('nodifiInsights') && (
           <Box
             sx={{
               minWidth: 400,
               width: isFullscreen ? '100%' : '35%',
               paddingLeft: isFullscreen ? 0 : 3,
+              display: isMinimised ? 'none' : 'block',
             }}
           >
             <InsightsThemeProvider>
