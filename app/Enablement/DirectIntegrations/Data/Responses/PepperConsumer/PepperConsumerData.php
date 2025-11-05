@@ -19,6 +19,7 @@ use App\Lenders\Integrations\Pepper\Enum\SubmissionTarget;
 use App\Models\Application\Application;
 use App\Models\Application\Term;
 use App\Nodifi\Enum\Values\SaleType;
+use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -48,6 +49,9 @@ class PepperConsumerData extends LenderSpecificFormData
         public ?bool $doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan,
         public ?BalloonRepaymentIntent $whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment,
         public bool $displayRefinancingQuestions,
+        public bool $displayIncreaseInLoanAmountForFinancingCostOfInsurance,
+        public bool $displayBalloonPaymentQuestions,
+        public bool $displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan,
         public ?RefinancePurpose $whyAreYouLookingAtRefinancing,
         public string $whyAreYouLookingAtRefinancingOther,
         public ?bool $isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan,
@@ -114,6 +118,9 @@ class PepperConsumerData extends LenderSpecificFormData
                 : null,
             whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment: BalloonRepaymentIntent::tryFromNull($primaryPerson?->lender_pepper_balloon_payment),
             displayRefinancingQuestions: (bool) SaleType::tryFromNull($application->loan?->sale_type)?->isRefinance(),
+            displayIncreaseInLoanAmountForFinancingCostOfInsurance: $application->policies->filter->is_financed->isNotEmpty(),
+            displayBalloonPaymentQuestions: (bool) $application->loan?->actual_balloon,
+            displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: ((int) Date::parse($primaryPerson?->date_of_birth)->diffInYears()) >= 65,
             whyAreYouLookingAtRefinancing: RefinancePurpose::tryFromNull($primaryPerson?->lender_pepper_reduced_payment),
             whyAreYouLookingAtRefinancingOther: $primaryPerson?->lender_pepper_detailed_reason_for_refinance ?: '',
             isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: filled($primaryPerson?->lender_pepper_is_planning_to_retire)

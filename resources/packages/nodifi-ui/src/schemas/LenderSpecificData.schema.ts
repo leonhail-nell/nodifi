@@ -31,6 +31,9 @@ export const pepperConsumerSchema = z.object({
   howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore: z.string().nullable(),
   howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther: z.string(),
   displayRefinancingQuestions: z.boolean().nullable(),
+  displayIncreaseInLoanAmountForFinancingCostOfInsurance: z.boolean().nullable(),
+  displayBalloonPaymentQuestions: z.boolean().nullable(),
+  displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: z.boolean().nullable(),
   terms: z.string(),
 });
 

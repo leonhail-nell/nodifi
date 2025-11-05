@@ -21,7 +21,7 @@ import { YesNoOptions } from '../../../../../constants';
 import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
 
 export const LenderSpecificSection = () => {
-  const { control, register, watch, setValue, getValues } = useFormContext<PepperConsumerSchemaType>();
+  const { control, register, watch, setValue } = useFormContext<PepperConsumerSchemaType>();
 
   const whatIsThePurposeOfThisApplication = watch('whatIsThePurposeOfThisApplication');
   const whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue = watch(
@@ -42,6 +42,15 @@ export const LenderSpecificSection = () => {
   );
   const howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOtherValue = watch(
     'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther'
+  );
+  const anyForeseeableChangesImpactingLoanRepaymentValue = watch('anyForeseeableChangesImpactingLoanRepayment');
+  const displayRefinancingQuestionsValue = watch('displayRefinancingQuestions');
+  const displayIncreaseInLoanAmountForFinancingCostOfInsuranceValue = watch(
+    'displayIncreaseInLoanAmountForFinancingCostOfInsurance'
+  );
+  const displayBalloonPaymentQuestionsValue = watch('displayBalloonPaymentQuestions');
+  const displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue = watch(
+    'displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan'
   );
 
   return (
@@ -156,139 +165,148 @@ export const LenderSpecificSection = () => {
           ))}
         </Stack>
 
-        <Stack>
-          <Typography variant="label">
-            What type of change is expected which may adversely impact your ability to repay the loan?
-          </Typography>
-          <FieldWrapper
-            fieldId="whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan"
-            disableHelperText
-            renderField={() => (
-              <Controller
-                name={`whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan`}
-                control={control}
-                render={({ field }) => (
-                  <RadioGroup {...field}>
-                    {Object.values(LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact).map((option) => (
-                      <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
-                    ))}
-                  </RadioGroup>
-                )}
-              />
-            )}
-          />
-        </Stack>
-
-        {whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue ===
-          LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact.Other && (
+        {anyForeseeableChangesImpactingLoanRepaymentValue && (
           <Stack>
+            <Typography variant="label">
+              What type of change is expected which may adversely impact your ability to repay the loan?
+            </Typography>
             <FieldWrapper
-              fieldId={'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'}
-              label={
-                'How does the applicant(s) intend to meet their loan repayments following the planned or anticipated change?'
-              }
-              counter
-              length={
-                howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChangeValue.length
-              }
-              maxLength={1000}
-              renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  {...register(
-                    'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'
+              fieldId="whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan"
+              disableHelperText
+              renderField={() => (
+                <Controller
+                  name={`whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan`}
+                  control={control}
+                  render={({ field }) => (
+                    <RadioGroup {...field}>
+                      {Object.values(LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact).map((option) => (
+                        <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                      ))}
+                    </RadioGroup>
                   )}
-                  error={error}
-                  multiline
-                  rows={3}
                 />
               )}
             />
           </Stack>
         )}
 
-        <Stack>
-          <Typography variant="label">
-            Are you aware that financing the cost of insurances or add-ons will increase the loan amount and interest
-            paid over the loan term?
-          </Typography>
-          <FieldWrapper
-            fieldId="areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm"
-            disableHelperText
-            renderField={() => (
-              <Controller
-                name={`areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm`}
-                control={control}
-                render={({ field }) => (
-                  <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
-                    {YesNoOptions.map((option) => (
-                      <FormControlLabel
-                        key={option.label}
-                        value={option.value}
-                        label={option.label}
-                        control={<Radio />}
-                      />
-                    ))}
-                  </RadioGroup>
+        {anyForeseeableChangesImpactingLoanRepaymentValue &&
+          whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue ===
+            LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact.Other && (
+            <Stack>
+              <FieldWrapper
+                fieldId={'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'}
+                label={
+                  'How does the applicant(s) intend to meet their loan repayments following the planned or anticipated change?'
+                }
+                counter
+                length={
+                  howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChangeValue.length
+                }
+                maxLength={1000}
+                renderField={(error, id) => (
+                  <TextField
+                    id={id}
+                    {...register(
+                      'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'
+                    )}
+                    error={error}
+                    multiline
+                    rows={3}
+                  />
                 )}
               />
-            )}
-          />
-        </Stack>
+            </Stack>
+          )}
 
-        <Stack>
-          <Typography variant="label">
-            Do you understand and acknowledge that you will be required to make a large payment (balloon payment) at the
-            end of the loan and will pay interest on the balloon over the term of the loan?
-          </Typography>
-          <FieldWrapper
-            fieldId="doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan"
-            disableHelperText
-            renderField={() => (
-              <Controller
-                name={`doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan`}
-                control={control}
-                render={({ field }) => (
-                  <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
-                    {YesNoOptions.map((option) => (
-                      <FormControlLabel
-                        key={option.label}
-                        value={option.value}
-                        label={option.label}
-                        control={<Radio />}
-                      />
-                    ))}
-                  </RadioGroup>
-                )}
-              />
-            )}
-          />
-        </Stack>
+        {displayIncreaseInLoanAmountForFinancingCostOfInsuranceValue && (
+          <Stack>
+            <Typography variant="label">
+              Are you aware that financing the cost of insurances or add-ons will increase the loan amount and interest
+              paid over the loan term?
+            </Typography>
+            <FieldWrapper
+              fieldId="areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm"
+              disableHelperText
+              renderField={() => (
+                <Controller
+                  name={`areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm`}
+                  control={control}
+                  render={({ field }) => (
+                    <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
+                      {YesNoOptions.map((option) => (
+                        <FormControlLabel
+                          key={option.label}
+                          value={option.value}
+                          label={option.label}
+                          control={<Radio />}
+                        />
+                      ))}
+                    </RadioGroup>
+                  )}
+                />
+              )}
+            />
+          </Stack>
+        )}
 
-        <Stack>
-          <Typography variant="label">
-            What do you intend to do at the end of the loan term with the balloon payment?
-          </Typography>
-          <FieldWrapper
-            fieldId="whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment"
-            disableHelperText
-            renderField={() => (
-              <Controller
-                name={`whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment`}
-                control={control}
-                render={({ field }) => (
-                  <RadioGroup {...field}>
-                    {Object.values(LendersIntegrationsPepperEnumApplicantNccpBalloonRepaymentIntent).map((option) => (
-                      <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
-                    ))}
-                  </RadioGroup>
-                )}
-              />
-            )}
-          />
-        </Stack>
+        {displayBalloonPaymentQuestionsValue && (
+          <Stack>
+            <Typography variant="label">
+              Do you understand and acknowledge that you will be required to make a large payment (balloon payment) at
+              the end of the loan and will pay interest on the balloon over the term of the loan?
+            </Typography>
+            <FieldWrapper
+              fieldId="doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan"
+              disableHelperText
+              renderField={() => (
+                <Controller
+                  name={`doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan`}
+                  control={control}
+                  render={({ field }) => (
+                    <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
+                      {YesNoOptions.map((option) => (
+                        <FormControlLabel
+                          key={option.label}
+                          value={option.value}
+                          label={option.label}
+                          control={<Radio />}
+                        />
+                      ))}
+                    </RadioGroup>
+                  )}
+                />
+              )}
+            />
+          </Stack>
+        )}
 
-        {getValues('displayRefinancingQuestions') && (
+        {displayBalloonPaymentQuestionsValue && (
+          <Stack>
+            <Typography variant="label">
+              What do you intend to do at the end of the loan term with the balloon payment?
+            </Typography>
+            <FieldWrapper
+              fieldId="whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment"
+              disableHelperText
+              renderField={() => (
+                <Controller
+                  name={`whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment`}
+                  control={control}
+                  render={({ field }) => (
+                    <RadioGroup {...field}>
+                      {Object.values(LendersIntegrationsPepperEnumApplicantNccpBalloonRepaymentIntent).map((option) => (
+                        <FormControlLabel key={option} value={option} label={option} control={<Radio />} />
+                      ))}
+                    </RadioGroup>
+                  )}
+                />
+              )}
+            />
+          </Stack>
+        )}
+
+        {displayRefinancingQuestionsValue && (
           <Stack spacing={2}>
             <Stack>
               <Typography variant="label">Why are you looking at refinancing?</Typography>
@@ -332,33 +350,35 @@ export const LenderSpecificSection = () => {
           </Stack>
         )}
 
-        <Stack>
-          <Typography variant="label">
-            Is the applicant planning to retire before the completion of the loan?
-          </Typography>
-          <FieldWrapper
-            fieldId="isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan"
-            disableHelperText
-            renderField={() => (
-              <Controller
-                name={`isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan`}
-                control={control}
-                render={({ field }) => (
-                  <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
-                    {YesNoOptions.map((option) => (
-                      <FormControlLabel
-                        key={option.label}
-                        value={option.value}
-                        label={option.label}
-                        control={<Radio />}
-                      />
-                    ))}
-                  </RadioGroup>
-                )}
-              />
-            )}
-          />
-        </Stack>
+        {displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue && (
+          <Stack>
+            <Typography variant="label">
+              Is the applicant planning to retire before the completion of the loan?
+            </Typography>
+            <FieldWrapper
+              fieldId="isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan"
+              disableHelperText
+              renderField={() => (
+                <Controller
+                  name={`isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan`}
+                  control={control}
+                  render={({ field }) => (
+                    <RadioGroup {...field} onChange={(_, value) => field.onChange(JSON.parse(value))}>
+                      {YesNoOptions.map((option) => (
+                        <FormControlLabel
+                          key={option.label}
+                          value={option.value}
+                          label={option.label}
+                          control={<Radio />}
+                        />
+                      ))}
+                    </RadioGroup>
+                  )}
+                />
+              )}
+            />
+          </Stack>
+        )}
 
         {!!isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue && (
           <Stack>

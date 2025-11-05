@@ -20,7 +20,9 @@ use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SubmissionTarget;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -147,6 +149,7 @@ it('returns lender-specific data', function () {
                 'submissionRequired' => true,
             ],
         ],
+        'actual_balloon' => 12,
     ]);
 
     $application->primaryApplicant()->update([
@@ -154,6 +157,7 @@ it('returns lender-specific data', function () {
         'middle_name' => 'Bar',
         'last_name' => 'Baz',
         'email' => 'foo@bar.baz',
+        'date_of_birth' => '1900-10-06',
         'mobile_phone' => '0400000000',
         'lender_pepper_term_suit' => LoanTermSuitability::maximumTimeMinimumRepayment()->value,
         'lender_pepper_term_suit_details' => 'I should be saved even if "other" is not selected.',
@@ -186,6 +190,15 @@ it('returns lender-specific data', function () {
     $application->secondaryPerson()->update([
         'lender_pepper_residency' => null,
     ]);
+
+    $application->purchases()->save(Purchase::factory()->create([
+        'kind_id' => (string) PurchaseKind::insurance(),
+        'purchase_price' => 1200,
+        'description' => 'test',
+        'required_loan_amount' => 1200,
+        'vendor_name' => 'AAI - GIO',
+        'is_financed' => 1,
+    ]));
 
     $application
         ->users()
@@ -230,6 +243,9 @@ it('returns lender-specific data', function () {
         ->doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan->toBeTrue()
         ->whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment->toBe(BalloonRepaymentIntent::payout())
         ->displayRefinancingQuestions->toBeFalse()
+        ->displayIncreaseInLoanAmountForFinancingCostOfInsurance->toBeTrue()
+        ->displayBalloonPaymentQuestions->toBeTrue()
+        ->displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan->toBeTrue()
         ->whyAreYouLookingAtRefinancing->toBe(RefinancePurpose::dissatisfiedWithExisting())
         ->whyAreYouLookingAtRefinancingOther->toBe('Other refinance purpose.')
         ->isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan->toBeTrue()
@@ -286,6 +302,9 @@ it('resolves lender-specific data for an empty application', function () {
         ->doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan->toBeNull()
         ->whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment->toBeNull()
         ->displayRefinancingQuestions->toBeFalse()
+        ->displayIncreaseInLoanAmountForFinancingCostOfInsurance->toBeFalse()
+        ->displayBalloonPaymentQuestions->toBeFalse()
+        ->displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan->toBeFalse()
         ->whyAreYouLookingAtRefinancing->toBeNull()
         ->whyAreYouLookingAtRefinancingOther->toBe('')
         ->isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan->toBeNull()
