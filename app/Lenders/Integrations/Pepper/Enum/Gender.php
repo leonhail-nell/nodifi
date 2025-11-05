@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Enum;
 
+use App\Concerns\Enum\MakeWhenFilled;
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
 use App\Nodifi\Enum\Values\Gender as NodifiGender;
@@ -17,14 +18,13 @@ use Spatie\Enum\Enum;
  */
 class Gender extends Enum implements Nodifiable
 {
-    use MapsToLender;
+    use MakeWhenFilled, MapsToLender;
 
     public static function map(): array
     {
         return [
             NodifiGender::female()->value => static::female()->value,
             NodifiGender::male()->value => static::male()->value,
-            NodifiGender::other()->value => static::male()->value,
         ];
     }
 

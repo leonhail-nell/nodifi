@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Exceptions;
 
 use App\Models\Application\Application;
+use App\Models\Application\Contracts\FamResource;
+use App\Models\Model;
 use Exception;
 
 final class ApplicationException extends Exception
@@ -52,5 +54,22 @@ final class ApplicationException extends Exception
     public static function referenceNotAssociated(Application $application): self
     {
         return new self(sprintf('A reference not belonging to application %s cannot be updated.', $application->guid), 9);
+    }
+
+    public static function noApplication(Model&FamResource $model): self
+    {
+        return new self(sprintf(
+            'Model `%s` `%s` is not associated with an application.',
+            $model::class,
+            (string) $model->getKey(),
+        ), 10);
+    }
+
+    public static function noPrimaryApplicant(Application $application): self
+    {
+        return new self(sprintf(
+            'Application `%s` does not have a primary applicant.',
+            (string) $application->getKey(),
+        ), 11);
     }
 }

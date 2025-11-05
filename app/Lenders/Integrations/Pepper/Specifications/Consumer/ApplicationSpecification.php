@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 use App\Enablement\Support\LoanDetails;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetCategory;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetType;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -123,6 +124,9 @@ class ApplicationSpecification extends ValidatorSpecification
                 'required',
                 'gt:0',
             ],
+            'Changing Circumstances' => [
+                'accepted',
+            ],
         ];
     }
 
@@ -173,6 +177,7 @@ class ApplicationSpecification extends ValidatorSpecification
             'Amount Financed' => $details->amountFinanced()->toFloat(),
             'Required Amount' => $details->amountRequired()->toFloat(),
             'Monthly Repayment' => $details->monthlyRepayment()->toFloat(),
+            'Changing Circumstances' => new Pepper\Application($this->application)->anyForeseeableChangesImpactingLoanRepayment() !== null,
         ];
     }
 
@@ -210,6 +215,9 @@ class ApplicationSpecification extends ValidatorSpecification
             ],
             'Secondary Purchase for Boat' => [
                 'accepted' => 'A boat can have a light trailer and/or marine engine as secondary purchases.',
+            ],
+            'Changing Circumstances' => [
+                'accepted' => 'The "Changing Circumstances" question must be completed in either the BID or CPD section.',
             ],
         ];
     }

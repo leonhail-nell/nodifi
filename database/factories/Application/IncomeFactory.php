@@ -336,6 +336,14 @@ class IncomeFactory extends Factory
         ]);
     }
 
+    public function secondary()
+    {
+        return $this->state(fn () => [
+            'income_situation' => (string) IncomeSituation::secondary(),
+            'end_date' => null,
+        ]);
+    }
+
     public function previous()
     {
         return $this->state(fn () => [

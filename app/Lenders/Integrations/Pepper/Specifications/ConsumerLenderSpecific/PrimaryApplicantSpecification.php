@@ -7,8 +7,11 @@ namespace App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific;
 use App\Enums\TermSlug;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRepaymentMethod;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanTermSuitability;
+use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RepaymentImpact;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 
 class PrimaryApplicantSpecification extends ValidatorSpecification
@@ -17,12 +20,20 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
 
     public function rules(): array
     {
+        $isRefinance = (bool) SaleType::tryFromNull($this->person->application?->loan?->sale_type)?->isRefinance();
+
         return [
+            'Why Does This Loan Term Suit Your Requirements' => [
+                'required',
+            ],
             'Why Does This Loan Term Suit Your Requirements Details' => [
                 'nullable',
                 'required_if:Why Does This Loan Term Suit Your Requirements,'.LoanTermSuitability::other()->value,
                 'string',
                 'max:1000',
+            ],
+            'What are you looking for in your loan?' => [
+                'required',
             ],
             'What Type of Change is Expected' => [
                 'nullable',
@@ -44,6 +55,12 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 'string',
                 'max:1000',
             ],
+            'Why are you looking at refinancing?' => [
+                $isRefinance ? 'required' : 'nullable',
+            ],
+            'Why are you looking at refinancing details' => [
+                $isRefinance && RefinancePurpose::tryFromNull($this->person->lender_pepper_reduced_payment)?->isOther() ? 'required' : 'nullable',
+            ],
             'Residency Status' => [
                 'required',
             ],
@@ -51,22 +68,26 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 'required',
                 'accepted',
             ],
+            'Balloon Payment Disclaimer' => [
+                'accepted',
+            ],
+            'Insurances Cost Disclaimer' => [
+                'accepted',
+            ],
         ];
     }
 
     public function data(): array
     {
-        $anyForeseeableChangesImpactingLoanRepayment = match (true) {
-            $this->person->application?->requiresBid() => $this->person->application->bid?->has_changing_circumstances,
-            $this->person->application?->requiresCpdd() => $this->person->application->creditProposalDisclosure?->has_changing_circumstances,
-            default => null,
-        };
-
         return [
             'Why Does This Loan Term Suit Your Requirements' => $this->person->lender_pepper_term_suit,
             'Why Does This Loan Term Suit Your Requirements Details' => $this->person->lender_pepper_term_suit_details,
 
-            'Any Forseeable Changes Impacting Loan Requirement' => (bool) $anyForeseeableChangesImpactingLoanRepayment,
+            'What are you looking for in your loan?' => $this->person->lender_pepper_loan_looking_for,
+
+            'Any Forseeable Changes Impacting Loan Requirement' => filled($this->person->application)
+                ? ((bool) new Pepper\Application($this->person->application)->anyForeseeableChangesImpactingLoanRepayment())
+                : false,
             'What Type of Change is Expected' => $this->person->lender_pepper_change_expected,
             'What Type of Change is Expected Details' => $this->person->lender_pepper_loan_repayment_after_change,
 
@@ -74,11 +95,17 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
             'How is the Applicant Planning to Pay the Loan if Retiring' => $this->person->lender_pepper_response,
             'How is the Applicant Planning to Pay the Loan if Retiring Details' => $this->person->lender_pepper_details,
 
+            'Why are you looking at refinancing?' => $this->person->lender_pepper_reduced_payment,
+            'Why are you looking at refinancing details' => $this->person->lender_pepper_detailed_reason_for_refinance,
+
             'Residency Status' => $this->person->lender_pepper_residency,
             'Privacy Declaration' => $this
                 ->person
                 ->commitments
                 ->contains->hasTerm(TermSlug::PepperPrivacy001),
+
+            'Balloon Payment Disclaimer' => $this->person->lender_pepper_increase_loan_amount,
+            'Insurances Cost Disclaimer' => $this->person->lender_pepper_increase_loan_amount,
         ];
     }
 

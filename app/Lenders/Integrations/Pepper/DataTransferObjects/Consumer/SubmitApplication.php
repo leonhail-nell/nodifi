@@ -75,7 +75,7 @@ final class SubmitApplication extends DataTransferObject
     public static function fromModel(Application $application): self
     {
         return new self([
-            'additionalIndividualApplicant' => ($secondary = $application->people->first->isNonPrimaryApplicant())
+            'additionalIndividualApplicant' => filled($secondary = $application->people->first->isNonPrimaryApplicant())
                 ? AdditionalIndividualApplicant::fromModel($secondary)
                 : null,
             'submissionRequired' => $application->loan?->lender->pepper->submissionRequired ?: false,
@@ -102,9 +102,9 @@ final class SubmitApplication extends DataTransferObject
                 ->stripUnicode()
                 ->toString(),
             'paymentDetails' => PaymentDetails::fromLoan($application->loan),
-            'primaryIndividualApplicant' => PrimaryIndividualApplicant::fromModel(
-                $application->people->first->isPrimaryApplicant(),
-            ),
+            'primaryIndividualApplicant' => filled($applicant = $application->primaryApplicant())
+                ? PrimaryIndividualApplicant::fromModel($applicant)
+                : null,
             'riskTier' => RiskTier::tryFrom($application->loan?->lender_pepper_risk_tier ?: ''),
             'serviceability' => Serviceability::fromModel($application),
             'supplierType' => SupplierType::fromNodifi($application->loan?->sale_type)

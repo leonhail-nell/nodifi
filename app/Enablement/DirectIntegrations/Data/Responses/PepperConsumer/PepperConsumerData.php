@@ -16,6 +16,7 @@ use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RepaymentImpact;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SubmissionTarget;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
 use App\Models\Application\Term;
 use App\Nodifi\Enum\Values\SaleType;
@@ -82,12 +83,6 @@ class PepperConsumerData extends LenderSpecificFormData
 
         $secondaryPerson = $application->secondaryPerson();
 
-        $anyForeseeableChangesImpactingLoanRepayment = match (true) {
-            $application->requiresBid() => $application->bid?->has_changing_circumstances,
-            $application->requiresCpdd() => $application->creditProposalDisclosure?->has_changing_circumstances,
-            default => null,
-        };
-
         return new self(
             lenderNotes: $application->loan?->submission_comments ?: '',
             accountName: $application->loan?->bank_account_name ?: '',
@@ -107,7 +102,7 @@ class PepperConsumerData extends LenderSpecificFormData
                 ->filter()
                 ->values()
                 ->all(),
-            anyForeseeableChangesImpactingLoanRepayment: $anyForeseeableChangesImpactingLoanRepayment,
+            anyForeseeableChangesImpactingLoanRepayment: new Pepper\Application($application)->anyForeseeableChangesImpactingLoanRepayment(),
             whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan: RepaymentImpact::tryFromNull($primaryPerson?->lender_pepper_change_expected),
             howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange: $primaryPerson?->lender_pepper_loan_repayment_after_change ?: '',
             areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm: filled($primaryPerson?->lender_pepper_increase_loan_amount)

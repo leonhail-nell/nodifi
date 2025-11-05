@@ -2,9 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CommitToTerm;
+use App\Enums\TermSlug;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\AdditionalIndividualApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PrimaryIndividualApplicant;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\Title;
+use App\Lenders\Integrations\Pepper\Enum\Gender;
 use App\Lenders\Integrations\Pepper\Enum\RelationshipWithPrimaryIndividualApplicant;
+use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
+use App\Models\Application\Application;
+use App\Nodifi\Enum\Values;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
@@ -106,6 +113,170 @@ it('correctly maps relationship with primary applicant for additional applicant'
         AdditionalIndividualApplicant::fromModel($applicant)->relationshipWithprimaryIndividualApplicant
     );
 })->with('relationshipProvider');
+
+it('resolves applicant fields', function () {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create([
+            'guid' => 'app-guid',
+        ]);
+
+    $primary = tap($application->primaryApplicant())->update([
+        'drivers_licence_number' => '111',
+        'drivers_licence_expiry' => '2030-05-25',
+        'drivers_licence_state' => Values\State::southAustralia()->value,
+        'drivers_licence_card_number' => '222',
+        'passport_country_of_issue' => Values\Country::australia()->value,
+        'passport_number' => '111',
+        'passport_expiry' => '2030-05-25',
+        'gender' => Values\Gender::female()->value,
+        'marital_status' => Values\MaritalStatus::married(),
+        'other_phone' => '08 8000 0000',
+        'mobile_phone' => '0400 000 000',
+        'primary_country_of_citizenship' => Values\Country::australia()->value,
+        'other_first_name' => null,
+        'other_middle_name' => null,
+        'other_last_name' => null,
+    ]);
+
+    app(CommitToTerm::class)->__invoke(
+        application: $application,
+        committer: $application->owner,
+        committed: $primary,
+        termSlug: TermSlug::PepperPrivacy001,
+    );
+
+    expect(PrimaryIndividualApplicant::fromModel($primary->refresh())->toArray())
+        ->applicantId->toContain('app-guid-people')
+        ->driversLicence->not->toBeNull()
+        ->passport->not->toBeNull()
+        ->gender->toBe(Gender::female()->value)
+        ->homePhone->toBe('0880000000')
+        ->mobile->toBe('0400000000')
+        ->jointIncomeDeclaration->toBeNull()
+        ->privacyFlag->toBeTrue()
+        ->residencyStatus->toBe(ResidencyStatus::citizen()->value)
+        ->title->toBe(Title::Mrs->value)
+        ->otherName->toBeNull();
+});
+
+it('maps gender', function (?Values\Gender $value, ?Gender $expected) {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create();
+
+    $primary = tap($application->primaryApplicant())->update([
+        'gender' => $value?->value,
+    ]);
+
+    expect(PrimaryIndividualApplicant::fromModel($primary->refresh())->toArray())
+        ->gender->toBe($expected?->value);
+})->with([
+    'male' => [
+        fn () => Values\Gender::male(),
+        fn () => Gender::male(),
+    ],
+    'female' => [
+        fn () => Values\Gender::male(),
+        fn () => Gender::male(),
+    ],
+    'other' => [
+        fn () => Values\Gender::other(),
+        fn () => null,
+    ],
+    'null' => [
+        fn () => null,
+        fn () => null,
+    ],
+]);
+
+it('maps residency status', function (
+    ?Values\Country $country,
+    ?ResidencyStatus $residency,
+    ?ResidencyStatus $expected,
+) {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create();
+
+    $primary = tap($application->primaryApplicant())->update([
+        'primary_country_of_citizenship' => $country?->value,
+        'lender_pepper_residency' => $residency?->value,
+    ]);
+
+    expect(PrimaryIndividualApplicant::fromModel($primary->refresh())->toArray())
+        ->residencyStatus->toBe($expected?->value);
+})->with([
+    'austalia' => [
+        fn () => Values\Country::australia(),
+        null,
+        fn () => ResidencyStatus::citizen(),
+    ],
+    'other country' => [
+        fn () => Values\Country::austria(),
+        fn () => ResidencyStatus::pr(),
+        fn () => ResidencyStatus::pr(),
+    ],
+]);
+
+it('maps title', function (
+    ?Values\Gender $gender,
+    ?Values\MaritalStatus $maritalStatus,
+    ?Title $expected,
+) {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create();
+
+    $primary = tap($application->primaryApplicant())->update([
+        'gender' => $gender?->value,
+        'marital_status' => $maritalStatus?->value,
+    ]);
+
+    expect(PrimaryIndividualApplicant::fromModel($primary->refresh())->toArray())
+        ->title->toBe($expected?->value);
+})->with([
+    'married man' => [
+        fn () => Values\Gender::male(),
+        fn () => Values\MaritalStatus::married(),
+        fn () => Title::Mr,
+    ],
+    'married woman' => [
+        fn () => Values\Gender::female(),
+        fn () => Values\MaritalStatus::married(),
+        fn () => Title::Mrs,
+    ],
+    'single woman' => [
+        fn () => Values\Gender::female(),
+        fn () => Values\MaritalStatus::deFacto(),
+        fn () => Title::Ms,
+    ],
+    'other' => [
+        fn () => Values\Gender::other(),
+        fn () => Values\MaritalStatus::deFacto(),
+        null,
+    ],
+]);
+
+it('maps other name', function () {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create();
+
+    $primary = tap($application->primaryApplicant())->update([
+        'other_first_name' => null,
+        'other_middle_name' => 'boo!',
+        'other_last_name' => null,
+    ]);
+
+    expect(PrimaryIndividualApplicant::fromModel($primary->refresh())->toArray())
+        ->otherName->not->toBeNull();
+});
 
 dataset('relationshipProvider', function () {
     yield 'De Facto' => [

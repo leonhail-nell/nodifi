@@ -7,9 +7,9 @@ namespace App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer;
 use App\Data\Data;
 use App\Enums\TermSlug;
 use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Person;
 use App\Models\Application\Term;
-use App\Nodifi\Enum\Kinds;
 use App\Values\AustralianPhoneNumber;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -43,16 +43,9 @@ class PepperConsumerPersonData extends Data
             mobileNumber: AustralianPhoneNumber::format($person->mobile_phone ?: ''),
             role: $person->parentParts->first()?->kind?->name ?: '',
             residencyStatus: ResidencyStatus::tryFromNull($person->lender_pepper_residency),
-            incomes: $person
-                ->incomes
+            incomes: new Pepper\Person($person)
+                ->employments()
                 ->reject->isPrevious()
-                ->filter->hasKind(
-                    Kinds\Income::PAYGEmployment(),
-                    Kinds\Income::selfEmployed(),
-                    Kinds\Income::noIncome(),
-                    Kinds\Income::agePension(),
-                    Kinds\Income::privatePension(),
-                )
                 ->map(PepperConsumerIncomeData::fromIncome(...))
                 ->values()
                 ->all(),

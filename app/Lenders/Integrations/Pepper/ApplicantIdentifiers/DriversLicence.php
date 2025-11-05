@@ -11,18 +11,18 @@ use Carbon\CarbonInterface;
 
 final class DriversLicence extends DataTransferObject
 {
-    public string $cardNumber;
+    public ?string $cardNumber;
 
-    public CarbonInterface $expiry;
+    public ?CarbonInterface $expiry;
 
-    public string $number;
+    public ?string $number;
 
     public ?State $state;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'state' => State::from($parameters['state']),
+            'state' => State::tryFrom($parameters['state']),
         ]));
     }
 
@@ -41,7 +41,7 @@ final class DriversLicence extends DataTransferObject
         return array_merge(array_of_strings(parent::toArray(), except: [
             'expiry',
         ]), [
-            'expiry' => $this->expiry->toDateString(),
+            'expiry' => $this->expiry?->toDateString() ?: '',
         ]);
     }
 }

@@ -9505,12 +9505,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/SubmitApplicationResponse.php
 
 		-
-			message: '#^Parameter \#1 \$application of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\TermsAndConditions\:\:fromApplication\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/AdditionalIndividualApplicant.php
-
-		-
 			message: '#^Parameter \#1 \$value of static method Spatie\\Enum\\Enum\:\:from\(\) expects int\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -9607,12 +9601,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
 
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/ApplicantNccp.php
-
-		-
 			message: '#^Cannot call method toFloat\(\) on App\\Nodifi\\Money\\Money\|null\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -9623,42 +9611,6 @@ parameters:
 			identifier: new.static
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Fields/Expense.php
-
-		-
-			message: '#^Cannot access property \$application_type on App\\Models\\Application\\Calculation\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
-
-		-
-			message: '#^Cannot access property \$calculation on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
-
-		-
-			message: '#^Cannot access property \$people on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
-
-		-
-			message: '#^Parameter \#1 \$application of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\TermsAndConditions\:\:fromApplication\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
-
-		-
-			message: '#^Parameter \#1 \$person of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Consumer\\Applicant\\JointIncomeDeclaration\:\:fromModel\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Person\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Spatie\\Enum\\Enum\:\:from\(\) expects int\|string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/PrimaryIndividualApplicant.php
 
 		-
 			message: '#^Call to an undefined method Spatie\\Enum\\Enum\|UnitEnum\:\:isOther\(\)\.$#'
@@ -9680,12 +9632,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$loan of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\PaymentDetails\:\:fromLoan\(\) expects App\\Models\\Application\\Loan, App\\Models\\Application\\Loan\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php
-
-		-
-			message: '#^Parameter \#1 \$person of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Consumer\\PrimaryIndividualApplicant\:\:fromModel\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Person\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/SubmitApplication.php

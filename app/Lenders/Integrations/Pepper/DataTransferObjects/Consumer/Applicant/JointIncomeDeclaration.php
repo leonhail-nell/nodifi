@@ -6,8 +6,10 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Frequency;
+use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Str;
 
 final class JointIncomeDeclaration extends DataTransferObject
 {
@@ -36,14 +38,15 @@ final class JointIncomeDeclaration extends DataTransferObject
     public static function fromModel(Person $person): self
     {
         return new self([
-            'partnerEmailAddress' => $person->email,
-            'partnerFirstName' => $person->first_name,
-            'partnerMiddleName' => $person->middle_name,
-            'partnerLastName' => $person->last_name,
-            'partnerMobileNumber' => $person->mobile_phone,
-            'partnerIncome' => floor(
-                $person->incomes->reject->isPrevious()->sum('net_monthly_amount'),
-            ),
+            'partnerEmailAddress' => $person->email ?: '',
+            'partnerFirstName' => $person->first_name ?: '',
+            'partnerMiddleName' => $person->middle_name ?: '',
+            'partnerLastName' => $person->last_name ?: '',
+            'partnerMobileNumber' => Str::remove(' ', $person->mobile_phone ?: ''),
+            'partnerIncome' => $person
+                ->incomes
+                ->reject->isPrevious()
+                ->sum(fn (Income $income) => $income->total_monthly_amount->toFloat()),
             'partnerIncomeFrequency' => Frequency::monthly(),
         ]);
     }

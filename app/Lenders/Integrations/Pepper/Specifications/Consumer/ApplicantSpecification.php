@@ -57,7 +57,7 @@ class ApplicantSpecification extends ValidatorSpecification
                 'regex:/^[^|]*$/',
             ],
             'Last Name' => [
-                'nullable',
+                'required',
                 'string',
                 'max:50',
                 'regex:/^[^|]*$/',
@@ -214,10 +214,10 @@ class ApplicantSpecification extends ValidatorSpecification
                 'required' => 'The primary applicant must have a current address.',
             ],
             'Complete Drivers Licence' => [
-                'accepted' => 'The drivers licence may not be submitted as it is missing data.',
+                'declined' => 'The drivers licence will not be submitted as it is missing data.',
             ],
             'Complete Passport' => [
-                'accepted' => 'The passport may not be submitted as it is missing data.',
+                'declined' => 'The passport will not be submitted as it is missing data.',
             ],
             'Address History' => [
                 'accepted' => 'Applicant must have 3 or more years of address history.',
@@ -226,7 +226,7 @@ class ApplicantSpecification extends ValidatorSpecification
                 'accepted' => 'Employment history must be greater than or equal to 3 years.',
             ],
             'ID Present' => [
-                'accepted' => 'Driver License or Passport required.',
+                'accepted' => 'A Driver License or a Passport must be supplied.',
             ],
             'Has Income' => [
                 'accepted' => 'No incomes have been added to an applicant',

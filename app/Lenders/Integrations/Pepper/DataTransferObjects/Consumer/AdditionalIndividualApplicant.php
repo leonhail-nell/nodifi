@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
 
+use App\Exceptions\ApplicationException;
 use App\Lenders\Integrations\Pepper\ApplicantIdentifiers\DriversLicence;
 use App\Lenders\Integrations\Pepper\ApplicantIdentifiers\Passport;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\AdditionalIndividualApplicant\Addresses;
@@ -28,10 +29,12 @@ final class AdditionalIndividualApplicant extends Applicant
 
     public static function fromModel(Person $person): self
     {
+        $application = $person->application ?: throw ApplicationException::noApplication($person);
+
         return new self([
             'addresses' => Addresses::fromModel($person),
             'applicantId' => $person->id,
-            'applicantNCCP' => ApplicantNccp::fromModel($person),
+            'applicantNCCP' => ApplicantNccp::fromModel($application),
             'country' => $person->primary_country_of_citizenship,
             'dateOfBirth' => $person->date_of_birth,
             'driversLicence' => $person->hasDriversLicence() ? DriversLicence::fromModel($person) : null,

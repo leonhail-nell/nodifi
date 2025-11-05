@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant;
 
+use App\Exceptions\ApplicationException;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\ApplicantNccp\HowTheApplicantProposeToRepayTheLoan;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\BalloonRepaymentIntent;
@@ -12,11 +13,12 @@ use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanTermSuitability;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\PurposeOfApplication;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RepaymentImpact;
-use App\Models\Application\Person;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
+use App\Models\Application\Application;
 
 class ApplicantNccp extends DataTransferObject
 {
-    public ?PurposeOfApplication $whatIsThePurposeOfThisApplication;
+    public PurposeOfApplication $whatIsThePurposeOfThisApplication;
 
     public ?LoanTermSuitability $whyDoesThisLoanTermSuitYourRequirements;
 
@@ -39,53 +41,50 @@ class ApplicantNccp extends DataTransferObject
 
     public ?RefinancePurpose $whyAreYouLookingAtRefinancing;
 
-    public ?string $detailedReasonForReinancing;
+    public ?string $detailedReasonForRefinancing;
 
-    public bool $isApplicantPlanningToRetireBeforeLoanCompletion;
+    public ?bool $isApplicantPlanningToRetireBeforeLoanCompletion;
 
     public ?HowTheApplicantProposeToRepayTheLoan $howTheApplicantProposeToRepayTheLoan;
 
-    public function __construct(array $parameters = [])
+    public static function fromModel(Application $application): self
     {
-        parent::__construct(array_merge($parameters, [
-            'whatIsThePurposeOfThisApplication' => PurposeOfApplication::tryFrom($parameters['whatIsThePurposeOfThisApplication'] ?? null),
-            'whyDoesThisLoanTermSuitYourRequirements' => $suitability = LoanTermSuitability::tryFrom($parameters['whyDoesThisLoanTermSuitYourRequirements'] ?? null),
-            'whyDoesThisLoanTermSuitYourRequirementsDetails' => $suitability?->equals(LoanTermSuitability::other())
-                ? $parameters['whyDoesThisLoanTermSuitYourRequirementsDetails']
-                : null,
-            'whatAreYouLookingForInYourLoan' => array_map(
-                fn ($value) => LoanRequirement::from($value),
-                $parameters['whatAreYouLookingForInYourLoan'] ?? []
-            ),
-            'typeOfChangeExpected' => $parameters['anyForeseeableChangesImpactingLoanRepayment']
-                ? RepaymentImpact::from($parameters['typeOfChangeExpected'])
-                : null,
-            'howApplicantIntendToDoLoanRepaymentAfterChange' => $parameters['anyForeseeableChangesImpactingLoanRepayment']
-                ? $parameters['howApplicantIntendToDoLoanRepaymentAfterChange'] ?? null
-                : null,
-            'whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm' => $parameters['balloonPaymentAtTheEndOfTheLoan']
-                ? BalloonRepaymentIntent::tryFrom($parameters['whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm'])
-                : null,
-            'whyAreYouLookingAtRefinancing' => RefinancePurpose::tryFrom($parameters['whyAreYouLookingAtRefinancing'] ?? null),
-        ]));
-    }
+        $person = $application->primaryApplicant() ?: throw ApplicationException::noPrimaryApplicant($application);
 
-    public static function fromModel(Person $person): self
-    {
-        return new static([
-            'whatIsThePurposeOfThisApplication' => $person->lender_pepper_purpose,
-            'whyDoesThisLoanTermSuitYourRequirements' => $person->lender_pepper_term_suit,
-            'whyDoesThisLoanTermSuitYourRequirementsDetails' => $person->lender_pepper_term_suit_details,
-            'whatAreYouLookingForInYourLoan' => $person->lender_pepper_loan_looking_for,
-            'anyForeseeableChangesImpactingLoanRepayment' => (bool) ($person->lender_pepper_foreseeable_change),
-            'typeOfChangeExpected' => $person->lender_pepper_change_expected,
-            'howApplicantIntendToDoLoanRepaymentAfterChange' => $person->lender_pepper_loan_repayment_after_change,
+        $refinancePurpose = RefinancePurpose::tryFromNull($person->lender_pepper_reduced_payment);
+
+        $anyForeseeableChangesImpactingLoanRepayment = new Pepper\Application($application)->anyForeseeableChangesImpactingLoanRepayment();
+
+        $typeOfChangeExpected = $anyForeseeableChangesImpactingLoanRepayment
+            ? RepaymentImpact::tryFromNull($person->lender_pepper_change_expected)
+            : null;
+
+        return new self([
+            'whatIsThePurposeOfThisApplication' => PurposeOfApplication::fromApplication($application),
+            'whyDoesThisLoanTermSuitYourRequirements' => $suitability = LoanTermSuitability::tryFromNull($person->lender_pepper_term_suit),
+            'whyDoesThisLoanTermSuitYourRequirementsDetails' => $suitability?->isOther()
+                ? ($person->lender_pepper_term_suit_details ?: '')
+                : null,
+            'whatAreYouLookingForInYourLoan' => collect($person->lender_pepper_loan_looking_for)
+                ->map(LoanRequirement::tryFromNull(...))
+                ->filter()
+                ->values()
+                ->all(),
+            'anyForeseeableChangesImpactingLoanRepayment' => (bool) $anyForeseeableChangesImpactingLoanRepayment,
+            'typeOfChangeExpected' => $typeOfChangeExpected,
+            'howApplicantIntendToDoLoanRepaymentAfterChange' => $typeOfChangeExpected?->isOther()
+                ? $person->lender_pepper_loan_repayment_after_change
+                : null,
             'increaseInLoanAmountForFinancingCostOfInsurance' => (bool) ($person->lender_pepper_increase_loan_amount),
             'balloonPaymentAtTheEndOfTheLoan' => (bool) ($person->lender_pepper_is_balloon_payment),
-            'whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm' => $person->lender_pepper_balloon_payment,
-            'whyAreYouLookingAtRefinancing' => $person->lender_pepper_reduced_payment,
-            'detailedReasonForReinancing' => $person->lender_pepper_detailed_reason_for_refinance,
-            'isApplicantPlanningToRetireBeforeLoanCompletion' => (bool) ($person->lender_pepper_is_planning_to_retire),
+            'whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm' => BalloonRepaymentIntent::tryFromNull($person->lender_pepper_balloon_payment),
+            'whyAreYouLookingAtRefinancing' => $refinancePurpose,
+            'detailedReasonForRefinancing' => $refinancePurpose?->isOther()
+                ? $person->lender_pepper_detailed_reason_for_refinance
+                : null,
+            'isApplicantPlanningToRetireBeforeLoanCompletion' => filled($person->lender_pepper_is_planning_to_retire)
+                ? (bool) $person->lender_pepper_is_planning_to_retire
+                : null,
             'howTheApplicantProposeToRepayTheLoan' => HowTheApplicantProposeToRepayTheLoan::fromModel($person),
         ]);
     }

@@ -41,7 +41,7 @@ abstract class Applicant extends DataTransferObject
 
     public string $firstName;
 
-    public Gender $gender;
+    public ?Gender $gender;
 
     public Stringable $homePhone;
 
@@ -75,7 +75,7 @@ abstract class Applicant extends DataTransferObject
             'applicantId' => (string) $parameters['applicantId'],
             'country' => Str::of($parameters['country'] ?? null)->toCountryCode(),
             'dateOfBirth' => Date::parse($parameters['dateOfBirth']),
-            'gender' => Gender::from($parameters['gender']),
+            'gender' => Gender::whenFilled((string) $parameters['gender']),
             'homePhone' => Str::of($parameters['homePhone'])->toAustralianPhoneNumber(),
             'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
             'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
