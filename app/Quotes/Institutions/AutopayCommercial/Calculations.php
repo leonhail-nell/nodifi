@@ -158,6 +158,9 @@ class Calculations implements Definitions
             'Age of Vehicle' => ($this->getActualAgeEOT() > 15)
                 ? self::RATE_LOADING_VEHICLE_AGE
                 : 0.0,
+            'Private Sale' => ($this->input->vendorType?->isPrivateSale())
+                ? self::RATE_LOADING_PRIVATE_SALE
+                : 0.0,
             'Full Electric' => ($this->input->electricVehicle === 'Full Electric')
                 ? self::RATE_DISCOUNT_FULL_ELECTRIC
                 : 0.0,

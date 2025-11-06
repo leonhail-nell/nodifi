@@ -8,7 +8,31 @@ interface Definitions
 {
     public const float LENDER_ESTABLISHMENT_FEE = 649;
 
-    public const float MAXIMUM_BROKER_FEE = 1400;
+    public const float MAXIMUM_BROKER_FEE = 1_400;
+
+    public const float MAX_LEND_ASSET_DEFAULT = 2_000_000;
+
+    public const float MAX_LEND_ASSET_SELF_DEC = 250_000;
+
+    public const float MAX_LEND_ASSET_SELF_DEC_TERTIARY = 50_000;
+
+    public const float MAX_LEND_ASSET_SELF_DEC_MOTOR_VEHICLE = 200_000;
+
+    public const float MAX_LEND_ASSET_LITE_DOC = 500_000;
+
+    public const float MAX_LEND_ASSET_LITE_DOC_MOTOR_VEHICLE_TERTIARY = 250_000;
+
+    public const float MAX_LEND_CREDIT_SCORE_DEFAULT = 150_000;
+
+    public const float MAX_LEND_CREDIT_SCORE_OVER_550 = 250_000;
+
+    public const float MAX_LEND_CREDIT_SCORE_OVER_650 = 2_000_000;
+
+    public const float MAX_LEND_PROPERTY_OWNER_DEFAULT = 2_000_000;
+
+    public const float MAX_LEND_NON_PROPERTY_OWNER_SELF_DEC = 100_000;
+
+    public const float MAX_LEND_PROPERTY_OWNER_SELF_DEC = 250_000;
 
     public const float MINIMUM_BROKER_FEE = 0;
 

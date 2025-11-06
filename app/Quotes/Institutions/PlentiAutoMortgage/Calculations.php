@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\PlentiAutoMortgage;
 
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeLeisure;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
@@ -80,13 +82,22 @@ class Calculations implements Definitions
     public function getRateLoadings(): array
     {
         return collect([
-            'Caravan (non asset backed)' => $this->input->isPropertyOwner() === false && $this->getAssetType() === 2 ? 'caravanNonAssetBacked' : null,
-            'Motorbike' => $this->getAssetType() === 3 ? 'motorbike' : null,
-            'Asset Age at EOT over 15 years' => $this->input->securityAge() >= 15 ? 'assetAgeEot15years' : null,
-            '7 year term' => $this->getActualTerm() > 60 ? 'sevenYearTerm' : null,
-            'Electric Vehicle Discount' => $this->input['electric_vehicle'] === 'Full Electric' ? 'electricVehicleDiscount' : null,
+            'Caravan (non asset backed)' => $this->input->isPropertyOwner() === false && $this->getAssetType() === 2
+                ? self::RATE_LOADINGS_CARAVAN_NON_ASSET_BACKED
+                : 0.0,
+            'Motorbike' => $this->getAssetType() === 3
+                ? self::RATE_LOADINGS_MOTORBIKE
+                : 0.0,
+            'Asset Age at EOT over 15 years' => $this->input->securityAge() >= 15
+                ? self::RATE_LOADINGS_ASSET_AGE_EOT_15_YEARS
+                : 0.0,
+            '7 year term' => $this->getActualTerm() > 60
+                ? self::RATE_LOADINGS_SEVEN_YEARS_TERM
+                : 0.0,
+            'Electric Vehicle Discount' => $this->input['electric_vehicle'] === 'Full Electric'
+                ? self::RATE_DISCOUNT_ELECTRIC_VEHICLE
+                : 0.0,
         ])
-            ->map(fn ($key) => static::RATE_LOADINGS[$key] ?? 0.0)
             ->merge($this->dependentRateLoadings())
             ->toArray();
     }
@@ -230,46 +241,17 @@ class Calculations implements Definitions
         return $this->getLenderFee() + static::PPSR;
     }
 
-    public function getMaxAllowableLend()
+    public function getMaxAllowableLend(): float
     {
-        // Max lend if over 140% LVR (dealer)
-        $over140 = ($this->input['vendor_type'] == 'Dealer' && $this->getLTV() > 1.4) ? $this->getMaxLendOverLVR() : 125000;
-
-        // Max lend if over 115% LVR (with credit score under 600)
-        $over115 = ($this->input['credit_score_range'] < 600 && $this->input['credit_score_range'] > 0 && $this->getLTV() > 1.15) ? $this->getMaxLendOverLVR() : 125000;
-
-        // Max lend if over 130% LVR (private sale)
-        $lvr115 = ($this->input['vendor_type'] == 'Private Sale' && $this->getLTV() > 1.3) ? $this->getMaxLendOverLVR() : 125000;
-
-        // Max Lend for pirvate sales
-        $privateSale = ($this->input['vendor_type'] == 'Private Sale') ? 100000 : 125000;
-
-        // Max Loan for Tier 3
-        $tier3 = ($this->getApplicableTier() == 3 && $this->input['credit_score_range'] < 600 && $this->input['credit_score_range'] > 1)
-                    ? 40000
-                    : 125000;
-
-        // Max Lend (Resi Status)
-        $resiStatus = 125000;
-
-        if ($this->input->isPropertyOwner()) {
-            $resiStatus = 125000;
-        } elseif (in_array($this->input['residential_status'], ['Boarder', 'Living With Parents'])) {
-            $resiStatus = 30000;
-        } elseif (! in_array($this->input['residential_status'], ['Mortgage', 'Own Outright'])) {
-            $resiStatus = 100000;
-        }
-
-        // Max Lend for Asset
-        $asset = 125000;
-
-        if ($this->getAssetType() == 2) {
-            $asset = 110000;
-        } elseif ($this->getAssetType() == 3) {
-            $asset = 50000;
-        }
-
-        return min($over140, $over115, $lvr115, $privateSale, $tier3, $resiStatus, $asset);
+        return min(
+            $this->dealerMaxLendOver140Lvr(),
+            $this->creditScoreMaxLendOver115Lvr(),
+            $this->privateSaleMaxLendOver130Lvr(),
+            $this->privateSaleMaxLend(),
+            $this->tier3MaxLend(),
+            $this->residentialStatusMaxLend(),
+            $this->assetTypeMaxLend(),
+        );
     }
 
     public function getNegativeEquity()
@@ -297,6 +279,61 @@ class Calculations implements Definitions
     public function getComparisonRate()
     {
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
+    }
+
+    private function dealerMaxLendOver140Lvr(): float
+    {
+        return ($this->input->vendorType?->isDealer() && $this->getLTV() > 1.4)
+            ? $this->getMaxLendOverLVR()
+            : self::DEFAULT_MAX_ALLOWABLE_LEND;
+    }
+
+    private function creditScoreMaxLendOver115Lvr(): float
+    {
+        return ($this->input->creditScoreRange < 600 && $this->input->creditScoreRange > 0 && $this->getLTV() > 1.15)
+            ? $this->getMaxLendOverLVR()
+            : self::DEFAULT_MAX_ALLOWABLE_LEND;
+    }
+
+    private function privateSaleMaxLendOver130Lvr(): float
+    {
+        return ($this->input->vendorType?->isPrivateSale() && $this->getLTV() > 1.3)
+            ? $this->getMaxLendOverLVR()
+            : self::DEFAULT_MAX_ALLOWABLE_LEND;
+    }
+
+    private function privateSaleMaxLend(): float
+    {
+        return $this->input->vendorType?->isPrivateSale()
+            ? self::MAX_ALLOWABLE_LEND_PRIVATE_SALE
+            : self::DEFAULT_MAX_ALLOWABLE_LEND;
+    }
+
+    private function tier3MaxLend(): float
+    {
+        return match (true) {
+            $this->getApplicableTier() === 3,
+            $this->input->creditScoreRange < 600 && $this->input->creditScoreRange > 1 => self::MAX_ALLOWABLE_LEND_TIER_3,
+            default => self::DEFAULT_MAX_ALLOWABLE_LEND,
+        };
+    }
+
+    private function residentialStatusMaxLend(): float
+    {
+        return match ($this->getAssetType()) {
+            2 => self::MAX_ALLOWABLE_LEND_LEISURE_ASSETS,
+            3 => self::MAX_ALLOWABLE_LEND_ASSET_MOTORBIKE,
+            default => self::DEFAULT_MAX_ALLOWABLE_LEND
+        };
+    }
+
+    private function assetTypeMaxLend(): float
+    {
+        return match (true) {
+            $this->input->isLivingWithOthers() => self::MAX_ALLOWABLE_LEND_LIVING_WITH_OTHERS,
+            $this->input->isPropertyOwner() => self::DEFAULT_MAX_ALLOWABLE_LEND,
+            default => self::MAX_ALLOWABLE_LEND_NON_OWNER,
+        };
     }
 
     private function getCreditScoreRangeTier()
@@ -390,17 +427,17 @@ class Calculations implements Definitions
         return ($this->input['vendor_type'] == 'Dealer') ? 499 : 599;
     }
 
-    private function getMaxLendOverLVR()
+    private function getMaxLendOverLVR(): float
     {
-        if ($this->input['asset_type'] == 'Motor Vehicle') {
-            return 50000;
-        } elseif (in_array($this->input['sub_asset_type'], ['Camper Trailer', 'Caravan'])) {
-            return 30000;
-        } elseif ($this->input['sub_asset_type'] == 'Motorbike - Road Registered') {
-            return 20000;
-        }
-
-        return 125000;
+        return match (true) {
+            $this->input->assetType === AssetType::MotorVehicle->value => self::MAX_ALLOWABLE_LEND_OVER_LVR_MOTOR_VEHICLE,
+            in_array($this->input->subAssetType, [
+                AssetTypeLeisure::CamperTrailer->value,
+                AssetTypeLeisure::Caravan->value,
+            ]) => self::MAX_ALLOWABLE_LEND_OVER_LVR_CARAVAN,
+            $this->input->subAssetType === AssetTypeLeisure::MotorbikeRoadRegistered->value => self::MAX_ALLOWABLE_LEND_OVER_LVR_MOTORBIKE,
+            default => self::DEFAULT_MAX_ALLOWABLE_LEND
+        };
     }
 
     private function getMaxAllowableResidual()

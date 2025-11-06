@@ -11,7 +11,7 @@ class AutopayConsumer extends Institution implements Definitions
     public function getOutput()
     {
         $calc = new Calculations($this->input);
-        $knockouts = new KnockOuts();
+        $knockouts = new KnockOuts($this->input, $calc);
 
         /**
          * Assess Knockouts
@@ -26,7 +26,7 @@ class AutopayConsumer extends Institution implements Definitions
         $knockouts->assessLtv($calc->getLtvOffRetail(), $calc->maxAllowableLtv());
         $knockouts->assessEmployment($this->input->termCurrentEmployment, $this->input->employmentType);
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $calc->getClientAge());
-        $knockouts->assessSaleType($this->input->vendorType);
+        $knockouts->assessSaleType();
         $knockouts->assessAcceptableAssets($this->input['asset_type']);
 
         $output = [];

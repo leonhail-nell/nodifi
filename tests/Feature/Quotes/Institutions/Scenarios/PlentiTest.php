@@ -54,8 +54,8 @@ describe('Plenti Auto commercial scenarios', function () {
             ->has('nod-asset-plenti.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 7.24,
                 'customer-rate' => 9.33,
-                'term-in-months' => 60,
-                'monthly-payment' => 2_745.58,
+                'term-in-months' => 48,
+                'monthly-payment' => 3_314.72,
                 'commission-inc-gst' => 5_200.0,
                 'bank-fees' => 499.0,
                 'broker-fee' => 2_500.0,

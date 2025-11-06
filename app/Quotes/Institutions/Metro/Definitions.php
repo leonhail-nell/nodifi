@@ -32,7 +32,7 @@ interface Definitions
 
     public const float RATE_LOADING_OTHER_EQUIPMENT = 2.0;
 
-    public const float RATE_LOADING_PRIVATE_SALE = 0.75;
+    public const float RATE_LOADING_PRIVATE_SALE_REFINANCE = 0.25;
 
     public const float RATE_LOADING_SALE_HIRE_BACK = 0.75;
 }

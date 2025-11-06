@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions\FirstMac;
 
+use App\Enums\Quote\ElectricVehicle;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
@@ -143,14 +144,11 @@ class Calculations implements Definitions
         return ($this->getRequestActualTerm() > 60) ? .5 : 0;
     }
 
-    // D41
-    public function getElectricVehicleDiscount()
+    public function getElectricVehicleDiscount(): float
     {
-        if ($this->input['vehicle_condition'] == 'New' && data_get($this->input, 'electric_vehicle') == 'Full Electric') {
-            return -.5;
-        }
-
-        return 0;
+        return $this->input->vehicleCondition?->isNew() && $this->input->electricVehicle === ElectricVehicle::FullElectric->value
+            ? self::ELECTRIC_VEHICLE_DISCOUNT
+            : 0;
     }
 
     // D37

@@ -61,4 +61,6 @@ interface Definitions
     public const float RATE_LOADING_CASUAL = 1.0;
 
     public const float RATE_LOADING_VEHICLE_AGE = 1.5;
+
+    public const float RATE_LOADING_PRIVATE_SALE = 0.5;
 }

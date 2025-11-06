@@ -11,7 +11,7 @@ class AutopayCommercial extends Institution implements Definitions
     public function getOutput()
     {
         $calc = new Calculations($this->input);
-        $knockouts = new KnockOuts();
+        $knockouts = new KnockOuts($this->input, $calc);
 
         /**
          * Assess Knockouts
@@ -25,7 +25,7 @@ class AutopayCommercial extends Institution implements Definitions
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->maxLend());
         $knockouts->assessLtv($calc->getLtvOffRetail(), $calc->maxAllowableLtv());
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $this->input->applicantAge());
-        $knockouts->assessSaleType($this->input->vendorType);
+        $knockouts->assessSaleType();
         $knockouts->assessAcceptableAssets($this->input['asset_type']);
         $knockouts->assessFullLiteDoc($this->input['business_income_verification_method'], $this->input['abn_registered_term']);
         $knockouts->assessSelfDeclaration($calc->isSelfDeclaration(), $this->input['business_income_verification_method']);

@@ -210,6 +210,9 @@ class Calculations implements Definitions
             'Full Electric' => ($this->input['electric_vehicle'] === 'Full Electric')
                 ? self::RATE_DISCOUNT_FULL_ELECTRIC
                 : 0.0,
+            'Private Sale' => ($this->input->vendorType?->isPrivateSale())
+                ? self::RATE_LOADING_PRIVATE_SALE
+                : 0.0,
         ]);
     }
 

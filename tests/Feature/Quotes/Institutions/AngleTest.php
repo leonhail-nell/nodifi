@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Quotes\Data\Input;
-use App\Quotes\Institutions\Angle;
 use App\Quotes\Institutions\Angle\Calculations;
+use App\Quotes\Institutions\Angle\KnockOuts;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
 
@@ -13,7 +13,7 @@ uses(
     HasPayloads::class,
 )->group('Quotes');
 
-describe(Angle::class, function () {
+describe(Calculations::class, function () {
     it('correctly identifies rate column', function (
         string $assetType,
         string $subAssetType,
@@ -173,5 +173,170 @@ describe(Angle::class, function () {
         'Non property owner with asset' => ['Leisure Goods', 'Jetski', true, null],
         'Empty inputs' => ['', '', false, null],
         'Missing fields' => ['Motor Vehicle', null, true, 'MV & Primary (Property Owner)'],
+    ]);
+
+    it('correctly calculates the max lend for asset', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        ?string $businessIncomeVerification,
+        float $expected,
+    ) {
+        $angle = new Calculations(Input::fromArray([
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'business_income_verification_method' => $businessIncomeVerification,
+            'property_owner' => 'Yes',
+        ]));
+
+        expect($angle->getMaxLend())->toBe($expected);
+    })->with([
+        'Self Declaration - Motor Vehicle' => ['Motor Vehicle', '', 'Self Declaration', 200_000],
+        'Self Declaration - Solar Equipment' => ['Other Equipment', 'Solar Equipment', 'Self Declaration', 50_000],
+        'Self Declaration - Leisure Goods' => ['Leisure Goods', 'Caravan', 'Self Declaration', 250_000],
+        'Lite Documentation - Motor Vehicle' => ['Motor Vehicle', '', 'Lite Documentation', 250_000],
+        'Lite Documentation - Leisure Goods' => ['Leisure Goods', 'Caravan', 'Lite Documentation', 500_000],
+        'Invalid equities' => ['Motor Vehicle', '', 'Full Documentation', 2_000_000],
+        'Empty inputs' => [null, null, null, 2_000_000],
+        'Missing fields' => ['Motor Vehicle', null, 'Full Documentation', 2_000_000],
+    ]);
+
+    it('correctly calculates the max lend for credit score', function (
+        ?int $creditScoreRange,
+        float $expected,
+    ) {
+        $angle = new Calculations(Input::fromArray([
+            'asset_type' => 'Motor Vehicle',
+            'credit_score_range' => $creditScoreRange,
+            'property_owner' => 'Yes',
+        ]));
+
+        expect($angle->getMaxLend())->toBe($expected);
+    })->with([
+        'Credit score over 650' => [650, 2_000_000],
+        'Credit score over 550' => [600, 250_000],
+        'Credit score under 550' => [400, 2_000_000],
+        'Zero input values' => [0, 2_000_000],
+        'Negative input values' => [-700, 2_000_000],
+        'Extremely large input values' => [999_999_999, 2_000_000],
+        'Missing fields' => [null, 2_000_000],
+    ]);
+
+    it('correctly calculates the max lend for property ownership', function (
+        ?string $propertyOwner,
+        ?string $businessIncomeVerification,
+        float $expected,
+    ) {
+        $angle = new Calculations(Input::fromArray([
+            'business_income_verification_method' => $businessIncomeVerification,
+            'property_owner' => $propertyOwner,
+        ]));
+
+        expect($angle->getMaxLend())->toBe($expected);
+    })->with([
+        'Self Declaration - Property owner' => ['Yes', 'Self Declaration', 250_000],
+        'Self Declaration - Non property owner' => ['No', 'Self Declaration', 100_000],
+        'Invalid equities' => ['', 'Full Documentation', 2_000_000],
+        'Empty inputs' => [null, null, 2_000_000],
+        'Missing fields' => [null, 'Self Declaration', 100_000],
+    ]);
+});
+
+describe(KnockOuts::class, function () {
+    it('correctly assesses max asset price or naf', function (?float $amountRequired, string $expected) {
+        $calc = new Calculations($input = Input::fromArray([
+            'business_income_verification_method' => 'Self Declaration',
+            'property_owner' => 'No',
+            'amount_required' => $amountRequired,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessMaxAssetPriceOrNaf();
+
+        expect($knockouts->summary())->{'maxAssetPriceOrNaf'}->toBe($expected);
+    })->with([
+        'Valid input' => [90_000, 'Pass'],
+        'Invalid input' => [120_000, 'Fail'],
+        'Zero input values' => [0, 'Pass'],
+        'Negative input values' => [-90_000, 'Pass'],
+        'Extremely large input values' => [999_999_999, 'Fail'],
+        'Missing fields' => [null, 'Pass'],
+    ]);
+
+    it('correctly assesses motor vehicle cost', function (?float $vehiclePurchasePrice, string $expected) {
+        $calc = new Calculations($input = Input::fromArray([
+            'asset_type' => 'Motor Vehicle',
+            'vehicle_purchase_price' => $vehiclePurchasePrice,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessMotorVehicleCost();
+
+        expect($knockouts->summary())->{'assessMotorVehicleCost'}->toBe($expected);
+    })->with([
+        'Valid input' => [190_000, 'Pass'],
+        'Invalid input' => [300_000, 'Fail'],
+        'Zero input values' => [0, 'Pass'],
+        'Negative input values' => [-300_000, 'Pass'],
+        'Extremely large input values' => [999_999_999, 'Fail'],
+        'Missing fields' => [null, 'Pass'],
+    ]);
+
+    it('correctly assesses income verification', function (
+        ?string $businessIncomeVerification,
+        ?string $propertyOwner,
+        ?int $abnRegisteredTerm,
+        ?int $gstRegisteredTerm,
+        ?float $amountRequired,
+        string $expected,
+    ) {
+        $calc = new Calculations($input = Input::fromArray([
+            'business_income_verification_method' => $businessIncomeVerification,
+            'amount_required' => $amountRequired,
+            'property_owner' => $propertyOwner,
+            'abn_registered_term' => $abnRegisteredTerm,
+            'gst_registered_term' => $gstRegisteredTerm,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessIncomeVerification();
+
+        expect($knockouts->summary())->{'assessIncomeVerification'}->toBe($expected);
+    })->with([
+        'Full Documentation' => ['Full Documentation', 'Yes', 3, 1, 35_000, 'Pass'],
+        'Lite Documentation' => ['Lite Documentation', 'Yes', 2, 1, 35_000, 'Pass'],
+        'Self Declaration' => ['Self Declaration', 'Yes', 3, 1, 35_000, 'Pass'],
+        'Invalid input' => ['Self Declaration', 'No', 1, 1, 35_000, 'Fail'],
+        'Zero input values' => ['Full Documentation', 'Yes', 0, 0, 0, 'Fail'],
+        'Negative input values' => ['Lite Documentation', 'Yes', -2, -1, -35_000, 'Fail'],
+        'Extremely large input values' => ['Self Declaration', 'Yes', 2, 1, 999_999_999, 'Fail'],
+        'Missing fields' => ['Full Documentation', null, 3, null, 35_000, 'Pass'],
+    ]);
+
+    it('correctly assesses start up rules', function (
+        ?string $businessIncomeVerification,
+        ?int $creditScore,
+        ?int $abnRegisteredTerm,
+        ?float $deposit,
+        ?float $amountRequired,
+        ?float $vehiclePurchasePrice,
+        string $expected,
+    ) {
+        $calc = new Calculations($input = Input::fromArray([
+            'business_income_verification_method' => $businessIncomeVerification,
+            'amount_required' => $amountRequired,
+            'credit_score_range' => $creditScore,
+            'deposit' => $deposit,
+            'abn_registered_term' => $abnRegisteredTerm,
+            'vehicle_purchase_price' => $vehiclePurchasePrice,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessStartUpRules();
+
+        expect($knockouts->summary())->{'assessStartUpRules'}->toBe($expected);
+    })->with([
+        'More than 2 years ABN' => ['Full Documentation', 900, 3, 10_000, 35_000, 35_000, 'Pass'],
+        'Less than 2 years ABN' => ['Full Documentation', 900, 1, 10_000, 35_000, 35_000, 'Pass'],
+        'Invalid input' => ['Self Declaration', 900, 1, 10_000, 35_000, 35_000, 'Fail'],
+        'Zero input values' => ['Full Documentation', 0, 0, 0, 0, 0, 'Fail'],
+        'Negative input values' => ['Full Documentation', -900, -1, -10_000, -35_000, -35_000, 'Fail'],
+        'Extremely large input values' => ['Full Documentation', 990, 1, 10_000, 999_999_999, 999_999_999, 'Fail'],
+        'Missing fields' => ['Full Documentation', null, 3, null, 35_000, 35_000, 'Pass'],
     ]);
 });

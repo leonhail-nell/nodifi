@@ -338,7 +338,7 @@ class Calculations implements Definitions
         $actualResidualAmount = $this->getActualResidualAmount();
         $naf = $this->getNaf();
         $earnRateList = [];
-        $pv = -$naf + $this->brokerTrailFee();
+        $pv = -$naf;
 
         foreach (array_keys($this->brokerageLoading) as $key) {
             $earnRate = (float) $key;
@@ -346,7 +346,7 @@ class Calculations implements Definitions
             $this->brokerageLoading[$key] = [
                 'max_earn_net_gst' => $maxEarnNetGst = ($nafBeforeFees * $earnRate) / 100,
                 'lender_rate' => $lenderRate = $this->getLenderRateTable($key) + $baseRate,
-                'max_earn_naf' => $maxEarnNaf = $naf + $maxEarnNetGst - $this->brokerTrailFee(),
+                'max_earn_naf' => $maxEarnNaf = $naf + $maxEarnNetGst,
                 'max_earn_payment' => $maxEarnPayment = CommonHelper::pmt($lenderRate / 12, $actualTerm, $maxEarnNaf, $actualResidualAmount, $paymentTerms),
                 'max_rate_to_customer' => CommonHelper::rate($actualTerm, $maxEarnPayment, -$pv, $actualResidualAmount, $paymentTerms) * 12,
             ];
@@ -460,7 +460,7 @@ class Calculations implements Definitions
         $nper = $this->getActualTerm();
         $paymentTerms = $this->getPaymentTerms();
         $fv = empty($this->getActualResidualAmount()) ? 0 : $this->getActualResidualAmount();
-        $pv = -$this->getNaf() - $this->brokerTrailFee();
+        $pv = -$this->getNaf();
 
         return CommonHelper::pmt($rate / 12, $nper, -$pv, $fv, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE;
     }
@@ -551,11 +551,6 @@ class Calculations implements Definitions
         ]);
     }
 
-    private function brokerTrailFee(): float
-    {
-        return $this->getActualBrokerFee() / 11;
-    }
-
     private function tierOneAndTwoLoading(): float
     {
         if (! $this->getRateChartSelection()?->isTierOneOrTierTwo()) {
@@ -605,11 +600,11 @@ class Calculations implements Definitions
         $residualAmount = $this->getActualResidualAmount();
         $paymentTerms = $this->getPaymentTerms();
         $naf = $this->getNaf();
-        $pv = -$naf + $this->brokerTrailFee();
+        $pv = -$naf;
 
         return [
             'lender_rate' => $lenderRate = $baseRate + $percentage['rate_addon'],
-            'naf_inc_brokerage' => $nafIncBrokerage = ($naf + $percentage['brokerage'] - $this->brokerTrailFee()),
+            'naf_inc_brokerage' => $nafIncBrokerage = ($naf + $percentage['brokerage']),
             'payment' => $payment = CommonHelper::pmt($lenderRate / 12, $actualTerm, $nafIncBrokerage, $residualAmount, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE,
             'customer_rate' => CommonHelper::rate($actualTerm, $payment, -$pv, $residualAmount, $paymentTerms) * 12,
         ];

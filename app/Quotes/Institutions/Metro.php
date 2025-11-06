@@ -3,8 +3,11 @@
 namespace App\Quotes\Institutions;
 
 use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
+use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\ElectricVehicle;
+use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Metro\Definitions;
@@ -213,7 +216,7 @@ class Metro extends Institution implements Definitions
         return array_sum([
             $this->assetOlderFiveAtBeginningOfTermRateLoading(),
             $this->assetOlderTenAtEndOfTermRateLoading(),
-            $this->privateSaleRateLoading(),
+            $this->privateSaleRefinanceRateLoading(),
             $this->saleBuybackRateLoading(),
             $this->otherEquipmentRateLoading(),
             $this->nonPropertyOwnerRateLoading(),
@@ -240,6 +243,120 @@ class Metro extends Institution implements Definitions
             );
     }
 
+    public function isKnockedOut(): bool
+    {
+        return collect([
+            $this->isMotorVehicleWithinMaxNaf(),
+            $this->isHeavyVehicleWithinMaxNaf(),
+            $this->isAgriculturalGoodsWithinMaxNaf(),
+            $this->isEligibleAssetType(),
+            $this->isLowDocRulesIndustrialPlantWithinLimit(),
+            $this->isGstRegisteredOverTwoYears(),
+            $this->isAssetBackedDeal(),
+            $this->isSaleBuybackOrRefinance(),
+        ])->every(fn ($value) => $value === true);
+    }
+
+    public function isMotorVehicleWithinMaxNaf(): bool
+    {
+        return ($this->input->assetType === AssetType::MotorVehicle->value)
+            ? $this->getNAF() <= 150_000
+            : true;
+    }
+
+    public function isHeavyVehicleWithinMaxNaf(): bool
+    {
+        if ($this->input->assetType !== AssetType::HeavyVehicles->value) {
+            return true;
+        }
+
+        return match (true) {
+            $this->getNaf() <= 250_000 && $this->input->vendorType?->isDealer() => true,
+            $this->getNaf() <= 250_000 && $this->input->vendorType?->isPrivateSale() => true,
+            default => false,
+        };
+    }
+
+    public function isAgriculturalGoodsWithinMaxNaf(): bool
+    {
+        if (! (in_array($this->input->assetType, [
+            AssetType::YellowGoods->value,
+            AssetType::AgriculturalMachinery->value,
+        ]) || $this->input->subAssetType === AssetTypeOtherEquipment::MaterialHandlingForkLiftsEtc->value)) {
+            return true;
+        }
+
+        return match (true) {
+            $this->getNaf() <= 250_000 && $this->input->vendorType?->isDealer() => true,
+            $this->getNaf() <= 250_000 && $this->input->vendorType?->isPrivateSale() => true,
+            default => false
+        };
+    }
+
+    public function isEligibleAssetType(): bool
+    {
+        return ! in_array($this->input->subAssetType, [
+            AssetTypeLeisure::MotorbikeRoadRegistered->value,
+            AssetTypeLeisure::TrailBikeUnregistered->value,
+            AssetTypeLeisure::BoatTrailered->value,
+            AssetTypeLeisure::BoatMoored->value,
+            AssetTypeLeisure::Jetski->value,
+            AssetTypeLeisure::MotorHome->value,
+            AssetTypeLeisure::OtherLeisure->value,
+            AssetTypeHeavyVehicle::PrimeMover->value,
+            AssetTypeOtherEquipment::MedicalEquipment->value,
+            AssetTypeOtherEquipment::OfficeEquipmentCopiersEtc->value,
+            AssetTypeOtherEquipment::ComputerHardware->value,
+            AssetTypeOtherEquipment::POSSystems->value,
+            AssetTypeOtherEquipment::OtherNotListed->value]);
+    }
+
+    public function isLowDocRulesIndustrialPlantWithinLimit(): bool
+    {
+        if (in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::IndustrialPlantLathesEtc->value,
+            AssetTypeOtherEquipment::SolarEquipment->value,
+        ])) {
+            return $this->getNaf() <= 100_000
+                && $this->input->vendorType?->isDealer()
+                && $this->input->securityAge() <= 3;
+        }
+
+        return true;
+    }
+
+    public function isGstRegisteredOverTwoYears(): bool
+    {
+        if ($this->input->abnRegisteredTerm <= 0) {
+            return true;
+        }
+
+        return $this->input->gstRegisteredTerm >= 2;
+    }
+
+    public function isAssetBackedDeal(): bool
+    {
+        $deposit = $this->input->vehiclePurchasePrice * 0.3;
+
+        return match (true) {
+            $this->input->isPropertyOwner() => true,
+            $this->input->assetType === AssetType::MotorVehicle->value
+            && $this->input->vendorType?->isDealer()
+            && $this->input->amountRequired < 100_000
+            && $this->input->deposit > $deposit => true,
+            default => false,
+        };
+    }
+
+    public function isSaleBuybackOrRefinance(): bool
+    {
+        return match (true) {
+            $this->input->vendorType?->isSaleBuyback(),
+            $this->input->vendorType?->isRefinance() => false,
+            default => true,
+        };
+    }
+
     private function assetOlderFiveAtBeginningOfTermRateLoading(): float
     {
         return $this->input->securityAge() > 5 ? self::RATE_LOADING_ASSET_OLDER_5_AT_BEGINNING_OF_TERM : 0;
@@ -250,9 +367,12 @@ class Metro extends Institution implements Definitions
         return $this->getActualAgeAtEOT() > 10 ? self::RATE_LOADING_ASSET_OLDER_10_AT_END_OF_TERM : 0;
     }
 
-    private function privateSaleRateLoading(): float
+    private function privateSaleRefinanceRateLoading(): float
     {
-        return $this->input->vendorType?->isPrivateSale() ? self::RATE_LOADING_PRIVATE_SALE : 0;
+        return in_array($this->input->vendorType, [
+            SaleType::privateSale(),
+            SaleType::refinance(),
+        ]) ? self::RATE_LOADING_PRIVATE_SALE_REFINANCE : 0;
     }
 
     private function saleBuybackRateLoading(): float
@@ -507,97 +627,10 @@ class Metro extends Institution implements Definitions
     private function getSelfDeclarationKnockOutStatus()
     {
         if ($this->isSelfDec()) {
-            return $this->getStreamlineKnockOutStatus();
+            return $this->isKnockedOut() ? 'Pass' : 'Fail';
         }
 
         return 'Pass';
-    }
-
-    private function getStreamlineKnockOutStatus()
-    {
-        $result = [];
-
-        // Cars, Commercial Vehicles, Heavy Vehicles (ex Prime Movers) and Trailers
-        // Max 100k MV
-        if ($this->input['asset_type'] == 'Motor Vehicle') {
-            if ($this->naf <= 150000) {
-                array_push($result, 'Pass');
-            } else {
-                array_push($result, 'Fail');
-            }
-        }
-
-        // HeavyVehicle - Max 250k Dealer or 150k Private
-        if ($this->input['asset_type'] == 'Heavy Vehicles') {
-            if ($this->naf <= 250000 && $this->input['vendor_type'] == 'Dealer') {
-                array_push($result, 'Pass');
-            } elseif ($this->naf <= 150000 && $this->input['vendor_type'] == 'Private Sale') {
-                array_push($result, 'Pass');
-            } else {
-                array_push($result, 'Fail');
-            }
-        } else {
-            array_push($result, 'Pass');
-        }
-
-        // Wheel Equipment
-        if (in_array($this->input['asset_type'], ['Yellow Goods', 'Agricultural Machinery']) || $this->input['sub_asset_type'] == 'Material Handling - Fork Lifts, Scissor Lifts, etc') {
-            if ($this->naf <= 250000 && $this->input['vendor_type'] == 'Dealer') {
-                array_push($result, 'Pass');
-            } elseif ($this->naf <= 150000 && $this->input['vendor_type'] == 'Private Sale') {
-                array_push($result, 'Pass');
-            } else {
-                array_push($result, 'Fail');
-            }
-        } else {
-            array_push($result, 'Pass');
-        }
-
-        // Mining, Prime Movers, Leisure, Other Equipment, NOT ELIGIBLE
-        if (in_array($this->input['sub_asset_type'], [
-            'Motorbike - Road Registered',
-            'Trail Bike - Unregistered',
-            'Motorhome',
-            'Other Leisure',
-            'Prime Mover',
-            'Medical Equipment'])
-            || InputHelper::isMarine($this->input)
-            || InputHelper::isOtherEquipment($this->input)
-            && ($this->input['sub_asset_type'] != 'Solar Equipment')
-        ) {
-            array_push($result, 'Fail');
-        }
-
-        // Low doc rules for Agri,Industrial Plant
-        $vehicleAge = InputHelper::getVehicleAge($this->input);
-
-        if (in_array($this->input['sub_asset_type'], ['Industrial Plant - Lathes, Presses, etc', 'Solar Equipment'])) {
-            if (! ($this->naf <= 100000 && $this->input['vendor_type'] == 'Dealer' && $vehicleAge <= 3)) {
-                array_push($result, 'Fail');
-            }
-        }
-
-        // GST reg > 2 years
-
-        if (! empty($this->input['abn_registered_term']) && $this->input['abn_registered_term'] > 0 && $this->input['gst_registered_term'] < 2) {
-            array_push($result, 'Fail');
-        }
-
-        // Asset backed - OR Dealer Car and Heavy Vehicle Deals 30% Deposit
-        if ($this->input->isPropertyOwner()) {
-            array_push($result, 'Pass');
-        } elseif ($this->input['deposit'] > ($this->input['vehicle_purchase_price'] * 0.3)) {
-            array_push($result, 'Pass');
-        } else {
-            array_push($result, 'Fail');
-        }
-
-        // No sale & buy back
-        if ($this->input['vendor_type'] == 'Sale & Buyback' || $this->input['vendor_type'] == 'Refinance') {
-            array_push($result, 'Fail');
-        }
-
-        return in_array('Fail', $result) ? 'Fail' : 'Pass';
     }
 
     private function getRetailValue()

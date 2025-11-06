@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Enums\BrokerType;
 use App\Quotes\Institutions\AutopayConsumer\Calculations;
@@ -14,7 +13,7 @@ use Tests\QuoteTestCase;
 uses(
     QuoteTestCase::class,
     HasPayloads::class,
-)->group('Quotes');
+)->group('Quotes', 'Autopay-Consumer');
 
 describe(Calculations::class, function () {
     it('correctly includes a casual employment in the rate loadings', function (
@@ -144,19 +143,41 @@ describe(Calculations::class, function () {
         'A non casual employment' => ['Full-Time', 'Yes', 150_000],
         'Null inputs' => [null, null, 100_000],
     ]);
+
+    it('correctly includes a vendor type in the rate loadings', function (
+        string $vendorType,
+        float $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'vendor_type' => $vendorType,
+        ]));
+
+        expect($autopay->rateLoadings())->toBe($expected);
+    })->with([
+        'Private Sale' => ['Private Sale', 2.0],
+        'Dealer' => ['Dealer', 1.5],
+        'No inputs' => ['', 1.5],
+    ]);
 });
 
 describe(KnockOuts::class, function () {
-    it('correctly assesses sale type', function (string $saleType, string $expected) {
-        $knockouts = new KnockOuts();
-        $knockouts->assessSaleType(SaleType::tryFrom($saleType));
+    it('correctly assesses sale type', function (string $saleType, float $amountRequired, string $expected) {
+        $calc = new Calculations($input = Input::fromArray([
+            'amount_required' => $amountRequired,
+            'vendor_type' => $saleType,
+            'vehicle_year' => 2025,
+            'retail_value' => 0,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessSaleType();
 
         expect($knockouts->summary())->{'saleType'}->toBe($expected);
     })->with([
-        'Dealer' => ['Dealer', 'Pass'],
-        'Refinance' => ['Refinance', 'Pass'],
-        'Private Sale' => ['Private Sale', 'Fail'],
-        'No input' => ['', 'Fail'],
+        'Dealer' => ['Dealer', 75_000, 'Pass'],
+        'Refinance' => ['Refinance', 75_000, 'Pass'],
+        'Valid Private Sale' => ['Private Sale', 75_000, 'Pass'],
+        'Invalid Private Sale' => ['Private Sale', 95_000, 'Fail'],
+        'No input' => ['', 0, 'Pass'],
     ]);
 
     it('correctly assesses credit score', function (
@@ -164,7 +185,11 @@ describe(KnockOuts::class, function () {
         int $creditScore,
         string $expected,
     ) {
-        $knockouts = new KnockOuts();
+        $calc = new Calculations($input = Input::fromArray([
+            'employment_type' => $employmentType,
+            'credit_score_range' => $creditScore,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
         $knockouts->assessCreditScore($creditScore, $employmentType);
 
         expect($knockouts->summary())->{'creditScore'}->toBe($expected);
@@ -181,7 +206,11 @@ describe(KnockOuts::class, function () {
         int $termCurrentEmployment,
         string $expected,
     ) {
-        $knockouts = new KnockOuts();
+        $calc = new Calculations($input = Input::fromArray([
+            'employment_type' => $employmentType,
+            'term_current_employment' => $termCurrentEmployment,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
         $knockouts->assessEmployment($termCurrentEmployment, $employmentType);
 
         expect($knockouts->summary())->{'employment'}->toBe($expected);

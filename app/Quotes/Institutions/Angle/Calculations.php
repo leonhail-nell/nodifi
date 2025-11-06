@@ -433,42 +433,56 @@ class Calculations implements Definitions
             && AssetCategory::tryFromNull($this->getAssetCategory())?->isNonTertiaryAssets();
     }
 
-    public function getMaxLend()
+    public function getMaxLend(): float
     {
-        $maxLend = [];
+        return min([
+            $this->maxLendAsset(),
+            $this->maxLendCreditScore(),
+            $this->maxLendPropertyOwnership(),
+        ]);
+    }
 
-        // Max Lend Asset
-        if (in_array($this->getAssetCategory(), ['Tertiary (Property Owner)', 'Tertiary (Non Property Owner)'])) {
-            $maxLend['Max Lend Asset'] = 50000;
-        } else {
-            if ($this->input['business_income_verification_method'] == 'Self Declaration') {
-                if ($this->input['gst_registered_term'] < 1) {
-                    $maxLend['Max Lend Asset'] = 100000;
-                } else {
-                    $maxLend['Max Lend Asset'] = ($this->input['asset_type'] == 'Motor Vehicle') ? 150000 : 250000;
-                }
-            } else {
-                $maxLend['Max Lend Asset'] = 2000000;
-            }
+    private function maxLendAsset(): float
+    {
+        $businessIncomeVerification = $this->input->businessIncomeVerificationMethod();
+
+        if ($businessIncomeVerification?->isSelfDeclaration()) {
+            return match (true) {
+                $this->isTertiaryAssets() => self::MAX_LEND_ASSET_SELF_DEC_TERTIARY,
+                $this->input->assetType === AssetType::MotorVehicle->value => self::MAX_LEND_ASSET_SELF_DEC_MOTOR_VEHICLE,
+                default => self::MAX_LEND_ASSET_SELF_DEC,
+            };
         }
 
-        // Max Lend Credit Score
-        if ($this->input['credit_score_range'] >= 650) {
-            $maxLend['Max Lend Credit Score'] = 2000000;
-        } elseif ($this->input['credit_score_range'] >= 550) {
-            $maxLend['Max Lend Credit Score'] = 250000;
-        } else {
-            $maxLend['Max Lend Credit Score'] = 150000;
+        if ($businessIncomeVerification?->isLiteDocumentation()) {
+            return match (true) {
+                $this->input->assetType === AssetType::MotorVehicle->value,
+                $this->isTertiaryAssets() => self::MAX_LEND_ASSET_LITE_DOC_MOTOR_VEHICLE_TERTIARY,
+                default => self::MAX_LEND_ASSET_LITE_DOC,
+            };
         }
 
-        // Max Lend Property Ownership
-        if ($this->input['business_income_verification_method'] == 'Self Declaration') {
-            $maxLend['Max Lend Property Ownership'] = ($this->getResidenceDetailed() != 'Mortgage') ? 100000 : 250000;
-        } else {
-            $maxLend['Max Lend Property Ownership'] = 2000000;
+        return self::MAX_LEND_ASSET_DEFAULT;
+    }
+
+    private function maxLendCreditScore(): float
+    {
+        return match (true) {
+            $this->input->creditScoreRange >= 650 => self::MAX_LEND_CREDIT_SCORE_OVER_650,
+            $this->input->creditScoreRange >= 550 => self::MAX_LEND_CREDIT_SCORE_OVER_550,
+            default => self::MAX_LEND_ASSET_DEFAULT,
+        };
+    }
+
+    private function maxLendPropertyOwnership(): float
+    {
+        if ($this->input->businessIncomeVerificationMethod()?->isSelfDeclaration()) {
+            return $this->input->isPropertyOwner()
+                ? self::MAX_LEND_PROPERTY_OWNER_SELF_DEC
+                : self::MAX_LEND_NON_PROPERTY_OWNER_SELF_DEC;
         }
 
-        return min($maxLend);
+        return self::MAX_LEND_PROPERTY_OWNER_DEFAULT;
     }
 
     private function isPrimaryAssets(): bool

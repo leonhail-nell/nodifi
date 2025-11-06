@@ -2,7 +2,9 @@
 
 namespace App\Quotes\Institutions\Angle;
 
+use App\Enums\Quote\AssetType;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Quotes\Data\Input;
 
 class KnockOuts
 {
@@ -30,11 +32,13 @@ class KnockOuts
 
     protected $assessCantDoUnderLowDoc = false;
 
-    protected $assessSecondaryAndTertiaryStartTerm = false;
+    protected $assessStartUpRules = false;
 
     protected $assessMotorVehicleCost = false;
 
     protected $assessIncomeVerification = false;
+
+    public function __construct(protected Input $input, protected Calculations $calc) {}
 
     public function proceed()
     {
@@ -42,7 +46,7 @@ class KnockOuts
             && $this->ltv && $this->unacceptableAssets && $this->creditScore
             && $this->assetCategoryOk && $this->assesDepositNotAssetBacked && $this->assesDepositABNNeed
             && $this->assessCantDoUnderLowDoc
-            // && $this->assessSecondaryAndTertiaryStartTerm
+            && $this->assessStartUpRules
             && $this->assessMotorVehicleCost
             && $this->assessVendorType
             && $this->assessIncomeVerification) {
@@ -67,9 +71,9 @@ class KnockOuts
             'assesDepositNotAssetBacked' => $this->assesDepositNotAssetBacked ? 'Pass' : 'Fail',
             'assesDepositABNNeed' => $this->assesDepositABNNeed ? 'Pass' : 'Fail',
             'assessCantDoUnderLowDoc' => $this->assessCantDoUnderLowDoc ? 'Pass' : 'Fail',
-            // 'assessSecondaryAndTertiaryStartTerm'   =>   $this->assessSecondaryAndTertiaryStartTerm ? 'Pass' : 'Fail',
             'assessMotorVehicleCost' => $this->assessMotorVehicleCost ? 'Pass' : 'Fail',
             'assessIncomeVerification' => $this->assessIncomeVerification ? 'Pass' : 'Fail',
+            'assessStartUpRules' => $this->assessStartUpRules ? 'Pass' : 'Fail',
         ];
     }
 
@@ -88,9 +92,9 @@ class KnockOuts
         $this->commercialOnly = ($loanProduct == 'Commercial Asset') ? true : false;
     }
 
-    public function assessMaxAssetPriceOrNaf(int $naf, int $maxLend): void
+    public function assessMaxAssetPriceOrNaf(): void
     {
-        $this->maxAssetPriceOrNaf = ! ($naf > $maxLend);
+        $this->maxAssetPriceOrNaf = ! ($this->calc->getNaf() > $this->calc->getMaxLend());
     }
 
     public function assessLtv($retailGlassesValue, $assetType, $ltvApplicable, $maxAllowableLtv)
@@ -155,9 +159,9 @@ class KnockOuts
         }
     }
 
-    public function assessMotorVehicleCost($assetType, $vehiclePurchase)
+    public function assessMotorVehicleCost(): void
     {
-        $this->assessMotorVehicleCost = ! ($assetType == 'Motor Vehicle' && $vehiclePurchase > 150000);
+        $this->assessMotorVehicleCost = ! ($this->input->assetType === AssetType::MotorVehicle->value && $this->input->vehiclePurchasePrice > 250_000);
     }
 
     public function assessVendorType($vendorType)
@@ -165,27 +169,48 @@ class KnockOuts
         $this->assessVendorType = ($vendorType != 'Sale & Buyback');
     }
 
-    public function assessIncomeVerification($incomeVerification, $abn, $naf, $residenceDetailed)
+    public function assessIncomeVerification()
     {
-        $this->assessIncomeVerification = $this->incomeVerificationRules($incomeVerification, $abn, $naf, $residenceDetailed);
+        $this->assessIncomeVerification = $this->incomeVerificationRules();
     }
 
-    private function incomeVerificationRules($incomeVerification, $abn, $naf, $residenceDetailed)
+    public function assessStartUpRules()
     {
-        switch ($incomeVerification) {
-            case 'Full Documentation':
-            case 'Lite Documentation':
-                return ! ($abn < .25);
+        $this->assessStartUpRules = match (true) {
+            $this->input->abnRegisteredTerm < 2 => $this->startUpRules(),
+            default => true,
+        };
+    }
 
-            case 'Self Declaration':
-                if ($abn < 2) {
-                    return false;
-                }
+    private function incomeVerificationRules(): bool
+    {
+        $incomeVerification = $this->input->businessIncomeVerificationMethod();
 
-                return ! ($residenceDetailed != 'Mortgage' && $naf > 100000);
-
-            default:
-                return true;
+        if ($incomeVerification?->isFullDocumentation()) {
+            return $this->input->abnRegisteredTerm > 2;
         }
+
+        if ($incomeVerification?->isLiteDocumentation()) {
+            return $this->input->abnRegisteredTerm >= 2 && $this->input->gstRegisteredTerm >= 1 && $this->input->isPropertyOwner();
+        }
+
+        return match (true) {
+            $this->input->abnRegisteredTerm <= 2 => false,
+            $this->input->amountRequired < 100_000 => true,
+            $this->input->isPropertyOwner() && $this->input->gstRegisteredTerm >= 1 => true,
+            default => false,
+        };
+    }
+
+    private function startUpRules(): bool
+    {
+        return match (true) {
+            $this->input->abnRegisteredTerm >= 2 => false,
+            $this->calc->getDepositPercent() >= 0.20
+                && $this->input->amountRequired < 150_000
+                && ! $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration()
+                && $this->input->creditScoreRange > 499 => true,
+            default => false,
+        };
     }
 }

@@ -18,6 +18,8 @@ interface Definitions
 
     const MONTHLY_ACCOUNT_FEE = 10;
 
+    const NON_ASSET_BROKER_DISCOUNT_RATE = 1.0;
+
     const PPSR = 10.00;
 
     public const float RISK_FEE = 0.0;

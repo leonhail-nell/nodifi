@@ -10,6 +10,8 @@ interface Definitions
 
     public const float ESTABLISHMENT_FEE = 499;
 
+    public const float ELECTRIC_VEHICLE_DISCOUNT = -0.3;
+
     public const float MAXIMUM_BROKER_FEE = 1210;
 
     public const float MAX_ALLOWABLE_LTV = 1.3;

@@ -10,8 +10,8 @@ class Angle extends Institution implements Definitions
 {
     public function getOutput()
     {
-        $knockouts = new KnockOuts();
         $calc = new Calculations($this->input);
+        $knockouts = new KnockOuts($this->input, $calc);
 
         /**
          * Assess Knockouts
@@ -19,7 +19,7 @@ class Angle extends Institution implements Definitions
         $knockouts->assessAgeEot($calc->getAdjustedAgeEOT(), $calc->getMaxAgeEot());
         $knockouts->assessCommercialOnly($this->input['loan_product']);
         $knockouts->assessPreviousBankrupt($this->input['previous_bankrupt']);
-        $knockouts->assessMaxAssetPriceOrNaf($calc->getNaf(), $calc->getMaxLend());
+        $knockouts->assessMaxAssetPriceOrNaf();
         $knockouts->assessLtv($calc->getRetailGlassesValue(), $this->input['asset_type'], $calc->getLTVApplicable(), $calc->getMaxAllowableLTV());
         $knockouts->assessUnacceptableAssets($calc->getAssetCategory());
         $knockouts->assessVendorType($this->input['vendor_type']);
@@ -28,8 +28,9 @@ class Angle extends Institution implements Definitions
         $knockouts->assesDepositNotAssetBacked($calc->getDepositPercent(), $this->input['residential_status'], $this->input['property_owner']);
         $knockouts->assesDepositABNNeed($calc->getDepositPercent(), $this->input['abn_registered_term']);
         $knockouts->assessCantDoUnderLowDoc($this->input['residential_status'], $this->input['property_owner'], $this->input['business_income_verification_method']);
-        $knockouts->assessMotorVehicleCost($this->input['asset_type'], $this->input['vehicle_purchase_price']);
-        $knockouts->assessIncomeVerification($this->input['business_income_verification_method'], $this->input['abn_registered_term'], $calc->getNaf(), $calc->getResidenceDetailed());
+        $knockouts->assessMotorVehicleCost();
+        $knockouts->assessIncomeVerification();
+        $knockouts->assessStartUpRules();
 
         $output = [];
         $output['name'] = $this->lender->name;

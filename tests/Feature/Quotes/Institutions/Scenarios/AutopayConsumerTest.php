@@ -10,7 +10,7 @@ use Tests\QuoteTestCase;
 uses(
     QuoteTestCase::class,
     HasPayloads::class,
-)->group('Quotes', 'Quotes-Scenarios', 'Quotes-Scenarios-Consumer');
+)->group('Quotes', 'Quotes-Scenarios', 'Quotes-Scenarios-Consumer', 'Autopay-Consumer');
 
 describe('Autopay Consumer consumer scenarios', function () {
     it('returns correct data for scenario 1', function () {

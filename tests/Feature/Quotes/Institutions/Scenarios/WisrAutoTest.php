@@ -10,7 +10,7 @@ use Tests\QuoteTestCase;
 uses(
     QuoteTestCase::class,
     HasPayloads::class
-)->group('Quotes');
+)->group('Quotes', 'Quotes-Wisr-Auto');
 
 beforeEach(function () {
     test()->travelTo('2025-05-20');
@@ -61,11 +61,11 @@ describe('Wisr consumer scenarios', function () {
     it('returns correct data for scenario 6', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_6'))['lenders'])
             ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 6.54,
-                'customer-rate' => 6.54,
+                'base-rate' => 7.54,
+                'customer-rate' => 7.54,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_031.94,
-                'commission-inc-gst' => 0.0,
+                'monthly-payment' => 1_056.57,
+                'commission-inc-gst' => 1_250.0,
                 'bank-fees' => 680.0,
                 'broker-fee' => 1_500.0,
             ])->etc());
@@ -74,11 +74,11 @@ describe('Wisr consumer scenarios', function () {
     it('returns correct data for scenario 7', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_7'))['lenders'])
             ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 10.09,
-                'customer-rate' => 10.09,
+                'base-rate' => 11.09,
+                'customer-rate' => 11.09,
                 'term-in-months' => 36,
-                'monthly-payment' => 1_067.49,
-                'commission-inc-gst' => 0.0,
+                'monthly-payment' => 1_082.93,
+                'commission-inc-gst' => 750.0,
                 'bank-fees' => 730.0,
                 'broker-fee' => 2_000.0,
             ])->etc());

@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Enums\LoanTerm;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -365,9 +366,32 @@ class Plenti extends Institution implements Definitions
 
     public function maxAllowableLoanSizePrivate(): int
     {
-        return ($this->input->vendorType?->isPrivateSale())
-            ? self::MAX_ALLOWABLE_LOAN_SIZE_PRIVATE
-            : self::MAX_ALLOWABLE_LOAN_SIZE_NON_PRIVATE;
+        if ($this->input->vendorType?->isPrivateSale()) {
+            return $this->getCommercialTier() === 1
+                ? self::MAX_ALLOWABLE_LOAN_SIZE_TIER_1
+                : self::MAX_ALLOWABLE_LOAN_SIZE_PRIVATE;
+        }
+
+        return self::MAX_ALLOWABLE_LOAN_SIZE_NON_PRIVATE;
+    }
+
+    public function getCommMaxAllowableTermBasedAge(): int
+    {
+        return match (true) {
+            $this->input->securityAge() <= 8 => LoanTerm::TERM_84_MONTHS->value,
+            $this->input->securityAge() <= 9 => LoanTerm::TERM_72_MONTHS->value,
+            $this->input->securityAge() <= 10 => LoanTerm::TERM_60_MONTHS->value,
+            $this->input->securityAge() <= 11 => LoanTerm::TERM_48_MONTHS->value,
+            $this->input->securityAge() <= 12 => LoanTerm::TERM_36_MONTHS->value,
+            default => 0,
+        };
+    }
+
+    public function getCommercialAdjustedTermRequest(): int
+    {
+        return $this->input->termRequested <= LoanTerm::TERM_24_MONTHS->value
+            ? LoanTerm::TERM_24_MONTHS->value
+            : $this->input->termRequested;
     }
 
     private function getActualRates()
@@ -536,21 +560,6 @@ class Plenti extends Institution implements Definitions
     private function getMaxAllowableLtv()
     {
         return ($this->input['loan_product'] == 'Commercial Asset') ? $this->getCommercialAcceptableLVR() : $this->getConsumerMaxAllowableLtv();
-    }
-
-    private function getCommMaxAllowableTermBasedAge()
-    {
-        if ($this->vehicle_age <= 8) {
-            return 84;
-        } elseif ($this->vehicle_age <= 9 || $this->vehicle_age <= 10) {
-            return 60;
-        } elseif ($this->vehicle_age <= 11 || $this->vehicle_age <= 12) {
-            return 36;
-        } elseif ($this->vehicle_age <= 13) {
-            return 0;
-        }
-
-        return 0;
     }
 
     private function getActualTerm()
@@ -1291,18 +1300,6 @@ class Plenti extends Institution implements Definitions
         $termYears = $this->input['term_requested'] / 12;
 
         return $this->vehicle_age + $termYears;
-    }
-
-    private function getCommercialAdjustedTermRequest() // G107
-    {
-        // =IF(L27<=36,36,IF(L27<=60,60,84))
-        if ($this->input['term_requested'] <= 36) {
-            return 36;
-        } elseif ($this->input['term_requested'] <= 60) {
-            return 60;
-        } else {
-            return 84;
-        }
     }
 
     private function getCommercialActualTerm() // H108

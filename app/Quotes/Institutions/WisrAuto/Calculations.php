@@ -273,7 +273,7 @@ class Calculations implements Definitions
     public function getDiscountApplied(): float
     {
         if (! $this->input->isAssetBroker()) {
-            return 2.0;
+            return self::NON_ASSET_BROKER_DISCOUNT_RATE;
         }
 
         return (float) ($this->input['customer_discount_rate'] > 2) ? static::DEFAULT_DISCOUNT_RATE : $this->input['customer_discount_rate'];
@@ -379,7 +379,7 @@ class Calculations implements Definitions
 
     private function getRequestedRate()
     {
-        return $this->getCardedRate() - ($this->input->isAssetBroker() ? $this->getDiscountApplied() : static::DEFAULT_DISCOUNT_RATE);
+        return $this->getCardedRate() - ($this->input->isAssetBroker() ? $this->getDiscountApplied() : self::NON_ASSET_BROKER_DISCOUNT_RATE);
     }
 
     private function getPaymentTerms()

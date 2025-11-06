@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Institutions\AutopayCommercial\Calculations;
 use App\Quotes\Institutions\AutopayCommercial\KnockOuts;
@@ -12,7 +11,7 @@ use Tests\QuoteTestCase;
 uses(
     QuoteTestCase::class,
     HasPayloads::class,
-)->group('Quotes');
+)->group('Quotes', 'Quotes-Autopay-Commercial');
 
 beforeEach(function () {
     test()->travelTo('2025-05-23');
@@ -247,18 +246,40 @@ describe(Calculations::class, function () {
             false,
         ],
     ]);
+
+    it('correctly includes a vendor type in the rate loadings', function (
+        string $vendorType,
+        float $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'vendor_type' => $vendorType,
+        ]));
+
+        expect($autopay->rateLoadings())->toBe($expected);
+    })->with([
+        'Private Sale' => ['Private Sale', 0.5],
+        'Dealer' => ['Dealer', 0.0],
+        'No inputs' => ['', 0.0],
+    ]);
 });
 
 describe(KnockOuts::class, function () {
-    it('correctly assesses sale type', function (string $saleType, string $expected) {
-        $knockouts = new KnockOuts();
-        $knockouts->assessSaleType(SaleType::tryFrom($saleType));
+    it('correctly assesses sale type', function (string $saleType, float $amountRequired, string $expected) {
+        $calc = new Calculations($input = Input::fromArray([
+            'amount_required' => $amountRequired,
+            'vendor_type' => $saleType,
+            'vehicle_year' => 2025,
+            'retail_value' => 0,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessSaleType();
 
         expect($knockouts->summary())->{'saleType'}->toBe($expected);
     })->with([
-        'Dealer' => ['Dealer', 'Pass'],
-        'Refinance' => ['Refinance', 'Pass'],
-        'Private Sale' => ['Private Sale', 'Fail'],
-        'No input' => ['', 'Fail'],
+        'Dealer' => ['Dealer', 75_000, 'Pass'],
+        'Refinance' => ['Refinance', 75_000, 'Pass'],
+        'Valid Private Sale' => ['Private Sale', 75_000, 'Pass'],
+        'Invalid Private Sale' => ['Private Sale', 95_000, 'Fail'],
+        'No input' => ['', 0, 'Pass'],
     ]);
 });

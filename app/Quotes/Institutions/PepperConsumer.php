@@ -601,7 +601,7 @@ class PepperConsumer extends Institution implements Definitions
         return [
             'Dealer' => [
                 'Motor Vehicles' => ['A' => 150000, 'B' => 150000, 'C' => 40000],
-                'Caravans' => ['A' => 110000, 'B' => 110000, 'C' => 0],
+                'Caravans' => ['A' => 110000, 'B' => 150000, 'C' => 0],
                 'Marines' => ['A' => 100000, 'B' => 100000, 'C' => 0],
                 'Motor Bikes' => ['A' => 55000, 'B' => 55000, 'C' => 40000],
                 'Off road Bikes' => ['A' => 50000, 'B' => 50000, 'C' => 0],

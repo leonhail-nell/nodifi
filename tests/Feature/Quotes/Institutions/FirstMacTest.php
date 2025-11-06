@@ -33,4 +33,20 @@ describe(FirstMac::class, function () {
         'Non Homeowner' => ['Boarder', 'No', 1.2],
         'No input' => [null, null, 1.2],
     ]);
+
+    it('correctly determines electric vehicle discount', function (
+        ?string $vehicleCondition,
+        ?string $electricVehicle,
+        float $expected,
+    ) {
+        expect(new Calculations(Input::fromArray([
+            'vehicle_condition' => $vehicleCondition,
+            'electric_vehicle' => $electricVehicle,
+        ])))->getElectricVehicleDiscount()->toBe($expected);
+    })->with([
+        'New Full Electric' => ['New', 'Full Electric', -0.3],
+        'Used Full Electric' => ['Used', 'Full Electric', 0.0],
+        'Plug-in Hybrid' => ['New', 'Plug-in Hybrid', 0.0],
+        'No input' => [null, null, 0.0],
+    ]);
 });

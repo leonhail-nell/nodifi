@@ -2,7 +2,7 @@
 
 namespace App\Quotes\Institutions\AutopayConsumer;
 
-use App\Nodifi\Enum\Values\SaleType;
+use App\Quotes\Data\Input;
 use App\Quotes\Enums\EmploymentType;
 
 class KnockOuts
@@ -30,6 +30,8 @@ class KnockOuts
     protected $asset = false;
 
     protected $employment = false;
+
+    public function __construct(protected Input $input, protected Calculations $calc) {}
 
     public function proceed()
     {
@@ -121,12 +123,17 @@ class KnockOuts
         }
     }
 
-    public function assessSaleType(?SaleType $vendorType)
+    public function assessSaleType(): void
     {
-        $this->saleType = in_array($vendorType, [
-            SaleType::dealer(),
-            SaleType::refinance(),
-        ]);
+        if ($this->input->vendorType?->isPrivateSale()) {
+            $this->saleType = ($this->calc->getActualAgeEOT() <= 15
+                && $this->calc->getNafBeforeFees() <= 75_000
+                && $this->calc->getLtvOffRetail() <= 120);
+
+            return;
+        }
+
+        $this->saleType = true;
     }
 
     public function assessAcceptableAssets($assetType)

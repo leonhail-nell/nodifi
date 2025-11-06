@@ -16,7 +16,7 @@ use Tests\QuoteTestCase;
 uses(
     QuoteTestCase::class,
     HasPayloads::class
-)->group('Quotes');
+)->group('Quotes', 'Quotes-Wisr-Auto');
 
 describe(WisrAuto::class, function () {
     it('correctly handles null credit score range', function () {
@@ -34,7 +34,7 @@ describe(WisrAuto::class, function () {
 
         expect($output)
             ->lenders->toHaveKey('nod-asset-wisr-auto')
-            ->lenders->{'nod-asset-wisr-auto'}->{'actual-payment'}->{'base-rate'}->toBe(6.74);
+            ->lenders->{'nod-asset-wisr-auto'}->{'actual-payment'}->{'base-rate'}->toBe(7.74);
     });
 
     it('correctly get discount applied', function (
@@ -49,9 +49,9 @@ describe(WisrAuto::class, function () {
 
         expect($wisr->getDiscountApplied())->toBe($discountApplied);
     })->with([
-        'Non-asset broker' => ['No', 0.0, 2.0],
-        'Asset broker with customer discount rate lt 2' => ['Yes', 1.0, 1.0],
-        'Asset broker with customer discount rate gt 2' => ['Yes', 5.0, 2.0],
+        'Non-asset broker' => ['No', 0.0, 1.0],
+        'Asset broker with customer discount rate less than 2%' => ['Yes', 1.0, 1.0],
+        'Asset broker with customer discount rate greater than 2%' => ['Yes', 5.0, 2.0],
     ]);
 
     it('correctly determines initial allowable term age', function (string $year, int $expected) {
