@@ -65,12 +65,7 @@
           "readOnly": true
         },
         "type": {
-          "enum": [
-            "Unsecured",
-            "Asset Finance",
-            "Unknown",
-            null
-          ],
+          "enum": ["Unsecured", "Asset Finance", "Unknown", null],
           "readOnly": true
         },
         "brokerage": {
@@ -208,6 +203,7 @@
             "angle",
             "anz",
             "capital",
+            "cba",
             "finance-one",
             "first-mac",
             "flexi",
