@@ -27,8 +27,8 @@ describe(PasswordController::class, function () {
             uri: route('api.v2.users.password.update'),
             data: [
                 'current_password' => 'secret',
-                'password' => 'newPassword1234!',
-                'password_confirmation' => 'newPassword1234!',
+                'password' => 'newPassword1234!IsNotInADataLeak',
+                'password_confirmation' => 'newPassword1234!IsNotInADataLeak',
             ],
             headers: $this->authenticateAs($this->user),
         )->assertOk();
