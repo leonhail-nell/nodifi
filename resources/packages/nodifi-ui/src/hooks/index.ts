@@ -39,6 +39,7 @@ export { useCreateApplicationQuote } from './Applications/useCreateApplicationQu
 export { useCreateSubmissionAcknowledgements } from './Applications/useCreateSubmissionAcknowledgements';
 export { useDeleteApplicationQuote } from './Applications/useDeleteApplicationQuote';
 export { useDeletePersonIdInformation } from './Applications/useDeletePersonIdInformation';
+export { useDeletePolicy } from './Applications/useDeletePolicy';
 export { useDeleteSecurity } from './Applications/useDeleteSecurity';
 export { useDownloadCpdd } from './Applications/useDownloadCpdd';
 export { useDuplicateApplication } from './Applications/useDuplicateApplication';

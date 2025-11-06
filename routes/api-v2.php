@@ -567,6 +567,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::post('/', Enablement\CreatePolicyController::class)->name('store');
                     Route::get('{policy:id}', Enablement\GetPolicyController::class)->name('show');
                     Route::patch('{policy:id}', Enablement\UpdatePolicyController::class)->name('update');
+                    Route::delete('{policy:id}', Enablement\DeletePolicyController::class)->name('destroy');
                 });
 
                 Route::prefix('quotes')->name('quotes.')->group(function () {

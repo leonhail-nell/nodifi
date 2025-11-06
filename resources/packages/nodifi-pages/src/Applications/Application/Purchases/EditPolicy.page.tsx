@@ -15,25 +15,26 @@ import {
   PolicyEditFormSchemaType,
   PolicyFormDefaults,
   policyEditFormSchema,
-  useDeleteSecurity,
+  useDeletePolicy,
   useGetPolicy,
   useModal,
   useNotifications,
   useUpdatePolicy,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const EditPolicy = () => {
-  const { application, policy } = useParams();
+  const { application, policy } = useValidatedParams(['application', 'policy']);
   const {
     data: policyData,
     isFetching: isPolicyFetching,
     isSuccess: isPolicySuccess,
   } = useGetPolicy(application, policy);
   const { mutate: updatePolicy, isLoading: isUpdatingPolicy } = useUpdatePolicy();
-  const { mutate: deletePolicy, isLoading: isDeletingPolicy } = useDeleteSecurity();
+  const { mutate: deletePolicy, isLoading: isDeletingPolicy } = useDeletePolicy();
   const { addNotification } = useNotifications();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const navigate = useNavigate();
@@ -50,10 +51,8 @@ const EditPolicy = () => {
   const { handleSubmit } = methods;
 
   const handleDelete = useCallback(() => {
-    if (!application || !policy) return;
-
     deletePolicy(
-      { application, security: policy },
+      { application, policy },
       {
         onSuccess: () => {
           addNotification({ title: 'Successfully policy deleted', severity: 'success' });
