@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Support;
 
+use App\Lenders\Integrations\Pepper\Enum\Consumer\EmploymentType;
 use App\Models\Application as Models;
-use App\Nodifi\Enum\Kinds;
 use Illuminate\Support\Collection;
 
 class Person
@@ -17,13 +17,12 @@ class Person
         return $this
             ->person
             ->incomes
-            ->filter->hasKind(
-                Kinds\Income::PAYGEmployment(),
-                Kinds\Income::selfEmployed(),
-                Kinds\Income::noIncome(),
-                Kinds\Income::agePension(),
-                Kinds\Income::privatePension(),
-            )
+            ->filter(fn ($income) => filled(EmploymentType::fromIncome($income)))
             ->values();
+    }
+
+    public function requiresRetirementDisclaimer(): bool
+    {
+        return $this->person->date_of_birth?->age >= 65;
     }
 }

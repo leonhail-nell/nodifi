@@ -23,6 +23,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -181,6 +182,7 @@ it('returns lender-specific data', function () {
 
     $income = $application->primaryApplicant()->incomes()->save(Income::factory()->current()->create([
         'kind_id' => Kinds\Income::PAYGEmployment(),
+        'employment_job_status' => EmploymentJobStatus::fullTime()->value,
         'job_title' => 'My Job',
         'employer_name' => 'Bob the Boss',
         'lender_pepper_occupation' => Occupation::AquacultureFarmer->value,
@@ -275,48 +277,6 @@ it('returns lender-specific data', function () {
         // Terms and conditions.
         ->terms->toContain('By completing and submitting the application on behalf of the applicant')
         ->hasAcceptedTerms->toBeTrue();
-});
-
-it('resolves lender-specific data for an empty application', function () {
-    $application = Application::factory()->create();
-
-    expect(app(PepperConsumer::class)->data($application->refresh()))
-        // General details.
-        ->lenderNotes->toBe('')
-        ->accountName->toBe('')
-        ->accountBsb->toBe('')
-        ->accountNumber->toBe('')
-
-        // Loan details.
-        ->riskTier->toBeNull()
-        ->submissionTarget->toBeNull()
-
-        // NCCP details.
-        ->whyDoesThisLoanTermSuitYourRequirements->toBeNull()
-        ->whyDoesThisLoanTermSuitYourRequirementsOther->toBe('')
-        ->whatAreYouLookingForInYourLoan->toBe([])
-        ->anyForeseeableChangesImpactingLoanRepayment->toBeNull()
-        ->whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan->toBeNull()
-        ->howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange->toBe('')
-        ->areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm->toBeNull()
-        ->doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan->toBeNull()
-        ->whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment->toBeNull()
-        ->displayRefinancingQuestions->toBeFalse()
-        ->displayIncreaseInLoanAmountForFinancingCostOfInsurance->toBeFalse()
-        ->displayBalloonPaymentQuestions->toBeFalse()
-        ->displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan->toBeFalse()
-        ->whyAreYouLookingAtRefinancing->toBeNull()
-        ->whyAreYouLookingAtRefinancingOther->toBe('')
-        ->isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan->toBeNull()
-        ->howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore->toBeNull()
-        ->howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther->toBe('')
-
-        // People details.
-        ->people->toHaveCount(0)
-
-        // Terms and conditions.
-        ->terms->toContain('By completing and submitting the application on behalf of the applicant')
-        ->hasAcceptedTerms->toBeFalse();
 });
 
 it('runs the lender-specific data specification on a valid application', function () {

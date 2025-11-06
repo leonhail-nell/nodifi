@@ -7,6 +7,7 @@ namespace App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer;
 use App\Enablement\DirectIntegrations\Data\Responses\LenderSpecificFormData;
 use App\Enablement\DirectIntegrations\Enums\LenderSpecificForm;
 use App\Enums\TermSlug;
+use App\Exceptions\ApplicationException;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\BalloonRepaymentIntent;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRepaymentMethod;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRequirement;
@@ -20,7 +21,6 @@ use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
 use App\Models\Application\Term;
 use App\Nodifi\Enum\Values\SaleType;
-use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -79,7 +79,7 @@ class PepperConsumerData extends LenderSpecificFormData
             'people.incomes',
         ]);
 
-        $primaryPerson = $application->primaryApplicant();
+        $primaryPerson = $application->primaryApplicant() ?: throw ApplicationException::noPrimaryApplicant($application);
 
         $secondaryPerson = $application->secondaryPerson();
 
@@ -95,34 +95,34 @@ class PepperConsumerData extends LenderSpecificFormData
             riskTier: RiskTier::tryFromNull($application->loan?->lender_pepper_risk_tier),
 
             whatIsThePurposeOfThisApplication: PurposeOfApplication::fromApplication($application),
-            whyDoesThisLoanTermSuitYourRequirements: LoanTermSuitability::tryFromNull($primaryPerson?->lender_pepper_term_suit),
-            whyDoesThisLoanTermSuitYourRequirementsOther: $primaryPerson?->lender_pepper_term_suit_details ?: '',
-            whatAreYouLookingForInYourLoan: collect($primaryPerson?->lender_pepper_loan_looking_for)
+            whyDoesThisLoanTermSuitYourRequirements: LoanTermSuitability::tryFromNull($primaryPerson->lender_pepper_term_suit),
+            whyDoesThisLoanTermSuitYourRequirementsOther: $primaryPerson->lender_pepper_term_suit_details ?: '',
+            whatAreYouLookingForInYourLoan: collect($primaryPerson->lender_pepper_loan_looking_for)
                 ->map(LoanRequirement::tryFromNull(...))
                 ->filter()
                 ->values()
                 ->all(),
             anyForeseeableChangesImpactingLoanRepayment: new Pepper\Application($application)->anyForeseeableChangesImpactingLoanRepayment(),
-            whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan: RepaymentImpact::tryFromNull($primaryPerson?->lender_pepper_change_expected),
-            howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange: $primaryPerson?->lender_pepper_loan_repayment_after_change ?: '',
-            areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm: filled($primaryPerson?->lender_pepper_increase_loan_amount)
+            whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan: RepaymentImpact::tryFromNull($primaryPerson->lender_pepper_change_expected),
+            howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange: $primaryPerson->lender_pepper_loan_repayment_after_change ?: '',
+            areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm: filled($primaryPerson->lender_pepper_increase_loan_amount)
                 ? (bool) $primaryPerson->lender_pepper_increase_loan_amount
                 : null,
-            doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan: filled($primaryPerson?->lender_pepper_is_balloon_payment)
+            doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan: filled($primaryPerson->lender_pepper_is_balloon_payment)
                 ? (bool) $primaryPerson->lender_pepper_is_balloon_payment
                 : null,
-            whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment: BalloonRepaymentIntent::tryFromNull($primaryPerson?->lender_pepper_balloon_payment),
+            whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment: BalloonRepaymentIntent::tryFromNull($primaryPerson->lender_pepper_balloon_payment),
             displayRefinancingQuestions: (bool) SaleType::tryFromNull($application->loan?->sale_type)?->isRefinance(),
-            displayIncreaseInLoanAmountForFinancingCostOfInsurance: $application->policies->filter->is_financed->isNotEmpty(),
+            displayIncreaseInLoanAmountForFinancingCostOfInsurance: $application->policies->contains->is_financed,
             displayBalloonPaymentQuestions: (bool) $application->loan?->actual_balloon,
-            displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: ((int) Date::parse($primaryPerson?->date_of_birth)->diffInYears()) >= 65,
-            whyAreYouLookingAtRefinancing: RefinancePurpose::tryFromNull($primaryPerson?->lender_pepper_reduced_payment),
-            whyAreYouLookingAtRefinancingOther: $primaryPerson?->lender_pepper_detailed_reason_for_refinance ?: '',
-            isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: filled($primaryPerson?->lender_pepper_is_planning_to_retire)
+            displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: new Pepper\Person($primaryPerson)->requiresRetirementDisclaimer(),
+            whyAreYouLookingAtRefinancing: RefinancePurpose::tryFromNull($primaryPerson->lender_pepper_reduced_payment),
+            whyAreYouLookingAtRefinancingOther: $primaryPerson->lender_pepper_detailed_reason_for_refinance ?: '',
+            isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: filled($primaryPerson->lender_pepper_is_planning_to_retire)
                 ? (bool) $primaryPerson->lender_pepper_is_planning_to_retire
                 : null,
-            howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore: LoanRepaymentMethod::tryFromNull($primaryPerson?->lender_pepper_response),
-            howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther: $primaryPerson?->lender_pepper_details ?: '',
+            howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore: LoanRepaymentMethod::tryFromNull($primaryPerson->lender_pepper_response),
+            howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther: $primaryPerson->lender_pepper_details ?: '',
 
             people: collect([$primaryPerson, $secondaryPerson])
                 ->filter()

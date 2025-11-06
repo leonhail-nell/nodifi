@@ -14,7 +14,7 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Gender;
 use App\Lenders\Integrations\Pepper\Enum\MaritalStatus;
 use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
-use App\Models\Application\Income;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Person;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
@@ -86,11 +86,10 @@ abstract class Applicant extends DataTransferObject
 
     protected static function getEmployments(Person $person): array
     {
-        return $person
-            ->incomes
+        return new Pepper\Person($person)
+            ->employments()
             ->sortByDesc('start_date')
-            ->filter(fn (Income $income) => $income->income_kind->isPaygEmployment())
-            ->map(fn (Income $income) => Employment::fromModel($income))
+            ->map(Employment::fromModel(...))
             ->values()
             ->toArray();
     }

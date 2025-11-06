@@ -5,6 +5,7 @@ namespace Database\Factories\Application;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AddressFactory extends Factory
@@ -57,6 +58,19 @@ class AddressFactory extends Factory
             'suburb' => 'Netley',
             'state' => 'South Australia',
             'postcode' => '5037',
+            'country' => (string) Country::australia(),
+        ]);
+    }
+
+    public function fakeStreet()
+    {
+        return $this->state(fn () => [
+            'street_number' => 123,
+            'street_name' => 'Fake',
+            'street_type' => 'Street',
+            'suburb' => 'Adelaide',
+            'state' => (string) State::southAustralia(),
+            'postcode' => '5000',
             'country' => (string) Country::australia(),
         ]);
     }

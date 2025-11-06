@@ -21,7 +21,7 @@ class Address extends DataTransferObject
 
     public string $postcode;
 
-    public State $state;
+    public ?State $state;
 
     public string $suburb;
 
@@ -37,5 +37,15 @@ class Address extends DataTransferObject
             'countryCode' => $country,
             'state' => $state,
         ]));
+    }
+
+    public function toArray(): array
+    {
+        return array_of_strings(parent::toArray(), except: [
+            'mailingAsResidential',
+            'timeAtAddressInMonths',
+            'postalAddressSameAsTrading',
+            'registeredAddressSameAsTrading',
+        ]);
     }
 }

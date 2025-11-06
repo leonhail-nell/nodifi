@@ -10,12 +10,14 @@ use App\Models\Application\Person;
 
 final class Addresses extends BaseAddresses
 {
-    public CurrentAddress $currentAddress;
+    public ?CurrentAddress $currentAddress;
 
     public static function fromModel(Person $person): self
     {
         return new self([
-            'currentAddress' => CurrentAddress::fromModel($person->current_occupancy),
+            'currentAddress' => filled($person->current_occupancy)
+                ? CurrentAddress::fromModel($person->current_occupancy)
+                : null,
             'previousAddress' => self::previousAddresses($person),
         ]);
     }

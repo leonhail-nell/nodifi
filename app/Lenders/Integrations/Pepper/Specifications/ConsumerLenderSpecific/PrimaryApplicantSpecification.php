@@ -45,6 +45,9 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 'string',
                 'max:1000',
             ],
+            'Is the Applicant Planning to Retire' => [
+                (new Pepper\Person($this->person)->requiresRetirementDisclaimer()) ? 'required' : 'nullable',
+            ],
             'How is the Applicant Planning to Pay the Loan if Retiring' => [
                 'nullable',
                 'required_if:Is the Applicant Planning to Retire,true',
@@ -91,7 +94,7 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
             'What Type of Change is Expected' => $this->person->lender_pepper_change_expected,
             'What Type of Change is Expected Details' => $this->person->lender_pepper_loan_repayment_after_change,
 
-            'Is the Applicant Planning to Retire' => (bool) $this->person->lender_pepper_is_planning_to_retire,
+            'Is the Applicant Planning to Retire' => $this->person->lender_pepper_is_planning_to_retire,
             'How is the Applicant Planning to Pay the Loan if Retiring' => $this->person->lender_pepper_response,
             'How is the Applicant Planning to Pay the Loan if Retiring Details' => $this->person->lender_pepper_details,
 

@@ -19,15 +19,15 @@ final class CurrentAddress extends Address
     public static function fromModel(Occupancy $occupancy): self
     {
         return new self([
-            'addressId' => $occupancy->address->id,
-            'mailingAsResidential' => (bool) ($occupancy->lender_pepper_is_mailing_residential),
+            'addressId' => $occupancy->address?->external_identifier ?: '',
+            'mailingAsResidential' => true,
             'format' => Format::nonStandard(),
-            'addressLine1' => $occupancy->address->address_line1,
-            'suburb' => $occupancy->address->suburb,
-            'state' => State::fromNodifi($occupancy->address->state),
-            'postcode' => $occupancy->address->postcode,
-            'countryCode' => $occupancy->address->country,
-            'timeAtAddressInMonths' => $occupancy->months_active,
+            'addressLine1' => $occupancy->address?->address_line1 ?: '',
+            'suburb' => $occupancy->address?->suburb ?: '',
+            'state' => State::fromNodifi($occupancy->address?->state),
+            'postcode' => $occupancy->address?->postcode,
+            'countryCode' => $occupancy->address?->country,
+            'timeAtAddressInMonths' => $occupancy->duration_in_months,
             'residentialStatus' => ResidentialStatus::fromNodifi($occupancy->residential_situation),
         ]);
     }

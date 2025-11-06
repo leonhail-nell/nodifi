@@ -61,10 +61,10 @@ final class Address extends DataTransferObject
     public static function fromModel(NodifiAddress $address): self
     {
         return new self([
-            'addressId' => $address->id,
+            'addressId' => $address->external_identifier,
             'format' => Format::nonStandard(),
-            'addressLine1' => $address->address_line1,
-            'suburb' => $address->suburb,
+            'addressLine1' => $address->address_line1 ?: '',
+            'suburb' => $address->suburb ?: '',
             'state' => State::fromNodifi($address->state),
             'postcode' => $address->postcode,
             'countryCode' => $address->country,

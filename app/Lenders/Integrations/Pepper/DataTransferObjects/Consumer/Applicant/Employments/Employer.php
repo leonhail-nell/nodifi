@@ -42,11 +42,11 @@ final class Employer extends DataTransferObject
                  ? Address::fromModel($income->address)
                  : null,
             'contactName' => $income->employment_contact_person,
-            'name' => $income->entityName(),
+            'name' => $income->entityName() ?: '',
             'industry' => $income->lender_pepper_industry,
-            'ABN' => $income->abn,
-            'phone' => $income->employer_contact_phone,
-            'mobile' => $income->employer_contact_phone,
+            'ABN' => Str::remove(' ', $income->abn ?: ''),
+            'mobile' => Str::remove(' ', $income->contact_person_direct_mobile ?: ''),
+            'phone' => Str::remove(' ', $income->employment_contact_phone ?: ''),
         ]);
     }
 

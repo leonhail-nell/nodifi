@@ -108,6 +108,9 @@ class EmploymentSpecification extends ValidatorSpecification
                 'starts_with:04',
                 'max:10',
             ],
+            'Landline or Mobile' => [
+                'accepted',
+            ],
         ];
     }
 
@@ -129,6 +132,10 @@ class EmploymentSpecification extends ValidatorSpecification
             'ABN' => $this->employment->abn,
             'Landline' => $this->employment->employer_contact_phone,
             'Mobile' => $this->employment->contact_person_direct_mobile,
+            'Landline or Mobile' => (! $this->employment->income_kind?->isPAYGEmployment()) || (
+                filled($this->employment->employer_contact_phone)
+                || filled($this->employment->contact_person_direct_mobile)
+            ),
         ];
     }
 
@@ -162,6 +169,9 @@ class EmploymentSpecification extends ValidatorSpecification
             ],
             'Mobile' => [
                 'regex' => 'The :attribute cannot contain the "|" character.',
+            ],
+            'Landline or Mobile' => [
+                'accepted' => 'A landline or mobile number must be supplier for a PAYG employment.',
             ],
         ];
     }

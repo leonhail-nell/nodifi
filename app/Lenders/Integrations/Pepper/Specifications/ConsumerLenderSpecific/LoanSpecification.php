@@ -45,6 +45,9 @@ class LoanSpecification extends ValidatorSpecification
                 'required',
                 'accepted',
             ],
+            'No Financed Policies' => [
+                'accepted',
+            ],
         ];
     }
 
@@ -60,6 +63,8 @@ class LoanSpecification extends ValidatorSpecification
                 ->application
                 ->commitments
                 ->contains->hasTerm(TermSlug::PepperBrokerDeclaration001),
+            'No Financed Policies' => (! $this->application->loan?->lender->pepper->submissionRequired)
+                || $this->application->policies->doesntContain(fn ($policy) => $policy->is_financed),
         ];
     }
 
@@ -81,6 +86,9 @@ class LoanSpecification extends ValidatorSpecification
             ],
             'Bank Account BSB' => [
                 'regex' => 'The :attribute must be in the format "123-456".',
+            ],
+            'No Financed Policies' => [
+                'accepted' => 'This application must be submitted as a Draft as it has financed policies. They will need to be entered manually in the Pepper lender portal before submission to Credit.',
             ],
         ];
     }

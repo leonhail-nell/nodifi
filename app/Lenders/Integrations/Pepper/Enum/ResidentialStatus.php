@@ -37,13 +37,18 @@ class ResidentialStatus extends Enum implements Nodifiable
     {
         return [
             NodifiResidentialSituation::boarder()->value => static::boarder()->value,
-            NodifiResidentialSituation::employerProvided()->value => static::other()->value,
+            NodifiResidentialSituation::employerProvided()->value => static::rentFree()->value,
             NodifiResidentialSituation::livingWithParents()->value => static::livingWithParents()->value,
             NodifiResidentialSituation::mortgageOwnerOccupied()->value => static::buyer()->value,
             NodifiResidentialSituation::ownOutright()->value => static::owner()->value,
             NodifiResidentialSituation::renterAgent()->value => static::renter()->value,
             NodifiResidentialSituation::renterPrivate()->value => static::renter()->value,
         ];
+    }
+
+    public static function lenderDefault(): self
+    {
+        return self::other();
     }
 
     protected static function values(): array

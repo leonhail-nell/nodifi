@@ -27,7 +27,7 @@ class PurposeOfApplication extends Enum
 {
     public static function fromApplication(Application $application): self
     {
-        $hasPolicies = $application->policies->isNotEmpty();
+        $hasPolicies = $application->policies->contains->is_financed;
 
         $isRefinance = SaleType::tryFromNull($application->loan?->sale_type)?->isRefinance();
 

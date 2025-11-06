@@ -29,7 +29,6 @@ final class Employment extends DataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'employmentId' => (string) $parameters['employmentId'],
-            'type' => EmploymentType::fromNodifi(Arr::get($parameters, 'type')),
             'status' => IncomeStatus::fromNodifi(Arr::get($parameters, 'status')),
         ]));
     }
@@ -37,11 +36,11 @@ final class Employment extends DataTransferObject
     public static function fromModel(Income $income): self
     {
         return new self([
-            'employmentId' => $income->id,
-            'type' => $income->employment_job_status,
+            'employmentId' => $income->external_identifier,
+            'type' => EmploymentType::fromIncome($income),
             'status' => $income->income_situation,
             'occupation' => $income->lender_pepper_occupation,
-            'timeAtEmploymentInMonths' => $income->period_in_months,
+            'timeAtEmploymentInMonths' => $income->duration_in_months,
             'employer' => Employer::fromModel($income),
         ]);
     }

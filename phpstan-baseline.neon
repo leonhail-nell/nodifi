@@ -9511,94 +9511,16 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/AdditionalIndividualApplicant.php
 
 		-
-			message: '#^Cannot access property \$address_line1 on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
-			message: '#^Cannot access property \$country on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
-			message: '#^Cannot access property \$id on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
-			message: '#^Cannot access property \$postcode on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
-			message: '#^Cannot access property \$state on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
-			message: '#^Cannot access property \$suburb on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
-			message: '#^Cannot call method isPaygEmployment\(\) on App\\Nodifi\\Enum\\Kinds\\Income\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant.php
 
 		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/AdditionalIndividualApplicant/CurrentAddress.php
-
-		-
-			message: '#^Cannot access property \$address_line1 on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
-
-		-
-			message: '#^Cannot access property \$country on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
-
-		-
-			message: '#^Cannot access property \$id on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
-
-		-
-			message: '#^Cannot access property \$postcode on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
-
-		-
-			message: '#^Cannot access property \$state on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
-
-		-
-			message: '#^Cannot access property \$suburb on App\\Models\\Application\\Address\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
 
 		-
 			message: '#^Cannot call method toFloat\(\) on App\\Nodifi\\Money\\Money\|null\.$#'
@@ -12067,6 +11989,12 @@ parameters:
 			path: app/Models/Application/Group.php
 
 		-
+			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
+			identifier: ergebnis.declareStrictTypes
+			count: 1
+			path: app/Models/Application/GroupOrganisation.php
+
+		-
 			message: '#^Cannot access property \$mobile_phone on App\\Models\\Application\\Person\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -12263,12 +12191,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Models/Application/Occupancy.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Models/Application/GroupOrganisation.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

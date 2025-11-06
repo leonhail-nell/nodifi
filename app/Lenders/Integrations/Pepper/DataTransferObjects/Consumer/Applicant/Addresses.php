@@ -24,6 +24,7 @@ abstract class Addresses extends DataTransferObject
         return $person
             ->occupancies
             ->filter(fn (Occupancy $occupancy) => $occupancy->address && $occupancy->isPrevious())
+            ->sortByDesc->start_date
             ->map(fn (Occupancy $occupancy) => Address::fromModel($occupancy))
             ->values()
             ->toArray();

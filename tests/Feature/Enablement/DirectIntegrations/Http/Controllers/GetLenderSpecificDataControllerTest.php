@@ -34,6 +34,7 @@ it('returns lender-specific data', function () {
             'finance_for_business_purposes' => YesNo::No->value,
             'loan_type' => LoanType::assetFinance(),
         ])
+        ->withPrimaryIndividualApplicant()
         ->create();
 
     actingAs($application->owner);
@@ -51,6 +52,8 @@ it('returns lender-specific data', function () {
 });
 
 it('returns specification messages when supported', function () {
+    app()->bind(Application::class, fn () => Application::factory()->consumerIndividual()->create());
+
     app()->bind(LenderSpecifics::class, fn () => new class() extends PepperConsumer
     {
         public function __construct()
@@ -78,6 +81,8 @@ it('returns specification messages when supported', function () {
 });
 
 it('returns no specification messages when not supported', function () {
+    app()->bind(Application::class, fn () => Application::factory()->consumerIndividual()->create());
+
     app()->bind(LenderSpecifics::class, fn () => new class() extends PepperConsumer
     {
         public function __construct()
@@ -114,6 +119,7 @@ it('fails for a lender that does not support lender-specific data', function () 
             'finance_for_business_purposes' => YesNo::No->value,
             'loan_type' => LoanType::assetFinance(),
         ])
+        ->withPrimaryIndividualApplicant()
         ->create();
 
     actingAs($application->owner);
