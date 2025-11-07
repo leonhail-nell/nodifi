@@ -9505,12 +9505,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/SubmitApplicationResponse.php
 
 		-
-			message: '#^Parameter \#1 \$value of static method Spatie\\Enum\\Enum\:\:from\(\) expects int\|string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/AdditionalIndividualApplicant.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1

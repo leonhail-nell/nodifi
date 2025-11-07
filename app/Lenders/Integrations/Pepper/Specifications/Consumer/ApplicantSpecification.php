@@ -34,15 +34,11 @@ class ApplicantSpecification extends ValidatorSpecification
             ],
             'Marital Status' => [
                 'required',
-                Rule::in([
+                $this->person->isNonPrimaryApplicant() ? Rule::in([
                     MaritalStatus::married(),
                     MaritalStatus::deFacto(),
-                    MaritalStatus::single(),
-                    MaritalStatus::separated(),
-                    MaritalStatus::divorced(),
-                    MaritalStatus::widowed(),
-                    MaritalStatus::other(),
-                ]),
+                ]) : null,
+                $this->person->isPrimaryApplicant() ? new AcceptedEnum(MaritalStatus::class) : null,
             ],
             'First Name' => [
                 'required',
@@ -233,6 +229,9 @@ class ApplicantSpecification extends ValidatorSpecification
             ],
             'Applicant is an Adult' => [
                 'accepted' => 'Applicant must be more than 18 years old',
+            ],
+            'Marital Status' => [
+                'in' => 'The secondary applicant\'s marital status must be "Married" or "De-facto" for Pepper applications.',
             ],
         ];
     }

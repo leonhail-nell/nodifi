@@ -177,6 +177,53 @@ it('resolves applicant fields', function () {
         ->otherName->toBeNull();
 });
 
+it('resolves the additional applicant fields', function () {
+    $application = Application::factory()
+        ->owned()
+        ->consumerJoint()
+        ->create([
+            'guid' => 'app-guid',
+        ]);
+
+    $secondary = tap($application->secondaryPerson())->update([
+        'drivers_licence_number' => '111',
+        'drivers_licence_expiry' => '2030-05-25',
+        'drivers_licence_state' => Values\State::southAustralia()->value,
+        'drivers_licence_card_number' => '222',
+        'passport_country_of_issue' => Values\Country::australia()->value,
+        'passport_number' => '111',
+        'passport_expiry' => '2030-05-25',
+        'gender' => Values\Gender::female()->value,
+        'marital_status' => Values\MaritalStatus::married(),
+        'other_phone' => '08 8000 0000',
+        'mobile_phone' => '0400 000 000',
+        'primary_country_of_citizenship' => Values\Country::australia()->value,
+        'other_first_name' => null,
+        'other_middle_name' => null,
+        'other_last_name' => null,
+    ]);
+
+    app(CommitToTerm::class)->__invoke(
+        application: $application,
+        committer: $application->owner,
+        committed: $secondary,
+        termSlug: TermSlug::PepperPrivacy001,
+    );
+
+    expect(AdditionalIndividualApplicant::fromModel($secondary->refresh())->toArray())
+        ->applicantId->toContain('app-guid-people')
+        ->driversLicence->not->toBeNull()
+        ->passport->not->toBeNull()
+        ->gender->toBe(Gender::female()->value)
+        ->homePhone->toBe('0880000000')
+        ->mobile->toBe('0400000000')
+        ->jointIncomeDeclaration->toBeNull()
+        ->privacyFlag->toBeTrue()
+        ->residencyStatus->toBe(ResidencyStatus::citizen()->value)
+        ->title->toBe(Title::Mrs->value)
+        ->otherName->toBeNull();
+});
+
 it('maps gender', function (?Values\Gender $value, ?Gender $expected) {
     $application = Application::factory()
         ->owned()
@@ -327,6 +374,38 @@ it('maps current address', function () {
         ->addresses->currentAddress->suburb->toBe('Adelaide')
         ->addresses->currentAddress->state->toBe(State::SA()->value)
         ->addresses->currentAddress->postcode->toBe('5000')
+        ->addresses->currentAddress->timeAtAddressInMonths->toBe(12)
+        ->addresses->currentAddress->residentialStatus->toBe(ResidentialStatus::renter()->value);
+});
+
+it('maps current address for the additional applicant', function () {
+    Date::setTestNow('2021-01-01');
+
+    $application = Application::factory()
+        ->owned()
+        ->consumerJoint()
+        ->create();
+
+    $secondary = $application->primaryApplicant();
+
+    $secondary->occupancies()->delete();
+    $secondary->incomes()->delete();
+    $secondary->assets()->delete();
+    $application->addresses()->delete();
+    $application->incomes()->delete();
+
+    $secondary->occupancies()->save(Occupancy::factory()
+        ->current()
+        ->create([
+            'residential_situation' => ResidentialSituation::renterAgent()->value,
+            'address_id' => Address::factory()->fakeStreet(),
+            'start_date' => '2020-01-01',
+        ])
+    );
+
+    expect(AdditionalIndividualApplicant::fromModel($secondary->refresh())->toArray())
+        ->addresses->currentAddress->addressId->toBeNull()
+        ->addresses->currentAddress->mailingAsResidential->toBeTrue()
         ->addresses->currentAddress->timeAtAddressInMonths->toBe(12)
         ->addresses->currentAddress->residentialStatus->toBe(ResidentialStatus::renter()->value);
 });

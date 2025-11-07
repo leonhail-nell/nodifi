@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific;
 
+use App\Enablement\Support\LoanDetails;
 use App\Enums\TermSlug;
+use App\Exceptions\ApplicationException;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRepaymentMethod;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanTermSuitability;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
@@ -20,7 +22,9 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
 
     public function rules(): array
     {
-        $isRefinance = (bool) SaleType::tryFromNull($this->person->application?->loan?->sale_type)?->isRefinance();
+        $details = LoanDetails::fromApplication($this->person->application ?: throw ApplicationException::noApplication($this->person));
+
+        $isRefinance = (bool) SaleType::tryFromNull($this->person->application->loan?->sale_type)?->isRefinance();
 
         return [
             'Why Does This Loan Term Suit Your Requirements' => [
@@ -72,10 +76,10 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 'accepted',
             ],
             'Balloon Payment Disclaimer' => [
-                'accepted',
+                $details->balloon()->amount->isPositive() ? 'accepted' : null,
             ],
             'Insurances Cost Disclaimer' => [
-                'accepted',
+                $this->person->application->policies->contains->is_financed ? 'accepted' : null,
             ],
         ];
     }
@@ -107,7 +111,7 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 ->commitments
                 ->contains->hasTerm(TermSlug::PepperPrivacy001),
 
-            'Balloon Payment Disclaimer' => $this->person->lender_pepper_increase_loan_amount,
+            'Balloon Payment Disclaimer' => $this->person->lender_pepper_is_balloon_payment,
             'Insurances Cost Disclaimer' => $this->person->lender_pepper_increase_loan_amount,
         ];
     }

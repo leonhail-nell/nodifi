@@ -28,9 +28,9 @@ class CurrentAddress extends DataTransferObject
     public static function fromModel(Occupancy $occupancy): self
     {
         return new static([
-            'mailingAsResidential' => $occupancy->lender_pepper_is_mailing_residential,
+            'mailingAsResidential' => true,
             'residentialStatus' => ResidentialStatus::fromNodifi($occupancy->residential_situation),
-            'timeAtAddressInMonths' => $occupancy->months_active,
+            'timeAtAddressInMonths' => $occupancy->duration_in_months,
         ]);
     }
 
