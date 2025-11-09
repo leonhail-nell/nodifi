@@ -336,4 +336,28 @@ describe('it can process subscriptions from mycrm', function () {
         'Active group' => [true, true],
         'Inactive group' => [false, false],
     ]);
+
+    it('does not update bid on subsequent subscriptions', function () {
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        User::factory()->create(['mycrm_id' => '7018590']);
+
+        $data = test()->fixture('mycrm/subscription/package');
+
+        Arr::set($data, 'data.attributes.input.business.bidFlow', true);
+        Arr::set($data, 'data.attributes.input.user.partnerRefNumber', (string) snowflake_id());
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+        $userId = app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        $user = User::find($userId);
+
+        expect($user->userSetting->bid)->toBeTruthy();
+
+        $user->userSetting->update(['bid' => false]);
+        expect($user->userSetting->fresh()->bid)->toBeFalsy();
+
+        // subscribe again, bid in here will be true
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+        expect($user->userSetting->fresh()->bid)->toBeFalsy();
+    });
 });

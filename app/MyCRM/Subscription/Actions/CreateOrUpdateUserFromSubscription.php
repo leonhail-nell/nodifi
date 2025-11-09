@@ -71,8 +71,7 @@ final readonly class CreateOrUpdateUserFromSubscription
 
     private function ensureUserSettingsExist(User $user, Subscription $subscription): void
     {
-        UserSetting::updateOrCreate(['settingable_id' => $user->id, 'settingable_type' => 'users'], [
-            'bid' => $subscription->business->bidFlow,
+        $us = UserSetting::updateOrCreate(['settingable_id' => $user->id, 'settingable_type' => 'users'], [
             'b2b' => true,
             'assister' => false,
             'locked_rate' => $subscription->business->rateLock,
@@ -91,7 +90,13 @@ final readonly class CreateOrUpdateUserFromSubscription
             'can_select_credit_papers' => false,
             'can_use_application_forms' => true,
             'can_execute_referral_hub_agreement' => $subscription->user->groupManager,
-            'asset_broker' => ! $subscription->business->bidFlow,
         ]);
+
+        if ($user->wasRecentlyCreated) {
+            $us->forceFill([
+                'bid' => $subscription->business->bidFlow,
+                'asset_broker' => ! $subscription->business->bidFlow,
+            ])->save();
+        }
     }
 }
