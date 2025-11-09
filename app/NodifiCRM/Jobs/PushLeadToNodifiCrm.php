@@ -54,7 +54,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         $leadSource = $this->lead->form->toLeadSource();
-        $loanAmount = $this->lead->application->loan->amount ?? $this->lead->purchase_1_purchase_price;
+        $loanAmount = $this->lead->application->loan->amount ?? $this->lead->purchase_1_purchase_price ?? 0;
 
         $data = array_filter([
             'NodifiLead__c' => $this->lead->id,

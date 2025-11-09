@@ -184,7 +184,6 @@ class CreateLeadRequest extends FormRequest
              * @example 76829.35
              */
             'amount' => [
-                'required',
                 'numeric',
             ],
             /**
