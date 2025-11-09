@@ -90,7 +90,7 @@ class IncomeData extends Data
             isGstRegistered: YesNo::tryFromNull($income->self_employed_gst_registered)?->toBoolean(),
             gstRegisteredDate: $income->self_employed_date_registered_gst,
             contactPersonName: $income->employment_contact_person ?: '',
-            contactPersonLandline: $income->employer_contact_phone ?: '',
+            contactPersonLandline: $income->employment_contact_phone ?: '',
             contactPersonMobile: $income->contact_person_direct_mobile ?: '',
             amount: Money::make($income->income_amount),
             period: Frequency::tryFromNull($income->income_period),

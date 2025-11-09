@@ -130,10 +130,10 @@ class EmploymentSpecification extends ValidatorSpecification
             'State' => $this->employment->address?->state,
             'Postcode' => $this->employment->address?->postcode,
             'ABN' => $this->employment->abn,
-            'Landline' => $this->employment->employer_contact_phone,
+            'Landline' => $this->employment->employment_contact_phone,
             'Mobile' => $this->employment->contact_person_direct_mobile,
             'Landline or Mobile' => (! $this->employment->income_kind?->isPAYGEmployment()) || (
-                filled($this->employment->employer_contact_phone)
+                filled($this->employment->employment_contact_phone)
                 || filled($this->employment->contact_person_direct_mobile)
             ),
         ];

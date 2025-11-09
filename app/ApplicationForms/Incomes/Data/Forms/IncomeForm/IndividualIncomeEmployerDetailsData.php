@@ -60,7 +60,7 @@ class IndividualIncomeEmployerDetailsData extends Data
             ),
             contactPerson: new ContactPersonData(
                 name: $income->employment_contact_person ?: '',
-                landline: $income->employer_contact_phone ?: '',
+                landline: $income->employment_contact_phone ?: '',
                 directMobile: $income->contact_person_direct_mobile ?: ''
             )
         );
