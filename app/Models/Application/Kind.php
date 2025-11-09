@@ -143,14 +143,6 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Split, $this>
-     */
-    public function splits(): HasMany
-    {
-        return $this->hasMany(Split::class);
-    }
-
-    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
      */
     public function purchases(): HasMany

@@ -271,14 +271,6 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Split, $this>
-     */
-    public function splits(): HasMany
-    {
-        return $this->hasMany(Split::class);
-    }
-
-    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\ReferralHub, $this>
      */
     public function referralHub(): HasOne

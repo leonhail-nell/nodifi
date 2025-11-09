@@ -12355,12 +12355,6 @@ parameters:
 			path: app/Models/Application/Software.php
 
 		-
-			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{class\-string\<T\>, ''from''\} given\.$#'
-			identifier: argument.type
-			count: 2
-			path: app/Models/Application/Split.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
