@@ -116,6 +116,7 @@ class InitPageService extends Service
                     'is_invited_applicant',
                     'platform',
                     'nodificrm_id',
+                    'individual_id',
                 ],
             ],
             [

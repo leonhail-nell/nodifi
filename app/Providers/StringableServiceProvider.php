@@ -19,9 +19,12 @@ class StringableServiceProvider extends ServiceProvider
             return new Stringable(ucwords($this->value, $separators)); // @phpstan-ignore-line
         });
 
-        Stringable::macro('toPhoneNumber', function (): Stringable {
+        Stringable::macro('toPhoneNumber', function (bool $replaceCountryPrefix = false): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value))->replaceMatches('/[^0-9]+/', ''); // @phpstan-ignore-line
+            return (new Stringable($this->value)) // @phpstan-ignore-line
+                ->replaceMatches('/[^0-9]+/', '')
+                ->whenStartsWith('610', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('610', '61') : $phone)
+                ->whenStartsWith('61', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('61', '0') : $phone);
         });
 
         Stringable::macro('toAustralianPhoneNumber', function (bool $disallowMobile = true): Stringable {

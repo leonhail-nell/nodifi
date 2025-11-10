@@ -17,6 +17,7 @@ use App\Models\Application\Concerns\HasInsights;
 use App\Models\Application\Contracts\CanHaveInsights;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Crm\Individual;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -112,6 +113,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
 
     /** @var list<string> */
     protected $fillable = [
+        'individual_id',
         'kind_id',
         'external_reference',
         'first_name',
@@ -191,6 +193,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
      */
     protected $casts = [
         'id' => 'string',
+        'individual_id' => 'string',
         'application_id' => 'string',
         'kind_id' => 'string',
         'external_reference' => 'string',
@@ -334,6 +337,14 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     public function getPassportCountryOfIssueAttribute(): ?Country
     {
         return $this->getEnum(Country::class, $this->attributes['passport_country_of_issue'] ?? null);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Individual, $this>
+     */
+    public function individual(): BelongsTo
+    {
+        return $this->belongsTo(Individual::class);
     }
 
     /**

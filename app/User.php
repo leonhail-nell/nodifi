@@ -20,6 +20,7 @@ use App\Models\Application\KycLookup;
 use App\Models\Application\PlatformDomain;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
+use App\Models\Crm\Individual;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\Observers\UserObserver;
@@ -95,6 +96,7 @@ class User extends Authenticatable implements LodataReadonly
      * @var list<string>
      */
     protected $fillable = [
+        'individual_id',
         'active',
         'username',
         'email',
@@ -134,6 +136,7 @@ class User extends Authenticatable implements LodataReadonly
     protected $casts = [
         'id' => 'string',
         'created_by_user_id' => 'string',
+        'individual_id' => 'string',
         'active' => 'integer',
         'username' => 'string',
         'password' => 'string',
@@ -236,6 +239,14 @@ class User extends Authenticatable implements LodataReadonly
         };
 
         return $this->where($usernameOrEmail)->where('active', 1)->first();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Individual, $this>
+     */
+    public function individual(): BelongsTo
+    {
+        return $this->belongsTo(Individual::class);
     }
 
     /**

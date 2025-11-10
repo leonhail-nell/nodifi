@@ -6787,12 +6787,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Loan.php
 
 		-
-			message: '#^Method Illuminate\\Support\\Stringable\:\:toPhoneNumber\(\) invoked with 1 parameter, 0 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/PointOfContact.php
-
-		-
 			message: '#^Access to an undefined property App\\Models\\Application\\Purchase\:\:\$vehicle_known\.$#'
 			identifier: property.notFound
 			count: 1

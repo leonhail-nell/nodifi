@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Auth\NodifiUserProvider;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\NodifiData;
 use App\Nodifi\Support\Specifications\Services\Specification;
 use Auth;
@@ -67,9 +69,13 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
-        Relation::morphMap(collect(config('models.tenants'))->mapWithKeys(fn (array $model) => [
-            $model['name'] => $model['class'],
-        ])->toArray());
+        Relation::morphMap([
+            ...collect(config('models.tenants'))
+                ->mapWithKeys(fn (array $model) => [$model['name'] => $model['class']])
+                ->toArray(),
+            'individuals' => Individual::class,
+            'organisations' => Organisation::class,
+        ]);
 
         LaravelJsonApi::defaultApi('v1');
 

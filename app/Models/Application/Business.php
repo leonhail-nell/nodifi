@@ -14,6 +14,7 @@ use App\Models\Application\Contracts\CanHaveInsights;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Crm\Organisation;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -96,6 +97,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /** @var list<string> */
     protected $fillable = [
         'kind_id',
+        'organisation_id',
         'external_reference',
         'business_legal_name',
         'abn_number',
@@ -123,6 +125,7 @@ class Business extends Model implements CanHaveInsights, FamResource
      */
     protected $casts = [
         'id' => 'string',
+        'organisation_id' => 'string',
         'kind_id' => 'string',
         'external_reference' => 'string',
         'abn_number' => 'string',
@@ -180,6 +183,14 @@ class Business extends Model implements CanHaveInsights, FamResource
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Organisation, $this>
+     */
+    public function organisation(): BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
     }
 
     /**

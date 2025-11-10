@@ -69,6 +69,7 @@ dataset('validNumbers', [
     'Landline with parenthesized area code' => ['(08) 8011 1111', '0880111111', '08 8011 1111'],
     'Landline without area code - spaces' => ['8011 1111', '80111111', '8011 1111'],
     'Landline without area code - hyphens' => ['8011-1111', '80111111', '8011 1111'],
+    'Landline with international prefix' => ['+61398089131', '0398089131', '03 9808 9131'],
 
     // Business numbers.
     'Business number' => ['1300234567', '1300234567', '1300 234 567'],

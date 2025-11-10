@@ -19,7 +19,7 @@ final class PointOfContact extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'phone' => Str::of($parameters['phone'])->toPhoneNumber(true)->toString(),
+            'phone' => Str::of($parameters['phone'])->toPhoneNumber()->toString(),
         ]));
     }
 

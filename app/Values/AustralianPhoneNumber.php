@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\Values;
 
 use App\Rules\AustralianPhone;
+use Illuminate\Contracts\Database\Eloquent\Castable;
+use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-final readonly class AustralianPhoneNumber
+final readonly class AustralianPhoneNumber implements Castable
 {
     public function __construct(
         private string $value,
@@ -22,6 +25,33 @@ final readonly class AustralianPhoneNumber
     public static function format(string $value): string
     {
         return (new self($value))->formatted();
+    }
+
+    public static function castUsing(array $arguments): CastsAttributes
+    {
+        /** @uses \Illuminate\Contracts\Database\Eloquent\CastsAttributes<string, \App\Values\AustralianPhoneNumber> */
+        return new class() implements CastsAttributes
+        {
+            public function get(Model $model, string $key, mixed $value, array $attributes): AustralianPhoneNumber
+            {
+                return AustralianPhoneNumber::make($attributes['phone']);
+            }
+
+            public function set(Model $model, string $key, mixed $value, array $attributes): array
+            {
+                Validator::make(
+                    ['value' => $value->value()],
+                    [
+                        'value' => [
+                            'required',
+                            new AustralianPhone(),
+                        ],
+                    ]
+                )->validate();
+
+                return ['phone' => $value->value()];
+            }
+        };
     }
 
     public function isValid(): bool
@@ -82,7 +112,7 @@ final readonly class AustralianPhoneNumber
     {
         return ($this->isMobile())
             ? Str::of($this->value)->toPhoneNumber()->toMobileNumber(replaceCountryPrefix: true)->toString()
-            : Str::of($this->value)->toPhoneNumber()->toAustralianPhoneNumber()->toString();
+            : Str::of($this->value)->toPhoneNumber(replaceCountryPrefix: true)->toAustralianPhoneNumber()->toString();
     }
 
     /**
