@@ -1,0 +1,12 @@
+{{- if .Values.review.enabled | default false -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-mysql-config
+  labels:
+    {{- include "nodifi-data.labels" . | nindent 4 }}
+data:
+  client.cnf: |
+    [client]
+    ssl-verify-server-cert = off
+{{- end }}

@@ -25,6 +25,12 @@ spec:
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
+          {{- if .Values.review.enabled }}
+          volumeMounts:
+            - name: {{ .Chart.Name }}-mysql-config
+              mountPath: /etc/mysql/conf.d/client.cnf
+              subPath: client.cnf
+          {{- end }}
           env:
             - name: DB_HOST
               value: mysql
@@ -57,4 +63,13 @@ spec:
             - name: REVIEW_AFX_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
       restartPolicy: Never
+      {{- if .Values.review.enabled }}
+      volumes:
+        - name: {{ .Chart.Name }}-mysql-config
+          configMap:
+            name: {{ .Chart.Name }}-mysql-config
+            items:
+              - key: client.cnf
+                path: client.cnf
+      {{- end }}
 {{- end }}

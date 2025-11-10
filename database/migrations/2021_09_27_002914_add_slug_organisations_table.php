@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +14,7 @@ return new class() extends Migration
     {
         if (! Schema::hasColumn('organisations', 'slug')) {
             DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-            DB::table(Resources::getTable('organisations'))->truncate();
+            DB::table('organisations')->truncate();
             DB::statement('SET FOREIGN_KEY_CHECKS=1;');
             DB::statement('ALTER TABLE organisations AUTO_INCREMENT = 1;');
         }

@@ -48,6 +48,11 @@ spec:
             - name: secrets
               mountPath: "/var/run/secrets/nodifi"
               readOnly: true
+            {{- if .Values.review.enabled }}
+            - name: {{ .Chart.Name }}-mysql-config
+              mountPath: /etc/mysql/conf.d/client.cnf
+              subPath: client.cnf
+            {{- end }}
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
@@ -119,3 +124,11 @@ spec:
                 path: westpac_api_cert.pem
               - key: BOX_PRIVATE_KEY_VALUE
                 path: box_private_key.pem
+        {{- if .Values.review.enabled }}
+        - name: {{ .Chart.Name }}-mysql-config
+          configMap:
+            name: {{ .Chart.Name }}-mysql-config
+            items:
+              - key: client.cnf
+                path: client.cnf
+        {{- end }}
