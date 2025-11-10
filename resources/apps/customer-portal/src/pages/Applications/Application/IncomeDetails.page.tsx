@@ -12,13 +12,15 @@ import {
   useApplicationType,
   useIncomes,
   useNavigation,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const IncomeDetails = () => {
   const navigate = useNavigate();
-  const { application, structure, node: nodeId, person } = useParams();
+  const { application, person } = useValidatedParams(['application', 'person']);
+  const { structure, node: nodeId } = useParams();
   const { isBusiness } = useApplicationType();
   const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
   const { data: applicants } = useApplicants(application);
@@ -43,11 +45,6 @@ const IncomeDetails = () => {
   }, [applicants, person]);
 
   const handleNext = useCallback(() => {
-    if (!application) {
-      console.error('No application ID found');
-      return '';
-    }
-
     if (isBusiness && structure && nodeId) {
       return navigate(
         paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
@@ -66,7 +63,7 @@ const IncomeDetails = () => {
       ? navigate(
           paths.applications.application.individual.people.person.href(application, applicants?.at(1)?.entity?.id || '')
         )
-      : navigate(paths.applications.application.individual.people.create.href(application));
+      : navigate(paths.applications.application.individual.href(application));
   }, [application, isBusiness, structure, nodeId, isSecondApplicant, applicants, navigate]);
 
   const { onBackNavigation, backNavigationLabel } = useNavigation({
@@ -80,8 +77,8 @@ const IncomeDetails = () => {
   );
 
   const handleAddIncome = useCallback(() => {
-    if (!application || !person || (isBusiness && (!structure || !nodeId))) {
-      console.error('No application ID, person ID or required structure, node ID found');
+    if (isBusiness && (!structure || !nodeId)) {
+      console.error('No required structure, node ID found when business application');
       return;
     }
 
@@ -99,8 +96,8 @@ const IncomeDetails = () => {
 
   const handleEditIncome = useCallback(
     (incomeId: string) => {
-      if (!application || !person || (isBusiness && (!structure || !nodeId))) {
-        console.error('No application ID, person ID or required structure, node ID found');
+      if (isBusiness && (!structure || !nodeId)) {
+        console.error('No required structure, node ID found when business application');
         return;
       }
 
@@ -118,10 +115,6 @@ const IncomeDetails = () => {
     },
     [application, person, navigate, isBusiness, structure, nodeId]
   );
-
-  if (!application || !person) {
-    return null;
-  }
 
   return (
     <PageContainer disableGutters={false} size={'lg'}>

@@ -91,11 +91,6 @@ const CreatePerson = () => {
           text: 'Add Person',
           onClick: handleAddPerson,
         }}
-        secondaryAction={{
-          text: 'Skip',
-          onClick: () =>
-            navigate(paths.applications.application.individual.assetsAndLiabilities.household.href(application)),
-        }}
       />
     </PageContainer>
   );
