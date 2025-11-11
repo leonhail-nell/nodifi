@@ -22,11 +22,11 @@ class ApplicationData extends Data
 
     public static function fromSpecificationResult(
         Application $application,
-        SpecificationResult $result,
+        ?SpecificationResult $result = null,
     ): self {
         return new self(
-            validationIssues: count($result->failures()),
-            locations: collect($result->messages())
+            validationIssues: count($result?->failures() ?: []),
+            locations: collect($result?->messages() ?: [])
                 ->map(fn ($message) => ValidationGroups::fromMessage(
                     application: $application,
                     message: $message,

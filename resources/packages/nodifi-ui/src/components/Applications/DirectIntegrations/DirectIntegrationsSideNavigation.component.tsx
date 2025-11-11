@@ -30,15 +30,19 @@ export const DirectIntegrationsSideNavigation = () => {
           directIntegrationsCurrentData?.validationStatus ===
           EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
       },
-      {
-        label: 'Lender Specific Data',
-        to: './lender-specific-data',
-        value: 'lender-specific-data',
-        icon: QuizOutlinedIcon,
-        isValid:
-          directIntegrationsCurrentData?.lenderSpecificDataStatus ===
-          EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
-      },
+      ...(directIntegrationsCurrentData?.hasLenderSpecifics
+        ? [
+            {
+              label: 'Lender Specific Data',
+              to: './lender-specific-data',
+              value: 'lender-specific-data',
+              icon: QuizOutlinedIcon,
+              isValid:
+                directIntegrationsCurrentData?.lenderSpecificDataStatus ===
+                EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
+            },
+          ]
+        : []),
     ],
     [directIntegrationsCurrentData]
   );

@@ -21,5 +21,6 @@ class DirectIntegrationData extends Data
         public SubmissionSummaryData $submissionSummary,
         public bool $hasCredentials,
         public bool $hasSuccessfulSubmission,
+        public bool $hasLenderSpecifics,
     ) {}
 }

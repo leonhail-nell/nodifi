@@ -22,7 +22,9 @@ class GetCurrentDirectIntegrationController
         Specification $specification,
     ) {
         $spec = $lenderSpecifics?->specification($application);
+
         $validationStatus = $resolveValidationStepStatus($application);
+
         $lenderSpecificDataStatus = filled($spec)
                 ? DirectIntegrationStepStatus::fromBoolean($specification->run($spec)->passes())
                 : DirectIntegrationStepStatus::Valid;
@@ -44,6 +46,7 @@ class GetCurrentDirectIntegrationController
             submissionSummary: SubmissionSummaryData::fromApplication($application),
             hasCredentials: $hasCredentials,
             hasSuccessfulSubmission: filled($application->successfulLenderSubmission()),
+            hasLenderSpecifics: filled($lenderSpecifics),
         );
     }
 }

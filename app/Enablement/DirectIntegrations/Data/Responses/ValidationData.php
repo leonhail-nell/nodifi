@@ -20,7 +20,7 @@ class ValidationData extends Data
 
     public static function fromSpecificationResult(
         Application $application,
-        SpecificationResult $result,
+        ?SpecificationResult $result = null,
     ): self {
         return new self(
             compliance: ComplianceData::fromApplication(
