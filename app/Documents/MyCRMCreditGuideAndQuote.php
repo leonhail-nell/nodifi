@@ -27,7 +27,7 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         $this->customerSignature = filled($this->customerSignature) ? $this->customerSignature : '[[s|1]]';
         $this->dateSigned = filled($this->dateSigned) ? $this->dateSigned : '[[d|1]]';
 
-        $this->ensureRequiredInput();
+        $this->ensureRequiredInput($creditLicense->isBrokerCreditRepresentative);
     }
 
     public function data(): array
@@ -73,21 +73,25 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         ];
     }
 
-    private function ensureRequiredInput(): void
+    private function ensureRequiredInput(bool $isBrokerCreditRepresentative): void
     {
         throw_unless(
             $this->loanWriter->defaultGroup,
             DocumentGenerationFailed::missingData(static::class, 'Application Loan Writer is missing a default group')
         );
 
-        throw_unless(
-            $this->loanWriter->defaultGroup->settings->lenders->topSix,
-            DocumentGenerationFailed::missingData(static::class, 'Loan writer of application is missing top 6 lenders')
-        );
+        // Users that are not credit representatives do not need to have top 6 lenders on the group, they only need
+        // the top 6 on the license directly.
+        if ($isBrokerCreditRepresentative) {
+            throw_unless(
+                $this->loanWriter->defaultGroup->settings->lenders->topSix,
+                DocumentGenerationFailed::missingData(static::class, 'Loan writer of application is missing top 6 lenders')
+            );
 
-        throw_unless(
-            count(array_filter($this->loanWriter->defaultGroup->settings->lenders->topSix)) === 6,
-            DocumentGenerationFailed::missingData(static::class, 'Loan writer requires exactly 6 top lenders')
-        );
+            throw_unless(
+                count(array_filter($this->loanWriter->defaultGroup->settings->lenders->topSix)) === 6,
+                DocumentGenerationFailed::missingData(static::class, 'Loan writer requires exactly 6 top lenders')
+            );
+        }
     }
 }
