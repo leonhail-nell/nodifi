@@ -37,21 +37,26 @@ return Application::configure(basePath: dirname(__DIR__))
                 'wildcard.include',
             ])->group(__DIR__.'/../routes/json-api.php');
 
-            foreach (
-                [
-                    ...array_filter(config('app.nodifi_domains')),
-                    ...array_filter(config('app.afx_domains')),
-                    ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
-                    ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.customer_portal_domains') ?: [])),
-                ] as $domain
-            ) {
-                Route::domain($domain)->middleware([
-                    'web',
-                    ResolvePlatformContext::class,
-                    IdentifyRequest::class,
-                    AddCspHeaders::class.':'.NodifiPolicy::class,
-                ])->group(__DIR__.'/../routes/platform.php');
-            }
+            // Register the platform routes after all service providers have finished booting to ensure
+            // routes from service providers (including those from packages) are registered first and the catch-all
+            // route is registered last.
+            app()->booted(function () {
+                foreach (
+                    [
+                        ...array_filter(config('app.nodifi_domains')),
+                        ...array_filter(config('app.afx_domains')),
+                        ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
+                        ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.customer_portal_domains') ?: [])),
+                    ] as $domain
+                ) {
+                    Route::domain($domain)->middleware([
+                        'web',
+                        ResolvePlatformContext::class,
+                        IdentifyRequest::class,
+                        AddCspHeaders::class.':'.NodifiPolicy::class,
+                    ])->group(__DIR__.'/../routes/platform.php');
+                }
+            });
 
             Route::name('passport.')
                 ->namespace('Laravel\Passport\Http\Controllers')
