@@ -625,6 +625,10 @@ export { IntegrationSettingsDrawer } from './IntegrationSettings/IntegrationSett
 export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettingsForm.component';
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
+// New CRM
+export { DealsList } from './NewCRM/DealsList.component';
+export { TableActions } from './NewCRM/TableActions.component';
+
 // IntegrationSettings > LenderSettingsDescription components
 export { CapitalSettingsDescription } from './IntegrationSettings/LenderSettingsDescription/CapitalSettingsDescription.component';
 export { FinanceOneSettingsDescription } from './IntegrationSettings/LenderSettingsDescription/FinanceOneSettingsDescription.component';

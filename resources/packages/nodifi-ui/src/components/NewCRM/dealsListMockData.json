@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "guid": 1,
+      "isCoPilot": false,
+      "name": "Website Redesign",
+      "owner": {
+        "name": "John Doe"
+      },
+      "product": "Acme Corp",
+      "statusStage": "Submitted • Submitted To lender",
+      "lender": {
+        "name": "Angle",
+        "slug": "angle"
+      },
+      "requiredLoanAmount": {
+        "currency": "$5,000",
+        "amount": 5000
+      },
+      "isArchived": false,
+      "createdAt": "2024-09-15",
+      "updatedAt": "2025-09-15"
+    },
+    {
+      "guid": 2,
+      "isCoPilot": true,
+      "name": "Mobile App Development",
+      "owner": {
+        "name": "John Doe"
+      },
+      "product": "Beta LLC",
+      "statusStage": "Submitted • Submitted To lender",
+      "lender": {
+        "name": "Angle",
+        "slug": "angle"
+      },
+      "requiredLoanAmount": {
+        "currency": "$5,000",
+        "amount": 5000
+      },
+      "isArchived": true,
+      "createdAt": "2024-10-01",
+      "updatedAt": "2025-09-15"
+    }
+  ]
+}
