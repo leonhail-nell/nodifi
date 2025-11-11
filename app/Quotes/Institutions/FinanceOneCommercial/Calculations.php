@@ -270,7 +270,7 @@ class Calculations implements Definitions
         return $rate + $this->getRateLoadings();
     }
 
-    public function getRateLoadings()
+    public function getRateLoadings(): float
     {
         $rate = 0;
 
@@ -286,7 +286,15 @@ class Calculations implements Definitions
             $rate += 2;
         }
 
-        if ($this->isPlusProduct() && ! $this->input->isPropertyOwner() && $this->depositPercentage() < 10) {
+        if ($this->isPlusProduct() && $this->hasNoDeposit()) {
+            $rate += 1;
+        }
+
+        if ($this->isPlusProduct() && ! $this->input->isPropertyOwner()) {
+            $rate += 3;
+        }
+
+        if ($this->isPlusProduct() && $this->input->securityAge() > 5) {
             $rate += 1;
         }
 
@@ -516,6 +524,11 @@ class Calculations implements Definitions
         }
 
         return true;
+    }
+
+    public function hasNoDeposit(): bool
+    {
+        return $this->depositPercentage() < 10;
     }
 
     private function getAsPercentageA()

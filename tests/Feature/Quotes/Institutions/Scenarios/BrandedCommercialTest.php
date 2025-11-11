@@ -16,10 +16,10 @@ describe('Branded commmercial scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
             ->has('nod-asset-branded-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 7.45,
-                'customer-rate' => 8.36,
+                'base-rate' => 6.99,
+                'customer-rate' => 7.91,
                 'term-in-months' => 60,
-                'monthly-payment' => 2_098.01,
+                'monthly-payment' => 2_075.76,
                 'commission-inc-gst' => 2_200.0,
                 'bank-fees' => 556.0,
                 'broker-fee' => 1_650.0,
@@ -29,10 +29,10 @@ describe('Branded commmercial scenarios', function () {
     it('returns correct data for scenario 2', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_2'))['lenders'])
             ->has('nod-asset-branded-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.4,
-                'customer-rate' => 10.89,
+                'base-rate' => 8.84,
+                'customer-rate' => 10.34,
                 'term-in-months' => 60,
-                'monthly-payment' => 3_284.19,
+                'monthly-payment' => 3_243.07,
                 'commission-inc-gst' => 5_500.0,
                 'bank-fees' => 556.0,
                 'broker-fee' => 500.0,

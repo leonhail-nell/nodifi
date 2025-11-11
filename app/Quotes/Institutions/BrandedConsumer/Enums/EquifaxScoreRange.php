@@ -6,24 +6,27 @@ namespace App\Quotes\Institutions\BrandedConsumer\Enums;
 
 enum EquifaxScoreRange: string
 {
-    case GreaterThanSevenHundredFifty = '> 750';
+    case UltraPrime = '>= 990';
 
-    case GreaterThanSixHundred = '> 600';
+    case TierOne = '>= 800';
 
-    case GreaterThanFiveHundredFifty = '> 550';
+    case TierTwo = '>= 600';
 
-    case GreaterThanOrEqualFiveHundred = '>= 550';
+    case TierThree = '>= 550';
+
+    case TierFour = '>= 400';
 
     case BfsPlus = 'BFS Plus';
 
     public static function fromCreditScore(int $creditScore): self
     {
         return match (true) {
-            $creditScore > 750 => self::GreaterThanSevenHundredFifty,
+            $creditScore > 989 => self::UltraPrime,
+            $creditScore > 799 => self::TierOne,
             $creditScore === 0,
-            $creditScore > 600 => self::GreaterThanSixHundred,
-            $creditScore > 550 => self::GreaterThanFiveHundredFifty,
-            default => self::GreaterThanOrEqualFiveHundred,
+            $creditScore > 599 => self::TierTwo,
+            $creditScore > 549 => self::TierThree,
+            default => self::TierFour,
         };
     }
 }

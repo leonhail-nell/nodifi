@@ -6,11 +6,11 @@ namespace App\Quotes\Institutions\BrandedCommercial\Enums;
 
 enum AgeRange: string
 {
-    case NewAndDemo = 'New and Demo';
+    case New = 'New';
 
-    case FiveYearsAndNewer = '5 years and newer';
+    case UsedZeroToFourYears = 'Used 0-4';
 
-    case SixYearsAndNewer = '6 years and newer';
+    case UsedFiveToNineYears = 'Used 5-9';
 
-    case BfsPlus = 'BFS Plus';
+    case UsedMoreThanNineYears = 'Used >9';
 }

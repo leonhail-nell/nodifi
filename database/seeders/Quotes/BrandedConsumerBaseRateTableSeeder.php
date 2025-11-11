@@ -16,114 +16,142 @@ class BrandedConsumerBaseRateTableSeeder extends Seeder
         BrandedConsumerBaseRate::insert([
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSevenHundredFifty,
+                'equifax_score_range' => EquifaxScoreRange::UltraPrime,
                 'asset_condition' => AssetCondition::New,
-                'rate' => 8.60,
+                'rate' => 8.10,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSevenHundredFifty,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 9.40,
+                'equifax_score_range' => EquifaxScoreRange::UltraPrime,
+                'asset_condition' => AssetCondition::UsedZeroToFourYears,
+                'rate' => 8.10,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSixHundred,
+                'equifax_score_range' => EquifaxScoreRange::UltraPrime,
+                'asset_condition' => AssetCondition::UsedFiveToNineYears,
+                'rate' => 8.10,
+            ],
+
+            [
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::UltraPrime,
+                'asset_condition' => AssetCondition::UsedMoreThanNineYears,
+                'rate' => 9.25,
+            ],
+            
+            [
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierOne,
                 'asset_condition' => AssetCondition::New,
-                'rate' => 9.40,
+                'rate' => 8.25,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSixHundred,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 10.30,
+                'equifax_score_range' => EquifaxScoreRange::TierOne,
+                'asset_condition' => AssetCondition::UsedZeroToFourYears,
+                'rate' => 8.75,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanFiveHundredFifty,
+                'equifax_score_range' => EquifaxScoreRange::TierOne,
+                'asset_condition' => AssetCondition::UsedFiveToNineYears,
+                'rate' => 9.45,
+            ],
+
+            [
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierOne,
+                'asset_condition' => AssetCondition::UsedMoreThanNineYears,
+                'rate' => 10.29,
+            ],
+            
+            [
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierTwo,
                 'asset_condition' => AssetCondition::New,
-                'rate' => 10.40,
+                'rate' => 9.25,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanFiveHundredFifty,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 10.50,
+                'equifax_score_range' => EquifaxScoreRange::TierTwo,
+                'asset_condition' => AssetCondition::UsedZeroToFourYears,
+                'rate' => 9.65,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanOrEqualFiveHundred,
-                'asset_condition' => AssetCondition::New,
-                'rate' => 11.55,
+                'equifax_score_range' => EquifaxScoreRange::TierTwo,
+                'asset_condition' => AssetCondition::UsedFiveToNineYears,
+                'rate' => 10.45,
             ],
 
             [
                 'category_type' => CategoryType::AssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanOrEqualFiveHundred,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 12.30,
+                'equifax_score_range' => EquifaxScoreRange::TierTwo,
+                'asset_condition' => AssetCondition::UsedMoreThanNineYears,
+                'rate' => 10.70,
             ],
-
+            
             [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSevenHundredFifty,
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierThree,
                 'asset_condition' => AssetCondition::New,
-                'rate' => 9.75,
+                'rate' => 10.60,
             ],
 
             [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSevenHundredFifty,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 11.0,
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierThree,
+                'asset_condition' => AssetCondition::UsedZeroToFourYears,
+                'rate' => 10.70,
             ],
 
             [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSixHundred,
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierThree,
+                'asset_condition' => AssetCondition::UsedFiveToNineYears,
+                'rate' => 10.95,
+            ],
+
+            [
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierThree,
+                'asset_condition' => AssetCondition::UsedMoreThanNineYears,
+                'rate' => 11.95,
+            ],
+            
+            [
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierFour,
                 'asset_condition' => AssetCondition::New,
-                'rate' => 10.65,
-            ],
-
-            [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanSixHundred,
-                'asset_condition' => AssetCondition::Used,
                 'rate' => 11.60,
             ],
 
             [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanFiveHundredFifty,
-                'asset_condition' => AssetCondition::New,
-                'rate' => 10.90,
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierFour,
+                'asset_condition' => AssetCondition::UsedZeroToFourYears,
+                'rate' => 12.30,
             ],
 
             [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanFiveHundredFifty,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 11.85,
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierFour,
+                'asset_condition' => AssetCondition::UsedFiveToNineYears,
+                'rate' => 12.79,
             ],
 
             [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanOrEqualFiveHundred,
-                'asset_condition' => AssetCondition::New,
-                'rate' => 12.10,
-            ],
-
-            [
-                'category_type' => CategoryType::NonAssetBacked,
-                'equifax_score_range' => EquifaxScoreRange::GreaterThanOrEqualFiveHundred,
-                'asset_condition' => AssetCondition::Used,
-                'rate' => 13.45,
+                'category_type' => CategoryType::AssetBacked,
+                'equifax_score_range' => EquifaxScoreRange::TierFour,
+                'asset_condition' => AssetCondition::UsedMoreThanNineYears,
+                'rate' => 12.99,
             ],
 
             [

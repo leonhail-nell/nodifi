@@ -16,11 +16,11 @@ describe('Branded commmercial scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_1'))['lenders'])
             ->has('nod-asset-branded-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 6.6,
-                'customer-rate' => 7.6,
+                'base-rate' => 6.25,
+                'customer-rate' => 7.25,
                 'term-in-months' => 36,
-                'monthly-payment' => 2_842.72,
-                'commission-inc-gst' => 1_236.77,
+                'monthly-payment' => 2_828.11,
+                'commission-inc-gst' => 1_232.88,
                 'bank-fees' => 496.0,
                 'broker-fee' => 500.0,
             ])->etc());
@@ -29,10 +29,10 @@ describe('Branded commmercial scenarios', function () {
     it('returns correct data for scenario 2', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_2'))['lenders'])
             ->has('nod-asset-branded-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 7.4,
-                'customer-rate' => 7.4,
+                'base-rate' => 7.25,
+                'customer-rate' => 7.25,
                 'term-in-months' => 60,
-                'monthly-payment' => 2_836.37,
+                'monthly-payment' => 2_826.31,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 496.0,
                 'broker-fee' => 990.0,
@@ -55,11 +55,11 @@ describe('Branded commmercial scenarios', function () {
     it('returns correct data for scenario 4', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_4'))['lenders'])
             ->has('nod-asset-branded-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 8.3,
-                'customer-rate' => 9.8,
+                'base-rate' => 8.45,
+                'customer-rate' => 9.95,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_110.82,
-                'commission-inc-gst' => 1_880.41,
+                'monthly-payment' => 1_114.67,
+                'commission-inc-gst' => 1_884.32,
                 'bank-fees' => 496.0,
                 'broker-fee' => 1_650.0,
             ])->etc());
@@ -73,10 +73,10 @@ describe('Branded commmercial scenarios', function () {
     it('returns correct data for scenario 6', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_6'))['lenders'])
             ->has('nod-asset-branded-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 6.6,
-                'customer-rate' => 6.6,
+                'base-rate' => 6.25,
+                'customer-rate' => 6.25,
                 'term-in-months' => 60,
-                'monthly-payment' => 1027.8,
+                'monthly-payment' => 1019.28,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 496.0,
                 'broker-fee' => 1500.0,

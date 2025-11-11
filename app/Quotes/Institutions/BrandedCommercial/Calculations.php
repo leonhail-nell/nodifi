@@ -12,6 +12,7 @@ use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Institutions\BrandedCommercial\Enums\AgeRange;
 use App\Quotes\Institutions\BrandedCommercial\Enums\AllowableResidualYears;
 use App\Quotes\Institutions\BrandedCommercial\Enums\CategoryType;
+use App\Quotes\Institutions\BrandedCommercial\Enums\EquifaxScoreRange;
 use App\Quotes\Institutions\BrandedCommercial\Enums\RiskGrade;
 use App\Quotes\Institutions\BrandedCommercial\Exceptions\BrandedCommercialQuoteException;
 use App\Quotes\Models\Rates\BrandedCommercialAllowableResidual;
@@ -21,34 +22,40 @@ class Calculations implements Definitions
 {
     public function __construct(protected Input $input) {}
 
-    public function ageRange(): AgeRange
-    {
-        return match (true) {
-            $this->riskGrade()->isPlus() => AgeRange::BfsPlus,
-            $this->input->vehicleCondition?->isNew() => AgeRange::NewAndDemo,
-            $this->input->securityAge() < 6 => AgeRange::FiveYearsAndNewer,
-            default => AgeRange::SixYearsAndNewer
-        };
-    }
-
-    public function categoryType(): ?CategoryType
+    public function ageRange(): ?AgeRange
     {
         return match (true) {
             $this->riskGrade()->isPlus() => null,
-            $this->input->isPropertyOwner() => CategoryType::AssetBacked,
-            default => CategoryType::NonAssetBacked
+            $this->input->vehicleCondition?->isNew() => AgeRange::New,
+            $this->input->securityAge() < 5 => AgeRange::UsedZeroToFourYears,
+            $this->input->securityAge() < 10 => AgeRange::UsedFiveToNineYears,
+            default => AgeRange::UsedMoreThanNineYears,
+        };
+    }
+
+    public function equifaxScoreRange(): EquifaxScoreRange
+    {
+        return match (true) {
+            $this->riskGrade()->isPlus() => EquifaxScoreRange::BfsPlus,
+            $this->input->creditScoreRange > 989 => EquifaxScoreRange::UltraPrime,
+            $this->input->creditScoreRange > 799 => EquifaxScoreRange::TierOne,
+            $this->input->creditScoreRange === 0,
+            $this->input->creditScoreRange > 599 => EquifaxScoreRange::TierTwo,
+            $this->input->creditScoreRange > 549 => EquifaxScoreRange::TierThree,
+            default => EquifaxScoreRange::TierFour,
         };
     }
 
     public function cardedRate(): float
     {
         $rate = BrandedCommercialBaseRate::where([
-            'category_type' => $this->categoryType(),
+            'category_type' => CategoryType::AssetBacked,
             'age_range' => $this->ageRange(),
+            'equifax_score_range' => $this->equifaxScoreRange(),
         ])->value('rate');
 
         if (empty($rate)) {
-            throw BrandedCommercialQuoteException::noBaseRateFound($this->categoryType(), $this->ageRange());
+            throw BrandedCommercialQuoteException::noBaseRateFound($this->ageRange(), $this->equifaxScoreRange());
         }
 
         return $rate;
@@ -66,11 +73,7 @@ class Calculations implements Definitions
 
     public function rateLoadings(): float
     {
-        if ($this->input->vendorType?->isDealer() || $this->riskGrade()->isPlus()) {
-            return 0;
-        }
-
-        return self::PRIVATE_SALE_LOADING;
+        return $this->privateSaleLoading() + $this->nonPropertyOwnerLoading();
     }
 
     public function writingRate(): float
@@ -433,6 +436,24 @@ class Calculations implements Definitions
             $this->maximumRate() < $this->baseRate() => $this->maxRateCommission(),
             default => $this->maxRateCommission() * (self::OVERS_RATE / 100),
         } * 1.1) * (self::APPLICABLE_COMMISSION_SCALE / 100);
+    }
+
+    private function privateSaleLoading(): float
+    {
+        if ($this->input->vendorType?->isDealer() || $this->riskGrade()->isPlus()) {
+            return 0;
+        }
+
+        return self::PRIVATE_SALE_LOADING;
+    }
+
+    private function nonPropertyOwnerLoading(): float
+    {
+        if ($this->input->isPropertyOwner() || $this->riskGrade()->isPlus() || $this->input->creditScoreRange >= 990) {
+            return 0;
+        }
+
+        return self::NON_PROPERTY_OWNER_LOADING;
     }
 
     private function productMaximumLoanSize(): float

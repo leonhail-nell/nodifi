@@ -18,6 +18,7 @@ class BrandedCommercialBaseRate extends QuoteLenderResource
     {
         return [
             'Category Type',
+            'Equifax Age Range',
             'Age Range',
         ];
     }

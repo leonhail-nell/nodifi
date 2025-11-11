@@ -8,7 +8,7 @@ interface Definitions
 {
     public const float LENDER_ESTABLISHMENT_FEE = 499;
 
-    public const float MAXIMUM_BROKER_FEE = 1500;
+    public const float MAXIMUM_BROKER_FEE = 1_990;
 
     public const float MONTHLY_ACCOUNT_FEE = 0;
 

@@ -14,6 +14,10 @@ interface Definitions
 
     public const float MONTHLY_ACCOUNT_FEE = 8.90;
 
+    public const float MAXIMUM_BROKER_FEE = 1_990;
+
+    public const float PRIVATE_SALE_FEE = 600;
+
     /** @var array<string, float> */
     public const array OVERS_RATES = [
         'A' => .90,

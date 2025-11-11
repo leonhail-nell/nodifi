@@ -81,13 +81,7 @@ class Calculations implements Definitions
 
     public function getRateLoadings(): array
     {
-        return collect([
-            'Caravan (non asset backed)' => $this->input->isPropertyOwner() === false && $this->getAssetType() === 2
-                ? self::RATE_LOADINGS_CARAVAN_NON_ASSET_BACKED
-                : 0.0,
-            'Motorbike' => $this->getAssetType() === 3
-                ? self::RATE_LOADINGS_MOTORBIKE
-                : 0.0,
+        return [
             'Asset Age at EOT over 15 years' => $this->input->securityAge() >= 15
                 ? self::RATE_LOADINGS_ASSET_AGE_EOT_15_YEARS
                 : 0.0,
@@ -97,9 +91,7 @@ class Calculations implements Definitions
             'Electric Vehicle Discount' => $this->input['electric_vehicle'] === 'Full Electric'
                 ? self::RATE_DISCOUNT_ELECTRIC_VEHICLE
                 : 0.0,
-        ])
-            ->merge($this->dependentRateLoadings())
-            ->toArray();
+        ];
     }
 
     public function dependentRateLoadings()
@@ -238,7 +230,7 @@ class Calculations implements Definitions
 
     public function getTotalActualFees()
     {
-        return $this->getLenderFee() + static::PPSR;
+        return self::LENDER_FEE + self::PPSR;
     }
 
     public function getMaxAllowableLend(): float
@@ -412,19 +404,6 @@ class Calculations implements Definitions
         }
 
         return 990;
-    }
-
-    private function getLenderFee()
-    {
-        if ($this->input['sub_asset_type'] == 'Motorbike - Road Registered') {
-            if ($this->input['vendor_type'] == 'Dealer') {
-                return 299;
-            } else {
-                return 399;
-            }
-        }
-
-        return ($this->input['vendor_type'] == 'Dealer') ? 499 : 599;
     }
 
     private function getMaxLendOverLVR(): float

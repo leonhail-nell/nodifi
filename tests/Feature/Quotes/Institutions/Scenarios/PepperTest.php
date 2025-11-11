@@ -21,12 +21,12 @@ describe('Pepper commercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
             ->has('nod-asset-pepper.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 6.99,
-                'customer-rate' => 7.83,
+                'customer-rate' => 7.82,
                 'term-in-months' => 60,
-                'monthly-payment' => 2_059.92,
+                'monthly-payment' => 2_069.62,
                 'commission-inc-gst' => 2_200.0,
                 'bank-fees' => 505.0,
-                'broker-fee' => 1_500.0,
+                'broker-fee' => 1_990.0,
             ])->etc());
     });
 
@@ -51,10 +51,10 @@ describe('Pepper commercial scenarios', function () {
                 'base-rate' => 6.99,
                 'customer-rate' => 9.98,
                 'term-in-months' => 48,
-                'monthly-payment' => 3_319.24,
-                'commission-inc-gst' => 7_986.3,
+                'monthly-payment' => 3_331.56,
+                'commission-inc-gst' => 8_015.95,
                 'bank-fees' => 505.0,
-                'broker-fee' => 1_500.0,
+                'broker-fee' => 1_990.0,
             ])->etc());
     });
 

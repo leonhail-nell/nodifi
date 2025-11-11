@@ -109,9 +109,13 @@ class Calculations implements Definitions
         return min($this->getInitialAcceptableTerm(), $this->getInitialAllowableTermAge());
     }
 
-    public function getMaximumBrokerFee()
+    public function getMaximumBrokerFee(): float
     {
-        return ($this->input['amount_required'] >= 20000) ? 2000 : 990;
+        return match (true) {
+            $this->input->amountRequired >= 50_000 => self::MAXIMUM_BROKER_FEE_UNDER_50K,
+            $this->input->amountRequired >= 20_000 => self::MAXIMUM_BROKER_FEE_UNDER_20K,
+            default => 990,
+        };
     }
 
     public function getActualBrokerFee()

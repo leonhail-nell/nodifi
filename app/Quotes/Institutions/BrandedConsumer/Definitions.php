@@ -50,6 +50,8 @@ interface Definitions
 
     public const float PRIVATE_SALE_LOADING = 0.5;
 
+    public const float NON_PROPERTY_OWNER_LOADING = 1.25;
+
     public const int RATE_PERCENTAGE = 2;
 
     public const float RISK_FEE = 0;

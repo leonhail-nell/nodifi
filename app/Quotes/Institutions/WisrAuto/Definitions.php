@@ -23,4 +23,10 @@ interface Definitions
     const PPSR = 10.00;
 
     public const float RISK_FEE = 0.0;
+
+    public const float MAXIMUM_BROKER_FEE_DEFAULT = 990;
+
+    public const float MAXIMUM_BROKER_FEE_UNDER_20K = 2_000;
+
+    public const float MAXIMUM_BROKER_FEE_UNDER_50K = 2_500;
 }

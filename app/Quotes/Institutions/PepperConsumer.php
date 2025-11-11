@@ -761,18 +761,16 @@ class PepperConsumer extends Institution implements Definitions
 
     private function getActualBrokerFee()
     {
-        return min((float) self::$maximum_broker_fee, (float) $this->input['requested_broker_fee']);
+        return min(self::MAXIMUM_BROKER_FEE, $this->input->requestedBrokerFee);
     }
 
     private function getTotalActualLenderFees()
     {
-        if ($this->input['vendor_type'] == 'Private Sale') {
-            $lf = self::$private_sale_fee;
-        } else {
-            $lf = static::ESTABLISHMENT_FEE;
-        }
+        $lf = $this->input->vendorType?->isPrivateSale()
+            ? self::PRIVATE_SALE_FEE
+            : self::ESTABLISHMENT_FEE;
 
-        return (float) $lf + (float) (static::PPSR);
+        return $lf + self::PPSR;
     }
 
     private function getApplicableCommissionScale()

@@ -26,7 +26,7 @@ class Calculations implements Definitions
             ? CategoryType::fromPropertyOwner($this->input->isPropertyOwner())
             : null;
         $assetCondition = $this->riskGrade()->isPrime()
-            ? AssetCondition::fromVehicleCondition($this->input->vehicleCondition)
+            ? AssetCondition::fromVehicleConditionAndAge($this->input->vehicleCondition, $this->input->securityAge())
             : AssetCondition::New;
         $equifaxScoreRange = $this->riskGrade()->isPrime()
             ? EquifaxScoreRange::fromCreditScore($this->input->creditScoreRange)
@@ -79,11 +79,7 @@ class Calculations implements Definitions
 
     public function rateLoadings(): float
     {
-        if ($this->input->vendorType?->isDealer() || $this->riskGrade()->isPlus()) {
-            return 0;
-        }
-
-        return self::PRIVATE_SALE_LOADING;
+        return $this->privateSaleLoading() + $this->nonPropertyOwnerLoading();
     }
 
     public function requestedRate(): float
@@ -305,6 +301,24 @@ class Calculations implements Definitions
             $this->maximumRate() < $this->baseRate() => $this->maxRateCommission(),
             default => $this->maxRateCommission() * (self::OVERS_RATE / 100),
         } * 1.1) * (self::APPLICABLE_COMMISSION_SCALE / 100);
+    }
+
+    private function privateSaleLoading(): float
+    {
+        if ($this->input->vendorType?->isDealer() || $this->riskGrade()->isPlus()) {
+            return 0;
+        }
+
+        return self::PRIVATE_SALE_LOADING;
+    }
+
+    private function nonPropertyOwnerLoading(): float
+    {
+        if ($this->input->isPropertyOwner() || $this->riskGrade()->isPlus() || $this->input->creditScoreRange >= 990) {
+            return 0;
+        }
+
+        return self::NON_PROPERTY_OWNER_LOADING;
     }
 
     private function productMaximumLoanSize(): float

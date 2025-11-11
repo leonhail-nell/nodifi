@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Enums\CreditHistory;
+use App\Quotes\Institutions\BrandedCommercial\Enums\EquifaxScoreRange;
 
 class KnockOuts implements Definitions
 {
@@ -38,6 +39,7 @@ class KnockOuts implements Definitions
             $this->assessLiteDoc(),
             $this->assessFullDoc(),
             $this->assessCreditScore(),
+            $this->assessTierFourUsedAssets(),
         ])->every(fn ($value) => $value === true);
     }
 
@@ -153,7 +155,14 @@ class KnockOuts implements Definitions
 
     public function assessCreditScore(): bool
     {
-        return empty($this->input->creditScoreRange) || $this->input->creditScoreRange >= 500;
+        return empty($this->input->creditScoreRange) || $this->input->creditScoreRange >= 400;
+    }
+
+    public function assessTierFourUsedAssets(): bool
+    {
+        return $this->input->vehicleCondition?->isNew() ||
+        $this->calc->equifaxScoreRange() !== EquifaxScoreRange::TierFour ||
+        $this->calc->riskGrade()->isPlus();
     }
 
     private function noDocAbnRule(): bool

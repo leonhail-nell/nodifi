@@ -15,49 +15,6 @@ uses(
 )->group('Quotes');
 
 describe(PlentiAutoMortgage::class, function () {
-    it('correctly gets caravan non asset backed rate add on', function (
-        string $assetType,
-        string $subAssetType,
-        string $propertyOwner,
-        float $expected,
-    ) {
-        $plentiAutoMortgage = new Calculations(Input::fromArray([
-            'asset_type' => $assetType,
-            'sub_asset_type' => $subAssetType,
-            'property_owner' => $propertyOwner,
-        ]));
-
-        expect($plentiAutoMortgage->getRateLoadings())->{'Caravan (non asset backed)'}->toBe($expected);
-    })->with([
-        'Camper Trailer' => ['Leisure Goods', 'Camper Trailer', 'No', .75],
-        'Caravan' => ['Leisure Goods', 'Caravan', 'No', .75],
-        'Motorhome' => ['Leisure Goods', 'Motorhome', 'No', .75],
-        'Caravan with property owner' => ['Leisure Goods', 'Caravan', 'Yes', 0.0],
-        'Motorbike' => ['Leisure Goods', 'Motorbike - Road Registered', 'No', 0.0],
-        'Motor Vehicle' => ['Motor Vehicle', '', 'Yes', 0.0],
-        'No inputs' => ['', '', '', 0.0],
-    ]);
-
-    it('correctly gets motorbike rate add on', function (
-        string $assetType,
-        string $subAssetType,
-        float $expected,
-    ) {
-        $plentiAutoMortgage = new Calculations(Input::fromArray([
-            'asset_type' => $assetType,
-            'sub_asset_type' => $subAssetType,
-        ]));
-
-        expect($plentiAutoMortgage->getRateLoadings())->{'Motorbike'}->toBe($expected);
-    })->with([
-        'Motorbike' => ['Leisure Goods', 'Motorbike - Road Registered', 1.0],
-        'Camper Trailer' => ['Leisure Goods', 'Camper Trailer', 0.0],
-        'Caravan' => ['Leisure Goods', 'Caravan', 0.0],
-        'Motorhome' => ['Leisure Goods', 'Motorhome', 0.0],
-        'Motor Vehicle' => ['Motor Vehicle', '', 0.0],
-        'No inputs' => ['', '', 0.0],
-    ]);
-
     it('correctly gets electric vehicle discount rate add on', function (
         string $electricVehicle,
         float $expected,

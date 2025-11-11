@@ -67,4 +67,18 @@ describe(WisrAuto::class, function () {
         '16 years old' => ['2009', 36],
         '18 years old' => ['2007', 0],
     ]);
+
+    it('returns correct maximum broker fee based on amount required', function (?float $amountRequired, float $expected) {
+        expect(new Calculations(Input::fromArray([
+            'amount_required' => $amountRequired,
+        ]))->getMaximumBrokerFee())->toBe($expected);
+    })->with([
+        'amount 50k and above' => [50_000, 2_500],
+        'amount between 20k and 49,999' => [20_000, 2_000],
+        'amount below 20k' => [10_000, 990],
+        'Extremely large inputs' => [999_999_999, 2_500],
+        'Negative inputs' => [-50_000, 990],
+        'Empty inputs' => [0, 990],
+        'Missing inputs' => [null, 990],
+    ]);
 });

@@ -1,31 +1,34 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders\Quotes;
 
+use App\Quotes\Institutions\FinanceOneCommercial\Enums\RateCategory;
+use App\Quotes\Models\Rates\FinanceOneBaseRate;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class FinanceOneCommercialBaseRatesTableSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
-        DB::connection('quotes')->table('finance_one_base_rates')->truncate();
-        DB::connection('quotes')->table('finance_one_base_rates')->insert([
+        FinanceOneBaseRate::query()->delete();
+        FinanceOneBaseRate::insert([
             [
-                'category' => 'Silver',
-                'rate' => '20.45',
+                'category' => RateCategory::Silver,
+                'rate' => 20.45,
             ],
             [
-                'category' => 'Gold',
-                'rate' => '17.45',
+                'category' => RateCategory::Gold,
+                'rate' => 17.45,
             ],
             [
-                'category' => 'Platinum',
-                'rate' => '13.95',
+                'category' => RateCategory::Platinum,
+                'rate' => 13.95,
             ],
             [
-                'category' => 'Plus',
-                'rate' => '12.45',
+                'category' => RateCategory::Plus,
+                'rate' => 9.95,
             ],
         ]);
     }

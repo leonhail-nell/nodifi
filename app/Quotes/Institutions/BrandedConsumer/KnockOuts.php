@@ -103,6 +103,6 @@ class KnockOuts implements Definitions
 
     public function assessCreditScore(): bool
     {
-        return empty($this->input->creditScoreRange) || $this->input->creditScoreRange >= 500;
+        return empty($this->input->creditScoreRange) || $this->input->creditScoreRange >= 400;
     }
 }

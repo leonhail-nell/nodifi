@@ -8,6 +8,8 @@ interface Definitions
 {
     public const float DEFAULT_MAX_ALLOWABLE_LEND = 150_000;
 
+    public const float LENDER_FEE = 599;
+
     public const float MAX_ALLOWABLE_LEND_OVER_LVR_MOTOR_VEHICLE = 50_000;
 
     public const float MAX_ALLOWABLE_LEND_OVER_LVR_CARAVAN = 30_000;
@@ -33,10 +35,6 @@ interface Definitions
     public const float RISK_FEE = 0.0;
 
     public const float RATE_DISCOUNT_ELECTRIC_VEHICLE = -0.5;
-
-    public const float RATE_LOADINGS_CARAVAN_NON_ASSET_BACKED = 0.75;
-
-    public const float RATE_LOADINGS_MOTORBIKE = 1;
 
     public const float RATE_LOADINGS_ASSET_AGE_EOT_15_YEARS = 2;
 

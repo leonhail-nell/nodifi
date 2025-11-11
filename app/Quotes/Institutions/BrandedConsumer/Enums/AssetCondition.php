@@ -10,10 +10,19 @@ enum AssetCondition: string
 {
     case New = 'New';
 
-    case Used = 'Used';
+    case UsedZeroToFourYears = 'Used 0-4';
 
-    public static function fromVehicleCondition(?Condition $vehicleCondition): self
+    case UsedFiveToNineYears = 'Used 5-9';
+
+    case UsedMoreThanNineYears = 'Used >9';
+
+    public static function fromVehicleConditionAndAge(?Condition $vehicleCondition, int $securityAge): self
     {
-        return $vehicleCondition?->isNew() ? self::New : self::Used;
+        return match (true) {
+            $vehicleCondition?->isNew() => self::New,
+            $securityAge < 5 => self::UsedZeroToFourYears,
+            $securityAge < 10 => self::UsedFiveToNineYears,
+            default => self::UsedMoreThanNineYears,
+        };
     }
 }

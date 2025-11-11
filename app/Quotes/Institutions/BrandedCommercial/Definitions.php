@@ -50,5 +50,7 @@ interface Definitions
 
     public const float PRIVATE_SALE_LOADING = 0.5;
 
+    public const float NON_PROPERTY_OWNER_LOADING = 1.85;
+
     public const int RATE_PERCENTAGE = 6;
 }

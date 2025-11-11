@@ -13,20 +13,20 @@ uses(
 )->group('Quotes', 'Quotes-Scenarios', 'Quotes-Scenarios-Commercial');
 
 beforeEach(function () {
-    test()->travelTo('2025-05-22');
+    test()->travelTo('2025-11-11');
 });
 
 describe('Finance One commercial scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_1'))['lenders'])
             ->has('nod-asset-finance-one-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 12.45,
-                'customer-rate' => 13.4,
+                'base-rate' => 10.95,
+                'customer-rate' => 11.88,
                 'term-in-months' => 60,
-                'monthly-payment' => 2_358.69,
+                'monthly-payment' => 2_279.85,
                 'commission-inc-gst' => 2_200.0,
                 'bank-fees' => 795.0,
-                'broker-fee' => 1430.0,
+                'broker-fee' => 1_430.0,
             ])->etc());
     });
 
@@ -38,10 +38,10 @@ describe('Finance One commercial scenarios', function () {
     it('returns correct data for scenario 3', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_3'))['lenders'])
             ->has('nod-asset-finance-one-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 14.45,
-                'customer-rate' => 18.21,
+                'base-rate' => 13.95,
+                'customer-rate' => 17.69,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_854.22,
+                'monthly-payment' => 1_833.85,
                 'commission-inc-gst' => 6_160.0,
                 'bank-fees' => 795.0,
                 'broker-fee' => 1_430.0,
@@ -76,10 +76,10 @@ describe('Finance One commercial scenarios', function () {
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_9'))['lenders'])
             ->has('nod-asset-finance-one-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 12.45,
-                'customer-rate' => 12.45,
+                'base-rate' => 11.95,
+                'customer-rate' => 11.95,
                 'term-in-months' => 60,
-                'monthly-payment' => 935.51,
+                'monthly-payment' => 925.10,
                 'commission-inc-gst' => 0.0,
                 'bank-fees' => 995.0,
                 'broker-fee' => 100.0,
