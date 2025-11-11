@@ -4,6 +4,7 @@ import ChevronRight from '@mui/icons-material/ChevronRight';
 import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
 import Send from '@mui/icons-material/Send';
 import { CrmLoaderData } from '@nodifi/loaders';
+import { afxPaths } from '@nodifi/paths/apps/afx.paths';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
   EnumsReferralHubsReferralHubAgreementStatus,
@@ -123,7 +124,9 @@ const NewReferralWizard = () => {
           { ...data.createReferralForm, ...data.createReferralFormSummary },
           {
             onSuccess: (data) =>
-              (window.location.href = paths.afxReferrals.referrals.referral.href(data.applicationGuid)),
+              isAfx
+                ? (window.location.href = afxPaths.dashboard.referrals.referral.href(data.applicationGuid))
+                : (window.location.href = paths.afxReferrals.referrals.referral.href(data.applicationGuid)),
             onError: () =>
               addNotification({
                 title: 'Failed to create referral',
@@ -134,7 +137,7 @@ const NewReferralWizard = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, createReferral, handleSubmit]);
+  }, [addNotification, createReferral, handleSubmit, isAfx]);
 
   const stepper = useStepper<CreateReferralWizardStepper>({
     createReferralForm: {
