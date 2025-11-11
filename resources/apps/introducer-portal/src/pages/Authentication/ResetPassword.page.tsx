@@ -39,7 +39,15 @@ const ResetPassword = () => {
         token,
       },
       {
-        onSuccess: () => {
+        onSuccess: (res) => {
+          if (res.twoFactor) {
+            return navigate(paths.twoFactorAuthentication.href());
+          }
+
+          if (res.twoFactorSetup) {
+            return navigate(paths.twoFactorSetup.href());
+          }
+
           navigate(paths.dashboard.href());
         },
       }

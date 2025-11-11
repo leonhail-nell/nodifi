@@ -11,7 +11,7 @@ const AccountSetup = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
-  const { mutate, isError } = useMutation({
+  const { mutate, isError, isPending } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -41,7 +41,13 @@ const AccountSetup = () => {
         termsOfUse,
       },
       {
-        onSuccess: () => navigate(paths.applications.href()),
+        onSuccess: (res) => {
+          if (res.twoFactorSetup) {
+            return navigate(paths.twoFactorSetup.href());
+          }
+
+          navigate(paths.applications.href());
+        },
       }
     );
   };
@@ -56,6 +62,7 @@ const AccountSetup = () => {
         backToLoginPath={paths.login.href()}
         email={email}
         onPasswordReset={handlePasswordReset}
+        isLoading={isPending}
         error={isError}
         brandLogo={nodifiLogos.large.dark}
         privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}

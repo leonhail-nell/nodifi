@@ -9,8 +9,12 @@ use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Testing\TestResponse;
+use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
+use Laravel\Fortify\TwoFactorAuthenticationProvider;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\partialMock;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)->group('Auth');
@@ -34,7 +38,10 @@ describe(AccountSetupController::class, function () {
             'password_confirmation' => $newPassword,
             'token' => $token,
             'termsOfUse' => true,
-        ])->assertOk();
+        ])->assertOk()
+            ->assertJson([
+                'status' => PasswordBroker::PASSWORD_RESET,
+            ]);
 
         $user->refresh();
         expect(Hash::check($newPassword, $user->password))->toBeTrue();
@@ -165,7 +172,10 @@ describe(AccountSetupController::class, function () {
             'password_confirmation' => 'Passwordislong!2',
             'token' => $token,
             'termsOfUse' => true,
-        ])->assertOk();
+        ])->assertOk()
+            ->assertJson([
+                'status' => PasswordBroker::PASSWORD_RESET,
+            ]);
 
         $commitment = Commitment::where('committer_user_id', $user->id)->first();
         expect($commitment)->not->toBeNull();
@@ -186,7 +196,10 @@ describe(AccountSetupController::class, function () {
             'password_confirmation' => 'Passwordislong!2',
             'token' => $token,
             'termsOfUse' => true,
-        ])->assertOk();
+        ])->assertOk()
+            ->assertJson([
+                'status' => PasswordBroker::PASSWORD_RESET,
+            ]);
 
         $commitment = Commitment::where('committer_user_id', $user->id)->first();
         expect($commitment)->not->toBeNull();
@@ -207,7 +220,10 @@ describe(AccountSetupController::class, function () {
             'password_confirmation' => 'Passwordislong!2',
             'token' => $token,
             'termsOfUse' => true,
-        ])->assertOk();
+        ])->assertOk()
+            ->assertJson([
+                'status' => PasswordBroker::PASSWORD_RESET,
+            ]);
 
         $commitment = Commitment::where('committer_user_id', $user->id)->first();
         expect($commitment)->not->toBeNull();
@@ -226,7 +242,11 @@ describe(AccountSetupController::class, function () {
             'password_confirmation' => 'Passwordislong!2',
             'token' => $token,
             'termsOfUse' => true,
-        ]);
+        ])
+            ->assertOk()
+            ->assertJson([
+                'status' => PasswordBroker::PASSWORD_RESET,
+            ]);
 
         $newToken = app(PasswordBroker::class)->createToken($user);
 
@@ -239,7 +259,7 @@ describe(AccountSetupController::class, function () {
         ]);
 
         $commitmentCount = Commitment::where('committer_user_id', $user->id)->count();
-        expect($commitmentCount)->toBe(2);
+        expect($commitmentCount)->toBe(1);
     });
 
     it('successfully retrieves user with duplicate email for password reset', function () {
@@ -272,5 +292,57 @@ describe(AccountSetupController::class, function () {
 
         $attachedTerms = $commitment->terms->pluck('slug')->toArray();
         expect($attachedTerms)->toContain('portal-terms-of-use-and-privacy-policy');
+    });
+
+    it('authenticates the user after account setup', function () {
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'squirtle@nodifi.test',
+        ]);
+
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        $newPassword = 'Passwordislong!2';
+
+        postJson('http://portal.introducer.test/account-setup', [
+            'email' => $user->email,
+            'password' => $newPassword,
+            'password_confirmation' => $newPassword,
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk();
+
+        expect(Auth::check())->toBeTrue();
+    });
+
+    it('redirects the user to 2FA setup after account creation if appropriate', function () {
+        config(['features.enforce_2fa.enabled' => true]);
+
+        $user = User::factory()->active()->introducer()->b2b()->create([
+            'email' => 'squirtle@nodifi.test',
+        ]);
+
+        partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
+            $mock->shouldReceive('generateSecretKey')->andReturn('foo');
+        });
+
+        app(EnableTwoFactorAuthentication::class)->__invoke($user);
+
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        $newPassword = 'Passwordislong!2';
+
+        postJson('http://portal.introducer.test/account-setup', [
+            'email' => $user->email,
+            'password' => $newPassword,
+            'password_confirmation' => $newPassword,
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())
+                    ->two_factor_setup->toBeTrue();
+            });
+
+        expect(Auth::check())->toBeFalse();
     });
 });

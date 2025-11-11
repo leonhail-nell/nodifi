@@ -1,8 +1,8 @@
+import { setDatadogUser } from "@nodifi/datadog";
+import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getAuthConfig } from "../utils/getAuthConfig";
-import { setDatadogUser } from "@nodifi/datadog";
-import { useQueryClient } from "@tanstack/react-query";
 import { storeRedirectPath } from "../utils/redirectHelpers";
 
 type UseAuthClientProps = {
@@ -188,7 +188,6 @@ export const useAuthClient = ({
           withXSRFToken: true,
         },
       );
-
       if (
         typeof signInData === "object" &&
         signInData.two_factor_setup === true
@@ -242,7 +241,7 @@ export const useAuthClient = ({
       repeatPassword: string,
       token: string,
     ) => {
-      await axiosInstance.post(
+      const { data: resetPasswordData } = await axiosInstance.post(
         resetPasswordRoute,
         {
           email,
@@ -254,8 +253,39 @@ export const useAuthClient = ({
           withCredentials: true,
         },
       );
+
+      if (
+        typeof resetPasswordData === "object" &&
+        resetPasswordData.two_factor_setup === true
+      ) {
+        return {
+          twoFactor: false,
+          signedIn: false,
+          twoFactorSetup: true,
+        };
+      }
+
+      if (
+        typeof resetPasswordData === "object" &&
+        resetPasswordData.two_factor === true
+      ) {
+        return {
+          twoFactor: true,
+          signedIn: false,
+          twoFactorSetup: false,
+        };
+      }
+
+      const user = await revalidate();
+
+      return {
+        twoFactor: false,
+        signedIn: true,
+        user,
+        twoFactorSetup: false,
+      };
     },
-    [axiosInstance, resetPasswordRoute],
+    [axiosInstance, resetPasswordRoute, revalidate],
   );
 
   const accountSetup = useCallback(
@@ -266,7 +296,7 @@ export const useAuthClient = ({
       termsOfUse: boolean,
       token: string,
     ) => {
-      await axiosInstance.post(
+      const { data: accountSetupData } = await axiosInstance.post(
         accountSetupRoute,
         {
           email,
@@ -279,8 +309,28 @@ export const useAuthClient = ({
           withCredentials: true,
         },
       );
+
+      if (
+        typeof accountSetupData === "object" &&
+        accountSetupData.two_factor_setup === true
+      ) {
+        return {
+          twoFactor: false,
+          signedIn: false,
+          twoFactorSetup: true,
+        };
+      }
+
+      const user = await revalidate();
+
+      return {
+        twoFactor: false,
+        signedIn: true,
+        user,
+        twoFactorSetup: false,
+      };
     },
-    [accountSetupRoute, axiosInstance],
+    [accountSetupRoute, axiosInstance, revalidate],
   );
 
   const checkAuthentication = useCallback(async (): Promise<boolean> => {

@@ -15,15 +15,17 @@ use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\CompletePasswordReset;
 use Laravel\Fortify\Contracts\ResetsUserPasswords;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
+use Laravel\Fortify\Http\Requests\LoginRequest;
 
-class AccountSetupController
+class AccountSetupController extends AuthenticatedSessionController
 {
     public function __construct(
-        protected StatefulGuard $guard,
+        protected StatefulGuard $statefulGuard,
         protected ResetsUserPasswords $resetsUserPasswords,
         protected CompletePasswordReset $completePasswordReset,
     ) {
-        $this->guard = $guard;
+        $this->guard = $statefulGuard;
     }
 
     public function __invoke(
@@ -64,6 +66,10 @@ class AccountSetupController
                 ->id,
         );
 
-        return ['status' => $status];
+        return $this->loginPipeline(LoginRequest::createFrom($request))->then(function ($request) use ($status) {
+            return response()->json([
+                'status' => $status,
+            ]);
+        });
     }
 }

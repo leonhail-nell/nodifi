@@ -12,7 +12,7 @@ const AccountSetup = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
-  const { mutate, isError } = useMutation({
+  const { mutate, isError, isPending } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -42,7 +42,11 @@ const AccountSetup = () => {
         termsOfUse,
       },
       {
-        onSuccess: () => {
+        onSuccess: (res) => {
+          if (res.twoFactorSetup) {
+            return navigate(paths.twoFactorSetup.href());
+          }
+
           navigate(paths.dashboard.href());
         },
       }
@@ -60,6 +64,7 @@ const AccountSetup = () => {
         email={email}
         onPasswordReset={handlePasswordReset}
         error={isError}
+        isLoading={isPending}
         brandLogo={theme.palette.branding.logos.large.dark}
         privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
         termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}

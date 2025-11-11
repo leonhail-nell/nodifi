@@ -12,7 +12,7 @@ const ResetPassword = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
-  const { mutate, isError } = useMutation({
+  const { mutate, isError, isPending } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -39,7 +39,15 @@ const ResetPassword = () => {
         token,
       },
       {
-        onSuccess: () => {
+        onSuccess: (res) => {
+          if (res.twoFactor) {
+            return navigate(paths.twoFactorAuthentication.href());
+          }
+
+          if (res.twoFactorSetup) {
+            return navigate(paths.twoFactorSetup.href());
+          }
+
           navigate(paths.applications.href());
         },
       }
@@ -56,6 +64,7 @@ const ResetPassword = () => {
         backToLoginPath={paths.login.href()}
         email={email}
         onPasswordReset={handlePasswordReset}
+        isLoading={isPending}
         error={isError}
         brandLogo={theme.palette.branding.logos.large.dark}
       />

@@ -39,7 +39,17 @@ const ResetPasswordPage = () => {
         token,
       },
       {
-        onSuccess: () => navigate(paths.home.href()),
+        onSuccess: (res) => {
+          if (res.twoFactor) {
+            return navigate(paths.twoFactorAuthentication.href());
+          }
+
+          if (res.twoFactorSetup) {
+            return navigate(paths.twoFactorSetup.href());
+          }
+
+          navigate(paths.home.href());
+        },
       }
     );
   };

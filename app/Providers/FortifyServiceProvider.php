@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Actions\Fortify\Data\Responses\PasswordResetResponse;
 use App\Actions\Fortify\PrepareTokenOrAuthenticatedSession;
 use App\Actions\Fortify\PreventLoginIfMyCrmUser;
 use App\Actions\Fortify\PreventLoginIfNodifiCrmUser;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
+use Laravel\Fortify\Contracts\PasswordResetResponse as PasswordResetResponseContract;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\Http\Responses\FailedPasswordResetLinkRequestResponse;
@@ -96,6 +98,11 @@ class FortifyServiceProvider extends ServiceProvider
         $this->app->extend(
             FailedPasswordResetLinkRequestResponse::class,
             fn () => new SuccessfulPasswordResetLinkRequestResponse(Password::RESET_LINK_SENT)
+        );
+
+        $this->app->singleton(
+            PasswordResetResponseContract::class,
+            PasswordResetResponse::class
         );
     }
 
