@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Button, FormHelperText, Stack, TextField, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { getServerError } from '@nodifi/utils';
+import { isAxiosError } from 'axios';
+import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { accountCreatedFormSchema } from '../../../schemas';
@@ -14,6 +16,7 @@ type AccountSetupFormProps = {
   email: string | null;
   onPasswordReset: (email: string, password: string, repeatPassword: string, termsOfUse: boolean) => void;
   error?: boolean;
+  failureReason?: unknown;
   brandLogo: string;
   isLoading?: boolean;
   privacyPolicyUrl?: string;
@@ -25,6 +28,7 @@ export const AccountSetupForm = ({
   email,
   onPasswordReset,
   error,
+  failureReason,
   brandLogo,
   isLoading,
   privacyPolicyUrl,
@@ -65,6 +69,11 @@ export const AccountSetupForm = ({
   );
 
   const [password, repeatPassword] = watch(['password', 'repeatPassword', 'termsOfUse']);
+
+  const errorMessage = useMemo(
+    () => (isAxiosError(failureReason) ? getServerError(failureReason) : 'Account setup failed. Please try again.'),
+    [failureReason]
+  );
 
   return (
     <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
@@ -134,7 +143,7 @@ export const AccountSetupForm = ({
           </Stack>
         )}
 
-        {error && <Alert severity={'error'}>Password reset failed. Please try again.</Alert>}
+        {error && <Alert severity={'error'}>{errorMessage}</Alert>}
 
         <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
           <Button variant={'contained'} color={'primary'} type={'submit'} loading={isLoading}>

@@ -12,7 +12,7 @@ const ResetPassword = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
-  const { mutate, isError } = useMutation({
+  const { mutate, isError, failureReason } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -65,6 +65,7 @@ const ResetPassword = () => {
         email={email}
         onPasswordReset={handlePasswordReset}
         error={isError}
+        failureReason={failureReason}
         brandLogo={theme.palette.branding.logos.large.dark}
       />
     </>

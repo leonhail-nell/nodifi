@@ -12,7 +12,7 @@ const AccountSetup = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
-  const { mutate, isError, isPending } = useMutation({
+  const { mutate, isError, isPending, failureReason } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -64,6 +64,7 @@ const AccountSetup = () => {
         email={email}
         onPasswordReset={handlePasswordReset}
         error={isError}
+        failureReason={failureReason}
         isLoading={isPending}
         brandLogo={theme.palette.branding.logos.large.dark}
         privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}

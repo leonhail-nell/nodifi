@@ -12,7 +12,7 @@ const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
 
-  const { mutate, isError, isLoading } = useMutation({
+  const { mutate, isError, isLoading, failureReason } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -64,6 +64,7 @@ const ResetPasswordPage = () => {
         backToLoginPath={paths.home.href()}
         brandLogo={nodifiLogos.large.dark}
         email={email}
+        failureReason={failureReason}
         onPasswordReset={handlePasswordReset}
         error={isError}
         isLoading={isLoading}

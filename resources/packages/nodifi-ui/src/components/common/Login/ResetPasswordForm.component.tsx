@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { getServerError } from '@nodifi/utils';
+import { isAxiosError } from 'axios';
+import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { resetPasswordFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -12,6 +14,7 @@ type ResetPasswordFormProps = {
   email: string | null;
   onPasswordReset: (email: string, password: string, repeatPassword: string) => void;
   error?: boolean;
+  failureReason?: unknown;
   brandLogo: string;
   isLoading?: boolean;
 };
@@ -21,6 +24,7 @@ export const ResetPasswordForm = ({
   email,
   onPasswordReset,
   error,
+  failureReason,
   brandLogo,
   isLoading,
 }: ResetPasswordFormProps) => {
@@ -47,6 +51,11 @@ export const ResetPasswordForm = ({
   );
 
   const [password, repeatPassword] = watch(['password', 'repeatPassword']);
+
+  const errorMessage = useMemo(
+    () => (isAxiosError(failureReason) ? getServerError(failureReason) : 'Password reset failed. Please try again.'),
+    [failureReason]
+  );
 
   return (
     <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
@@ -89,7 +98,7 @@ export const ResetPasswordForm = ({
 
         <ResetPasswordFormRequirements password={password} repeatPassword={repeatPassword} />
 
-        {error && <Alert severity={'error'}>Password reset failed. Please try again.</Alert>}
+        {error && <Alert severity={'error'}>{errorMessage}</Alert>}
 
         <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
           <Button variant={'contained'} color={'primary'} type={'submit'} loading={isLoading}>
