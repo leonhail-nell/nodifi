@@ -8,6 +8,7 @@
   "scripts": {
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "cypress:component": "cypress run --component --quiet",
     "cypress:e2e": "cypress run --e2e",
     "cypress:open": "npx cypress open --component --browser electron"

@@ -2,7 +2,10 @@ import { accountPaths } from '../shared/account.paths';
 import { applications } from '../shared/applications.paths';
 import { authPaths } from '../shared/auth.paths';
 import { brokerHub } from '../shared/brokerHub.paths';
+import { groups } from '../shared/groups.paths';
+import { individuals } from '../shared/individuals.paths';
 import { marketplace } from '../shared/marketplace.paths';
+import { organisations } from '../shared/organisations.paths';
 import { quotes } from '../shared/quotes.paths';
 import { systemManagement } from '../shared/systemManagement.paths';
 import { tools } from '../shared/tools.paths';
@@ -92,6 +95,9 @@ export const nodifiPortalPaths = createPaths({
   ...authPaths,
   ...accountPaths,
   ...applications,
+  ...individuals,
+  ...organisations,
+  ...groups,
   ...marketplace,
   ...quotes,
   ...brokerHub,
