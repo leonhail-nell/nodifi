@@ -1,7 +1,9 @@
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFinancialInstitution } from '@nodifi/types';
+import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useLocation } from 'react-router-dom';
 import { expensesFrequencyOptions } from '../../../constants';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
@@ -23,14 +25,23 @@ export const LiabilityDetails = ({
   showRemove = true,
   hideToBePaidOut = false,
 }: LiabilityDetailsProps) => {
+  const location = useLocation();
   const {
     control,
     formState: { errors },
     register,
     watch,
+    setValue,
   } = useFormContext<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>();
 
   const financialInstitution = watch('liability.financialInstitution');
+
+  useEffect(() => {
+    if (!location.state) return;
+
+    setValue('liability.financialInstitution', location.state.financialInstitution);
+    setValue('liability.otherInstitution', location.state.otherInstitution);
+  }, [location, setValue]);
 
   return (
     <>
