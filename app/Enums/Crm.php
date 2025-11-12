@@ -23,12 +23,15 @@ enum Crm: string
 
     case PSP = 'psp';
 
+    case NewCRM = 'newcrm';
+
     public function toLabel(): string
     {
         return match ($this) {
             self::MyCRM => 'MyCRM',
             self::NodifiCRM => 'NodifiCRM',
             self::PSP => 'PSP',
+            self::NewCRM => 'NewCRM',
         };
     }
 }
