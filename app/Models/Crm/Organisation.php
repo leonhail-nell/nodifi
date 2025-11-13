@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property \App\Models\Application\Group $owningBrokerGroup
+ */
 class Organisation extends Model
 {
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\OrganisationFactory> */
@@ -32,7 +35,7 @@ class Organisation extends Model
 
     protected $casts = [
         'id' => 'string',
-        'group_id' => 'string',
+        'owning_broker_group_id' => 'string',
         'kind_id' => 'string',
         'phone' => AustralianPhoneNumber::class,
     ];

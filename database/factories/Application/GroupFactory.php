@@ -128,6 +128,13 @@ class GroupFactory extends Factory
         ]);
     }
 
+    public function newcrm(): self
+    {
+        return $this->state(fn () => [
+            'crm' => Crm::NewCRM,
+        ]);
+    }
+
     public function psp()
     {
         return $this->state(fn () => [

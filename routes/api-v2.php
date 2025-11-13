@@ -55,6 +55,8 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
+use App\Crm\Http\Middleware\AuthorizeCrmEntity;
+use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
 use App\Enablement\DirectIntegrations\Http\Middleware\ResolveCurrentDirectIntegration;
@@ -132,6 +134,9 @@ use App\Http\Middleware\DefaultHeaders;
 use App\Insights\Http\Controllers as Insights;
 use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Leads\Http\Controllers\Api\CreateLeadController;
+use App\Models\Crm\Collection;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateCoPilotController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetApplicationNotesController;
@@ -631,6 +636,24 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         ->name('lender-specific-data.update');
                 });
             });
+        });
+    });
+
+    Route::middleware(RequireCrmAccess::class)->prefix('individuals')->name('individuals.')->group(function () {
+        Route::middleware(AuthorizeCrmEntity::class.':'.Individual::class)->group(function () {
+            //
+        });
+    });
+
+    Route::middleware(RequireCrmAccess::class)->prefix('organisations')->name('organisations.')->group(function () {
+        Route::middleware(AuthorizeCrmEntity::class.':'.Organisation::class)->group(function () {
+            //
+        });
+    });
+
+    Route::middleware(RequireCrmAccess::class)->prefix('collections')->name('collections.')->group(function () {
+        Route::middleware(AuthorizeCrmEntity::class.':'.Collection::class)->group(function () {
+            //
         });
     });
 

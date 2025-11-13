@@ -7,12 +7,19 @@ namespace App\Models\Crm;
 use App\Models\Application\Group;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property \App\Models\Application\Group $owningBrokerGroup
+ */
 class Collection extends Model
 {
+    /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\CollectionFactory> */
+    use HasFactory;
+
     use HasSnowflakes;
     use SoftDeletes;
 
@@ -25,7 +32,7 @@ class Collection extends Model
 
     protected $casts = [
         'id' => 'string',
-        'group_id' => 'string',
+        'owning_broker_group_id' => 'string',
     ];
 
     /**

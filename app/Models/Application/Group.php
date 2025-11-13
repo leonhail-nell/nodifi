@@ -39,6 +39,7 @@ use Illuminate\Support\Str;
  * @property \App\Data\Groups\GroupSettingsData $settings
  * @property \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $lendersForPrivacy
  * @property-read string $crm_label
+ * @property-read string $can_access_new_crm
  */
 #[
     LodataIdentifier('Groups'),
@@ -477,6 +478,13 @@ class Group extends Model implements LodataReadonly
             ])->filter()->join(', '))
                 ->squish()
                 ->value()
+        );
+    }
+
+    protected function canAccessNewCrm(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->crm === Crm::NewCRM,
         );
     }
 

@@ -3,8 +3,12 @@
 namespace App\Providers;
 
 use App\Auth\NodifiUserProvider;
+use App\Crm\Policies\CollectionPolicy;
+use App\Crm\Policies\IndividualPolicy;
+use App\Crm\Policies\OrganisationPolicy;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
+use App\Models\Crm\Collection;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\NodifiData;
@@ -21,6 +25,7 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -76,6 +81,8 @@ class AppServiceProvider extends ServiceProvider
             'individuals' => Individual::class,
             'organisations' => Organisation::class,
         ]);
+
+        $this->registerCustomPolicies();
 
         LaravelJsonApi::defaultApi('v1');
 
@@ -167,5 +174,12 @@ class AppServiceProvider extends ServiceProvider
         return [
             'error_message' => $event->exception->getMessage(),
         ];
+    }
+
+    private function registerCustomPolicies(): void
+    {
+        Gate::policy(Individual::class, IndividualPolicy::class);
+        Gate::policy(Organisation::class, OrganisationPolicy::class);
+        Gate::policy(Collection::class, CollectionPolicy::class);
     }
 }
