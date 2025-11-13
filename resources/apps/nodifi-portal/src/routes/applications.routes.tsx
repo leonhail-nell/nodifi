@@ -1,4 +1,3 @@
-import { ApplicationLayout } from '@/components/Layout/ApplicationLayout.component';
 import { applicationLoader, applicationQuoteLoader, entitiesLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
@@ -12,7 +11,6 @@ import { individualRoutes } from './individual.routes';
 
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
-    // handle: { context: paths.applications.path },
     path: `v2/applications/:application`,
     children: [
       {
@@ -28,7 +26,8 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         ],
       },
       {
-        element: <ApplicationLayout />,
+        lazy: async () =>
+          await import('@nodifi/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),
         children: [
           {
             path: paths.applications.application.loanDetails.path,

@@ -10,7 +10,6 @@ export { useUpdateTopSixLenders } from './AccountSettings/useUpdateTopSixLenders
 export { useUploadLogo } from './AccountSettings/useUploadLogo';
 export { useLoaderData } from './useLoaderData';
 export { usePortalTheme } from './usePortalTheme';
-export { useRouteHandle } from './useRouteHandle';
 export { useRouteLoaderData } from './useRouteLoaderData';
 
 // Amortisation Calculator

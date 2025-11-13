@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router-dom';
 
 const ApplicationsPage = () => {
   const navigate = useNavigate();
-
   const pageActions = useMemo(
     (): PageTitleProps['actions'] => [
       {

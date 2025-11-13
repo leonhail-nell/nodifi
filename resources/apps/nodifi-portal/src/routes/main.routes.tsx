@@ -3,7 +3,7 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
-import { crmLoader, CrmLoaderData } from '@nodifi/loaders';
+import { crmLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationErrorBoundary, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
@@ -14,12 +14,9 @@ import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';
 import { brokerHubRoutes } from './brokerHub.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
-import { groupsRoutes } from './groups.routes';
-import { individualsRoutes } from './individuals.routes';
 import { marketplaceRoutes } from './marketplace.routes';
 import { newReferralRoutes } from './newReferral.routes';
 import { nodifiCRMRedirectRoutes } from './nodifiCRMRedirect.routes';
-import { organisationsRoutes } from './organisations.routes';
 import { quotesRoutes } from './quotes.routes';
 import { systemManagementRoutes } from './systemManagement.routes';
 import { toolsRoutes } from './tools.routes';
@@ -44,12 +41,6 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       ...documentCollectionRoutes({ queryClient }),
       ...bankStatementsRoutes({ queryClient }),
       {
-        loader: async () => await crmLoader({ queryClient }),
-        handle: ({ isCRM }: CrmLoaderData) => ({
-          showActionBar: !isCRM,
-          showApplicationBar: false,
-          showNavigation: !isCRM,
-        }),
         element: (
           <ProtectedRoute
             onLoading={<PageLoader isLoading />}
@@ -139,9 +130,6 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
               ...quotesRoutes(),
               ...marketplaceRoutes({ queryClient }),
               ...applicationsRoutes({ queryClient }),
-              ...groupsRoutes(),
-              ...individualsRoutes(),
-              ...organisationsRoutes(),
             ],
           },
           ...nodifiCRMRedirectRoutes(),

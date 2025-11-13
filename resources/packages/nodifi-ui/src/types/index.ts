@@ -23,7 +23,6 @@ export * from './quotes';
 export * from './references';
 export * from './referralHub';
 export * from './roleTree';
-export * from './route';
 export * from './securities';
 export * from './simpleKYC';
 export * from './staff';
