@@ -396,7 +396,7 @@ it('returns the earliest missing income period if a current income period is req
         });
 });
 
-it('returns the current missing income and no previous incomes if any income exists', function () {
+it('will not return any income data if no incomes exist', function () {
     Date::setTestNow('2026-01-01');
 
     $application = Application::factory()->withLoan()->create([
@@ -422,13 +422,7 @@ it('returns the current missing income and no previous incomes if any income exi
         ->assertOk()
         ->tap(function (TestResponse $response) {
             expect($response->json())
-                ->currentIncomes->toHaveCount(1)
-                ->currentIncomes->{0}->id->toBe('')
-                ->currentIncomes->{0}->kind->toBeNull()
-                ->currentIncomes->{0}->dateRange->toBe('01/01/2023 - Current')
-                ->currentIncomes->{0}->isMissingIncomePeriod->toBeTrue()
-                ->currentIncomes->{0}->situation->toBe(IncomeSituation::secondary()->value)
-
+                ->currentIncomes->toHaveCount(0)
                 ->previousIncomes->toHaveCount(0);
         });
 });

@@ -56,7 +56,7 @@ final class IncomeOverviewData extends Data
             ->sortBy('start_date')
             ->values();
 
-        if ($currentIncomes->isEmpty()) {
+        if ($currentIncomes->isEmpty() && $person->incomes->isNotEmpty()) {
             $latestWithinRange = DateWindows::collect(
                 $person->incomes
                     ->filter->isPrevious()
