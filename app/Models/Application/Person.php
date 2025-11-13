@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Contracts\Nameable;
+use App\Data\DateTuple;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
 use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
@@ -29,6 +30,7 @@ use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\IncomeSplit;
 use App\Observers\Application\PersonObserver;
+use App\Values\DateWindows;
 use Carbon\CarbonInterval;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
@@ -1025,14 +1027,18 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     {
         return Attribute::make(
             get: function () {
-                $start = $this->employments->sortBy('start_date')->first()?->start_date;
+                $latestPeriod = DateWindows::collect(
+                    $this->incomes
+                        ->filter->start_date
+                        ->filter(fn (Income $income) => filled($income->end_date) || ($income->isCurrent() || $income->isSecondary()))
+                        ->values()
+                        ->map(DateTuple::fromIncome(...))
+                )
+                    ->overlap()
+                    ->latest();
 
-                $end = ($this->employments->filter->isCurrent()->isNotEmpty())
-                    ? Date::now()
-                    : $this->employments->sortByDesc('end_date')->first()?->end_date;
-
-                return filled($start) && filled($end)
-                    ? CarbonInterval::make($start->diff($end))
+                return filled($latestPeriod) && $latestPeriod->endDate->isToday()
+                    ? $latestPeriod->toInterval()
                     : CarbonInterval::years(0);
             }
         );

@@ -1,18 +1,58 @@
 import Add from '@mui/icons-material/Add';
-import { Button, Stack, Typography } from '@mui/material';
-import { NodifiEnumKindsIncome } from '@nodifi/types';
+import { Button, IconButton, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import {
+  NodifiEnumKindsIncome,
+  NodifiEnumValuesIncomeSituation,
+  TypeOfNodifiEnumValuesIncomeSituation,
+} from '@nodifi/types';
 import { KeyValue, LayoutGrid, LayoutGridItem, StyledListItem } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 
 type IncomesIndexProps = {
   incomeData?: App.ApplicationForms.Incomes.Data.Responses.IncomeOverviewData;
-  onAddIncome: () => void;
+  onAddIncome: (
+    situation?: TypeOfNodifiEnumValuesIncomeSituation,
+    startDate?: string | null,
+    endDate?: string | null
+  ) => void;
   onEditIncome: (incomeId: string) => void;
 };
 
+const NoHistoryListItem = ({
+  subtitle,
+  isLastRow,
+  onClick,
+}: {
+  subtitle: string;
+  isLastRow: boolean;
+  onClick: () => void;
+}) => {
+  return (
+    <ListItem
+      divider={!isLastRow}
+      sx={(theme) => ({ backgroundColor: theme.palette.lightBlue[50], cursor: 'pointer' })}
+      onClick={onClick}
+    >
+      <ListItemText>
+        <Typography variant={'body2'} color={'info.dark'}>
+          No History
+        </Typography>
+        <Typography variant={'small'} color={'info.main'}>
+          {subtitle}
+        </Typography>
+      </ListItemText>
+      <IconButton size={'small'} onClick={onClick}>
+        <Add fontSize={'small'} color={'info'} />
+      </IconButton>
+    </ListItem>
+  );
+};
+
 export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesIndexProps) => {
-  const hasCurrentIncome = useMemo(() => (incomeData?.currentIncomes?.length ?? 0) > 0, [incomeData]);
-  const hasPreviousIncome = useMemo(() => (incomeData?.previousIncomes?.length ?? 0) > 0, [incomeData]);
+  const showPreviousIncome = useMemo(
+    () => (incomeData?.previousIncomes?.length ?? 0) > 0,
+    [incomeData?.previousIncomes?.length]
+  );
 
   const incomeSubtitle = useCallback((income: App.ApplicationForms.Incomes.Data.Responses.IncomeData) => {
     const dateRange = income.dateRange ?? 'No Start Date';
@@ -49,7 +89,7 @@ export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesI
           sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'flex-end' }, alignItems: 'center' }}
           breakPoints={{ xs: 12, sm: 4 }}
         >
-          <Button startIcon={<Add />} onClick={onAddIncome} variant={'contained'}>
+          <Button startIcon={<Add />} onClick={() => onAddIncome()} variant={'contained'}>
             Add
           </Button>
         </LayoutGridItem>
@@ -60,8 +100,15 @@ export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesI
           <Typography variant={'h4'}>Current Income</Typography>
 
           <Stack>
-            {hasCurrentIncome ? (
-              incomeData?.currentIncomes?.map((income, index) => (
+            {incomeData?.currentIncomes?.map((income, index) =>
+              income.isMissingIncomePeriod ? (
+                <NoHistoryListItem
+                  key={income.dateRange}
+                  subtitle={income.dateRange || ''}
+                  onClick={() => onAddIncome(NodifiEnumValuesIncomeSituation.Current, income.startDate)}
+                  isLastRow={index === incomeData.currentIncomes.length - 1}
+                />
+              ) : (
                 <StyledListItem
                   key={income.id}
                   title={income.kind?.name || 'Unknown Income'}
@@ -69,28 +116,39 @@ export const IncomesIndex = ({ incomeData, onAddIncome, onEditIncome }: IncomesI
                   secondaryTitle={`${income.monthlyAmount?.currency || '$0.00'} /mth`}
                   onClick={() => onEditIncome(income.id)}
                   isLastRow={index === incomeData.currentIncomes.length - 1}
+                  sx={{ px: 2, py: 1 }}
                 />
-              ))
-            ) : (
-              <Typography color={'textSecondary'}>No current income available.</Typography>
+              )
             )}
           </Stack>
         </Stack>
 
-        {hasPreviousIncome && (
+        {showPreviousIncome && (
           <Stack flex={1} spacing={1.5}>
             <Typography variant={'h4'}>Employment History</Typography>
 
             <Stack>
-              {incomeData?.previousIncomes?.map((income, index) => (
-                <StyledListItem
-                  key={income.id}
-                  title={income.kind?.name || 'Unknown Income'}
-                  subtitle={incomeSubtitle(income)}
-                  onClick={() => onEditIncome(income.id)}
-                  isLastRow={index === incomeData.previousIncomes.length - 1}
-                />
-              ))}
+              {incomeData?.previousIncomes?.map((income, index) =>
+                income.isMissingIncomePeriod ? (
+                  <NoHistoryListItem
+                    key={income.dateRange}
+                    subtitle={income.dateRange || ''}
+                    onClick={() =>
+                      onAddIncome(NodifiEnumValuesIncomeSituation.Previous, income.startDate, income.endDate)
+                    }
+                    isLastRow={index === incomeData.previousIncomes.length - 1}
+                  />
+                ) : (
+                  <StyledListItem
+                    key={income.id}
+                    title={income.kind?.name || 'Unknown Income'}
+                    subtitle={incomeSubtitle(income)}
+                    onClick={() => onEditIncome(income.id)}
+                    isLastRow={index === incomeData.previousIncomes.length - 1}
+                    sx={{ px: 2, py: 1 }}
+                  />
+                )
+              )}
             </Stack>
           </Stack>
         )}

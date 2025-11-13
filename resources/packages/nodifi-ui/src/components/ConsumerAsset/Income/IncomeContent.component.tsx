@@ -21,16 +21,20 @@ export const IncomeContent = () => {
     (incomeData?.hasSufficientEmploymentHistory === false && incomeData.currentIncomes.length >= 1);
 
   const handleClickIncomeRow = useCallback(
-    (id: string) => {
-      navigate(`./${id}`);
-    },
+    (row: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
+      row.isMissingIncomePeriod
+        ? navigate(`./create`, { state: { firstReported: row.startDate, isMissingIncomePeriod: true } })
+        : navigate(`./${row.id}`),
     [navigate]
   );
 
   const handleClickEmploymentRow = useCallback(
-    (id: string) => {
-      navigate(`./employment/${id}`);
-    },
+    (row: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
+      row.isMissingIncomePeriod
+        ? navigate(`./employment/create`, {
+            state: { firstReported: row.startDate, lastReported: row.endDate, isMissingIncomePeriod: true },
+          })
+        : navigate(`./employment/${row.id}`),
     [navigate]
   );
 

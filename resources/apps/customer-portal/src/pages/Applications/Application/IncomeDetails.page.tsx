@@ -2,6 +2,7 @@ import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { IncomesEmpty } from '@/components/Income/IncomesEmpty.component';
 import { IncomesIndex } from '@/components/Income/IncomesIndex.component';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
+import { TypeOfNodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import {
   PageActions,
   PageContainer,
@@ -76,23 +77,29 @@ const IncomeDetails = () => {
     [incomeData]
   );
 
-  const handleAddIncome = useCallback(() => {
-    if (isBusiness && (!structure || !nodeId)) {
-      console.error('No required structure, node ID found when business application');
-      return;
-    }
+  const handleAddIncome = useCallback(
+    (situation?: TypeOfNodifiEnumValuesIncomeSituation, startDate?: string | null, endDate?: string | null) => {
+      if (isBusiness && (!structure || !nodeId)) {
+        console.error('No required structure, node ID found when business application');
+        return;
+      }
 
-    navigate(
-      isBusiness && structure && nodeId
-        ? paths.applications.application.business.entities.structure.node.income.person.create.href(
-            application,
-            structure,
-            nodeId,
-            person
-          )
-        : paths.applications.application.individual.income.create.href(application, person)
-    );
-  }, [application, person, navigate, isBusiness, structure, nodeId]);
+      navigate(
+        isBusiness && structure && nodeId
+          ? paths.applications.application.business.entities.structure.node.income.person.create.href(
+              application,
+              structure,
+              nodeId,
+              person
+            )
+          : paths.applications.application.individual.income.create.href(application, person),
+        {
+          state: { situation, startDate: startDate, endDate: endDate, isMissingIncomePeriod: !!startDate || !!endDate },
+        }
+      );
+    },
+    [application, person, navigate, isBusiness, structure, nodeId]
+  );
 
   const handleEditIncome = useCallback(
     (incomeId: string) => {
@@ -128,7 +135,7 @@ const IncomeDetails = () => {
         {hasIncome ? (
           <IncomesIndex incomeData={incomeData} onAddIncome={handleAddIncome} onEditIncome={handleEditIncome} />
         ) : (
-          <IncomesEmpty onAddIncome={handleAddIncome} />
+          <IncomesEmpty onAddIncome={() => handleAddIncome()} />
         )}
       </PageContent>
 

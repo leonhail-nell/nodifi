@@ -6,15 +6,15 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\IncomeSituation;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\deleteJson;
 
 uses(TenantedTestCase::class);
 
 it('deletes an income', function () {
-    Passport::actingAs($actor = $this->resolveActor('user'));
+    actingAs($actor = $this->resolveActor('user'));
 
     $application = Application::factory()->create([
         'owner_user_id' => $actor->id,
@@ -37,8 +37,53 @@ it('deletes an income', function () {
     expect($application->refresh()->incomes)->toBeEmpty();
 });
 
-it('sets the next available income as the current income after deletion', function () {
-    Passport::actingAs($actor = $this->resolveActor('user'));
+it('sets the secondary income with the earliest start date as the current income if the existing current income is deleted', function () {
+    actingAs($actor = $this->resolveActor('user'));
+
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor->id,
+    ]);
+
+    $income = Income::factory()
+        ->currentPaygEmployment()
+        ->for($application)
+        ->hasAttached($person = Person::factory()
+            ->for($application)
+            ->create())
+        ->create([
+            'income_situation' => IncomeSituation::current(),
+        ]);
+
+    Income::factory()
+        ->currentPaygEmployment()
+        ->for($application)
+        ->hasAttached($person)
+        ->create([
+            'start_date' => now()->subMonths(3),
+            'income_situation' => IncomeSituation::secondary(),
+        ]);
+
+    $nextIncome = Income::factory()
+        ->currentPaygEmployment()
+        ->for($application)
+        ->hasAttached($person)
+        ->create([
+            'start_date' => now()->subMonths(6),
+            'income_situation' => IncomeSituation::secondary(),
+        ]);
+
+    deleteJson(route('api.v2.applications.forms.incomes.people.incomes.destroy', [
+        'application' => $application->guid,
+        'person' => $person->id,
+        'income' => $income->id,
+    ]))->assertNoContent();
+
+    expect($nextIncome->refresh())
+        ->income_situation->toBe(IncomeSituation::current()->value);
+});
+
+it('will not set a new current income if no secondary income exists when the current income is deleted', function () {
+    actingAs($actor = $this->resolveActor('user'));
 
     $application = Application::factory()->create([
         'owner_user_id' => $actor->id,
@@ -55,12 +100,10 @@ it('sets the next available income as the current income after deletion', functi
         ]);
 
     $nextIncome = Income::factory()
-        ->currentPaygEmployment()
+        ->previousPaygEmployment()
         ->for($application)
         ->hasAttached($person)
-        ->create([
-            'income_situation' => IncomeSituation::secondary(),
-        ]);
+        ->create();
 
     deleteJson(route('api.v2.applications.forms.incomes.people.incomes.destroy', [
         'application' => $application->guid,
@@ -68,10 +111,6 @@ it('sets the next available income as the current income after deletion', functi
         'income' => $income->id,
     ]))->assertNoContent();
 
-    $updatedIncome = $person->refresh()->incomes()->first();
-
-    expect($updatedIncome)
-        ->id->toBe($nextIncome->id)
-        ->and($updatedIncome)
-        ->income_situation->toBe(IncomeSituation::current()->value);
+    expect($nextIncome->refresh())
+        ->income_situation->toBe(IncomeSituation::previous()->value);
 });

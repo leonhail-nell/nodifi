@@ -128,11 +128,11 @@ const AddIncome = () => {
     (kind: string) => {
       setValue('kind', kind);
 
-      if (earliestIncomeStartDate) {
+      if (earliestIncomeStartDate && !location.state?.isMissingIncomePeriod) {
         setValue('individualIncome.endDate', earliestIncomeStartDate);
       }
     },
-    [earliestIncomeStartDate, setValue]
+    [earliestIncomeStartDate, location.state?.isMissingIncomePeriod, setValue]
   );
 
   const title = useMemo(() => {
@@ -184,14 +184,17 @@ const AddIncome = () => {
   useEffect(() => {
     if (!location.state) return;
 
-    setValue('individualIncomeEmployerDetails.employerName', location.state.name ?? '');
-    setValue('individualIncome.jobTitle', location.state.occupation ?? '');
-    setValue('situation', location.state.status ?? '');
     setValue(
       'individualIncome.startDate',
       location.state.firstReported ? new Date(location.state.firstReported) : null
     );
     setValue('individualIncome.endDate', location.state.lastReported ? new Date(location.state.lastReported) : null);
+
+    if (location.state.isMissingIncomePeriod) return;
+
+    setValue('individualIncomeEmployerDetails.employerName', location.state.name ?? '');
+    setValue('individualIncome.jobTitle', location.state.occupation ?? '');
+    setValue('situation', location.state.status ?? '');
     setValue(
       'kind',
       ['SELF EMPLOYED', 'SELFEMPLOYED', 'SELF'].includes(location.state.name)

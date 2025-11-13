@@ -14,6 +14,14 @@ import { TableRowCollapse } from '../../Tables/TableRowCollapse.component';
 import { IncomeTableDetails } from './IncomeTableDetails.component';
 
 const IncomeTypeContent = memo(({ data }: { data: App.ApplicationForms.Incomes.Data.Responses.IncomeData }) => {
+  if (data.isMissingIncomePeriod) {
+    return (
+      <Typography noWrap variant={'body2'}>
+        Missing Employment History
+      </Typography>
+    );
+  }
+
   switch (data.kind?.id) {
     case NodifiEnumKindsIncome.PAYGEmployment:
       return (
@@ -65,7 +73,7 @@ export const IncomeTableRow = ({
   row,
 }: {
   noBorderBottom?: boolean;
-  onClick?: (id: string) => void;
+  onClick?: (row: App.ApplicationForms.Incomes.Data.Responses.IncomeData) => void;
   showEndDate?: boolean;
   situation?: TypeOfNodifiEnumValuesIncomeSituation;
   row: App.ApplicationForms.Incomes.Data.Responses.IncomeData;
@@ -79,14 +87,23 @@ export const IncomeTableRow = ({
         return;
       }
 
-      onClick?.(row.id);
+      onClick?.(row);
     },
-    [onClick, open, row.id]
+    [onClick, open, row]
   );
 
   return (
     <>
-      <StyledTableRow onClick={handleRowClick} noBorderBottom={noBorderBottom}>
+      <StyledTableRow
+        onClick={handleRowClick}
+        noBorderBottom={noBorderBottom}
+        sx={(theme) => ({
+          backgroundColor: row.isMissingIncomePeriod ? theme.palette.lightBlue[50] : 'transparent',
+          '&:hover': {
+            backgroundColor: row.isMissingIncomePeriod ? theme.palette.info.lighter : theme.palette.grey[100],
+          },
+        })}
+      >
         <TableCell sx={{ maxWidth: 200 }}>
           <IncomeTypeContent data={row} />
         </TableCell>
@@ -107,18 +124,20 @@ export const IncomeTableRow = ({
           <TableCell align={'right'}>{row.monthlyAmount?.currency}</TableCell>
         )}
 
-        <TableCell size={'small'} data-testid={'expand-row'}>
-          <IconButton
-            size={'small'}
-            onClick={(e) => {
-              e.stopPropagation();
-              setOpen(!open);
-            }}
-          >
-            <Motion key={row.id} type="rotate" animate={open}>
-              <ExpandMoreOutlined fontSize={'small'} />
-            </Motion>
-          </IconButton>
+        <TableCell size={'small'} data-testid={'expand-row'} height={55}>
+          {!row.isMissingIncomePeriod && (
+            <IconButton
+              size="small"
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(!open);
+              }}
+            >
+              <Motion key={row.id} type="rotate" animate={open}>
+                <ExpandMoreOutlined fontSize={'small'} />
+              </Motion>
+            </IconButton>
+          )}
         </TableCell>
       </StyledTableRow>
 

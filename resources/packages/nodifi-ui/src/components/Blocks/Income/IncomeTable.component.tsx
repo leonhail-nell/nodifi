@@ -7,7 +7,7 @@ import { IncomeTableRow } from './IncomeTableRow.component';
 interface IncomeTableProps extends Omit<ComponentPropsWithoutRef<typeof TableContainer>, 'onClick'> {
   data?: App.ApplicationForms.Incomes.Data.Responses.IncomeData[];
   situation?: TypeOfNodifiEnumValuesIncomeSituation;
-  onClick?: (id: string) => void;
+  onClick?: (row: App.ApplicationForms.Incomes.Data.Responses.IncomeData) => void;
 }
 
 export const IncomeTable = ({ onClick, situation, data = [], ...rest }: IncomeTableProps) => {

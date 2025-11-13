@@ -18,7 +18,15 @@ class DeleteIncomeController
     ) {
         $income->delete();
 
-        $person->refresh()->incomes()->first()?->forceFill(['income_situation' => IncomeSituation::current()])?->save();
+        if ($income->isCurrent()) {
+            $person->incomes
+                ->filter->isSecondary()
+                ->sortBy('start_date')
+                ->first()
+                ?->update([
+                    'income_situation' => IncomeSituation::current()->value,
+                ]);
+        }
 
         return response()->noContent();
     }

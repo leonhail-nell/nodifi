@@ -645,7 +645,7 @@ it('computes total employment history', function (array $employments, CarbonInte
                 'end_date' => '2007-01-01',
             ]),
         ],
-        CarbonInterval::years(15),
+        CarbonInterval::years(10),
     ],
     'Multiple current' => [
         fn () => [
@@ -669,7 +669,84 @@ it('computes total employment history', function (array $employments, CarbonInte
                 'end_date' => '2007-01-01',
             ]),
         ],
-        CarbonInterval::years(12),
+        CarbonInterval::years(0),
+    ],
+    'Multiple dates separated by a single day previous' => [
+        fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2010-01-01',
+                'end_date' => null,
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2005-01-02',
+                'end_date' => '2012-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2003-01-02',
+                'end_date' => '2005-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2002-01-02',
+                'end_date' => '2003-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2000-01-01',
+                'end_date' => '2003-01-01',
+            ]),
+        ],
+        CarbonInterval::years(20),
+    ],
+    'excludes a gap in previous if it exists' => [
+        fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2010-01-02',
+                'end_date' => null,
+            ]),
+
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2009-01-01',
+                'end_date' => '2010-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2005-01-01',
+                'end_date' => '2008-12-30',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2002-01-02',
+                'end_date' => '2005-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2000-01-01',
+                'end_date' => '2002-01-01',
+            ]),
+        ],
+        CarbonInterval::years(11),
+    ],
+    'will just ignore null start_date values if present' => [
+        fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2010-01-02',
+                'end_date' => null,
+            ]),
+
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2009-01-01',
+                'end_date' => '2010-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2005-01-01',
+                'end_date' => '2008-12-31',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => null,
+                'end_date' => '2007-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2006-01-01',
+                'end_date' => null,
+            ]),
+        ],
+        CarbonInterval::years(15),
     ],
     'Null start dates' => [
         fn () => [

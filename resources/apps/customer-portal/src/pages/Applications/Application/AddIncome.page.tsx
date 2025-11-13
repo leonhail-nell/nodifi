@@ -17,18 +17,21 @@ import {
   useIncomes,
   useNavigation,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { subDays } from 'date-fns';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const AddIncome = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { application, person, structure, node } = useParams();
+  const { application, person } = useValidatedParams(['application', 'person']);
+  const { structure, node } = useParams();
   const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
+  const location = useLocation();
 
   const navigateBack = useCallback(() => {
     if (!application || !person) {
@@ -104,11 +107,11 @@ const AddIncome = () => {
         navigateLabel: 'Back',
       });
 
-      if (earliestIncomeStartDate) {
+      if (earliestIncomeStartDate && !location.state?.isMissingIncomePeriod) {
         setValue('individualIncome.endDate', earliestIncomeStartDate);
       }
     },
-    [clearSelectedKindValue, earliestIncomeStartDate, setNavigation, setValue]
+    [clearSelectedKindValue, earliestIncomeStartDate, location.state?.isMissingIncomePeriod, setNavigation, setValue]
   );
 
   const handleSave = useCallback(() => {
@@ -133,9 +136,13 @@ const AddIncome = () => {
     )();
   }, [addNotification, application, createIncome, handleSubmit, navigateBack, person]);
 
-  if (!application || !person) {
-    return null;
-  }
+  useEffect(() => {
+    if (location.state?.isMissingIncomePeriod) {
+      setValue('individualIncome.startDate', location.state.startDate ? new Date(location.state.startDate) : null);
+      setValue('individualIncome.endDate', location.state.endDate ? new Date(location.state.endDate) : null);
+      setValue('situation', location.state.situation);
+    }
+  }, [location, setValue]);
 
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>

@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Incomes\Data\Responses;
 use App\ApplicationForms\Data\Responses\AddressData;
 use App\Concerns\FormatsIntervals;
 use App\Data\Data;
+use App\Data\DateTuple;
 use App\Data\KindData;
 use App\Enums\Applications\NoIncomeReason;
 use App\Enums\YesNo;
@@ -35,6 +36,7 @@ class IncomeData extends Data
         public ?DateTimeInterface $endDate,
         public ?string $dateRange,
         public string $duration,
+        public bool $isMissingIncomePeriod,
         public ?Money $amount,
         public ?Frequency $period,
         public ?Money $monthlyAmount,
@@ -79,6 +81,7 @@ class IncomeData extends Data
                 ? $income->start_date->format('d/m/Y').' - '.($income->end_date?->format('d/m/Y') ?? 'Current')
                 : null,
             duration: self::toYearsMonths($income->duration),
+            isMissingIncomePeriod: false,
             isOnProbation: YesNo::tryFromNull($income->employment_on_probation)?->toBoolean(),
             employmentStatus: EmploymentJobStatus::whenFilled($income->employment_job_status),
             jobTitle: $income->job_title ?: '',
@@ -131,6 +134,58 @@ class IncomeData extends Data
             netStandardPay: filled($income->net_standard_pay)
                 ? Money::make($income->net_standard_pay)
                 : null,
+        );
+    }
+
+    public static function fromDateTupleAndSituation(
+        DateTuple $tuple,
+        IncomeSituation $situation,
+    ): self {
+        return new self(
+            id: '',
+            kind: null,
+            situation: $situation,
+            startDate: $startDate = $tuple->startDate,
+            endDate: $endDate = $tuple->endDate,
+            dateRange: sprintf(
+                '%s - %s',
+                $startDate->format('d/m/Y'),
+                $situation === IncomeSituation::current() || $situation === IncomeSituation::secondary() ? 'Current' : $endDate->format('d/m/Y')
+            ),
+            duration: self::toYearsMonths(
+                $tuple->toInterval()
+            ),
+            isMissingIncomePeriod: true,
+            amount: null,
+            period: null,
+            monthlyAmount: null,
+            isOnProbation: null,
+            employmentStatus: null,
+            jobTitle: '',
+            businessName: '',
+            employerName: '',
+            abn: '',
+            address: null,
+            natureOfBusiness: '',
+            isGstRegistered: null,
+            gstRegisteredDate: null,
+            contactPersonName: '',
+            contactPersonLandline: '',
+            contactPersonMobile: '',
+            grossAnnualIncome: null,
+            netMonthlyOvertimePay: null,
+            netMonthlyBonuses: null,
+            netMonthlyComission: null,
+            netMonthlyWorkAllowance: null,
+            noIncomeReason: null,
+            additionalComments: '',
+            otherBenefitDescritpion: '',
+            incomeVerificationMethod: null,
+            reportingPeriod: null,
+            revenue: null,
+            depreciation: null,
+            annualProfitBeforeTax: null,
+            netStandardPay: null,
         );
     }
 }

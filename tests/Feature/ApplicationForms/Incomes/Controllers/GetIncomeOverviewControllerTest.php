@@ -19,9 +19,9 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\FinancialObjects\IncomeSplit;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)->group('ApplicationForms');
@@ -70,7 +70,7 @@ it('returns applicant with incomes', function () {
             ->previousPaygEmployment()
             ->create([
                 'start_date' => '2021-01-01',
-                'end_date' => '2025-05-01',
+                'end_date' => '2021-12-31',
             ])
         )
         ->create();
@@ -81,7 +81,7 @@ it('returns applicant with incomes', function () {
         ->asPrimaryApplicant()
         ->save();
 
-    Passport::actingAs($actor);
+    actingAs($actor);
 
     getJson(route('api.v2.applications.forms.incomes.people.show', [
         'application' => $application->guid,
@@ -104,6 +104,7 @@ it('returns applicant with incomes', function () {
                 ->currentIncomes->{0}->startDate->toBe('2022-01-01')
                 ->currentIncomes->{0}->endDate->toBeNull()
                 ->currentIncomes->{0}->dateRange->toBe('01/01/2022 - Current')
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeFalse()
                 ->currentIncomes->{0}->isOnProbation->toBeFalse()
                 ->currentIncomes->{0}->employmentStatus->toBe(EmploymentJobStatus::fullTime()->value)
                 ->currentIncomes->{0}->jobTitle->toBe('Web Developer')
@@ -139,7 +140,8 @@ it('returns applicant with incomes', function () {
 
                 ->previousIncomes->toHaveCount(1)
                 ->previousIncomes->{0}->id->toBe($previous->id)
-                ->previousIncomes->{0}->dateRange->toBe('01/01/2021 - 01/05/2025');
+                ->previousIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+                ->previousIncomes->{0}->dateRange->toBe('01/01/2021 - 31/12/2021');
         });
 });
 
@@ -148,7 +150,7 @@ it('fails when an invalid person is supplied', function () {
         'owner_user_id' => $actor = $this->resolveActor('user'),
     ]);
 
-    Passport::actingAs($actor);
+    actingAs($actor);
 
     $person = Person::factory()
         ->for($application)
@@ -168,7 +170,7 @@ it('totals income splits correctly', function () {
     ]);
     $application->incomes()->delete();
 
-    Passport::actingAs($actor);
+    actingAs($actor);
 
     $income = Income::factory()
         ->current()
@@ -188,4 +190,369 @@ it('totals income splits correctly', function () {
         ->assertOk()
         ->assertJsonPath('totalMonthlyIncome.value', '250.00')
         ->assertJsonPath('currentIncomes.0.monthlyAmount.value', '250.00');
+});
+
+it('returns date periods which are missing and required to meet the minimum employment history requirement within the current and previous income collections', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $person = Person::factory()
+        ->consumerIndividual()
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2023-06-01',
+                'end_date' => '2023-12-01',
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2024-06-01',
+                'end_date' => '2025-05-01',
+            ])
+        )
+        ->create();
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->currentIncomes->toHaveCount(1)
+                ->currentIncomes->{0}->kind->toBeNull()
+                ->currentIncomes->{0}->dateRange->toBe('02/05/2025 - Current')
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeTrue()
+                ->currentIncomes->{0}->situation->toBe(IncomeSituation::secondary()->value)
+
+                ->previousIncomes->toHaveCount(4)
+                ->previousIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{0}->dateRange->toBe('01/06/2024 - 01/05/2025')
+                ->previousIncomes->{0}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{1}->kind->toBeNull()
+                ->previousIncomes->{1}->dateRange->toBe('02/12/2023 - 31/05/2024')
+                ->previousIncomes->{1}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{1}->isMissingIncomePeriod->toBeTrue()
+
+                ->previousIncomes->{2}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{2}->dateRange->toBe('01/06/2023 - 01/12/2023')
+                ->previousIncomes->{2}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{2}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{3}->kind->toBeNull()
+                ->previousIncomes->{3}->dateRange->toBe('01/01/2023 - 31/05/2023')
+                ->previousIncomes->{3}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{3}->isMissingIncomePeriod->toBeTrue();
+        });
+});
+
+it('handles also handles boundaries which span outside of the minimum required date range and relevant overlaps', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $person = Person::factory()
+        ->consumerIndividual()
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2021-06-01',
+                'end_date' => '2023-12-01',
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2023-06-01',
+                'end_date' => '2023-12-01',
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2024-06-01',
+                'end_date' => '2025-05-01',
+            ])
+        )
+        ->create();
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->currentIncomes->toHaveCount(1)
+                ->currentIncomes->{0}->kind->toBeNull()
+                ->currentIncomes->{0}->dateRange->toBe('02/05/2025 - Current')
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeTrue()
+                ->currentIncomes->{0}->situation->toBe(IncomeSituation::secondary()->value)
+
+                ->previousIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{0}->dateRange->toBe('01/06/2024 - 01/05/2025')
+                ->previousIncomes->{0}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{1}->kind->toBeNull()
+                ->previousIncomes->{1}->dateRange->toBe('02/12/2023 - 31/05/2024')
+                ->previousIncomes->{1}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{1}->isMissingIncomePeriod->toBeTrue()
+
+                ->previousIncomes->{2}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{2}->dateRange->toBe('01/06/2023 - 01/12/2023')
+                ->previousIncomes->{2}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{2}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{3}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{3}->dateRange->toBe('01/06/2021 - 01/12/2023')
+                ->previousIncomes->{3}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{3}->isMissingIncomePeriod->toBeFalse();
+        });
+});
+
+it('returns the earliest missing income period if a current income period is required', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $person = Person::factory()
+        ->consumerIndividual()
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2020-06-01',
+                'end_date' => '2020-12-01',
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2021-06-01',
+                'end_date' => '2021-12-01',
+            ])
+        )
+        ->create();
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->currentIncomes->toHaveCount(1)
+                ->currentIncomes->{0}->id->toBe('')
+                ->currentIncomes->{0}->kind->toBeNull()
+                ->currentIncomes->{0}->dateRange->toBe('01/01/2023 - Current')
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeTrue()
+                ->currentIncomes->{0}->situation->toBe(IncomeSituation::secondary()->value)
+
+                ->previousIncomes->toHaveCount(2)
+                ->previousIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{0}->dateRange->toBe('01/06/2021 - 01/12/2021')
+                ->previousIncomes->{0}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{1}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{1}->dateRange->toBe('01/06/2020 - 01/12/2020')
+                ->previousIncomes->{1}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{1}->isMissingIncomePeriod->toBeFalse();
+        });
+});
+
+it('returns the current missing income and no previous incomes if any income exists', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $person = Person::factory()
+        ->consumerIndividual()
+        ->create();
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->currentIncomes->toHaveCount(1)
+                ->currentIncomes->{0}->id->toBe('')
+                ->currentIncomes->{0}->kind->toBeNull()
+                ->currentIncomes->{0}->dateRange->toBe('01/01/2023 - Current')
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeTrue()
+                ->currentIncomes->{0}->situation->toBe(IncomeSituation::secondary()->value)
+
+                ->previousIncomes->toHaveCount(0);
+        });
+});
+
+it('handles dates which have null start or ends', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $person = Person::factory()
+        ->consumerIndividual()
+        ->hasAttached(Income::factory()
+            ->currentPaygEmployment()
+            ->create([
+                'start_date' => null,
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2021-06-01',
+                'end_date' => '2023-12-01',
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => null,
+                'end_date' => '2020-12-01',
+            ])
+        )
+        ->hasAttached(Income::factory()
+            ->previousPaygEmployment()
+            ->create([
+                'start_date' => '2021-06-01',
+                'end_date' => null,
+            ])
+        )
+        ->create();
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->currentIncomes->toHaveCount(1)
+                ->currentIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->currentIncomes->{0}->dateRange->toBeNull()
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+                ->currentIncomes->{0}->situation->toBe(IncomeSituation::current()->value)
+
+                ->previousIncomes->toHaveCount(3)
+
+                ->previousIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{0}->dateRange->toBe('01/06/2021 - 01/12/2023')
+                ->previousIncomes->{0}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{1}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{1}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{1}->isMissingIncomePeriod->toBeFalse()
+
+                ->previousIncomes->{2}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->previousIncomes->{2}->dateRange->toBeNull()
+                ->previousIncomes->{2}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{2}->isMissingIncomePeriod->toBeFalse();
+        });
+});
+
+it('handles only having an current income outside of the window', function () {
+    Date::setTestNow('2026-01-01');
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $person = Person::factory()
+        ->consumerIndividual()
+        ->hasAttached(Income::factory()
+            ->currentPaygEmployment()
+            ->create([
+                'start_date' => '2025-06-01',
+            ])
+        )
+        ->create();
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->currentIncomes->toHaveCount(1)
+                ->currentIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)
+                ->currentIncomes->{0}->dateRange->toBe('01/06/2025 - Current')
+                ->currentIncomes->{0}->isMissingIncomePeriod->toBeFalse()
+                ->currentIncomes->{0}->situation->toBe(IncomeSituation::current()->value)
+
+                ->previousIncomes->toHaveCount(1)
+
+                ->previousIncomes->{0}->kind->toBeNull()
+                ->previousIncomes->{0}->dateRange->toBe('01/01/2023 - 31/05/2025')
+                ->previousIncomes->{0}->situation->toBe(IncomeSituation::previous()->value)
+                ->previousIncomes->{0}->isMissingIncomePeriod->toBeTrue();
+        });
 });
