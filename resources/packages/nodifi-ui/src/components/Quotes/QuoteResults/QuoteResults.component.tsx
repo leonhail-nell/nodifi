@@ -56,17 +56,8 @@ export const QuoteResults = ({
   isApplicationQuote = false,
   onClickBack,
 }: QuoteResultsProps) => {
-  const {
-    control,
-    handleSubmit,
-    setValue,
-    resetField,
-    reset,
-    getValues,
-    register,
-    watch,
-    formState: { isDirty },
-  } = useFormContext<QuoteFormSchemaType>();
+  const { control, handleSubmit, setValue, resetField, reset, getValues, register, watch } =
+    useFormContext<QuoteFormSchemaType>();
   const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
   const [selectedLenderKnowledge, setSelectedLenderKnowledge] = useState<GroupItem>();
   const [openLenderKnowledge] = useModal(Modal.QuoteResultsLenderKnowledge);
@@ -184,7 +175,7 @@ export const QuoteResults = ({
           name === 'applicantSituationCommercial.incomeVerificationMethod') &&
         type === ('change' as EventType);
 
-      if (shouldSubmit && isDirty) {
+      if (shouldSubmit) {
         debouncedHandleSubmit();
       }
 
@@ -199,7 +190,7 @@ export const QuoteResults = ({
       }
     });
     return () => subscription.unsubscribe();
-  }, [watch, debouncedHandleSubmit, isDirty, setValue]);
+  }, [watch, debouncedHandleSubmit, setValue]);
 
   return (
     <>
