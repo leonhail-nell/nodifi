@@ -1,3 +1,4 @@
+import { waitForAuthInstance } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import { crmDataFromUser, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
@@ -12,7 +13,19 @@ interface CrmLoaderProps {
   queryClient: QueryClient;
 }
 
-export const crmLoader = async ({ queryClient }: CrmLoaderProps) => {
+const DEFAULT_CRM_DATA: CrmLoaderData = {
+  isMyCRM: false,
+  isNodifiCRM: false,
+  isCRM: false,
+};
+
+export const crmLoader = async ({ queryClient }: CrmLoaderProps): Promise<CrmLoaderData> => {
+  const authInstance = await waitForAuthInstance();
+
+  if (!authInstance || !authInstance.authenticated) {
+    return DEFAULT_CRM_DATA;
+  }
+
   const userData = await queryClient.fetchQuery<{
     user: App.Data.UserData;
     tenant: App.Data.TenantData;

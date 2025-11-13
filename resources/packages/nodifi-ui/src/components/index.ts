@@ -790,6 +790,7 @@ export { YTDPayCalculatorForm } from './YTD/YTDPayCalculatorForm.component';
 // common components
 export { ActionBar } from './common/ActionBar.component';
 export { ActionsMenu } from './common/ActionsMenu.component';
+export { ApplicationBar } from './common/ApplicationBar/ApplicationBar.component';
 export { ApplicationErrorBoundary } from './common/ApplicationErrorBoundary.component';
 export { BankStatementErrorBoundary } from './common/BankStatementErrorBoundary.component';
 export { CalculatorTableContainer } from './common/CalculatorTableContainer.component';
