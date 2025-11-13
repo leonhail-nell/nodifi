@@ -115,7 +115,7 @@ class PepperConsumerData extends LenderSpecificFormData
             displayRefinancingQuestions: (bool) SaleType::tryFromNull($application->loan?->sale_type)?->isRefinance(),
             displayIncreaseInLoanAmountForFinancingCostOfInsurance: $application->policies->contains->is_financed,
             displayBalloonPaymentQuestions: (bool) $application->loan?->actual_balloon,
-            displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: new Pepper\Person($primaryPerson)->requiresRetirementDisclaimer(),
+            displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: new Pepper\Application($application)->requiresRetirementDisclaimer(),
             whyAreYouLookingAtRefinancing: RefinancePurpose::tryFromNull($primaryPerson->lender_pepper_reduced_payment),
             whyAreYouLookingAtRefinancingOther: $primaryPerson->lender_pepper_detailed_reason_for_refinance ?: '',
             isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan: filled($primaryPerson->lender_pepper_is_planning_to_retire)
@@ -126,6 +126,7 @@ class PepperConsumerData extends LenderSpecificFormData
 
             people: collect([$primaryPerson, $secondaryPerson])
                 ->filter()
+                ->filter->isApplicant()
                 ->map(PepperConsumerPersonData::fromPerson(...))
                 ->values()
                 ->all(),

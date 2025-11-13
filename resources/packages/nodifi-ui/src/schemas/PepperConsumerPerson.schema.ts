@@ -14,7 +14,7 @@ const pepperConsumerIncomeSchema = z.object({
 });
 
 export const pepperConsumerPersonSchema = z.object({
-  id: z.string(),
+  personId: z.string(),
   name: z.string(),
   email: z.string(),
   mobileNumber: z.string(),

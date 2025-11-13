@@ -63,14 +63,14 @@ class ApplicantSpecification extends ValidatorSpecification
                 'date',
             ],
             'Mobile' => [
-                'nullable',
+                'required',
                 'string',
                 'regex:/^[^|]*$/',
                 'starts_with:04',
                 'max:10',
             ],
             'Email' => [
-                'nullable',
+                'required',
                 'string',
                 'regex:/^[^|]*$/',
                 'max:255',

@@ -9,11 +9,11 @@ use App\Enums\TermSlug;
 use App\Exceptions\ApplicationException;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRepaymentMethod;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanTermSuitability;
-use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RefinancePurpose;
 use App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\RepaymentImpact;
 use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 
 class PrimaryApplicantSpecification extends ValidatorSpecification
@@ -50,11 +50,11 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 'max:1000',
             ],
             'Is the Applicant Planning to Retire' => [
-                (new Pepper\Person($this->person)->requiresRetirementDisclaimer()) ? 'required' : 'nullable',
+                (new Pepper\Application($this->person->application)->requiresRetirementDisclaimer()) ? 'required' : 'nullable',
             ],
             'How is the Applicant Planning to Pay the Loan if Retiring' => [
                 'nullable',
-                'required_if:Is the Applicant Planning to Retire,true',
+                'required_if:Is the Applicant Planning to Retire,1',
             ],
             'How is the Applicant Planning to Pay the Loan if Retiring Details' => [
                 'nullable',
@@ -66,7 +66,7 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 $isRefinance ? 'required' : 'nullable',
             ],
             'Why are you looking at refinancing details' => [
-                $isRefinance && RefinancePurpose::tryFromNull($this->person->lender_pepper_reduced_payment)?->isOther() ? 'required' : 'nullable',
+                $isRefinance ? 'required' : 'nullable',
             ],
             'Residency Status' => [
                 'required',
@@ -77,6 +77,9 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
             ],
             'Balloon Payment Disclaimer' => [
                 $details->balloon()->amount->isPositive() ? 'accepted' : null,
+            ],
+            'What do you intend to do at the end of the loan term with the balloon payment?' => [
+                $details->balloon()->amount->isPositive() ? 'required' : 'nullable',
             ],
             'Insurances Cost Disclaimer' => [
                 $this->person->application->policies->contains->is_financed ? 'accepted' : null,
@@ -112,6 +115,8 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 ->contains->hasTerm(TermSlug::PepperPrivacy001),
 
             'Balloon Payment Disclaimer' => $this->person->lender_pepper_is_balloon_payment,
+            'What do you intend to do at the end of the loan term with the balloon payment?' => $this->person->lender_pepper_balloon_payment,
+
             'Insurances Cost Disclaimer' => $this->person->lender_pepper_increase_loan_amount,
         ];
     }
@@ -138,5 +143,10 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 'required_if' => 'Details on the applicant\'s change in financial circumstances is required.',
             ],
         ];
+    }
+
+    public function transform(SpecificationMessage $message, string $field, string $errorName, string $errorMessage): SpecificationMessage
+    {
+        return $message->model($this->person);
     }
 }

@@ -1,7 +1,7 @@
 import { Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 import { FieldWrapper } from '../../../..';
-import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+import { PepperConsumerSchemaType } from '../../../../../schemas';
 
 export const DirectDebitSection = () => {
   const {

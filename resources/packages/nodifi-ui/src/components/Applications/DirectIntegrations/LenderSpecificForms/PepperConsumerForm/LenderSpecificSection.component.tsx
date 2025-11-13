@@ -1,5 +1,6 @@
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import {
+  EnablementDirectIntegrationsEnumsLenderSpecificForm,
   LendersIntegrationsPepperEnumApplicantNccpBalloonRepaymentIntent,
   LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod,
   LendersIntegrationsPepperEnumApplicantNccpLoanRequirement,
@@ -12,10 +13,12 @@ import {
 import { Controller, useFormContext } from 'react-hook-form';
 import { AutocompleteField, FieldWrapper, LayoutGrid, ToggleButtonField } from '../../../../../components';
 import { YesNoOptions } from '../../../../../constants';
-import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+import { useLenderSpecificForm } from '../../../../../hooks';
+import { PepperConsumerSchemaType } from '../../../../../schemas';
 
 export const LenderSpecificSection = () => {
   const { control, register, watch } = useFormContext<PepperConsumerSchemaType>();
+  const { getValidation } = useLenderSpecificForm(EnablementDirectIntegrationsEnumsLenderSpecificForm.PepperConsumer);
 
   const whatIsThePurposeOfThisApplication = watch('whatIsThePurposeOfThisApplication');
   const whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoanValue = watch(
@@ -29,7 +32,6 @@ export const LenderSpecificSection = () => {
     'howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChange'
   );
   const whyAreYouLookingAtRefinancingOtherValue = watch('whyAreYouLookingAtRefinancingOther');
-  const whyAreYouLookingAtRefinancingValue = watch('whyAreYouLookingAtRefinancing');
   const howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreValue = watch(
     'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore'
   );
@@ -58,6 +60,8 @@ export const LenderSpecificSection = () => {
           <FieldWrapper
             label="Submission Target"
             fieldId="submissionTarget"
+            error={!!getValidation('Submission Target')}
+            errorMessage={getValidation('Submission Target')}
             labelAdornment={
               <Typography variant="small" fontStyle={'italic'}>
                 Required
@@ -77,6 +81,8 @@ export const LenderSpecificSection = () => {
           <FieldWrapper
             label={'Risk Tier'}
             fieldId={`riskTier`}
+            error={!!getValidation('Risk Tier')}
+            errorMessage={getValidation('Risk Tier')}
             renderField={(error, id) => (
               <AutocompleteField
                 control={control}
@@ -88,6 +94,11 @@ export const LenderSpecificSection = () => {
                 fullWidth
               />
             )}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
           />
         </LayoutGrid>
 
@@ -100,19 +111,20 @@ export const LenderSpecificSection = () => {
           <Typography variant="label">Why does this loan term suit your requirements?</Typography>
           <FieldWrapper
             fieldId="whyDoesThisLoanTermSuitYourRequirements"
-            disableHelperText
-            renderField={() => (
+            error={!!getValidation('Why Does This Loan Term Suit Your Requirements')}
+            errorMessage={getValidation('Why Does This Loan Term Suit Your Requirements')}
+            renderField={(error, id) => (
               <Controller
                 name={`whyDoesThisLoanTermSuitYourRequirements`}
                 control={control}
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     onChange={(_, data) => {
-                      onChange(data);
+                      onChange(data ?? null);
                     }}
                     value={value}
                     options={Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanTermSuitability)}
-                    renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                    renderInput={(params) => <TextField {...params} {...field} inputRef={ref} error={error} id={id} />}
                   />
                 )}
               />
@@ -123,7 +135,8 @@ export const LenderSpecificSection = () => {
             <FieldWrapper
               fieldId={'whyDoesThisLoanTermSuitYourRequirementsOther'}
               label={''}
-              disableHelperText
+              error={!!getValidation('Why Does This Loan Term Suit Your Requirements Details')}
+              errorMessage={getValidation('Why Does This Loan Term Suit Your Requirements Details')}
               renderField={(error, id) => (
                 <TextField
                   id={id}
@@ -139,20 +152,21 @@ export const LenderSpecificSection = () => {
           <Typography variant="label">What are you looking for in your loan?</Typography>
           <FieldWrapper
             fieldId="whatAreYouLookingForInYourLoan"
-            disableHelperText
-            renderField={() => (
+            error={!!getValidation('What are you looking for in your loan?')}
+            errorMessage={getValidation('What are you looking for in your loan?')}
+            renderField={(error, id) => (
               <Controller
                 name={`whatAreYouLookingForInYourLoan`}
                 control={control}
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     onChange={(_, data) => {
-                      onChange(data);
+                      onChange(data ?? null);
                     }}
                     value={value}
                     multiple
                     options={Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanRequirement)}
-                    renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} id={id} />}
                   />
                 )}
               />
@@ -167,19 +181,22 @@ export const LenderSpecificSection = () => {
             </Typography>
             <FieldWrapper
               fieldId="whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan"
-              disableHelperText
-              renderField={() => (
+              error={!!getValidation('What Type of Change is Expected')}
+              errorMessage={getValidation('What Type of Change is Expected')}
+              renderField={(error, id) => (
                 <Controller
                   name={`whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan`}
                   control={control}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       onChange={(_, data) => {
-                        onChange(data);
+                        onChange(data ?? null);
                       }}
                       value={value}
                       options={Object.values(LendersIntegrationsPepperEnumApplicantNccpRepaymentImpact)}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                      renderInput={(params) => (
+                        <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                      )}
                     />
                   )}
                 />
@@ -201,6 +218,8 @@ export const LenderSpecificSection = () => {
                   howDoesTheApplicantIntendToMeetTheirLoanRepaymentsFollowingThePlannedOrAnticipatedChangeValue.length
                 }
                 maxLength={1000}
+                error={!!getValidation('What Type of Change is Expected Details')}
+                errorMessage={getValidation('What Type of Change is Expected Details')}
                 renderField={(error, id) => (
                   <TextField
                     id={id}
@@ -224,20 +243,23 @@ export const LenderSpecificSection = () => {
             </Typography>
             <FieldWrapper
               fieldId="areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm"
-              disableHelperText
-              renderField={() => (
+              error={!!getValidation('Insurances Cost Disclaimer')}
+              errorMessage={getValidation('Insurances Cost Disclaimer')}
+              renderField={(error, id) => (
                 <Controller
                   name={`areYourAwareThatFinancingTheCostOfInsurancesOrAddonsWillIncreaseTheLoanAmountAndInterestPaidOverTheLoanTerm`}
                   control={control}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       onChange={(_, data) => {
-                        onChange(data?.value);
+                        onChange(data?.value ?? null);
                       }}
                       isOptionEqualToValue={(option, value) => option.value === value.value}
                       value={YesNoOptions.find((o) => o.value === value) ?? null}
                       options={YesNoOptions}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                      renderInput={(params) => (
+                        <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                      )}
                     />
                   )}
                 />
@@ -255,20 +277,23 @@ export const LenderSpecificSection = () => {
 
             <FieldWrapper
               fieldId="doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan"
-              disableHelperText
-              renderField={() => (
+              error={!!getValidation('Balloon Payment Disclaimer')}
+              errorMessage={getValidation('Balloon Payment Disclaimer')}
+              renderField={(error, id) => (
                 <Controller
                   name={`doYouUnderstandAndAcknowledgeThatYouWillBeRequiredToMakeALargeBalloonPaymentAtTheEndOfTheLoanTermAndWillPayInterestOnTheBalloonOverTheTermOfTheLoan`}
                   control={control}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       onChange={(_, data) => {
-                        onChange(data?.value);
+                        onChange(data?.value ?? null);
                       }}
                       isOptionEqualToValue={(option, value) => option.value === value.value}
                       value={YesNoOptions.find((o) => o.value === value) ?? null}
                       options={YesNoOptions}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                      renderInput={(params) => (
+                        <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                      )}
                     />
                   )}
                 />
@@ -284,19 +309,24 @@ export const LenderSpecificSection = () => {
             </Typography>
             <FieldWrapper
               fieldId="whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment"
-              disableHelperText
-              renderField={() => (
+              error={!!getValidation('What do you intend to do at the end of the loan term with the balloon payment?')}
+              errorMessage={getValidation(
+                'What do you intend to do at the end of the loan term with the balloon payment?'
+              )}
+              renderField={(error, id) => (
                 <Controller
                   name={`whatDoYouIntendToDoAtTheEndOfTheLoanTermWithTheBalloonPayment`}
                   control={control}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       onChange={(_, data) => {
-                        onChange(data);
+                        onChange(data ?? null);
                       }}
                       value={value}
                       options={Object.values(LendersIntegrationsPepperEnumApplicantNccpBalloonRepaymentIntent)}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                      renderInput={(params) => (
+                        <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                      )}
                     />
                   )}
                 />
@@ -311,44 +341,46 @@ export const LenderSpecificSection = () => {
               <Typography variant="label">Why are you looking at refinancing?</Typography>
               <FieldWrapper
                 fieldId="whyAreYouLookingAtRefinancing"
-                disableHelperText
-                renderField={() => (
+                error={!!getValidation('Why are you looking at refinancing?')}
+                errorMessage={getValidation('Why are you looking at refinancing?')}
+                renderField={(error, id) => (
                   <Controller
                     name={`whyAreYouLookingAtRefinancing`}
                     control={control}
                     render={({ field: { ref, onChange, value, ...field } }) => (
                       <Autocomplete
                         onChange={(_, data) => {
-                          onChange(data);
+                          onChange(data ?? null);
                         }}
                         value={value}
                         options={Object.values(LendersIntegrationsPepperEnumApplicantNccpRefinancePurpose)}
-                        renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                        renderInput={(params) => (
+                          <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                        )}
                       />
                     )}
                   />
                 )}
               />
             </Stack>
-            {whyAreYouLookingAtRefinancingValue ===
-              LendersIntegrationsPepperEnumApplicantNccpRefinancePurpose.Other && (
-              <FieldWrapper
-                fieldId={'whyAreYouLookingAtRefinancingOther'}
-                label={'Please provide more details to support above answer.'}
-                counter
-                length={whyAreYouLookingAtRefinancingOtherValue.length}
-                maxLength={1000}
-                renderField={(error, id) => (
-                  <TextField
-                    id={id}
-                    {...register('whyAreYouLookingAtRefinancingOther')}
-                    error={error}
-                    multiline
-                    rows={3}
-                  />
-                )}
-              />
-            )}
+            <FieldWrapper
+              fieldId={'whyAreYouLookingAtRefinancingOther'}
+              label={'Please provide more details to support above answer.'}
+              counter
+              length={whyAreYouLookingAtRefinancingOtherValue.length}
+              maxLength={1000}
+              error={!!getValidation('Why are you looking at refinancing details')}
+              errorMessage={getValidation('Why are you looking at refinancing details')}
+              renderField={(error, id) => (
+                <TextField
+                  id={id}
+                  {...register('whyAreYouLookingAtRefinancingOther')}
+                  error={error}
+                  multiline
+                  rows={3}
+                />
+              )}
+            />
           </Stack>
         )}
 
@@ -359,20 +391,23 @@ export const LenderSpecificSection = () => {
             </Typography>
             <FieldWrapper
               fieldId="isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan"
-              disableHelperText
-              renderField={() => (
+              error={!!getValidation('Is the Applicant Planning to Retire')}
+              errorMessage={getValidation('Is the Applicant Planning to Retire')}
+              renderField={(error, id) => (
                 <Controller
                   name={`isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoan`}
                   control={control}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       onChange={(_, data) => {
-                        onChange(data?.value);
+                        onChange(data?.value ?? null);
                       }}
                       isOptionEqualToValue={(option, value) => option.value === value.value}
                       value={YesNoOptions.find((o) => o.value === value) ?? null}
                       options={YesNoOptions}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                      renderInput={(params) => (
+                        <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                      )}
                     />
                   )}
                 />
@@ -381,52 +416,60 @@ export const LenderSpecificSection = () => {
           </Stack>
         )}
 
-        {!!isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue && (
-          <Stack>
-            <Typography variant="label">
-              How would the applicant propose to repay the loan if he/she is 65 years old or more?
-            </Typography>
-            <FieldWrapper
-              fieldId="howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore"
-              disableHelperText
-              renderField={() => (
-                <Controller
-                  name={`howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore`}
-                  control={control}
-                  render={({ field: { ref, onChange, value, ...field } }) => (
-                    <Autocomplete
-                      onChange={(_, data) => {
-                        onChange(data);
-                      }}
-                      value={value}
-                      options={Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod)}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
-                    />
-                  )}
-                />
-              )}
-            />
-            {howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreValue ===
-              LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod.Other && (
+        {displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue &&
+          !!isTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue && (
+            <Stack>
+              <Typography variant="label">
+                How would the applicant propose to repay the loan if he/she is 65 years old or more?
+              </Typography>
               <FieldWrapper
-                fieldId={'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther'}
-                label={''}
-                counter
-                length={howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOtherValue.length}
-                maxLength={1000}
+                fieldId="howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore"
+                error={!!getValidation('How is the Applicant Planning to Pay the Loan if Retiring')}
+                errorMessage={getValidation('How is the Applicant Planning to Pay the Loan if Retiring')}
                 renderField={(error, id) => (
-                  <TextField
-                    id={id}
-                    multiline
-                    rows={3}
-                    {...register('howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther')}
-                    placeholder="Other reason"
+                  <Controller
+                    name={`howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMore`}
+                    control={control}
+                    render={({ field: { ref, onChange, value, ...field } }) => (
+                      <Autocomplete
+                        onChange={(_, data) => {
+                          onChange(data ?? null);
+                        }}
+                        value={value}
+                        options={Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod)}
+                        renderInput={(params) => (
+                          <TextField {...params} {...field} inputRef={ref} error={error} id={id} />
+                        )}
+                      />
+                    )}
                   />
                 )}
               />
-            )}
-          </Stack>
-        )}
+              {displayIsTheApplicantPlanningToRetireBeforeTheCompletionOfTheLoanValue &&
+                howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreValue ===
+                  LendersIntegrationsPepperEnumApplicantNccpLoanRepaymentMethod.Other && (
+                  <FieldWrapper
+                    fieldId={'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther'}
+                    label={''}
+                    counter
+                    length={howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOtherValue.length}
+                    maxLength={1000}
+                    error={!!getValidation('How is the Applicant Planning to Pay the Loan if Retiring Details')}
+                    errorMessage={getValidation('How is the Applicant Planning to Pay the Loan if Retiring Details')}
+                    renderField={(error, id) => (
+                      <TextField
+                        id={id}
+                        multiline
+                        error={error}
+                        rows={3}
+                        {...register('howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther')}
+                        placeholder="Other reason"
+                      />
+                    )}
+                  />
+                )}
+            </Stack>
+          )}
       </Stack>
     </Stack>
   );

@@ -4,7 +4,7 @@ import { EnablementDirectIntegrationsEnumsLenderSpecificForm } from '@nodifi/typ
 import { useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useLenderSpecificForm } from '../../../../../hooks';
-import { pepperConsumerSchema, PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+import { pepperConsumerSchema, PepperConsumerSchemaType } from '../../../../../schemas';
 import { LenderSpecificFormProps } from '../../../../../types';
 import { DirectDebitSection } from './DirectDebitSection.component';
 import { DisclaimersSection } from './DisclaimersSection.component';

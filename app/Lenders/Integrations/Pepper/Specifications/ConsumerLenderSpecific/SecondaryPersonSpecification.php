@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific;
 
 use App\Enums\TermSlug;
 use App\Models\Application\Person;
+use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
 
 class SecondaryPersonSpecification extends ValidatorSpecification
@@ -46,5 +47,10 @@ class SecondaryPersonSpecification extends ValidatorSpecification
                 'accepted' => "The :attribute for {$this->person->display_name} must be accepted.",
             ],
         ];
+    }
+
+    public function transform(SpecificationMessage $message, string $field, string $errorName, string $errorMessage): SpecificationMessage
+    {
+        return $message->model($this->person);
     }
 }

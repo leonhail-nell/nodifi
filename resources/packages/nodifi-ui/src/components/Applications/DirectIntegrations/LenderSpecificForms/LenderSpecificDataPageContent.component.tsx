@@ -1,4 +1,5 @@
-import { Alert, Divider, Stack, Typography } from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Divider, Stack, Typography } from '@mui/material';
 import {
   EnablementDirectIntegrationsEnumsLenderSpecificForm,
   TypeOfEnablementDirectIntegrationsEnumsLenderSpecificForm,
@@ -7,6 +8,7 @@ import { ComponentType, useCallback, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useGetDirectIntegration, useGetLenderSpecificData, useUpdateLenderSpecificData } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
+import { LenderSpecificFormProvider } from '../../../../providers/LenderSpecificFormProvider';
 import { LenderSpecificFormHandleSubmit, LenderSpecificFormProps } from '../../../../types';
 import { PageActions } from '../../../common/Page/PageActions.component';
 import { PageContainer } from '../../../common/Page/PageContainer.component';
@@ -28,6 +30,8 @@ export const LenderSpecificDataPageContent = () => {
 
   const { addNotification } = useNotifications();
 
+  const [hasSavedChanges, setHasSavedChanges] = useState(false);
+
   const { data: directIntegrationData, isSuccess: isDirectIntegrationSuccess } = useGetDirectIntegration(application);
 
   const { data: lenderSpecificData, isSuccess: isLenderSpecificDataSuccess } = useGetLenderSpecificData(application);
@@ -46,6 +50,8 @@ export const LenderSpecificDataPageContent = () => {
       console.error('The page cannot save changes as it is missing callback dependencies.');
       return;
     }
+
+    setHasSavedChanges(true);
 
     handleSubmit(
       (data) => {
@@ -91,9 +97,42 @@ export const LenderSpecificDataPageContent = () => {
         isLoading={!isDirectIntegrationSuccess || !isLenderSpecificDataSuccess || !LenderForm}
       >
         <SubmissionSummary />
+
+        {hasSavedChanges && !!lenderSpecificData?.validation.length && (
+          <Alert
+            severity="warning"
+            sx={{
+              '& .MuiAlert-icon': {
+                mt: 1.5,
+              },
+              '& .MuiAlert-message': {
+                width: '100%',
+                overflow: 'hidden',
+              },
+            }}
+          >
+            <Accordion disableGutters elevation={0} sx={{ backgroundColor: 'transparent' }}>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 0 }}>
+                <Typography variant="body2">
+                  {lenderSpecificData.validation.length > 1
+                    ? `Please note there are ${lenderSpecificData.validation.length} invalid fields which are required prior to submission.`
+                    : 'Please note there is an invalid field which is required prior to submission.'}
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails sx={{ p: 0, paddingBottom: 2, width: '100%' }}>
+                {lenderSpecificData?.validation?.map((message, index) => (
+                  <Typography key={index}>{message.message}</Typography>
+                ))}
+              </AccordionDetails>
+            </Accordion>
+          </Alert>
+        )}
+
         <Divider />
 
-        {LenderForm && <LenderForm setHandleSubmit={setSubmissionHandler} />}
+        <LenderSpecificFormProvider hasSavedChanges={hasSavedChanges}>
+          {LenderForm && <LenderForm setHandleSubmit={setSubmissionHandler} />}
+        </LenderSpecificFormProvider>
       </PageContent>
 
       <PageActions
@@ -101,24 +140,22 @@ export const LenderSpecificDataPageContent = () => {
           text: 'Save Changes',
           onClick: handleSaveChanges,
           buttonProps: {
+            color: 'secondary',
             variant: 'light',
             loading: isSavingChanges,
           },
         }}
         bottomContent={
           <>
-            {isLenderSpecificDataSuccess && !!lenderSpecificData.validation.length && (
+            {hasSavedChanges && !!lenderSpecificData?.validation.length && (
               <Alert severity="info">
-                <Stack spacing={2}>
-                  <Typography variant="body2">
-                    Please note there are invalid fields which are required prior to submission:
+                <Stack spacing={1}>
+                  <Typography variant="body2">Your changes have been saved.</Typography>
+                  <Typography>
+                    {lenderSpecificData.validation.length > 1
+                      ? `Please note there are ${lenderSpecificData.validation.length} invalid fields which are required prior to submission.`
+                      : 'Please note there is an invalid field which is required prior to submission.'}
                   </Typography>
-
-                  <Stack>
-                    {lenderSpecificData.validation.map((message, index) => (
-                      <Typography key={index}>{message.message}</Typography>
-                    ))}
-                  </Stack>
                 </Stack>
               </Alert>
             )}

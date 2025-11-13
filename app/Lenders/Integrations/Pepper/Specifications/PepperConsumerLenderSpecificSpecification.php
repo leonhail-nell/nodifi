@@ -28,14 +28,19 @@ class PepperConsumerLenderSpecificSpecification extends Specification
                 return new PrimaryApplicantSpecification($primaryPerson)
                     ->and(new Pepper\Person($primaryPerson)
                         ->employments()
-                        ->reject->isPrevious()
                         ->map(fn ($income) => new IncomeSpecification($income))
                         ->values()
                     );
             })
-            ->if(filled($secondaryPerson), function () use ($secondaryPerson) {
+            ->if(filled($secondaryPerson) && $secondaryPerson->isApplicant(), function () use ($secondaryPerson) {
                 /** @var \App\Models\Application\Person $secondaryPerson */
-                return new SecondaryPersonSpecification($secondaryPerson);
+                return new SecondaryPersonSpecification($secondaryPerson)
+                    ->and(new Pepper\Person($secondaryPerson)
+                        ->employments()
+                        ->reject->isPrevious()
+                        ->map(fn ($income) => new IncomeSpecification($income))
+                        ->values()
+                    );
             })
             ->run();
     }

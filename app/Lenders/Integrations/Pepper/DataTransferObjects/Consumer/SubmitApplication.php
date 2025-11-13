@@ -83,6 +83,7 @@ final class SubmitApplication extends DataTransferObject
                 ? $application
                     ->lenderSubmissions
                     ->filter->isSuccessful()
+                    ->filter->isActive()
                     ->filter->isForLender(LenderSlug::Pepper)
                     ->sortByDesc->created_at
                     ->first()

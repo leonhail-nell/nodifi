@@ -51,8 +51,6 @@ class ApplicantNccp extends DataTransferObject
     {
         $person = $application->primaryApplicant() ?: throw ApplicationException::noPrimaryApplicant($application);
 
-        $refinancePurpose = RefinancePurpose::tryFromNull($person->lender_pepper_reduced_payment);
-
         $anyForeseeableChangesImpactingLoanRepayment = new Pepper\Application($application)->anyForeseeableChangesImpactingLoanRepayment();
 
         $typeOfChangeExpected = $anyForeseeableChangesImpactingLoanRepayment
@@ -78,10 +76,8 @@ class ApplicantNccp extends DataTransferObject
             'increaseInLoanAmountForFinancingCostOfInsurance' => (bool) ($person->lender_pepper_increase_loan_amount),
             'balloonPaymentAtTheEndOfTheLoan' => (bool) ($person->lender_pepper_is_balloon_payment),
             'whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm' => BalloonRepaymentIntent::tryFromNull($person->lender_pepper_balloon_payment),
-            'whyAreYouLookingAtRefinancing' => $refinancePurpose,
-            'detailedReasonForRefinancing' => $refinancePurpose?->isOther()
-                ? $person->lender_pepper_detailed_reason_for_refinance
-                : null,
+            'whyAreYouLookingAtRefinancing' => RefinancePurpose::tryFromNull($person->lender_pepper_reduced_payment),
+            'detailedReasonForRefinancing' => $person->lender_pepper_detailed_reason_for_refinance,
             'isApplicantPlanningToRetireBeforeLoanCompletion' => filled($person->lender_pepper_is_planning_to_retire)
                 ? (bool) $person->lender_pepper_is_planning_to_retire
                 : null,

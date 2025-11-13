@@ -170,7 +170,7 @@ class PepperConsumer implements LenderSpecifics
                 'present',
                 'array',
             ],
-            'people.*.id' => [
+            'people.*.personId' => [
                 'required',
                 'string',
                 Rule::exists(Person::class, 'id'),
@@ -261,7 +261,7 @@ class PepperConsumer implements LenderSpecifics
         ]);
 
         $request->collect('people')->each(function ($personPayload) use ($application, $request) {
-            $person = $application->people->first->hasKey($personPayload['id']);
+            $person = $application->people->first->hasKey($personPayload['personId']);
 
             if (is_null($person)) {
                 return;

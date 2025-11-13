@@ -233,6 +233,11 @@ class LenderSubmission extends Model
         return LenderSubmissionStatus::tryFrom($this->status)?->equals(LenderSubmissionStatus::lenderSubmissionSuccessful()) ?: false;
     }
 
+    public function isActive(): bool
+    {
+        return (bool) $this->active;
+    }
+
     public function isForLender(LenderSlug $lender): bool
     {
         return $this->lender?->slug === $lender->value;

@@ -1,13 +1,16 @@
 import { Box, FormControlLabel, Stack, Typography } from '@mui/material';
+import { EnablementDirectIntegrationsEnumsLenderSpecificForm } from '@nodifi/types';
 import { marked } from 'marked';
 import { useFormContext } from 'react-hook-form';
-import { CheckboxField } from '../../../../../components';
-import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+import { CheckboxField, FieldWrapper } from '../../../../../components';
+import { useLenderSpecificForm } from '../../../../../hooks';
+import { PepperConsumerSchemaType } from '../../../../../schemas';
 
 export const DisclaimersSection = () => {
   const { control, watch } = useFormContext<PepperConsumerSchemaType>();
 
   const terms = watch('terms');
+  const { getValidation } = useLenderSpecificForm(EnablementDirectIntegrationsEnumsLenderSpecificForm.PepperConsumer);
 
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
@@ -16,20 +19,28 @@ export const DisclaimersSection = () => {
       </Stack>
       <Stack direction={{ sm: 'column', md: 'row' }} flexGrow={1} spacing={3}>
         {terms && (
-          <FormControlLabel
-            label={
-              <Box
-                dangerouslySetInnerHTML={{ __html: marked.parse(terms) }}
-                sx={{
-                  whiteSpace: 'break-spaces',
-                  '& > p:first-of-type': {
-                    marginTop: 0,
-                  },
-                }}
+          <FieldWrapper
+            label=""
+            fieldId="hasAcceptedTerms"
+            error={!!getValidation('Broker Declaration')}
+            errorMessage={getValidation('Broker Declaration')}
+            renderField={() => (
+              <FormControlLabel
+                label={
+                  <Box
+                    dangerouslySetInnerHTML={{ __html: marked.parse(terms) }}
+                    sx={{
+                      whiteSpace: 'break-spaces',
+                      '& > p:first-of-type': {
+                        marginTop: 0,
+                      },
+                    }}
+                  />
+                }
+                data-testid={`hasAcceptedTerms`}
+                control={<CheckboxField control={control} name={'hasAcceptedTerms'} sx={{ alignSelf: 'start' }} />}
               />
-            }
-            data-testid={`hasAcceptedTerms`}
-            control={<CheckboxField control={control} name={'hasAcceptedTerms'} sx={{ alignSelf: 'start' }} />}
+            )}
           />
         )}
       </Stack>

@@ -38,7 +38,7 @@ final class PrimaryIndividualApplicant extends Applicant
             'driversLicence' => $person->hasDriversLicence()
                 ? DriversLicence::fromModel($person)
                 : null,
-            'email' => $person->email,
+            'email' => $person->email ?: '',
             'employments' => self::getEmployments($person),
             'firstName' => $person->first_name,
             'gender' => Gender::fromNodifi($person->gender),

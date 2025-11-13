@@ -48,6 +48,9 @@ class LoanSpecification extends ValidatorSpecification
             'No Financed Policies' => [
                 'accepted',
             ],
+            'Risk Tier' => [
+                'required',
+            ],
         ];
     }
 
@@ -65,6 +68,7 @@ class LoanSpecification extends ValidatorSpecification
                 ->contains->hasTerm(TermSlug::PepperBrokerDeclaration001),
             'No Financed Policies' => (! $this->application->loan?->lender->pepper->submissionRequired)
                 || $this->application->policies->doesntContain(fn ($policy) => $policy->is_financed),
+            'Risk Tier' => $this->application->loan?->lender_pepper_risk_tier,
         ];
     }
 

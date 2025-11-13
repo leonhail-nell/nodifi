@@ -12,6 +12,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class MessageData extends Data
 {
     public function __construct(
+        public string $id,
         public string $name,
         public string $message,
         public bool $isFailure,
@@ -21,6 +22,7 @@ class MessageData extends Data
         SpecificationMessage $message,
     ): self {
         return new self(
+            id: $message->entity?->id ?: '',
             name: $message->name,
             message: $message->message,
             isFailure: $message->severity->isFailure(),

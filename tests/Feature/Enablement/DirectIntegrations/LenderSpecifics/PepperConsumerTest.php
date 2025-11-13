@@ -132,7 +132,7 @@ it('returns lender-specific data', function () {
             'has_changing_circumstances' => true,
         ])
         ->owned()
-        ->consumerIndividualNbs()
+        ->consumerJoint()
         ->create();
 
     $application->owner->userSetting->update([
@@ -179,6 +179,9 @@ it('returns lender-specific data', function () {
         'lender_pepper_detailed_reason_for_refinance' => 'Other refinance purpose.',
         'lender_pepper_residency' => ResidencyStatus::citizen()->value,
     ]);
+
+    $application->primaryApplicant()->incomes()->delete();
+    $application->secondaryPerson()->incomes()->delete();
 
     $income = $application->primaryApplicant()->incomes()->save(Income::factory()->current()->create([
         'kind_id' => Kinds\Income::PAYGEmployment(),
@@ -256,7 +259,7 @@ it('returns lender-specific data', function () {
 
         // People details.
         ->people->toHaveCount(2)
-        ->people->{0}->id->toBe($application->primaryApplicant()->id)
+        ->people->{0}->id->toBe($application->primaryApplicant()->personId)
         ->people->{0}->name->toBe('Foo Bar Baz')
         ->people->{0}->email->toBe('foo@bar.baz')
         ->people->{0}->mobileNumber->toBe('0400 000 000')
@@ -277,6 +280,41 @@ it('returns lender-specific data', function () {
         // Terms and conditions.
         ->terms->toContain('By completing and submitting the application on behalf of the applicant')
         ->hasAcceptedTerms->toBeTrue();
+});
+
+it('returns current and previous employments', function () {
+    $application = Application::factory()
+        ->withBid([
+            'has_changing_circumstances' => true,
+        ])
+        ->owned()
+        ->consumerIndividualNbs()
+        ->create();
+
+    $application->incomes()->delete();
+
+    $application->primaryApplicant()->incomes()->saveMany([
+        Income::factory()->currentPaygEmployment()->create(),
+        Income::factory()->previousPaygEmployment()->create([
+            'employment_job_status' => EmploymentJobStatus::fullTime()->value,
+        ]),
+    ]);
+
+    expect(app(PepperConsumer::class)->data($application->refresh()))
+        ->people->{0}->incomes->toHaveCount(2);
+});
+
+it('does not return the NBS, as they have no lender-specific data', function () {
+    $application = Application::factory()
+        ->withBid([
+            'has_changing_circumstances' => true,
+        ])
+        ->owned()
+        ->consumerIndividualNbs()
+        ->create();
+
+    expect(app(PepperConsumer::class)->data($application->refresh()))
+        ->people->toHaveCount(1);
 });
 
 it('runs the lender-specific data specification on a valid application', function () {
@@ -328,7 +366,7 @@ it('saves lender-specific data', function () {
         'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => 'Updated retiring reason',
         'people' => [
             [
-                'id' => $application->primaryApplicant()->id,
+                'personId' => $application->primaryApplicant()->id,
                 'residencyStatus' => ResidencyStatus::pr()->value,
                 'hasAcceptedTerms' => true,
                 'incomes' => [
@@ -340,7 +378,7 @@ it('saves lender-specific data', function () {
                 ],
             ],
             [
-                'id' => $application->secondaryPerson()->id,
+                'personId' => $application->secondaryPerson()->id,
                 'residencyStatus' => ResidencyStatus::citizen()->value,
                 'hasAcceptedTerms' => false,
                 'incomes' => [],
@@ -422,7 +460,7 @@ it('handles empty fields', function () {
         'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => null,
         'people' => [
             [
-                'id' => $application->primaryApplicant()->id,
+                'personId' => $application->primaryApplicant()->id,
                 'residencyStatus' => null,
                 'hasAcceptedTerms' => null,
                 'incomes' => [
@@ -644,7 +682,7 @@ it('validates lender-specific data', function (array $data, array $expected) {
             'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => null,
             'people' => [
                 [
-                    'id' => '999',
+                    'personId' => '999',
                     'residencyStatus' => 'not an enum',
                     'hasAcceptedTerms' => null,
                     'incomes' => [
@@ -694,7 +732,7 @@ it('validates lender-specific data', function (array $data, array $expected) {
             'howWouldTheApplicantProposeToRepayTheLoanIfTheyAre65YearsOldOrMoreOther' => null,
             'people' => [
                 [
-                    'id' => 'not an id',
+                    'personId' => 'not an id',
                     'residencyStatus' => null,
                     'hasAcceptedTerms' => null,
                     'incomes' => [
@@ -708,7 +746,7 @@ it('validates lender-specific data', function (array $data, array $expected) {
             ],
         ],
         'expected' => [
-            'people.0.id',
+            'people.0.personId',
             'people.0.incomes.0.id',
         ],
     ],

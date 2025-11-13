@@ -19,7 +19,7 @@ class PepperConsumerPersonData extends Data
     public string $terms;
 
     public function __construct(
-        public string $id,
+        public string $personId,
         public string $name,
         public string $email,
         public string $mobileNumber,
@@ -37,7 +37,7 @@ class PepperConsumerPersonData extends Data
     public static function fromPerson(Person $person): self
     {
         return new self(
-            id: $person->id,
+            personId: $person->id,
             name: $person->display_name,
             email: $person->email ?: '',
             mobileNumber: AustralianPhoneNumber::format($person->mobile_phone ?: ''),
@@ -45,7 +45,6 @@ class PepperConsumerPersonData extends Data
             residencyStatus: ResidencyStatus::tryFromNull($person->lender_pepper_residency),
             incomes: new Pepper\Person($person)
                 ->employments()
-                ->reject->isPrevious()
                 ->map(PepperConsumerIncomeData::fromIncome(...))
                 ->values()
                 ->all(),

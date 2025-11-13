@@ -1,7 +1,7 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 import { FieldWrapper, TextEditorField } from '../../../../../components';
-import { PepperConsumerSchemaType } from '../../../../../schemas/LenderSpecificData.schema';
+import { PepperConsumerSchemaType } from '../../../../../schemas';
 
 export const LenderNotesSection = () => {
   const {

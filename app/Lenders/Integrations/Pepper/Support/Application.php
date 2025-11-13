@@ -18,4 +18,13 @@ class Application
             default => null,
         };
     }
+
+    public function requiresRetirementDisclaimer(): bool
+    {
+        return $this
+            ->application
+            ->peopleOnPartTree()
+            ->filter->isApplicant()
+            ->contains(fn ($person) => new Person($person)->requiresRetirementDisclaimer());
+    }
 }

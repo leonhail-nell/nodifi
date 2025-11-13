@@ -1,11 +1,14 @@
 import { TypeOfEnablementDirectIntegrationsEnumsLenderSpecificForm } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { useLenderSpecificFormProviderContext } from '../../providers/LenderSpecificFormProvider';
 import { useGetLenderSpecificData } from './useGetLenderSpecificData';
 
 export const useLenderSpecificForm = <TForm extends TypeOfEnablementDirectIntegrationsEnumsLenderSpecificForm>(
   form: TForm
 ) => {
+  const { hasSavedChanges } = useLenderSpecificFormProviderContext();
+
   const { application } = useParams();
 
   const { data, ...rest } = useGetLenderSpecificData(application);
@@ -24,7 +27,17 @@ export const useLenderSpecificForm = <TForm extends TypeOfEnablementDirectIntegr
 
   const lenderSpecificData = useMemo(() => (isValidData(data?.data) ? data.data : undefined), [data, isValidData]);
 
+  const getValidation = useCallback(
+    (name: string, id?: string) => {
+      if (!hasSavedChanges) return;
+
+      return data?.validation.find((v) => v.name === name && (id === undefined || v.id === id))?.message;
+    },
+    [data, hasSavedChanges]
+  );
+
   return {
+    getValidation,
     data: lenderSpecificData,
     ...rest,
   };

@@ -67,7 +67,7 @@ it('maps the fields when they are populated', function () {
         ->howTheApplicantProposeToRepayTheLoan->response->toBe(LoanRepaymentMethod::pension()->value)
         ->howTheApplicantProposeToRepayTheLoan->details->toBeNull()
         ->whyAreYouLookingAtRefinancing->toBe(RefinancePurpose::dissatisfiedWithExisting()->value)
-        ->detailedReasonForRefinancing->toBeNull();
+        ->detailedReasonForRefinancing->toBe('Other refinance purpose.');
 });
 
 it('maps "other" fields when required', function () {
