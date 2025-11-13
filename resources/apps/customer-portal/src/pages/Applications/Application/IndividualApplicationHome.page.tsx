@@ -15,17 +15,19 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   StyledCard,
   useNavigation,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const IndividualApplicationHome = () => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => navigate(paths.applications.href()),
     navigateLabel: 'Applications',
@@ -46,10 +48,6 @@ const IndividualApplicationHome = () => {
   );
 
   const handleSubmitApplication = () => {
-    if (!application) {
-      console.error('Application ID is missing. Cannot submit application.');
-      return;
-    }
     submitApplication(application, {
       onSuccess: () => {
         addNotification({
@@ -70,8 +68,8 @@ const IndividualApplicationHome = () => {
     return applicationData?.bankStatementRequests && applicationData.bankStatementRequests.length > 0;
   }, [applicationData?.bankStatementRequests]);
 
-  if (!application || !applicationData) {
-    return null;
+  if (!applicationData) {
+    return <PageLoader isLoading />;
   }
 
   return (
@@ -201,9 +199,24 @@ const IndividualApplicationHome = () => {
           </Stack>
         )}
 
+        {applicationData.showDocumentCollection && (
+          <Stack spacing={2}>
+            <Typography variant={'h3'}>Document Collection</Typography>
+
+            <Typography color={'textSecondary'} variant={'small'}>
+              Please review and upload the documentation required for the finance application.
+            </Typography>
+
+            <ApplicationHomeNavButton
+              label={'Upload Documents'}
+              to={paths.applications.application.individual.documentCollection.href(application)}
+            />
+          </Stack>
+        )}
+
         {hasBankStatementRequests && (
           <Stack spacing={2}>
-            <Typography variant={'h4'}>Bank Statements</Typography>
+            <Typography variant={'h3'}>Bank Statements</Typography>
 
             <Stack spacing={3}>
               <Stack spacing={1}>

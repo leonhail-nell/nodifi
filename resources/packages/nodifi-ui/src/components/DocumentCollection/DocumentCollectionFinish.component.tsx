@@ -3,6 +3,7 @@ import WarningAmberOutlined from '@mui/icons-material/WarningAmberOutlined';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { RefObject } from 'react';
 import { DocumentCollectionFinishStates, TypeOfDocumentCollectionFinishStates } from '../../constants';
+import { usePlatformContext } from '../../providers';
 import { UploadedDocumentCollectionSubject } from '../../types';
 import { Motion } from '../common/Motion';
 import { UploadDocumentFile } from './UploadDocumentFile.component';
@@ -22,6 +23,8 @@ export const DocumentCollectionFinish = ({
   state,
   scrollRef,
 }: DocumentCollectionFinishProps) => {
+  const { isCustomerPortal } = usePlatformContext();
+
   return (
     <Stack
       spacing={4}
@@ -101,7 +104,11 @@ export const DocumentCollectionFinish = ({
           <Stack height="100%" spacing={2} justifyContent={'center'}>
             <Typography variant="h3">Thank You!</Typography>
 
-            <Typography>Your documents have been uploaded successfully. You may now close this window.</Typography>
+            <Typography>
+              {isCustomerPortal
+                ? 'Your documents have been uploaded successfully.'
+                : 'Your documents have been uploaded successfully. You may now close this window.'}
+            </Typography>
           </Stack>
         </Motion>
       )}

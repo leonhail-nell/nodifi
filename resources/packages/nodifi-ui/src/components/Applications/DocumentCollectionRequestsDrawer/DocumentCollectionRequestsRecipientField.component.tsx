@@ -1,4 +1,13 @@
-import { Autocomplete, createFilterOptions, FilterOptionsState, List, TextField, Typography } from '@mui/material';
+import LinkIcon from '@mui/icons-material/Link';
+import {
+  Autocomplete,
+  createFilterOptions,
+  FilterOptionsState,
+  List,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { isValidAustralianMobileNumber } from '@nodifi/utils';
 import { Children, cloneElement, isValidElement, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
@@ -9,12 +18,10 @@ import { DocumentCollectionRequestsRecipientListItem } from './DocumentCollectio
 
 interface DocumentCollectionRequestsRecipientFieldProps {
   options: DocumentCollectionSendToOptionsType[];
-  onChange: () => void;
 }
 
 export const DocumentCollectionRequestsRecipientField = ({
   options,
-  onChange,
 }: DocumentCollectionRequestsRecipientFieldProps) => {
   const {
     setValue,
@@ -22,9 +29,9 @@ export const DocumentCollectionRequestsRecipientField = ({
     formState: { errors },
   } = useFormContext<DocumentCollectionRequestsFormSchemaType>();
 
-  const [sendToPhoneValue] = useWatch({
+  const [sendToPhoneValue, subjectsValue] = useWatch({
     control,
-    name: ['sendToPhone'],
+    name: ['sendToPhone', 'subjects'],
   });
 
   const sendToFilterOptions = useMemo(() => {
@@ -40,6 +47,9 @@ export const DocumentCollectionRequestsRecipientField = ({
           id: params.inputValue,
           name: `Send to "${params.inputValue}"`,
           isExternal: true,
+          existingRequest: null,
+          hasRequestsViaEmail: false,
+          hasRequestsViaPhone: false,
         });
       }
 
@@ -69,17 +79,31 @@ export const DocumentCollectionRequestsRecipientField = ({
                 return option.phone ? `${option.name} - ${option.phone}` : `${option.name} - ${option.email}`;
               }}
               onChange={(_, data) => {
-                handleChange(typeof data === 'string' ? data : data.id);
-                setValue('isExternal', false);
-                setValue('sendToPhone', typeof data !== 'string' && !!data.phone);
-                onChange();
+                const isPreviousRecipient = typeof data !== 'string';
+
+                handleChange(isPreviousRecipient ? data.id : data);
+                setValue('isExternal', isPreviousRecipient && data.name === 'Other' && data.existingRequest === null);
+                setValue('sendToPhone', isPreviousRecipient && !!data.phone);
+
+                if (isPreviousRecipient && !!data.existingRequest) {
+                  subjectsValue.forEach((subject, index) => {
+                    const existingSubject = data.existingRequest?.subjects.find((s) => s.id === subject.id);
+                    setValue(
+                      `subjects.${index}.requestedDocuments`,
+                      existingSubject ? existingSubject.requestedDocuments : []
+                    );
+                  });
+                } else {
+                  subjectsValue.forEach((_, index) => {
+                    setValue(`subjects.${index}.requestedDocuments`, []);
+                  });
+                }
               }}
               onInputChange={(_, inputValue, reason) => {
                 if (reason === 'input') {
                   handleChange(inputValue);
                   setValue('isExternal', true);
                   setValue('sendToPhone', isValidAustralianMobileNumber(inputValue));
-                  onChange();
                 }
               }}
               value={options?.find((o) => o.id === value && sendToPhoneValue === !!o.phone) ?? value}
@@ -93,15 +117,20 @@ export const DocumentCollectionRequestsRecipientField = ({
                   email={option.email}
                   isExternal={option.isExternal}
                   {...props}
-                  hasRequestsViaEmail={option.hasRequestsViaEmail}
-                  hasRequestsViaPhone={option.hasRequestsViaPhone}
+                  hasRequestsViaEmail={option.hasRequestsViaEmail && option.name === 'Other'}
+                  hasRequestsViaPhone={option.hasRequestsViaPhone && option.name === 'Other'}
                 />
               )}
               renderGroup={(params) => (
                 <List key={params.key} disablePadding>
-                  <Typography color="text.secondary" pl={2}>
-                    {params.group}
-                  </Typography>
+                  <Stack direction={'row'} gap={1} alignItems={'center'} pl={2}>
+                    <Typography color={'text.secondary'}>{params.group}</Typography>
+                    {params.group !== 'Other' &&
+                      !params.group.includes('Send to ') &&
+                      (options[params.key].hasRequestsViaPhone || options[params.key].hasRequestsViaEmail) && (
+                        <LinkIcon color={'primary'} fontSize={'small'} />
+                      )}
+                  </Stack>
                   {Children.map(params.children, (child) =>
                     isValidElement(child) ? <List disablePadding>{cloneElement(child)}</List> : child
                   )}

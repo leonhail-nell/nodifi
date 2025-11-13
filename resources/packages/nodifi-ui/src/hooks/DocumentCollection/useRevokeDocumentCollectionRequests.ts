@@ -16,6 +16,9 @@ export const useRevokeDocumentCollectionRequests = () => {
       clientApi.post(`applications/${application}/enablement/document-collection/${documentCollectionRequest}/revoke`),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'document-collection'] });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'client-portal', 'configuration'],
+      });
     },
   });
 };

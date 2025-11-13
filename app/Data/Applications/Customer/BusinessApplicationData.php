@@ -25,6 +25,7 @@ final class BusinessApplicationData extends Data
         public array $bankStatementRequests,
         public bool $factFindLocked,
         public bool $showFactFind,
+        public bool $showDocumentCollection,
         public ?DateTimeImmutable $createdAt,
     ) {}
 
@@ -46,6 +47,7 @@ final class BusinessApplicationData extends Data
                 ?: [],
             factFindLocked: $application->fact_find_locked,
             showFactFind: $applicationUser->fact_find_enabled ?: false,
+            showDocumentCollection: $person?->active_document_collection_request?->is_enabled_in_client_portal ?: false,
             createdAt: $application->created_at,
         );
     }

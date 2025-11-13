@@ -20,6 +20,11 @@ class AuthorizeApplicationForms
         'api.v2.calculators.structured-payments.calculator.create-or-update',
     ];
 
+    const CUSTOMER_LOCKED_ROUTES_WHITELIST = [
+        'api.v2.applications.customer.document-collection.upload',
+        'api.v2.applications.customer.document-collection.finish',
+    ];
+
     public function __invoke(Request $request, Closure $next)
     {
         /** @var \App\Models\Application\Application|null $application */
@@ -48,7 +53,7 @@ class AuthorizeApplicationForms
     private function isLockedRoute(Request $request, Application $application, User $user): bool
     {
         return $this->referrerHasNoAccess($request, $application, $user)
-            || $this->customerHasNoAccess($application, $user);
+            || $this->customerHasNoAccess($request, $application, $user);
     }
 
     private function referrerHasNoAccess(Request $request, Application $application, User $user): bool
@@ -59,9 +64,10 @@ class AuthorizeApplicationForms
             && ! $request->routeIs(self::REFERRER_LOCKED_ROUTES_WHITELIST);
     }
 
-    private function customerHasNoAccess(Application $application, User $user): bool
+    private function customerHasNoAccess(Request $request, Application $application, User $user): bool
     {
         return $user->isCustomerPortalUser()
+            && ! $request->routeIs(self::CUSTOMER_LOCKED_ROUTES_WHITELIST)
             && ($application->fact_find_locked
                 || $application->users()
                     ->where('user_id', $user->id)

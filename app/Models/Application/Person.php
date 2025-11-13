@@ -60,6 +60,7 @@ use Illuminate\Support\Str;
  * @property-read \Carbon\CarbonInterval $total_occupancy_duration
  * @property-read \App\Models\Application\Address|null $current_address
  * @property-read \App\Models\Application\Employment|null $current_employment
+ * @property-read \App\Models\Application\DocumentCollectionRequest|null $active_document_collection_request
  * @property-read \Illuminate\Support\Collection<\App\Models\Application\Income> $secondary_incomes
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
  * @property-read string $display_name
@@ -1140,6 +1141,16 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
                 $this->brokerAcknowledgement?->isSent() => IndividualDetailsStatus::Sent,
                 default => IndividualDetailsStatus::NotSent
             }
+        );
+    }
+
+    protected function activeDocumentCollectionRequest(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->documentCollectionRequests
+                ->filter->is_active
+                ->sortByDesc('created_at')
+                ->first()
         );
     }
 

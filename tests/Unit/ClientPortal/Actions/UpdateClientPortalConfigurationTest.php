@@ -5,6 +5,9 @@ declare(strict_types=1);
 use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Actions\UpdateClientPortalConfiguration;
 use App\ClientPortal\Data\BankStatementInput;
+use App\DocumentCollection\Data\Requests\RequestedDocumentData;
+use App\DocumentCollection\Data\Requests\SubjectData;
+use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationUser;
 use App\Models\Application\BankStatementRequest;
@@ -45,10 +48,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
         );
 
         $this->action->__invoke(
-            $this->application,
-            $this->person,
-            true,
-            collect([$bankStatementInput])
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect([$bankStatementInput]),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         $applicationUser = ApplicationUser::where('application_id', $this->application->id)
@@ -71,10 +77,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
         );
 
         $this->action->__invoke(
-            $this->application,
-            $this->person,
-            false,
-            collect([$bankStatementInput])
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: false,
+            bankStatementRequests: collect([$bankStatementInput]),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         $applicationUser = ApplicationUser::where('application_id', $this->application->id)
@@ -95,10 +104,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
         $initialCount = BankStatementRequest::where('application_id', $this->application->id)->count();
 
         $this->action->__invoke(
-            $this->application,
-            $this->person,
-            true,
-            collect([$bankStatementInput])
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect([$bankStatementInput]),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         expect(BankStatementRequest::where('application_id', $this->application->id)->count())
@@ -123,10 +135,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
         $initialCount = BankStatementRequest::where('application_id', $this->application->id)->count();
 
         $this->action->__invoke(
-            $this->application,
-            $this->person,
-            true,
-            collect([$individualInput, $businessInput])
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect([$individualInput, $businessInput]),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         expect(BankStatementRequest::where('application_id', $this->application->id)->count())
@@ -148,10 +163,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
         );
 
         $this->action->__invoke(
-            $this->application,
-            $this->person,
-            false,
-            collect([$revokeInput])
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: false,
+            bankStatementRequests: collect([$revokeInput]),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         expect($existingRequest->fresh()->is_revoked)->toBeTrue();
@@ -166,10 +184,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
         );
 
         $result = $this->action->__invoke(
-            $this->application,
-            $this->person,
-            true,
-            collect([$bankStatementInput])
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect([$bankStatementInput]),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         expect($result)->toBeInstanceOf(Person::class)
@@ -178,10 +199,13 @@ describe(UpdateClientPortalConfiguration::class, function () {
 
     it('handles empty bank statement requests collection', function () {
         $this->action->__invoke(
-            $this->application,
-            $this->person,
-            true,
-            collect()
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect(),
+            documentCollectionEnabled: false,
+            individuals: collect(),
+            entities: collect(),
         );
 
         $applicationUser = ApplicationUser::where('application_id', $this->application->id)
@@ -189,5 +213,95 @@ describe(UpdateClientPortalConfiguration::class, function () {
             ->first();
 
         expect($applicationUser->fact_find_enabled)->toBeTrue();
+    });
+
+    it('handles empty document collection requests', function () {
+        $this->action->__invoke(
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect(),
+            documentCollectionEnabled: true,
+            individuals: collect(),
+            entities: collect(),
+        );
+
+        $applicationUser = ApplicationUser::where('application_id', $this->application->id)
+            ->where('person_id', $this->person->id)
+            ->first();
+
+        expect($applicationUser->fact_find_enabled)->toBeTrue();
+    });
+
+    it('creates a document collection request for an business subject', function () {
+        $this->action->__invoke(
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect(),
+            documentCollectionEnabled: true,
+            individuals: collect(),
+            entities: collect([
+                new SubjectData(
+                    id: $this->business->id,
+                    requestedDocuments: [
+                        new RequestedDocumentData(
+                            type: DocumentType::Passport,
+                            name: '',
+                            description: '',
+                        ),
+                    ],
+                ),
+            ]),
+        );
+
+        $applicationUser = ApplicationUser::where('application_id', $this->application->id)
+            ->where('person_id', $this->person->id)
+            ->first();
+
+        expect($applicationUser->fact_find_enabled)->toBeTrue();
+
+        expect($this->person->active_document_collection_request)
+            ->is_enabled_in_client_portal->toBeTrue()
+            ->subjects->count()->toBe(1)
+            ->subjects->first()->isForBusiness($this->business)->toBeTrue()
+            ->subjects->first()->documents->count()->toBe(1)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::Passport);
+    });
+
+    it('creates a document collection request for an individual subject', function () {
+        $this->action->__invoke(
+            application: $this->application,
+            person: $this->person,
+            factFindEnabled: true,
+            bankStatementRequests: collect(),
+            documentCollectionEnabled: true,
+            individuals: collect([
+                new SubjectData(
+                    id: $this->person->id,
+                    requestedDocuments: [
+                        new RequestedDocumentData(
+                            type: DocumentType::Passport,
+                            name: '',
+                            description: '',
+                        ),
+                    ],
+                ),
+            ]),
+            entities: collect(),
+        );
+
+        $applicationUser = ApplicationUser::where('application_id', $this->application->id)
+            ->where('person_id', $this->person->id)
+            ->first();
+
+        expect($applicationUser->fact_find_enabled)->toBeTrue();
+
+        expect($this->person->active_document_collection_request)
+            ->is_enabled_in_client_portal->toBeTrue()
+            ->subjects->count()->toBe(1)
+            ->subjects->first()->isForPerson($this->person)->toBeTrue()
+            ->subjects->first()->documents->count()->toBe(1)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::Passport);
     });
 });

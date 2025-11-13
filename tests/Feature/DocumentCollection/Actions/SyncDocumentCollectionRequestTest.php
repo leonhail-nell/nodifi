@@ -41,7 +41,8 @@ describe(SyncDocumentCollectionRequest::class, function () {
             ->__invoke(
                 documentCollectionRequest: $documentCollectionRequest,
                 individuals: collect([$newIndividual]),
-                entities: collect()
+                entities: collect(),
+                sentToPhone: false,
             ))
             ->toBeInstanceOf(DocumentCollectionRequest::class)
             ->subjects->count()->toBe(1)
@@ -80,9 +81,53 @@ describe(SyncDocumentCollectionRequest::class, function () {
             ->__invoke(
                 documentCollectionRequest: $documentCollectionRequest,
                 individuals: collect([$newIndividual]),
-                entities: collect()
+                entities: collect(),
+                sentToPhone: false
             ))
             ->toBeInstanceOf(DocumentCollectionRequest::class)
+            ->subjects->count()->toBe(1)
+            ->subjects->first()->isForPerson($newPerson)->toBeTrue()
+            ->subjects->first()->documents->count()->toBe(1)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::DriversLicence);
+    });
+
+    it('allows an update viaPhone on existing document collection request when for an individual', function () {
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application = Application::factory()
+                ->consumerIndividual()
+                ->create()
+            )
+            ->withRecipient($individual = $application->primaryApplicant())
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($individual)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create([
+                'via_phone' => false,
+            ]);
+
+        $application->people()->save($newPerson = Person::factory()->create());
+
+        $newIndividual = SubjectData::fromPersistDocumentCollectionRequest([
+            'id' => $newPerson->id,
+            'requestedDocuments' => [
+                [
+                    'type' => DocumentType::DriversLicence->value,
+                ],
+            ],
+        ]);
+
+        expect(app(SyncDocumentCollectionRequest::class)
+            ->__invoke(
+                documentCollectionRequest: $documentCollectionRequest,
+                individuals: collect([$newIndividual]),
+                entities: collect(),
+                sentToPhone: true
+            ))
+            ->toBeInstanceOf(DocumentCollectionRequest::class)
+            ->via_phone->toBeTrue()
             ->subjects->count()->toBe(1)
             ->subjects->first()->isForPerson($newPerson)->toBeTrue()
             ->subjects->first()->documents->count()->toBe(1)

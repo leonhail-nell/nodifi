@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\Calculators\Enums\CalculatorType;
+use App\DocumentCollection\Enums\DocumentType;
+use App\DocumentCollection\Notifications\DocumentsReceived;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
+use App\Models\Application\DocumentCollectionFile;
+use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\Person;
 use App\Models\Application\ReferralHub;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Route;
 use Tests\TenantedTestCase;
 
@@ -474,4 +480,90 @@ describe(AuthorizeApplicationForms::class, function () {
             'status' => 403,
         ],
     ]);
+
+    it('allows the finish of an active document collection request for an application user if the application is locked', function () {
+        Notification::fake();
+
+        $broker = $this->resolveActor('user');
+
+        $customer = User::factory()
+            ->customer()
+            ->active()
+            ->hasAttached($broker->defaultGroup)
+            ->create([
+                'default_group_id' => $broker->default_group_id,
+            ]);
+
+        $application = Application::factory()->consumerIndividual()->create([
+            'guid' => 'test-guid',
+            'owner_user_id' => $broker->id,
+            'fact_find_locked' => 0,
+        ]);
+        $person = Person::factory()->for($application)->create();
+
+        $application->users()->attach($customer, ['fact_find_enabled' => false, 'person_id' => $person->id]);
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->isEnabledInClientPortal()
+            ->create([
+                'id' => 1234,
+            ]);
+
+        postJson(
+            uri: '/api/v2/applications/test-guid/customer/document-collection/1234/finish',
+            headers: $this->authenticateAs($customer)
+        )->assertNoContent();
+
+        Notification::assertSentTo($application->owner, function (DocumentsReceived $notification) use ($documentCollectionRequest) {
+            return $notification instanceof DocumentsReceived && $notification->request->id === $documentCollectionRequest->id;
+        });
+    });
+
+    it('allows the upload of an active document collection request for an application user if the customer application is locked', function () {
+        Notification::fake();
+        Storage::fake();
+        Queue::fake();
+
+        $broker = $this->resolveActor('user');
+
+        $customer = User::factory()
+            ->customer()
+            ->active()
+            ->hasAttached($broker->defaultGroup)
+            ->create([
+                'default_group_id' => $broker->default_group_id,
+            ]);
+
+        $application = Application::factory()->consumerIndividual()->create([
+            'guid' => 'test-guid',
+            'owner_user_id' => $broker->id,
+            'fact_find_locked' => 0,
+        ]);
+        $person = Person::factory()->for($application)->create();
+
+        $application->users()->attach($customer, ['fact_find_enabled' => false, 'person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->isEnabledInClientPortal()
+            ->create([
+                'id' => 4321,
+            ]);
+
+        postJson(
+            uri: '/api/v2/applications/test-guid/customer/document-collection/4321/upload',
+            data: [
+                'file' => UploadedFile::fake()->create('test.pdf', 2048),
+                'type' => DocumentType::Payslips,
+                'personId' => $person->id,
+                'isTermsAccepted' => true,
+            ],
+            headers: $this->authenticateAs($customer)
+        )->assertNoContent();
+
+        expect(DocumentCollectionFile::count())->toBeOne();
+    });
 });

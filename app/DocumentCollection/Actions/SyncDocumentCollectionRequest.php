@@ -24,10 +24,15 @@ final readonly class SyncDocumentCollectionRequest
         DocumentCollectionRequest $documentCollectionRequest,
         Collection $individuals,
         Collection $entities,
+        bool $sentToPhone,
         bool $notifyRecipient = false,
     ): DocumentCollectionRequest {
-        DB::transaction(function () use ($documentCollectionRequest, $individuals, $entities) {
+        DB::transaction(function () use ($documentCollectionRequest, $individuals, $entities, $sentToPhone) {
             $documentCollectionRequest->subjects()->delete();
+
+            $documentCollectionRequest->update([
+                'via_phone' => $sentToPhone,
+            ]);
 
             $individuals->each(function (SubjectData $individual) use ($documentCollectionRequest) {
                 $subject = $this->createIndividualSubject($documentCollectionRequest, $individual->id);

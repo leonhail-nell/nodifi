@@ -58,6 +58,7 @@ use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
+use App\DocumentCollection\Http\Controllers\CustomerPortal as CustomerPortalDocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
 use App\Enablement\DirectIntegrations\Http\Middleware\ResolveCurrentDirectIntegration;
 use App\Enablement\DirectIntegrations\Http\Middleware\ResolveLenderSpecifics;
@@ -247,6 +248,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('business', GetCustomerBusinessApplicationController::class)->name('business-application');
                 Route::get('individual', GetCustomerIndividualApplicationController::class)->name('individual-application');
                 Route::post('submit-application', SubmitCustomerApplicationController::class)->name('submit-application');
+
+                Route::prefix('document-collection')->name('document-collection.')->group(function () {
+                    Route::get('/', CustomerPortalDocumentCollection\GetDocumentCollectionRequestController::class)->name('show');
+                    Route::post('{documentCollectionRequest}/upload', CustomerPortalDocumentCollection\UploadDocumentCollectionRequestController::class)->name('upload');
+                    Route::post('{documentCollectionRequest}/finish', CustomerPortalDocumentCollection\FinishDocumentCollectionController::class)->name('finish');
+                });
             });
 
             Route::prefix('{application:guid}/insights')->name('insights.')->group(function () {

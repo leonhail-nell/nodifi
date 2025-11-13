@@ -4,13 +4,18 @@ import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 type ApplicationHomeNavButtonProps = {
-  icon: ReactNode;
+  icon?: ReactNode;
   label: string;
   to: string;
   disabled?: boolean;
 };
 
-export const ApplicationHomeNavButton = ({ icon, label, to, disabled = false }: ApplicationHomeNavButtonProps) => {
+export const ApplicationHomeNavButton = ({
+  icon = null,
+  label,
+  to,
+  disabled = false,
+}: ApplicationHomeNavButtonProps) => {
   return (
     <ButtonBase
       component={Link}
@@ -22,7 +27,7 @@ export const ApplicationHomeNavButton = ({ icon, label, to, disabled = false }: 
       }}
     >
       <Stack width={'100%'} direction={'row'} alignItems={'center'} spacing={1}>
-        {icon}
+        {!!icon && icon}
 
         <Typography variant={'body2'} width={'100%'} textAlign={'left'}>
           {label}

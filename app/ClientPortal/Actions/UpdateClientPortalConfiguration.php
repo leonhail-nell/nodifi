@@ -13,17 +13,35 @@ final readonly class UpdateClientPortalConfiguration
 {
     public function __construct(
         private SaveBankStatementRequests $saveBankStatementRequests,
+        private CreateOrSyncDocumentCollectionRequest $createOrSyncDocumentCollectionRequest,
     ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<int, \App\ClientPortal\Data\BankStatementInput>  $bankStatementRequests
+     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $individuals
+     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $entities
      */
-    public function __invoke(Application $application, Person $person, bool $factFindEnabled, Collection $bankStatementRequests): Person
-    {
+    public function __invoke(
+        Application $application,
+        Person $person,
+        bool $factFindEnabled,
+        bool $documentCollectionEnabled,
+        Collection $bankStatementRequests,
+        Collection $individuals,
+        Collection $entities,
+    ): Person {
         $this->saveBankStatementRequests->__invoke(
             application: $application,
             person: $person,
             bankStatementRequests: $bankStatementRequests
+        );
+
+        $this->createOrSyncDocumentCollectionRequest->__invoke(
+            application: $application,
+            recipient: $person,
+            clientPortalAccessible: $documentCollectionEnabled,
+            individuals: $individuals,
+            entities: $entities,
         );
 
         ApplicationUser::with('person')

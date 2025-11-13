@@ -16,16 +16,25 @@ export const useUpdateClientPortalConfiguration = () => {
       application,
       person,
       factFindEnabled,
+      documentCollectionEnabled,
+      individuals,
+      entities,
       bankStatementRequests,
     }: UseSendOrUpdateClientPortalConfigurationType) =>
       clientApi.patch(`applications/${application}/enablement/client-portal/configuration/update`, {
         personId: person,
         factFindEnabled,
+        documentCollectionEnabled,
+        individuals,
+        entities,
         bankStatementRequests,
       }),
     onSuccess: (_, { application, person }) => {
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'details'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'document-collection'],
       });
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],

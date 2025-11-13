@@ -16,19 +16,26 @@ import {
   PageHeader,
   PageTitleMeta,
   useDocumentCollectionClientExperienceDetails,
+  useFinishDocumentCollection,
   useSequentialDocumentCollectionFileUpload,
   useStepper,
+  useUploadDocumentCollectionDocument,
+  useValidatedParams,
 } from '@nodifi/ui';
+import { FileRequestData } from '@nodifi/ui/src/hooks/DocumentCollection/useSequentialDocumentCollectionFileUpload';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
 
 const ViewDocumentCollectionRequest = () => {
-  const { hashId } = useParams();
+  const { hashId } = useValidatedParams('hashId');
   const { data, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
     useErrorBoundary: true,
   });
-  const { beginUpload, subjects, state, progress } = useSequentialDocumentCollectionFileUpload();
+
+  const { mutateAsync: uploadDocument, progress } = useUploadDocumentCollectionDocument();
+  const { mutateAsync: finishUpload } = useFinishDocumentCollection();
+
+  const { beginUpload, subjects, state } = useSequentialDocumentCollectionFileUpload();
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const stepper = useStepper<DocumentCollectionStepper>({
@@ -115,7 +122,13 @@ const ViewDocumentCollectionRequest = () => {
       uploadSubmit(
         (data) => {
           beginUpload({
-            hashId,
+            onUpload: async (fileData: FileRequestData) => {
+              await uploadDocument({
+                hashId,
+                ...fileData,
+              });
+            },
+            onFinishUpload: () => finishUpload({ hashId }),
             isTermsAccepted,
             files: data.files.filter((file) => file.file.size < DOCUMENT_UPLOAD_MAX_FILE_SIZE),
             onProgress: scrollToBottom,
@@ -125,7 +138,17 @@ const ViewDocumentCollectionRequest = () => {
         (errors) => console.error(errors)
       )();
     }
-  }, [stepper, privacySubmit, uploadSubmit, scrollToBottom, hashId, beginUpload, isTermsAccepted]);
+  }, [
+    stepper,
+    privacySubmit,
+    uploadSubmit,
+    beginUpload,
+    isTermsAccepted,
+    scrollToBottom,
+    uploadDocument,
+    hashId,
+    finishUpload,
+  ]);
 
   const handleReselectFiles = useCallback(() => {
     uploadReset();
@@ -140,7 +163,7 @@ const ViewDocumentCollectionRequest = () => {
     }
   }, [stepper, data]);
 
-  if (!isSuccess || !hashId) {
+  if (!isSuccess) {
     return;
   }
 

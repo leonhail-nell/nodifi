@@ -199,6 +199,13 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                               },
                             ],
                           },
+                          {
+                            path: paths.applications.application.individual.documentCollection.path,
+                            lazy: async () =>
+                              await import('@/pages/Applications/Application/ViewDocumentCollectionRequest.page').then(
+                                convertModule()
+                              ),
+                          },
                         ],
                       },
                       {
@@ -407,6 +414,14 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                           ).then(convertModule()),
                                       },
                                     ],
+                                  },
+                                  {
+                                    path: paths.applications.application.business.entities.structure.documentCollection
+                                      .path,
+                                    lazy: async () =>
+                                      await import(
+                                        '@/pages/Applications/Application/ViewDocumentCollectionRequest.page'
+                                      ).then(convertModule()),
                                   },
                                 ],
                               },

@@ -1,48 +1,26 @@
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import {
-  Box,
-  Button,
-  FormControlLabel,
-  Radio,
-  RadioGroup,
-  RadioGroupProps,
-  Stack,
-  Tooltip,
-  Typography,
-} from '@mui/material';
+import { Box, Button, Stack, Tooltip, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { useFormContext, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { useRevokeDocumentCollectionRequests } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
-import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
-interface DocumentCollectionRequestsExistingRequestsProps extends RadioGroupProps {
-  options: App.DocumentCollection.Data.Responses.ExistingRequestData[];
+interface DocumentCollectionRequestsExistingRequestProps {
+  existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData;
   onReset?: () => void;
-  onChangeRequest?: (existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData | null) => void;
 }
 
 export const DocumentCollectionRequestsExistingRequests = ({
-  options,
+  existingRequest,
   onReset,
-  onChangeRequest,
-  ...rest
-}: DocumentCollectionRequestsExistingRequestsProps) => {
+}: DocumentCollectionRequestsExistingRequestProps) => {
   const { application } = useParams();
   const [copiedValue, setCopiedValue] = useState<string>();
   const { addNotification } = useNotifications();
-  const { control, setValue } = useFormContext<DocumentCollectionRequestsFormSchemaType>();
   const [revokeAccessId, setRevokeAccessId] = useState<number>();
 
   const { mutate: revokeDocumentCollectionRequests, isLoading: isLoadingRevokeDocumentCollectionRequests } =
     useRevokeDocumentCollectionRequests();
-
-  const [subjectsValue] = useWatch({
-    control,
-    name: ['subjects'],
-  });
 
   const handleCopy = useCallback((text: string) => {
     navigator.clipboard.writeText(text);
@@ -73,7 +51,6 @@ export const DocumentCollectionRequestsExistingRequests = ({
         {
           onSuccess: () => {
             handleReset();
-            onChangeRequest?.(null);
 
             addNotification({
               title: 'Successfully revoked client document request.',
@@ -83,81 +60,40 @@ export const DocumentCollectionRequestsExistingRequests = ({
         }
       );
     },
-    [revokeDocumentCollectionRequests, application, handleReset, onChangeRequest, addNotification]
-  );
-
-  const handleChangeExistingRequest = useCallback(
-    (existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData | null) => {
-      if (existingRequest) {
-        subjectsValue.forEach((subject, index) => {
-          const existingSubject = existingRequest.subjects.find((s) => s.id === subject.id);
-          setValue(`subjects.${index}.requestedDocuments`, existingSubject ? existingSubject.requestedDocuments : []);
-        });
-      } else {
-        handleReset();
-      }
-
-      onChangeRequest?.(existingRequest);
-    },
-    [onChangeRequest, setValue, handleReset, subjectsValue]
+    [revokeDocumentCollectionRequests, application, handleReset, addNotification]
   );
 
   return (
     <Box p={2} bgcolor={(theme) => theme.palette.grey[50]} borderRadius={1}>
       <Typography variant="body2">Existing access</Typography>
-      <FieldWrapper
-        fieldId={'existingAccess'}
-        fullWidth
-        disableHelperText
-        renderField={() => (
-          <RadioGroup
-            data-testid={'existing-access-radio-group'}
-            onChange={(_, value) => {
-              handleChangeExistingRequest(options.find((request) => request.id === parseInt(value)) ?? null);
-            }}
-            {...rest}
-          >
-            {options.map((request) => (
-              <Stack direction={'row'} alignItems={'center'} key={request.id} justifyContent={'space-between'} pl={2}>
-                <FormControlLabel value={request.id} control={<Radio />} label={''} />
-                <Stack flex={2} mr={2}>
-                  <Tooltip placement="top" open={copiedValue === request.link} title="Copied to clipboard">
-                    <Stack
-                      direction={'row'}
-                      alignItems={'center'}
-                      onClick={() => handleCopy(request.link)}
-                      sx={{ cursor: 'pointer' }}
-                    >
-                      <Typography color="info" sx={{ wordBreak: 'break-all' }}>
-                        {request.link}
-                        <ContentCopyIcon color="info" fontSize="small" sx={{ ml: 1 }} />
-                      </Typography>
-                    </Stack>
-                  </Tooltip>
-                </Stack>
-                <Button
-                  variant="text"
-                  color="error"
-                  disabled={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === request.id}
-                  loading={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === request.id}
-                  onClick={() => handleRevokeAccess(request)}
-                  data-dd-action-name="Revoke Document Collection Access"
-                >
-                  Revoke Access
-                </Button>
-              </Stack>
-            ))}
-            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} pl={2}>
-              <FormControlLabel value={''} control={<Radio />} label={''} />
-              <Stack flex={1}>
-                <Typography variant="small" color="textPrimary" fontWeight="strong">
-                  New Request
-                </Typography>
-              </Stack>
+
+      <Stack direction={'row'} alignItems={'center'} key={existingRequest.id} justifyContent={'space-between'}>
+        <Stack flex={2} mr={2}>
+          <Tooltip placement="top" open={copiedValue === existingRequest.link} title="Copied to clipboard">
+            <Stack
+              direction={'row'}
+              alignItems={'center'}
+              onClick={() => handleCopy(existingRequest.link)}
+              sx={{ cursor: 'pointer' }}
+            >
+              <ContentCopyIcon color={'info'} fontSize={'small'} sx={{ mr: 1, mt: 0.5 }} />
+              <Typography color="info" sx={{ wordBreak: 'break-all' }}>
+                {existingRequest.link}
+              </Typography>
             </Stack>
-          </RadioGroup>
-        )}
-      />
+          </Tooltip>
+        </Stack>
+        <Button
+          variant="text"
+          color="error"
+          disabled={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === existingRequest.id}
+          loading={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === existingRequest.id}
+          onClick={() => handleRevokeAccess(existingRequest)}
+          data-dd-action-name="Revoke Document Collection Access"
+        >
+          Revoke Access
+        </Button>
+      </Stack>
     </Box>
   );
 };

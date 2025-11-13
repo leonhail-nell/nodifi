@@ -6,9 +6,11 @@ use App\Http\Controllers\Api\Application\SubmitCustomerApplicationController;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Notifications\Applications\CustomerApplicationSubmitted;
+use App\User;
 use Illuminate\Support\Facades\Notification;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
@@ -23,19 +25,20 @@ describe(SubmitCustomerApplicationController::class, function () {
     });
 
     it('throws forbidden if user is not linked to application', function () {
-        $this->actor = $this->resolveActor('user');
+        $actor = User::factory()->active()->customer()->create();
+        actingAs($actor);
         $application = Application::factory()->withLoan()->create();
 
         postJson(
             uri: route('api.v2.applications.customer.submit-application', ['application' => $application->guid]),
-            headers: $this->authenticateAsActor(),
         )->assertForbidden();
     });
 
     it('successfully submits application and sends notification', function () {
         Notification::fake();
 
-        $this->actor = $this->resolveActor('user');
+        $actor = User::factory()->active()->customer()->create();
+        actingAs($actor);
         $broker = $this->resolveActor('admin');
 
         $application = Application::factory()
@@ -46,11 +49,10 @@ describe(SubmitCustomerApplicationController::class, function () {
             ]);
 
         $person = Person::factory()->create();
-        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+        $application->users()->attach($actor, ['person_id' => $person->id]);
 
         postJson(
             uri: route('api.v2.applications.customer.submit-application', ['application' => $application->guid]),
-            headers: $this->authenticateAsActor(),
         )->assertCreated();
 
         expect($application->refresh()->fact_find_locked)->toBeTrue();
@@ -62,7 +64,8 @@ describe(SubmitCustomerApplicationController::class, function () {
     });
 
     it('returns updated application data with locked status', function () {
-        $this->actor = $this->resolveActor('user');
+        $actor = User::factory()->active()->customer()->create();
+        actingAs($actor);
         $broker = $this->resolveActor('admin');
 
         $application = Application::factory()
@@ -73,11 +76,10 @@ describe(SubmitCustomerApplicationController::class, function () {
             ]);
 
         $person = Person::factory()->create();
-        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+        $application->users()->attach($actor, ['person_id' => $person->id]);
 
         postJson(
             uri: route('api.v2.applications.customer.submit-application', ['application' => $application->guid]),
-            headers: $this->authenticateAsActor(),
         )
             ->assertCreated()
             ->tap(function ($response) use ($application) {

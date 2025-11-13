@@ -15,6 +15,7 @@ use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Commitment;
+use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Employment;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
@@ -1469,4 +1470,38 @@ it('falls back to the applications bid status if the person has not manually sig
 
     expect($application->primaryApplicant()->bid_status)
         ->toBe(IndividualDetailsStatus::NotSent);
+});
+
+it('returns the latest non-void document collection request', function () {
+    /** @var \App\Models\Application\Person $person */
+    $person = Person::factory()->create();
+
+    // Create a non-void request
+    DocumentCollectionRequest::factory()->create([
+        'recipient_id' => $person->id,
+        'revoked_at' => null,
+        'expires_at' => now()->addDay(),
+    ]);
+
+    // Create a void (expired) request
+    DocumentCollectionRequest::factory()->create([
+        'recipient_id' => $person->id,
+        'expires_at' => now()->subDay(),
+    ]);
+
+    // Create a void (revoked) request
+    DocumentCollectionRequest::factory()->create([
+        'recipient_id' => $person->id,
+        'revoked_at' => now(),
+    ]);
+
+    // Create a newer non-void request
+    $latestActiveRequest = DocumentCollectionRequest::factory()->create([
+        'recipient_id' => $person->id,
+        'revoked_at' => null,
+        'expires_at' => now()->addDays(2),
+        'created_at' => now()->addHour(),
+    ]);
+
+    expect($person->active_document_collection_request->id)->toBe($latestActiveRequest->id);
 });

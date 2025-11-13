@@ -120,4 +120,11 @@ class DocumentCollectionRequestFactory extends Factory
             'via_phone' => true,
         ]);
     }
+
+    public function isEnabledInClientPortal(): self
+    {
+        return $this->state([
+            'is_enabled_in_client_portal' => true,
+        ]);
+    }
 }

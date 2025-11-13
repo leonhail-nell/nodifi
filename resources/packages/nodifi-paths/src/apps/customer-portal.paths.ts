@@ -68,6 +68,10 @@ export const customerPortalPaths = createPaths({
           path: 'expenses',
           href: (applicationId: string) => `/applications/${applicationId}/individual/expenses` as const,
         },
+        documentCollection: {
+          path: 'document-collection',
+          href: (applicationId: string) => `/applications/${applicationId}/individual/document-collection` as const,
+        },
         bankStatements: {
           path: 'bank-statements',
           hash: {
@@ -199,6 +203,11 @@ export const customerPortalPaths = createPaths({
                 href: (application?: string, structure?: string, node?: string) =>
                   `/applications/${application}/business/entities/${structure}/${node}/expenses`,
               },
+            },
+            documentCollection: {
+              path: 'document-collection',
+              href: (applicationId: string, structure: string) =>
+                `/applications/${applicationId}/business/entities/${structure}/document-collection` as const,
             },
             bankStatements: {
               path: 'bank-statements',

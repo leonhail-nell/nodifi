@@ -6,6 +6,9 @@ use App\BankStatements\Enums\StatementPeriod;
 use App\Http\Controllers\Api\Application\GetCustomerIndividualApplicationController;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
+use App\Models\Application\DocumentCollectionDocument;
+use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Illuminate\Testing\TestResponse;
@@ -140,6 +143,103 @@ describe(GetCustomerIndividualApplicationController::class, function () {
                     ->toHaveCount(2)
                     ->{0}->kind->id->toBe(PartKind::applicant()->value)
                     ->{1}->kind->id->toBe(PartKind::applicant()->value);
+            });
+    });
+
+    it('provides access to the user if they have an active document collection request accessible in client portal', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->consumerJoint()->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+        $person = $application->people()->first();
+        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create([
+                'is_enabled_in_client_portal' => true,
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.individual-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('showDocumentCollection'))->toBeTrue();
+            });
+    });
+
+    it('prevents access to the user if they do not have a document collection request accessible in client portal', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->consumerJoint()->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+        $person = $application->people()->first();
+        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->revoked()
+            ->create([
+                'is_enabled_in_client_portal' => true,
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.individual-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('showDocumentCollection'))->toBeFalse();
+            });
+    });
+
+    it('provides access to the user if they have a document collection request accessible in client portal', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->consumerJoint()->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+        $person = $application->people()->first();
+        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create([
+                'is_enabled_in_client_portal' => false,
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.individual-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('showDocumentCollection'))->toBeFalse();
             });
     });
 });

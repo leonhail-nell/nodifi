@@ -1583,6 +1583,19 @@ class Application extends Model
             && $creditOfficer->is($user);
     }
 
+    public function findPersonByCustomerUser(User $user): ?Person
+    {
+        if (! $user->isCustomerPortalUser() || ! $user->active) {
+            return null;
+        }
+
+        /** @var \App\Models\Application\Person|null */
+        return $this->users
+            ->firstWhere('id', $user->id)
+            ?->getRelationValue('pivot')
+            ?->person;
+    }
+
     public function isLocked(): bool
     {
         return (bool) $this->locked;

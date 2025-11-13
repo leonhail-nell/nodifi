@@ -12,9 +12,9 @@ use App\Models\Application\DocumentCollectionSubject;
 use App\Notifications\SmsChannel;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\patchJson;
 
 uses(TenantedTestCase::class);
@@ -38,7 +38,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     });
 
     it('authorises the endpoint', function () {
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('admin'))
@@ -57,7 +57,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     });
 
     it('can update an existing document collection request with different documents', function () {
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -80,6 +80,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => false,
                 'individuals' => [
                     [
@@ -114,7 +115,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     it('can send mail notifications to a person recipient', function () {
         Notification::fake();
 
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -138,6 +139,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => true,
                 'individuals' => [
                     [
@@ -164,7 +166,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     it('can send sms notifications to a person recipient', function () {
         Notification::fake();
 
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -188,6 +190,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => true,
                 'notifyRecipient' => true,
                 'individuals' => [
                     [
@@ -214,7 +217,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     it('can send notifications to a custom email recipient', function () {
         Notification::fake();
 
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -237,6 +240,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => true,
                 'individuals' => [
                     [
@@ -263,7 +267,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     it('can send notifications to a custom phone recipient', function () {
         Notification::fake();
 
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -286,6 +290,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => true,
                 'notifyRecipient' => true,
                 'individuals' => [
                     [
@@ -312,7 +317,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     it('does not send notifications if `notifyRecipient` is not passed', function () {
         Notification::fake();
 
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -335,6 +340,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => false,
                 'individuals' => [
                     [
@@ -353,7 +359,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     });
 
     it('fails to update a document collection request when custom document is missing name and description', function () {
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -371,6 +377,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => false,
                 'individuals' => [
                     [
@@ -390,7 +397,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     });
 
     it('fails to update a document collection request when custom document is missing name', function () {
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -408,6 +415,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => false,
                 'individuals' => [
                     [
@@ -428,7 +436,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
     });
 
     it('updates a document collection request even if custom document is missing description', function () {
-        Passport::actingAs($this->resolveActor('user'));
+        actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
             ->owned($this->resolveActor('user'))
@@ -446,6 +454,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 'documentCollectionRequest' => $documentCollectionRequest->id,
             ]),
             data: [
+                'sendToPhone' => false,
                 'notifyRecipient' => false,
                 'individuals' => [
                     [
@@ -462,5 +471,109 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
             ]
         )
             ->assertOk();
+    });
+
+    it('updates an existing document collection request sent via email to re-send via phone to the recipient', function () {
+        Notification::fake();
+
+        actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($recipient = $application->primaryApplicant())
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create([
+                'via_phone' => false,
+            ]);
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'sendToPhone' => true,
+                'notifyRecipient' => true,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === [SmsChannel::class, 'database'] &&
+                $notifiable->routeNotificationForSms() === '0413688492'
+        );
+    });
+
+    it('updates an existing document collection request sent via phone to re-send via email to the recipient', function () {
+        Notification::fake();
+
+        actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($recipient = $application->primaryApplicant())
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create([
+                'via_phone' => true,
+            ]);
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'sendToPhone' => false,
+                'notifyRecipient' => true,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === ['mail', 'database'] &&
+                $notifiable->routeNotificationForMail() === ['johnsmith@emailaddress.com' => 'Jane Smith']
+        );
     });
 });

@@ -1719,6 +1719,57 @@ it('returns fact find applicants with application user link', function () {
         ->first()->id->toBe($person->id);
 });
 
+it('will not return a person if user person link doesn\'t exist', function () {
+    $application = Application::factory()->commercialIndividual()->create();
+    $user = User::factory()->active()->customer()->create();
+
+    $application->users()->attach($user->id, [
+        'fact_find_enabled' => true,
+    ]);
+
+    expect($application->findPersonByCustomerUser($user))
+        ->toBeNull();
+});
+
+it('will not return a person for the application if not an active user', function () {
+    $application = Application::factory()->commercialIndividual()->create();
+    $user = User::factory()->inactive()->create();
+
+    $application->users()->attach($user->id, [
+        'person_id' => $application->primaryApplicant()->id,
+        'fact_find_enabled' => true,
+    ]);
+
+    expect($application->findPersonByCustomerUser($user))
+        ->toBeNull();
+});
+
+it('will not return a person for the application if not a customer user', function () {
+    $application = Application::factory()->commercialIndividual()->create();
+    $user = User::factory()->active()->create();
+
+    $application->users()->attach($user->id, [
+        'person_id' => $application->primaryApplicant()->id,
+        'fact_find_enabled' => true,
+    ]);
+
+    expect($application->findPersonByCustomerUser($user))
+        ->toBeNull();
+});
+
+it('will return a person for a customer user on the application', function () {
+    $application = Application::factory()->commercialIndividual()->create();
+    $user = User::factory()->active()->customer()->create();
+
+    $application->users()->attach($user->id, [
+        'person_id' => $personId = $application->primaryApplicant()->id,
+        'fact_find_enabled' => true,
+    ]);
+
+    expect($application->findPersonByCustomerUser($user))
+        ->id->toBe($personId);
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

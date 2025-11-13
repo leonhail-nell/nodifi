@@ -1,3 +1,4 @@
+import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
 import { BankStatementNavButton } from '@/components/Application/BankStatementNavButton.component';
 import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { useCustomerBusinessApplication } from '@/hooks/useCustomerBusinessApplication';
@@ -12,18 +13,20 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   RoleTreeListView,
   useDeleteNode,
   useNavigation,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export const BusinessApplicationDefaultView = () => {
   const navigate = useNavigate();
-  const { application, structure } = useParams();
+  const { application, structure } = useValidatedParams(['application', 'structure']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => navigate(paths.applications.href()),
     navigateLabel: 'Applications',
@@ -35,8 +38,8 @@ export const BusinessApplicationDefaultView = () => {
 
   const handleNodeClick = useCallback(
     (childId?: string) => {
-      if (!application || !structure || !childId) {
-        console.error('Missing required parameters to navigate to node');
+      if (!childId) {
+        console.error('Child id is required to navigate to node');
         return;
       }
 
@@ -49,8 +52,8 @@ export const BusinessApplicationDefaultView = () => {
 
   const handleNodeDelete = useCallback(
     (childId?: string) => {
-      if (!application || !childId) {
-        console.error('Missing required parameters to delete a node');
+      if (!childId) {
+        console.error('Child id is required to delete a node');
         return;
       }
 
@@ -101,8 +104,8 @@ export const BusinessApplicationDefaultView = () => {
     return applicationData?.bankStatementRequests && applicationData.bankStatementRequests.length > 0;
   }, [applicationData?.bankStatementRequests]);
 
-  if (!application || !structure || !applicationData) {
-    return null;
+  if (!applicationData) {
+    return <PageLoader isLoading />;
   }
 
   return (
@@ -183,6 +186,24 @@ export const BusinessApplicationDefaultView = () => {
               currentStructureId={structure}
               handleNodeClick={handleNodeClick}
               handleNodeDelete={handleNodeDelete}
+            />
+          </Stack>
+        )}
+
+        {applicationData.showDocumentCollection && (
+          <Stack spacing={2}>
+            <Typography variant={'h3'}>Document Collection</Typography>
+
+            <Typography color={'textSecondary'} variant={'small'}>
+              Please review and upload the documentation required for the finance application.
+            </Typography>
+
+            <ApplicationHomeNavButton
+              label={'Upload Documents'}
+              to={paths.applications.application.business.entities.structure.documentCollection.href(
+                application,
+                structure
+              )}
             />
           </Stack>
         )}

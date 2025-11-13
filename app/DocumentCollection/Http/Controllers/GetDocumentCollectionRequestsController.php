@@ -18,7 +18,7 @@ class GetDocumentCollectionRequestsController
             ->filter->is_for_custom_recipient
             ->values()
             ->groupBy(fn (DocumentCollectionRequest $request) => $request->recipient_phone_or_email)
-            ->map(fn ($requests, $key) => RecipientData::fromNameAndRequests($key, $requests));
+            ->map(fn ($requests, $key) => RecipientData::fromNameAndRequest($key, $requests->filter->is_active->first()));
 
         return $application
             ->peopleOnPartTree()

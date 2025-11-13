@@ -5,14 +5,18 @@ declare(strict_types=1);
 use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Http\Controllers\UpdateClientPortalConfigurationController;
+use App\DocumentCollection\Enums\DocumentType;
 use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
+use App\Models\Application\DocumentCollectionDocument;
+use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\DocumentCollectionSubject;
 use App\User;
-use Laravel\Passport\Passport;
 use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\patchJson;
 
 uses(TenantedTestCase::class);
@@ -47,25 +51,27 @@ describe(UpdateClientPortalConfigurationController::class, function () {
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
             'bankStatementRequests' => [],
         ])->assertUnauthorized();
     });
 
     it('prevents access when user cannot access the application', function () {
         $unauthorizedUser = User::factory()->active()->create();
-        Passport::actingAs($unauthorizedUser);
+        actingAs($unauthorizedUser);
 
         patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
             'bankStatementRequests' => [],
         ])->assertForbidden();
     });
 
     it('validates the request input', function (array $request, array $expectedValidationErrors) {
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
             'application' => $this->application->guid,
@@ -84,6 +90,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
             fn () => [
                 'personId' => $this->person->id,
                 'factFindEnabled' => true,
+                'documentCollectionEnabled' => false,
                 'bankStatementRequests' => [
                     [
                         'id' => 'some-id',
@@ -98,6 +105,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
             fn () => [
                 'personId' => $this->person->id,
                 'factFindEnabled' => true,
+                'documentCollectionEnabled' => false,
                 'bankStatementRequests' => [
                     [
                         'id' => 'some-id',
@@ -114,6 +122,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
             fn () => [
                 'personId' => $this->person->id,
                 'factFindEnabled' => true,
+                'documentCollectionEnabled' => false,
                 'bankStatementRequests' => [
                     [
                         'id' => 'some-id',
@@ -130,6 +139,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
             fn () => [
                 'personId' => $this->person->id,
                 'factFindEnabled' => true,
+                'documentCollectionEnabled' => false,
                 'bankStatementRequests' => [
                     [
                         'id' => 'some-id',
@@ -149,6 +159,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
             fn () => [
                 'personId' => $this->person->id,
                 'factFindEnabled' => true,
+                'documentCollectionEnabled' => false,
                 'bankStatementRequests' => [
                     [
                         'id' => 'some-id',
@@ -166,16 +177,28 @@ describe(UpdateClientPortalConfigurationController::class, function () {
                 'bankStatementRequests.0.subjects.0.id',
             ],
         ],
+        'individual or entity required for docs collection requests' => [
+            fn () => [
+                'personId' => $this->person->id,
+                'factFindEnabled' => true,
+                'documentCollectionEnabled' => true,
+            ],
+            [
+                'individuals',
+                'entities',
+            ],
+        ],
     ]);
 
     it('can update existing configuration with new bank statement request and update the fact find enable flag', function () {
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
             'bankStatementRequests' => [
                 [
                     'id' => null,
@@ -201,7 +224,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
     });
 
     it('can revoke an existing bank statement requests on update', function () {
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         $bankStatement = BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
             ->forPeriod(StatementPeriod::NinetyDays)
@@ -212,6 +235,7 @@ describe(UpdateClientPortalConfigurationController::class, function () {
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
             'bankStatementRequests' => [
                 [
                     'id' => $bankStatement->id,
@@ -229,5 +253,165 @@ describe(UpdateClientPortalConfigurationController::class, function () {
 
         expect($bankStatement->refresh())
             ->is_revoked->toBeTrue();
+    });
+
+    it('supports creating a documents collection request in client portal page if not already existing', function () {
+        actingAs($this->actor);
+
+        patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => true,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertOk();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->not->toBeNull()
+            ->via_phone->toBeFalse()
+            ->is_enabled_in_client_portal->toBeTrue()
+            ->subjects->first()->person_id->toBe($this->person->id)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::Passport);
+    });
+
+    it('supports updating a document collection request from the client portal page if already existing with the correct flag', function () {
+        actingAs($this->actor);
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create();
+
+        patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => true,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertOk();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->not->toBeNull()
+            ->id->toBe($documentCollectionRequest->id)
+            ->via_phone->toBeFalse()
+            ->is_enabled_in_client_portal->toBeTrue()
+            ->subjects->first()->person_id->toBe($this->person->id)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::Passport);
+    });
+
+    it('supports disabling client portal access on an existing document collection request, excluding subject changes if present in payload', function () {
+        actingAs($this->actor);
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create([
+                'via_phone' => true,
+                'is_enabled_in_client_portal' => true,
+            ]);
+
+        patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertOk();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->not->toBeNull()
+            ->id->toBe($documentCollectionRequest->id)
+            ->is_enabled_in_client_portal->toBeFalse()
+            ->via_phone->toBeTrue()
+            ->is_enabled_in_client_portal->toBeFalse()
+            ->subjects->first()->person_id->toBe($this->person->id)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::TaxReturn)
+            ->subjects->first()->documents->last()->type->toBe(DocumentType::Payslips);
+    });
+
+    it('will not create a new document collection request if no active one exists and the flag is set to false', function () {
+        actingAs($this->actor);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->revoked()
+            ->create([
+                'via_phone' => true,
+                'is_enabled_in_client_portal' => true,
+            ]);
+
+        patchJson(route('api.v2.applications.enablement.client-portal.configuration.update', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertOk();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->toBeNull();
     });
 });

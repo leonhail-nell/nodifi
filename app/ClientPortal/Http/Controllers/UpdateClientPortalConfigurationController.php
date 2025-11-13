@@ -21,7 +21,10 @@ final readonly class UpdateClientPortalConfigurationController
             application: $application,
             person: Person::where('id', $request->input('personId'))->firstOrFail(),
             factFindEnabled: $request->boolean('factFindEnabled'),
-            bankStatementRequests: $request->bankStatementRequests()
+            bankStatementRequests: $request->bankStatementRequests(),
+            documentCollectionEnabled: $request->boolean('documentCollectionEnabled'),
+            individuals: $request->individuals(),
+            entities: $request->entities(),
         ));
     }
 }

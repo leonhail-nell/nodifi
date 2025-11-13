@@ -17,6 +17,7 @@ import {
   Typography,
 } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { EnumsApplicationsRoleType } from '@nodifi/types';
 import {
   BankStatementRequestForm,
   CheckButton,
@@ -31,19 +32,24 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  useBusinesses,
   useClientPortalConfiguration,
   useClientPortalPeople,
   useNotifications,
+  usePeople,
   useRevokeApplicationAccess,
   useSendClientPortalInvite,
   useUpdateClientPortalConfiguration,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useCallback, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { DocumentCollectionRequestConfiguration } from '@nodifi/ui/src/components/Applications/DocumentCollectionRequestsDrawer/DocumentCollectionRequestConfiguration.component';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 const ClientPortalConfiguration = () => {
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
+  const [tabValue, setCurrentTab] = useState('');
   const navigate = useNavigate();
   const { mutate, isPending, isError: isInviteError, error: inviteError } = useSendClientPortalInvite();
   const {
@@ -57,22 +63,55 @@ const ClientPortalConfiguration = () => {
   const { addNotification } = useNotifications();
   const { data: configurationData } = useClientPortalConfiguration(application, recipient?.id);
 
+  const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
+    useErrorBoundary: true,
+  });
+  const { data: individualsData, isSuccess: isSuccessIndividualsData } = usePeople(application, {
+    useErrorBoundary: true,
+  });
+
+  const methods = useForm<ClientPortalConfigurationSchemaType>({
+    mode: 'onBlur',
+    defaultValues: {
+      factFindEnabled: [],
+      documentCollectionEnabled: [],
+      subjects: [],
+      bankStatementRequests: [],
+    },
+    ...(isSuccessEntitiesData &&
+      isSuccessIndividualsData && {
+        values: {
+          factFindEnabled: configurationData?.factFindEnabled ? ['enabled'] : [],
+          documentCollectionEnabled: configurationData?.documentCollectionEnabled ? ['enabled'] : [],
+          subjects: [
+            ...individualsData.map((subject) => ({
+              id: subject.id,
+              name: subject.name,
+              type: EnumsApplicationsRoleType.Person,
+              requestedDocuments:
+                configurationData?.existingDocumentCollectionRequest?.subjects.find((s) => s.id === subject.id)
+                  ?.requestedDocuments || [],
+            })),
+            ...(entitiesData.length ? entitiesData : []).map((subject) => ({
+              id: subject.id,
+              name: subject.name,
+              type: EnumsApplicationsRoleType.Business,
+              requestedDocuments:
+                configurationData?.existingDocumentCollectionRequest?.subjects.find((s) => s.id === subject.id)
+                  ?.requestedDocuments || [],
+            })),
+          ],
+          bankStatementRequests: configurationData?.existingRequests ?? [],
+        },
+      }),
+  });
+
   const {
     control,
     handleSubmit,
     reset,
     formState: { isDirty },
-  } = useForm<ClientPortalConfigurationSchemaType>({
-    mode: 'onBlur',
-    defaultValues: {
-      factFindEnabled: [],
-      bankStatementRequests: [],
-    },
-    values: {
-      factFindEnabled: configurationData?.factFindEnabled ? ['enabled'] : [],
-      bankStatementRequests: configurationData?.existingRequests ?? [],
-    },
-  });
+  } = methods;
 
   const filterOptions = useMemo(
     () =>
@@ -90,8 +129,8 @@ const ClientPortalConfiguration = () => {
   );
 
   const handleSendInvite = useCallback(() => {
-    if (!application || !recipient) {
-      return console.error('Application ID and recipient are required to send an invite.', application, recipient);
+    if (!recipient) {
+      return console.error('Recipient is required to send an invite.', application, recipient);
     }
 
     handleSubmit((data) => {
@@ -100,6 +139,13 @@ const ClientPortalConfiguration = () => {
           application,
           person: recipient.id,
           factFindEnabled: data.factFindEnabled.includes('enabled'),
+          documentCollectionEnabled: data.documentCollectionEnabled.includes('enabled'),
+          individuals: data.subjects.filter(
+            (subject) => subject.type === EnumsApplicationsRoleType.Person && subject.requestedDocuments.length > 0
+          ),
+          entities: data.subjects.filter(
+            (subject) => subject.type === EnumsApplicationsRoleType.Business && subject.requestedDocuments.length > 0
+          ),
           bankStatementRequests: data.bankStatementRequests,
         },
         {
@@ -116,12 +162,8 @@ const ClientPortalConfiguration = () => {
   }, [addNotification, application, handleSubmit, mutate, navigate, recipient]);
 
   const handleUpdateConfiguration = useCallback(() => {
-    if (!application || !recipient) {
-      return console.error(
-        'Application ID and recipient are required to update configuration.',
-        application,
-        recipient
-      );
+    if (!recipient) {
+      return console.error('Recipient is required to update configuration.', application, recipient);
     }
 
     handleSubmit((data) => {
@@ -130,6 +172,13 @@ const ClientPortalConfiguration = () => {
           application,
           person: recipient.id,
           factFindEnabled: data.factFindEnabled.includes('enabled'),
+          documentCollectionEnabled: data.documentCollectionEnabled.includes('enabled'),
+          individuals: data.subjects.filter(
+            (subject) => subject.type === EnumsApplicationsRoleType.Person && subject.requestedDocuments.length > 0
+          ),
+          entities: data.subjects.filter(
+            (subject) => subject.type === EnumsApplicationsRoleType.Business && subject.requestedDocuments.length > 0
+          ),
           bankStatementRequests: data.bankStatementRequests,
         },
         {
@@ -146,8 +195,8 @@ const ClientPortalConfiguration = () => {
   }, [addNotification, application, handleSubmit, navigate, recipient, updateConfiguration]);
 
   const handleRevokeAccess = useCallback(() => {
-    if (!application || !recipient?.id) {
-      return console.error('Application and recipient ID are required to revoke access.', application, recipient);
+    if (!recipient?.id) {
+      return console.error('Recipient ID is required to revoke access.', application, recipient);
     }
 
     revokeAccess(
@@ -172,11 +221,21 @@ const ClientPortalConfiguration = () => {
     );
   }, [addNotification, application, navigate, recipient, revokeAccess]);
 
-  if (!application) {
-    console.error('Application is required.');
+  const [enableDocumentCollection, subjectsValue] = useWatch({
+    control,
+    name: ['documentCollectionEnabled', 'subjects'],
+  });
 
-    return;
-  }
+  const hasRequestedDocuments = useCallback(
+    (id: string) => (subjectsValue.find((subject) => subject.id === id)?.requestedDocuments.length ?? 0) > 0,
+    [subjectsValue]
+  );
+
+  useEffect(() => {
+    if (!tabValue) {
+      setCurrentTab(subjectsValue?.at(0)?.id ?? '');
+    }
+  }, [tabValue, subjectsValue]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -244,6 +303,32 @@ const ClientPortalConfiguration = () => {
                 <CheckButtonField control={control} name={'factFindEnabled'}>
                   <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
                 </CheckButtonField>
+              </LayoutGridItem>
+            </LayoutGrid>
+
+            <Divider />
+
+            <LayoutGrid breakPoints={{ xs: 3 }} columnSpacing={2} sx={{ width: '100%' }}>
+              <Typography variant={'h3'}>Document Collection</Typography>
+
+              <LayoutGridItem breakPoints={{ xs: 9 }}>
+                <Stack spacing={2}>
+                  <CheckButtonField control={control} name={'documentCollectionEnabled'}>
+                    <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
+                  </CheckButtonField>
+
+                  <FormProvider {...methods}>
+                    {enableDocumentCollection.includes('enabled') && (
+                      <DocumentCollectionRequestConfiguration
+                        tabValue={tabValue}
+                        setCurrentTab={setCurrentTab}
+                        hasRequestedDocuments={hasRequestedDocuments}
+                        individualsData={individualsData || []}
+                        entitiesData={entitiesData || []}
+                      />
+                    )}
+                  </FormProvider>
+                </Stack>
               </LayoutGridItem>
             </LayoutGrid>
 

@@ -169,6 +169,15 @@ it('expires a request when `expires_at` is in the past', function () {
     expect($notExpired->is_expired)->toBeFalse();
 });
 
+it('will not expire the request regardless of time if the request is enabled in the client portal', function () {
+    $expiredUsually = DocumentCollectionRequest::factory()
+        ->expired()
+        ->isEnabledInClientPortal()
+        ->create();
+
+    expect($expiredUsually->is_expired)->toBeFalse();
+});
+
 it('voids a request when the application is closed', function () {
     $hasClosedApplication = DocumentCollectionRequest::factory()
         ->withApplication(Application::factory()->settled()->create())
@@ -179,6 +188,18 @@ it('voids a request when the application is closed', function () {
 
     expect($hasClosedApplication->is_void)->toBeTrue();
     expect($hasOpenApplication->is_void)->toBeFalse();
+});
+
+it('returns when a document collection request is active', function () {
+    $hasClosedApplication = DocumentCollectionRequest::factory()
+        ->withApplication(Application::factory()->settled()->create())
+        ->create();
+
+    $hasOpenApplication = DocumentCollectionRequest::factory()
+        ->create();
+
+    expect($hasClosedApplication->is_active)->toBeFalse();
+    expect($hasOpenApplication->is_active)->toBeTrue();
 });
 
 it('can identify if a document collection subject is a business or person', function () {

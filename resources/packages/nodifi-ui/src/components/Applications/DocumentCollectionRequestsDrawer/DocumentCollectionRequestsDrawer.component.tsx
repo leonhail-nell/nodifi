@@ -1,11 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import { Alert, AlertTitle, Divider, Stack, Typography, useTheme } from '@mui/material';
-import { EnumsApplicationsRoleType, NodifiEnumKindsBusiness } from '@nodifi/types';
+import { Alert, AlertTitle, Divider, Stack, Typography } from '@mui/material';
+import { EnumsApplicationsRoleType } from '@nodifi/types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import {
   useBusinesses,
@@ -14,44 +11,41 @@ import {
   useModal,
   usePeople,
   useUpdateDocumentCollectionRequests,
+  useValidatedParams,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { documentCollectionRequestsFormSchema, DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { DocumentCollectionSendToOptionsType } from '../../../types';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
+import { DocumentCollectionRequestConfiguration } from './DocumentCollectionRequestConfiguration.component';
 import { DocumentCollectionRequestsExistingRequests } from './DocumentCollectionRequestsExistingRequests.component';
 import { DocumentCollectionRequestsRecipientField } from './DocumentCollectionRequestsRecipientField.component';
-import { DocumentCollectionRequestsTabPanels } from './DocumentCollectionRequestsTabPanels.component';
-import { DocumentCollectionRequestsTabs } from './DocumentCollectionRequestsTabs.component';
 
 export const DocumentCollectionRequestsDrawer = () => {
-  const { application } = useParams();
-  const theme = useTheme();
+  const { application } = useValidatedParams('application');
   const [, close, isOpen] = useModal(Modal.DocumentCollectionRequestsDrawer);
-  const { data: recipientData } = useGetDocumentCollectionRequests(application, !!application && isOpen);
+  const { data: recipientData } = useGetDocumentCollectionRequests(application, isOpen);
   const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
     useErrorBoundary: true,
-    enabled: !!application && isOpen,
+    enabled: isOpen,
   });
   const { data: individualsData, isSuccess: isSuccessIndividualsData } = usePeople(application, {
     useErrorBoundary: true,
-    enabled: !!application && isOpen,
+    enabled: isOpen,
   });
   const {
     mutate: createDocumentCollectionRequests,
-    isLoading: isLoadingCreateDocumentCollectionRequests,
+    isPending: isLoadingCreateDocumentCollectionRequests,
     error: createDocumentCollectionRequestsError,
     reset: resetCreateDocumentCollectionRequests,
   } = useCreateDocumentCollectionRequests();
   const {
     mutate: updateDocumentCollectionRequests,
-    isLoading: isLoadingUpdateDocumentCollectionRequests,
+    isPending: isLoadingUpdateDocumentCollectionRequests,
     error: updateDocumentCollectionRequestsError,
     reset: resetUpdateDocumentCollectionRequests,
   } = useUpdateDocumentCollectionRequests();
   const [tabValue, setCurrentTab] = useState('');
-  const [selectedExistingRequest, setSelectedExistingRequest] =
-    useState<App.DocumentCollection.Data.Responses.ExistingRequestData | null>(null);
   const { addNotification } = useNotifications();
 
   const methods = useForm<DocumentCollectionRequestsFormSchemaType>({
@@ -93,9 +87,9 @@ export const DocumentCollectionRequestsDrawer = () => {
     formState: { isValid },
   } = methods;
 
-  const [recipientValue, isExternalValue, subjectsValue, sendToPhoneValue] = useWatch({
+  const [recipientValue, isExternalValue, subjectsValue] = useWatch({
     control,
-    name: ['recipient', 'isExternal', 'subjects', 'sendToPhone'],
+    name: ['recipient', 'isExternal', 'subjects'],
   });
 
   const sendToOptions = useMemo(
@@ -131,6 +125,7 @@ export const DocumentCollectionRequestsDrawer = () => {
             email: undefined,
           });
         }
+
         return acc;
       }, []),
     [recipientData]
@@ -141,10 +136,7 @@ export const DocumentCollectionRequestsDrawer = () => {
     [recipientValue, recipientData]
   );
 
-  const subjects = useMemo(
-    () => (isSuccessEntitiesData && isSuccessIndividualsData ? [...individualsData, ...entitiesData] : []),
-    [individualsData, entitiesData, isSuccessEntitiesData, isSuccessIndividualsData]
-  );
+  const selectedExistingRequest = useMemo(() => selectedRecipient?.existingRequest ?? null, [selectedRecipient]);
 
   const isConfigurationFilled = useMemo(
     () => subjectsValue.some((subject) => subject.requestedDocuments.length > 0),
@@ -154,11 +146,6 @@ export const DocumentCollectionRequestsDrawer = () => {
   const isOperationLoading = useMemo(
     () => isLoadingUpdateDocumentCollectionRequests || isLoadingCreateDocumentCollectionRequests,
     [isLoadingUpdateDocumentCollectionRequests, isLoadingCreateDocumentCollectionRequests]
-  );
-
-  const existingRequests = useMemo(
-    () => selectedRecipient?.existingRequests.filter((request) => request.viaPhone === sendToPhoneValue) ?? [],
-    [selectedRecipient, sendToPhoneValue]
   );
 
   const hasRequestedDocuments = useCallback(
@@ -198,7 +185,7 @@ export const DocumentCollectionRequestsDrawer = () => {
 
   const handleUpdateRequest = useCallback(
     (notifyRecipient: boolean = false) => {
-      if (!application || !selectedExistingRequest) {
+      if (!selectedExistingRequest) {
         return addNotification({
           title: 'Failed to update document request.',
           severity: 'error',
@@ -299,20 +286,13 @@ export const DocumentCollectionRequestsDrawer = () => {
 
           <Stack spacing={2} direction={'row'}>
             <Stack flex={1}>
-              <DocumentCollectionRequestsRecipientField
-                onChange={() => {
-                  setSelectedExistingRequest(null);
-                }}
-                options={sendToOptions ?? []}
-              />
+              <DocumentCollectionRequestsRecipientField options={sendToOptions ?? []} />
             </Stack>
             <Stack flex={1} spacing={2}>
-              {!!existingRequests.length && (
+              {selectedRecipient?.existingRequest && (
                 <DocumentCollectionRequestsExistingRequests
-                  value={selectedExistingRequest?.id ?? ''}
-                  options={existingRequests}
+                  existingRequest={selectedRecipient.existingRequest}
                   onReset={handleResetConfiguration}
-                  onChangeRequest={setSelectedExistingRequest}
                 />
               )}
               {isExternalValue && recipientValue && (
@@ -334,62 +314,15 @@ export const DocumentCollectionRequestsDrawer = () => {
           <Stack spacing={1}>
             <Typography variant="h5">Configuration</Typography>
           </Stack>
+
           {isSuccessEntitiesData && isSuccessIndividualsData && (
-            <Stack spacing={1}>
-              <TabContext value={tabValue}>
-                <Stack spacing={1} direction={'row'}>
-                  <TabList
-                    onChange={(_, value) => setCurrentTab(value)}
-                    sx={{
-                      borderRight: 1,
-                      borderColor: 'divider',
-                      width: 220,
-                      flexShrink: 0,
-                      '& .MuiTab-root.Mui-selected': { color: theme.palette.primary.main },
-                    }}
-                    orientation="vertical"
-                    slotProps={{
-                      indicator: {
-                        sx: {
-                          bgcolor: theme.palette.primary.main,
-                        },
-                      },
-                    }}
-                  >
-                    <DocumentCollectionRequestsTabs isHeading label="Individuals" />
-                    {individualsData.map((person) => (
-                      <DocumentCollectionRequestsTabs
-                        key={person.id}
-                        label={person.name}
-                        value={person.id}
-                        isChecked={hasRequestedDocuments(person.id)}
-                      />
-                    ))}
-                    {entitiesData.length > 0 && <DocumentCollectionRequestsTabs isHeading label="Entities" />}
-                    {entitiesData.map((entity) => (
-                      <DocumentCollectionRequestsTabs
-                        key={entity.id}
-                        label={entity.name}
-                        value={entity.id}
-                        isChecked={hasRequestedDocuments(entity.id)}
-                      />
-                    ))}
-                  </TabList>
-                  {subjects.map((subject, index) => (
-                    <DocumentCollectionRequestsTabPanels
-                      title={subject.name}
-                      index={index}
-                      isBusiness={!!entitiesData.find((entity) => entity.id === subject.id)}
-                      value={subject.id}
-                      key={subject.id}
-                      showIdentificationDocuments={
-                        'entityType' in subject ? subject.entityType?.id === NodifiEnumKindsBusiness.Trust : true
-                      }
-                    />
-                  ))}
-                </Stack>
-              </TabContext>
-            </Stack>
+            <DocumentCollectionRequestConfiguration
+              tabValue={tabValue}
+              setCurrentTab={setCurrentTab}
+              hasRequestedDocuments={hasRequestedDocuments}
+              individualsData={individualsData}
+              entitiesData={entitiesData}
+            />
           )}
         </FormProvider>
       </Stack>

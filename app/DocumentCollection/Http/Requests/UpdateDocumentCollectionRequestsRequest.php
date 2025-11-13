@@ -18,6 +18,10 @@ final class UpdateDocumentCollectionRequestsRequest extends PersistDocumentColle
                 'required',
                 'boolean',
             ],
+            'sendToPhone' => [
+                'required',
+                'bool',
+            ],
             ...Ruleset::subjects($this->application),
         ];
     }

@@ -315,6 +315,7 @@ export { useGetDocumentCollectionRequests } from './DocumentCollection/useGetDoc
 export { useRevokeDocumentCollectionRequests } from './DocumentCollection/useRevokeDocumentCollectionRequests';
 export { useSequentialDocumentCollectionFileUpload } from './DocumentCollection/useSequentialDocumentCollectionFileUpload';
 export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
+export { useUploadDocumentCollectionDocument } from './DocumentCollection/useUploadDocumentCollectionDocument';
 
 // Direct Integrations
 export { useGetCurrentDirectIntegration } from './DirectIntegrations/useGetCurrentDirectIntegration';

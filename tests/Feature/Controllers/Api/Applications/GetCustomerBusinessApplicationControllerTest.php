@@ -6,6 +6,9 @@ use App\BankStatements\Enums\StatementPeriod;
 use App\Http\Controllers\Api\Application\GetCustomerBusinessApplicationController;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
+use App\Models\Application\DocumentCollectionDocument;
+use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
@@ -149,6 +152,100 @@ describe(GetCustomerBusinessApplicationController::class, function () {
                     ->consolidatedGroupName->toBeString()
                     ->financialScorecardId->toBeString()
                     ->structures->toBeArray();
+            });
+    });
+
+    it('provides access to the user if they have a document collection request accessible in client portal', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->commercialEntity()->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+
+        $person = Person::factory()->create();
+        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create(['is_enabled_in_client_portal' => true]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.business-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('showDocumentCollection'))->toBeTrue();
+            });
+    });
+
+    it('prevents access to the user if they do not have an active document collection request accessible in client portal', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->commercialEntity()->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+
+        $person = Person::factory()->create();
+        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->revoked()
+            ->create(['is_enabled_in_client_portal' => true]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.business-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('showDocumentCollection'))->toBeFalse();
+            });
+    });
+
+    it('prevents access to the user if their active document collection request is not accessible for client portal', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->commercialEntity()->create([
+            'owner_user_id' => $this->actor->id,
+            'fact_find_locked' => true,
+        ]);
+
+        $person = Person::factory()->create();
+        $application->users()->attach($this->actor, ['person_id' => $person->id]);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create(['is_enabled_in_client_portal' => false]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.business-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('showDocumentCollection'))->toBeFalse();
             });
     });
 });

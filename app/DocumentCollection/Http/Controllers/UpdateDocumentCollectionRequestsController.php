@@ -23,6 +23,7 @@ final readonly class UpdateDocumentCollectionRequestsController
             individuals: $request->individuals(),
             entities: $request->entities(),
             notifyRecipient: $request->boolean('notifyRecipient'),
+            sentToPhone: $request->boolean('sendToPhone'),
         ));
     }
 }

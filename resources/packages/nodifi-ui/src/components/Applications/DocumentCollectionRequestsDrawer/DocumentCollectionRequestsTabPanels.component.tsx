@@ -48,7 +48,7 @@ export const DocumentCollectionRequestsTabPanels = ({
     register,
     control,
     formState: { errors },
-  } = useFormContext<DocumentCollectionRequestsFormSchemaType>();
+  } = useFormContext<{ subjects: DocumentCollectionRequestsFormSchemaType['subjects'] }>();
 
   const [subjectsValue] = useWatch({
     control,

@@ -27,6 +27,7 @@ final readonly class CreateDocumentCollectionRequest
         bool $viaPhone,
         Collection $individuals,
         Collection $entities,
+        bool $notifyRecipient = true,
     ): DocumentCollectionRequest {
         $documentCollectionRequest = $application->documentCollectionRequests()->create([
             $this->recipientColumnForType($recipientType) => $recipient,
@@ -38,7 +39,8 @@ final readonly class CreateDocumentCollectionRequest
             documentCollectionRequest: $documentCollectionRequest,
             individuals: $individuals,
             entities: $entities,
-            notifyRecipient: true,
+            sentToPhone: $viaPhone,
+            notifyRecipient: $notifyRecipient,
         );
     }
 

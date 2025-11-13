@@ -6,15 +6,19 @@ use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Http\Controllers\SendClientPortalInviteController;
 use App\ClientPortal\Notifications\ClientPortalWelcomeNotification;
+use App\DocumentCollection\Enums\DocumentType;
 use App\Features\ClientPortal;
 use App\Models\Application\Application;
+use App\Models\Application\DocumentCollectionDocument;
+use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\DocumentCollectionSubject;
 use App\User;
 use Illuminate\Support\Facades\Notification;
-use Laravel\Passport\Passport;
 
 use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
@@ -45,7 +49,7 @@ describe(SendClientPortalInviteController::class, function () {
     it('prevents access when user cannot access the application', function () {
         $unauthorizedUser = User::factory()->active()->create();
 
-        Passport::actingAs($unauthorizedUser);
+        actingAs($unauthorizedUser);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
@@ -57,7 +61,7 @@ describe(SendClientPortalInviteController::class, function () {
     it('prevents access when ClientPortal feature is inactive', function () {
         Feature::define(ClientPortal::class, false);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
@@ -69,13 +73,14 @@ describe(SendClientPortalInviteController::class, function () {
     it('validates the request input', function () {
         Feature::define(ClientPortal::class, true);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]))
             ->assertUnprocessable()
             ->assertValidationFields(
+                'documentCollectionEnabled',
                 'factFindEnabled',
                 'personId'
             );
@@ -92,13 +97,14 @@ describe(SendClientPortalInviteController::class, function () {
             'email' => null,
         ]);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $personWithoutEmail->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])
             ->assertUnprocessable()
             ->assertValidationFields('personId');
@@ -113,13 +119,14 @@ describe(SendClientPortalInviteController::class, function () {
             'default_group_id' => $this->actor->defaultGroup->id,
         ]);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         expect($this->application->refresh()->users()->first()->id)->toBe($existingUser->id);
@@ -136,13 +143,14 @@ describe(SendClientPortalInviteController::class, function () {
         Feature::define(ClientPortal::class, true);
         Notification::fake();
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         $newUser = User::where('email', $this->person->email)->first()->refresh();
@@ -173,13 +181,14 @@ describe(SendClientPortalInviteController::class, function () {
             'default_group_id' => $this->actor->defaultGroup->id,
         ]);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
@@ -187,6 +196,7 @@ describe(SendClientPortalInviteController::class, function () {
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         expect(User::where('email', $this->person->email)->count())->toBe(1);
@@ -206,13 +216,14 @@ describe(SendClientPortalInviteController::class, function () {
         ]);
         $this->application->users()->attach($existingUser);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         expect($this->application->refresh()->users->where('id', $existingUser->id)->count())
@@ -235,13 +246,14 @@ describe(SendClientPortalInviteController::class, function () {
         ]);
         $this->application->users()->attach($existingUser);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         expect($this->application->refresh()->users->where('id', $existingUser->id)->first()->pivot->fact_find_enabled)
@@ -255,7 +267,7 @@ describe(SendClientPortalInviteController::class, function () {
             'email' => $this->person->email,
         ]);
 
-        Passport::actingAs($user = $this->actor);
+        actingAs($user = $this->actor);
 
         $user->defaultGroup()->associate($client->defaultGroup)->save();
 
@@ -265,6 +277,7 @@ describe(SendClientPortalInviteController::class, function () {
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         // Immediate second invitation should be allowed
@@ -273,6 +286,7 @@ describe(SendClientPortalInviteController::class, function () {
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
     });
 
@@ -285,13 +299,14 @@ describe(SendClientPortalInviteController::class, function () {
             'last_name' => 'Broker',
         ]);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => false,
+            'documentCollectionEnabled' => false,
         ])->assertNoContent();
 
         Notification::assertSentTo(
@@ -309,13 +324,14 @@ describe(SendClientPortalInviteController::class, function () {
     it('will create a new bank statement requests if within the request payload', function () {
         Feature::define(ClientPortal::class, true);
         Notification::fake();
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
             'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
             'bankStatementRequests' => [
                 [
                     'id' => null,
@@ -344,6 +360,222 @@ describe(SendClientPortalInviteController::class, function () {
             }
         );
 
+        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
+
+        Notification::assertNotSentTo($this->actor, ClientPortalWelcomeNotification::class);
+    });
+
+    it('supports creating a document collection request in client portal page if not already existing when sending the invite', function () {
+        Feature::define(ClientPortal::class, true);
+        Notification::fake();
+        actingAs($this->actor);
+
+        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => true,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertNoContent();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->not->toBeNull()
+            ->via_phone->toBeFalse()
+            ->is_enabled_in_client_portal->toBeTrue()
+            ->subjects->first()->person_id->toBe($this->person->id)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::Passport);
+
+        Notification::assertSentTo(
+            $this->person,
+            function (ClientPortalWelcomeNotification $notification) {
+                return $notification instanceof ClientPortalWelcomeNotification;
+            }
+        );
+
+        Notification::assertSentToTimes($this->person, DocumentCollectionRequest::class, 0);
+        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
+
+        Notification::assertNotSentTo($this->actor, ClientPortalWelcomeNotification::class);
+    });
+
+    it('supports updating a document collection request from the client portal page if already existing with the correct flag when sending the invite', function () {
+        Feature::define(ClientPortal::class, true);
+        Notification::fake();
+        actingAs($this->actor);
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create();
+
+        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => true,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertNoContent();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->not->toBeNull()
+            ->id->toBe($documentCollectionRequest->id)
+            ->via_phone->toBeFalse()
+            ->is_enabled_in_client_portal->toBeTrue()
+            ->subjects->first()->person_id->toBe($this->person->id)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::Passport);
+
+        Notification::assertSentTo(
+            $this->person,
+            function (ClientPortalWelcomeNotification $notification) {
+                return $notification instanceof ClientPortalWelcomeNotification;
+            }
+        );
+
+        Notification::assertSentToTimes($this->person, DocumentCollectionRequest::class, 0);
+        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
+
+        Notification::assertNotSentTo($this->actor, ClientPortalWelcomeNotification::class);
+    });
+
+    it('supports disabling client portal access on an existing document collection request, excluding subject changes if present in payload when sending the invite', function () {
+        Feature::define(ClientPortal::class, true);
+        Notification::fake();
+        actingAs($this->actor);
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create([
+                'via_phone' => true,
+                'is_enabled_in_client_portal' => true,
+            ]);
+
+        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertNoContent();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->not->toBeNull()
+            ->id->toBe($documentCollectionRequest->id)
+            ->is_enabled_in_client_portal->toBeFalse()
+            ->via_phone->toBeTrue()
+            ->is_enabled_in_client_portal->toBeFalse()
+            ->subjects->first()->person_id->toBe($this->person->id)
+            ->subjects->first()->documents->first()->type->toBe(DocumentType::TaxReturn)
+            ->subjects->first()->documents->last()->type->toBe(DocumentType::Payslips);
+
+        Notification::assertSentTo(
+            $this->person,
+            function (ClientPortalWelcomeNotification $notification) {
+                return $notification instanceof ClientPortalWelcomeNotification;
+            }
+        );
+
+        Notification::assertSentToTimes($this->person, DocumentCollectionRequest::class, 0);
+        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
+
+        Notification::assertNotSentTo($this->actor, ClientPortalWelcomeNotification::class);
+    });
+
+    it('will not create a new document collection request if no active one exists and the flag is set to false when sending the invite', function () {
+        Feature::define(ClientPortal::class, true);
+        Notification::fake();
+        actingAs($this->actor);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->revoked()
+            ->create([
+                'via_phone' => true,
+                'is_enabled_in_client_portal' => true,
+            ]);
+
+        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+            'documentCollectionEnabled' => false,
+            'individuals' => [
+                [
+                    'id' => $this->person->id,
+                    'requestedDocuments' => [
+                        ['type' => DocumentType::Passport],
+                    ],
+                ],
+            ],
+        ])->assertNoContent();
+
+        expect($this->application->fresh()->users()->where('person_id', $this->person->id)->first()->pivot)
+            ->fact_find_enabled->toBeTrue();
+
+        expect($this->person->fresh()->active_document_collection_request)
+            ->toBeNull();
+
+        Notification::assertSentTo(
+            $this->person,
+            function (ClientPortalWelcomeNotification $notification) {
+                return $notification instanceof ClientPortalWelcomeNotification;
+            }
+        );
+
+        Notification::assertSentToTimes($this->person, DocumentCollectionRequest::class, 0);
         Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
 
         Notification::assertNotSentTo($this->actor, ClientPortalWelcomeNotification::class);

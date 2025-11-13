@@ -6,15 +6,19 @@ use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Data\Responses\ClientPortalConfigurationData;
 use App\ClientPortal\Http\Controllers\GetClientPortalConfigurationController;
+use App\DocumentCollection\Enums\DocumentType as EnumsDocumentType;
 use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
+use App\Models\Application\DocumentCollectionDocument;
+use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\DocumentCollectionSubject;
 use App\User;
 use Illuminate\Testing\TestResponse;
-use Laravel\Passport\Passport;
 use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
@@ -38,7 +42,7 @@ describe(GetClientPortalConfigurationController::class, function () {
     it('prevents access when user cannot access the application', function () {
         $unauthorizedUser = User::factory()->active()->create();
 
-        Passport::actingAs($unauthorizedUser);
+        actingAs($unauthorizedUser);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
@@ -49,7 +53,7 @@ describe(GetClientPortalConfigurationController::class, function () {
     it('prevents access when ClientPortal feature is inactive', function () {
         Feature::define(ClientPortal::class, false);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
@@ -60,7 +64,7 @@ describe(GetClientPortalConfigurationController::class, function () {
     it('returns 404 when person does not exist', function () {
         Feature::define(ClientPortal::class, true);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
@@ -71,7 +75,7 @@ describe(GetClientPortalConfigurationController::class, function () {
     it('returns 404 when application does not exist', function () {
         Feature::define(ClientPortal::class, true);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => 'non-existent-guid',
@@ -82,7 +86,12 @@ describe(GetClientPortalConfigurationController::class, function () {
     it('returns configuration with correct data structure', function () {
         Feature::define(ClientPortal::class, true);
 
-        Passport::actingAs($this->actor);
+        DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->create();
+
+        actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
@@ -107,7 +116,7 @@ describe(GetClientPortalConfigurationController::class, function () {
             'fact_find_enabled' => true,
         ]);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         $response = getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
@@ -132,7 +141,7 @@ describe(GetClientPortalConfigurationController::class, function () {
             'fact_find_enabled' => true,
         ]);
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         // First person - fact find disabled (no user attached)
         $firstResponse = getJson(route('api.v2.applications.enablement.client-portal.configuration', [
@@ -152,7 +161,7 @@ describe(GetClientPortalConfigurationController::class, function () {
 
     it('returns the selectable subjects for a new bank statement request', function () {
         Feature::define(ClientPortal::class, true);
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
@@ -168,7 +177,7 @@ describe(GetClientPortalConfigurationController::class, function () {
 
     it('returns any pending or complete existing bank statement requests if they exist on the person', function () {
         Feature::define(ClientPortal::class, true);
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
             ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
@@ -208,11 +217,68 @@ describe(GetClientPortalConfigurationController::class, function () {
         ]);
         $otherPerson = $otherApplication->peopleOnPartTree()->first();
 
-        Passport::actingAs($this->actor);
+        actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
             'application' => $this->application->guid,
             'person' => $otherPerson->id,
         ]))->assertNotFound();
+    });
+
+    it('returns any existing document request if they exist on the person', function () {
+        Feature::define(ClientPortal::class, true);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->create();
+
+        actingAs($this->actor);
+
+        getJson(route('api.v2.applications.enablement.client-portal.configuration', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]))->tap(function (TestResponse $response) {
+            expect($response->json('existingDocumentCollectionRequest'))
+                ->subjects->toHaveCount(1)
+                ->subjects->{0}->isForBusiness->toBeFalse()
+                ->subjects->{0}->requestedDocuments->toHaveCount(2)
+                ->subjects->{0}->requestedDocuments->{0}->type->toBe(EnumsDocumentType::TaxReturn->value)
+                ->subjects->{0}->requestedDocuments->{1}->type->toBe(EnumsDocumentType::Payslips->value)
+                ->and($response->json('documentCollectionEnabled'))
+                ->toBeFalse();
+        });
+    });
+
+    it('returns whether the existing document request on the person is accessible in client portal', function () {
+        Feature::define(ClientPortal::class, true);
+
+        DocumentCollectionRequest::factory()
+            ->withApplication($this->application)
+            ->withRecipient($this->person)
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($this->person)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->withDocument(DocumentCollectionDocument::factory()->payslip()->create())
+                ->create()
+            )
+            ->isEnabledInClientPortal()
+            ->create();
+
+        actingAs($this->actor);
+
+        getJson(route('api.v2.applications.enablement.client-portal.configuration', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]))->tap(function (TestResponse $response) {
+            expect($response->json('documentCollectionEnabled'))
+                ->toBeTrue();
+        });
     });
 });

@@ -17,6 +17,7 @@ export interface DocumentCollectionSendToOptionsType {
   isExternal?: boolean;
   hasRequestsViaEmail?: boolean;
   hasRequestsViaPhone?: boolean;
+  existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData | null;
 }
 
 export type DocumentCollectionStepper = Record<

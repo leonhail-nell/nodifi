@@ -26,6 +26,7 @@ use RuntimeException;
  * @property-read bool $is_expired
  * @property-read bool $is_revoked
  * @property-read bool $is_void
+ * @property-read bool $is_active
  * @property-read string $recipient_phone_or_email
  * @property-read string $public_link
  */
@@ -52,6 +53,7 @@ class DocumentCollectionRequest extends Model
         'recipient_email' => 'string',
         'recipient_phone' => 'string',
         'via_phone' => 'boolean',
+        'is_enabled_in_client_portal' => 'boolean',
         'revoked_at' => 'datetime',
         'expires_at' => 'datetime',
         'created_at' => 'datetime',
@@ -217,9 +219,14 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    protected function isActive(): Attribute
+    {
+        return Attribute::get(fn () => ! $this->is_void);
+    }
+
     protected function isExpired(): Attribute
     {
-        return Attribute::get(fn () => filled($this->expires_at)
+        return Attribute::get(fn () => ! $this->is_enabled_in_client_portal && filled($this->expires_at)
             && Date::now()->isAfter($this->expires_at)
         );
     }

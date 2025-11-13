@@ -20,7 +20,7 @@ const documentRequestFormSchema = z
     }
   });
 
-const subjectsDocumentRequestFormSchema = z.object({
+export const subjectsDocumentRequestFormSchema = z.object({
   id: z.string(),
   name: z.string(),
   type: z.string(),
@@ -51,4 +51,5 @@ export const documentCollectionRequestsFormSchema = z
     }
   });
 
+export type SubjectsDocumentRequestFormSchema = z.infer<typeof subjectsDocumentRequestFormSchema>;
 export type DocumentCollectionRequestsFormSchemaType = z.infer<typeof documentCollectionRequestsFormSchema>;
