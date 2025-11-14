@@ -111,7 +111,7 @@ export const LenderSpecificDataPageContent = () => {
               },
             }}
           >
-            <Accordion disableGutters elevation={0} sx={{ backgroundColor: 'transparent' }}>
+            <Accordion defaultExpanded disableGutters elevation={0} sx={{ backgroundColor: 'transparent' }}>
               <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 0 }}>
                 <Typography variant="body2">
                   {lenderSpecificData.validation.length > 1
