@@ -1,13 +1,16 @@
 import { Stack, TextField, Typography } from '@mui/material';
-import { useFormContext } from 'react-hook-form';
+import { EnablementDirectIntegrationsEnumsLenderSpecificForm } from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
+import { Controller, useFormContext } from 'react-hook-form';
+import { NumberFormatBase, patternFormatter } from 'react-number-format';
 import { FieldWrapper } from '../../../..';
+import { useLenderSpecificForm } from '../../../../../hooks';
 import { PepperConsumerSchemaType } from '../../../../../schemas';
 
 export const DirectDebitSection = () => {
-  const {
-    register,
-    formState: { errors },
-  } = useFormContext<PepperConsumerSchemaType>();
+  const { register, control } = useFormContext<PepperConsumerSchemaType>();
+
+  const { getValidation } = useLenderSpecificForm(EnablementDirectIntegrationsEnumsLenderSpecificForm.PepperConsumer);
 
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
@@ -22,23 +25,61 @@ export const DirectDebitSection = () => {
         <FieldWrapper
           fieldId={'accountName'}
           label={'Account Name'}
-          error={!!errors?.accountName}
-          errorMessage={errors?.accountName?.message}
+          error={!!getValidation('Bank Account Name')}
+          errorMessage={getValidation('Bank Account Name')}
           renderField={(error) => <TextField id={'accountName'} {...register('accountName')} error={error} />}
         />
+
         <FieldWrapper
           fieldId={'accountBsb'}
           label={'BSB'}
-          error={!!errors?.accountBsb}
-          errorMessage={errors?.accountBsb?.message}
-          renderField={(error) => <TextField id={'accountBsb'} {...register('accountBsb')} error={error} />}
+          error={!!getValidation('Bank Account BSB')}
+          errorMessage={getValidation('Bank Account BSB')}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'accountBsb'}
+              render={({ field: { ref, onChange, ...field } }) => (
+                <NumberFormatBase
+                  error={error}
+                  id={id}
+                  customInput={TextField}
+                  format={(value) => patternFormatter(value, { format: '###-###' }).trim()}
+                  inputRef={ref}
+                  onChange={(e) => {
+                    onChange?.(removeNonNumeric(e.target.value));
+                  }}
+                  {...field}
+                />
+              )}
+            />
+          )}
         />
+
         <FieldWrapper
           fieldId={'accountNumber'}
           label={'Account Number'}
-          error={!!errors?.accountNumber}
-          errorMessage={errors?.accountNumber?.message}
-          renderField={(error) => <TextField id={'accountNumber'} {...register('accountNumber')} error={error} />}
+          error={!!getValidation('Bank Account Number')}
+          errorMessage={getValidation('Bank Account Number')}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'accountNumber'}
+              render={({ field: { ref, onChange, ...field } }) => (
+                <NumberFormatBase
+                  error={error}
+                  id={id}
+                  customInput={TextField}
+                  format={(value) => patternFormatter(value, { format: '#########' }).trim()}
+                  inputRef={ref}
+                  onChange={(e) => {
+                    onChange?.(removeNonNumeric(e.target.value));
+                  }}
+                  {...field}
+                />
+              )}
+            />
+          )}
         />
       </Stack>
     </Stack>

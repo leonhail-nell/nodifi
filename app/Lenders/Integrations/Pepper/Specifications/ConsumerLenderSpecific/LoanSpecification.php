@@ -75,7 +75,7 @@ class LoanSpecification extends ValidatorSpecification
     public function attributes(): array
     {
         return [
-            'Bank Account BSB' => 'bank account BSB',
+            'Bank Account BSB' => 'Bank Account BSB',
         ];
     }
 
