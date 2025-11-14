@@ -102,6 +102,7 @@ class ApplicationSpecification extends ValidatorSpecification
                 'accepted',
             ],
             'Primary Purchase Kind' => [
+                'nullable',
                 'accepted',
             ],
             'Secondary Purchase for Jetski' => [
@@ -127,12 +128,17 @@ class ApplicationSpecification extends ValidatorSpecification
             'Changing Circumstances' => [
                 'accepted',
             ],
+            'No Primary Purchase' => [
+                'accepted',
+            ],
         ];
     }
 
     public function data(): array
     {
         $details = LoanDetails::fromApplication($this->application);
+
+        $primaryPurchase = $this->application->primaryPurchase();
 
         return [
             'Lender Notes' => Str::of($this->application->loan?->submission_comments ?: '')
@@ -141,10 +147,9 @@ class ApplicationSpecification extends ValidatorSpecification
                 ->toString(),
             'Primary Person' => $this->application->primaryApplicant(),
             'One Purchase' => $this->isPurchaseValid(),
-            'Primary Purchase Kind' => $this
-                ->application
-                ->primaryPurchase()
-                ?->hasKind(...array_keys(AssetType::map())),
+            'No Primary Purchase' => filled($primaryPurchase),
+            'Primary Purchase Kind' => is_null($primaryPurchase)
+                || $primaryPurchase->hasKind(...array_keys(AssetType::map())),
             'Secondary Purchase for Jetski' => ! $this
                 ->application
                 ->primaryPurchase()
@@ -219,6 +224,9 @@ class ApplicationSpecification extends ValidatorSpecification
             'Changing Circumstances' => [
                 'accepted' => 'The "Changing Circumstances" question must be completed in either the BID or CPD section.',
             ],
+            'No Primary Purchase' => [
+                'accepted' => 'No asset exists, please add the asset to be purchased.',
+            ],
         ];
     }
 
@@ -276,6 +284,6 @@ class ApplicationSpecification extends ValidatorSpecification
         }
 
         // For everything else there should be only one purchase.
-        return filled($primary) && $additionals->isEmpty();
+        return is_null($primary) || $additionals->isEmpty();
     }
 }
