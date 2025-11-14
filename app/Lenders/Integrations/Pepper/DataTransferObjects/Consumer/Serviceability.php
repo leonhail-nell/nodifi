@@ -12,12 +12,12 @@ use App\Lenders\Integrations\Pepper\Enum\Consumer\BasicExpenseType;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\OtherExpenseType;
 use App\Lenders\Integrations\Pepper\Enum\Frequency;
 use App\Lenders\Integrations\Pepper\Enum\LiabilityType;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
-use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Values\Frequency as NodifiFrequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
@@ -94,14 +94,10 @@ final class Serviceability extends DataTransferObject
      */
     private static function housingExpenses(Application $application): array
     {
-        $amount = self::sumExpenseKinds($application, [
-            ExpenseKind::boarder(),
-            ExpenseKind::employerProvided(),
-            ExpenseKind::livingWithParents(),
-            ExpenseKind::ownOutright(),
-            ExpenseKind::renterAgent(),
-            ExpenseKind::renterPrivate(),
-        ]);
+        $amount = self::sumExpenseKinds(
+            $application,
+            new Pepper\Application($application)->housingExpenseKinds(),
+        );
 
         return [
             'type' => OtherExpenseType::housing(),
@@ -116,9 +112,10 @@ final class Serviceability extends DataTransferObject
      */
     private static function educationLoanExpenses(Application $application): array
     {
-        $amount = self::sumExpenseKinds($application, [
-            ExpenseKind::HECSHelp(),
-        ]);
+        $amount = self::sumExpenseKinds(
+            $application,
+            new Pepper\Application($application)->educationExpenseKinds(),
+        );
 
         return [
             'type' => OtherExpenseType::educationLoan(),

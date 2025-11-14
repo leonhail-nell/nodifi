@@ -8,11 +8,13 @@ use App\Lenders\Integrations\Pepper\Specifications\Consumer\ApplicantSpecificati
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\ApplicationSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\AssetSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\EmploymentSpecification;
+use App\Lenders\Integrations\Pepper\Specifications\Consumer\ExpenseSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\IncomeSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\LiabilitySpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\LivingExpensesSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\OccupancySpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\PurchaseSpecification;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
 use App\Nodifi\Support\Specifications\Specification;
 
@@ -30,8 +32,20 @@ class PepperConsumerSpecification extends Specification
 
         $secondaryPerson = $this->application->secondaryPerson();
 
+        $pepperApplication = new Pepper\Application($this->application);
+
         return new ApplicationSpecification($this->application)
             ->and(new LivingExpensesSpecification($this->application))
+            ->and($this
+                ->application
+                ->peopleOnPartTree()
+                ->flatMap->expenses
+                ->unique->id
+                ->filter->hasKind(
+                    ...$pepperApplication->housingExpenseKinds(),
+                )
+                ->map(fn ($expense) => new ExpenseSpecification($expense))
+            )
             ->if(filled($purchase), function () use ($purchase) {
                 /** @var \App\Models\Application\Purchase $purchase */
                 return new PurchaseSpecification($purchase);

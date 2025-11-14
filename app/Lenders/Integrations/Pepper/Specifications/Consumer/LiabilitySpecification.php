@@ -46,8 +46,7 @@ class LiabilitySpecification extends ValidatorSpecification
                 'max:10000000',
             ],
             'Payment Frequency' => [
-                'nullable',
-                'required_with:Payment Amount',
+                'required',
                 new AcceptedEnum(Frequency::class),
             ],
             'Owner' => [
