@@ -12,7 +12,8 @@ const Login = () => {
   const navigate = useNavigate();
   const theme = useTheme();
   const { mutate, error, isError } = useMutation({
-    mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
+    mutationFn: ({ email, password, rememberMe }: { email: string; password: string; rememberMe: boolean }) =>
+      login(email, password, rememberMe),
   });
 
   const handleLogin = async (email: string, password: string) => {
@@ -20,6 +21,7 @@ const Login = () => {
       {
         email,
         password,
+        rememberMe: false,
       },
       {
         onSuccess: (res) => {
