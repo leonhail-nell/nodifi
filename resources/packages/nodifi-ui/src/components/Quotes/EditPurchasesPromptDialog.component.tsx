@@ -1,7 +1,8 @@
 import { Divider, Stack, Typography } from '@mui/material';
-import { useNavigate, useParams } from 'react-router-dom';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { useNavigate } from 'react-router-dom';
 import { ProductType } from '../../constants';
-import { useGetSecurities } from '../../hooks';
+import { useGetSecurities, useValidatedParams } from '../../hooks';
 import { QuotePurchaseTotals } from '../../types';
 import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -21,7 +22,7 @@ export const EditPurchasesPromptDialog = ({
   purchaseRelevantValues,
   ...rest
 }: EditPurchasesPromptDialogProps) => {
-  const { application } = useParams();
+  const { application } = useValidatedParams(['application']);
   const {
     data: purchases,
     isLoading: isPurchasesLoading,
@@ -47,7 +48,7 @@ export const EditPurchasesPromptDialog = ({
       title={title}
       primaryAction={{
         text: 'Edit Purchases',
-        onClick: () => navigate('../../purchases'),
+        onClick: () => navigate(paths.applications.application.purchases.href(application)),
         buttonProps: {
           variant: 'text',
           color: 'primary',

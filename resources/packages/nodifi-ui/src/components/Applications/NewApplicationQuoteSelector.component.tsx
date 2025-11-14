@@ -1,6 +1,7 @@
 import Calculate from '@mui/icons-material/Calculate';
 import Compare from '@mui/icons-material/Compare';
 import { Stack, Typography } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsQuoteSourceType, NodifiEnumValuesAppLoanType, TypeOfEnumsQuoteSourceType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -35,7 +36,8 @@ export const NewApplicationQuoteSelector = () => {
           data: { type },
         },
         {
-          onSuccess: (applicationQuote) => navigate(`../${applicationQuote.id}`),
+          onSuccess: (applicationQuote) =>
+            navigate(paths.applications.application.quotes.quote.href(application, applicationQuote.id)),
           onError: () =>
             addNotification({
               severity: 'error',
