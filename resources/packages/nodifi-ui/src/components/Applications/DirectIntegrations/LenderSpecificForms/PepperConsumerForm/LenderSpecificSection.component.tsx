@@ -165,6 +165,7 @@ export const LenderSpecificSection = () => {
                     }}
                     value={value}
                     multiple
+                    disableCloseOnSelect
                     options={Object.values(LendersIntegrationsPepperEnumApplicantNccpLoanRequirement)}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} id={id} />}
                   />
