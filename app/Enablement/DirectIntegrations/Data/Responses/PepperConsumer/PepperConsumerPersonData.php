@@ -24,6 +24,7 @@ class PepperConsumerPersonData extends Data
         public string $email,
         public string $mobileNumber,
         public string $role,
+        public bool $displayResidencyStatus,
         public ?ResidencyStatus $residencyStatus,
         /** @var \App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer\PepperConsumerIncomeData[] $incomes */
         public array $incomes,
@@ -42,6 +43,7 @@ class PepperConsumerPersonData extends Data
             email: $person->email ?: '',
             mobileNumber: AustralianPhoneNumber::format($person->mobile_phone ?: ''),
             role: $person->parentParts->first()?->kind?->name ?: '',
+            displayResidencyStatus: new Pepper\Person($person)->requiresResidencyStatus(),
             residencyStatus: ResidencyStatus::tryFromNull($person->lender_pepper_residency),
             incomes: new Pepper\Person($person)
                 ->employments()

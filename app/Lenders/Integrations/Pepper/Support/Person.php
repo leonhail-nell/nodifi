@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Pepper\Support;
 
 use App\Lenders\Integrations\Pepper\Enum\Consumer\EmploymentType;
 use App\Models\Application as Models;
+use App\Nodifi\Enum\Values\Country;
 use Illuminate\Support\Collection;
 
 class Person
@@ -24,5 +25,11 @@ class Person
     public function requiresRetirementDisclaimer(): bool
     {
         return $this->person->date_of_birth?->age >= 65;
+    }
+
+    public function requiresResidencyStatus(): bool
+    {
+        return (! Country::tryFromNull($this->person->primary_country_of_citizenship)?->isAustralia())
+            && (! Country::tryFromNull($this->person->secondary_country_of_citizenship)?->isAustralia());
     }
 }

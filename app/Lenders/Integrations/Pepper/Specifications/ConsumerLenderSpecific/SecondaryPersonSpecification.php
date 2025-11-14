@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific;
 
 use App\Enums\TermSlug;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Person;
 use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
 use App\Nodifi\Support\Specifications\ValidatorSpecification;
@@ -15,9 +16,11 @@ class SecondaryPersonSpecification extends ValidatorSpecification
 
     public function rules(): array
     {
+        $pepperPerson = new Pepper\Person($this->person);
+
         return [
             'Residency Status' => [
-                'required',
+                $pepperPerson->requiresResidencyStatus() ? 'required' : 'nullable',
             ],
             'Privacy Declaration' => [
                 'required',

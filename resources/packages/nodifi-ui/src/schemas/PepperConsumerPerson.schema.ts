@@ -20,6 +20,7 @@ export const pepperConsumerPersonSchema = z.object({
   mobileNumber: z.string(),
   role: z.string(),
   terms: z.string(),
+  displayResidencyStatus: z.boolean().nullable(),
   residencyStatus: z.nativeEnum(LendersIntegrationsPepperEnumResidencyStatus).nullable(),
   incomes: z.array(pepperConsumerIncomeSchema),
   hasAcceptedTerms: z.boolean(),

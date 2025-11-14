@@ -26,6 +26,8 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
 
         $isRefinance = (bool) SaleType::tryFromNull($this->person->application->loan?->sale_type)?->isRefinance();
 
+        $pepperPerson = new Pepper\Person($this->person);
+
         return [
             'Why Does This Loan Term Suit Your Requirements' => [
                 'required',
@@ -69,7 +71,7 @@ class PrimaryApplicantSpecification extends ValidatorSpecification
                 $isRefinance ? 'required' : 'nullable',
             ],
             'Residency Status' => [
-                'required',
+                $pepperPerson->requiresResidencyStatus() ? 'required' : 'nullable',
             ],
             'Privacy Declaration' => [
                 'required',

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\Enum;
 
 use App\Enums\Concerns\TriesFromNull;
+use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Values\Country;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\Enum\Enum;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -29,7 +29,7 @@ class ResidencyStatus extends Enum
     public static function fromPerson(Person $person): ?self
     {
         return match (true) {
-            Country::tryFromNull($person->primary_country_of_citizenship)?->isAustralia() => self::citizen(),
+            ! (new Pepper\Person($person)->requiresResidencyStatus()) => self::citizen(),
             default => self::tryFromNull($person->lender_pepper_residency),
         };
     }

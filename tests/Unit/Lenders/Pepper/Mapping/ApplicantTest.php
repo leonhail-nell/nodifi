@@ -257,6 +257,7 @@ it('maps gender', function (?Values\Gender $value, ?Gender $expected) {
 
 it('maps residency status', function (
     ?Values\Country $country,
+    ?Values\Country $otherCountry,
     ?ResidencyStatus $residency,
     ?ResidencyStatus $expected,
 ) {
@@ -267,6 +268,7 @@ it('maps residency status', function (
 
     $primary = tap($application->primaryApplicant())->update([
         'primary_country_of_citizenship' => $country?->value,
+        'secondary_country_of_citizenship' => $otherCountry?->value,
         'lender_pepper_residency' => $residency?->value,
     ]);
 
@@ -276,10 +278,24 @@ it('maps residency status', function (
     'austalia' => [
         fn () => Values\Country::australia(),
         null,
+        null,
         fn () => ResidencyStatus::citizen(),
     ],
     'other country' => [
         fn () => Values\Country::austria(),
+        null,
+        fn () => ResidencyStatus::pr(),
+        fn () => ResidencyStatus::pr(),
+    ],
+    'secondary australia' => [
+        fn () => Values\Country::austria(),
+        fn () => Values\Country::australia(),
+        fn () => ResidencyStatus::pr(),
+        fn () => ResidencyStatus::citizen(),
+    ],
+    'country not filled in' => [
+        null,
+        null,
         fn () => ResidencyStatus::pr(),
         fn () => ResidencyStatus::pr(),
     ],

@@ -23,6 +23,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
+use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\User;
 use Illuminate\Http\Request;
@@ -160,6 +161,8 @@ it('returns lender-specific data', function () {
         'email' => 'foo@bar.baz',
         'date_of_birth' => '1900-10-06',
         'mobile_phone' => '0400000000',
+        'primary_country_of_citizenship' => Country::australia()->value,
+        'secondary_country_of_citizenship' => null,
         'lender_pepper_term_suit' => LoanTermSuitability::maximumTimeMinimumRepayment()->value,
         'lender_pepper_term_suit_details' => 'I should be saved even if "other" is not selected.',
         'lender_pepper_loan_looking_for' => [
@@ -194,6 +197,8 @@ it('returns lender-specific data', function () {
 
     $application->secondaryPerson()->update([
         'lender_pepper_residency' => null,
+        'primary_country_of_citizenship' => Country::newZealand()->value,
+        'secondary_country_of_citizenship' => null,
     ]);
 
     $application->purchases()->save(Purchase::factory()->create([
@@ -263,6 +268,7 @@ it('returns lender-specific data', function () {
         ->people->{0}->name->toBe('Foo Bar Baz')
         ->people->{0}->email->toBe('foo@bar.baz')
         ->people->{0}->mobileNumber->toBe('0400 000 000')
+        ->people->{0}->displayResidencyStatus->toBeFalse()
         ->people->{0}->residencyStatus->toBe(ResidencyStatus::citizen())
         ->people->{0}->terms->toContain('I confirm that a Privacy consent form')
         ->people->{0}->hasAcceptedTerms->toBeTrue()
@@ -272,6 +278,7 @@ it('returns lender-specific data', function () {
         ->people->{0}->incomes->{0}->employerName->toBe('Bob the Boss')
         ->people->{0}->incomes->{0}->occupation->toBe(Occupation::AquacultureFarmer)
         ->people->{0}->incomes->{0}->industry->toBe(IndustryType::AgricultureForestryAndFishing)
+        ->people->{1}->displayResidencyStatus->toBeTrue()
         ->people->{1}->residencyStatus->toBeNull()
         ->people->{1}->terms->toContain('I confirm that a Privacy consent form')
         ->people->{1}->hasAcceptedTerms->toBeFalse()

@@ -36,29 +36,31 @@ export const PeopleSection = () => {
               email={person.email}
               mobileNumber={person.mobileNumber}
             />
-            <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 4 }} alignItems={'center'}>
-              <FieldWrapper
-                fieldId={`people.${index}.residencyStatus`}
-                label={'Residency Status'}
-                error={!!getValidation('Residency Status', person.personId)}
-                errorMessage={getValidation('Residency Status', person.personId)}
-                labelAdornment={
-                  <Typography variant="small" fontStyle={'italic'}>
-                    Required
-                  </Typography>
-                }
-                renderField={(error) => (
-                  <AutocompleteField
-                    error={error}
-                    control={control}
-                    disableClearable
-                    name={`people.${index}.residencyStatus`}
-                    options={Object.values(LendersIntegrationsPepperEnumResidencyStatus)}
-                    fullWidth
-                  />
-                )}
-              />
-            </LayoutGrid>
+            {person.displayResidencyStatus && (
+              <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 4 }} alignItems={'center'}>
+                <FieldWrapper
+                  fieldId={`people.${index}.residencyStatus`}
+                  label={'Residency Status'}
+                  error={!!getValidation('Residency Status', person.personId)}
+                  errorMessage={getValidation('Residency Status', person.personId)}
+                  labelAdornment={
+                    <Typography variant="small" fontStyle={'italic'}>
+                      Required
+                    </Typography>
+                  }
+                  renderField={(error) => (
+                    <AutocompleteField
+                      error={error}
+                      control={control}
+                      disableClearable
+                      name={`people.${index}.residencyStatus`}
+                      options={Object.values(LendersIntegrationsPepperEnumResidencyStatus)}
+                      fullWidth
+                    />
+                  )}
+                />
+              </LayoutGrid>
+            )}
             {person.incomes.map((income, incomeIndex) => (
               <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, md: 4 }} key={income.id}>
                 <LayoutGridItem size={{ xs: 12, md: 4 }}>
