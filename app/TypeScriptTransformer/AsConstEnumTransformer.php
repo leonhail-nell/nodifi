@@ -34,7 +34,7 @@ class AsConstEnumTransformer implements Transformer
         $definition = $class->getMethod('resolveDefinition')->invoke(null);
 
         $options = array_map(
-            fn ($key, $value) => sprintf("'%s': '%s'", $this->formatKey($key), addslashes($value->value)),
+            fn ($key, $value) => sprintf("'%s': '%s'", $this->formatKey($key), addslashes($this->formatValue($value->value))),
             array_keys($definition),
             array_values($definition)
         );
@@ -55,7 +55,7 @@ class AsConstEnumTransformer implements Transformer
         }
 
         $options = array_map(
-            fn (ReflectionEnumBackedCase $case) => sprintf("'%s': '%s'", $this->formatKey($case->getName()), $case->getBackingValue()),
+            fn (ReflectionEnumBackedCase $case) => sprintf("'%s': '%s'", $this->formatKey($case->getName()), $this->formatValue($case->getBackingValue())),
             $enum->getCases(),
         );
 
@@ -72,6 +72,13 @@ class AsConstEnumTransformer implements Transformer
             ->replace(['-', '/', ',', "'", '(', ')', '.', '>', '&'], '')
             ->ucwords(' ')
             ->replace(' ', '')
+            ->toString();
+    }
+
+    private function formatValue(string|int $value): string
+    {
+        return Str::of((string) $value)
+            ->replace('\'', '\\\'')
             ->toString();
     }
 

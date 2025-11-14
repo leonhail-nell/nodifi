@@ -75,4 +75,6 @@ enum TestBackedEnum: string
     case Foo = "Foo's is a Str";
 
     case Bar = 'Bar IS A Str';
+
+    case Baz = '123';
 }

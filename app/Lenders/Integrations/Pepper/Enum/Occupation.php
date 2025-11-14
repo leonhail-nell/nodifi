@@ -35,7 +35,7 @@ enum Occupation: string
 
     case FruitorNutGrower = 'Fruit or Nut Grower';
 
-    case GrainOilseedorPastureGrowerAusFieldCropGrowerNZ = 'Grain Oilseed or Pasture Grower Aus Field Crop Grower NZ';
+    case GrainOilseedorPastureGrowerAusFieldCropGrowerNZ = 'Grain, Oilseed or Pasture Grower (Aus) Field Crop Grower (NZ)';
 
     case GrapeGrower = 'Grape Grower';
 
@@ -45,7 +45,7 @@ enum Occupation: string
 
     case TurfGrower = 'Turf Grower';
 
-    case VegetableGrowerAusMarketGardenerNZ = 'Vegetable Grower Aus Market Gardener NZ';
+    case VegetableGrowerAusMarketGardenerNZ = 'Vegetable Grower (Aus) Market Gardener (NZ)';
 
     case CropFarmersnec = 'Crop Farmers nec';
 
@@ -83,7 +83,7 @@ enum Occupation: string
 
     case MixedCropandLivestockFarmer = 'Mixed Crop and Livestock Farmer';
 
-    case LaundryWorkerGeneral = 'Laundry Worker General';
+    case LaundryWorkerGeneral = 'Laundry Worker (General)';
 
     case Drycleaner = 'Drycleaner';
 
@@ -99,15 +99,15 @@ enum Occupation: string
 
     case AdvertisingManager = 'Advertising Manager';
 
-    case BuildersLabourer = 'Builders Labourer';
+    case BuildersLabourer = 'Builder\'s Labourer';
 
     case PublicRelationsManager = 'Public Relations Manager';
 
-    case DrainageSewerageandStormwaterLabourer = 'Drainage Sewerage and Stormwater Labourer';
+    case DrainageSewerageandStormwaterLabourer = 'Drainage, Sewerage and Stormwater Labourer';
 
     case EarthmovingLabourer = 'Earthmoving Labourer';
 
-    case PlumbersAssistant = 'Plumbers Assistant';
+    case PlumbersAssistant = 'Plumber\'s Assistant';
 
     case Concreter = 'Concreter';
 
@@ -147,13 +147,13 @@ enum Occupation: string
 
     case CraneChaser = 'Crane Chaser';
 
-    case DrillersAssistant = 'Drillers Assistant';
+    case DrillersAssistant = 'Driller\'s Assistant';
 
     case Lagger = 'Lagger';
 
     case MiningSupportWorker = 'Mining Support Worker';
 
-    case SurveyorsAssistant = 'Surveyors Assistant';
+    case SurveyorsAssistant = 'Surveyor\'s Assistant';
 
     case ImporterorExporter = 'Importer or Exporter';
 
@@ -173,17 +173,17 @@ enum Occupation: string
 
     case GrainMillWorker = 'Grain Mill Worker';
 
-    case ProductionManagerForestry = 'Production Manager Forestry';
+    case ProductionManagerForestry = 'Production Manager (Forestry)';
 
     case SugarMillWorker = 'Sugar Mill Worker';
 
     case WineryCellarHand = 'Winery Cellar Hand';
 
-    case ProductionManagerManufacturing = 'Production Manager Manufacturing';
+    case ProductionManagerManufacturing = 'Production Manager (Manufacturing)';
 
     case FoodandDrinkFactoryWorkersnec = 'Food and Drink Factory Workers nec';
 
-    case ProductionManagerMining = 'Production Manager Mining';
+    case ProductionManagerMining = 'Production Manager (Mining)';
 
     case MeatBonerandSlicer = 'Meat Boner and Slicer';
 
@@ -209,7 +209,7 @@ enum Occupation: string
 
     case MeatPacker = 'Meat Packer';
 
-    case MedicalAdministratorAusMedicalSuperintendentNZ = 'Medical Administrator Aus Medical Superintendent NZ';
+    case MedicalAdministratorAusMedicalSuperintendentNZ = 'Medical Administrator (Aus) Medical Superintendent (NZ)';
 
     case SeafoodPacker = 'Seafood Packer';
 
@@ -287,9 +287,9 @@ enum Occupation: string
 
     case CommissionedPoliceOfficer = 'Commissioned Police Officer';
 
-    case GrainOilseedorPastureFarmWorkerAusFieldCropFarmWorkerNZ = 'Grain Oilseed or Pasture Farm Worker Aus Field Crop Farm Worker NZ';
+    case GrainOilseedorPastureFarmWorkerAusFieldCropFarmWorkerNZ = 'Grain, Oilseed or Pasture Farm Worker (Aus) Field Crop Farm Worker (NZ)';
 
-    case VegetableFarmWorkerAusMarketGardenWorkerNZ = 'Vegetable Farm Worker Aus Market Garden Worker NZ';
+    case VegetableFarmWorkerAusMarketGardenWorkerNZ = 'Vegetable Farm Worker (Aus) Market Garden Worker (NZ)';
 
     case VegetablePicker = 'Vegetable Picker';
 
@@ -299,7 +299,7 @@ enum Occupation: string
 
     case CropFarmWorkersnec = 'Crop Farm Workers nec';
 
-    case SeniorNoncommissionedDefenceForceMember = 'Senior Non-commissioned Defence Force Member';
+    case SeniorNonCommissionedDefenceForceMember = 'Senior Non-commissioned Defence Force Member';
 
     case ForestryWorker = 'Forestry Worker';
 
@@ -345,13 +345,13 @@ enum Occupation: string
 
     case PestController = 'Pest Controller';
 
-    case FarmForestryandGardenWorkersnec = 'Farm Forestry and Garden Workers nec';
+    case FarmForestryandGardenWorkersnec = 'Farm, Forestry and Garden Workers nec';
 
     case FastFoodCook = 'Fast Food Cook';
 
     case CafeorRestaurantManager = 'Cafe or Restaurant Manager';
 
-    case PastrycooksAssistant = 'Pastrycooks Assistant';
+    case PastrycooksAssistant = 'Pastrycook\'s Assistant';
 
     case FoodTradesAssistantsnec = 'Food Trades Assistants nec';
 
@@ -359,9 +359,9 @@ enum Occupation: string
 
     case CaravanParkandCampingGroundManager = 'Caravan Park and Camping Ground Manager';
 
-    case FreightHandlerRailorRoad = 'Freight Handler Rail or Road';
+    case FreightHandlerRailorRoad = 'Freight Handler (Rail or Road)';
 
-    case TruckDriversOffsider = 'Truck Drivers Offsider';
+    case TruckDriversOffsider = 'Truck Driver\'s Offsider';
 
     case WatersideWorker = 'Waterside Worker';
 
@@ -377,7 +377,7 @@ enum Occupation: string
 
     case Handyperson = 'Handyperson';
 
-    case MotorVehiclePartsandAccessoriesFitterGeneral = 'Motor Vehicle Parts and Accessories Fitter General';
+    case MotorVehiclePartsandAccessoriesFitterGeneral = 'Motor Vehicle Parts and Accessories Fitter (General)';
 
     case Autoglazier = 'Autoglazier';
 
@@ -389,7 +389,7 @@ enum Occupation: string
 
     case LicensedClubManager = 'Licensed Club Manager';
 
-    case PrintersAssistant = 'Printers Assistant';
+    case PrintersAssistant = 'Printer\'s Assistant';
 
     case PrintingTableWorker = 'Printing Table Worker';
 
@@ -413,7 +413,7 @@ enum Occupation: string
 
     case LeafletorNewspaperDeliverer = 'Leaflet or Newspaper Deliverer';
 
-    case MechanicsAssistant = 'Mechanics Assistant';
+    case MechanicsAssistant = 'Mechanic\'s Assistant';
 
     case RailwaysAssistant = 'Railways Assistant';
 
@@ -429,9 +429,9 @@ enum Occupation: string
 
     case AmbulanceOfficer = 'Ambulance Officer';
 
-    case IntensiveCareAmbulanceParamedicAusAmbulanceParamedicNZ = 'Intensive Care Ambulance Paramedic Aus Ambulance Paramedic NZ';
+    case IntensiveCareAmbulanceParamedicAusAmbulanceParamedicNZ = 'Intensive Care Ambulance Paramedic (Aus) Ambulance Paramedic (NZ)';
 
-    case RetailManagerGeneral = 'Retail Manager General';
+    case RetailManagerGeneral = 'Retail Manager (General)';
 
     case AntiqueDealer = 'Antique Dealer';
 
@@ -483,7 +483,7 @@ enum Occupation: string
 
     case EnrolledNurse = 'Enrolled Nurse';
 
-    case HospitalityRetailandServiceManagersnec = 'Hospitality Retail and Service Managers nec';
+    case HospitalityRetailandServiceManagersnec = 'Hospitality, Retail and Service Managers nec';
 
     case MothercraftNurse = 'Mothercraft Nurse';
 
@@ -491,13 +491,13 @@ enum Occupation: string
 
     case Actor = 'Actor';
 
-    case KaiawhinaHauoraMaoriHealthAssistant = 'Kaiawhina Hauora Maori Health Assistant';
+    case KaiawhinaHauoraMaoriHealthAssistant = 'Kaiawhina (Hauora) (Maori Health Assistant)';
 
     case DancerorChoreographer = 'Dancer or Choreographer';
 
     case EntertainerorVarietyArtist = 'Entertainer or Variety Artist';
 
-    case ActorsDancersandOtherEntertainersnec = 'Actors Dancers and Other Entertainers nec';
+    case ActorsDancersandOtherEntertainersnec = 'Actors, Dancers and Other Entertainers nec';
 
     case MassageTherapist = 'Massage Therapist';
 
@@ -507,7 +507,7 @@ enum Occupation: string
 
     case CommunityWorker = 'Community Worker';
 
-    case MusicianInstrumental = 'Musician Instrumental';
+    case MusicianInstrumental = 'Musician (Instrumental)';
 
     case DisabilitiesServicesOfficer = 'Disabilities Services Officer';
 
@@ -525,7 +525,7 @@ enum Occupation: string
 
     case YouthWorker = 'Youth Worker';
 
-    case PainterVisualArts = 'Painter Visual Arts';
+    case PainterVisualArts = 'Painter (Visual Arts)';
 
     case PotterorCeramicArtist = 'Potter or Ceramic Artist';
 
@@ -535,7 +535,7 @@ enum Occupation: string
 
     case ArtisticDirector = 'Artistic Director';
 
-    case MediaProducerexcludingVideo = 'Media Producer excluding Video';
+    case MediaProducerexcludingVideo = 'Media Producer (excluding Video)';
 
     case RadioPresenter = 'Radio Presenter';
 
@@ -545,15 +545,15 @@ enum Occupation: string
 
     case BookorScriptEditor = 'Book or Script Editor';
 
-    case ArtDirectorFilmTelevisionorStage = 'Art Director Film Television or Stage';
+    case ArtDirectorFilmTelevisionorStage = 'Art Director (Film, Television or Stage)';
 
-    case DirectorFilmTelevisionRadioorStage = 'Director Film Television Radio or Stage';
+    case DirectorFilmTelevisionRadioorStage = 'Director (Film, Television, Radio or Stage)';
 
     case DirectorofPhotography = 'Director of Photography';
 
     case FilmandVideoEditor = 'Film and Video Editor';
 
-    case ProgramDirectorTelevisionorRadio = 'Program Director Television or Radio';
+    case ProgramDirectorTelevisionorRadio = 'Program Director (Television or Radio)';
 
     case ChildCareWorker = 'Child Care Worker';
 
@@ -569,7 +569,7 @@ enum Occupation: string
 
     case OutofSchoolHoursCareWorker = 'Out of School Hours Care Worker';
 
-    case FilmTelevisionRadioandStageDirectorsnec = 'Film Television Radio and Stage Directors nec';
+    case FilmTelevisionRadioandStageDirectorsnec = 'Film, Television, Radio and Stage Directors nec';
 
     case Copywriter = 'Copywriter';
 
@@ -589,17 +589,17 @@ enum Occupation: string
 
     case JournalistsandOtherWritersnec = 'Journalists and Other Writers nec';
 
-    case KaiawhinaKohangaReoMaoriLanguageNestAssistant = 'Kaiawhina Kohanga Reo Maori Language Nest Assistant';
+    case KaiawhinaKohangaReoMaoriLanguageNestAssistant = 'Kaiawhina Kohanga Reo (Maori Language Nest Assistant)';
 
-    case KaiawhinaKuraKaupapaMaoriMaorimediumSchoolAssistant = 'Kaiawhina Kura Kaupapa Maori Maori-medium School Assistant';
+    case KaiawhinaKuraKaupapaMaoriMaoriMediumSchoolAssistant = 'Kaiawhina Kura Kaupapa Maori (Maori-medium School Assistant)';
 
     case PreschoolAide = 'Preschool Aide';
 
-    case AccountantGeneral = 'Accountant General';
+    case AccountantGeneral = 'Accountant (General)';
 
     case ManagementAccountant = 'Management Accountant';
 
-    case TeachersAide = 'Teachers Aide';
+    case TeachersAide = 'Teachers\' Aide';
 
     case TaxationAccountant = 'Taxation Accountant';
 
@@ -717,7 +717,7 @@ enum Occupation: string
 
     case LiaisonOfficer = 'Liaison Officer';
 
-    case MigrationAgentAusImmigrationConsultantNZ = 'Migration Agent Aus Immigration Consultant NZ';
+    case MigrationAgentAusImmigrationConsultantNZ = 'Migration Agent (Aus) Immigration Consultant (NZ)';
 
     case Detective = 'Detective';
 
@@ -735,7 +735,7 @@ enum Occupation: string
 
     case MarketingSpecialist = 'Marketing Specialist';
 
-    case AlarmSecurityorSurveillanceMonitor = 'Alarm Security or Surveillance Monitor';
+    case AlarmSecurityorSurveillanceMonitor = 'Alarm, Security or Surveillance Monitor';
 
     case ArmouredCarEscort = 'Armoured Car Escort';
 
@@ -759,9 +759,9 @@ enum Occupation: string
 
     case SecurityOfficersandGuardsnec = 'Security Officers and Guards nec';
 
-    case SalesRepresentativeIndustrialProducts = 'Sales Representative Industrial Products';
+    case SalesRepresentativeIndustrialProducts = 'Sales Representative (Industrial Products)';
 
-    case SalesRepresentativeMedicalandPharmaceuticalProducts = 'Sales Representative Medical and Pharmaceutical Products';
+    case SalesRepresentativeMedicalandPharmaceuticalProducts = 'Sales Representative (Medical and Pharmaceutical Products)';
 
     case TechnicalSalesRepresentativesnec = 'Technical Sales Representatives nec';
 
@@ -789,11 +789,11 @@ enum Occupation: string
 
     case MasterFisher = 'Master Fisher';
 
-    case ShipsEngineer = 'Ships Engineer';
+    case ShipsEngineer = 'Ship\'s Engineer';
 
-    case ShipsMaster = 'Ships Master';
+    case ShipsMaster = 'Ship\'s Master';
 
-    case ShipsOfficer = 'Ships Officer';
+    case ShipsOfficer = 'Ship\'s Officer';
 
     case MarineSurveyor = 'Marine Surveyor';
 
@@ -803,7 +803,7 @@ enum Occupation: string
 
     case WeightLossConsultant = 'Weight Loss Consultant';
 
-    case HerbalistWestern = 'Herbalist Western';
+    case HerbalistWestern = 'Herbalist (Western)';
 
     case Architect = 'Architect';
 
@@ -897,13 +897,13 @@ enum Occupation: string
 
     case ProductionorPlantEngineer = 'Production or Plant Engineer';
 
-    case DivingInstructorOpenWater = 'Diving Instructor Open Water';
+    case DivingInstructorOpenWater = 'Diving Instructor (Open Water)';
 
     case GymnasticsCoachorInstructor = 'Gymnastics Coach or Instructor';
 
     case HorseRidingCoachorInstructor = 'Horse Riding Coach or Instructor';
 
-    case MiningEngineerexcludingPetroleum = 'Mining Engineer excluding Petroleum';
+    case MiningEngineerexcludingPetroleum = 'Mining Engineer (excluding Petroleum)';
 
     case PetroleumEngineer = 'Petroleum Engineer';
 
@@ -923,7 +923,7 @@ enum Occupation: string
 
     case EnvironmentalEngineer = 'Environmental Engineer';
 
-    case NavalArchitectAusMarineDesignerNZ = 'Naval Architect Aus Marine Designer NZ';
+    case NavalArchitectAusMarineDesignerNZ = 'Naval Architect (Aus) Marine Designer (NZ)';
 
     case OtherSportsCoachorInstructor = 'Other Sports Coach or Instructor';
 
@@ -941,7 +941,7 @@ enum Occupation: string
 
     case AgriculturalScientist = 'Agricultural Scientist';
 
-    case ForesterAusForestScientistNZ = 'Forester Aus Forest Scientist NZ';
+    case ForesterAusForestScientistNZ = 'Forester (Aus) Forest Scientist (NZ)';
 
     case Footballer = 'Footballer';
 
@@ -975,7 +975,7 @@ enum Occupation: string
 
     case Hydrogeologist = 'Hydrogeologist';
 
-    case LifeScientistGeneral = 'Life Scientist General';
+    case LifeScientistGeneral = 'Life Scientist (General)';
 
     case Biochemist = 'Biochemist';
 
@@ -1001,7 +1001,7 @@ enum Occupation: string
 
     case StoneProcessingMachineOperator = 'Stone Processing Machine Operator';
 
-    case ClayConcreteGlassandStoneProcessingMachineOperatorsnec = 'Clay Concrete Glass and Stone Processing Machine Operators nec';
+    case ClayConcreteGlassandStoneProcessingMachineOperatorsnec = 'Clay, Concrete, Glass and Stone Processing Machine Operators nec';
 
     case IndustrialSpraypainter = 'Industrial Spraypainter';
 
@@ -1031,7 +1031,7 @@ enum Occupation: string
 
     case NaturalandPhysicalScienceProfessionalsnec = 'Natural and Physical Science Professionals nec';
 
-    case PlasticsProductionMachineOperatorGeneral = 'Plastics Production Machine Operator General';
+    case PlasticsProductionMachineOperatorGeneral = 'Plastics Production Machine Operator (General)';
 
     case ReinforcedPlasticandCompositeProductionWorker = 'Reinforced Plastic and Composite Production Worker';
 
@@ -1041,7 +1041,7 @@ enum Occupation: string
 
     case SewingMachinist = 'Sewing Machinist';
 
-    case EarlyChildhoodPreprimarySchoolTeacher = 'Early Childhood Pre-primary School Teacher';
+    case EarlyChildhoodPrePrimarySchoolTeacher = 'Early Childhood (Pre-primary School) Teacher';
 
     case FootwearProductionMachineOperator = 'Footwear Production Machine Operator';
 
@@ -1051,17 +1051,17 @@ enum Occupation: string
 
     case TextileDyeingandFinishingMachineOperator = 'Textile Dyeing and Finishing Machine Operator';
 
-    case KaiakoKohangaReoMaoriLanguageNestTeacher = 'Kaiako Kohanga Reo Maori Language Nest Teacher';
+    case KaiakoKohangaReoMaoriLanguageNestTeacher = 'Kaiako Kohanga Reo (Maori Language Nest Teacher)';
 
     case WeavingMachineOperator = 'Weaving Machine Operator';
 
     case YarnCardingandSpinningMachineOperator = 'Yarn Carding and Spinning Machine Operator';
 
-    case KaiakoKuraKaupapaMaoriMaorimediumPrimarySchoolTeacher = 'Kaiako Kura Kaupapa Maori Maori-medium Primary School Teacher';
+    case KaiakoKuraKaupapaMaoriMaoriMediumPrimarySchoolTeacher = 'Kaiako Kura Kaupapa Maori (Maori-medium Primary School Teacher)';
 
     case TextileandFootwearProductionMachineOperatorsnec = 'Textile and Footwear Production Machine Operators nec';
 
-    case PouakoKuraKaupapaMaoriMaorimediumPrimarySchoolSeniorTeacher = 'Pouako Kura Kaupapa Maori Maori-medium Primary School Senior Teacher';
+    case PouakoKuraKaupapaMaoriMaoriMediumPrimarySchoolSeniorTeacher = 'Pouako Kura Kaupapa Maori (Maori-medium Primary School Senior Teacher)';
 
     case ChemicalProductionMachineOperator = 'Chemical Production Machine Operator';
 
@@ -1075,11 +1075,11 @@ enum Occupation: string
 
     case MachineOperatorsnec = 'Machine Operators nec';
 
-    case MiddleSchoolTeacherAusIntermediateSchoolTeacherNZ = 'Middle School Teacher Aus Intermediate School Teacher NZ';
+    case MiddleSchoolTeacherAusIntermediateSchoolTeacherNZ = 'Middle School Teacher (Aus) Intermediate School Teacher (NZ)';
 
     case ContractAdministrator = 'Contract Administrator';
 
-    case CraneHoistorLiftOperator = 'Crane Hoist or Lift Operator';
+    case CraneHoistorLiftOperator = 'Crane, Hoist or Lift Operator';
 
     case ProgramorProjectAdministrator = 'Program or Project Administrator';
 
@@ -1137,7 +1137,7 @@ enum Occupation: string
 
     case StockandStationAgent = 'Stock and Station Agent';
 
-    case SecretaryGeneral = 'Secretary General';
+    case SecretaryGeneral = 'Secretary (General)';
 
     case UniversityTutor = 'University Tutor';
 
@@ -1145,15 +1145,15 @@ enum Occupation: string
 
     case LegalSecretary = 'Legal Secretary';
 
-    case SalesRepresentativeBuildingandPlumbingSupplies = 'Sales Representative Building and Plumbing Supplies';
+    case SalesRepresentativeBuildingandPlumbingSupplies = 'Sales Representative (Building and Plumbing Supplies)';
 
-    case SalesRepresentativeBusinessServices = 'Sales Representative Business Services';
+    case SalesRepresentativeBusinessServices = 'Sales Representative (Business Services)';
 
-    case VocationalEducationTeacherAusPolytechnicTeacherNZ = 'Vocational Education Teacher Aus Polytechnic Teacher NZ';
+    case VocationalEducationTeacherAusPolytechnicTeacherNZ = 'Vocational Education Teacher (Aus) Polytechnic Teacher (NZ)';
 
-    case SalesRepresentativeMotorVehiclePartsandAccessories = 'Sales Representative Motor Vehicle Parts and Accessories';
+    case SalesRepresentativeMotorVehiclePartsandAccessories = 'Sales Representative (Motor Vehicle Parts and Accessories)';
 
-    case SalesRepresentativePersonalandHouseholdGoods = 'Sales Representative Personal and Household Goods';
+    case SalesRepresentativePersonalandHouseholdGoods = 'Sales Representative (Personal and Household Goods)';
 
     case SalesRepresentativesnec = 'Sales Representatives nec';
 
@@ -1163,11 +1163,11 @@ enum Occupation: string
 
     case EducationReviewer = 'Education Reviewer';
 
-    case ArtTeacherPrivateTuition = 'Art Teacher Private Tuition';
+    case ArtTeacherPrivateTuition = 'Art Teacher (Private Tuition)';
 
     case DataEntryOperator = 'Data Entry Operator';
 
-    case DanceTeacherPrivateTuition = 'Dance Teacher Private Tuition';
+    case DanceTeacherPrivateTuition = 'Dance Teacher (Private Tuition)';
 
     case BusinessBroker = 'Business Broker';
 
@@ -1175,15 +1175,15 @@ enum Occupation: string
 
     case PropertyManager = 'Property Manager';
 
-    case RealEstateAgencyPrincipalAusRealEstateAgencyLicenseeNZ = 'Real Estate Agency Principal Aus Real Estate Agency Licensee NZ';
+    case RealEstateAgencyPrincipalAusRealEstateAgencyLicenseeNZ = 'Real Estate Agency Principal (Aus) Real Estate Agency Licensee (NZ)';
 
-    case DramaTeacherPrivateTuition = 'Drama Teacher Private Tuition';
+    case DramaTeacherPrivateTuition = 'Drama Teacher (Private Tuition)';
 
     case WordProcessingOperator = 'Word Processing Operator';
 
     case RealEstateAgent = 'Real Estate Agent';
 
-    case MusicTeacherPrivateTuition = 'Music Teacher Private Tuition';
+    case MusicTeacherPrivateTuition = 'Music Teacher (Private Tuition)';
 
     case RealEstateRepresentative = 'Real Estate Representative';
 
@@ -1205,9 +1205,9 @@ enum Occupation: string
 
     case MedicalRadiationTherapist = 'Medical Radiation Therapist';
 
-    case ReceptionistGeneral = 'Receptionist General';
+    case ReceptionistGeneral = 'Receptionist (General)';
 
-    case SalesAssistantGeneral = 'Sales Assistant General';
+    case SalesAssistantGeneral = 'Sales Assistant (General)';
 
     case NuclearMedicineTechnologist = 'Nuclear Medicine Technologist';
 
@@ -1221,7 +1221,7 @@ enum Occupation: string
 
     case HotelorMotelReceptionist = 'Hotel or Motel Receptionist';
 
-    case MotorVehiclePartsInterpreterAusAutomotivePartsSalespersonNZ = 'Motor Vehicle Parts Interpreter Aus Automotive Parts Salesperson NZ';
+    case MotorVehiclePartsInterpreterAusAutomotivePartsSalespersonNZ = 'Motor Vehicle Parts Interpreter (Aus) Automotive Parts Salesperson (NZ)';
 
     case EnvironmentalHealthOfficer = 'Environmental Health Officer';
 
@@ -1241,7 +1241,7 @@ enum Occupation: string
 
     case CashVanSalesperson = 'Cash Van Salesperson';
 
-    case DoortodoorSalesperson = 'Door-to-door Salesperson';
+    case DoorToDoorSalesperson = 'Door-to-door Salesperson';
 
     case StreetVendor = 'Street Vendor';
 
@@ -1293,7 +1293,7 @@ enum Occupation: string
 
     case ComplementaryHealthTherapistsnec = 'Complementary Health Therapists nec';
 
-    case CreditorLoansOfficerAusFinanceClerkNZ = 'Credit or Loans Officer Aus Finance Clerk NZ';
+    case CreditorLoansOfficerAusFinanceClerkNZ = 'Credit or Loans Officer (Aus) Finance Clerk (NZ)';
 
     case Model = 'Model';
 
@@ -1333,7 +1333,7 @@ enum Occupation: string
 
     case Audiologist = 'Audiologist';
 
-    case SpeechPathologistAusSpeechLanguageTherapistNZ = 'Speech Pathologist Aus Speech Language Therapist NZ';
+    case SpeechPathologistAusSpeechLanguageTherapistNZ = 'Speech Pathologist (Aus) Speech Language Therapist (NZ)';
 
     case GeneralPractitioner = 'General Practitioner';
 
@@ -1341,7 +1341,7 @@ enum Occupation: string
 
     case BettingAgencyCounterClerk = 'Betting Agency Counter Clerk';
 
-    case BookmakersClerk = 'Bookmakers Clerk';
+    case BookmakersClerk = 'Bookmaker\'s Clerk';
 
     case Anaesthetist = 'Anaesthetist';
 
@@ -1349,7 +1349,7 @@ enum Occupation: string
 
     case BettingClerksnec = 'Betting Clerks nec';
 
-    case SpecialistPhysicianGeneralMedicine = 'Specialist Physician General Medicine';
+    case SpecialistPhysicianGeneralMedicine = 'Specialist Physician (General Medicine)';
 
     case Cardiologist = 'Cardiologist';
 
@@ -1387,7 +1387,7 @@ enum Occupation: string
 
     case PostalSortingOfficer = 'Postal Sorting Officer';
 
-    case SurgeonGeneral = 'Surgeon General';
+    case SurgeonGeneral = 'Surgeon (General)';
 
     case CardiothoracicSurgeon = 'Cardiothoracic Surgeon';
 
@@ -1431,29 +1431,29 @@ enum Occupation: string
 
     case NursePractitioner = 'Nurse Practitioner';
 
-    case RegisteredNurseAgedCare = 'Registered Nurse Aged Care';
+    case RegisteredNurseAgedCare = 'Registered Nurse (Aged Care)';
 
-    case RegisteredNurseChildandFamilyHealth = 'Registered Nurse Child and Family Health';
+    case RegisteredNurseChildandFamilyHealth = 'Registered Nurse (Child and Family Health)';
 
-    case RegisteredNurseCommunityHealth = 'Registered Nurse Community Health';
+    case RegisteredNurseCommunityHealth = 'Registered Nurse (Community Health)';
 
-    case RegisteredNurseCriticalCareandEmergency = 'Registered Nurse Critical Care and Emergency';
+    case RegisteredNurseCriticalCareandEmergency = 'Registered Nurse (Critical Care and Emergency)';
 
-    case RegisteredNurseDevelopmentalDisability = 'Registered Nurse Developmental Disability';
+    case RegisteredNurseDevelopmentalDisability = 'Registered Nurse (Developmental Disability)';
 
-    case RegisteredNurseDisabilityandRehabilitation = 'Registered Nurse Disability and Rehabilitation';
+    case RegisteredNurseDisabilityandRehabilitation = 'Registered Nurse (Disability and Rehabilitation)';
 
-    case RegisteredNurseMedical = 'Registered Nurse Medical';
+    case RegisteredNurseMedical = 'Registered Nurse (Medical)';
 
-    case RegisteredNurseMedicalPractice = 'Registered Nurse Medical Practice';
+    case RegisteredNurseMedicalPractice = 'Registered Nurse (Medical Practice)';
 
-    case RegisteredNurseMentalHealth = 'Registered Nurse Mental Health';
+    case RegisteredNurseMentalHealth = 'Registered Nurse (Mental Health)';
 
-    case RegisteredNursePerioperative = 'Registered Nurse Perioperative';
+    case RegisteredNursePerioperative = 'Registered Nurse (Perioperative)';
 
-    case RegisteredNurseSurgical = 'Registered Nurse Surgical';
+    case RegisteredNurseSurgical = 'Registered Nurse (Surgical)';
 
-    case RegisteredNursePaediatrics = 'Registered Nurse Paediatrics';
+    case RegisteredNursePaediatrics = 'Registered Nurse (Paediatrics)';
 
     case RegisteredNursesnec = 'Registered Nurses nec';
 
@@ -1531,9 +1531,9 @@ enum Occupation: string
 
     case ClerkofCourt = 'Clerk of Court';
 
-    case CourtBailifforSheriffAusCourtCollectionsOfficerNZ = 'Court Bailiff or Sheriff Aus Court Collections Officer NZ';
+    case CourtBailifforSheriffAusCourtCollectionsOfficerNZ = 'Court Bailiff or Sheriff (Aus) Court Collections Officer (NZ)';
 
-    case CourtOrderlyAusCourtRegistryOfficerNZ = 'Court Orderly Aus Court Registry Officer NZ';
+    case CourtOrderlyAusCourtRegistryOfficerNZ = 'Court Orderly (Aus) Court Registry Officer (NZ)';
 
     case LawClerk = 'Law Clerk';
 
@@ -1593,7 +1593,7 @@ enum Occupation: string
 
     case RehabilitationCounsellor = 'Rehabilitation Counsellor';
 
-    case ProductionAssistantFilmTelevisionRadioorStage = 'Production Assistant Film Television Radio or Stage';
+    case ProductionAssistantFilmTelevisionRadioorStage = 'Production Assistant (Film, Television, Radio or Stage)';
 
     case StudentCounsellor = 'Student Counsellor';
 
@@ -1645,13 +1645,13 @@ enum Occupation: string
 
     case SocialWorker = 'Social Worker';
 
-    case PathologyCollectorAusPhlebotomistNZ = 'Pathology Collector Aus Phlebotomist NZ';
+    case PathologyCollectorAusPhlebotomistNZ = 'Pathology Collector (Aus) Phlebotomist (NZ)';
 
     case MedicalTechniciansnec = 'Medical Technicians nec';
 
     case CommunityArtsWorker = 'Community Arts Worker';
 
-    case RecreationOfficerAusRecreationCoordinatorNZ = 'Recreation Officer Aus Recreation Coordinator NZ';
+    case RecreationOfficerAusRecreationCoordinatorNZ = 'Recreation Officer (Aus) Recreation Coordinator (NZ)';
 
     case FisheriesOfficer = 'Fisheries Officer';
 
@@ -1681,7 +1681,7 @@ enum Occupation: string
 
     case ScreenPrinter = 'Screen Printer';
 
-    case GraphicPrepressTradesWorker = 'Graphic Pre-press Trades Worker';
+    case GraphicPrePressTradesWorker = 'Graphic Pre-press Trades Worker';
 
     case ArchitecturalDraftsperson = 'Architectural Draftsperson';
 
@@ -1699,7 +1699,7 @@ enum Occupation: string
 
     case SurveyingorSpatialScienceTechnician = 'Surveying or Spatial Science Technician';
 
-    case ArchitecturalBuildingandSurveyingTechniciansnec = 'Architectural Building and Surveying Technicians nec';
+    case ArchitecturalBuildingandSurveyingTechniciansnec = 'Architectural, Building and Surveying Technicians nec';
 
     case CanvasGoodsFabricator = 'Canvas Goods Fabricator';
 
@@ -1793,7 +1793,7 @@ enum Occupation: string
 
     case AutomotiveElectrician = 'Automotive Electrician';
 
-    case CameraOperatorFilmTelevisionorVideo = 'Camera Operator Film Television or Video';
+    case CameraOperatorFilmTelevisionorVideo = 'Camera Operator (Film, Television or Video)';
 
     case LightTechnician = 'Light Technician';
 
@@ -1807,7 +1807,7 @@ enum Occupation: string
 
     case PerformingArtsTechniciansnec = 'Performing Arts Technicians nec';
 
-    case MotorMechanicGeneral = 'Motor Mechanic General';
+    case MotorMechanicGeneral = 'Motor Mechanic (General)';
 
     case DieselMotorMechanic = 'Diesel Motor Mechanic';
 
@@ -1821,7 +1821,7 @@ enum Occupation: string
 
     case InteriorDecorator = 'Interior Decorator';
 
-    case OpticalDispenserAusDispensingOpticianNZ = 'Optical Dispenser Aus Dispensing Optician NZ';
+    case OpticalDispenserAusDispensingOpticianNZ = 'Optical Dispenser (Aus) Dispensing Optician (NZ)';
 
     case Blacksmith = 'Blacksmith';
 
@@ -1829,7 +1829,7 @@ enum Occupation: string
 
     case Electroplater = 'Electroplater';
 
-    case PhotographersAssistant = 'Photographers Assistant';
+    case PhotographersAssistant = 'Photographer\'s Assistant';
 
     case PlasticsTechnician = 'Plastics Technician';
 
@@ -1851,27 +1851,27 @@ enum Occupation: string
 
     case PressureWelder = 'Pressure Welder';
 
-    case WelderFirstClassAusWelderNZ = 'Welder First Class Aus Welder NZ';
+    case WelderFirstClassAusWelderNZ = 'Welder (First Class) (Aus) Welder (NZ)';
 
     case DogHandlerorTrainer = 'Dog Handler or Trainer';
 
     case HorseTrainer = 'Horse Trainer';
 
-    case AircraftMaintenanceEngineerAvionics = 'Aircraft Maintenance Engineer Avionics';
+    case AircraftMaintenanceEngineerAvionics = 'Aircraft Maintenance Engineer (Avionics)';
 
     case PetGroomer = 'Pet Groomer';
 
-    case AircraftMaintenanceEngineerMechanical = 'Aircraft Maintenance Engineer Mechanical';
+    case AircraftMaintenanceEngineerMechanical = 'Aircraft Maintenance Engineer (Mechanical)';
 
     case Zookeeper = 'Zookeeper';
 
-    case AircraftMaintenanceEngineerStructures = 'Aircraft Maintenance Engineer Structures';
+    case AircraftMaintenanceEngineerStructures = 'Aircraft Maintenance Engineer (Structures)';
 
     case KennelHand = 'Kennel Hand';
 
     case AnimalAttendantsandTrainersnec = 'Animal Attendants and Trainers nec';
 
-    case FitterGeneral = 'Fitter General';
+    case FitterGeneral = 'Fitter (General)';
 
     case Shearer = 'Shearer';
 
@@ -1881,9 +1881,9 @@ enum Occupation: string
 
     case VeterinaryNurse = 'Veterinary Nurse';
 
-    case MetalMachinistFirstClass = 'Metal Machinist First Class';
+    case MetalMachinistFirstClass = 'Metal Machinist (First Class)';
 
-    case TextileClothingandFootwearMechanic = 'Textile Clothing and Footwear Mechanic';
+    case TextileClothingandFootwearMechanic = 'Textile, Clothing and Footwear Mechanic';
 
     case MetalFittersandMachinistsnec = 'Metal Fitters and Machinists nec';
 
@@ -1901,7 +1901,7 @@ enum Occupation: string
 
     case WatchandClockMakerandRepairer = 'Watch and Clock Maker and Repairer';
 
-    case GardenerGeneral = 'Gardener General';
+    case GardenerGeneral = 'Gardener (General)';
 
     case EngineeringPatternmaker = 'Engineering Patternmaker';
 
@@ -1947,9 +1947,9 @@ enum Occupation: string
 
     case PaintingTradesWorker = 'Painting Trades Worker';
 
-    case ElectricianGeneral = 'Electrician General';
+    case ElectricianGeneral = 'Electrician (General)';
 
-    case ElectricianSpecialClass = 'Electrician Special Class';
+    case ElectricianSpecialClass = 'Electrician (Special Class)';
 
     case Glazier = 'Glazier';
 
@@ -1963,13 +1963,13 @@ enum Occupation: string
 
     case RoofTiler = 'Roof Tiler';
 
-    case ElectricalLinesworkerAusElectricalLineMechanicNZ = 'Electrical Linesworker Aus Electrical Line Mechanic NZ';
+    case ElectricalLinesworkerAusElectricalLineMechanicNZ = 'Electrical Linesworker (Aus) Electrical Line Mechanic (NZ)';
 
     case WallandFloorTiler = 'Wall and Floor Tiler';
 
     case TechnicalCableJointer = 'Technical Cable Jointer';
 
-    case PlumberGeneral = 'Plumber General';
+    case PlumberGeneral = 'Plumber (General)';
 
     case BusinessMachineMechanic = 'Business Machine Mechanic';
 
@@ -1977,23 +1977,23 @@ enum Occupation: string
 
     case CommunicationsOperator = 'Communications Operator';
 
-    case DrainerAusDrainlayerNZ = 'Drainer Aus Drainlayer NZ';
+    case DrainerAusDrainlayerNZ = 'Drainer (Aus) Drainlayer (NZ)';
 
     case ElectronicEquipmentTradesWorker = 'Electronic Equipment Trades Worker';
 
     case Gasfitter = 'Gasfitter';
 
-    case ElectronicInstrumentTradesWorkerGeneral = 'Electronic Instrument Trades Worker General';
+    case ElectronicInstrumentTradesWorkerGeneral = 'Electronic Instrument Trades Worker (General)';
 
     case RoofPlumber = 'Roof Plumber';
 
-    case ElectronicInstrumentTradesWorkerSpecialClass = 'Electronic Instrument Trades Worker Special Class';
+    case ElectronicInstrumentTradesWorkerSpecialClass = 'Electronic Instrument Trades Worker (Special Class)';
 
-    case CablerDataandTelecommunications = 'Cabler Data and Telecommunications';
+    case CablerDataandTelecommunications = 'Cabler (Data and Telecommunications)';
 
     case TelecommunicationsCableJointer = 'Telecommunications Cable Jointer';
 
-    case TelecommunicationsLinesworkerAusTelecommunicationsLineMechanicNZ = 'Telecommunications Linesworker Aus Telecommunications Line Mechanic NZ';
+    case TelecommunicationsLinesworkerAusTelecommunicationsLineMechanicNZ = 'Telecommunications Linesworker (Aus) Telecommunications Line Mechanic (NZ)';
 
     case TelecommunicationsTechnician = 'Telecommunications Technician';
 
@@ -2001,7 +2001,7 @@ enum Occupation: string
 
     case LoggingPlantOperator = 'Logging Plant Operator';
 
-    case EarthmovingPlantOperatorGeneral = 'Earthmoving Plant Operator General';
+    case EarthmovingPlantOperatorGeneral = 'Earthmoving Plant Operator (General)';
 
     case BackhoeOperator = 'Backhoe Operator';
 
@@ -2047,7 +2047,7 @@ enum Occupation: string
 
     case DeliveryDriver = 'Delivery Driver';
 
-    case TruckDriverGeneral = 'Truck Driver General';
+    case TruckDriverGeneral = 'Truck Driver (General)';
 
     case AircraftRefueller = 'Aircraft Refueller';
 
