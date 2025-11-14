@@ -8,10 +8,7 @@
   "scripts": {
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "cypress:component": "cypress run --component --quiet",
-    "cypress:e2e": "cypress run --e2e",
-    "cypress:open": "npx cypress open --component --browser electron"
+    "test": "vitest run"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",
@@ -57,7 +54,6 @@
     "zod-i18n-map": "^2.21.0"
   },
   "devDependencies": {
-    "@cypress/code-coverage": "^3.13.10",
     "@faker-js/faker": "^9.4.0",
     "@nodifi/eslint": "*",
     "@nodifi/tsconfig": "*",
@@ -67,15 +63,6 @@
     "@testing-library/react": "^16.1.0",
     "@types/dagre": "^0.7.52",
     "@types/jest": "^29.5.5",
-    "cypress": "14.0.3",
-    "cypress-real-events": "^1.13.0",
-    "jsdom": "^26.0.0",
-    "msw": "^2.0.8"
-  },
-  "msw": {
-    "workerDirectory": [
-      "./",
-      "../../../public"
-    ]
+    "jsdom": "^26.0.0"
   }
 }

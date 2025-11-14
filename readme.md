@@ -175,15 +175,7 @@ bun --filter @nodifi/ui run build
 
 #### Frontend testing
 
-1. Component testing with Cypress
-   `bun --filter @nodifi/ui run cypress:component`
-
-2. Component testing with GUI
-   `cd resources/packages/nodifi-ui`
-   `npx cypress open`
-
-3. Unit test with Vitest
-   `bun test:vitest`
+1. See Datadog Browser Tests
 
 ### External Services (Docker)
 

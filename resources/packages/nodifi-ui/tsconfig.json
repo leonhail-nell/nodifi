@@ -4,8 +4,5 @@
   "exclude": ["dist", "node_modules"],
   "compilerOptions": {
     "outDir": "./src",
-    "paths": {
-      "@cy/*": ["./cypress/*"]
-    }
   }
 }

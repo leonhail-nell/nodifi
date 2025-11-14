@@ -25,7 +25,6 @@ const config = [
     ignores: [
       "build",
       "modules",
-      "cypress",
       "storybook-static",
       "src/types/*.d.ts",
       "src/types/enums.ts",

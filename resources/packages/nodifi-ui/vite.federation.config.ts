@@ -9,9 +9,6 @@ export default defineConfig({
     federation({
       name: 'nodifi',
       filename: 'remoteEntry.js',
-      exposes: {
-        './NodifiRoutes': './src/test/cypress/routes/exposedNodifiRoutes.routes.tsx',
-      },
       shared: [
         'react',
         'react-dom',

@@ -14,7 +14,6 @@
     "target": "ESNext",
     "jsx": "react-jsx",
     "types": [
-      "cypress",
       "react",
       "node",
       "vite/client"
