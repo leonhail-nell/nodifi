@@ -4,9 +4,9 @@ import { dateInUtc, isNull, isOver18, isValidAustralianPhoneNumber } from '@nodi
 import z from 'zod';
 
 export const peopleDetailsSchema = z.object({
-  firstName: z.string(),
-  middleName: z.string(),
-  lastName: z.string(),
+  firstName: z.string().max(40, { message: t('string.max', { ns: 'fields', field: 'First Name', max: '40' }) }),
+  middleName: z.string().max(40, { message: t('string.max', { ns: 'fields', field: 'Middle Name', max: '40' }) }),
+  lastName: z.string().max(40, { message: t('string.max', { ns: 'fields', field: 'Last Name', max: '40' }) }),
   dateOfBirth: z
     .date()
     .nullable()
@@ -16,7 +16,11 @@ export const peopleDetailsSchema = z.object({
     }),
   phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   otherPhone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
-  email: z.string().email().or(z.literal('')),
+  email: z
+    .string()
+    .email()
+    .max(255, { message: t('string.max', { ns: 'fields', field: 'Email', max: '255' }) })
+    .or(z.literal('')),
   gender: z
     .union([
       z.literal(NodifiEnumValuesGender.Male),
@@ -32,9 +36,15 @@ export const peopleDetailsSchema = z.object({
     ])
     .nullable(),
   knownByPreviousName: z.boolean().nullable(),
-  otherFirstName: z.string(),
-  otherMiddleName: z.string(),
-  otherLastName: z.string(),
+  otherFirstName: z
+    .string()
+    .max(255, { message: t('string.max', { ns: 'fields', field: 'Previous First Name', max: '255' }) }),
+  otherMiddleName: z
+    .string()
+    .max(255, { message: t('string.max', { ns: 'fields', field: 'Previous Middle Name', max: '255' }) }),
+  otherLastName: z
+    .string()
+    .max(255, { message: t('string.max', { ns: 'fields', field: 'Previous Last Name', max: '255' }) }),
 });
 
 export type PeopleDetailsSchemaType = z.infer<typeof peopleDetailsSchema>;
