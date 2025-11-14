@@ -12,6 +12,7 @@ use App\Lenders\Integrations\Pepper\Specifications\Consumer\ExpenseSpecification
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\IncomeSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\LiabilitySpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\LivingExpensesSpecification;
+use App\Lenders\Integrations\Pepper\Specifications\Consumer\NonBorrowerSpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\OccupancySpecification;
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\PurchaseSpecification;
 use App\Lenders\Integrations\Pepper\Support as Pepper;
@@ -75,7 +76,7 @@ class PepperConsumerSpecification extends Specification
                         ->map(fn ($liability) => new LiabilitySpecification($liability))
                     );
             })
-            ->if(filled($secondaryPerson), function () use ($secondaryPerson) {
+            ->if(filled($secondaryPerson) && $secondaryPerson->isApplicant(), function () use ($secondaryPerson) {
                 /** @var \App\Models\Application\Person $secondaryPerson */
                 return (new ApplicantSpecification($secondaryPerson))
                     ->and($secondaryPerson
@@ -86,7 +87,7 @@ class PepperConsumerSpecification extends Specification
                         ->employments
                         ->map(fn ($employment) => new EmploymentSpecification($employment))
                     )
-                    ->if($secondaryPerson->isBorrower(), $secondaryPerson
+                    ->and($secondaryPerson
                         ->incomes
                         ->filter->isCurrent()
                         ->map(fn ($income) => new IncomeSpecification($income))
@@ -98,6 +99,15 @@ class PepperConsumerSpecification extends Specification
                     ->and($secondaryPerson
                         ->liabilities
                         ->map(fn ($liability) => new LiabilitySpecification($liability))
+                    );
+            })
+            ->if(filled($secondaryPerson) && $secondaryPerson->isNonBorrower(), function () use ($secondaryPerson) {
+                /** @var \App\Models\Application\Person $secondaryPerson */
+                return new NonBorrowerSpecification($secondaryPerson)
+                    ->and($secondaryPerson
+                        ->incomes
+                        ->filter->isCurrent()
+                        ->map(fn ($income) => new IncomeSpecification($income))
                     );
             })
             ->run();
