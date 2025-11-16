@@ -625,7 +625,8 @@ export { IntegrationSettingsDrawer } from './IntegrationSettings/IntegrationSett
 export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettingsForm.component';
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
-// New CRM
+// New CRM components
+export { CreateDealForm } from './NewCRM/CreateDealForm.component';
 export { DealsList } from './NewCRM/DealsList.component';
 export { TableActions } from './NewCRM/TableActions.component';
 
