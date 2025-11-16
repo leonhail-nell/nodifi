@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\ApplicationValidation\Enums\Location;
+use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -122,5 +123,33 @@ it('returns the applicant and nbs compliance data', function () {
             ->compliance->individuals->toHaveCount(2)
             ->compliance->individuals->{0}->id->toBe($application->primaryApplicant()->id)
             ->compliance->individuals->{1}->id->toBe($application->secondaryPerson()->id)
+        );
+});
+
+it('returns no validation issues if the lender has no validations', function () {
+    actingAs($actor = test()->resolveActor('user'));
+
+    config(['direct-integrations.supported_lenders' => [
+        LenderSlug::Westpac->value => [
+            LenderFeature::ConsumerSecured,
+        ],
+    ]]);
+
+    $application = Application::factory()
+        ->consumerIndividualNbs()
+        ->owned($actor)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Westpac)->id,
+    ]);
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.validation', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json())
+            ->application->validationIssues->toBe(0)
+            ->application->locations->toHaveCount(0)
         );
 });
