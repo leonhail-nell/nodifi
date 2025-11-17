@@ -35,6 +35,7 @@ export const EditEnquiryForm = () => {
         customerBackground: '',
         businessStrategy: '',
         numberOfEmployees: '',
+        managementExperience: '',
       },
     },
     ...(enquiry
