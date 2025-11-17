@@ -8,6 +8,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\CreditStatus;
@@ -359,6 +360,19 @@ class PersonFactory extends Factory
     {
         return $this->state(fn () => [
             'number_of_dependants' => $count,
+        ]);
+    }
+
+    public function fromIndividual(Individual $individual): self
+    {
+        return $this->state(fn () => [
+            'first_name' => $individual->first_name,
+            'middle_name' => $individual->middle_name,
+            'last_name' => $individual->last_name,
+            'date_of_birth' => $individual->date_of_birth,
+            'email' => $individual->email,
+            'mobile_phone' => $individual->phone?->value(),
+            'individual_id' => $individual->id,
         ]);
     }
 }

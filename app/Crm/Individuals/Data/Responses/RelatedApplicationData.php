@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Individuals\Data\Responses;
+
+use App\Data\Data;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use Carbon\CarbonInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+final class RelatedApplicationData extends Data
+{
+    public function __construct(
+        public readonly string $id,
+        /** @var \App\Nodifi\Enum\Kinds\Part[] $roles */
+        public readonly array $roles,
+        public readonly ?string $applicant,
+        public readonly ?string $description,
+        public readonly ?ApplicationStatus $status,
+        public readonly ?string $lender,
+        public readonly ?CarbonInterface $lastUpdated,
+    ) {}
+
+    public static function fromPerson(Person $person): self
+    {
+        return new self(
+            id: $person->application?->id ?: '',
+            roles: $person->parentParts->pluck('kind_id')->unique()->toArray(),
+            applicant: $person->application?->name,
+            description: $person->application?->loan?->description,
+            status: $person->application?->status,
+            lender: $person->application?->loan?->lender_name,
+            lastUpdated: $person->application?->updated_at,
+        );
+    }
+}

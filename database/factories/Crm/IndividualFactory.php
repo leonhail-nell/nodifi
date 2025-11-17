@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Factories\Crm;
 
+use App\Crm\Enum\IntroducerAgreementType;
+use App\Crm\Enum\IntroducerCategory;
+use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Values\AustralianPhoneNumber;
 use Faker\Generator;
@@ -26,13 +29,44 @@ class IndividualFactory extends Factory
                 AustralianPhoneNumber::make($this->faker->mobileNumber()),
             ]),
             'date_of_birth' => $this->faker->date(),
+            'residential_address_id' => Address::factory(),
         ];
     }
 
     public function ownedByBrokerGroup(?Group $group = null): self
     {
         return $this->state([
-            'owning_broker_group_id' => $group?->id ?: Group::factory()->make(),
+            'owning_broker_group_id' => $group?->id ?: Group::factory()->create(),
+        ]);
+    }
+
+    public function asSoleTrader(): self
+    {
+        $company = $this->faker->company();
+
+        return $this->state([
+            'is_sole_trader' => true,
+            'abn' => $this->faker->numerify('###########'),
+            'legal_entity_name' => $company.' Pty Ltd',
+            'business_name' => $company,
+            'primary_business_location_id' => Address::factory(),
+            'website' => $this->faker->url(),
+            'abn_registration_date' => $this->faker->date(),
+            'gst_registration_date' => $this->faker->date(),
+            'business_background' => $this->faker->text(),
+        ]);
+    }
+
+    public function asIntroducer(): self
+    {
+        return $this->state([
+            'introducer_agreement_type' => $this->faker->randomElement(IntroducerAgreementType::class),
+            'introducer_category' => $this->faker->randomElement(IntroducerCategory::class),
+            'introducer_primary_email' => $this->faker->email(),
+            'introducer_secondary_email' => $this->faker->optional()->email(),
+            'introducer_bank_account_name' => $this->faker->name(),
+            'introducer_bank_account_bsb' => $this->faker->numerify('###-###'),
+            'introducer_bank_account_number' => $this->faker->numerify('#########'),
         ]);
     }
 

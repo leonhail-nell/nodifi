@@ -37,6 +37,7 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ScheduledPayment;
 use App\Models\Application\Sub;
 use App\Models\Application\Term;
+use App\Models\Crm\Individual;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Nodifi\CalculationEngine;
@@ -714,6 +715,30 @@ class ApplicationFactory extends Factory
                 'preferred_name' => $person['preferred_name'] ?? 'Leo',
                 'date_of_birth' => $person['date_of_birth'] ?? '1948-02-05',
                 'title' => $person['title'] ?? 'Mr',
+            ]);
+
+            $application->loan()->save(Loan::factory()->consumerIndividual()->make());
+
+            AddApplicationPart::make($application)
+                ->add($person)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save();
+        });
+    }
+
+    public function withApplicantCreatedFromIndividual(Individual $individual)
+    {
+        return $this->afterCreating(function (Application $application) use ($individual) {
+            /** @var \App\Models\Application\Person */
+            $person = $application->people()->create([
+                'email' => $individual->email,
+                'first_name' => $individual->first_name,
+                'last_name' => $individual->last_name,
+                'mobile_phone' => $individual->phone->value(),
+                'preferred_name' => $individual->preferred_name,
+                'date_of_birth' => $individual->date_of_birth,
+                'individual_id' => $individual->id,
             ]);
 
             $application->loan()->save(Loan::factory()->consumerIndividual()->make());

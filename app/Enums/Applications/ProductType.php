@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enums\Applications;
 
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
@@ -40,6 +41,16 @@ enum ProductType: string
                 : self::ConsumerLoan,
             default => null,
         };
+    }
+
+    public static function tryDefaultForApplication(?Application $application): ?self
+    {
+        return filled($application) ? self::defaultForApplication($application) : null;
+    }
+
+    public static function tryFromLoanOrDefault(?Loan $loan): ?self
+    {
+        return self::tryDefaultForApplication($loan?->application);
     }
 
     public static function fromLixiLoanType(?Lixi\LoanType $loanType, bool $isForBusinessPurposes): self

@@ -4,19 +4,35 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
+use App\Crm\Enum\IntroducerAgreementType;
+use App\Crm\Enum\IntroducerCategory;
+use App\Enablement\Support\LoanDetails;
+use App\Models\Application\Address;
+use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Part;
+use App\Models\Application\Person;
+use App\Models\Crm;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Money\Money;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
+ * @property-read string $name
  */
 class Individual extends Model
 {
@@ -36,8 +52,13 @@ class Individual extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'is_sole_trader' => 'boolean',
         'phone' => AustralianPhoneNumber::class,
         'date_of_birth' => 'date:Y-m-d',
+        'abn_registration_date' => 'date:Y-m-d',
+        'gst_registration_date' => 'date:Y-m-d',
+        'introducer_agreement_type' => IntroducerAgreementType::class,
+        'introducer_category' => IntroducerCategory::class,
     ];
 
     /**
@@ -54,7 +75,7 @@ class Individual extends Model
     public function collections(): BelongsToMany
     {
         return $this
-            ->belongsToMany(Collection::class, 'collection_individuals')
+            ->belongsToMany(Crm\Collection::class, 'collection_individuals')
             ->withTimestamps();
     }
 
@@ -72,5 +93,145 @@ class Individual extends Model
     public function childParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'parent_partable');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
+    public function residentialAddress(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
+    public function postalAddress(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
+    public function primaryBusinessLocation(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Person, $this>
+     */
+    public function people(): HasMany
+    {
+        return $this->hasMany(Person::class);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     */
+    public function peopleOnRelatedApplications(): Collection
+    {
+        return $this
+            ->people
+            ->filter(fn (Person $person) => collect([
+                Kinds\Part::trustee(),
+                Kinds\Part::guarantor(),
+                Kinds\Part::referenceAccountant(),
+                Kinds\Part::director(),
+                Kinds\Part::beneficialOwner(),
+                Kinds\Part::partner(),
+                // TODO: Need Solicitor and Supplier as Part kind.
+            ])->contains(fn (Kinds\Part $kind) => $person->parentParts->contains('kind_id', $kind->value)))
+            ->filter();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    public function applicationsAsApplicant(): Collection
+    {
+        return $this
+            ->people
+            ->filter(fn (Person $person) => $person->isApplicant())
+            ->map(fn (Person $person) => $person->application)
+            ->filter();
+    }
+
+    public function notWonApplicationsAsApplicant(): Collection
+    {
+        return $this
+            ->applicationsAsApplicant()
+            ->reject(fn (Application $application) => $application->status?->isClosedWon() ?: false);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Loan>
+     */
+    public function wonLoansAsApplicant(): Collection
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->map(fn (Application $application) => $application->loan)
+            ->filter();
+    }
+
+    public function numberOfEnquiries(): int
+    {
+        return $this->applicationsAsApplicant()->count();
+    }
+
+    public function totalLending(): Money
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->map(fn (Application $application) => LoanDetails::fromApplication($application)->amountFinanced())
+            ->reduce(fn (Money $carry, Money $loan) => $carry->add($loan), Money::make(0));
+    }
+
+    public function totalCommission(): Money
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->map(fn (Application $application) => $application->loan?->total_commissions ?: Money::make(0))
+            ->reduce(fn (Money $carry, Money $loan) => $carry->add($loan), Money::make(0));
+    }
+
+    public function activeLoans(): int
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->filter(fn (Application $application) => filled($application->settlement_date)
+                && filled($application->loan?->maturity_date)
+                && Date::now()->between($application->settlement_date, $application->loan->maturity_date))
+            ->count();
+    }
+
+    public function name(): Attribute
+    {
+        return Attribute::get(fn () => Str::of(
+            Arr::join(
+                array_filter([
+                    $this->first_name,
+                    $this->preferred_name ? '('.$this->preferred_name.')' : null,
+                    $this->middle_name,
+                    $this->last_name,
+                ]),
+                ' '
+            )
+        )
+            ->squish()
+            ->toString()
+        );
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    private function wonApplicationsAsApplicant(): Collection
+    {
+        return $this
+            ->applicationsAsApplicant()
+            ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false);
     }
 }
