@@ -12,7 +12,9 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
 use App\Models\Application\PrivacyDisclosure;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Support\Specifications\Services;
@@ -155,7 +157,55 @@ it('returns invalid step status for validation for a lender with lender-specific
         ]);
 });
 
-it('returns valid status for lender submission step when all previous steps and credentials are valid', function () {
+it('returns a valid status for lender submission step with a successful submission', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $owner->ownedConnectors()->save(
+        Connector::factory()->active()->pepperConsumer()->make()
+    );
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    $application->lenderSubmissions()->save(
+        LenderSubmission::factory()->create([
+            'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+        ])
+    );
+
+    app(Services\Specification::class)
+        ->fake()
+        ->alwaysPass();
+
+    actingAs($application->owner);
+
+    $primaryApplicant = $application->primaryApplicant();
+
+    $primaryApplicant->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->signed()->make()
+    );
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Valid->value,
+            'hasCredentials' => true,
+        ]);
+});
+
+it('returns invalid status for lender submission step with no successful lender submission', function () {
     $owner = User::factory()->active()->create([
         'email' => 'test@gmail.com',
     ]);
@@ -192,15 +242,12 @@ it('returns valid status for lender submission step when all previous steps and 
     ]))
         ->assertOk()
         ->assertJson([
-            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
-            'validationStatus' => DirectIntegrationStepStatus::Valid->value,
-            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
-            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Valid->value,
+            'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
             'hasCredentials' => true,
         ]);
 });
 
-it('returns invalid status for lender submission step when all previous steps are valid but invalid credentials', function () {
+it('returns invalid status for lender submission step with no credentials', function () {
     $owner = User::factory()->active()->create([
         'email' => 'test@gmail.com',
     ]);
@@ -215,6 +262,12 @@ it('returns invalid status for lender submission step when all previous steps ar
         'finance_for_business_purposes' => YesNo::No->value,
         'loan_type' => LoanType::assetFinance(),
     ]);
+
+    $application->lenderSubmissions()->save(
+        LenderSubmission::factory()->create([
+            'status' => LenderSubmissionStatus::lenderSubmissionSuccessful()->value,
+        ])
+    );
 
     app(Services\Specification::class)
         ->fake()
@@ -233,9 +286,6 @@ it('returns invalid status for lender submission step when all previous steps ar
     ]))
         ->assertOk()
         ->assertJson([
-            'lenderSpecificForm' => LenderSpecificForm::PepperConsumer->value,
-            'validationStatus' => DirectIntegrationStepStatus::Valid->value,
-            'lenderSpecificDataStatus' => DirectIntegrationStepStatus::Valid->value,
             'lenderSubmissionStatus' => DirectIntegrationStepStatus::Invalid->value,
             'hasCredentials' => false,
         ]);

@@ -37,9 +37,8 @@ class GetCurrentDirectIntegrationController
             validationStatus: $validationStatus,
             lenderSpecificDataStatus: $lenderSpecificDataStatus,
             lenderSubmissionStatus: (
-                $validationStatus === DirectIntegrationStepStatus::Valid &&
-                $lenderSpecificDataStatus === DirectIntegrationStepStatus::Valid &&
-                $hasCredentials
+                $application->lenderSubmissions->contains->isSuccessful()
+                && $hasCredentials
             )
                 ? DirectIntegrationStepStatus::Valid
                 : DirectIntegrationStepStatus::Invalid,

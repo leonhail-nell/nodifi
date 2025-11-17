@@ -32,7 +32,7 @@ final readonly class GetSubmissionAcknowledgements
 
         $entities = collect([$application->primaryApplicant()])->mergeWhen(! is_null($application->secondaryPerson()), [$application->secondaryPerson()]);
 
-        $acknowledgements = $termGroup->terms->filter(function (Term $term) use ($application, $entities) {
+        $acknowledgements = $termGroup->terms->sortBy->slug->filter(function (Term $term) use ($application, $entities) {
             return match ($term->slug) {
                 'privacy-disclosure-and-credit-guide-and-quote' => ! $entities->contains(fn ($entity) => $entity->privacy_disclosure_status?->isSigned()),
                 'cpd' => $application->requiresCpdd() && ! $entities->contains(fn ($entity) => $entity->fact_find_status?->isSigned()),
