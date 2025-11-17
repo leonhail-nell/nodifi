@@ -15,6 +15,7 @@ export const useSaveLoanCalculator = () => {
       clientApi.patch(`loan-calculators/${calculator}`, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['quotes-infinite'] });
       queryClient.invalidateQueries({ queryKey: ['loan-calculators'] });
     },
   });

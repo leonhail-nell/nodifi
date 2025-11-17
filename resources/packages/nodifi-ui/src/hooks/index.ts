@@ -381,6 +381,7 @@ export { useGenerateQuotePdf } from './Quotes/useGenerateQuotePdf';
 export { useGetLoanCalculator } from './Quotes/useGetLoanCalculator';
 export { useGetQuote } from './Quotes/useGetQuote';
 export { useGetQuotes } from './Quotes/useGetQuotes';
+export { useGetQuotesInfinite } from './Quotes/useGetQuotesInfinite';
 export { useGetQuoteTemplates } from './Quotes/useGetQuoteTemplates';
 export { useRunQuote } from './Quotes/useRunQuote';
 export { useSaveBidPreference } from './Quotes/useSaveBidPreference';

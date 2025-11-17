@@ -1,69 +1,55 @@
 import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
-import Rule from '@mui/icons-material/Rule';
-import {
-  Button,
-  CircularProgress,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TablePagination,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { EnumsQuoteSourceType } from '@nodifi/types';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { useCallback, useMemo, useState } from 'react';
+import { useOnInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
-import { Modal, MuiColours, PageOptionsDefault, PageRowDefault } from '../../constants';
-import { useDeleteLoanCalculator, useDeleteQuote, useGetQuotes, useModal } from '../../hooks';
+import { createActionsDisplayColumn, NodifiTable } from '..';
+import { Modal, PageRowDefault } from '../../constants';
+import { useDeleteLoanCalculator, useDeleteQuote, useGetQuotesInfinite, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
-import { SearchField } from '../Forms/SearchField.component';
-import { StyledTableRow } from '../Tables/StyledTableRow.component';
-import { ActionsMenu } from '../common/ActionsMenu.component';
 import { DeleteDialog } from '../common/DeleteDialog.component';
-import { PageLoader } from '../common/Page/PageLoader';
-
-interface PaginationState {
-  page: number;
-  rowsPerPage: number;
-}
+import { SearchField } from '../Forms/SearchField.component';
 
 export const QuotesContent = () => {
   const navigate = useNavigate();
-  const { mutate: deleteCalculator, isLoading: deleteCalculatorLoading } = useDeleteLoanCalculator();
-  const { mutate: deleteQuote, isLoading: deleteQuoteIsLoading } = useDeleteQuote();
   const { addNotification } = useNotifications();
-
-  const [nameSearch, setNameSearch] = useState('');
+  const { mutate: deleteCalculator, isPending: deleteCalculatorLoading } = useDeleteLoanCalculator();
+  const { mutate: deleteQuote, isPending: deleteQuoteIsLoading } = useDeleteQuote();
+  const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
   const [filter, setFilter] = useState('');
-  const [pagination, setPagination] = useState<PaginationState>({
-    page: 0,
+  const [nameSearch, setNameSearch] = useState('');
+  const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
+
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching, isError } = useGetQuotesInfinite({
+    filter,
     rowsPerPage: PageRowDefault,
   });
-  const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
-  const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
 
-  const { data, isLoading, isSuccess, isError } = useGetQuotes({
-    filter,
-    page: pagination.page,
-    rowsPerPage: pagination.rowsPerPage,
+  const fetchNextPageCallback = useCallback(() => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+
+  const flattenedData = useMemo(() => {
+    return data?.pages.flatMap((page) => page.data) ?? [];
+  }, [data?.pages]);
+
+  const inViewRef = useOnInView((inView) => {
+    if (inView) {
+      fetchNextPageCallback();
+    }
   });
 
-  const handleClickDelete = useCallback(
-    (id: string) => {
-      setSelectedQuoteId(id);
-      setOpen();
-    },
-    [setSelectedQuoteId, setOpen]
-  );
+  const columnHelper = createColumnHelper<App.Quotes.Data.StandaloneQuoteIndexData>();
 
   const handleDelete = useCallback(() => {
-    const filteredQuotes = data?.data.find((quote) => quote.id === selectedQuoteId);
+    const filteredQuotes = flattenedData.find((quote) => quote.id === selectedQuoteId);
 
     if (filteredQuotes?.source === EnumsQuoteSourceType.LoanCalculator) {
       return deleteCalculator(selectedQuoteId, {
@@ -98,7 +84,15 @@ export const QuotesContent = () => {
           severity: 'error',
         }),
     });
-  }, [deleteCalculator, setSelectedQuoteId, setClose, selectedQuoteId, addNotification, data, deleteQuote]);
+  }, [addNotification, deleteCalculator, deleteQuote, flattenedData, selectedQuoteId, setClose]);
+
+  const handleClickDelete = useCallback(
+    (id: string) => {
+      setSelectedQuoteId(id);
+      setOpen();
+    },
+    [setSelectedQuoteId, setOpen]
+  );
 
   const handleClickQuote = useCallback(
     (row: App.Quotes.Data.StandaloneQuoteIndexData) => {
@@ -111,70 +105,94 @@ export const QuotesContent = () => {
     [navigate]
   );
 
-  const QuoteRow = memo(({ row }: { row: App.Quotes.Data.StandaloneQuoteIndexData }) => {
-    const { id, name, productType, loanAmount, balloon, term, createdAt, source } = row;
-
-    const quoteActions = useMemo(() => {
-      return [
-        {
-          icon: Edit,
-          title: 'Edit',
-          onClick: () => handleClickQuote(row),
-        },
-        {
-          icon: Delete,
-          title: 'Delete',
-          color: MuiColours.Error,
-          onClick: () => handleClickDelete(id),
-        },
-      ];
-    }, [row, id]);
-
-    return (
-      <StyledTableRow key={id} noHover onClick={() => handleClickQuote(row)}>
-        <TableCell width={300} sx={{ textWrap: 'nowrap' }}>
-          <Stack direction={'row'} spacing={1} alignItems={'center'}>
-            {source === EnumsQuoteSourceType.LoanCalculator ? <CalculateOutlined /> : <Rule />}
-            {name}
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const columns = useMemo<ColumnDef<App.Quotes.Data.StandaloneQuoteIndexData, any>[]>(
+    () => [
+      columnHelper.accessor('name', {
+        header: 'Name',
+        cell: (context) => (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <CalculateOutlined fontSize="small" />
+            <Typography noWrap>{context.getValue()}</Typography>
           </Stack>
-        </TableCell>
-        <TableCell width={200} sx={{ textWrap: 'nowrap' }}>
-          {productType ? t(productType, { ns: 'applicationProductTypes' }) : '-'}
-        </TableCell>
-        <TableCell align={'right'}>{loanAmount.currency}</TableCell>
-        <TableCell align={'right'}>{balloon.currency}</TableCell>
-        <TableCell width={120} sx={{ textWrap: 'nowrap' }}>
-          {term}
-        </TableCell>
-        <TableCell>{createdAt}</TableCell>
-        <TableCell width={60}>
-          <ActionsMenu actions={quoteActions} />
-        </TableCell>
-      </StyledTableRow>
-    );
-  });
+        ),
+        minSize: 200,
+        maxSize: 400,
+        meta: {
+          textOverflow: true,
+        },
+      }),
+      columnHelper.accessor('productType', {
+        header: 'Product Type',
+        cell: (context) =>
+          context.row.original.productType
+            ? t(context.row.original.productType, { ns: 'applicationProductTypes' })
+            : '-',
+        minSize: 200,
+        meta: {
+          isGrow: true,
+          textOverflow: true,
+        },
+      }),
+      columnHelper.accessor('loanAmount.currency', {
+        header: 'Loan Amount',
+        size: 150,
+        meta: {
+          align: 'right',
+        },
+      }),
+      columnHelper.accessor('balloon.currency', {
+        header: 'Balloon',
+        size: 150,
+        meta: {
+          align: 'right',
+        },
+      }),
+      columnHelper.accessor('term', {
+        header: 'Term',
+        size: 125,
+      }),
+      columnHelper.accessor('createdAt', {
+        header: 'Date Created',
+        size: 125,
+      }),
+      createActionsDisplayColumn({
+        getMenuItems: (row) => [
+          {
+            icon: Edit,
+            title: 'Edit',
+            onClick: () => handleClickQuote(row),
+          },
+          {
+            icon: Delete,
+            title: 'Delete',
+            color: 'error',
+            onClick: () => handleClickDelete(row.id),
+          },
+        ],
+      }),
+    ],
+    [columnHelper, handleClickQuote, handleClickDelete]
+  );
 
   const searchAdornment = () => (
     <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
       <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
         <Typography variant="small" noWrap>
-          {data?.meta?.total} {data?.meta?.total === 1 ? 'Result' : 'Results'}
+          {data?.pages[0]?.meta?.total} {data?.pages[0]?.meta?.total === 1 ? 'Result' : 'Results'}
         </Typography>
       </Stack>
+
       <Button
         data-testid={'search-abn-button'}
         variant={'light'}
         onClick={() => setFilter(nameSearch)}
-        loading={isLoading}
+        loading={isFetching}
       >
         Search
       </Button>
     </Stack>
   );
-
-  if (isLoading) {
-    return <PageLoader isLoading />;
-  }
 
   return (
     <Stack spacing={1}>
@@ -183,56 +201,23 @@ export const QuotesContent = () => {
         onKeyDown={(e) => e.key === 'Enter' && setFilter(nameSearch)}
         endInputAdornment={searchAdornment()}
       />
-      <TableContainer>
-        <Table data-testid="quotes-table" stickyHeader>
-          <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Product Type</TableCell>
-              <TableCell align={'right'}>Loan Amount</TableCell>
-              <TableCell align={'right'}>Balloon</TableCell>
-              <TableCell>Term</TableCell>
-              <TableCell>Date Created</TableCell>
-              <TableCell></TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {isLoading && (
-              <StyledTableRow noCursor noHover>
-                <TableCell colSpan={7}>
-                  <Stack flexDirection={'row'} justifyContent={'center'}>
-                    <CircularProgress />
-                  </Stack>
-                </TableCell>
-              </StyledTableRow>
-            )}
-            {isSuccess && data?.data.length > 0 && data?.data.map((item) => <QuoteRow key={item.id} row={item} />)}
-            {!isLoading && data?.data.length === 0 && (
-              <StyledTableRow noHover noCursor>
-                <TableCell colSpan={7} sx={{ textAlign: 'center' }}>
-                  No Results Found
-                </TableCell>
-              </StyledTableRow>
-            )}
-            {!isLoading && isError && (
-              <StyledTableRow noHover noCursor>
-                <TableCell colSpan={7} sx={{ textAlign: 'center' }}>
-                  Error fetching quotes. Please try again.
-                </TableCell>
-              </StyledTableRow>
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer>
-      <TablePagination
-        rowsPerPageOptions={PageOptionsDefault}
-        component="div"
-        count={data?.meta?.total ?? 0}
-        rowsPerPage={pagination.rowsPerPage}
-        page={pagination.page}
-        onPageChange={(_, page) => setPagination((prev) => ({ ...prev, page }))}
-        onRowsPerPageChange={(e) => setPagination((prev) => ({ ...prev, rowsPerPage: Number(e.target.value) }))}
+
+      <NodifiTable
+        slotProps={{
+          tableProps: {
+            'data-testid': 'quotes-table',
+          },
+        }}
+        data={flattenedData}
+        columns={columns}
+        isLoading={isFetching}
+        isFetchingNextPage={isFetchingNextPage}
+        isError={isError}
+        rowConfig={{ onClickRow: (row) => handleClickQuote(row) }}
       />
+
+      <Box ref={inViewRef} />
+
       <DeleteDialog
         title={'Confirmation'}
         onCancel={setClose}

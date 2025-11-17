@@ -7,7 +7,8 @@ export const useDeleteQuote = () => {
   return useMutation({
     mutationFn: (id?: string) => clientApi.delete(`quotes/${id}`),
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['quotes-infinite'] });
     },
   });
 };

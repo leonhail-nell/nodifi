@@ -1,0 +1,287 @@
+import {
+  CircularProgress,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableProps,
+  TableRow,
+  styled,
+} from '@mui/material';
+import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useWindowSize } from '../../../hooks';
+import { calculateTableSizing } from './helpers/calculateTableSizing';
+import { ACTIONS_COLUMN_ID } from './helpers/createActionsDisplayColumn';
+import { SELECTION_COLUMN_ID } from './helpers/createSelectionColumn';
+
+const StyledHeaderCell = styled(TableCell, {
+  shouldForwardProp: (prop) =>
+    prop !== 'noPadding' && prop !== 'hasTextOverflow' && prop !== 'cellWidth' && prop !== 'cellAlign',
+})<{
+  noPadding?: boolean;
+  hasTextOverflow?: boolean;
+  cellWidth?: number;
+  cellAlign?: 'left' | 'right' | 'center';
+}>(({ noPadding, hasTextOverflow, cellWidth, cellAlign }) => ({
+  cursor: 'auto',
+  width: cellWidth,
+  textAlign: cellAlign,
+  ...(noPadding && {
+    paddingTop: '0px !important',
+    paddingBottom: '0px !important',
+    paddingLeft: '0px',
+    paddingRight: '0px',
+  }),
+  ...(hasTextOverflow && {
+    textWrap: 'nowrap',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+  }),
+}));
+
+const StyledBodyRow = styled(TableRow, {
+  shouldForwardProp: (prop) => prop !== 'hasClickHandler',
+})<{
+  hasClickHandler?: boolean;
+}>(({ hasClickHandler }) => ({
+  ...(!hasClickHandler && {
+    cursor: 'auto',
+    '&:hover': {
+      background: 'none',
+    },
+  }),
+}));
+
+const StyledBodyCell = styled(TableCell, {
+  shouldForwardProp: (prop) =>
+    prop !== 'noPadding' &&
+    prop !== 'hasTextOverflow' &&
+    prop !== 'hasClickHandler' &&
+    prop !== 'cellWidth' &&
+    prop !== 'cellAlign' &&
+    prop !== 'isLastRow',
+})<{
+  noPadding?: boolean;
+  hasTextOverflow?: boolean;
+  hasClickHandler?: boolean;
+  cellWidth?: number;
+  cellAlign?: 'left' | 'right' | 'center';
+  isLastRow?: boolean;
+}>(({ noPadding, hasTextOverflow, hasClickHandler, cellWidth, cellAlign, isLastRow }) => ({
+  width: cellWidth,
+  textAlign: cellAlign,
+  ...(!hasClickHandler && {
+    '&:hover': {
+      background: 'none',
+    },
+  }),
+  ...(hasTextOverflow && {
+    textWrap: 'nowrap',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+  }),
+  ...(noPadding && {
+    paddingTop: '0px !important',
+    paddingBottom: '0px !important',
+    paddingLeft: '0px',
+    paddingRight: '0px',
+  }),
+  ...(isLastRow && {
+    borderBottom: 'none',
+  }),
+}));
+
+const StyledLoadingOverlayCell = styled(TableCell, {
+  shouldForwardProp: (prop) => prop !== 'colSpan',
+})({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: 'rgba(255, 255, 255, 0.75)',
+  zIndex: 1,
+  border: 'none',
+});
+
+declare module '@tanstack/react-table' {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData, TValue> {
+    align?: 'left' | 'right' | 'center';
+    textOverflow?: boolean;
+    isGrow?: boolean;
+    widthPercentage?: number;
+  }
+}
+
+type NodifiTableProps<TData> = {
+  data: TData[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  columns: ColumnDef<TData, any>[];
+  rowConfig?: {
+    onClickRow?: (row: TData) => void;
+  };
+  isLoading?: boolean;
+  isFetchingNextPage?: boolean;
+  isError?: boolean;
+  slotProps?: {
+    tableProps?: Omit<TableProps, 'stickyHeader'> & {
+      ['data-testid']?: string;
+    };
+  };
+};
+
+export const NodifiTable = <TData,>({
+  data,
+  slotProps,
+  columns,
+  rowConfig,
+  isFetchingNextPage = false,
+  isLoading = false,
+  isError = false,
+}: NodifiTableProps<TData>) => {
+  const tableContainerRef = useRef<HTMLDivElement>(null);
+  const [rowSelection, setRowSelection] = useState({});
+  const windowDimensions = useWindowSize();
+
+  const table = useReactTable<TData>({
+    data,
+    columns,
+    defaultColumn: {
+      size: 0,
+    },
+    state: {
+      rowSelection,
+    },
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel(),
+    manualSorting: true,
+    manualPagination: true,
+    manualFiltering: true,
+  });
+
+  const isSelectOrActionColumn = useCallback((id?: string) => {
+    if (id === SELECTION_COLUMN_ID || id === ACTIONS_COLUMN_ID) {
+      return true;
+    }
+    return false;
+  }, []);
+
+  const headers = useMemo(() => table.getFlatHeaders(), [table]);
+
+  useLayoutEffect(() => {
+    if (tableContainerRef.current) {
+      const initialColumnSizing = calculateTableSizing(headers, tableContainerRef.current?.clientWidth);
+
+      table.setColumnSizing(initialColumnSizing);
+    }
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) {
+        const initialColumnSizing = calculateTableSizing(headers, entry.contentRect.width);
+        table.setColumnSizing(initialColumnSizing);
+      }
+    });
+
+    if (tableContainerRef.current) {
+      resizeObserver.observe(tableContainerRef.current);
+    }
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+    // Use Dependencies to trigger a reset in column widths
+  }, [headers, windowDimensions.width, table]);
+
+  return (
+    <TableContainer ref={tableContainerRef}>
+      <Table stickyHeader sx={{ minWidth: 500, tableLayout: 'fixed' }} {...slotProps?.tableProps}>
+        <TableHead>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <TableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <StyledHeaderCell
+                  key={header.id}
+                  colSpan={header.colSpan}
+                  noPadding={
+                    header.column.columnDef.id === SELECTION_COLUMN_ID ||
+                    header.column.columnDef.id === ACTIONS_COLUMN_ID
+                  }
+                  hasTextOverflow={header.column.columnDef.meta?.textOverflow}
+                  cellWidth={header.column.getSize()}
+                  cellAlign={header.column.columnDef.meta?.align}
+                >
+                  {header.isPlaceholder ? null : (
+                    <div>{flexRender(header.column.columnDef.header, header.getContext())}</div>
+                  )}
+                </StyledHeaderCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableHead>
+        <TableBody sx={{ position: 'relative' }}>
+          {table.getRowModel().rows.map((row, rowIndex, rows) => (
+            <StyledBodyRow key={row.id} hasClickHandler={!!rowConfig?.onClickRow}>
+              {row.getVisibleCells().map((cell) => (
+                <StyledBodyCell
+                  key={cell.id}
+                  onClick={() =>
+                    isSelectOrActionColumn(cell.column.columnDef.id) ? undefined : rowConfig?.onClickRow?.(row.original)
+                  }
+                  noPadding={
+                    cell.column.columnDef.id === SELECTION_COLUMN_ID || cell.column.columnDef.id === ACTIONS_COLUMN_ID
+                  }
+                  hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
+                  hasClickHandler={!!rowConfig?.onClickRow}
+                  cellWidth={cell.column.getSize()}
+                  cellAlign={cell.column.columnDef.meta?.align}
+                  isLastRow={rowIndex === rows.length - 1}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </StyledBodyCell>
+              ))}
+            </StyledBodyRow>
+          ))}
+
+          {isLoading && !isFetchingNextPage && (
+            <TableRow>
+              <StyledLoadingOverlayCell colSpan={columns.length}>
+                <CircularProgress />
+              </StyledLoadingOverlayCell>
+            </TableRow>
+          )}
+
+          {isFetchingNextPage && (
+            <TableRow>
+              <TableCell colSpan={columns.length} sx={{ textAlign: 'center', border: 'none' }}>
+                <CircularProgress size={35} />
+              </TableCell>
+            </TableRow>
+          )}
+
+          {data.length === 0 && !isLoading && !isError && (
+            <TableRow>
+              <TableCell colSpan={columns.length} sx={{ border: 'none' }}>
+                No records found
+              </TableCell>
+            </TableRow>
+          )}
+
+          {data.length === 0 && !isLoading && isError && (
+            <TableRow>
+              <TableCell colSpan={columns.length} sx={{ border: 'none' }}>
+                Error fetching data. Please refresh page and try again.
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+};

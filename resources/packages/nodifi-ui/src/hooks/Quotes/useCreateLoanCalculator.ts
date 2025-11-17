@@ -14,6 +14,7 @@ export const useCreateLoanCalculator = () => {
       clientApi.post<App.Calculators.Data.CalculatorData>(`loan-calculators`, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['quotes-infinite'] });
       queryClient.invalidateQueries({ queryKey: ['loan-calculators'] });
     },
   });

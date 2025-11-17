@@ -818,6 +818,11 @@ export { StyledListItem } from './common/StyledListItem.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
 
+// common > Nodifi Table
+export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createActionsDisplayColumn';
+export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
+export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
+
 // common > icons components
 
 export { CoPilotIcon } from './common/Icons/CoPilotIcon.component';

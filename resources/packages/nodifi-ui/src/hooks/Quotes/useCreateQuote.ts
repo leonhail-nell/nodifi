@@ -53,6 +53,7 @@ export const useCreateQuote = () => {
       clientApi.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['quotes-infinite'] });
     },
   });
 };

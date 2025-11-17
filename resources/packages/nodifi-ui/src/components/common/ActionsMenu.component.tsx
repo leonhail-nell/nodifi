@@ -50,7 +50,7 @@ export const ActionsMenu = memo(({ actions, size = 'small', ...rest }: ActionsMe
 
   return (
     <Box {...rest}>
-      <Box display="flex">
+      <Box display="flex" justifyContent={'center'}>
         <IconButton onClick={handleOpenMenu} size="small">
           <MoreVert
             fontSize={typeof size !== 'number' ? size : 'inherit'}
