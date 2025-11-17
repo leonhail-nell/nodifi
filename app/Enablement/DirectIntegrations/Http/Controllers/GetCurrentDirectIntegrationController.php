@@ -9,15 +9,18 @@ use App\Enablement\DirectIntegrations\Contracts\LenderSpecifics;
 use App\Enablement\DirectIntegrations\Data\Responses\DirectIntegrationData;
 use App\Enablement\DirectIntegrations\Data\Responses\SubmissionSummaryData;
 use App\Enablement\DirectIntegrations\Enums\DirectIntegrationStepStatus;
-use App\Lenders\Credentials\Credentials;
+use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
 use App\Models\Application\Application;
 use App\Nodifi\Support\Specifications\Services\Specification;
+use Illuminate\Http\Request;
 
 class GetCurrentDirectIntegrationController
 {
     public function __invoke(
+        Request $request,
         Application $application,
         ?LenderSpecifics $lenderSpecifics,
+        SupportedDirectIntegration $supportedDirectIntegration,
         ResolveValidationStepStatus $resolveValidationStepStatus,
         Specification $specification,
     ) {
@@ -26,10 +29,13 @@ class GetCurrentDirectIntegrationController
         $validationStatus = $resolveValidationStepStatus($application);
 
         $lenderSpecificDataStatus = filled($spec)
-                ? DirectIntegrationStepStatus::fromBoolean($specification->run($spec)->passes())
-                : DirectIntegrationStepStatus::Valid;
+            ? DirectIntegrationStepStatus::fromBoolean($specification->run($spec)->passes())
+            : DirectIntegrationStepStatus::Valid;
 
-        $hasCredentials = (bool) rescue(fn () => Credentials::forApplication($application), false, report: false);
+        $hasCredentials = (bool) rescue(
+            callback: fn () => $supportedDirectIntegration->credentials($application, $request->authenticatedUser()),
+            report: false,
+        );
 
         return new DirectIntegrationData(
             lenderName: $application->loan?->actualLender?->name ?: '',

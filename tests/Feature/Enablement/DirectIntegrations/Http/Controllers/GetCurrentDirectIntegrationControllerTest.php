@@ -446,3 +446,26 @@ it('returns submission summary details', function () {
             ],
         ]);
 });
+
+it('returns an invalid validation status when compliance has not been comleted', function () {
+    $application = Application::factory()
+        ->owned()
+        ->commercialEntity()
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::whereSlug(LenderSlug::Westpac)->first()->id,
+        'finance_for_business_purposes' => YesNo::Yes->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
+        ]);
+});

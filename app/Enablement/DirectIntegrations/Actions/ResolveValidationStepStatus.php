@@ -22,15 +22,15 @@ class ResolveValidationStepStatus
     ): DirectIntegrationStepStatus {
         $spec = $this->supportedDirectIntegration->specification($application);
 
-        if (is_null($spec)) {
-            return DirectIntegrationStepStatus::Valid;
-        }
-
         $nonCompliantIndividuals = $application
             ->peopleOnPartTree()
             ->filter(fn ($person) => $this->isNonCompliant($person));
 
-        return $this->specification->run($spec)->passes() && $nonCompliantIndividuals->isEmpty()
+        $specificationPasses = filled($spec)
+            ? $this->specification->run($spec)->passes()
+            : true;
+
+        return $specificationPasses && $nonCompliantIndividuals->isEmpty()
             ? DirectIntegrationStepStatus::Valid
             : DirectIntegrationStepStatus::Invalid;
     }
