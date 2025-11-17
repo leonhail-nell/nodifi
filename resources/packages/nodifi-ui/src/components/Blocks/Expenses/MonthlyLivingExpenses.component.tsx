@@ -77,7 +77,7 @@ export const MonthlyLivingExpenses = ({
 
       <EducationExpenses headerTotal indent displayableExpenses={displayableExpenses} />
 
-      {displayableExpenses?.vehicleExpenses && (
+      {displayableExpenses?.anyVehicleExpenses && (
         <VehicleRunningCostExpenses headerTotal indent displayableExpenses={displayableExpenses} />
       )}
 

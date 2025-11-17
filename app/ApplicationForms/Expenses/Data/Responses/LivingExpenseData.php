@@ -10,6 +10,8 @@ use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -66,8 +68,9 @@ final class LivingExpenseData extends Data
     {
         return self::fromExpense($application->expenses->first->isLivingExpense())
             ->withDisplayableExpenses(
-                $application->peopleOnPartTree()->flatMap->assets,
-                $application->peopleOnPartTree()->map->number_of_dependants->sum() > 0,
+                assets: $application->peopleOnPartTree()->flatMap->assets,
+                purchases: $application->purchases,
+                hasDependents: $application->peopleOnPartTree()->map->number_of_dependants->sum() > 0,
             );
     }
 
@@ -124,8 +127,9 @@ final class LivingExpenseData extends Data
             familyMaintenance: $getAmount(LivingExpenseType::FamilyMaintenance),
             otherGeneralLiving: $getAmount(LivingExpenseType::OtherGeneralLiving),
         )->withDisplayableExpenses(
-            $person->assets,
-            filled($person->number_of_dependants) && $person->number_of_dependants > 0,
+            assets: $person->assets,
+            purchases: $person->application?->purchases ?: collect(),
+            hasDependents: filled($person->number_of_dependants) && $person->number_of_dependants > 0,
         );
     }
 
@@ -181,7 +185,7 @@ final class LivingExpenseData extends Data
     /**
      * @param  Collection<array-key, \App\Models\Application\Asset>  $assets
      */
-    public function withDisplayableExpenses(Collection $assets, bool $hasDependents): self
+    public function withDisplayableExpenses(Collection $assets, Collection $purchases, bool $hasDependents): self
     {
         return new self(
             total: $this->total,
@@ -225,6 +229,7 @@ final class LivingExpenseData extends Data
             displayVehicleExpenses: $assets->filter->hasKind(
                 ...AssetKindsMap::motorVehicleExpenses()
             )->isNotEmpty()
+                || $this->hasPurchaseWithKind($purchases, Kinds\Purchase::motorVehicle())
                 || $this->motorVehicleRegistration->isGreaterThan(0)
                 || $this->motorVehicleMaintenance->isGreaterThan(0)
                 || $this->motorVehicleFuel->isGreaterThan(0)
@@ -235,6 +240,28 @@ final class LivingExpenseData extends Data
             displayOtherVehicleExpenses: $assets->filter->hasKind(
                 ...AssetKindsMap::otherVehicleExpenses()
             )->isNotEmpty()
+                || $this->hasPurchaseWithKind($purchases,
+                    Kinds\Purchase::heavyVehicles(),
+                    Kinds\Purchase::bus(),
+                    Kinds\Purchase::crane(),
+                    Kinds\Purchase::primeMover(),
+                    Kinds\Purchase::rigidTruck45t(),
+                    Kinds\Purchase::trailerTruck(),
+                    Kinds\Purchase::agriculturalMachinery(),
+                    Kinds\Purchase::yellowGoods(),
+                    Kinds\Purchase::leisureGoods(),
+                    Kinds\Purchase::lightTrailer(),
+                    Kinds\Purchase::marineEngine(),
+                    Kinds\Purchase::motorbikeRoadRegistered(),
+                    Kinds\Purchase::motorhome(),
+                    Kinds\Purchase::trailBikeUnregistered(),
+                    Kinds\Purchase::boatMoared(),
+                    Kinds\Purchase::boatTrailered(),
+                    Kinds\Purchase::camperTrailer(),
+                    Kinds\Purchase::caravan(),
+                    Kinds\Purchase::horseFloat(),
+                    Kinds\Purchase::jetski(),
+                )
                 || $this->otherVehicleRegistration->isGreaterThan(0)
                 || $this->otherVehicleMaintenance->isGreaterThan(0)
                 || $this->otherVehicleFuel->isGreaterThan(0)
@@ -250,5 +277,11 @@ final class LivingExpenseData extends Data
             familyMaintenance: $this->familyMaintenance,
             otherGeneralLiving: $this->otherGeneralLiving
         );
+    }
+
+    private function hasPurchaseWithKind(Collection $purchases, Kinds\Purchase ...$purchaseKind): bool
+    {
+        return $purchases
+            ->contains(fn (Purchase $purchase) => $purchase->hasKind(...$purchaseKind));
     }
 }

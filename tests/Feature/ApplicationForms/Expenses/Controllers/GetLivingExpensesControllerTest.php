@@ -9,6 +9,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\LivingExpense;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -256,6 +257,15 @@ it('returns a flag to indicate displaying vehicle expenses when conditions met',
             ]),
         true,
     ],
+    'application without asset existing and with no living expense already entered but has motorvehicle purchase' => [
+        fn () => Application::factory()
+            ->withLoan()
+            ->has(Purchase::factory()->motorVehicle())
+            ->create([
+                'owner_user_id' => $this->resolveActor('user')->id,
+            ]),
+        true,
+    ],
     'application without asset existing and with no living expense already entered' => [
         fn () => Application::factory()
             ->withLoan()
@@ -317,6 +327,15 @@ it('returns a flag to indicate displaying other vehicle expenses when conditions
                     ->has(LivingExpense::factory()->otherVehicleInsurance())
                     ->livingExpenses()
             )
+            ->create([
+                'owner_user_id' => $this->resolveActor('user')->id,
+            ]),
+        true,
+    ],
+    'application without asset existing and with no living expense already entered but has heavy vehicle purchase' => [
+        fn () => Application::factory()
+            ->withLoan()
+            ->has(Purchase::factory()->heavyVehicle())
             ->create([
                 'owner_user_id' => $this->resolveActor('user')->id,
             ]),

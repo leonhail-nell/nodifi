@@ -8,6 +8,7 @@ use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\LivingExpense;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -237,6 +238,62 @@ it('returns a flag to indicate displaying vehicle expenses for person when condi
         false,
     ],
 ]);
+
+it('returns a flag to indicate displaying vehicle expenses for application with certain purchase kinds', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->purchases()->save(
+        Purchase::factory()
+            ->motorVehicle()
+            ->create()
+    );
+
+    // The person does not have any living expenses, or assets
+    $application->people()->save($person = Person::factory()->create());
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.people.expenses.living', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response)
+            ->toHaveDataStructure(LivingExpenseData::class)
+            ->and($response->json())
+            ->displayVehicleExpenses->toBeTrue()
+        );
+});
+
+it('returns a flag to indicate displaying other vehicle expenses for application with certain purchase kinds', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->purchases()->save(
+        Purchase::factory()
+            ->heavyVehicle()
+            ->create()
+    );
+
+    // The person does not have any living expenses, or assets
+    $application->people()->save($person = Person::factory()->create());
+
+    actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.people.expenses.living', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response)
+            ->toHaveDataStructure(LivingExpenseData::class)
+            ->and($response->json())
+            ->displayOtherVehicleExpenses->toBeTrue()
+        );
+});
 
 it('returns a flag to indicate displaying other vehicle expenses for person when conditions met', function (Person $person, bool $hasOtherVehicle) {
     $application = Application::factory()->create([
