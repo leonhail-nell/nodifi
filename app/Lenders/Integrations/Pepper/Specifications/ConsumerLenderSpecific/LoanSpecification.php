@@ -35,8 +35,8 @@ class LoanSpecification extends ValidatorSpecification
             'Bank Account BSB' => [
                 'nullable',
                 'string',
-                'max:7',
-                'regex:/^(\d{3}-\d{3}){0,1}$/',
+                'max:6',
+                'regex:/^(\d{6}){0,1}$/',
             ],
             'Submission Target' => [
                 'required',
@@ -89,7 +89,7 @@ class LoanSpecification extends ValidatorSpecification
                 'regex' => 'The :attribute must only contain numbers.',
             ],
             'Bank Account BSB' => [
-                'regex' => 'The :attribute must be in the format "123-456".',
+                'regex' => 'The :attribute must be in the format "123 456".',
             ],
             'No Financed Policies' => [
                 'accepted' => 'This application must be submitted as a Draft as it has financed policies. They will need to be entered manually in the Pepper lender portal before submission to Credit.',

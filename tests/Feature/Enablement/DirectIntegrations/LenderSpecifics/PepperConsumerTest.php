@@ -50,7 +50,7 @@ function pepperConsumerApplication(): Application
     $application->loan->update([
         'submission_comments' => '<h1>Test</h1>',
         'bank_account_name' => 'Testy Test',
-        'bank_bsb_number' => '123-456',
+        'bank_bsb_number' => '123456',
         'bank_account_number' => '123456789',
         'lender_pepper_risk_tier' => RiskTier::B()->value,
         'lender' => [
@@ -143,7 +143,7 @@ it('returns lender-specific data', function () {
     $application->loan->update([
         'submission_comments' => '<h1>Test</h1>',
         'bank_account_name' => 'Testy Test',
-        'bank_bsb_number' => '123-456',
+        'bank_bsb_number' => '123456',
         'bank_account_number' => '1234 5678 9',
         'lender_pepper_risk_tier' => RiskTier::B()->value,
         'lender' => [
@@ -232,7 +232,7 @@ it('returns lender-specific data', function () {
         // General details.
         ->lenderNotes->toBe('<h1>Test</h1>')
         ->accountName->toBe('Testy Test')
-        ->accountBsb->toBe('123-456')
+        ->accountBsb->toBe('123456')
         ->accountNumber->toBe('1234 5678 9')
 
         // Loan details.

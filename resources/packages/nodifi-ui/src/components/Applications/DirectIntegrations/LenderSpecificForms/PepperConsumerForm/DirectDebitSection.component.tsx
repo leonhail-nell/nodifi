@@ -44,7 +44,7 @@ export const DirectDebitSection = () => {
                   error={error}
                   id={id}
                   customInput={TextField}
-                  format={(value) => patternFormatter(value, { format: '###-###' }).trim()}
+                  format={(value) => patternFormatter(value, { format: '### ###' }).trim()}
                   inputRef={ref}
                   onChange={(e) => {
                     onChange?.(removeNonNumeric(e.target.value));
