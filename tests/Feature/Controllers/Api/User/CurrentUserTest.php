@@ -34,6 +34,7 @@ it('returns the user', function () {
                 'clientPortal' => false,
                 'directIntegrations' => false,
                 'applicationInsights' => false,
+                'commercialSoleTrader' => false,
             ],
         ]);
 });

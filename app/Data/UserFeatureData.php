@@ -6,6 +6,7 @@ namespace App\Data;
 
 use App\Features\ApplicationInsights;
 use App\Features\ClientPortal;
+use App\Features\CommercialSoleTrader;
 use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
 use App\Features\NodifiInsights;
@@ -32,6 +33,7 @@ class UserFeatureData
         public bool $clientPortal,
         public bool $directIntegrations,
         public bool $applicationInsights,
+        public bool $commercialSoleTrader,
     ) {}
 
     public static function fromUser(User $user): self
@@ -52,6 +54,7 @@ class UserFeatureData
             clientPortal: $user->features()->active(ClientPortal::class),
             directIntegrations: $user->features()->active(DirectIntegrations::class),
             applicationInsights: $user->features()->active(ApplicationInsights::class),
+            commercialSoleTrader: $user->features()->active(CommercialSoleTrader::class),
         );
     }
 }
