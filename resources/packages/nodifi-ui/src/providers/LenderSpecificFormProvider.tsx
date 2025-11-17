@@ -1,16 +1,16 @@
 import { ReactElement, ReactNode, createContext, useContext, useMemo } from 'react';
 
 export interface LenderSpecificFormProviderContext {
-  hasSavedChanges: boolean;
+  displayValidation: boolean;
 }
 
 export interface LenderSpecificFormProviderProps {
   children: ReactNode;
-  hasSavedChanges: boolean;
+  displayValidation: boolean;
 }
 
 const defaultLenderSpecificFormProviderContext: LenderSpecificFormProviderContext = {
-  hasSavedChanges: false,
+  displayValidation: false,
 };
 
 const LenderSpecificFormContext = createContext<LenderSpecificFormProviderContext>(
@@ -19,9 +19,9 @@ const LenderSpecificFormContext = createContext<LenderSpecificFormProviderContex
 
 export const LenderSpecificFormProvider = ({
   children,
-  hasSavedChanges,
+  displayValidation,
 }: LenderSpecificFormProviderProps): ReactElement => {
-  const contextValue = useMemo(() => ({ hasSavedChanges }), [hasSavedChanges]);
+  const contextValue = useMemo(() => ({ displayValidation }), [displayValidation]);
 
   return <LenderSpecificFormContext.Provider value={contextValue}>{children}</LenderSpecificFormContext.Provider>;
 };

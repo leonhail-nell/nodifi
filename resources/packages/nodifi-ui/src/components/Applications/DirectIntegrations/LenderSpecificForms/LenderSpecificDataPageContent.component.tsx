@@ -34,7 +34,11 @@ export const LenderSpecificDataPageContent = () => {
 
   const { data: directIntegrationData, isSuccess: isDirectIntegrationSuccess } = useGetDirectIntegration(application);
 
-  const { data: lenderSpecificData, isSuccess: isLenderSpecificDataSuccess } = useGetLenderSpecificData(application);
+  const {
+    data: lenderSpecificData,
+    isSuccess: isLenderSpecificDataSuccess,
+    isFetching: isLenderSpecificDataFetching,
+  } = useGetLenderSpecificData(application);
 
   const { mutate, isPending: isSavingChanges } = useUpdateLenderSpecificData();
 
@@ -45,13 +49,20 @@ export const LenderSpecificDataPageContent = () => {
     [setHandleSubmit]
   );
 
+  const displayValidation = useMemo(
+    () =>
+      isLenderSpecificDataSuccess &&
+      !isLenderSpecificDataFetching &&
+      hasSavedChanges &&
+      !!lenderSpecificData.validation.length,
+    [isLenderSpecificDataSuccess, isLenderSpecificDataFetching, hasSavedChanges, lenderSpecificData]
+  );
+
   const handleSaveChanges = useCallback(() => {
     if (!application || !handleSubmit) {
       console.error('The page cannot save changes as it is missing callback dependencies.');
       return;
     }
-
-    setHasSavedChanges(true);
 
     handleSubmit(
       (data) => {
@@ -61,11 +72,14 @@ export const LenderSpecificDataPageContent = () => {
             data,
           },
           {
-            onSuccess: () =>
+            onSuccess: () => {
+              setHasSavedChanges(true);
+
               addNotification({
                 description: 'Lender-specific data saved.',
                 severity: 'success',
-              }),
+              });
+            },
             onError: () =>
               addNotification({
                 description: 'Failed to save lender-specific data.',
@@ -98,7 +112,7 @@ export const LenderSpecificDataPageContent = () => {
       >
         <SubmissionSummary />
 
-        {hasSavedChanges && !!lenderSpecificData?.validation.length && (
+        {displayValidation && (
           <Alert
             severity="warning"
             sx={{
@@ -114,7 +128,7 @@ export const LenderSpecificDataPageContent = () => {
             <Accordion defaultExpanded disableGutters elevation={0} sx={{ backgroundColor: 'transparent' }}>
               <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 0 }}>
                 <Typography variant="body2">
-                  {lenderSpecificData.validation.length > 1
+                  {lenderSpecificData?.validation.length && lenderSpecificData?.validation.length > 1
                     ? `Please note there are ${lenderSpecificData.validation.length} invalid fields which are required prior to submission.`
                     : 'Please note there is an invalid field which is required prior to submission.'}
                 </Typography>
@@ -130,7 +144,7 @@ export const LenderSpecificDataPageContent = () => {
 
         <Divider />
 
-        <LenderSpecificFormProvider hasSavedChanges={hasSavedChanges}>
+        <LenderSpecificFormProvider displayValidation={displayValidation}>
           {LenderForm && <LenderForm setHandleSubmit={setSubmissionHandler} />}
         </LenderSpecificFormProvider>
       </PageContent>
@@ -147,12 +161,12 @@ export const LenderSpecificDataPageContent = () => {
         }}
         bottomContent={
           <>
-            {hasSavedChanges && !!lenderSpecificData?.validation.length && (
+            {displayValidation && (
               <Alert severity="info">
                 <Stack spacing={1}>
                   <Typography variant="body2">Your changes have been saved.</Typography>
                   <Typography>
-                    {lenderSpecificData.validation.length > 1
+                    {lenderSpecificData?.validation.length && lenderSpecificData?.validation.length > 1
                       ? `Please note there are ${lenderSpecificData.validation.length} invalid fields which are required prior to submission.`
                       : 'Please note there is an invalid field which is required prior to submission.'}
                   </Typography>

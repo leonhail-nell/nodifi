@@ -7,7 +7,7 @@ import { useGetLenderSpecificData } from './useGetLenderSpecificData';
 export const useLenderSpecificForm = <TForm extends TypeOfEnablementDirectIntegrationsEnumsLenderSpecificForm>(
   form: TForm
 ) => {
-  const { hasSavedChanges } = useLenderSpecificFormProviderContext();
+  const { displayValidation } = useLenderSpecificFormProviderContext();
 
   const { application } = useParams();
 
@@ -29,11 +29,11 @@ export const useLenderSpecificForm = <TForm extends TypeOfEnablementDirectIntegr
 
   const getValidation = useCallback(
     (name: string, id?: string) => {
-      if (!hasSavedChanges) return;
+      if (!displayValidation) return;
 
       return data?.validation.find((v) => v.name === name && (id === undefined || v.id === id))?.message;
     },
-    [data, hasSavedChanges]
+    [data, displayValidation]
   );
 
   return {
