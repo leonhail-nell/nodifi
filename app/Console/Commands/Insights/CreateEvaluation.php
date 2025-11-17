@@ -18,6 +18,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\LazyCollection;
+use Str;
 
 final class CreateEvaluation extends Command
 {
@@ -130,7 +131,11 @@ final class CreateEvaluation extends Command
             retrieveResults: $documents,
         );
 
-        return $result->get('output')['message']['content'][0]['text'];
+        $fullResponse = $result->get('output')['message']['content'][0]['text'];
+
+        return Str::of($fullResponse)
+            ->betweenFirst('<response>', '</response>')
+            ->toString();
     }
 
     private function createRequiredModels(): InsightsInteraction

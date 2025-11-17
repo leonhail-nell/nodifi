@@ -57,11 +57,11 @@ final class ConverseWithBedrock
             ],
             'system' => [
                 [
-                    'text' => $interaction->system_role ?? view('prompts.system-message')->render(),
+                    'text' => 'You are an experienced and helpful asset finance broker success manager with a clear understanding of lender policies. You provide professional, short and clear responses for queries directly related to the users questions.',
                 ],
             ],
             'inferenceConfig' => [
-                'temperature' => $interaction->temperature ?? 0,
+                'temperature' => $interaction->temperature ?? 0.2,
             ],
         ];
 

@@ -18,7 +18,11 @@ export const markdownComponents: Components = {
       {children}
     </Typography>
   ),
-  p: ({ children }) => <Typography variant="body1">{children}</Typography>,
+  p: ({ children }) => (
+    <Typography variant="body1" sx={{ marginTop: 1, marginBottom: 1 }}>
+      {children}
+    </Typography>
+  ),
   ul: ({ children }) => (
     <Box component="ul" sx={{ pl: 3, mt: 0 }}>
       {children}

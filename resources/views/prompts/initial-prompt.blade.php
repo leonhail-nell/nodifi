@@ -4,22 +4,17 @@
   'taskPrompt' => null
 ])
 
-# Document Context
+Here is the RAG data containing lender policy information:
 
+<rag_data>
 <x-insights.documents :documents="$contextData" />
+</rag_data>
 
-Example of document structure:
-```
-<document id="4563" score="0.83">
-<content>
-Maximum LTV of 110% of Retail value
-</content>
-</document>
-```
+Here is the user's question about lending requirements:
 
-# Immediate Task Description or Request
-
+<question>
 {{ $userInput }}
+</question>
 
 @if($taskPrompt)
 {{ $taskPrompt }}
