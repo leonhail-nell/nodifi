@@ -11,6 +11,7 @@ import {
   PageHeader,
   PageTitle,
   UnsavedChangesDialog,
+  useApplicationType,
   useBusiness,
   useCreateOrUpdateBusinessIncome,
   useEntityStructureBusinessIncome,
@@ -27,16 +28,19 @@ const NodeBusinessIncome = () => {
   const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
+  const { isIndividualForBusiness } = useApplicationType();
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
-        paths.applications.application.business.entities.structure.node.details.href(
-          application || '',
-          structure || '',
-          nodeId || ''
-        )
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+              application,
+              structure,
+              nodeId
+            )
+          : paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
       ),
-    navigateLabel: 'Entity Overview',
+    navigateLabel: isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview',
   });
   const node = useNode(application, nodeId);
   const { addNotification } = useNotifications();
@@ -82,13 +86,7 @@ const NodeBusinessIncome = () => {
                 title: 'Business income updated',
                 severity: 'success',
               });
-              navigate(
-                paths.applications.application.business.entities.structure.node.details.href(
-                  application,
-                  structure,
-                  nodeId
-                )
-              );
+              onBackNavigation?.();
             },
             onError: () => {
               addNotification({
@@ -107,10 +105,8 @@ const NodeBusinessIncome = () => {
     createOrUpdateBusinessIncome,
     handleSubmit,
     isDirty,
-    navigate,
     node.data?.entity.id,
-    nodeId,
-    structure,
+    onBackNavigation,
   ]);
 
   if (!node.data?.entity.id) {
@@ -136,24 +132,24 @@ const NodeBusinessIncome = () => {
           text: 'Next',
           onClick: () =>
             navigate(
-              paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
-                application,
-                structure,
-                nodeId
-              )
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
+                : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
             ),
         }}
         secondaryAction={{
           text: 'Cancel',
           onClick: () => {
             ignoreValidationBlockRef.current = true;
-            navigate(
-              paths.applications.application.business.entities.structure.node.details.href(
-                application,
-                structure,
-                nodeId
-              )
-            );
+            onBackNavigation?.();
           },
         }}
       />

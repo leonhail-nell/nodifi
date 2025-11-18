@@ -13,6 +13,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  useApplicationType,
   useCreateIncome,
   useIncomes,
   useNavigation,
@@ -29,30 +30,33 @@ const AddIncome = () => {
   const { addNotification } = useNotifications();
   const { application, person } = useValidatedParams(['application', 'person']);
   const { structure, node } = useParams();
+  const { isBusiness, isIndividualForBusiness } = useApplicationType();
   const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
   const location = useLocation();
 
   const navigateBack = useCallback(() => {
-    if (!application || !person) {
-      console.error('No application ID or person ID found');
-      return;
-    }
-
-    if (structure && node) {
+    if ((isBusiness || isIndividualForBusiness) && structure && node) {
       return navigate(
-        paths.applications.application.business.entities.structure.node.income.person.href(
-          application,
-          structure,
-          node,
-          person
-        )
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.person.href(
+              application,
+              structure,
+              node,
+              person
+            )
+          : paths.applications.application.business.entities.structure.node.income.person.href(
+              application,
+              structure,
+              node,
+              person
+            )
       );
     }
     return navigate(paths.applications.application.individual.income.person.href(application, person));
-  }, [application, node, person, structure, navigate]);
+  }, [application, isBusiness, isIndividualForBusiness, node, person, structure, navigate]);
 
-  const { setNavigation, backNavigationLabel } = useNavigation({
+  const { setNavigation, backNavigationLabel, onBackNavigation } = useNavigation({
     onNavigate: navigateBack,
     navigateLabel: 'Income Details',
   });
@@ -147,7 +151,7 @@ const AddIncome = () => {
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={navigateBack} />
+        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
 
         <PageTitle title={'Add Income'} subtitle={applicantIncomes?.name} />
       </PageHeader>

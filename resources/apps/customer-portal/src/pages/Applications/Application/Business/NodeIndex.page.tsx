@@ -7,23 +7,37 @@ import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 import { Divider, Stack, Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
-import { PageContainer, PageContent, PageHeader, PageTitle, useNavigation, useNode } from '@nodifi/ui';
+import {
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useApplicationType,
+  useNavigation,
+  useNode,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const NodeIndex = () => {
   const navigate = useNavigate();
-  const { application, structure, node } = useParams();
+  const { isIndividualForBusiness } = useApplicationType();
+  const { application, structure, node } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
-      navigate(paths.applications.application.business.entities.structure.href(application || '', structure || '')),
-    navigateLabel: 'Application',
+      navigate(
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.href(application, structure)
+          : paths.applications.application.business.entities.structure.href(application, structure)
+      ),
+    navigateLabel: isIndividualForBusiness ? 'Guarantors' : 'Application',
   });
   const { data: nodeData } = useNode(application, node);
 
   const isPersonEntity = useMemo(() => nodeData?.entity.kind.id === NodifiEnumKindsPerson.Individual, [nodeData]);
 
-  if (!application || !node || !structure || !nodeData) {
+  if (!nodeData) {
     return null;
   }
 
@@ -45,42 +59,75 @@ const NodeIndex = () => {
               <ApplicationHomeNavButton
                 icon={<PortraitOutlined />}
                 label={'Personal Information'}
-                to={paths.applications.application.business.entities.structure.node.details.person.href(
-                  application,
-                  structure,
-                  node
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.person.href(
+                        application,
+                        structure,
+                        node
+                      )
+                    : paths.applications.application.business.entities.structure.node.details.person.href(
+                        application,
+                        structure,
+                        node
+                      )
+                }
               />
 
               <ApplicationHomeNavButton
                 icon={<AttachMoney />}
                 label={'Income'}
-                to={paths.applications.application.business.entities.structure.node.income.person.href(
-                  application,
-                  structure,
-                  node,
-                  nodeData?.entity.id
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.person.href(
+                        application,
+                        structure,
+                        node,
+                        nodeData?.entity.id
+                      )
+                    : paths.applications.application.business.entities.structure.node.income.person.href(
+                        application,
+                        structure,
+                        node,
+                        nodeData?.entity.id
+                      )
+                }
               />
 
               <ApplicationHomeNavButton
                 icon={<HouseOutlined />}
                 label={'Assets & Liabilities'}
-                to={paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
-                  application,
-                  structure,
-                  node
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+                        application,
+                        structure,
+                        node
+                      )
+                    : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+                        application,
+                        structure,
+                        node
+                      )
+                }
               />
 
               <ApplicationHomeNavButton
                 icon={<ReceiptOutlined />}
                 label={'Expenses'}
-                to={paths.applications.application.business.entities.structure.node.expenses.href(
-                  application,
-                  structure,
-                  node
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.expenses.href(
+                        application,
+                        structure,
+                        node
+                      )
+                    : paths.applications.application.business.entities.structure.node.expenses.href(
+                        application,
+                        structure,
+                        node
+                      )
+                }
               />
             </Stack>
           ) : (
@@ -88,31 +135,55 @@ const NodeIndex = () => {
               <ApplicationHomeNavButton
                 icon={<PortraitOutlined />}
                 label={'Details'}
-                to={paths.applications.application.business.entities.structure.node.details.business.href(
-                  application,
-                  structure,
-                  node
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.business.href(
+                        application,
+                        structure,
+                        node
+                      )
+                    : paths.applications.application.business.entities.structure.node.details.business.href(
+                        application,
+                        structure,
+                        node
+                      )
+                }
               />
 
               <ApplicationHomeNavButton
                 icon={<AttachMoney />}
                 label={'Income'}
-                to={paths.applications.application.business.entities.structure.node.income.business.href(
-                  application,
-                  structure,
-                  node
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.business.href(
+                        application,
+                        structure,
+                        node
+                      )
+                    : paths.applications.application.business.entities.structure.node.income.business.href(
+                        application,
+                        structure,
+                        node
+                      )
+                }
               />
 
               <ApplicationHomeNavButton
                 icon={<HouseOutlined />}
                 label={'Assets & Liabilities'}
-                to={paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
-                  application,
-                  structure,
-                  node
-                )}
+                to={
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+                        application,
+                        structure,
+                        node
+                      )
+                    : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+                        application,
+                        structure,
+                        node
+                      )
+                }
               />
             </Stack>
           )}

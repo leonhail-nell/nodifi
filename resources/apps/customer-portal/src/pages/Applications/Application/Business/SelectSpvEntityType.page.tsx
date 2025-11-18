@@ -10,22 +10,21 @@ import {
   PageHeader,
   PageTitle,
   useNavigation,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useMatch, useNavigate } from 'react-router-dom';
 
 const SelectSpvEntityType = () => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
+  const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
   const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.application.business.href(application || '')),
-    navigateLabel: 'Application',
+    onNavigate: () =>
+      isGuarantorRoutes
+        ? navigate(paths.applications.application.individual.guarantor.href(application))
+        : navigate(paths.applications.application.business.href(application)),
+    navigateLabel: isGuarantorRoutes ? 'Guarantors' : 'Business',
   });
-
-  if (!application) {
-    console.error('Application ID is missing in the URL parameters.');
-
-    return null;
-  }
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
@@ -35,10 +34,22 @@ const SelectSpvEntityType = () => {
       </PageHeader>
       <PageContent>
         <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
-          <Link to={paths.applications.application.business.entities.create.business.href(application)}>
+          <Link
+            to={
+              isGuarantorRoutes
+                ? paths.applications.application.individual.guarantor.create.business.href(application)
+                : paths.applications.application.business.entities.create.business.href(application)
+            }
+          >
             <NavigationCard title={'Business'} variant={'outlined'} icon={BusinessOutlined} noWrapText={false} />
           </Link>
-          <Link to={paths.applications.application.business.entities.create.individual.href(application)}>
+          <Link
+            to={
+              isGuarantorRoutes
+                ? paths.applications.application.individual.guarantor.create.individual.href(application)
+                : paths.applications.application.business.entities.create.individual.href(application)
+            }
+          >
             <NavigationCard title={'Individual'} variant={'outlined'} icon={PeopleOutline} noWrapText={false} />
           </Link>
         </LayoutGrid>

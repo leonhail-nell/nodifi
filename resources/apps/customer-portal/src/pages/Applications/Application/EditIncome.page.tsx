@@ -16,6 +16,7 @@ import {
   PageHeader,
   PageTitle,
   useApplicant,
+  useApplicationType,
   useDeleteIncome,
   useIncome,
   useIncomes,
@@ -30,6 +31,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const EditIncome = () => {
   const { application, structure, node, person, income } = useParams();
+  const { isBusiness, isIndividualForBusiness } = useApplicationType();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const {
     data: incomeData,
@@ -158,18 +160,25 @@ const EditIncome = () => {
       console.error('No application ID or person ID found');
       return;
     }
-    if (structure && node) {
+    if ((isBusiness || isIndividualForBusiness) && structure && node) {
       return navigate(
-        paths.applications.application.business.entities.structure.node.income.person.href(
-          application,
-          structure,
-          node,
-          person
-        )
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.person.href(
+              application,
+              structure,
+              node,
+              person
+            )
+          : paths.applications.application.business.entities.structure.node.income.person.href(
+              application,
+              structure,
+              node,
+              person
+            )
       );
     }
     return navigate(paths.applications.application.individual.income.person.href(application, person));
-  }, [application, node, person, structure, navigate]);
+  }, [application, isBusiness, isIndividualForBusiness, node, person, structure, navigate]);
 
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: navigateBack,

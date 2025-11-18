@@ -14,22 +14,29 @@ import {
   PageHeader,
   PageTitle,
   useAddPerson,
+  useApplicationType,
   useExistingPeople,
   useNavigation,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { addExistingPerson, addNewPerson } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Location, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Location, useLocation, useNavigate } from 'react-router-dom';
 
 const AddPersonNode = () => {
   const navigate = useNavigate();
-  const { application, structure, node } = useParams();
+  const { isIndividualForBusiness } = useApplicationType();
+  const { application, structure, node } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
-      navigate(paths.applications.application.business.entities.structure.href(application || '', structure || '')),
-    navigateLabel: 'Application',
+      navigate(
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.href(application, structure)
+          : paths.applications.application.business.entities.structure.href(application, structure)
+      ),
+    navigateLabel: isIndividualForBusiness ? 'Guarantors' : 'Application',
   });
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const { mutate: addPerson, isPending } = useAddPerson();
@@ -43,12 +50,6 @@ const AddPersonNode = () => {
   const { handleSubmit } = methods;
 
   const handleAdd = async () => {
-    if (!application || !node || !structure) {
-      console.error('Missing required parameters: application, node, or structure');
-
-      return;
-    }
-
     handleSubmit(
       (data) => {
         if (data.selectExisting) {
@@ -59,7 +60,11 @@ const AddPersonNode = () => {
             node,
             partKindId: location.state?.partKind.id,
             onSuccess: () =>
-              navigate(paths.applications.application.business.entities.structure.href(application, structure)),
+              navigate(
+                isIndividualForBusiness
+                  ? paths.applications.application.individual.guarantor.roleTree.structure.href(application, structure)
+                  : paths.applications.application.business.entities.structure.href(application, structure)
+              ),
             onError: () =>
               addNotification({
                 description: 'Failed to add business node',
@@ -74,7 +79,11 @@ const AddPersonNode = () => {
             node,
             partKindId: location.state?.partKind.id,
             onSuccess: () =>
-              navigate(paths.applications.application.business.entities.structure.href(application, structure)),
+              navigate(
+                isIndividualForBusiness
+                  ? paths.applications.application.individual.guarantor.roleTree.structure.href(application, structure)
+                  : paths.applications.application.business.entities.structure.href(application, structure)
+              ),
             onError: () =>
               addNotification({
                 description: 'Failed to add business node',
@@ -95,12 +104,6 @@ const AddPersonNode = () => {
         : `Add ${location.state?.partKind.name}`,
     [location.state?.partKind.name, location.state?.partKind.id]
   );
-
-  if (!application || !node || !structure) {
-    console.error('Missing required parameters: application, node, or structure');
-
-    return null;
-  }
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
@@ -128,7 +131,11 @@ const AddPersonNode = () => {
         secondaryAction={{
           text: 'Cancel',
           onClick: () =>
-            navigate(paths.applications.application.business.entities.structure.href(application, structure)),
+            navigate(
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.href(application, structure)
+                : paths.applications.application.business.entities.structure.href(application, structure)
+            ),
         }}
       />
     </PageContainer>

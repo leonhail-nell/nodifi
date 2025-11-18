@@ -12,6 +12,7 @@ import {
   useApplicants,
   useApplicationType,
   useNavigation,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useIsFetching } from '@tanstack/react-query';
 import { useMemo } from 'react';
@@ -19,23 +20,27 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 const EditAssetsAndLiabilities = () => {
   const navigate = useNavigate();
-  const { application, structure, node: nodeId, entity, asset: assetOrLiability, kind } = useParams();
-  const { isBusiness } = useApplicationType();
+  const { application, kind } = useValidatedParams(['application', 'kind']);
+  const { structure, node: nodeId, entity } = useParams();
+  const { isBusiness, isIndividualForBusiness } = useApplicationType();
 
   const backRoutePath = useMemo(() => {
-    if (!application) {
-      console.error('No application ID found');
-      return '';
+    if ((isBusiness || isIndividualForBusiness) && structure && nodeId) {
+      return isIndividualForBusiness
+        ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+            application,
+            structure,
+            nodeId
+          )
+        : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+            application,
+            structure,
+            nodeId
+          );
     }
 
-    return isBusiness
-      ? paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
-          application,
-          structure,
-          nodeId
-        )
-      : paths.applications.application.individual.assetsAndLiabilities.household.href(application);
-  }, [application, isBusiness, nodeId, structure]);
+    return paths.applications.application.individual.assetsAndLiabilities.household.href(application);
+  }, [application, isBusiness, isIndividualForBusiness, nodeId, structure]);
 
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => navigate(backRoutePath),
@@ -62,10 +67,6 @@ const EditAssetsAndLiabilities = () => {
     })
   );
 
-  if (!application || !kind || !assetOrLiability) {
-    console.error('Missing application, kind, or asset or liability id');
-    return null;
-  }
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>

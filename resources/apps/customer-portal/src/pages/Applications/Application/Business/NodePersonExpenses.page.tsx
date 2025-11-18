@@ -12,6 +12,7 @@ import {
   PageHeader,
   PageTitle,
   UnsavedChangesDialog,
+  useApplicationType,
   useEditMonthlyLivingExpensesForPerson,
   useMonthlyLivingExpensesForPerson,
   useNavigation,
@@ -26,13 +27,20 @@ import { useNavigate } from 'react-router-dom';
 const NodePersonExpenses = () => {
   const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
+  const { isIndividualForBusiness } = useApplicationType();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
-        paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+              application,
+              structure,
+              nodeId
+            )
+          : paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
       ),
-    navigateLabel: 'Entity Overview',
+    navigateLabel: isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview',
   });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
@@ -119,11 +127,17 @@ const NodePersonExpenses = () => {
               onSuccess: () => {
                 addNotification({ severity: 'success', title: 'Saved living expenses.' });
                 navigate(
-                  paths.applications.application.business.entities.structure.node.details.href(
-                    application,
-                    structure,
-                    nodeId
-                  )
+                  isIndividualForBusiness
+                    ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                        application,
+                        structure,
+                        nodeId
+                      )
+                    : paths.applications.application.business.entities.structure.node.details.href(
+                        application,
+                        structure,
+                        nodeId
+                      )
                 );
               },
               onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
@@ -140,6 +154,7 @@ const NodePersonExpenses = () => {
     entity,
     handleSubmit,
     isDirty,
+    isIndividualForBusiness,
     navigate,
     nodeId,
     structure,
@@ -170,11 +185,17 @@ const NodePersonExpenses = () => {
           text: 'Save',
           onClick: () =>
             navigate(
-              paths.applications.application.business.entities.structure.node.details.href(
-                application,
-                structure,
-                nodeId
-              )
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
+                : paths.applications.application.business.entities.structure.node.details.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
             ),
         }}
         secondaryAction={{
@@ -182,11 +203,17 @@ const NodePersonExpenses = () => {
           onClick: () => {
             ignoreValidationBlockRef.current = true;
             navigate(
-              paths.applications.application.business.entities.structure.node.details.href(
-                application,
-                structure,
-                nodeId
-              )
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
+                : paths.applications.application.business.entities.structure.node.details.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
             );
           },
         }}

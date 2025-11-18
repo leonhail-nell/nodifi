@@ -14,14 +14,16 @@ import {
   useApplicationType,
   useNavigation,
   useNode,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const CreateAssetsAndLiabilities = () => {
   const navigate = useNavigate();
-  const { application, structure, node: nodeId, entity } = useParams();
-  const { isBusiness } = useApplicationType();
+  const { application } = useValidatedParams(['application']);
+  const { structure, node: nodeId, entity } = useParams();
+  const { isBusiness, isIndividualForBusiness } = useApplicationType();
 
   const backRoutePath = useMemo(() => {
     if (!application) {
@@ -29,14 +31,22 @@ const CreateAssetsAndLiabilities = () => {
       return '';
     }
 
-    return isBusiness
-      ? paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
-          application,
-          structure,
-          nodeId
-        )
-      : paths.applications.application.individual.assetsAndLiabilities.household.href(application);
-  }, [application, isBusiness, nodeId, structure]);
+    if ((isBusiness || isIndividualForBusiness) && structure && nodeId) {
+      return isIndividualForBusiness
+        ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.href(
+            application,
+            structure,
+            nodeId
+          )
+        : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.href(
+            application,
+            structure,
+            nodeId
+          );
+    }
+
+    return paths.applications.application.individual.assetsAndLiabilities.household.href(application);
+  }, [application, isBusiness, isIndividualForBusiness, nodeId, structure]);
 
   const { setNavigation, onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => navigate(backRoutePath),
@@ -58,12 +68,12 @@ const CreateAssetsAndLiabilities = () => {
   }, [applicants, entity, isBusiness]);
 
   const defaultAssignedTo = useMemo(() => {
-    if (isBusiness && entity) {
+    if ((isBusiness || isIndividualForBusiness) && entity) {
       return [entity];
     }
 
     return applicants?.length === 1 ? [applicants[0].entity.id] : [];
-  }, [applicants, isBusiness, entity]);
+  }, [applicants, isBusiness, isIndividualForBusiness, entity]);
 
   const assignedToKind = useMemo(() => {
     if (!structure || node?.entity?.parentKind.id === NodifiEnumKindsPerson.Person) {
@@ -73,13 +83,8 @@ const CreateAssetsAndLiabilities = () => {
   }, [node?.entity?.parentKind.id, structure]);
 
   const handleOnSuccess = useCallback(() => {
-    if (!application) {
-      console.error('No application ID found');
-      return;
-    }
-
     navigate(backRoutePath);
-  }, [application, navigate, backRoutePath]);
+  }, [navigate, backRoutePath]);
 
   const clearSelectedKindValue = useCallback(() => {
     setLabel(null);
@@ -109,11 +114,6 @@ const CreateAssetsAndLiabilities = () => {
     },
     [clearSelectedKindValue, currentValue, setNavigation]
   );
-
-  if (!application || (isBusiness && (!nodeId || !structure || !node?.entity.id))) {
-    console.error('Missing application or business parameters');
-    return null;
-  }
 
   return (
     <PageContainer size={currentValue && !currentValue.children ? 'lg' : 'sm'} disableGutters={false}>

@@ -9,6 +9,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  useApplicationType,
   useBusinessAssetsAndLiabilities,
   useNavigation,
   useNode,
@@ -20,14 +21,21 @@ import { useNavigate } from 'react-router-dom';
 
 const NodeAssetsAndLiabilities = () => {
   const navigate = useNavigate();
+  const { isIndividualForBusiness } = useApplicationType();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { data: node } = useNode(application, nodeId);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
-        paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+              application,
+              structure,
+              nodeId
+            )
+          : paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
       ),
-    navigateLabel: 'Entity Overview',
+    navigateLabel: isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview',
   });
 
   const isPerson = useMemo(() => node?.entity.parentKind.id === NodifiEnumKindsPerson.Person, [node]);
@@ -61,40 +69,56 @@ const NodeAssetsAndLiabilities = () => {
 
   const handleClickRow = useCallback(
     (id: string, kindId: string) => {
-      if (!application || !structure || !nodeId || !node?.entity.id) {
-        console.error('Missing application, structure, or node');
+      if (!node?.entity.id) {
+        console.error('Missing node entity');
         return;
       }
 
       navigate(
-        paths.applications.application.business.entities.structure.node.assetsAndLiabilities.entity.asset.kind.edit.href(
-          application,
-          structure,
-          nodeId,
-          node.entity.id,
-          id,
-          kindId
-        )
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.entity.asset.kind.edit.href(
+              application,
+              structure,
+              nodeId,
+              node.entity.id,
+              id,
+              kindId
+            )
+          : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.entity.asset.kind.edit.href(
+              application,
+              structure,
+              nodeId,
+              node.entity.id,
+              id,
+              kindId
+            )
       );
     },
-    [application, navigate, node?.entity.id, nodeId, structure]
+    [application, isIndividualForBusiness, navigate, node?.entity.id, nodeId, structure]
   );
 
   const handleAddClick = useCallback(() => {
-    if (!application || !structure || !nodeId || !node?.entity.id) {
-      console.error('Missing application, structure, or node');
+    if (!node?.entity.id) {
+      console.error('Missing node entity');
       return;
     }
 
     navigate(
-      paths.applications.application.business.entities.structure.node.assetsAndLiabilities.entity.create.href(
-        application,
-        structure,
-        nodeId,
-        node.entity.id
-      )
+      isIndividualForBusiness
+        ? paths.applications.application.individual.guarantor.roleTree.structure.node.assetsAndLiabilities.entity.create.href(
+            application,
+            structure,
+            nodeId,
+            node.entity.id
+          )
+        : paths.applications.application.business.entities.structure.node.assetsAndLiabilities.entity.create.href(
+            application,
+            structure,
+            nodeId,
+            node.entity.id
+          )
     );
-  }, [application, navigate, node?.entity.id, nodeId, structure]);
+  }, [application, isIndividualForBusiness, navigate, node?.entity.id, nodeId, structure]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -130,11 +154,17 @@ const NodeAssetsAndLiabilities = () => {
             text: 'Next',
             onClick: () =>
               navigate(
-                paths.applications.application.business.entities.structure.node.expenses.href(
-                  application,
-                  structure,
-                  nodeId
-                )
+                isIndividualForBusiness
+                  ? paths.applications.application.individual.guarantor.roleTree.structure.node.expenses.href(
+                      application,
+                      structure,
+                      nodeId
+                    )
+                  : paths.applications.application.business.entities.structure.node.expenses.href(
+                      application,
+                      structure,
+                      nodeId
+                    )
               ),
           }}
         />

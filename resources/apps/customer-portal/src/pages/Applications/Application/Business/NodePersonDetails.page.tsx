@@ -12,6 +12,7 @@ import {
   PageTitle,
   RoleTreeEditPersonFormDefaults,
   UnsavedChangesDialog,
+  useApplicationType,
   useNavigation,
   useNode,
   useNotifications,
@@ -26,13 +27,20 @@ import { useNavigate } from 'react-router-dom';
 const NodePersonDetails = () => {
   const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
+  const { isIndividualForBusiness } = useApplicationType();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
-        paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+              application,
+              structure,
+              nodeId
+            )
+          : paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
       ),
-    navigateLabel: 'Entity Overview',
+    navigateLabel: isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview',
   });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
@@ -106,25 +114,26 @@ const NodePersonDetails = () => {
           text: 'Next',
           onClick: () =>
             navigate(
-              paths.applications.application.business.entities.structure.node.income.person.href(
-                application,
-                structure,
-                nodeId,
-                node?.entity.id || ''
-              )
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.person.href(
+                    application,
+                    structure,
+                    nodeId,
+                    node?.entity.id || ''
+                  )
+                : paths.applications.application.business.entities.structure.node.income.person.href(
+                    application,
+                    structure,
+                    nodeId,
+                    node?.entity.id || ''
+                  )
             ),
         }}
         secondaryAction={{
           text: 'Cancel',
           onClick: () => {
             ignoreValidationBlockRef.current = true;
-            navigate(
-              paths.applications.application.business.entities.structure.node.details.href(
-                application,
-                structure,
-                nodeId
-              )
-            );
+            onBackNavigation?.();
           },
         }}
       />

@@ -6,6 +6,7 @@ import { useSubmitCustomerApplication } from '@/hooks/useSubmitCustomerApplicati
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
+import PeopleOutlined from '@mui/icons-material/PeopleOutlined';
 import Portrait from '@mui/icons-material/Portrait';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } from '@mui/material';
@@ -195,6 +196,15 @@ const IndividualApplicationHome = () => {
                 to={paths.applications.application.individual.expenses.href(application)}
                 disabled={applicationData.factFindLocked}
               />
+
+              {applicationData.isSoleTrader && (
+                <ApplicationHomeNavButton
+                  icon={<PeopleOutlined />}
+                  label={'Guarantors'}
+                  to={paths.applications.application.individual.guarantor.href(application)}
+                  disabled={applicationData.factFindLocked}
+                />
+              )}
             </Stack>
           </Stack>
         )}

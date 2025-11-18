@@ -12,6 +12,7 @@ import {
   PageTitle,
   RoleTreeEditBusinessFormDefaults,
   UnsavedChangesDialog,
+  useApplicationType,
   useBusiness,
   useNavigation,
   useNode,
@@ -25,18 +26,21 @@ import { useNavigate } from 'react-router-dom';
 
 const NodeBusinessDetails = () => {
   const ignoreValidationBlockRef = useRef(false);
+  const { isIndividualForBusiness } = useApplicationType();
   const navigate = useNavigate();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       navigate(
-        paths.applications.application.business.entities.structure.node.details.href(
-          application || '',
-          structure || '',
-          nodeId || ''
-        )
+        isIndividualForBusiness
+          ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+              application,
+              structure,
+              nodeId
+            )
+          : paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
       ),
-    navigateLabel: 'Entity Overview',
+    navigateLabel: isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview',
   });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
@@ -68,14 +72,7 @@ const NodeBusinessDetails = () => {
             data,
           },
           {
-            onSuccess: () =>
-              navigate(
-                paths.applications.application.business.entities.structure.node.details.href(
-                  application,
-                  structure,
-                  nodeId
-                )
-              ),
+            onSuccess: onBackNavigation,
             onError: () =>
               addNotification({
                 description: 'Failed to update business node',
@@ -108,11 +105,17 @@ const NodeBusinessDetails = () => {
           text: 'Next',
           onClick: () =>
             navigate(
-              paths.applications.application.business.entities.structure.node.income.business.href(
-                application,
-                structure,
-                nodeId
-              )
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.business.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
+                : paths.applications.application.business.entities.structure.node.income.business.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
             ),
           buttonProps: {
             loading: isPending,
@@ -122,13 +125,7 @@ const NodeBusinessDetails = () => {
           text: 'Cancel',
           onClick: () => {
             ignoreValidationBlockRef.current = true;
-            navigate(
-              paths.applications.application.business.entities.structure.node.details.href(
-                application,
-                structure,
-                nodeId
-              )
-            );
+            onBackNavigation?.();
           },
         }}
       />

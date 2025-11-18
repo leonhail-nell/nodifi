@@ -23,6 +23,7 @@ interface RoleTreeListNodeProps {
   renderChildren: (children: App.ApplicationForms.RoleTree.Data.Responses.NodeData[]) => ReactNode;
   handleNodeClick: () => void;
   handleOnDeleteNode: () => void;
+  handleStructureDelete: (structureId: string) => void;
 }
 
 const EntityIcon = memo(({ isPersonEntity, isRootNode }: { isPersonEntity: boolean; isRootNode: boolean }) => {
@@ -75,6 +76,7 @@ export const RoleTreeListNode = ({
   renderChildren,
   handleNodeClick,
   handleOnDeleteNode,
+  handleStructureDelete,
 }: RoleTreeListNodeProps) => {
   const isRootNode = useMemo(() => depth === 0, [depth]);
   const isPersonEntity = useMemo(() => node.entity.kind.id === NodifiEnumKindsPerson.Individual, [node]);
@@ -122,6 +124,7 @@ export const RoleTreeListNode = ({
           purpose={node.meta.purpose}
           open={openEditPurposeDialog}
           spvId={node.id}
+          onDelete={() => handleStructureDelete?.(node.id)}
           onClose={() => setOpenEditPurposeDialog(false)}
         />
       )}

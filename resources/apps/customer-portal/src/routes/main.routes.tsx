@@ -16,6 +16,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { applicationLoader } from './loaders/applicationLoader';
 import { businessApplicationLoader } from './loaders/businessApplicationLoader';
+import { guarantorLoader } from './loaders/guarantorLoader';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 
 const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
@@ -205,6 +206,241 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                               await import('@/pages/Applications/Application/ViewDocumentCollectionRequest.page').then(
                                 convertModule()
                               ),
+                          },
+                          {
+                            path: paths.applications.application.individual.guarantor.path,
+                            children: [
+                              {
+                                index: true,
+                                loader: async ({ params: { application, structure } }: LoaderFunctionArgs) =>
+                                  await guarantorLoader({ queryClient, application, structure }),
+                              },
+                              {
+                                path: paths.applications.application.individual.guarantor.roleTree.path,
+                                element: <RoleTreeViewModeProvider />,
+                                children: [
+                                  {
+                                    path: paths.applications.application.individual.guarantor.roleTree.structure.path,
+                                    children: [
+                                      {
+                                        index: true,
+                                        lazy: async () =>
+                                          await import(
+                                            '@/pages/Applications/Application/Guarantor/GuarantorRoleTreeIndex.page'
+                                          ).then(convertModule()),
+                                      },
+                                      {
+                                        path: paths.applications.application.individual.guarantor.roleTree.structure
+                                          .node.path,
+                                        children: [
+                                          {
+                                            index: true,
+                                            loader: async ({
+                                              params: { application, structure, node },
+                                            }: LoaderFunctionArgs) => {
+                                              if (!application || !structure || !node) {
+                                                throw new Response('Missing parameters', { status: 400 });
+                                              }
+
+                                              redirect(
+                                                paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                                                  application,
+                                                  structure,
+                                                  node
+                                                )
+                                              );
+                                            },
+                                          },
+                                          {
+                                            path: paths.applications.application.individual.guarantor.roleTree.structure
+                                              .node.details.path,
+                                            children: [
+                                              {
+                                                index: true,
+                                                lazy: async () =>
+                                                  await import(
+                                                    '@/pages/Applications/Application/Business/NodeIndex.page'
+                                                  ).then(convertModule()),
+                                              },
+                                              {
+                                                path: paths.applications.application.individual.guarantor.roleTree
+                                                  .structure.node.details.business.path,
+                                                lazy: async () =>
+                                                  await import(
+                                                    '@/pages/Applications/Application/Business/NodeBusinessDetails.page'
+                                                  ).then(convertModule()),
+                                              },
+                                              {
+                                                path: paths.applications.application.individual.guarantor.roleTree
+                                                  .structure.node.details.person.path,
+                                                lazy: async () =>
+                                                  await import(
+                                                    '@/pages/Applications/Application/Business/NodePersonDetails.page'
+                                                  ).then(convertModule()),
+                                              },
+                                            ],
+                                          },
+                                          {
+                                            path: paths.applications.application.individual.guarantor.roleTree.structure
+                                              .node.income.path,
+                                            children: [
+                                              {
+                                                path: paths.applications.application.individual.guarantor.roleTree
+                                                  .structure.node.income.business.path,
+                                                lazy: async () =>
+                                                  await import(
+                                                    '@/pages/Applications/Application/Business/NodeBusinessIncome.page'
+                                                  ).then(convertModule()),
+                                              },
+                                              {
+                                                path: paths.applications.application.individual.guarantor.roleTree
+                                                  .structure.node.income.person.path,
+                                                children: [
+                                                  {
+                                                    index: true,
+                                                    lazy: async () =>
+                                                      await import(
+                                                        '@/pages/Applications/Application/IncomeDetails.page'
+                                                      ).then(convertModule()),
+                                                  },
+                                                  {
+                                                    path: paths.applications.application.individual.guarantor.roleTree
+                                                      .structure.node.income.person.create.path,
+                                                    lazy: async () =>
+                                                      await import(
+                                                        '@/pages/Applications/Application/AddIncome.page'
+                                                      ).then(convertModule()),
+                                                  },
+                                                  {
+                                                    path: paths.applications.application.individual.guarantor.roleTree
+                                                      .structure.node.income.person.edit.path,
+                                                    lazy: async () =>
+                                                      await import(
+                                                        '@/pages/Applications/Application/EditIncome.page'
+                                                      ).then(convertModule()),
+                                                  },
+                                                ],
+                                              },
+                                            ],
+                                          },
+                                          {
+                                            path: paths.applications.application.individual.guarantor.roleTree.structure
+                                              .node.expenses.path,
+                                            children: [
+                                              {
+                                                index: true,
+                                                lazy: async () =>
+                                                  await import(
+                                                    '@/pages/Applications/Application/Business/NodePersonExpenses.page'
+                                                  ).then(convertModule()),
+                                              },
+                                            ],
+                                          },
+                                          {
+                                            path: paths.applications.application.individual.guarantor.roleTree.structure
+                                              .node.assetsAndLiabilities.path,
+                                            children: [
+                                              {
+                                                index: true,
+                                                lazy: async () =>
+                                                  await import(
+                                                    '@/pages/Applications/Application/Business/NodeAssetsAndLiabilities.page'
+                                                  ).then(convertModule()),
+                                              },
+                                              {
+                                                path: paths.applications.application.individual.guarantor.roleTree
+                                                  .structure.node.assetsAndLiabilities.entity.path,
+                                                children: [
+                                                  {
+                                                    path: paths.applications.application.individual.guarantor.roleTree
+                                                      .structure.node.assetsAndLiabilities.entity.create.path,
+                                                    lazy: async () =>
+                                                      await import(
+                                                        '@/pages/Applications/Application/CreateAssetsAndLiabilities.page'
+                                                      ).then(convertModule()),
+                                                  },
+                                                  {
+                                                    path: paths.applications.application.individual.guarantor.roleTree
+                                                      .structure.node.assetsAndLiabilities.entity.asset.path,
+                                                    children: [
+                                                      {
+                                                        path: paths.applications.application.individual.guarantor
+                                                          .roleTree.structure.node.assetsAndLiabilities.entity.asset
+                                                          .kind.path,
+                                                        children: [
+                                                          {
+                                                            path: paths.applications.application.business.entities
+                                                              .structure.node.assetsAndLiabilities.entity.asset.kind
+                                                              .edit.path,
+                                                            lazy: async () =>
+                                                              await import(
+                                                                '@/pages/Applications/Application/EditAssetsAndLiabilities.page'
+                                                              ).then(convertModule()),
+                                                          },
+                                                        ],
+                                                      },
+                                                    ],
+                                                  },
+                                                ],
+                                              },
+                                            ],
+                                          },
+                                          {
+                                            path: paths.applications.application.individual.guarantor.roleTree.structure
+                                              .node.businessCreate.path,
+                                            lazy: async () =>
+                                              await import(
+                                                '@/pages/Applications/Application/Business/AddBusinessNode.page'
+                                              ).then(convertModule()),
+                                          },
+                                          {
+                                            path: paths.applications.application.individual.guarantor.roleTree.structure
+                                              .node.personCreate.path,
+                                            lazy: async () =>
+                                              await import(
+                                                '@/pages/Applications/Application/Business/AddPersonNode.page'
+                                              ).then(convertModule()),
+                                          },
+                                        ],
+                                      },
+                                    ],
+                                  },
+                                ],
+                              },
+                              {
+                                path: paths.applications.application.individual.guarantor.create.path,
+                                children: [
+                                  {
+                                    index: true,
+                                    lazy: async () =>
+                                      await import(
+                                        '@/pages/Applications/Application/Business/SelectSpvEntityType.page'
+                                      ).then(convertModule()),
+                                  },
+                                  {
+                                    path: paths.applications.application.individual.guarantor.create.business.path,
+                                    lazy: async () =>
+                                      await import(
+                                        '@/pages/Applications/Application/Guarantor/AddBusinessGuarantor.page'
+                                      ).then(convertModule()),
+                                  },
+                                  {
+                                    path: paths.applications.application.individual.guarantor.create.individual.path,
+                                    lazy: async () =>
+                                      await import(
+                                        '@/pages/Applications/Application/Guarantor/AddIndividualGuarantor.page'
+                                      ).then(convertModule()),
+                                  },
+                                ],
+                              },
+                              {
+                                path: paths.applications.application.individual.guarantor.noGuarantor.path,
+                                lazy: async () =>
+                                  await import('@/pages/Applications/Application/Guarantor/NoGuarantor.page').then(
+                                    convertModule()
+                                  ),
+                              },
+                            ],
                           },
                         ],
                       },

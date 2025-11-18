@@ -16,6 +16,7 @@ interface RoleTreeListViewProps {
   handleChangePrimaryEntity?: () => void;
   handleNodeClick?: (structureId?: string, childId?: string) => void;
   handleNodeDelete?: (childId?: string) => void;
+  handleStructureDelete?: (structureId?: string) => void;
 }
 
 export const RoleTreeListView = ({
@@ -25,6 +26,7 @@ export const RoleTreeListView = ({
   isReadOnly = false,
   handleNodeClick,
   handleNodeDelete,
+  handleStructureDelete,
 }: RoleTreeListViewProps) => {
   const { setViewMode } = useRoleTreeViewModeContext();
 
@@ -54,12 +56,13 @@ export const RoleTreeListView = ({
           hasSiblings={nodes.length > 1 && index < nodes.length - 1}
           handleNodeClick={() => handleNodeClick?.(node.id)}
           handleOnDeleteNode={() => handleNodeDelete?.(node.id)}
+          handleStructureDelete={() => handleStructureDelete?.(node.id)}
           renderChildren={(children) => renderTreeNodes(children, depth + 1)}
           isReadOnly={isReadOnly}
         />
       ));
     },
-    [handleNodeClick, handleNodeDelete, isReadOnly]
+    [handleNodeClick, handleNodeDelete, handleStructureDelete, isReadOnly]
   );
 
   if (!roleTree) {
