@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\People\Controllers;
-
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryEntityController;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -36,7 +35,7 @@ beforeEach(function () {
     );
 });
 
-describe('the update primary borrower controller endpoint', function () {
+describe(UpdatePrimaryEntityController::class, function () {
     it('authenticates the endpoint', function () {
         patchJson(
             route('api.v2.applications.forms.enquiry.business.update', [

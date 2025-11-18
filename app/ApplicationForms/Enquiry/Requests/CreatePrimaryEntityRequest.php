@@ -11,7 +11,7 @@ use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class CreatePrimaryBorrowerRequest extends FormRequest
+class CreatePrimaryEntityRequest extends FormRequest
 {
     public function rules()
     {

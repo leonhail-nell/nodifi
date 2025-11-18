@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
-use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
+use App\ApplicationForms\Data\Models\UpdateAddressData;
+use App\ApplicationForms\Data\Models\UpdateBusinessData;
+use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryEntity;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryEntityRequest;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\TrustType;
@@ -25,14 +27,14 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
-    $this->action = app(CreateOrUpdatePrimaryBorrower::class);
+    $this->action = app(CreateOrUpdatePrimaryEntity::class);
 });
 
-describe(CreateOrUpdatePrimaryBorrower::class, function () {
+describe(CreateOrUpdatePrimaryEntity::class, function () {
     it('creates a primary borrower business', function () {
         $application = Application::factory()->withLoan()->create();
 
-        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+        $request = UpdatePrimaryEntityRequest::create('/', parameters: [
             'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
             'abn' => '49109875756',
             'acn' => '000250000',
@@ -54,8 +56,9 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         ]);
 
         $this->action->__invoke(
-            $request,
-            $application
+            businessData: UpdateBusinessData::fromUpdateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application
         );
 
         expect($application->refresh()->primaryBusiness())
@@ -86,7 +89,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $primary = Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
         );
 
-        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+        $request = UpdatePrimaryEntityRequest::create('/', parameters: [
             'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
             'abn' => '49109875756',
             'acn' => '000250000',
@@ -108,9 +111,10 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         ]);
 
         $this->action->__invoke(
-            $request,
-            $application,
-            $primary
+            businessData: UpdateBusinessData::fromUpdateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application,
+            business: $primary
         );
 
         expect($application->refresh()->primaryBusiness())
@@ -139,7 +143,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
 
         $myOtherBusiness = Business::factory()->create();
 
-        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+        $request = UpdatePrimaryEntityRequest::create('/', parameters: [
             'entityType' => BusinessKind::company()->value,
         ]);
 
@@ -148,9 +152,10 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             ->toBeEmpty();
 
         $this->action->__invoke(
-            $request,
-            $application,
-            $myOtherBusiness
+            businessData: UpdateBusinessData::fromUpdateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application,
+            business: $myOtherBusiness
         );
     })->throws(ApplicationException::class, exceptionCode: 8);
 
@@ -161,13 +166,14 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
         );
 
-        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+        $request = UpdatePrimaryEntityRequest::create('/', parameters: [
             'entityType' => BusinessKind::company()->value,
         ]);
 
         $this->action->__invoke(
-            $request,
-            $application,
+            businessData: UpdateBusinessData::fromUpdateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application
         );
     })->throws(ValidationException::class);
 
@@ -182,14 +188,15 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $business = Business::factory()->create()
         );
 
-        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+        $request = UpdatePrimaryEntityRequest::create('/', parameters: [
             'entityType' => BusinessKind::company()->value,
         ]);
 
         $this->action->__invoke(
-            $request,
-            $application,
-            $business,
+            businessData: UpdateBusinessData::fromUpdateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application,
+            business: $business
         );
 
         expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
@@ -206,16 +213,18 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $business = Business::factory()->create()
         );
 
-        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+        $request = UpdatePrimaryEntityRequest::create('/', parameters: [
             'entityType' => BusinessKind::company()->value,
             'kindId' => Kinds\Business::trust()->value,
             'trustType' => TrustType::UnitTrust->value,
         ]);
 
         $this->action->__invoke(
-            $request,
-            $application,
-            $business,
+            businessData: UpdateBusinessData::fromUpdateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application,
+            business: $business,
+            kindId: Kinds\Business::trust()->value,
         );
 
         expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
@@ -233,10 +242,13 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             'finance_for_business_purposes' => YesNo::Yes->value,
         ])->create();
 
+        $request = CreatePrimaryEntityRequest::create('/', parameters: [
+            'entityType' => (string) $businessKind,
+        ]);
+
         $this->action->__invoke(
-            request: CreatePrimaryBorrowerRequest::create('/', parameters: [
-                'entityType' => (string) $businessKind,
-            ]),
+            businessData: UpdateBusinessData::fromCreateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
             application: $application,
         );
 

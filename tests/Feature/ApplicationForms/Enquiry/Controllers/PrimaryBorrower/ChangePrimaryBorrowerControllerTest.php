@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
-
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Part;
@@ -32,7 +31,7 @@ beforeEach(function () {
     ]);
 });
 
-describe('the change primary borrower endpoint', function () {
+describe(ChangePrimaryBorrowerController::class, function () {
     it('authenticates the endpoint', function () {
         patchJson(
             route('api.v2.applications.forms.enquiry.business.make-primary', [

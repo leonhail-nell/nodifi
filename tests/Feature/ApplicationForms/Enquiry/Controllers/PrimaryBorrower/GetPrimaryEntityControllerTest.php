@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\People\Controllers\People;
-
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryEntityController;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use Tests\TenantedTestCase;
@@ -26,7 +25,7 @@ beforeEach(function () {
     );
 });
 
-describe('get key contact controller endpoint', function () {
+describe(GetPrimaryEntityController::class, function () {
     it('authenticates the endpoint', function () {
         getJson(
             route('api.v2.applications.forms.enquiry.business.show', [

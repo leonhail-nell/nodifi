@@ -399,9 +399,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     });
 
                     Route::prefix('business')->name('business.')->group(function () {
-                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
-                        Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryBorrowerController::class)->name('show');
-                        Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryBorrowerController::class)->name('update');
+                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryEntityController::class)->name('store');
+                        Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryEntityController::class)->name('show');
+                        Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryEntityController::class)->name('update');
                         Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
                     });
                 });

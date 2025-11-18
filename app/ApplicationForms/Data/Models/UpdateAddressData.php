@@ -7,9 +7,9 @@ namespace App\ApplicationForms\Data\Models;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveInvestmentPropertyRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
-use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryEntityRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
@@ -34,8 +34,8 @@ class UpdateAddressData extends Data
     public static function fromUpdateAddressRequest(
         UpdateBusinessRequest
         |AddBusinessToRoleTreeRequest
-        |UpdatePrimaryBorrowerRequest
-        |CreatePrimaryBorrowerRequest
+        |UpdatePrimaryEntityRequest
+        |CreatePrimaryEntityRequest
         |UpdateAddressRequest
         |AddSpvToRoleTreeRequest
         |SaveOwnerOccupiedPropertyRequest

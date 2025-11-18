@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\People\Controllers;
-
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryEntityController;
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
@@ -31,7 +30,7 @@ beforeEach(function () {
     ]);
 });
 
-describe('the update primary borrower controller endpoint', function () {
+describe(CreatePrimaryEntityController::class, function () {
     it('authenticates the endpoint', function () {
         postJson(
             route('api.v2.applications.forms.enquiry.business.store', [

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers;
 
+use App\ApplicationForms\Data\Models\UpdateAddressData;
+use App\ApplicationForms\Data\Models\UpdateBusinessData;
 use App\ApplicationForms\Data\Responses\BusinessData;
-use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
+use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryEntity;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
@@ -16,16 +18,18 @@ use Illuminate\Http\Response;
 class CreatePrimaryBorrowerController extends Controller
 {
     public function __invoke(
-        CreatePrimaryBorrowerRequest $request,
+        CreatePrimaryEntityRequest $request,
         Application $application,
-        CreateOrUpdatePrimaryBorrower $createPrimaryBorrower,
+        CreateOrUpdatePrimaryEntity $createPrimaryEntity,
     ) {
-        $business = $createPrimaryBorrower(
-            $request,
-            $application,
-            $request->input('selectExisting')
+        $business = $createPrimaryEntity->__invoke(
+            businessData: UpdateBusinessData::fromCreateBusinessRequest($request),
+            addressData: UpdateAddressData::fromUpdateAddressRequest($request),
+            application: $application,
+            business: $request->boolean('selectExisting')
                 ? Business::firstWhere('id', $request->input('businessId'))
-                : null
+                : null,
+            kindId: $request->input('kindId'),
         );
 
         abort_if(is_null($business->parentParts->first()), Response::HTTP_NOT_FOUND, 'A business must be attached to the role tree');

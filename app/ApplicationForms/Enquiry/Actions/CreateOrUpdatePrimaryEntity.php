@@ -7,8 +7,6 @@ namespace App\ApplicationForms\Enquiry\Actions;
 use App\ApplicationForms\Actions\SaveAddressForBusiness;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateBusinessData;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
-use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -16,16 +14,18 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Validation\ValidationException;
 
-class CreateOrUpdatePrimaryBorrower
+final readonly class CreateOrUpdatePrimaryEntity
 {
     public function __construct(
         private SaveAddressForBusiness $saveAddressForBusiness,
     ) {}
 
     public function __invoke(
-        UpdatePrimaryBorrowerRequest|CreatePrimaryBorrowerRequest $request,
+        UpdateBusinessData $businessData,
+        UpdateAddressData $addressData,
         Application $application,
         ?Business $business = null,
+        ?string $kindId = null,
     ): Business {
         throw_unless(
             is_null($business) || $business->application?->is($application),
@@ -41,14 +41,14 @@ class CreateOrUpdatePrimaryBorrower
 
         $business ??= Business::create();
         $business->update([
-            'kind_id' => $request->input('kindId') ?? Kinds\Business::company()->value,
-            ...UpdateBusinessData::from($request)->toArray(),
+            'kind_id' => $kindId ?? Kinds\Business::company()->value,
+            ...$businessData->toArray(),
         ]);
 
         $this->saveAddressForBusiness->__invoke(
-            $business,
-            UpdateAddressData::from($request),
-            $business->current_address
+            business: $business,
+            addressData: $addressData,
+            address: $business->current_address
         );
 
         if (! $business->isApplicant()) {

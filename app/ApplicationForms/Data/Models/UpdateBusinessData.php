@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
-use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryEntityRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
@@ -36,7 +36,7 @@ class UpdateBusinessData extends Data
 
     public static function fromUpdateBusinessRequest(
         UpdateBusinessRequest
-        |UpdatePrimaryBorrowerRequest $request,
+        |UpdatePrimaryEntityRequest $request,
     ): self {
         return static::defaultOptional([
             'business_legal_name' => $request->optional('legalEntityName'),
@@ -68,7 +68,7 @@ class UpdateBusinessData extends Data
     }
 
     public static function fromCreateBusinessRequest(
-        CreatePrimaryBorrowerRequest $request,
+        CreatePrimaryEntityRequest $request,
     ): self {
         return static::defaultOptional([
             'kind_id' => $request->optional('entityType'),

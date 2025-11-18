@@ -955,18 +955,6 @@ parameters:
 			path: app/ApplicationForms/Enquiry/Controllers/KeyContacts/CreateKeyContactController.php
 
 		-
-			message: '#^Parameter \#1 \$content of function response expects array\|Illuminate\\Contracts\\View\\View\|string\|null, App\\ApplicationForms\\Data\\Responses\\BusinessData given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/Enquiry/Controllers/PrimaryBorrower/CreatePrimaryBorrowerController.php
-
-		-
-			message: '#^Parameter \#2 \$part of event class App\\ApplicationForms\\RoleTree\\Events\\BusinessAddedToRoleTree constructor expects App\\Models\\Application\\Part in App\\ApplicationForms\\RoleTree\\Events\\BusinessAddedToRoleTree\:\:dispatch\(\), App\\Models\\Application\\Part\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/Enquiry/Controllers/PrimaryBorrower/CreatePrimaryBorrowerController.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 2
