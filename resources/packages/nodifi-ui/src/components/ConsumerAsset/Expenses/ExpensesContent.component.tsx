@@ -128,7 +128,7 @@ export const ExpensesContent = () => {
 
   return (
     <Stack>
-      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
+      <UnsavedChangesDialog shouldBlock={!isValid && isDirty} onNavigate={handleSave} />
 
       <EditAccommodationExpensesDrawer applicants={applicants} expense={accommodationExpense} />
       <FormProvider {...methods}>

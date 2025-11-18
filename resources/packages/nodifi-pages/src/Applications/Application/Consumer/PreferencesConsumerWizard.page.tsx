@@ -47,7 +47,11 @@ const PreferencesConsumerWizard = () => {
   const navigate = useNavigate();
   const { application } = useParams();
   const { addNotification } = useNotifications();
-  const preferences = usePreferencesAndPriorities(application);
+  const {
+    data: preferences,
+    isSuccess: isPreferencesSuccess,
+    isLoading: isPreferencesLoading,
+  } = usePreferencesAndPriorities(application);
   const { data: applicationData, isSuccess: isApplicationSuccess } = useApplication(application || '');
   const { mutate: editPreferences, isLoading: editPreferencesIsLoading } = useEditPreferencesAndPriorities({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved preferences and priorities' }),
@@ -74,8 +78,8 @@ const PreferencesConsumerWizard = () => {
         otherCustomerPriorities: '',
       },
     },
-    mode: 'onChange',
-    ...(preferences.isSuccess && { values: preferences.data }),
+    mode: 'onBlur',
+    ...(isPreferencesSuccess && { values: preferences }),
   });
   const {
     formState: { isValid, isDirty },
@@ -145,7 +149,7 @@ const PreferencesConsumerWizard = () => {
 
   return (
     <>
-      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSaveOnNavigate} />
+      <UnsavedChangesDialog shouldBlock={!isValid && isDirty} onNavigate={handleSaveOnNavigate} />
 
       <PageContainer size="md" disableGutters={false}>
         <PageHeader>
@@ -157,8 +161,8 @@ const PreferencesConsumerWizard = () => {
         </PageHeader>
 
         <PageContent>
-          {preferences.isLoading ? (
-            <PageLoader isLoading={preferences.isLoading} />
+          {isPreferencesLoading ? (
+            <PageLoader isLoading={isPreferencesLoading} />
           ) : (
             <FormProvider {...methods}>
               {stepper.isCurrent('initialPreferences') && (
