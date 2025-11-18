@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack } from '@mui/material';
 import { EnablementDirectIntegrationsEnumsLenderSpecificForm } from '@nodifi/types';
 import { useEffect } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
 import { useLenderSpecificForm } from '../../../../../hooks';
 import { pepperConsumerSchema, PepperConsumerSchemaType } from '../../../../../schemas';
 import { LenderSpecificFormProps } from '../../../../../types';
@@ -51,23 +51,32 @@ export const PepperConsumerForm = ({ setHandleSubmit }: LenderSpecificFormProps)
     }),
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, control } = methods;
+
+  // The hydration of this field array causes UI flashing, so we wait until
+  // it is populated before rendering the form.
+  const { fields } = useFieldArray({
+    control,
+    name: 'people',
+  });
 
   useEffect(() => setHandleSubmit(handleSubmit), [setHandleSubmit, handleSubmit]);
 
   return (
     <FormProvider {...methods}>
-      <Stack spacing={3}>
-        <LenderNotesSection />
-        <Divider />
-        <DirectDebitSection />
-        <Divider />
-        <PeopleSection />
-        <Divider />
-        <LenderSpecificSection />
-        <Divider />
-        <DisclaimersSection />
-      </Stack>
+      {!!fields.length && (
+        <Stack spacing={3}>
+          <LenderNotesSection />
+          <Divider />
+          <DirectDebitSection />
+          <Divider />
+          <PeopleSection />
+          <Divider />
+          <LenderSpecificSection />
+          <Divider />
+          <DisclaimersSection />
+        </Stack>
+      )}
     </FormProvider>
   );
 };

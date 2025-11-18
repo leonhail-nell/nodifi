@@ -15,6 +15,7 @@ import {
   DirectIntegrationsComplianceSection,
   DirectIntegrationsValidationMessage,
   Modal,
+  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
@@ -257,6 +258,18 @@ const Validation = () => {
           )}
         </PageContent>
       )}
+
+      <PageActions
+        primaryAction={{
+          text: 'Next',
+          onClick: () =>
+            navigate(
+              currentData?.hasLenderSpecifics
+                ? paths.applications.application.directIntegrations.lenderSpecificData.href(application)
+                : paths.applications.application.directIntegrations.lenderSubmission.href(application)
+            ),
+        }}
+      />
     </PageContainer>
   );
 };

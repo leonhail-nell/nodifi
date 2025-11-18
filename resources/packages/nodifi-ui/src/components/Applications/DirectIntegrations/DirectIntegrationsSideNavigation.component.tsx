@@ -43,13 +43,26 @@ export const DirectIntegrationsSideNavigation = () => {
             },
           ]
         : []),
+      {
+        isDivider: true,
+        value: 'divider',
+      },
+      {
+        label: 'Lender submission',
+        to: './lender-submission',
+        value: 'lender-submission',
+        icon: SendOutlinedIcon,
+        isValid:
+          directIntegrationsCurrentData?.lenderSubmissionStatus ===
+          EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid,
+      },
     ],
     [directIntegrationsCurrentData]
   );
 
   useEffect(() => {
-    if (!tabValue) {
-      setTabValue(tabs.find((tab) => location.pathname.includes(tab.value))?.value ?? 'validation');
+    if (!tabValue || !location.pathname.includes(tabValue)) {
+      setTabValue(tabs.find((tab) => tab.value && location.pathname.includes(tab.value))?.value ?? '');
     }
   }, [setTabValue, tabValue, tabs, location]);
 
@@ -93,65 +106,40 @@ export const DirectIntegrationsSideNavigation = () => {
             }}
             orientation="vertical"
           >
-            {tabs.map((tab) => (
-              <Tab
-                key={tab.value}
-                sx={{
-                  textTransform: 'none',
-                  px: 0,
-                  alignItems: 'start',
-                }}
-                to={tab.to}
-                value={tab.value}
-                component={Link}
-                label={
-                  <Stack direction={'row'} spacing={1}>
-                    <Box width={21} height={21}>
-                      <tab.icon fontSize="small" />
-                    </Box>
-                    <Typography color="inherit" noWrap textOverflow={'ellipsis'} textAlign={'left'} width={160}>
-                      {tab.label}
-                    </Typography>
-                    <Box width={21} height={21}>
-                      {tab.isValid ? (
-                        <CheckOutlined fontSize="small" color="success" />
-                      ) : (
-                        <WarningAmber fontSize="small" color="warning" />
-                      )}
-                    </Box>
-                  </Stack>
-                }
-              />
-            ))}
-            <Tab sx={{ borderTop: '1px solid', borderColor: 'divider', p: 0, my: 1 }} disabled />
-            <Tab
-              sx={{
-                textTransform: 'none',
-                px: 0,
-                alignItems: 'start',
-              }}
-              to={'./lender-submission'}
-              value={'lender-submission'}
-              component={Link}
-              label={
-                <Stack direction={'row'} spacing={1}>
-                  <Box width={21} height={21}>
-                    <SendOutlinedIcon fontSize="small" />
-                  </Box>
-                  <Typography color="inherit" noWrap textOverflow={'ellipsis'} textAlign={'left'} width={160}>
-                    Lender Submission
-                  </Typography>
-                  <Box width={21} height={21}>
-                    {directIntegrationsCurrentData?.lenderSubmissionStatus ===
-                    EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus.Valid ? (
-                      <CheckOutlined fontSize="small" color="success" />
-                    ) : (
-                      <WarningAmber fontSize="small" color="warning" />
-                    )}
-                  </Box>
-                </Stack>
-              }
-            />
+            {tabs.map((tab) =>
+              tab.isDivider ? (
+                <Tab key={tab.value} sx={{ borderTop: '1px solid', borderColor: 'divider', p: 0, my: 1 }} disabled />
+              ) : (
+                <Tab
+                  key={tab.value}
+                  sx={{
+                    textTransform: 'none',
+                    px: 0,
+                    alignItems: 'start',
+                  }}
+                  to={tab.to ?? ''}
+                  value={tab.value ?? ''}
+                  component={Link}
+                  label={
+                    <Stack direction={'row'} spacing={1}>
+                      <Box width={21} height={21}>
+                        {tab.icon && <tab.icon fontSize="small" />}
+                      </Box>
+                      <Typography color="inherit" noWrap textOverflow={'ellipsis'} textAlign={'left'} width={160}>
+                        {tab.label}
+                      </Typography>
+                      <Box width={21} height={21}>
+                        {tab.isValid ? (
+                          <CheckOutlined fontSize="small" color="success" />
+                        ) : (
+                          <WarningAmber fontSize="small" color="warning" />
+                        )}
+                      </Box>
+                    </Stack>
+                  }
+                />
+              )
+            )}
           </TabList>
         </TabContext>
       </Stack>

@@ -25,7 +25,7 @@ export const DirectIntegrationsLayout = () => {
 
   return (
     <PageContainer>
-      <Stack width="100%" maxWidth={'xl'} alignSelf={'center'} px={3}>
+      <Stack width="100%" maxWidth={'xl'} alignSelf={'center'} px={3} flexGrow={1}>
         <Stack mt={4} mb={2} spacing={2}>
           <NavigationBack label="Application Summary" to={'../'} />
         </Stack>
