@@ -41,6 +41,7 @@ export const LiabilityDetails = ({
 
     setValue('liability.financialInstitution', location.state.financialInstitution);
     setValue('liability.otherInstitution', location.state.otherInstitution);
+    setValue('liability.amountOwing', location.state.amount);
   }, [location, setValue]);
 
   return (

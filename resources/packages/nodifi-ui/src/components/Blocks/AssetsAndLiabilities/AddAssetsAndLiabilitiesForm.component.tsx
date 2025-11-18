@@ -168,7 +168,6 @@ export const AddAssetsAndLiabilitiesForm = ({
     setValue('liability.financialInstitution', location.state.financialInstitution);
     setValue('liability.otherInstitution', location.state.otherInstitution);
     setValue('liability.amountOwing', location.state.amount);
-    setValue('value', location.state.amount);
   }, [location, setValue]);
 
   return (
