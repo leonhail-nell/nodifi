@@ -12,9 +12,14 @@ import { BankStatementsMultibankIframe } from './BankStatementsMultibankIframe.c
 interface BankStatementsStepperProps {
   clientExperienceDetails: App.BankStatements.Data.Responses.ClientExperienceData;
   completeDescription?: string;
+  application?: string;
 }
 
-export const BankStatementsStepper = ({ clientExperienceDetails, completeDescription }: BankStatementsStepperProps) => {
+export const BankStatementsStepper = ({
+  clientExperienceDetails,
+  completeDescription,
+  application,
+}: BankStatementsStepperProps) => {
   const stepper = useStepper({
     begin: {},
     check: {},
@@ -94,7 +99,9 @@ export const BankStatementsStepper = ({ clientExperienceDetails, completeDescrip
         />
       )}
 
-      {stepper.isCurrent('complete') && <BankStatementsComplete completeDescription={completeDescription} />}
+      {stepper.isCurrent('complete') && (
+        <BankStatementsComplete application={application} completeDescription={completeDescription} />
+      )}
     </Stack>
   );
 };

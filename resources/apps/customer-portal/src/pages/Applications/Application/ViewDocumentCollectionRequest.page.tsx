@@ -219,6 +219,7 @@ const ViewDocumentCollectionRequest = () => {
 
         {stepper.isCurrent('finish') && (
           <DocumentCollectionFinish
+            application={application}
             subjects={subjects}
             onReselectFiles={handleReselectFiles}
             progress={progress}

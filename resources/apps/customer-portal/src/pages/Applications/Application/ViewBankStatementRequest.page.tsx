@@ -42,6 +42,7 @@ const ViewBankStatementRequest = () => {
 
       <PageContent>
         <BankStatementsStepper
+          application={application}
           clientExperienceDetails={clientExperienceDetails}
           completeDescription={
             'Your statements have been retrieved successfully, you can continue with your application.'

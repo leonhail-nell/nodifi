@@ -1,7 +1,9 @@
 import Replay from '@mui/icons-material/Replay';
 import WarningAmberOutlined from '@mui/icons-material/WarningAmberOutlined';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { RefObject } from 'react';
+import { Link } from 'react-router-dom';
 import { DocumentCollectionFinishStates, TypeOfDocumentCollectionFinishStates } from '../../constants';
 import { usePlatformContext } from '../../providers';
 import { UploadedDocumentCollectionSubject } from '../../types';
@@ -9,6 +11,7 @@ import { Motion } from '../common/Motion';
 import { UploadDocumentFile } from './UploadDocumentFile.component';
 
 interface DocumentCollectionFinishProps {
+  application?: string;
   subjects: UploadedDocumentCollectionSubject[];
   onReselectFiles: () => void;
   progress: number;
@@ -17,6 +20,7 @@ interface DocumentCollectionFinishProps {
 }
 
 export const DocumentCollectionFinish = ({
+  application,
   subjects,
   onReselectFiles,
   progress,
@@ -109,6 +113,19 @@ export const DocumentCollectionFinish = ({
                 ? 'Your documents have been uploaded successfully.'
                 : 'Your documents have been uploaded successfully. You may now close this window.'}
             </Typography>
+
+            {isCustomerPortal && !!application && (
+              <Box display={'flex'} justifyContent={'start'}>
+                <Button
+                  component={Link}
+                  to={paths.applications.application.href(application)}
+                  variant={'contained'}
+                  color={'primary'}
+                >
+                  Back to application
+                </Button>
+              </Box>
+            )}
           </Stack>
         </Motion>
       )}
