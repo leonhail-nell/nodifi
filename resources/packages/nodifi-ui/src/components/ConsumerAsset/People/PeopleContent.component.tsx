@@ -385,9 +385,9 @@ export const PeopleContent = () => {
               handleUpdate();
               openCopyApplicantDrawer();
             }}
-            onDelete={() => {
+            onDelete={(id) => {
               handleUpdate();
-              handleDeleteAddress();
+              handleDeleteAddress(id);
             }}
           />
           <PeopleActions
