@@ -590,6 +590,10 @@ class LendersBaseData
             'logo' => 'lender-logo-azora',
             'business_name' => 'Azora Finance Group Pty Ltd',
             'website_url' => 'https://www.azora.com.au',
+            'features' => [
+                Enums\LenderFeature::CommercialSecured,
+                Enums\LenderFeature::ConsumerSecured,
+            ],
             'active' => true,
             'on_panel' => true,
         ],
