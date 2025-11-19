@@ -627,7 +627,9 @@ export { IntegrationTable } from './IntegrationSettings/IntegrationTable.compone
 
 // New CRM components
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
+export { CreateIndividualForm } from './NewCRM/CreateIndividualForm.component';
 export { DealsList } from './NewCRM/DealsList.component';
+export { IndividualsList } from './NewCRM/IndividualsList.component';
 export { TableActions } from './NewCRM/TableActions.component';
 
 // IntegrationSettings > LenderSettingsDescription components
