@@ -7,6 +7,7 @@ export interface CrmLoaderData {
   isMyCRM: boolean;
   isNodifiCRM: boolean;
   isCRM: boolean;
+  isNewCRM: boolean;
 }
 
 interface CrmLoaderProps {
@@ -17,6 +18,7 @@ const DEFAULT_CRM_DATA: CrmLoaderData = {
   isMyCRM: false,
   isNodifiCRM: false,
   isCRM: false,
+  isNewCRM: false,
 };
 
 export const crmLoader = async ({ queryClient }: CrmLoaderProps): Promise<CrmLoaderData> => {
