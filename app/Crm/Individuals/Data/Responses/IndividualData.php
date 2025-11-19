@@ -52,7 +52,7 @@ final class IndividualData extends Data
             lastName: $individual->last_name,
             middleName: $individual->middle_name,
             preferredName: $individual->preferred_name,
-            name: $individual->name,
+            name: $individual->display_name,
             phone: $individual->phone?->formatted(),
             email: $individual->email,
             state: $individual->residentialAddress?->state

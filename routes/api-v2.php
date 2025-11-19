@@ -57,6 +57,8 @@ use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageControlle
 use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
+use App\Crm\Individuals\Http\Controllers\CreateIndividualController;
+use App\Crm\Individuals\Http\Controllers\GetDuplicatesController;
 use App\Crm\Individuals\Http\Controllers\GetIndividualController;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\DocumentCollection\Http\Controllers\CustomerPortal as CustomerPortalDocumentCollection;
@@ -650,6 +652,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::middleware(RequireCrmAccess::class)->prefix('individuals')->name('individuals.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Individual::class)->group(function () {
             Route::get('/{individual}/home', GetIndividualController::class)->name('home');
+            Route::get('/duplicates', GetDuplicatesController::class)->name('duplicates');
+            Route::post('/', CreateIndividualController::class)->name('store');
         });
     });
 

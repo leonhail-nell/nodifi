@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Individuals\Data\Responses;
+
+use App\Data\Data;
+use App\Models\Crm\Individual;
+
+final class DuplicateData extends Data
+{
+    public function __construct(
+        public readonly string $id,
+        public readonly string $name,
+        public readonly ?string $email,
+        public readonly ?string $phone,
+    ) {}
+
+    public static function fromIndividual(Individual $individual): self
+    {
+        return new self(
+            id: $individual->id,
+            name: $individual->display_name,
+            email: $individual->email,
+            phone: $individual->phone->formatted(),
+        );
+    }
+}

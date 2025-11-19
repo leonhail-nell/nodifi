@@ -32,7 +32,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
- * @property-read string $name
+ * @property-read string $display_name
  */
 class Individual extends Model
 {
@@ -207,7 +207,7 @@ class Individual extends Model
             ->count();
     }
 
-    public function name(): Attribute
+    public function displayName(): Attribute
     {
         return Attribute::get(fn () => Str::of(
             Arr::join(

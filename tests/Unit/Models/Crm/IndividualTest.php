@@ -196,7 +196,7 @@ beforeEach(function () {
 });
 
 it('formats names', function (Individual $individual, string $expected): void {
-    expect($individual->name)->toBe($expected);
+    expect($individual->display_name)->toBe($expected);
 })->with([
     'first + last' => [
         fn () => Individual::factory()->make(['first_name' => 'John', 'last_name' => 'Doe', 'middle_name' => null]),

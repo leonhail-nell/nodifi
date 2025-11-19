@@ -9,6 +9,7 @@ use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lodata\LodataReadonly;
+use App\Models\Crm\Individual;
 use App\Models\Model;
 use App\Models\Passport\Client;
 use App\Nodifi\Enum\RoleName;
@@ -301,6 +302,14 @@ class Group extends Model implements LodataReadonly
     public function introducerUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->using(IntroducerUserPivot::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Individual, $this>
+     */
+    public function individuals(): HasMany
+    {
+        return $this->hasMany(Individual::class, 'owning_broker_group_id');
     }
 
     public function canOwnApps()

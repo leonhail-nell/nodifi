@@ -32,13 +32,19 @@ final readonly class AustralianPhoneNumber implements Castable
         /** @uses \Illuminate\Contracts\Database\Eloquent\CastsAttributes<string, \App\Values\AustralianPhoneNumber> */
         return new class() implements CastsAttributes
         {
-            public function get(Model $model, string $key, mixed $value, array $attributes): AustralianPhoneNumber
+            public function get(Model $model, string $key, mixed $value, array $attributes): ?AustralianPhoneNumber
             {
-                return AustralianPhoneNumber::make($attributes['phone']);
+                return filled($attributes['phone'])
+                    ? AustralianPhoneNumber::make($attributes['phone'])
+                    : null;
             }
 
             public function set(Model $model, string $key, mixed $value, array $attributes): array
             {
+                if (is_null($value)) {
+                    return ['phone' => null];
+                }
+
                 Validator::make(
                     ['value' => $value->value()],
                     [
