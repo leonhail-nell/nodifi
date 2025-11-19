@@ -37,6 +37,9 @@ enum CalculatorType: string
     {
         return match ($this) {
             self::StatementOfPosition => [Business::class, Person::class],
+            self::BusinessActivityStatement => [Business::class, Person::class],
+            self::PropertyDevelopmentFundingWorksheet => [Business::class, Person::class],
+            self::WeightedAverageLeaseExpiry => [Business::class, Person::class],
             default => [Business::class],
         };
     }

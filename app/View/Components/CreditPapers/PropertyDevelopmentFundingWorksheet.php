@@ -26,6 +26,7 @@ class PropertyDevelopmentFundingWorksheet extends Component
     public function render(): View
     {
         return view('components.credit-papers.property-development-funding-worksheet', [
+            'filteredProperties' => $this->input->properties->filter(fn ($property) => filled($property->typeOfProperty) || filled($property->units) || filled($property->unitValue))->values(),
             'input' => $this->input,
             'output' => $this->output,
             'calculatorId' => $this->calculatorId ?: '',

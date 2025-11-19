@@ -6,6 +6,7 @@ import {
   EnumsApplicationsListStatus,
   EnumsApplicationsProductType,
   EnumsCommercialLendingFacilityType,
+  EnumsKind,
   EnumsReferralType,
   EquifaxEnumsCollateralClass,
   NodifiBrokerBibleEnumsApplicationType,
@@ -401,6 +402,10 @@ export default {
       "Existing facility to be updated",
     [EnumsCommercialLendingFacilityType.ExistingToBePaidOut]:
       "Existing facility to be paid out",
+  },
+  commercialFeasibility: {
+    [EnumsKind.Business]: "Organisations",
+    [EnumsKind.Person]: "Individuals",
   },
   referralTypeValue: {
     [EnumsReferralType.CoPilot]: "Co-Pilot",

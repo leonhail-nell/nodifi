@@ -1,4 +1,6 @@
 import { Autocomplete, ListItem, ListItemText, TextField } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { EnumsKind } from '@nodifi/types';
 import { memo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { WeightedAverageLeaseExpiryFormSchemaType } from '../../schemas';
@@ -52,6 +54,11 @@ export const WaleNameAndDescription = ({ existingBusinesses }: WaleNameAndDescri
                   options={existingBusinesses}
                   {...field}
                   renderInput={(params) => <TextField {...params} error={error} inputRef={ref} />}
+                  groupBy={(option) =>
+                    option.kind.id === EnumsKind.Business || option.kind.id === EnumsKind.Person
+                      ? t(option.kind.id, { ns: 'commercialFeasibility' })
+                      : option.kind.name
+                  }
                 />
               )}
             />

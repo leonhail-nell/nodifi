@@ -27,9 +27,10 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($input->properties as $property)
+            
+            @foreach ($filteredProperties as $property)
                 <tr>
-                    <td>House</td>
+                    <td>{{ $property?->typeOfProperty ?: '-' }}</td>
                     <td class="text-right">{{ $property?->units ?: '-' }}</td>
                     <td class="text-right">{{ $property?->unitValue ? $property->unitValue->toDollars() : '-' }}</td>
                     <td class="text-right">{{

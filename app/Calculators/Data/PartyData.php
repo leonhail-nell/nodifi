@@ -40,4 +40,11 @@ class PartyData extends Data
             hasAssetsOrLiabilities: $person->hasAssetsOrLiabilities(),
         );
     }
+
+    public static function fromBusinessOrPerson(Business|Person $entity): self
+    {
+        return $entity instanceof Business
+            ? self::fromBusiness($entity)
+            : self::fromPerson($entity);
+    }
 }

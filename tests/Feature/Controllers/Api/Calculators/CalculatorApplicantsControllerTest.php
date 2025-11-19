@@ -13,9 +13,9 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Testing\TestResponse;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)
@@ -26,82 +26,110 @@ beforeEach(function () {
 
     // Primary borrower.
     AddApplicationPart::make($this->application)
-        ->add($this->applicant = Business::factory()->has(Asset::factory())->companyPartner()->create())
+        ->add($this->applicant = Business::factory()->has(Asset::factory())->companyPartner()->create([
+            'registered_business_name' => 'A Business',
+            'business_legal_name' => null,
+        ]))
         ->toLoan()
         ->asPrimaryApplicant()
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($partnerTrust1 = Business::factory()->has(Liability::factory())->trust()->create())
+        ->add($this->partnerTrust1 = Business::factory()->has(Liability::factory())->trust()->create([
+            'registered_business_name' => 'B Business',
+            'business_legal_name' => null,
+        ]))
         ->to($this->applicant)
         ->as(Kinds\Part::partner())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($this->partnerTrust2 = Business::factory()->trust()->create())
+        ->add($this->partnerTrust2 = Business::factory()->trust()->create([
+            'registered_business_name' => 'C Business',
+            'business_legal_name' => null,
+        ]))
         ->to($this->applicant)
         ->as(Kinds\Part::partner())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($partnerIndividual = Person::factory()->create())
+        ->add($this->partnerIndividual = Person::factory()->create([
+            'first_name' => 'A Individual',
+        ]))
         ->to($this->applicant)
         ->as(Kinds\Part::partner())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($trustee = Business::factory()->companyTrustee()->create())
-        ->to($partnerTrust1)
+        ->add($this->trustee = Business::factory()->companyTrustee()->create([
+            'registered_business_name' => 'D Trustee',
+            'business_legal_name' => null,
+        ]))
+        ->to($this->partnerTrust1)
         ->as(Kinds\Part::partner())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($directorOfTrustee = Person::factory()->create())
-        ->to($trustee)
+        ->add($this->directorOfTrustee = Person::factory()->create([
+            'first_name' => 'B Director',
+        ]))
+        ->to($this->trustee)
         ->as(Kinds\Part::director())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($director1OfPartnerTrust2 = Person::factory()->create())
+        ->add($this->director1OfPartnerTrust2 = Person::factory()->create([
+            'first_name' => 'C Director',
+        ]))
         ->to($this->partnerTrust2)
         ->as(Kinds\Part::director())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($director2OfPartnerTrust2 = Person::factory()->create())
+        ->add($this->director2OfPartnerTrust2 = Person::factory()->create([
+            'first_name' => 'D Director',
+        ]))
         ->to($this->partnerTrust2)
         ->as(Kinds\Part::director())
         ->save();
 
     // Special purpose vehicles 1.
     AddApplicationPart::make($this->application)
-        ->add($this->spv1 = Business::factory()->trust()->create())
+        ->add($this->spv1 = Business::factory()->trust()->create([
+            'registered_business_name' => 'E Special Purpose Vehicle',
+            'business_legal_name' => null,
+        ]))
         ->toLoan()
         ->as(Kinds\Part::specialPurposeVehicle())
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($partnerIndividual)
+        ->add($this->partnerIndividual)
         ->to($this->spv1)
         ->as(Kinds\Part::trustee())
         ->save();
 
     // Special purpose vehicle 2.
     AddApplicationPart::make($this->application)
-        ->add($spv2 = Business::factory()->trust()->create())
+        ->add($this->spv2 = Business::factory()->trust()->create([
+            'registered_business_name' => 'F Special Purpose Vehicle',
+            'business_legal_name' => null,
+        ]))
         ->toLoan()
         ->as(Kinds\Part::specialPurposeVehicle())
         ->save();
 
     AddApplicationPart::make($this->application)
         ->add($this->partnerTrust2)
-        ->to($spv2)
+        ->to($this->spv2)
         ->as(Kinds\Part::partner())
         ->save();
 
     // Key contact.
     AddApplicationPart::make($this->application)
-        ->add($this->keyContact = Person::factory()->create())
+        ->add($this->keyContact = Person::factory()->create([
+            'first_name' => 'E Key Contact',
+        ]))
         ->toLoan()
         ->as(Kinds\Part::keyContact())
         ->save();
@@ -112,7 +140,7 @@ describe(CalculatorApplicantsController::class, function () {
         CalculatorType $type,
         int $applicantCount,
     ) {
-        Passport::actingAs(test()->application->owner);
+        actingAs(test()->application->owner);
 
         getJson(
             uri: route('api.v2.applications.calculators.possible-applicants', [test()->application, $type])
@@ -127,7 +155,7 @@ describe(CalculatorApplicantsController::class, function () {
     })->with([
         'Business activity statement' => [
             CalculatorType::BusinessActivityStatement,
-            6,
+            11,
         ],
         'Financial scorecard' => [
             CalculatorType::FinancialScorecard,
@@ -143,11 +171,11 @@ describe(CalculatorApplicantsController::class, function () {
         ],
         'Property development funding worksheet' => [
             CalculatorType::PropertyDevelopmentFundingWorksheet,
-            6,
+            11,
         ],
         'Weighted average lease expiry' => [
             CalculatorType::WeightedAverageLeaseExpiry,
-            6,
+            11,
         ],
         'Tenancy schedule' => [
             CalculatorType::TenancySchedule,
@@ -156,7 +184,25 @@ describe(CalculatorApplicantsController::class, function () {
     ]);
 
     it('provides whether an applicant has assets or liabilities associated to them', function () {
-        Passport::actingAs(test()->application->owner);
+        actingAs(test()->application->owner);
+
+        getJson(
+            uri: route('api.v2.applications.calculators.possible-applicants', [test()->application, CalculatorType::TenancySchedule])
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response): void {
+                expect($response)
+                    ->toHaveDataStructure(CalculatorApplicantsData::class)
+                    ->and($response->json())
+                    ->availableApplicants->toHaveCount(6)
+                    ->availableApplicants->{0}->hasAssetsOrLiabilities->toBeTrue()
+                    ->availableApplicants->{1}->hasAssetsOrLiabilities->toBeTrue()
+                    ->availableApplicants->{2}->hasAssetsOrLiabilities->toBeFalse();
+            });
+    });
+
+    it('orders by kind id then name ascending', function () {
+        actingAs(test()->application->owner);
 
         getJson(
             uri: route('api.v2.applications.calculators.possible-applicants', [test()->application, CalculatorType::StatementOfPosition])
@@ -167,9 +213,31 @@ describe(CalculatorApplicantsController::class, function () {
                     ->toHaveDataStructure(CalculatorApplicantsData::class)
                     ->and($response->json())
                     ->availableApplicants->toHaveCount(11)
-                    ->availableApplicants->{0}->hasAssetsOrLiabilities->toBeTrue()
-                    ->availableApplicants->{1}->hasAssetsOrLiabilities->toBeTrue()
-                    ->availableApplicants->{2}->hasAssetsOrLiabilities->toBeFalse();
+                    // Individuals
+                    ->availableApplicants->{0}->name->toBe($this->partnerIndividual->display_name)
+                    ->availableApplicants->{0}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{1}->name->toBe($this->directorOfTrustee->display_name)
+                    ->availableApplicants->{1}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{2}->name->toBe($this->director1OfPartnerTrust2->display_name)
+                    ->availableApplicants->{2}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{3}->name->toBe($this->director2OfPartnerTrust2->display_name)
+                    ->availableApplicants->{3}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{4}->name->toBe($this->keyContact->display_name)
+                    ->availableApplicants->{4}->kind->id->toBe(\App\Enums\Kind::Person->value)
+
+                    // Businesses
+                    ->availableApplicants->{5}->name->toBe($this->applicant->display_name)
+                    ->availableApplicants->{5}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{6}->name->toBe($this->partnerTrust1->display_name)
+                    ->availableApplicants->{6}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{7}->name->toBe($this->partnerTrust2->display_name)
+                    ->availableApplicants->{7}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{8}->name->toBe($this->trustee->display_name)
+                    ->availableApplicants->{8}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{9}->name->toBe($this->spv1->display_name)
+                    ->availableApplicants->{9}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{10}->name->toBe($this->spv2->display_name)
+                    ->availableApplicants->{10}->kind->id->toBe(\App\Enums\Kind::Business->value);
             });
     });
 });

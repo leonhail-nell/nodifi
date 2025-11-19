@@ -1,4 +1,6 @@
 import { Autocomplete, ListItem, ListItemText, TextField, createFilterOptions } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { EnumsKind } from '@nodifi/types';
 import { memo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
@@ -53,6 +55,11 @@ export const BusinessApplicantAndDescription = ({ existingBusinesses }: Business
                   )}
                   options={existingBusinesses}
                   {...field}
+                  groupBy={(option) =>
+                    option.kind.id === EnumsKind.Business || option.kind.id === EnumsKind.Person
+                      ? t(option.kind.id, { ns: 'commercialFeasibility' })
+                      : option.kind.name
+                  }
                   filterOptions={(options, params) => filter(options, params)}
                   renderInput={(params) => <TextField {...params} error={error} inputRef={ref} />}
                 />

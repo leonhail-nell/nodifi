@@ -240,8 +240,8 @@ export const FeasibilityTable = () => {
   return (
     <>
       <Tabs onChange={handleChangeTab} value={tabValue} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tab value={FeasibilityTabs.businesses} label={'Businesses'} />
-        <Tab value={FeasibilityTabs.people} label={'People'} />
+        <Tab value={FeasibilityTabs.businesses} label={'Organisations'} />
+        <Tab value={FeasibilityTabs.people} label={'Individuals'} />
       </Tabs>
 
       <SearchField
