@@ -212,6 +212,7 @@ it('can get individual data', function () {
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->has('id')
+            ->where('isArchived', false)
             ->where('isSoleTrader', true)
             ->where('firstName', 'John')
             ->where('lastName', 'Smith')

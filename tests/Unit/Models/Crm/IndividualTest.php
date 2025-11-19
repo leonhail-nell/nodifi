@@ -245,3 +245,33 @@ it('can locate related applications', function () {
         ->toHaveCount(1)
         ->pluck('application.id')->toArray()->toBe([$this->app4->id]);
 });
+
+it('can archive an individual', function () {
+    $this->individual->archive();
+
+    expect($this->individual->is_archived)->toBeTrue();
+});
+
+it('can unarchive an individual', function () {
+    $this->individual->update([
+        'archived_at' => Date::now(),
+    ]);
+
+    $this->individual->unarchive();
+
+    expect($this->individual->is_archived)->toBeFalse();
+});
+
+it('does not overwrite an existing archived timestamp', function () {
+    Date::setTestNow(Date::create(2025));
+
+    $this->individual->update([
+        'archived_at' => Date::create(2024, 7, 14),
+    ]);
+
+    $this->individual->archive();
+
+    expect($this->individual)
+        ->is_archived->toBeTrue()
+        ->archived_at->toEqual(Date::create(2024, 7, 14));
+});

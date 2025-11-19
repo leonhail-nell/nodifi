@@ -33,6 +33,7 @@ use Illuminate\Support\Str;
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
  * @property-read string $display_name
+ * @property-read bool $is_archived
  */
 class Individual extends Model
 {
@@ -207,6 +208,9 @@ class Individual extends Model
             ->count();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
     public function displayName(): Attribute
     {
         return Attribute::get(fn () => Str::of(
@@ -223,6 +227,26 @@ class Individual extends Model
             ->squish()
             ->toString()
         );
+    }
+
+    public function archive(): void
+    {
+        if (! $this->is_archived) {
+            $this->update(['archived_at' => Date::now()]);
+        }
+    }
+
+    public function unarchive(): void
+    {
+        $this->update(['archived_at' => null]);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     */
+    protected function isArchived(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->archived_at));
     }
 
     /**

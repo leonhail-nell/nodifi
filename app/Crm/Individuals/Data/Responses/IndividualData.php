@@ -16,6 +16,7 @@ final class IndividualData extends Data
 {
     public function __construct(
         public readonly string $id,
+        public readonly bool $isArchived,
         public readonly bool $isSoleTrader,
         public readonly string $firstName,
         public readonly string $lastName,
@@ -47,6 +48,7 @@ final class IndividualData extends Data
     {
         return new self(
             id: $individual->id,
+            isArchived: $individual->is_archived,
             isSoleTrader: $individual->is_sole_trader,
             firstName: $individual->first_name,
             lastName: $individual->last_name,
