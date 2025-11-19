@@ -9,7 +9,7 @@ use App\Enablement\DirectIntegrations\Contracts\LenderSpecifics;
 use App\Enablement\DirectIntegrations\Data\Responses\DirectIntegrationData;
 use App\Enablement\DirectIntegrations\Data\Responses\SubmissionSummaryData;
 use App\Enablement\DirectIntegrations\Enums\DirectIntegrationStepStatus;
-use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
 use App\Nodifi\Support\Specifications\Services\Specification;
 use Illuminate\Http\Request;
@@ -20,7 +20,6 @@ class GetCurrentDirectIntegrationController
         Request $request,
         Application $application,
         ?LenderSpecifics $lenderSpecifics,
-        SupportedDirectIntegration $supportedDirectIntegration,
         ResolveValidationStepStatus $resolveValidationStepStatus,
         Specification $specification,
     ) {
@@ -33,7 +32,7 @@ class GetCurrentDirectIntegrationController
             : DirectIntegrationStepStatus::Valid;
 
         $hasCredentials = (bool) rescue(
-            callback: fn () => $supportedDirectIntegration->credentials($application, $request->authenticatedUser()),
+            callback: fn () => Credentials::forApplication($application),
             report: false,
         );
 
@@ -50,6 +49,7 @@ class GetCurrentDirectIntegrationController
                 : DirectIntegrationStepStatus::Invalid,
             submissionSummary: SubmissionSummaryData::fromApplication($application),
             hasCredentials: $hasCredentials,
+            canEditCredentials: $application->owner_user_id === $request->authenticatedUser()->id,
             hasSuccessfulSubmission: filled($application->successfulLenderSubmission()),
             hasLenderSpecifics: filled($lenderSpecifics),
         );

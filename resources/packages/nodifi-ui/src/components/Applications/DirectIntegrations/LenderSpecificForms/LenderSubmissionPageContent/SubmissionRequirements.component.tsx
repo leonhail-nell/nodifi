@@ -109,7 +109,7 @@ export const SubmissionRequirements = ({ integrationsPath }: SubmissionRequireme
               </Alert>
             )}
 
-            {!directIntegrationData?.hasCredentials && (
+            {!directIntegrationData?.hasCredentials && directIntegrationData?.canEditCredentials && (
               <Alert
                 severity="info"
                 action={
@@ -128,6 +128,16 @@ export const SubmissionRequirements = ({ integrationsPath }: SubmissionRequireme
                 <Typography>
                   There are no valid integration credentials for {directIntegrationData?.lenderSpecificForm}. Please
                   enter your credentials before submitting the application.
+                </Typography>
+              </Alert>
+            )}
+
+            {!directIntegrationData?.hasCredentials && !directIntegrationData?.canEditCredentials && (
+              <Alert severity="info">
+                <Typography>
+                  The owner of this application has no valid integration credentials for{' '}
+                  {directIntegrationData?.lenderSpecificForm}. They will need to enter their credentials before
+                  submitting the application.
                 </Typography>
               </Alert>
             )}

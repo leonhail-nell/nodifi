@@ -6,11 +6,9 @@ namespace App\Enablement\DirectIntegrations\Support;
 
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
-use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Pepper\Specifications\PepperConsumerSpecification;
 use App\Models\Application\Application;
 use App\Nodifi\Support\Specifications\Contracts\Specification;
-use App\User;
 
 class SupportedDirectIntegration
 {
@@ -37,15 +35,6 @@ class SupportedDirectIntegration
         return match ([$this->lender, $this->feature]) {
             [LenderSlug::Pepper, LenderFeature::ConsumerSecured] => new PepperConsumerSpecification($application),
             default => null,
-        };
-    }
-
-    public function credentials(Application $application, ?User $user = null): ?Credentials
-    {
-        return match ($this->lender) {
-            LenderSlug::Westpac,
-            LenderSlug::Capital => Credentials::forApplicationAsUser($application, $user),
-            default => Credentials::forApplication($application),
         };
     }
 }

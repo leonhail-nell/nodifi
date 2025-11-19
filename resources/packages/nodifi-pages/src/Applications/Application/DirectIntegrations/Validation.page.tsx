@@ -245,6 +245,7 @@ const Validation = () => {
               validationIssues={validationData.application.validationIssues}
               lenderName={currentData.lenderName}
               hasCredentials={currentData.hasCredentials}
+              canEditCredentials={currentData.canEditCredentials}
               integrationsPath={systemManagementPaths.systemManagement.integrations.href()}
             />
           )}

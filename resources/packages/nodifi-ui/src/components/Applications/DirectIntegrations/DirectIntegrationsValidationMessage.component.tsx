@@ -9,6 +9,7 @@ interface DirectIntegrationsValidationMessageProps {
   validationIssues: number;
   integrationsPath: string;
   hasCredentials: boolean;
+  canEditCredentials: boolean;
 }
 
 export const DirectIntegrationsValidationMessage = ({
@@ -16,6 +17,7 @@ export const DirectIntegrationsValidationMessage = ({
   validationIssues,
   integrationsPath,
   hasCredentials,
+  canEditCredentials,
 }: DirectIntegrationsValidationMessageProps) => {
   const navigate = useNavigate();
 
@@ -37,7 +39,7 @@ export const DirectIntegrationsValidationMessage = ({
       <Alert severity={validationIssues ? 'warning' : 'success'} icon={<validation.icon fontSize={'small'} />}>
         <Typography>{validation.message}</Typography>
       </Alert>
-      {!hasCredentials && (
+      {!hasCredentials && canEditCredentials && (
         <Alert
           severity="info"
           action={
@@ -57,6 +59,16 @@ export const DirectIntegrationsValidationMessage = ({
           </Typography>
         </Alert>
       )}
+
+      {!hasCredentials && !canEditCredentials && (
+        <Alert severity="info">
+          <Typography>
+            The owner of this application has no valid integration credentials for {lenderName}. They will need to enter
+            their credentials before submitting the application.
+          </Typography>
+        </Alert>
+      )}
+
       <Typography>Please review any validation issues prior to submitting the application.</Typography>
     </Stack>
   );

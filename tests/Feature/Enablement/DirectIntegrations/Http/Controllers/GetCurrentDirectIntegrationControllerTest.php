@@ -469,3 +469,67 @@ it('returns an invalid validation status when compliance has not been comleted',
             'validationStatus' => DirectIntegrationStepStatus::Invalid->value,
         ]);
 });
+
+it('resolves the ability for the current user to edit credentials on an owned application', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $owner->ownedConnectors()->save(
+        Connector::factory()->active()->pepperConsumer()->make()
+    );
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    actingAs($application->owner);
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'hasCredentials' => true,
+            'canEditCredentials' => true,
+        ]);
+});
+
+it('resolves the ability for the current user to edit credentials on an application they do not own', function () {
+    $owner = User::factory()->active()->create([
+        'email' => 'test@gmail.com',
+    ]);
+
+    $owner->ownedConnectors()->save(
+        Connector::factory()->active()->pepperConsumer()->make()
+    );
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($owner)
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper)->id,
+        'finance_for_business_purposes' => YesNo::No->value,
+        'loan_type' => LoanType::assetFinance(),
+    ]);
+
+    actingAs(test()->resolveActor('admin'));
+
+    getJson(route('api.v2.applications.enablement.direct-integrations.current', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'hasCredentials' => true,
+            'canEditCredentials' => false,
+        ]);
+});
