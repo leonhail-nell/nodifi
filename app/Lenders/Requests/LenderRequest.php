@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Saloon\Http\PendingRequest;
 use Saloon\Http\Request;
+use Saloon\Repositories\Body\JsonBodyRepository;
 use Saloon\Traits\Request\HasConnector;
 
 abstract class LenderRequest extends Request
@@ -48,6 +49,7 @@ abstract class LenderRequest extends Request
 
         if ($this instanceof ShouldTraceRequest) {
             [$payload, $contentType] = match (true) {
+                $request->body() instanceof JsonBodyRepository => [(string) $request->createPsrRequest()->getBody(), 'application/json'],
                 ! is_null($body = $request->config()->get('body')) => [$body, $request->headers()->get('content-type')],
                 ! is_null($json = $request->config()->get('json')) => [json_encode($json), 'application/json'],
                 default => [null, null],
