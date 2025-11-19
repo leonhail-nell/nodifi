@@ -17,9 +17,6 @@ export const useUpdateLenderSpecificData = () => {
       clientApi.post(`applications/${application}/enablement/direct-integrations/lender-specific-data`, data),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'direct-integrations', 'lender-specific-data'],
-      });
-      queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'direct-integrations', 'current'],
       });
     },

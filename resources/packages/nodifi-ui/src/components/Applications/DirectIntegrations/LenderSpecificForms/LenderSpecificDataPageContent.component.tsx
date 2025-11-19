@@ -38,7 +38,7 @@ export const LenderSpecificDataPageContent = () => {
 
   const navigate = useNavigate();
 
-  const [hasSavedChanges, setHasSavedChanges] = useState(false);
+  const [hasRefetchedData, setHasRefetchedData] = useState(false);
 
   const [isNavigating, setIsNavigating] = useState(false);
 
@@ -47,7 +47,7 @@ export const LenderSpecificDataPageContent = () => {
   const {
     data: lenderSpecificData,
     isSuccess: isLenderSpecificDataSuccess,
-    isFetching: isLenderSpecificDataFetching,
+    refetch: refetchLenderSpecificData,
   } = useGetLenderSpecificData(application);
 
   const { mutate, isPending: isSavingChanges } = useUpdateLenderSpecificData();
@@ -60,12 +60,8 @@ export const LenderSpecificDataPageContent = () => {
   );
 
   const displayValidation = useMemo(
-    () =>
-      isLenderSpecificDataSuccess &&
-      !isLenderSpecificDataFetching &&
-      hasSavedChanges &&
-      !!lenderSpecificData.validation.length,
-    [isLenderSpecificDataSuccess, isLenderSpecificDataFetching, hasSavedChanges, lenderSpecificData]
+    () => isLenderSpecificDataSuccess && hasRefetchedData && !!lenderSpecificData.validation.length,
+    [isLenderSpecificDataSuccess, hasRefetchedData, lenderSpecificData]
   );
 
   const handleSaveChanges = useCallback(
@@ -84,7 +80,9 @@ export const LenderSpecificDataPageContent = () => {
             },
             {
               onSuccess: () => {
-                setHasSavedChanges(true);
+                refetchLenderSpecificData().then(() => {
+                  setHasRefetchedData(true);
+                });
 
                 addNotification({
                   description: 'Lender-specific data saved.',
@@ -104,7 +102,7 @@ export const LenderSpecificDataPageContent = () => {
         (errors) => console.error(errors)
       )();
     },
-    [application, mutate, handleSubmit, addNotification]
+    [application, mutate, handleSubmit, addNotification, refetchLenderSpecificData]
   );
 
   const LenderForm = useMemo(() => {
