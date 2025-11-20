@@ -182,6 +182,36 @@ describe(BestInterestDutyDocumentVoider::class, function () {
         expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
             ->toHaveCount(0);
     });
+
+    it('should not have a void reason when the document has been sent and the loan amounts', function () {
+        $app = createApplication();
+
+        $app->bid->bidLenders()->primary()->update([
+            'balloon_amount' => 11_500.00,
+            'required_loan_amount' => 1_234.00,
+            'total_loan_amount' => 3_702.00,
+            'origination_fee' => 1_234.00,
+            'establishment_fee' => 1_234.00,
+            'total_commission' => 4_063.00,
+        ]);
+
+        $app->refresh();
+
+        $app->loan->update([
+            'actual_balloon' => 11_500,
+            'actual_required_loan_amount' => 1_234,
+            'actual_total_amount_financed' => 3_702,
+            'actual_broker_fee' => 1_234,
+            'actual_bank_fees' => 1_234,
+        ]);
+
+        $app->bid->update([
+            'document_sent_at' => Date::now(),
+        ]);
+
+        expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
+            ->toHaveCount(0);
+    });
 });
 
 function createApplication(): Application

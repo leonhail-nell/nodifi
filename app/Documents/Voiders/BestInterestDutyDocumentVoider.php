@@ -127,27 +127,27 @@ final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
             $reasons->add(VoidReason::fieldDifference('Lender Name', $actualLender->name, $primaryBidLender->lender_name));
         }
 
-        if ($loan->actual_term_months !== (int) $primaryBidLender->loan_term) {
+        if ((int) $loan->actual_term_months !== (int) $primaryBidLender->loan_term) {
             $reasons->add(VoidReason::fieldDifference('Term (months)', $loan->actual_term_months, (int) $primaryBidLender->loan_term));
         }
 
-        if ($loan->actual_balloon !== $primaryBidLender->balloon_amount) {
+        if ((float) $loan->actual_balloon !== (float) $primaryBidLender->balloon_amount) {
             $reasons->add(VoidReason::fieldDifference('Balloon', $loan->actual_balloon, $primaryBidLender->balloon_amount));
         }
 
-        if ($loan->actual_required_loan_amount !== (float) $primaryBidLender->required_loan_amount) {
+        if ((float) $loan->actual_required_loan_amount !== (float) $primaryBidLender->required_loan_amount) {
             $reasons->add(VoidReason::fieldDifference('Required Loan Amount', $loan->actual_required_loan_amount, (float) $primaryBidLender->required_loan_amount));
         }
 
-        if ($loan->actual_total_amount_financed !== (float) $primaryBidLender->total_loan_amount) {
+        if ((float) $loan->actual_total_amount_financed !== (float) $primaryBidLender->total_loan_amount) {
             $reasons->add(VoidReason::fieldDifference('Total Amount Financed', $loan->actual_total_amount_financed, (float) $primaryBidLender->total_loan_amount));
         }
 
-        if ($loan->actual_broker_fee !== (float) $primaryBidLender->origination_fee) {
+        if ((float) $loan->actual_broker_fee !== (float) $primaryBidLender->origination_fee) {
             $reasons->add(VoidReason::fieldDifference('Broker Fee', $loan->actual_broker_fee, (float) $primaryBidLender->origination_fee));
         }
 
-        if ($loan->actual_bank_fees !== (float) $primaryBidLender->establishment_fee) {
+        if ((float) $loan->actual_bank_fees !== (float) $primaryBidLender->establishment_fee) {
             $reasons->add(VoidReason::fieldDifference('Bank Fees', $loan->actual_bank_fees, (float) $primaryBidLender->establishment_fee));
         }
 
@@ -167,15 +167,15 @@ final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
             $reasons->add(VoidReason::fieldDifference('Payment Terms', $loan->actual_payment_terms, $primaryBidLender->payment_terms));
         }
 
-        if ($loan->actual_base_rate !== (float) $primaryBidLender->base_rate) {
+        if ((float) $loan->actual_base_rate !== (float) $primaryBidLender->base_rate) {
             $reasons->add(VoidReason::fieldDifference('Base Rate', $loan->actual_base_rate, (float) $primaryBidLender->base_rate));
         }
 
-        if ($loan->actual_customer_rate !== (float) $primaryBidLender->customer_rate) {
+        if ((float) $loan->actual_customer_rate !== (float) $primaryBidLender->customer_rate) {
             $reasons->add(VoidReason::fieldDifference('Customer Rate', $loan->actual_customer_rate, (float) $primaryBidLender->customer_rate));
         }
 
-        if ($loan->actual_broker_commission_inc_gst !== (float) $primaryBidLender->brokerage_commission) {
+        if ((float) $loan->actual_broker_commission_inc_gst !== (float) $primaryBidLender->brokerage_commission) {
             $reasons->add(VoidReason::fieldDifference('Broker Commission (inc. GST)', $loan->actual_broker_commission_inc_gst, (float) $primaryBidLender->brokerage_commission));
         }
 
@@ -183,7 +183,7 @@ final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
             $reasons->add(VoidReason::fieldDifference('Total Commissions', $loan->total_commissions->toFloat(), (float) $primaryBidLender->total_commission));
         }
 
-        if ($loan->actual_monthly_payments !== (float) $primaryBidLender->monthly_payment) {
+        if ((float) $loan->actual_monthly_payments !== (float) $primaryBidLender->monthly_payment) {
             $reasons->add(VoidReason::fieldDifference('Monthly Payments', $loan->actual_monthly_payments, (float) $primaryBidLender->monthly_payment));
         }
 
