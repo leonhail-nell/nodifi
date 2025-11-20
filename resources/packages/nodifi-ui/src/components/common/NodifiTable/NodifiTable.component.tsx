@@ -1,5 +1,6 @@
 import {
   CircularProgress,
+  styled,
   Table,
   TableBody,
   TableCell,
@@ -7,10 +8,17 @@ import {
   TableHead,
   TableProps,
   TableRow,
-  styled,
 } from '@mui/material';
-import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  ColumnDef,
+  flexRender,
+  getCoreRowModel,
+  getExpandedRowModel,
+  getGroupedRowModel,
+  Row,
+  useReactTable,
+} from '@tanstack/react-table';
+import { ReactNode, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useWindowSize } from '../../../hooks';
 import { calculateTableSizing } from './helpers/calculateTableSizing';
 import { ACTIONS_COLUMN_ID } from './helpers/createActionsDisplayColumn';
@@ -93,6 +101,18 @@ const StyledBodyCell = styled(TableCell, {
   }),
 }));
 
+const StyledGroupRow = styled(TableRow)({
+  backgroundColor: '#f5f5f5',
+  '&:hover': {
+    backgroundColor: '#eeeeee',
+  },
+});
+
+const StyledGroupCell = styled(TableCell)({
+  fontWeight: 600,
+  padding: '12px 16px',
+});
+
 const StyledLoadingOverlayCell = styled(TableCell, {
   shouldForwardProp: (prop) => prop !== 'colSpan',
 })({
@@ -119,6 +139,17 @@ declare module '@tanstack/react-table' {
   }
 }
 
+type GroupingConfig<TData> = {
+  columnIds: string[];
+  expanded?: boolean;
+  renderGroupRow?: (props: {
+    row: Row<TData>;
+    colSpan: number;
+    groupValue: unknown;
+    leafRows: Row<TData>[];
+  }) => ReactNode;
+};
+
 type NodifiTableProps<TData> = {
   data: TData[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -126,6 +157,7 @@ type NodifiTableProps<TData> = {
   rowConfig?: {
     onClickRow?: (row: TData) => void;
   };
+  groupingConfig?: GroupingConfig<TData>;
   isLoading?: boolean;
   isFetchingNextPage?: boolean;
   isError?: boolean;
@@ -141,6 +173,7 @@ export const NodifiTable = <TData,>({
   slotProps,
   columns,
   rowConfig,
+  groupingConfig,
   isFetchingNextPage = false,
   isLoading = false,
   isError = false,
@@ -157,12 +190,21 @@ export const NodifiTable = <TData,>({
     },
     state: {
       rowSelection,
+      ...(groupingConfig && {
+        grouping: groupingConfig.columnIds,
+        ...(groupingConfig.expanded && { expanded: groupingConfig.expanded }),
+      }),
     },
     onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
+    ...(groupingConfig && {
+      getGroupedRowModel: getGroupedRowModel(),
+      getExpandedRowModel: getExpandedRowModel(),
+    }),
     manualSorting: true,
     manualPagination: true,
     manualFiltering: true,
+    groupedColumnMode: 'remove',
   });
 
   const isSelectOrActionColumn = useCallback((id?: string) => {
@@ -226,28 +268,59 @@ export const NodifiTable = <TData,>({
           ))}
         </TableHead>
         <TableBody sx={{ position: 'relative' }}>
-          {table.getRowModel().rows.map((row, rowIndex, rows) => (
-            <StyledBodyRow key={row.id} hasClickHandler={!!rowConfig?.onClickRow}>
-              {row.getVisibleCells().map((cell) => (
-                <StyledBodyCell
-                  key={cell.id}
-                  onClick={() =>
-                    isSelectOrActionColumn(cell.column.columnDef.id) ? undefined : rowConfig?.onClickRow?.(row.original)
+          {table.getRowModel().rows.map((row, rowIndex, rows) => {
+            if (row.getIsGrouped() && groupingConfig?.renderGroupRow) {
+              const groupValue = row.getGroupingValue(row.groupingColumnId ?? '');
+              const leafRows = row.getLeafRows();
+
+              return (
+                <StyledGroupRow key={row.id}>
+                  <StyledGroupCell colSpan={columns.length}>
+                    {groupingConfig.renderGroupRow({
+                      row,
+                      colSpan: columns.length,
+                      groupValue,
+                      leafRows,
+                    })}
+                  </StyledGroupCell>
+                </StyledGroupRow>
+              );
+            }
+
+            // Regular row rendering
+            return (
+              <StyledBodyRow key={row.id} hasClickHandler={!!rowConfig?.onClickRow}>
+                {row.getVisibleCells().map((cell) => {
+                  // Skip rendering cells for grouped columns
+                  if (cell.getIsGrouped()) {
+                    return null;
                   }
-                  noPadding={
-                    cell.column.columnDef.id === SELECTION_COLUMN_ID || cell.column.columnDef.id === ACTIONS_COLUMN_ID
-                  }
-                  hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
-                  hasClickHandler={!!rowConfig?.onClickRow}
-                  cellWidth={cell.column.getSize()}
-                  cellAlign={cell.column.columnDef.meta?.align}
-                  isLastRow={rowIndex === rows.length - 1}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </StyledBodyCell>
-              ))}
-            </StyledBodyRow>
-          ))}
+
+                  return (
+                    <StyledBodyCell
+                      key={cell.id}
+                      onClick={() =>
+                        isSelectOrActionColumn(cell.column.columnDef.id)
+                          ? undefined
+                          : rowConfig?.onClickRow?.(row.original)
+                      }
+                      noPadding={
+                        cell.column.columnDef.id === SELECTION_COLUMN_ID ||
+                        cell.column.columnDef.id === ACTIONS_COLUMN_ID
+                      }
+                      hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
+                      hasClickHandler={!!rowConfig?.onClickRow}
+                      cellWidth={cell.column.getSize()}
+                      cellAlign={cell.column.columnDef.meta?.align}
+                      isLastRow={rowIndex === rows.length - 1}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </StyledBodyCell>
+                  );
+                })}
+              </StyledBodyRow>
+            );
+          })}
 
           {isLoading && !isFetchingNextPage && (
             <TableRow>

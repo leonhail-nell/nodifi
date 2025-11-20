@@ -1,0 +1,48 @@
+{
+  "data": {
+    "owner": {
+      "name": "John Ultimo",
+      "date": "01/01/2024 at 10:31am"
+    },
+    "leadPurpose": "Motor Vehicle",
+    "EnquiryAmount": "$99,999,999",
+    "loanType": "Unsecured",
+    "note": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis.",
+    "otherLeadsInformation": {
+      "originalLeadSource": "Asset Finance Exchange",
+      "bestTimeToContact": "Afternoon",
+      "numberOfAttempts": "6"
+    },
+    "keyDates": {
+      "createdAt": "15th May 2025",
+      "closeDate": "28th May 2025",
+      "updatedAt": "29th May 2025"
+    },
+    "tableData": [
+      {
+        "id": 1,
+        "name": "John",
+        "role": "Applicant",
+        "category": "Involved Parties",
+        "phone": "0400 000 000",
+        "email": "name@email.com"
+      },
+      {
+        "id": 2,
+        "name": "Janet",
+        "role": "Partner",
+        "category": "Related Contacts",
+        "phone": "0400 000 000",
+        "email": "name@email.com"
+      },
+      {
+        "id": 3,
+        "name": "Tracy",
+        "role": "Partner",
+        "category": "Related Contacts",
+        "phone": "0400 000 000",
+        "email": "name@email.com"
+      }
+    ]
+  }
+}
