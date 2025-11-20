@@ -83,4 +83,5 @@ export const Modal = {
   GuarantorDeleteDialog: 'guarantor-delete-dialog',
   GuarantorUpdateDialog: 'guarantor-update-dialog',
   DirectIntegrationsDrawer: 'direct-integrations-drawer',
+  ArchiveIndividualDialog: 'archive-individual-dialog',
 } as const;
