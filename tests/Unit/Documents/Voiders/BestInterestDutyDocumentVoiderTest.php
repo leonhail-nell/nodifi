@@ -157,6 +157,31 @@ describe(BestInterestDutyDocumentVoider::class, function () {
         expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
             ->toHaveCount(0);
     });
+
+    it('should not have a void reason when the document has been sent but the loan actual fees are empty', function () {
+        $app = createApplication();
+
+        $app->bid->bidLenders()->primary()->update([
+            'risk_fee' => null,
+            'ppsr_fee' => null,
+            'monthly_account_fee' => null,
+        ]);
+
+        $app->refresh();
+
+        $app->loan->update([
+            'actual_account_fee' => null,
+            'actual_risk_fee' => null,
+            'actual_ppsr_fee' => null,
+        ]);
+
+        $app->bid->update([
+            'document_sent_at' => Date::now(),
+        ]);
+
+        expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
+            ->toHaveCount(0);
+    });
 });
 
 function createApplication(): Application

@@ -151,16 +151,16 @@ final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
             $reasons->add(VoidReason::fieldDifference('Bank Fees', $loan->actual_bank_fees, (float) $primaryBidLender->establishment_fee));
         }
 
-        if ($loan->actual_risk_fee !== (float) $primaryBidLender->risk_fee) {
-            $reasons->add(VoidReason::fieldDifference('Risk Fee', $loan->actual_risk_fee, (float) $primaryBidLender->risk_fee));
+        if ((float) $loan->actual_risk_fee !== (float) $primaryBidLender->risk_fee) {
+            $reasons->add(VoidReason::fieldDifference('Risk Fee', (float) $loan->actual_risk_fee, (float) $primaryBidLender->risk_fee));
         }
 
-        if ($loan->actual_ppsr_fee !== (float) $primaryBidLender->ppsr_fee) {
+        if ((float) $loan->actual_ppsr_fee !== (float) $primaryBidLender->ppsr_fee) {
             $reasons->add(VoidReason::fieldDifference('PPSR Fee', $loan->actual_ppsr_fee, (float) $primaryBidLender->ppsr_fee));
         }
 
-        if ($loan->actual_account_fee !== (float) $primaryBidLender->monthly_account_fee) {
-            $reasons->add(VoidReason::fieldDifference('Account Fee', $loan->actual_account_fee, (float) $primaryBidLender->monthly_account_fee));
+        if ((float) $loan->actual_account_fee !== (float) $primaryBidLender->monthly_account_fee) {
+            $reasons->add(VoidReason::fieldDifference('Account Fee', (float) $loan->actual_account_fee, (float) $primaryBidLender->monthly_account_fee));
         }
 
         if ($loan->actual_payment_terms !== $primaryBidLender->payment_terms) {
