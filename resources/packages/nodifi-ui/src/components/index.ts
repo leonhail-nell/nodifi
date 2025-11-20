@@ -632,6 +632,7 @@ export { CreateIndividualForm } from './NewCRM/CreateIndividualForm.component';
 export { DealsList } from './NewCRM/DealsList.component';
 export { EditIndividualDetailsForm } from './NewCRM/EditIndividualDetailsForm.component';
 export { IndividualsList } from './NewCRM/IndividualsList.component';
+export { NotesList } from './NewCRM/NotesList.component';
 export { TableActions } from './NewCRM/TableActions.component';
 
 // IntegrationSettings > LenderSettingsDescription components
