@@ -111,10 +111,10 @@ class FortifyServiceProvider extends ServiceProvider
         $type = Context::get('platform')?->type;
 
         return match (true) {
-            isAfx() || $type === Platform::Afx => view('afx'),
-            isIntroducerPortal() || $type === Platform::IntroducerPortal => view('introducer-portal'),
-            isNodifiPortal() || $type === Platform::Nodifi => view('nodifi'),
-            isCustomerPortal() || $type === Platform::CustomerPortal => view('customer-portal'),
+            $type === Platform::Afx => view('afx'),
+            $type === Platform::IntroducerPortal => view('introducer-portal'),
+            $type === Platform::Nodifi => view('nodifi'),
+            $type === Platform::CustomerPortal => view('customer-portal'),
             default => abort(404),
         };
     }
