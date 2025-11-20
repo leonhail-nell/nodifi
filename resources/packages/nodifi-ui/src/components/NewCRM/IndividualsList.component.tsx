@@ -106,7 +106,7 @@ export const IndividualsList = ({ searchable = false }: { searchable: boolean })
   const [orderKey, setOrderKey] = useState<SortableFields>('created_at');
 
   const handleClickIndividual = useCallback(
-    (individual: individualType) => navigate(`/v2/applications/${individual.id}`),
+    (individual: individualType) => navigate(`/individuals/${individual.id}`),
     [navigate]
   );
 

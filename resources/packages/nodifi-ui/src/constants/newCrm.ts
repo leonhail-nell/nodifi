@@ -1,0 +1,46 @@
+import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
+import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
+import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
+import HandshakeOutlined from '@mui/icons-material/HandshakeOutlined';
+import HistoryOutlined from '@mui/icons-material/HistoryOutlined';
+import HomeOutlined from '@mui/icons-material/HomeOutlined';
+import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
+import { ApplicationTab } from '../types';
+
+export const IndividualsTabs: ApplicationTab[] = [
+  {
+    label: 'Home',
+    route: 'home',
+    icon: HomeOutlined,
+  },
+  {
+    label: 'Introducer',
+    route: 'introducer',
+    icon: ForwardToInbox,
+  },
+  {
+    label: 'Relationships',
+    route: 'relationships',
+    icon: HandshakeOutlined,
+  },
+  {
+    label: 'Documents',
+    route: 'documents',
+    icon: FolderOpenOutlined,
+  },
+  {
+    label: 'Notes',
+    route: 'notes',
+    icon: StickyNote2Outlined,
+  },
+  {
+    label: 'Marketing',
+    route: 'marketing',
+    icon: CampaignOutlined,
+  },
+  {
+    label: 'Audit',
+    route: 'audit',
+    icon: HistoryOutlined,
+  },
+];

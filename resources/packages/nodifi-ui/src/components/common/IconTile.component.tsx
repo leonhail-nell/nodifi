@@ -1,4 +1,4 @@
-import { Box, BoxProps } from '@mui/material';
+import { Box, BoxProps, IconProps } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ResponsiveStyleValue } from '@mui/system';
 
@@ -6,9 +6,16 @@ interface IconTileProps extends BoxProps {
   icon: typeof SvgIcon;
   bgColour?: ResponsiveStyleValue<string>;
   iconColour?: ResponsiveStyleValue<string>;
+  iconSize?: IconProps['fontSize'];
 }
 
-export const IconTile = ({ icon, bgColour = 'primary.main', iconColour = 'white', ...rest }: IconTileProps) => {
+export const IconTile = ({
+  icon,
+  bgColour = 'primary.main',
+  iconColour = 'white',
+  iconSize = 'medium',
+  ...rest
+}: IconTileProps) => {
   const Icon = icon;
 
   return (
@@ -19,9 +26,10 @@ export const IconTile = ({ icon, bgColour = 'primary.main', iconColour = 'white'
       color={iconColour}
       display={'flex'}
       justifyContent={'center'}
+      alignItems={'center'}
       {...rest}
     >
-      <Icon />
+      <Icon fontSize={iconSize} />
     </Box>
   );
 };

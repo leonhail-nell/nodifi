@@ -1,5 +1,6 @@
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
-import { RouteObject } from 'react-router-dom';
+import { convertModule } from '@nodifi/utils';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
 
 export const individualsRoutes = (): RouteObject[] => [
   {
@@ -8,6 +9,53 @@ export const individualsRoutes = (): RouteObject[] => [
     children: [
       {
         index: true,
+        lazy: async () => await import('@nodifi/pages/NewCRM/Individuals.page').then(convertModule()),
+      },
+      {
+        path: paths.individuals.create.path,
+        lazy: async () => await import('@nodifi/pages/NewCRM/CreateIndividual.page').then(convertModule()),
+      },
+      {
+        path: paths.individuals.individual.path,
+        children: [
+          {
+            index: true,
+            loader: async ({ params: { individual } }: LoaderFunctionArgs) =>
+              redirect(paths.individuals.individual.home.href(individual)),
+          },
+          {
+            path: paths.individuals.individual.edit.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/EditIndividualDetails.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.home.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Home.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.introducer.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Introducer.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.relationships.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Relationships.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.documents.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Documents.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.notes.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Notes.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.marketing.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Marketing.page').then(convertModule()),
+          },
+          {
+            path: paths.individuals.individual.audit.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Audit.page').then(convertModule()),
+          },
+        ],
       },
     ],
   },

@@ -2,5 +2,45 @@ export const individuals = {
   individuals: {
     path: 'individuals',
     href: () => '/individuals' as const,
+    create: {
+      path: 'create',
+      href: () => '/individual/create' as const,
+    },
+    individual: {
+      path: ':individual',
+      href: (individual: string) => `/individuals/${individual}` as const,
+      edit: {
+        path: 'edit',
+        href: () => '/edit' as const,
+      },
+      home: {
+        path: 'home',
+        href: (individual?: string) => `/individuals/${individual}/home` as const,
+      },
+      introducer: {
+        path: 'introducer',
+        href: (individual: string) => `/individuals/${individual}/introducer` as const,
+      },
+      relationships: {
+        path: 'relationships',
+        href: (individual: string) => `/individuals/${individual}/relationships` as const,
+      },
+      documents: {
+        path: 'documents',
+        href: (individual: string) => `/individuals/${individual}/documents` as const,
+      },
+      notes: {
+        path: 'notes',
+        href: (individual: string) => `/individuals/${individual}/notes` as const,
+      },
+      marketing: {
+        path: 'marketing',
+        href: (individual: string) => `/individuals/${individual}/marketing` as const,
+      },
+      audit: {
+        path: 'audit',
+        href: (individual: string) => `/individuals/${individual}/audit` as const,
+      },
+    },
   },
 } as const;

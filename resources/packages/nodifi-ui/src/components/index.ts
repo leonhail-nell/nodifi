@@ -633,8 +633,16 @@ export { DealsEnquirySummaryContent } from './NewCRM/DealsEnquirySummaryContent.
 export { DealsList } from './NewCRM/DealsList.component';
 export { DealsOpportunitySummaryContent } from './NewCRM/DealsOpportunitySummaryContent.component';
 export { EditIndividualDetailsForm } from './NewCRM/EditIndividualDetailsForm.component';
+export { IndividualApplicationsTable } from './NewCRM/IndividualApplicationsTable.component';
+export { IndividualLoansTable } from './NewCRM/IndividualLoansTable.component';
+export { IndividualRelatedApplicationsTable } from './NewCRM/IndividualRelatedApplicationsTable.component';
 export { IndividualsList } from './NewCRM/IndividualsList.component';
+export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
+export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
+export { NewCrmPersonalDetails } from './NewCRM/NewCrmPersonalDetails.component';
+export { NewCrmTabs } from './NewCRM/NewCrmTabs.component';
 export { NotesList } from './NewCRM/NotesList.component';
+export { SoleTraderBusinessDetails } from './NewCRM/SoleTraderBusinessDetails.component';
 export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';
 
