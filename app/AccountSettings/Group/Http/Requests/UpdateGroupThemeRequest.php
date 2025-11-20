@@ -10,9 +10,9 @@ use Illuminate\Validation\Rules\File;
 
 class UpdateGroupThemeRequest extends FormRequest
 {
-    private const MAX_LOGO_SIZE = '512kb';
+    public const MAX_LOGO_SIZE = '512kb';
 
-    private const MAX_HERO_IMAGE_SIZE = '2048kb';
+    public const MAX_HERO_IMAGE_SIZE = '2048kb';
 
     public function rules(): array
     {

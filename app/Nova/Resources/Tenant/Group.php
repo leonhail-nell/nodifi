@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\AccountSettings\Group\Http\Requests\UpdateGroupThemeRequest;
+use App\Actions\Group\UpdateGroupImages;
 use App\Enums\AuState;
+use App\Enums\BrandLogoPreference;
 use App\Enums\BrokerType;
 use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
@@ -14,12 +17,16 @@ use App\Models\Application\Lender;
 use App\Nova\Actions\Tenants\CreateDefaultAgreements;
 use App\Nova\Resource;
 use App\Rules\Abn;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\File;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\Color;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
@@ -40,6 +47,28 @@ class Group extends Resource
     public static $search = [
         'id', 'name', 'mycrm_id', 'abn', 'phone', 'email',
     ];
+
+    /**
+     * @param  \App\Models\Application\Group  $model
+     */
+    public static function afterCreate(NovaRequest $request, $model): void
+    {
+        self::afterUpdate($request, $model);
+    }
+
+    /**
+     * @param  \App\Models\Application\Group  $model
+     */
+    public static function afterUpdate(NovaRequest $request, $model): void
+    {
+        app(UpdateGroupImages::class)(
+            group: $model,
+            darkLogo: $request->file('settings->theme->largeDarkLogo'),
+            lightLogo: $request->file('settings->theme->largeLightLogo'),
+            appIcon: $request->file('settings->theme->smallLightLogo'),
+            introducerPortalHeroImage: $request->file('settings->theme->introducerPortalHeroImage'),
+        );
+    }
 
     /**
      * @param  \Illuminate\Database\Eloquent\Builder<\App\Models\Application\Group>  $query
@@ -142,6 +171,82 @@ class Group extends Resource
             Email::make('Email'),
 
             URL::make('Review Link'),
+
+            Panel::make('Branding Logo', [
+                Image::make('Dark Logo', 'settings->theme->largeDarkLogo')
+                    ->store(fn () => [])
+                    ->rules([File::image()->max(UpdateGroupThemeRequest::MAX_LOGO_SIZE)])
+                    ->acceptedTypes('image/svg+xml,image/png,image/jpeg')
+                    ->hideFromIndex()
+                    ->preview(fn () => filled($this->settings->theme->largeDarkLogo)
+                        ? Storage::url($this->settings->theme->largeDarkLogo)
+                        : null
+                    )
+                    ->deletable(false)
+                    ->disableDownload(),
+
+                Image::make('Light Logo', 'settings->theme->largeLightLogo')
+                    ->store(fn () => [])
+                    ->rules([File::image()->max(UpdateGroupThemeRequest::MAX_LOGO_SIZE)])
+                    ->acceptedTypes('image/svg+xml,image/png,image/jpeg')
+                    ->hideFromIndex()
+                    ->preview(fn () => filled($this->settings->theme->largeLightLogo)
+                        ? Storage::url($this->settings->theme->largeLightLogo)
+                        : null
+                    )
+                    ->deletable(false)
+                    ->disableDownload(),
+
+                Image::make('App Icon Logo', 'settings->theme->smallLightLogo')
+                    ->store(fn () => [])
+                    ->rules([File::image()->max(UpdateGroupThemeRequest::MAX_LOGO_SIZE)])
+                    ->acceptedTypes('image/svg+xml,image/png,image/jpeg')
+                    ->hideFromIndex()
+                    ->preview(fn () => filled($this->settings->theme->smallLightLogo)
+                        ? Storage::url($this->settings->theme->smallLightLogo)
+                        : null
+                    )
+                    ->deletable(false)
+                    ->disableDownload(),
+
+                Image::make('Login Hero Image', 'settings->theme->introducerPortalHeroImage')
+                    ->store(fn () => [])
+                    ->rules([File::image()->max(UpdateGroupThemeRequest::MAX_HERO_IMAGE_SIZE)])
+                    ->acceptedTypes('image/svg+xml,image/png,image/jpeg')
+                    ->hideFromIndex()
+                    ->preview(fn () => filled($this->settings->theme->introducerPortalHeroImage)
+                        ? Storage::url($this->settings->theme->introducerPortalHeroImage)
+                        : null
+                    )
+                    ->deletable(false)
+                    ->disableDownload(),
+            ]),
+
+            Panel::make('Branding Colours', [
+                Color::make('Primary', 'settings->theme->primaryColour')
+                    ->hideFromIndex(),
+
+                Color::make('Secondary', 'settings->theme->secondaryColour')
+                    ->hideFromIndex(),
+
+                Color::make('Accent', 'settings->theme->tertiaryColour')
+                    ->hideFromIndex(),
+            ]),
+
+            Panel::make('Branding Sidebar', [
+                Color::make('Background', 'settings->theme->sidebarColour')
+                    ->hideFromIndex(),
+
+                Color::make('Contrast', 'settings->theme->sidebarContrastColour')
+                    ->hideFromIndex(),
+
+                Color::make('Contrast Text', 'settings->theme->sidebarTextColour')
+                    ->hideFromIndex(),
+
+                Select::make('Logo', 'settings->theme->sidebarLogoPreference')
+                    ->options(array_flip(BrandLogoPreference::options()))
+                    ->hideFromIndex(),
+            ]),
 
             Panel::make('Settings', [
                 Select::make('Credit License Source')

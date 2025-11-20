@@ -6,6 +6,7 @@ namespace App\Enums;
 
 use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use ArchTech\Enums\Options;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -13,7 +14,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum BrandLogoPreference: string
 {
-    use TriesFromNull;
+    use Options, TriesFromNull;
 
     case Light = 'light';
 

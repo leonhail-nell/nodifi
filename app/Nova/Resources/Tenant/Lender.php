@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Actions\Lenders\UploadLenderLogo;
 use App\Nova\Resource;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\File;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\FormData;
@@ -46,6 +47,27 @@ class Lender extends Resource
         'name',
     ];
 
+    /**
+     * @param  \App\Models\Application\Lender  $model
+     */
+    public static function afterCreate(NovaRequest $request, $model): void
+    {
+        self::afterUpdate($request, $model);
+    }
+
+    /**
+     * @param  \App\Models\Application\Lender  $model
+     */
+    public static function afterUpdate(NovaRequest $request, $model): void
+    {
+        if ($request->hasFile('logo_url')) {
+            app(UploadLenderLogo::class)(
+                logo: $request->file('logo_url'),
+                lender: $model,
+            );
+        }
+    }
+
     public function title()
     {
         return "{$this->name} ({$this->slug})";
@@ -76,16 +98,16 @@ class Lender extends Resource
                 ->sortable(),
 
             Image::make('Logo', 'logo_url')
-                ->disk('assets')
-                ->store(function (Request $request) {
-                    /** @var UploadedFile $file */
-                    $file = $request->file('logo_url');
-
-                    return [
-                        'logo_url' => $file->storePubliclyAs("lenders/{$this->model()?->getKey()}/logos", $file->getClientOriginalName()),
-                    ];
-                })
-                ->preview(fn (?string $value) => $value ? Storage::url($value) : null),
+                ->store(fn () => [])
+                ->rules([File::image()->max('512kb')])
+                ->acceptedTypes('image/svg+xml,image/png')
+                ->hideFromIndex()
+                ->preview(fn () => filled($this->logo_url)
+                    ? Storage::url($this->logo_url)
+                    : null
+                )
+                ->deletable(false)
+                ->disableDownload(),
 
             URL::make('Website URL')
                 ->required(),
