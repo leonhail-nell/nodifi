@@ -550,4 +550,45 @@ describe('the update person controller endpoint', function () {
             ->proof_of_age_card_number->toBeNull()
             ->proof_of_age_card_state->toBeNull();
     });
+
+    it('excludes the ability to set the sole trader flag for a non-commercial application', function () {
+        patchJson(route('api.v2.applications.forms.people.update', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'isSoleTrader' => true,
+            ],
+        ], $this->authenticateAsActor())
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response->json('personalDetails'))
+                    ->isSoleTrader->toBeFalse();
+            });
+    });
+
+    it('supports setting the sole trader flag for a commercial application', function () {
+        $application = Application::factory()->commercialLending()->create([
+            'guid' => 'commercial-app-1234',
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $application->people()->save(
+            $this->person
+        );
+
+        patchJson(route('api.v2.applications.forms.people.update', [
+            'application' => $application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'isSoleTrader' => true,
+            ],
+        ], $this->authenticateAsActor())
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response->json('personalDetails'))
+                    ->isSoleTrader->toBeTrue();
+            });
+    });
 });

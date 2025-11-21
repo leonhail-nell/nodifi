@@ -76,6 +76,27 @@ describe('get person controller endpoint', function () {
             });
     });
 
+    it('returns when the person is a sole trader', function () {
+        $this->application->people->first()->update([
+            'is_sole_trader' => true,
+        ]);
+
+        getJson(
+            route('api.v2.applications.forms.people.show', [
+                'application' => $this->application,
+                'person' => $this->application->people->first()->id,
+            ]),
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response->json())
+                    ->id->toBe($this->application->people->first()->id)
+                    ->applicationGuid->toBe($this->application->guid)
+                    ->personalDetails->isSoleTrader->toBeTrue();
+            });
+    });
+
     it('returns available equifax reports where appropriate', function (Application $application, array $expectedReports): void {
         getJson(
             route('api.v2.applications.forms.people.show', [

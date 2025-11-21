@@ -62,6 +62,7 @@ class UpdatePersonData extends Data
         public Optional|string|null $other_first_name,
         public Optional|string|null $other_middle_name,
         public Optional|string|null $other_last_name,
+        public Optional|bool $is_sole_trader,
     ) {}
 
     public static function fromUpdatePersonRequest(UpdatePersonRequest $request): self
@@ -164,7 +165,8 @@ class UpdatePersonData extends Data
                     default => throw new RuntimeException('Unknown bankruptcy status: '.$bankruptcyClaimed)
                 }
             : Optional::create(),
-            commercial_role: Optional::create()
+            commercial_role: Optional::create(),
+            is_sole_trader: $request->validated('personalDetails.isSoleTrader', false),
         );
     }
 
@@ -191,6 +193,7 @@ class UpdatePersonData extends Data
             'last_name' => $request->optional('personalDetails.lastName'),
             'mobile_phone' => $request->optional('personalDetails.phone'),
             'email' => $request->optional('personalDetails.email'),
+            'is_sole_trader' => $request->validated('personalDetails.isSoleTrader', false),
         ]);
     }
 }

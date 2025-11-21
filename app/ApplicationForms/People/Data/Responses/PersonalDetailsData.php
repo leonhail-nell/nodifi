@@ -24,6 +24,7 @@ class PersonalDetailsData extends Data
         public string $otherFirstName,
         public string $otherMiddleName,
         public string $otherLastName,
+        public bool $isSoleTrader,
         public bool $knownByPreviousName,
         public ?DateTimeImmutable $dateOfBirth,
         public string $phone,
@@ -40,13 +41,14 @@ class PersonalDetailsData extends Data
     {
         $income = $person->currentIncome();
 
-        return new static(
+        return new self(
             firstName: $person->first_name ?: '',
             middleName: $person->middle_name ?: '',
             lastName: $person->last_name ?: '',
             otherFirstName: $person->other_first_name ?: '',
             otherMiddleName: $person->other_middle_name ?: '',
             otherLastName: $person->other_last_name ?: '',
+            isSoleTrader: $person->is_sole_trader ?: false,
             knownByPreviousName: $person->hasOtherName(),
             dateOfBirth: $person->date_of_birth,
             phone: Str::of($person->mobile_phone ?: '')->toPhoneNumber()->toString(),

@@ -9,6 +9,7 @@ use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
+use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\Person\Title;
 use App\Enums\TermSlug;
 use App\Enums\YesNo;
@@ -189,6 +190,11 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         'lender_wisr_income_decrease_short_term',
         'lender_wisr_income_decrease_long_term',
         'commercial_role',
+        'is_sole_trader',
+        'abn',
+        'abn_registration_date',
+        'gst_registration_date',
+        'anzsic_code',
     ];
 
     /**
@@ -268,6 +274,11 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'commercial_role' => 'string',
+        'is_sole_trader' => 'boolean',
+        'abn' => 'string',
+        'abn_registration_date' => 'date:Y-m-d',
+        'gst_registration_date' => 'date:Y-m-d',
+        'anzsic_code' => AnzsicCode::class,
     ];
 
     public static function foreignKeyName()
@@ -530,6 +541,14 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
             foreignPivotKey: 'person_id',
             relatedPivotKey: 'equifax_report_id'
         )->withTimestamps();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
+    public function primaryBusinessLocation(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
     }
 
     public function scopeOrphaned(Builder $query)

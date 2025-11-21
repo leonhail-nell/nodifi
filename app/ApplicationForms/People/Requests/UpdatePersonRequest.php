@@ -6,6 +6,7 @@ namespace App\ApplicationForms\People\Requests;
 
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Nodifi\Enum\Kinds\Income;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -18,6 +19,7 @@ use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
 class UpdatePersonRequest extends FormRequest
@@ -56,6 +58,13 @@ class UpdatePersonRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:255',
+            ],
+            'personalDetails.isSoleTrader' => [
+                'nullable',
+                'boolean',
+                Rule::excludeIf(
+                    fn () => $this->application->type !== ApplicationType::commercialLending(),
+                ),
             ],
             'personalDetails.dateOfBirth' => [
                 'nullable',

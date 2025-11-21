@@ -1309,12 +1309,6 @@ parameters:
 			path: app/ApplicationForms/People/Data/Responses/PersonData.php
 
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/ApplicationForms/People/Data/Responses/PersonalDetailsData.php
-
-		-
 			message: '#^Parameter \#2 \$timestamp of function date expects int\|null, float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 2
