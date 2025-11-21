@@ -23,4 +23,14 @@ describe(BidPDF::class, function () {
 
         expect(data_get(self::getIncomes($application), "Jane.{$income->id}.Amount"))->toBe('$ 5,688.00');
     });
+
+    it('returns loan baloon amount correctly', function () {
+        $application = Application::factory()
+            ->withLoan()
+            ->withBidLenders()
+            ->create();
+        $application->loan->update(['actual_balloon' => '10000']);
+
+        expect(self::getLoanPreferences($application)['Balloon Amount'])->toBe('$10,000.00');
+    });
 });
