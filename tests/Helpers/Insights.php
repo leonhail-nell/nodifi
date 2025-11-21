@@ -76,7 +76,21 @@ function mockBedrockRetrieveAndConverseResponse(string $output): void
         [
             'contentBlockDelta' => [
                 'delta' => [
-                    'text' => '<scratchpad></scratchpad>',
+                    'text' => '<scratchpad>',
+                ],
+            ],
+        ],
+        [
+            'contentBlockDelta' => [
+                'delta' => [
+                    'text' => 'My thinking...',
+                ],
+            ],
+        ],
+        [
+            'contentBlockDelta' => [
+                'delta' => [
+                    'text' => '</scratchpad>',
                 ],
             ],
         ],

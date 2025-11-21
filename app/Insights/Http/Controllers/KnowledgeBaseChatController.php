@@ -71,7 +71,7 @@ final readonly class KnowledgeBaseChatController
                     $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message);
 
                     $message->update([
-                        'content' => implode('', $result->textChunks),
+                        'content' => $result->content,
                         'response' => $result->messageChunks,
                         'input_token_count' => $result->inputTokens,
                         'output_token_count' => $result->outputTokens,

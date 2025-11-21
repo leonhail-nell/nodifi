@@ -6,6 +6,7 @@ namespace App\Insights\Actions;
 
 use App\Insights\Data\Responses\InteractionMessageMetadataData;
 use App\Insights\Data\StreamAwsBedrockRetrieveAndGenerateResult;
+use App\Insights\Parser\Parser;
 use App\Insights\Protocol\Data\MessageFinish;
 use App\Insights\Protocol\Data\MessageStart;
 use App\Insights\Protocol\Data\Part;
@@ -20,17 +21,13 @@ final readonly class StreamAwsBedrockConverse
 {
     public function __invoke(iterable $generator, InsightsInteractionMessage $message): StreamAwsBedrockRetrieveAndGenerateResult
     {
+        $parser = new Parser();
+
         $messageChunks = [];
         $textChunks = [];
-        $scratchpadContent = '';
-        $responseContent = '';
-        $startedResponse = false;
+        $startedText = false;
         $inputTokens = 0;
         $outputTokens = 0;
-
-        $buffer = '';
-        $inScratchpad = false;
-        $inResponse = false;
 
         $textId = Str::of('id_')
             ->append(Str::random(20))
@@ -47,36 +44,24 @@ final readonly class StreamAwsBedrockConverse
                 $this->write(new TextEnd($textId));
             } elseif (isset($event['contentBlockDelta'])) {
                 $text = $event['contentBlockDelta']['delta']['text'] ?? '';
-                $buffer .= $text;
 
-                $parsed = $this->parseBuffer(
-                    buffer: $buffer,
-                    inScratchpad: $inScratchpad,
-                    inResponse: $inResponse,
-                    scratchpadContent: $scratchpadContent,
-                    responseContent: $responseContent
-                );
+                $textChunks[] = $text;
 
-                if ($parsed['responseText'] !== '') {
-                    if ($startedResponse === false) {
+                $parsedChunk = $parser->parse($text);
+
+                if ($parsedChunk !== '') {
+                    if ($startedText === false) {
                         $this->write(new MessageStart($message->id, InteractionMessageMetadataData::fromInteractionMessage($message)));
                         $this->write(new TextStart($textId));
-                        $startedResponse = true;
-                    }
 
-                    $textChunks[] = $parsed['responseText'];
+                        $startedText = true;
+                    }
 
                     $this->write(new TextDelta(
                         id: $textId,
-                        delta: $parsed['responseText'],
+                        delta: $parsedChunk,
                     ));
                 }
-
-                $buffer = $parsed['buffer'];
-                $inScratchpad = $parsed['inScratchpad'];
-                $inResponse = $parsed['inResponse'];
-                $scratchpadContent = $parsed['scratchpadContent'];
-                $responseContent = $parsed['responseContent'];
             } elseif (isset($event['metadata'])) {
                 $inputTokens = $event['metadata']['usage']['inputTokens'] ?? 0;
                 $outputTokens = $event['metadata']['usage']['outputTokens'] ?? 0;
@@ -88,107 +73,11 @@ final readonly class StreamAwsBedrockConverse
         return new StreamAwsBedrockRetrieveAndGenerateResult(
             messageChunks: $messageChunks,
             textChunks: $textChunks,
+            content: $parser->outputBuffer,
+            scratchpadContent: $parser->scratchpadBuffer,
             inputTokens: $inputTokens,
             outputTokens: $outputTokens,
         );
-    }
-
-    /**
-     * Parse the buffer to extract text from <response> tags and track <scratchpad> content.
-     *
-     * @param  string  $buffer  Current buffer content
-     * @param  bool  $inScratchpad  Whether we're currently inside a scratchpad tag
-     * @param  bool  $inResponse  Whether we're currently inside a response tag
-     * @param  string  $scratchpadContent  Accumulated scratchpad content
-     * @return array{buffer: string, inScratchpad: bool, inResponse: bool, responseText: string, scratchpadContent: string, responseContent: string}
-     */
-    private function parseBuffer(string $buffer, bool $inScratchpad, bool $inResponse, string $scratchpadContent, string $responseContent): array
-    {
-        $responseText = '';
-        $processedUpTo = 0;
-
-        // Process the buffer character by character looking for tags
-        $len = strlen($buffer);
-        $i = 0;
-
-        while ($i < $len) {
-            // Check for opening tags
-            if ($buffer[$i] === '<') {
-                // Try to match <scratchpad>
-                if (! $inScratchpad && ! $inResponse && substr($buffer, $i, 12) === '<scratchpad>') {
-                    $inScratchpad = true;
-                    $i += 12;
-                    $processedUpTo = $i;
-
-                    continue;
-                }
-
-                // Try to match </scratchpad>
-                if ($inScratchpad && substr($buffer, $i, 13) === '</scratchpad>') {
-                    $inScratchpad = false;
-                    $i += 13;
-                    $processedUpTo = $i;
-
-                    continue;
-                }
-
-                // Try to match <response>
-                if (! $inScratchpad && ! $inResponse && substr($buffer, $i, 10) === '<response>') {
-                    $inResponse = true;
-                    $i += 10;
-                    $processedUpTo = $i;
-
-                    continue;
-                }
-
-                // Try to match </response>
-                if ($inResponse && substr($buffer, $i, 11) === '</response>') {
-                    $inResponse = false;
-                    $i += 11;
-                    $processedUpTo = $i;
-
-                    continue;
-                }
-
-                // Check if we might have a partial tag at the end of buffer
-                if ($i > $len - 13) {
-                    // Might be a partial tag, keep in buffer
-                    break;
-                }
-            }
-
-            // If we're in response, collect the character
-            if ($inResponse) {
-                $responseText .= $buffer[$i];
-                $responseContent .= $buffer[$i];
-                $processedUpTo = $i + 1;
-            }
-
-            // If we're in scratchpad, collect the character
-            if ($inScratchpad) {
-                $scratchpadContent .= $buffer[$i];
-                $processedUpTo = $i + 1;
-            }
-
-            // If we're outside both tags, just move forward
-            if (! $inScratchpad && ! $inResponse) {
-                $processedUpTo = $i + 1;
-            }
-
-            $i++;
-        }
-
-        // Keep unprocessed part of buffer (might contain partial tags)
-        $remainingBuffer = substr($buffer, $processedUpTo);
-
-        return [
-            'buffer' => $remainingBuffer,
-            'inScratchpad' => $inScratchpad,
-            'inResponse' => $inResponse,
-            'responseText' => $responseText,
-            'scratchpadContent' => $scratchpadContent,
-            'responseContent' => $responseContent,
-        ];
     }
 
     private function flush(): void
