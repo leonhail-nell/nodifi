@@ -30,7 +30,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { data: applicationData, isFetching: isFetchingApplicationData } = useApplication(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
   const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
-  const { isLoading: isSubmittingCoPilot } = useSubmitCoPilotApplication();
+  const { isPending: isSubmittingCoPilot } = useSubmitCoPilotApplication();
   const {
     isFetching: isSubmitApiStatusFetching,
     error: submitApiStatusError,

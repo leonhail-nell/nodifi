@@ -5,12 +5,16 @@ import PersonAddAltOutlined from '@mui/icons-material/PersonAddAltOutlined';
 import SmsOutlined from '@mui/icons-material/SmsOutlined';
 import SummarizedOutlined from '@mui/icons-material/SummarizeOutlined';
 import TaskOutlined from '@mui/icons-material/TaskOutlined';
-import { Stack } from '@mui/material';
+import { Box, Button, Stack } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import { TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useMemo, useState } from 'react';
-import { useRouteHandle } from '../../../hooks';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useApplication, useRouteHandle } from '../../../hooks';
 import { ActionsContent } from './ActionsContent.component';
+import { ApplicationAssignedTo } from './ApplicationAssignedTo.component';
 import { ApplicationBarTab } from './ApplicationBarTab.component';
+import { ApplicationStageAndStatus } from './ApplicationStageAndStatus.component';
 import { IntroducerContent } from './IntroducerContent.component';
 import { MarketingContent } from './MarketingContent.component';
 import { ScratchContent } from './ScratchContent.component';
@@ -57,24 +61,27 @@ const applicationBarTabs = {
 } as const;
 
 export const ApplicationBar = () => {
+  const { application } = useParams();
   const [currentTab, setCurrentTab] = useState<string>(applicationBarTabs.summary.id);
   const { context } = useRouteHandle();
+  const { data: applicationData } = useApplication(application);
+  const navigate = useNavigate();
 
   const applicationBarTabsByContext = useMemo(
     () => ({
       [paths.applications.path]: [
         applicationBarTabs.summary,
         applicationBarTabs.actions,
-        applicationBarTabs.introducer,
-        applicationBarTabs.todo,
-        applicationBarTabs.scratch,
-        applicationBarTabs.sms,
+        // applicationBarTabs.introducer,
+        // applicationBarTabs.todo,
+        // applicationBarTabs.scratch,
+        // applicationBarTabs.sms,
       ],
       [paths.individuals.path]: [
         applicationBarTabs.actions,
-        applicationBarTabs.marketing,
-        applicationBarTabs.scratch,
-        applicationBarTabs.sms,
+        // applicationBarTabs.marketing,
+        // applicationBarTabs.scratch,
+        // applicationBarTabs.sms,
       ],
       [paths.organisations.path]: [applicationBarTabs.actions, applicationBarTabs.scratch],
       [paths.groups.path]: [applicationBarTabs.scratch],
@@ -103,6 +110,11 @@ export const ApplicationBar = () => {
     }
   }, [currentTab]);
 
+  const applicationContext: TypeOfEnumsApplicationsApplicationFormType = useMemo(
+    () => applicationData?.applicationFormType || 'individual',
+    [applicationData]
+  );
+
   if (!context || !applicationBarTabsByContext[context]) {
     return null;
   }
@@ -118,6 +130,28 @@ export const ApplicationBar = () => {
       })}
     >
       <Stack p={1} flexGrow={1} height={'100%'} overflow={'auto'}>
+        <Stack
+          alignContent={'center'}
+          justifyContent={'center'}
+          gap={1}
+          sx={{ position: 'sticky', top: 0, backgroundColor: 'white', zIndex: 1 }}
+          mb={2}
+        >
+          <ApplicationAssignedTo />
+          <ApplicationStageAndStatus />
+          <Box>
+            <Button
+              variant={'light'}
+              onClick={() =>
+                navigate(paths.applications.application[applicationContext].href(applicationData?.guid || ''))
+              }
+              sx={{ color: (theme) => theme.palette.primary.main, width: '100%' }}
+            >
+              Edit Application
+            </Button>
+          </Box>
+        </Stack>
+
         {applicationBarContent}
       </Stack>
 

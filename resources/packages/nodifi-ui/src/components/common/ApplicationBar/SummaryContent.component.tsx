@@ -1,9 +1,124 @@
-import { Stack, Typography } from '@mui/material';
+import MailOutlined from '@mui/icons-material/MailOutline';
+import PhoneOutlined from '@mui/icons-material/PhoneOutlined';
+import PrivacyTipOutlined from '@mui/icons-material/PrivacyTipOutlined';
+import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
+import TaskOutllined from '@mui/icons-material/TaskOutlined';
+import { Box, Chip, Divider, Stack, SvgIcon, Typography } from '@mui/material';
+import { NodifiEnumApplicantType, TypeOfEnablementEnumsIndividualDetailsStatus } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
+import { memo, useCallback } from 'react';
+import { useParams } from 'react-router-dom';
+import { IndividualDetailsStatusVariant } from '../../../constants';
+import { useApplication, useIndividualDetails } from '../../../hooks';
+
+const DocumentStatus = memo(
+  ({
+    name,
+    status,
+    icon,
+  }: {
+    name: string;
+    status: TypeOfEnablementEnumsIndividualDetailsStatus;
+    icon: typeof SvgIcon;
+  }) => {
+    const Icon = icon;
+
+    return (
+      <Stack direction={'row'} alignItems={'center'} spacing={1} justifyContent={'space-between'}>
+        <Chip
+          size={'small'}
+          label={<Icon sx={{ fontSize: 14 }} />}
+          variant={IndividualDetailsStatusVariant[status]}
+          sx={{
+            width: 22,
+            height: 22,
+            '& .MuiChip-label': {
+              p: 0,
+              lineHeight: 0,
+            },
+          }}
+        />
+        <Typography variant={'small'} sx={{ flexGrow: 1 }}>
+          <strong>{name}</strong>
+        </Typography>
+        <Typography variant={'small'}>{status}</Typography>
+      </Stack>
+    );
+  }
+);
+
+const Applicant = memo(({ applicant }: { applicant: App.Enablement.Data.IndividualDetailsData }) => {
+  return (
+    <Stack spacing={1}>
+      <Box>
+        <Typography variant={'body2'}>{applicant.name}</Typography>
+        <Typography variant={'small'} color={'text.secondary'}>
+          {applicant.role}
+        </Typography>
+      </Box>
+
+      <Box>
+        {applicant.mobileNumber && (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <PhoneOutlined sx={{ fontSize: 14 }} />
+            <Typography variant={'small'}>{formatPhoneWithPattern(applicant.mobileNumber)}</Typography>
+          </Stack>
+        )}
+
+        {applicant.email && (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <MailOutlined sx={{ fontSize: 14 }} />
+            <Typography variant={'small'}>{applicant.email}</Typography>
+          </Stack>
+        )}
+      </Box>
+
+      <Stack spacing={0.5}>
+        {applicant.privacyStatementStatus && (
+          <DocumentStatus name={'Privacy'} status={applicant.privacyStatementStatus} icon={PrivacyTipOutlined} />
+        )}
+
+        {applicant.creditGuideStatus && applicant.role !== 'Non-Borrowing Spouse' && (
+          <DocumentStatus
+            name={'Credit Guide & Quote'}
+            status={applicant.creditGuideStatus}
+            icon={RequestQuoteOutlined}
+          />
+        )}
+
+        {applicant.bidStatus && <DocumentStatus name={'BID'} status={applicant.bidStatus} icon={TaskOutllined} />}
+      </Stack>
+    </Stack>
+  );
+});
 
 export const SummaryContent = () => {
+  const { application } = useParams();
+  const { data: applicationData } = useApplication(application);
+  const { data: applicantsData } = useIndividualDetails(
+    application,
+    applicationData?.applicantType === NodifiEnumApplicantType.Person
+  );
+
+  // For the smooth brains
+  const isNotLastApplicant = useCallback(
+    (index: number) => index < (applicantsData?.length || 0) - 1,
+    [applicantsData]
+  );
+
   return (
-    <Stack>
-      <Typography>Summary content</Typography>
+    <Stack spacing={1}>
+      <Typography variant={'h6'}>Summary</Typography>
+
+      <Stack spacing={1}>
+        {applicantsData?.map((applicant, index) => (
+          <>
+            <Applicant key={applicant.id} applicant={applicant} />
+
+            {isNotLastApplicant(index) && <Divider />}
+          </>
+        ))}
+      </Stack>
     </Stack>
   );
 };

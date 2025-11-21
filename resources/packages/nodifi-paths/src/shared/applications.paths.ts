@@ -106,7 +106,7 @@ export const applications = {
         path: 'primary-scenario-details',
         href: (application?: string) => `/v2/applications/${application}/primary-scenario-details` as const,
       },
-      ClientPortalConfiguration: {
+      clientPortalConfiguration: {
         path: 'client-portal-configuration',
         href: (application: string) => `/v2/applications/${application}/client-portal-configuration` as const,
       },

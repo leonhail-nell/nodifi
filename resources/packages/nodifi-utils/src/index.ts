@@ -49,6 +49,7 @@ export { getSearchParamsFromRequest } from './getSearchParams';
 export { getServerError } from './getServerError';
 export { getThemeLogo } from './getThemeLogo';
 export { getTradeValues } from './getTradeValues';
+export { getUserInitials } from './getUserInitials';
 export { isCentrelinkComplete } from './isCentrelinkComplete';
 export { isFile } from './isFile';
 export { isFlatFeeData } from './isFlatFeeData';

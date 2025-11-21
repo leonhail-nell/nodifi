@@ -12,6 +12,8 @@ class UserListData extends Data
     public function __construct(
         public string $id,
         public string $name,
+        public ?string $firstName,
+        public ?string $lastName,
         public string $username,
         public string $email,
     ) {}
@@ -21,6 +23,8 @@ class UserListData extends Data
         return new self(
             $user->id,
             (string) $user->name,
+            (string) $user->first_name,
+            (string) $user->last_name,
             (string) $user->username,
             $user->email,
         );

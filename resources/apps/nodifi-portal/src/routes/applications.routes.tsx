@@ -12,7 +12,7 @@ import { individualRoutes } from './individual.routes';
 
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
-    // handle: { context: paths.applications.path },
+    // handle: { context: paths.applications.path, showApplicationBar: true },
     path: `v2/applications/:application`,
     children: [
       {
@@ -123,7 +123,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         ],
       },
       {
-        path: paths.applications.application.ClientPortalConfiguration.path,
+        path: paths.applications.application.clientPortalConfiguration.path,
         lazy: async () =>
           await import('@nodifi/pages/Applications/Application/ClientPortalConfiguration.page').then(convertModule()),
       },
