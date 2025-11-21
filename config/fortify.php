@@ -144,7 +144,7 @@ return [
         Features::twoFactorAuthentication([
             // 'confirm' => true,
             'confirmPassword' => true,
-            // 'window' => 0,
+            'window' => env('FORTIFY_FEATURES_WINDOW') && is_numeric(env('FORTIFY_FEATURES_WINDOW')) ? (int) (env('FORTIFY_FEATURES_WINDOW')) : null,
         ]),
     ],
 ];
