@@ -242,20 +242,20 @@ class Individual extends Model
     }
 
     /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    public function wonApplicationsAsApplicant(): Collection
+    {
+        return $this
+            ->applicationsAsApplicant()
+            ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false);
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {
         return Attribute::get(fn () => filled($this->archived_at));
-    }
-
-    /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
-     */
-    private function wonApplicationsAsApplicant(): Collection
-    {
-        return $this
-            ->applicationsAsApplicant()
-            ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false);
     }
 }

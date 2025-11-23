@@ -12,7 +12,7 @@ use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class ApplicationData extends Data
+final class ApplicationRowData extends Data
 {
     public function __construct(
         public readonly string $id,

@@ -36,11 +36,11 @@ final class HomeData extends Data
         public readonly Money $totalLending,
         public readonly Money $totalCommission,
         public readonly int $activeLoans,
-        /** @var \App\Crm\Individuals\Data\Responses\ApplicationData[] $applications */
+        /** @var \App\Crm\Individuals\Data\Responses\ApplicationRowData[] $applications */
         public readonly array $applications,
-        /** @var \App\Crm\Individuals\Data\Responses\LoanData[] $loans */
+        /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] $loans */
         public readonly array $loans,
-        /** @var \App\Crm\Individuals\Data\Responses\RelatedApplicationData[] $relatedApplications */
+        /** @var \App\Crm\Individuals\Data\Responses\RelatedRowApplicationData[] $relatedApplications */
         public readonly array $relatedApplications,
     ) {}
 
@@ -70,17 +70,17 @@ final class HomeData extends Data
             activeLoans: $individual->activeLoans(),
             applications: $individual
                 ->notWonApplicationsAsApplicant()
-                ->map(ApplicationData::fromApplication(...))
+                ->map(ApplicationRowData::fromApplication(...))
                 ->values()
                 ->toArray(),
             loans: $individual
                 ->wonLoansAsApplicant()
-                ->map(LoanData::fromLoan(...))
+                ->map(LoanRowData::fromLoan(...))
                 ->values()
                 ->toArray(),
             relatedApplications: $individual
                 ->peopleOnRelatedApplications()
-                ->map(RelatedApplicationData::fromPerson(...))
+                ->map(RelatedRowApplicationData::fromPerson(...))
                 ->values()
                 ->toArray(),
         );

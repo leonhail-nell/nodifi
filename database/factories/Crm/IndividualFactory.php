@@ -11,6 +11,7 @@ use App\Models\Application\Group;
 use App\Values\AustralianPhoneNumber;
 use Faker\Generator;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Crm\Individual>
@@ -67,6 +68,13 @@ class IndividualFactory extends Factory
             'introducer_bank_account_name' => $this->faker->name(),
             'introducer_bank_account_bsb' => $this->faker->numerify('###-###'),
             'introducer_bank_account_number' => $this->faker->numerify('#########'),
+        ]);
+    }
+
+    public function archived(): self
+    {
+        return $this->state([
+            'archived_at' => Date::now(),
         ]);
     }
 

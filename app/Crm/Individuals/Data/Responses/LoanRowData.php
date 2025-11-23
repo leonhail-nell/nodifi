@@ -11,7 +11,7 @@ use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class LoanData extends Data
+final class LoanRowData extends Data
 {
     public function __construct(
         public readonly string $id,

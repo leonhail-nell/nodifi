@@ -62,6 +62,7 @@ use App\Crm\Individuals\Http\Controllers\CreateIndividualController;
 use App\Crm\Individuals\Http\Controllers\GetDuplicatesController;
 use App\Crm\Individuals\Http\Controllers\GetHomeController;
 use App\Crm\Individuals\Http\Controllers\GetIndividualController;
+use App\Crm\Individuals\Http\Controllers\GetIndividualsController;
 use App\Crm\Individuals\Http\Controllers\UnarchiveIndividualController;
 use App\Crm\Individuals\Http\Controllers\UpdateIndividualController;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
@@ -655,6 +656,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::middleware(RequireCrmAccess::class)->prefix('individuals')->name('individuals.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Individual::class)->group(function () {
+            Route::get('/', GetIndividualsController::class)->name('index');
             Route::get('duplicates', GetDuplicatesController::class)->name('duplicates');
 
             Route::post('/', CreateIndividualController::class)->name('store');

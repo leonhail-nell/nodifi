@@ -1,0 +1,286 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Crm\Individuals\Enum\IndividualListView;
+use App\Models\Application\Group;
+use App\Models\Crm\Individual;
+use App\Values\AustralianPhoneNumber;
+use Illuminate\Testing\Fluent\AssertableJson;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = $this->resolveActor('user');
+
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup);
+
+    actingAs($broker);
+
+    Date::setTestNow('2025-01-01');
+
+    Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'Thomas',
+            'middle_name' => 'James',
+            'preferred_name' => null,
+            'last_name' => 'Miller',
+            'phone' => AustralianPhoneNumber::make('0400 123 456'),
+            'email' => 'thomas.miller@individual.test',
+            'date_of_birth' => Date::create(2006, 1, 13),
+        ]);
+
+    Date::setTestNow('2025-02-01');
+
+    Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'John',
+            'middle_name' => 'King',
+            'preferred_name' => null,
+            'last_name' => 'Smith',
+            'phone' => AustralianPhoneNumber::make('0400 789 101'),
+            'email' => 'john.smith@individual.test',
+            'date_of_birth' => Date::create(1999, 4, 28),
+        ]);
+
+    Date::setTestNow('2025-03-01');
+
+    Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'Geraldine',
+            'middle_name' => 'Tracy',
+            'preferred_name' => null,
+            'last_name' => 'Willow',
+            'phone' => AustralianPhoneNumber::make('0400 112 131'),
+            'email' => 'geraldine.willow@individual.test',
+            'date_of_birth' => Date::create(2005, 10, 11),
+        ]);
+
+    Date::setTestNow('2025-04-01');
+
+    Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->archived()
+        ->create([
+            'first_name' => 'Alice',
+            'middle_name' => 'Denise',
+            'preferred_name' => null,
+            'last_name' => 'Harper',
+            'phone' => AustralianPhoneNumber::make('0400 415 161'),
+            'email' => 'alice.harper@individual.test',
+            'date_of_birth' => Date::create(1978, 6, 2),
+        ]);
+
+    Date::setTestNow();
+});
+
+it('loads with a default view', function () {
+    getJson(uri: route('api.v2.individuals.index'))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data.0', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->where('name', 'Geraldine Tracy Willow')
+                ->where('phone', '0400 112 131')
+                ->where('email', 'geraldine.willow@individual.test')
+                ->where('roles', [])
+                ->has('createdAt')
+                ->has('updatedAt')
+                ->where('totalApplications', 0)
+                ->where('applicationsWon', 0)
+                ->where('isArchived', false))
+            ->has('data.1', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->where('name', 'John King Smith')
+                ->where('phone', '0400 789 101')
+                ->where('email', 'john.smith@individual.test')
+                ->where('roles', [])
+                ->has('createdAt')
+                ->has('updatedAt')
+                ->where('totalApplications', 0)
+                ->where('applicationsWon', 0)
+                ->where('isArchived', false))
+            ->has('data.2', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->where('name', 'Thomas James Miller')
+                ->where('phone', '0400 123 456')
+                ->where('email', 'thomas.miller@individual.test')
+                ->where('roles', [])
+                ->has('createdAt')
+                ->has('updatedAt')
+                ->where('totalApplications', 0)
+                ->where('applicationsWon', 0)
+                ->where('isArchived', false))
+            ->etc()
+        );
+});
+
+it('sorts the individual view by ascending name order', function () {
+    getJson(uri: route('api.v2.individuals.index'))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('can show archived individuals', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'showArchived' => true,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 4)
+            ->where('data.0.name', 'Alice Denise Harper')
+            ->where('data.1.name', 'Geraldine Tracy Willow')
+            ->where('data.2.name', 'John King Smith')
+            ->where('data.3.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('can filter for individuals created after a certain date', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'createdFrom' => '2025-03-01',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->etc()
+        );
+});
+
+it('can filter for individuals created before a certain date', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'createdTo' => '2025-02-28',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'John King Smith')
+            ->where('data.1.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('can filter for individuals created between certain dates', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'createdFrom' => '2025-02-01',
+        'createdTo' => '2025-03-31',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->etc()
+        );
+});
+
+it('can search for individuals by first name', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'search' => 'Mi',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'John King Smith')
+            ->where('data.1.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('can search for individuals by last name', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'search' => 'will',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->etc()
+        );
+});
+
+it('can search for individuals by middle name', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'search' => 'ame',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->where('data.0.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('can search for individuals by phone number', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'search' => '112',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->etc()
+        );
+});
+
+it('can search for individuals by email', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'search' => '@individual.test',
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('can search archived users', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'search' => 'Harper',
+        'showArchived' => true,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->where('data.0.name', 'Alice Denise Harper')
+            ->etc()
+        );
+});
+
+it('can find individuals with upcoming birthdays', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'view' => IndividualListView::UpcomingBirthdays,
+        'showArchived' => true,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 4)
+            ->where('data.0.name', 'Thomas James Miller')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Alice Denise Harper')
+            ->where('data.3.name', 'Geraldine Tracy Willow')
+            ->etc()
+        );
+});
