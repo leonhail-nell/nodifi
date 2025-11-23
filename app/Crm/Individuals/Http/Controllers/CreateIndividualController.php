@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Http\Controllers;
 
 use App\Crm\Individuals\Actions\CreateIndividual;
-use App\Crm\Individuals\Data\Responses\IndividualData;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Crm\Individuals\Http\Requests\CreateIndividualRequest;
 use Illuminate\Validation\ValidationException;
@@ -23,18 +22,18 @@ final readonly class CreateIndividualController
         );
 
         try {
-            return IndividualData::fromIndividual(
-                $createIndividual->__invoke(
-                    ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
-                    firstName: $request->input('firstName'),
-                    lastName: $request->input('lastName'),
-                    duplicatesChecked: $request->boolean('duplicatesChecked'),
-                    middleName: $request->input('middleName'),
-                    preferredName: $request->input('preferredName'),
-                    phone: $request->input('phone'),
-                    email: $request->input('email'),
-                )
+            $createIndividual->__invoke(
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+                firstName: $request->input('firstName'),
+                lastName: $request->input('lastName'),
+                duplicatesChecked: $request->boolean('duplicatesChecked'),
+                middleName: $request->input('middleName'),
+                preferredName: $request->input('preferredName'),
+                phone: $request->input('phone'),
+                email: $request->input('email'),
             );
+
+            return response()->noContent();
         } catch (UnacknowledgedDuplicateIndividualException) {
             throw ValidationException::withMessages([
                 'duplicatesChecked' => 'You must acknowledge duplicates before creating an individual.',

@@ -60,8 +60,10 @@ use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\Crm\Individuals\Http\Controllers\ArchiveIndividualController;
 use App\Crm\Individuals\Http\Controllers\CreateIndividualController;
 use App\Crm\Individuals\Http\Controllers\GetDuplicatesController;
+use App\Crm\Individuals\Http\Controllers\GetHomeController;
 use App\Crm\Individuals\Http\Controllers\GetIndividualController;
 use App\Crm\Individuals\Http\Controllers\UnarchiveIndividualController;
+use App\Crm\Individuals\Http\Controllers\UpdateIndividualController;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\DocumentCollection\Http\Controllers\CustomerPortal as CustomerPortalDocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
@@ -653,11 +655,17 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::middleware(RequireCrmAccess::class)->prefix('individuals')->name('individuals.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Individual::class)->group(function () {
-            Route::get('/{individual}/home', GetIndividualController::class)->name('home');
-            Route::get('/duplicates', GetDuplicatesController::class)->name('duplicates');
+            Route::get('duplicates', GetDuplicatesController::class)->name('duplicates');
+
             Route::post('/', CreateIndividualController::class)->name('store');
-            Route::post('/{individual}/archive', ArchiveIndividualController::class)->name('archive');
-            Route::post('/{individual}/unarchive', UnarchiveIndividualController::class)->name('unarchive');
+
+            Route::prefix('{individual}')->group(function () {
+                Route::get('/', GetIndividualController::class)->name('show');
+                Route::patch('/', UpdateIndividualController::class)->name('update');
+                Route::get('home', GetHomeController::class)->name('home');
+                Route::post('archive', ArchiveIndividualController::class)->name('archive');
+                Route::post('unarchive', UnarchiveIndividualController::class)->name('unarchive');
+            });
         });
     });
 

@@ -6,7 +6,9 @@ namespace App\Crm\Individuals\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Crm\Individual;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class DuplicateData extends Data
 {
     public function __construct(

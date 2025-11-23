@@ -44,19 +44,7 @@ it('can create an individual', function () {
             'phone' => '0445786315',
             'email' => 'individual@example.test',
         ]
-    )
-        ->assertCreated()
-        ->assertJson(fn (AssertableJson $json) => $json
-            ->has('id')
-            ->where('firstName', 'John')
-            ->where('middleName', 'King')
-            ->where('preferredName', 'Johnny')
-            ->where('lastName', 'Smith')
-            ->where('name', 'John (Johnny) King Smith')
-            ->where('phone', '0445 786 315')
-            ->where('email', 'individual@example.test')
-            ->etc()
-        );
+    )->assertNoContent();
 });
 
 it('will not allow creating if duplicates exist and have not been acknowledged', function () {
@@ -115,13 +103,5 @@ it('allows creation of duplicate individuals of the duplicates are acknowledged'
             'email' => 'individual2@example.test',
             'duplicatesChecked' => true,
         ]
-    )
-        ->assertCreated()
-        ->assertJson(fn (AssertableJson $json) => $json
-            ->has('id')
-            ->where('firstName', 'John')
-            ->where('lastName', 'Smith')
-            ->where('email', 'individual2@example.test')
-            ->etc()
-        );
+    )->assertNoContent();
 });

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Data\Responses;
 
+use App\Crm\Enum\IntroducerAgreementType;
+use App\Crm\Enum\IntroducerCategory;
 use App\Data\Data;
+use App\Data\FullAddress;
 use App\Models\Crm\Individual;
-use App\Nodifi\Enum\Values\State;
-use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -17,31 +18,32 @@ final class IndividualData extends Data
     public function __construct(
         public readonly string $id,
         public readonly bool $isArchived,
-        public readonly bool $isSoleTrader,
         public readonly string $firstName,
         public readonly string $lastName,
+        public readonly bool $isSoleTrader,
         public readonly ?string $middleName,
         public readonly ?string $preferredName,
-        public readonly string $name,
         public readonly ?string $phone,
         public readonly ?string $email,
-        public readonly ?State $state,
-        public readonly ?string $address,
+        public readonly ?CarbonInterface $dateOfBirth,
+        public readonly ?FullAddress $residentialAddress,
+        public readonly ?FullAddress $postalAddress,
         public readonly ?string $abn,
-        public readonly ?string $tradingName,
-        public readonly ?CarbonInterface $abnStartDate,
-        public readonly ?CarbonInterface $gstRegisteredDate,
-        public readonly ?string $businessAddress,
-        public readonly int $numberOfEnquiries,
-        public readonly Money $totalLending,
-        public readonly Money $totalCommission,
-        public readonly int $activeLoans,
-        /** @var \App\Crm\Individuals\Data\Responses\ApplicationData[] $applications */
-        public readonly array $applications,
-        /** @var \App\Crm\Individuals\Data\Responses\LoanData[] $loans */
-        public readonly array $loans,
-        /** @var \App\Crm\Individuals\Data\Responses\RelatedApplicationData[] $relatedApplications */
-        public readonly array $relatedApplications,
+        public readonly ?string $legalEntityName,
+        public readonly ?string $businessName,
+        public readonly ?FullAddress $primaryBusinessLocation,
+        public readonly ?string $website,
+        public readonly ?CarbonInterface $abnRegistrationDate,
+        public readonly ?CarbonInterface $gstRegistrationDate,
+        public readonly ?string $businessBackground,
+        public readonly ?IntroducerAgreementType $introducerAgreementType,
+        public readonly ?IntroducerCategory $introducerCategory,
+        public readonly ?string $introducerOtherCategory,
+        public readonly ?string $introducerPrimaryEmail,
+        public readonly ?string $introducerSecondaryEmail,
+        public readonly ?string $introducerBankAccountName,
+        public readonly ?string $introducerBankAccountBsb,
+        public readonly ?string $introducerBankAccountNumber,
     ) {}
 
     public static function fromIndividual(Individual $individual): self
@@ -49,42 +51,38 @@ final class IndividualData extends Data
         return new self(
             id: $individual->id,
             isArchived: $individual->is_archived,
-            isSoleTrader: $individual->is_sole_trader,
             firstName: $individual->first_name,
             lastName: $individual->last_name,
+            isSoleTrader: $individual->is_sole_trader,
             middleName: $individual->middle_name,
             preferredName: $individual->preferred_name,
-            name: $individual->display_name,
             phone: $individual->phone?->formatted(),
             email: $individual->email,
-            state: $individual->residentialAddress?->state
-                ? State::from($individual->residentialAddress->state)
+            dateOfBirth: $individual->date_of_birth,
+            residentialAddress: filled($individual->residentialAddress)
+                ? FullAddress::fromAddressModel($individual->residentialAddress)
                 : null,
-            address: $individual->residentialAddress?->fullAddress(),
+            postalAddress: filled($individual->postalAddress)
+                ? FullAddress::fromAddressModel($individual->postalAddress)
+                : null,
             abn: $individual->abn,
-            tradingName: $individual->business_name,
-            abnStartDate: $individual->abn_registration_date,
-            gstRegisteredDate: $individual->gst_registration_date,
-            businessAddress: $individual->primaryBusinessLocation?->fullAddress(),
-            numberOfEnquiries: $individual->numberOfEnquiries(),
-            totalLending: $individual->totalLending(),
-            totalCommission: $individual->totalCommission(),
-            activeLoans: $individual->activeLoans(),
-            applications: $individual
-                ->notWonApplicationsAsApplicant()
-                ->map(ApplicationData::fromApplication(...))
-                ->values()
-                ->toArray(),
-            loans: $individual
-                ->wonLoansAsApplicant()
-                ->map(LoanData::fromLoan(...))
-                ->values()
-                ->toArray(),
-            relatedApplications: $individual
-                ->peopleOnRelatedApplications()
-                ->map(RelatedApplicationData::fromPerson(...))
-                ->values()
-                ->toArray(),
+            legalEntityName: $individual->legal_entity_name,
+            businessName: $individual->business_name,
+            primaryBusinessLocation: filled($individual->primaryBusinessLocation)
+                ? FullAddress::fromAddressModel($individual->primaryBusinessLocation)
+                : null,
+            website: $individual->website,
+            abnRegistrationDate: $individual->abn_registration_date,
+            gstRegistrationDate: $individual->gst_registration_date,
+            businessBackground: $individual->business_background,
+            introducerAgreementType: $individual->introducer_agreement_type,
+            introducerCategory: $individual->introducer_category,
+            introducerOtherCategory: $individual->introducer_other_category,
+            introducerPrimaryEmail: $individual->introducer_primary_email,
+            introducerSecondaryEmail: $individual->introducer_secondary_email,
+            introducerBankAccountName: $individual->introducer_bank_account_name,
+            introducerBankAccountBsb: $individual->introducer_bank_account_bsb,
+            introducerBankAccountNumber: $individual->introducer_bank_account_number,
         );
     }
 }
