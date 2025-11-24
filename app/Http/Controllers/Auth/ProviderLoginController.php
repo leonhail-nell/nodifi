@@ -17,10 +17,10 @@ class ProviderLoginController
 {
     public const string HAS_COMPLETED_OAUTH_FLAG = 'hasCompletedOAuth';
 
-    /** @var string[] */
+    /** @var array<string, string> */
     protected $configuredProviders = [
-        'okta',
-        'salesforce',
+        'okta' => 'okta',
+        'salesforce' => 'salesforce.instances.nodificrm',
     ];
 
     /**
@@ -65,13 +65,13 @@ class ProviderLoginController
     private function ensureValidProvider(string $provider): void
     {
         abort_unless(
-            in_array($provider, $this->configuredProviders),
+            array_key_exists($provider, $this->configuredProviders),
             500,
             'Unknown SSO provider.'
         );
 
         abort_if(
-            blank(config("services.{$provider}")),
+            blank(config("services.{$this->configuredProviders[$provider]}")),
             500,
             'SSO provider not configured.'
         );
@@ -93,7 +93,7 @@ class ProviderLoginController
         ]);
 
         config([
-            "services.{$provider}.redirect" => $url,
+            "services.{$this->configuredProviders[$provider]}.redirect" => $url,
         ]);
     }
 
