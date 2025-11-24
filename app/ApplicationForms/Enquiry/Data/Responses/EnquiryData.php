@@ -20,7 +20,7 @@ class EnquiryData extends Data
         public ?string $applicationGuid,
         #[DataCollectionOf(KeyContactData::class)]
         public ?DataCollection $keyContacts,
-        public ?BusinessData $primaryBorrower,
+        public ?PrimaryBorrowerData $primaryBorrower,
         public string $initialRequirements,
         public string $customerBackground,
         public string $businessStrategy,
@@ -34,25 +34,25 @@ class EnquiryData extends Data
         public ?ConductRating $atoConduct,
     ) {}
 
-    public static function fromApplication(Application $application)
+    public static function fromApplication(Application $application): self
     {
         $application->load('people');
 
-        return new static(
-            $application->id,
-            $application->guid,
-            KeyContactData::collection($application->people->filter->isKeyContact()->values()),
-            BusinessData::tryFrom($application->primaryBusiness()),
-            $application->commercialEnquiry?->initial_requirements ?: '',
-            $application->commercialEnquiry?->customer_background ?: '',
-            $application->commercialEnquiry?->business_strategy ?: '',
-            $application->commercialEnquiry?->management_experience ?: '',
-            $application->commercialEnquiry?->number_of_employees,
-            CommercialLenderData::tryFrom($application->commercialEnquiry?->primaryBank ?: $application->commercialEnquiry?->other_bank),
-            $application->commercialEnquiry?->tenure_with_primary_bank,
-            CommercialLenderData::collection($application->commercialEnquiry?->all_other_lenders ?: []),
-            $application->commercialEnquiry?->financial_conduct,
-            $application->commercialEnquiry?->ato_conduct,
+        return new self(
+            id: $application->id,
+            applicationGuid: $application->guid,
+            keyContacts: KeyContactData::collection($application->people->filter->isKeyContact()->values()),
+            primaryBorrower: PrimaryBorrowerData::tryFrom($application->primaryBusiness() ?: $application->primaryApplicant()),
+            initialRequirements: $application->commercialEnquiry?->initial_requirements ?: '',
+            customerBackground: $application->commercialEnquiry?->customer_background ?: '',
+            businessStrategy: $application->commercialEnquiry?->business_strategy ?: '',
+            managementExperience:$application->commercialEnquiry?->management_experience ?: '',
+            numberOfEmployees: $application->commercialEnquiry?->number_of_employees,
+            primaryBank: CommercialLenderData::tryFrom($application->commercialEnquiry?->primaryBank ?: $application->commercialEnquiry?->other_bank),
+            tenureWithBank: $application->commercialEnquiry?->tenure_with_primary_bank,
+            otherLenders: CommercialLenderData::collection($application->commercialEnquiry?->all_other_lenders ?: []),
+            financialConduct: $application->commercialEnquiry?->financial_conduct,
+            atoConduct: $application->commercialEnquiry?->ato_conduct,
         );
     }
 }

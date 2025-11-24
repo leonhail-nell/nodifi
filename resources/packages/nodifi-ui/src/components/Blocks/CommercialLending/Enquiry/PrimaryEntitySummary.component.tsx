@@ -1,7 +1,7 @@
 import Edit from '@mui/icons-material/Edit';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Button, Stack, Typography } from '@mui/material';
-import { NodifiEnumKindsBusiness } from '@nodifi/types';
+import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types';
 import { formatAbn, formatAcn } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -11,7 +11,7 @@ import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
 
 interface PrimaryEntitySummaryProps {
   openModal: () => void;
-  activeBorrower?: App.ApplicationForms.Data.Responses.BusinessData | null;
+  activeBorrower?: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData | null;
 }
 
 export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
@@ -74,15 +74,15 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
           </LayoutGridItem>
 
           <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType?.name} />
+            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType} />
           </LayoutGridItem>
 
-          <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
+          <LayoutGridItem breakPoints={{ xs: 6, sm: 3 }}>
             <KeyValue keyText={'ABN'} valueText={formatAbn(activeBorrower.abn)} />
           </LayoutGridItem>
 
           <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
-            {activeBorrower.entityType?.id === NodifiEnumKindsBusiness.Company && (
+            {activeBorrower.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Company && (
               <KeyValue keyText={'ACN'} valueText={formatAcn(activeBorrower.acn)} />
             )}
           </LayoutGridItem>
@@ -96,7 +96,10 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
           <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <KeyValue keyText={'Primary Business Location'} valueText={activeBorrower.address?.fullAddress} />
+            <KeyValue
+              keyText={'Primary Business Location'}
+              valueText={activeBorrower.primaryBusinessLocation?.fullAddress}
+            />
           </LayoutGridItem>
         </LayoutGrid>
       )}

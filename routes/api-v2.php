@@ -95,6 +95,7 @@ use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
 use App\Features\ClientPortal as ClientPortalFeature;
+use App\Features\CommercialSoleTrader;
 use App\Features\InternalUser;
 use App\Features\NodifiInsights;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
@@ -411,6 +412,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryEntityController::class)->name('show');
                         Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryEntityController::class)->name('update');
                         Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
+                    });
+
+                    Route::middleware(EnsureFeaturesAreActive::using(CommercialSoleTrader::class))->prefix('individual')->name('individual.')->group(function () {
+                        Route::get('/', Enquiry\PrimaryBorrower\GetPrimaryIndividualController::class)->name('show');
                     });
                 });
 

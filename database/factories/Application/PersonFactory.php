@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Enums\Applications\BankruptcyStatus;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
@@ -344,6 +345,15 @@ class PersonFactory extends Factory
     {
         return $this->afterCreating(function (Person $person) {
             $person->occupancies()->save(Occupancy::factory()->current()->withAddress()->make());
+        });
+    }
+
+    public function withPrimaryBusinessAddress()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->primaryBusinessLocation()
+                ->associate(Address::factory()->create())
+                ->save();
         });
     }
 
