@@ -18,10 +18,10 @@ class CheckForDuplicates
      */
     public function __invoke(
         Group $ownedByBrokerGroup,
-        ?string $abn,
-        ?string $acn,
-        ?string $legalName,
-        ?string $businessName,
+        ?string $abn = null,
+        ?string $acn = null,
+        ?string $legalName = null,
+        ?string $businessName = null,
     ): Collection {
         return Organisation::query()
             ->where('owning_broker_group_id', $ownedByBrokerGroup->id)

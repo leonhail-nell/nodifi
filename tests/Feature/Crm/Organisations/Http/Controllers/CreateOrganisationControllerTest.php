@@ -21,7 +21,7 @@ it('creates an organisation successfully', function () {
         ->create();
 
     CheckForDuplicates::shouldBeInvoked()
-        ->once()
+        ->twice()
         ->andReturn(collect());
 
     actingAs($user);
@@ -52,7 +52,7 @@ it('creates a trust organisation with trust type', function () {
         ->create();
 
     CheckForDuplicates::shouldBeInvoked()
-        ->once()
+        ->twice()
         ->andReturn(collect());
 
     actingAs($user);
@@ -80,7 +80,7 @@ it('creates organisation with minimal required data', function () {
         ->create();
 
     CheckForDuplicates::shouldBeInvoked()
-        ->once()
+        ->twice()
         ->andReturn(collect());
 
     actingAs($user);
@@ -180,8 +180,7 @@ it('requires duplicate check acknowledgment when duplicates exist', function () 
 
     // Mock that duplicates exist
     CheckForDuplicates::shouldBeInvoked()
-        ->once()
-        ->withArgs([$user->defaultGroup, '11111111111', '111111111', 'Duplicate Company', 'Duplicate Business'])
+        ->twice()
         ->andReturn(collect([Organisation::factory()->make()]));
 
     actingAs($user);
@@ -207,7 +206,11 @@ it('allows creation when duplicate check is acknowledged', function () {
     CheckForDuplicates::shouldBeInvoked()
         ->once()
         ->withArgs([$user->defaultGroup, null, null, 'Duplicate Company', null])
-        ->andReturn(collect([Organisation::factory()->make()]));
+        ->andReturn(collect([Organisation::factory()->make()]))
+        ->shouldReceive('__invoke')
+        ->once()
+        ->withArgs([$user->defaultGroup, null, null])
+        ->andReturn(collect());
 
     actingAs($user);
 
@@ -218,6 +221,34 @@ it('allows creation when duplicate check is acknowledged', function () {
     ])->assertNoContent();
 
     expect(Organisation::query()->count())->toBe(1);
+});
+
+it('fails creation when duplicate check is triggered for abn and acn', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    // Mock that duplicates exist
+    CheckForDuplicates::shouldBeInvoked()
+        ->once()
+        ->withArgs([$user->defaultGroup, '11111111111', '111111111', null, null])
+        ->andReturn(collect([Organisation::factory()->make()]))
+        ->shouldReceive('__invoke')
+        ->once()
+        ->withArgs([$user->defaultGroup, '11111111111', '111111111'])
+        ->andReturn(collect([Organisation::factory()->make()]));
+
+    actingAs($user);
+
+    postJson(route('api.v2.organisations.store'), [
+        'entityType' => Kinds\Business::company()->value,
+        'abn' => '11111111111',
+        'acn' => '111111111',
+        'duplicatedChecked' => true,
+    ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['duplicatedChecked']);
 });
 
 it('validates entity type enum', function () {

@@ -23,7 +23,7 @@ class CreateOrganisationController
             new RuntimeException()
         );
 
-        $hasDuplicates = $checkForDuplicates
+        $hasAllowableDuplicates = $checkForDuplicates
             ->__invoke(
                 ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
                 abn: $request->input('abn'),
@@ -33,8 +33,16 @@ class CreateOrganisationController
             )
             ->isNotEmpty();
 
+        $hasDuplicates = $checkForDuplicates
+            ->__invoke(
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+                abn: $request->input('abn'),
+                acn: $request->input('acn'),
+            )
+            ->isNotEmpty();
+
         throw_if(
-            condition: $hasDuplicates && ! $request->boolean('duplicatedChecked'),
+            condition: $hasDuplicates || ($hasAllowableDuplicates && ! $request->boolean('duplicatedChecked')),
             exception: ValidationException::withMessages([
                 'duplicatedChecked' => 'The duplicates checked field must be accepted as this organisation has duplicates.',
             ])
