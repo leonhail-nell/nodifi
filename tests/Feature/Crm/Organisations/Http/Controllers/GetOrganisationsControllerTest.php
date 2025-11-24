@@ -1,0 +1,311 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\TrustType;
+use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
+use App\User;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class);
+
+it('returns organisations in the correct structure', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $org1 = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'Foo Pty Ltd',
+            'business_name' => 'AAA',
+            'kind_id' => Kinds\Business::trust()->value,
+            'trust_type' => TrustType::UnitTrust,
+            'created_at' => '2020-01-01',
+            'updated_at' => '2020-02-02',
+            'archived_at' => null,
+        ]);
+
+    $org2 = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => null,
+            'business_name' => 'Bar Pty Ltd',
+            'kind_id' => Kinds\Business::trust()->value,
+            'trust_type' => TrustType::UnitTrust,
+            'created_at' => '2020-01-01',
+            'updated_at' => '2020-02-02',
+            'archived_at' => null,
+        ]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index'))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->not->toBeNull()
+            ->meta->not->toBeNull()
+            ->links->not->toBeNull()
+            ->data->toHaveCount(2)
+            ->data->{0}->id->toBe($org2->id)
+            ->data->{0}->name->toBe('Bar Pty Ltd')
+            ->data->{0}->type->toBe(TrustType::UnitTrust->value)
+            ->data->{0}->isArchived->toBeFalse()
+            ->data->{0}->createdAt->toBe('2020-01-01')
+            ->data->{0}->updatedAt->toBe('2020-02-02')
+            // This is the second row as we oder by name descending.
+            ->data->{1}->id->toBe($org1->id)
+            ->data->{1}->name->toBe('Foo Pty Ltd')
+        );
+});
+
+it('returns organisations that belong to the broker user\'s group', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $otherUser = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    // Organisation belonging to current user's group
+    $userOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'User Org']);
+
+    // Organisation belonging to different user's group
+    Organisation::factory()
+        ->ownedByBrokerGroup($otherUser->defaultGroup)
+        ->create(['legal_name' => 'Other User Org']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index'))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($userOrg->id)
+            ->data->{0}->name->toBe('User Org')
+        );
+});
+
+it('returns archived organisations when showArchived is true', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $activeOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Active Org', 'archived_at' => null]);
+
+    $archivedOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Archived Org', 'archived_at' => now()]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', ['showArchived' => true]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(2)
+        );
+});
+
+it('returns only non-archived organisations by default', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $activeOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Active Org', 'archived_at' => null]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Archived Org', 'archived_at' => now()]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index'))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($activeOrg->id)
+            ->data->{0}->isArchived->toBeFalse()
+        );
+});
+
+it('filters organisations by date range', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $oldOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'Old Org',
+            'created_at' => '2020-01-01',
+        ]);
+
+    $middleOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'Middle Org',
+            'created_at' => '2021-06-15',
+        ]);
+
+    $newOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'New Org',
+            'created_at' => '2022-12-31',
+        ]);
+
+    actingAs($user);
+
+    // Test createdFrom filter
+    getJson(route('api.v2.organisations.index', ['createdFrom' => '2021-01-01']))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(2)
+        );
+
+    // Test createdTo filter
+    getJson(route('api.v2.organisations.index', ['createdTo' => '2021-12-31']))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(2)
+        );
+
+    // Test both filters together
+    getJson(route('api.v2.organisations.index', [
+        'createdFrom' => '2021-01-01',
+        'createdTo' => '2021-12-31',
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($middleOrg->id)
+        );
+});
+
+it('filters organisations by entity type', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $companyOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->company()
+        ->create(['legal_name' => 'Company Org']);
+
+    $trustOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->trust()
+        ->create(['legal_name' => 'Trust Org']);
+
+    $partnershipOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->partnership()
+        ->create(['legal_name' => 'Partnership Org']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'entityType' => [Kinds\Business::company()->value],
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($companyOrg->id)
+        );
+});
+
+it('filters organisations by name (case insensitive partial match)', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $matchingOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Test Company Pty Ltd']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Other Business']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', ['filter' => 'test']))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($matchingOrg->id)
+        );
+});
+
+it('filters organisations by business name when legal name is null', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $matchingOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => null,
+            'business_name' => 'Test Business Name',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => null,
+            'business_name' => 'Other Business',
+        ]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', ['filter' => 'test']))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($matchingOrg->id)
+        );
+});
+
+it('paginates results correctly', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->count(25)
+        ->create();
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', ['per_page' => 10, 'page' => 2]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(10)
+            ->meta->total->toBe(25)
+            ->meta->per_page->toBe(10)
+            ->meta->current_page->toBe(2)
+            ->links->not->toBeNull()
+        );
+});

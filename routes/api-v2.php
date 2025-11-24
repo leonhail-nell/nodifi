@@ -65,6 +65,7 @@ use App\Crm\Individuals\Http\Controllers\GetIndividualController;
 use App\Crm\Individuals\Http\Controllers\GetIndividualsController;
 use App\Crm\Individuals\Http\Controllers\UnarchiveIndividualController;
 use App\Crm\Individuals\Http\Controllers\UpdateIndividualController;
+use App\Crm\Organisations\Http\Controllers as Organisations;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\DocumentCollection\Http\Controllers\CustomerPortal as CustomerPortalDocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
@@ -673,7 +674,14 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::middleware(RequireCrmAccess::class)->prefix('organisations')->name('organisations.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Organisation::class)->group(function () {
-            //
+            Route::get('/', Organisations\GetOrganisationsController::class)->name('index');
+            Route::get('duplicates', Organisations\GetDuplicatesController::class)->name('duplicates');
+
+            Route::post('/', Organisations\CreateOrganisationController::class)->name('store');
+
+            Route::get('{organisation}', Organisations\GetOrganisationController::class)->name('show');
+            Route::post('{organisation}/archive', Organisations\ArchiveOrganisationController::class)->name('archive');
+            Route::post('{organisation}/unarchive', Organisations\UnarchiveOrganisationController::class)->name('unarchive');
         });
     });
 

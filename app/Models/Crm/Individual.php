@@ -156,7 +156,8 @@ class Individual extends Model
             ->people
             ->filter(fn (Person $person) => $person->isApplicant())
             ->map(fn (Person $person) => $person->application)
-            ->filter();
+            ->filter()
+            ->values();
     }
 
     public function notWonApplicationsAsApplicant(): Collection

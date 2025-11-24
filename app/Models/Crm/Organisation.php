@@ -4,19 +4,33 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
+use App\Crm\Enum\IntroducerAgreementType;
+use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enum\TaggedRole;
+use App\Enums\TrustType;
+use App\Models\Application\Address;
+use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Application\Kind;
 use App\Models\Application\Part;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
 
 /**
- * @property \App\Models\Application\Group $owningBrokerGroup
+ * @property-read \App\Models\Application\Group $owningBrokerGroup
+ * @property-read \App\Nodifi\Enum\Kinds\Business $organisation_type
+ * @property-read string $display_name
+ * @property-read string $display_type
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Crm\Enum\TaggedRole> $roles
  */
 class Organisation extends Model
 {
@@ -37,7 +51,26 @@ class Organisation extends Model
         'id' => 'string',
         'owning_broker_group_id' => 'string',
         'kind_id' => 'string',
+        'primary_business_location_id' => 'string',
+        'trust_type' => TrustType::class,
+        'legal_name' => 'string',
+        'business_name' => 'string',
+        'abn_registration_date' => 'date:Y-m-d',
+        'gst_registration_date' => 'date:Y-m-d',
+        'business_background' => 'string',
         'phone' => AustralianPhoneNumber::class,
+        'website' => 'string',
+        'abn' => 'string',
+        'acn' => 'string',
+        'introducer_bank_acount_name' => 'string',
+        'introducer_bank_acount_number' => 'string',
+        'introducer_bank_acount_bsb' => 'string',
+        'introducer_primary_email' => 'string',
+        'introducer_secondary_email' => 'string',
+        'introducer_agreement_type' => IntroducerAgreementType::class,
+        'introducer_category' => IntroducerCategory::class,
+        'introducer_other_category' => 'string',
+        'archived_at' => 'date',
     ];
 
     /**
@@ -46,6 +79,14 @@ class Organisation extends Model
     public function owningBrokerGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
+    public function primaryBusinessLocation(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
     }
 
     /**
@@ -70,5 +111,96 @@ class Organisation extends Model
     public function childParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'parent_partable');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Business, $this>
+     */
+    public function businesses(): HasMany
+    {
+        return $this->hasMany(Business::class);
+    }
+
+    public function isClient(): bool
+    {
+        return $this
+            ->applicationsAsApplicant()
+            ->isNotEmpty();
+    }
+
+    public function isSupplier(): bool
+    {
+        // TODO: Is on an application, as a contact, with a role of "Supplier".
+        // This relationship does not exist yet.
+        return false;
+    }
+
+    public function isIntroducer(): bool
+    {
+        // TODO: Is linked to an introducer group.
+        // This relationship does not exist yet.
+        return false;
+    }
+
+    public function isArchived(): bool
+    {
+        return filled($this->archived_at);
+    }
+
+    public function isNotArchived(): bool
+    {
+        return ! $this->isArchived();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    public function applicationsAsApplicant(): Collection
+    {
+        return $this
+            ->businesses
+            ->filter(fn (Business $business) => $business->isApplicant())
+            ->map(fn (Business $business) => $business->application)
+            ->filter()
+            ->values();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<truthy-string, never>
+     */
+    protected function displayName(): Attribute
+    {
+        return Attribute::get(fn () => $this->legal_name ?: $this->business_name ?: "Organisation {$this->getKey()}");
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function displayType(): Attribute
+    {
+        return Attribute::get(fn () => ($this->organisation_type->isTrust() && filled($this->trust_type)
+            ? $this->trust_type->value
+            : $this->organisation_type->label
+        ));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<covariant \Illuminate\Support\Collection<array-key, covariant \App\Crm\Enum\TaggedRole>, never>
+     */
+    protected function roles(): Attribute
+    {
+        return Attribute::get(fn () => collect([
+            $this->isClient() ? TaggedRole::Client : null,
+            $this->isIntroducer() ? TaggedRole::Introducer : null,
+            $this->isSupplier() ? TaggedRole::Supplier : null,
+        ])->filter()->values());
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Enum\Kinds\Business, never>
+     */
+    protected function organisationType(): Attribute
+    {
+        return Attribute::get(fn () => Kinds\Business::from($this->kind_id));
     }
 }

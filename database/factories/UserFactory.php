@@ -193,4 +193,12 @@ class UserFactory extends Factory
             'platform' => Platform::CustomerPortal,
         ]);
     }
+
+    public function newcrm()
+    {
+        return $this->afterCreating(function ($model) {
+            $model->defaultGroup()->associate($group = Group::factory()->newcrm()->create())->save();
+            $model->groups()->save($group);
+        });
+    }
 }

@@ -10,6 +10,7 @@ use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lodata\LodataReadonly;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Models\Model;
 use App\Models\Passport\Client;
 use App\Nodifi\Enum\RoleName;
@@ -310,6 +311,14 @@ class Group extends Model implements LodataReadonly
     public function individuals(): HasMany
     {
         return $this->hasMany(Individual::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Organisation, $this>
+     */
+    public function organisations(): HasMany
+    {
+        return $this->hasMany(Organisation::class, 'owning_broker_group_id');
     }
 
     public function canOwnApps()
