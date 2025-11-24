@@ -819,7 +819,7 @@ export { FileNotAvailable } from './common/FileNotAvailable.component';
 export { FormulaDrawer } from './common/FormulaDrawer.component';
 export { HandleViteModuleError } from './common/HandleViteModuleError.component';
 export { IconTile } from './common/IconTile.component';
-export { ItemSelector } from './common/ItemSelector.component';
+export { ItemSelector, type ItemSelectorItem } from './common/ItemSelector.component';
 export { KeyValue } from './common/KeyValue.component';
 export { Logo } from './common/Logo.component';
 export { MasterScaleRange } from './common/MasterScaleRange.component';

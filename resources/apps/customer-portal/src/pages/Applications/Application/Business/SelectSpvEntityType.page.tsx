@@ -1,10 +1,8 @@
 import { NavigationBack } from '@/components/common/NavigationBack.component';
-import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
-import PeopleOutline from '@mui/icons-material/PeopleOutline';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
-  LayoutGrid,
-  NavigationCard,
+  ItemSelector,
+  ItemSelectorItem,
   PageContainer,
   PageContent,
   PageHeader,
@@ -12,12 +10,14 @@ import {
   useNavigation,
   useValidatedParams,
 } from '@nodifi/ui';
-import { Link, useMatch, useNavigate } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useMatch, useNavigate } from 'react-router-dom';
 
 const SelectSpvEntityType = () => {
   const navigate = useNavigate();
-  const { application } = useValidatedParams('application');
+  const { application } = useValidatedParams(['application']);
   const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
+
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () =>
       isGuarantorRoutes
@@ -26,33 +26,35 @@ const SelectSpvEntityType = () => {
     navigateLabel: isGuarantorRoutes ? 'Guarantors' : 'Business',
   });
 
+  const entityTypes = useMemo(
+    () => [
+      {
+        id: 'organisation',
+        label: 'Organisation',
+        value: isGuarantorRoutes
+          ? paths.applications.application.individual.guarantor.create.business.href(application)
+          : paths.applications.application.business.entities.create.business.href(application),
+      },
+      {
+        id: 'individual',
+        label: 'Individual',
+        value: isGuarantorRoutes
+          ? paths.applications.application.individual.guarantor.create.individual.href(application)
+          : paths.applications.application.business.entities.create.individual.href(application),
+      },
+    ],
+    [application, isGuarantorRoutes]
+  );
+
   return (
-    <PageContainer size={'md'} disableGutters={false}>
+    <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <PageTitle title={'Add Entity'} />
       </PageHeader>
-      <PageContent>
-        <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
-          <Link
-            to={
-              isGuarantorRoutes
-                ? paths.applications.application.individual.guarantor.create.business.href(application)
-                : paths.applications.application.business.entities.create.business.href(application)
-            }
-          >
-            <NavigationCard title={'Business'} variant={'outlined'} icon={BusinessOutlined} noWrapText={false} />
-          </Link>
-          <Link
-            to={
-              isGuarantorRoutes
-                ? paths.applications.application.individual.guarantor.create.individual.href(application)
-                : paths.applications.application.business.entities.create.individual.href(application)
-            }
-          >
-            <NavigationCard title={'Individual'} variant={'outlined'} icon={PeopleOutline} noWrapText={false} />
-          </Link>
-        </LayoutGrid>
+
+      <PageContent paddingY={2}>
+        <ItemSelector items={entityTypes} onClick={(type: ItemSelectorItem<string>) => navigate(type.value)} />
       </PageContent>
     </PageContainer>
   );
