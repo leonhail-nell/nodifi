@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
@@ -166,7 +167,7 @@ class UpdatePersonData extends Data
                 }
             : Optional::create(),
             commercial_role: Optional::create(),
-            is_sole_trader: $request->validated('personalDetails.isSoleTrader', false),
+            is_sole_trader: $request->validated('personalDetails.isSoleTrader', false) ?? Optional::create(),
         );
     }
 
@@ -185,7 +186,8 @@ class UpdatePersonData extends Data
     public static function fromCreatePersonRequest(
         CreatePersonRequest
         |AddPersonToRoleTreeRequest
-        |AddIndividualEntityToRoleTreeRequest $request,
+        |AddIndividualEntityToRoleTreeRequest
+        |CreateOrUpdatePrimaryIndividualRequest $request,
     ): self {
         return static::defaultOptional([
             'first_name' => $request->optional('personalDetails.firstName'),
@@ -193,7 +195,7 @@ class UpdatePersonData extends Data
             'last_name' => $request->optional('personalDetails.lastName'),
             'mobile_phone' => $request->optional('personalDetails.phone'),
             'email' => $request->optional('personalDetails.email'),
-            'is_sole_trader' => $request->validated('personalDetails.isSoleTrader', false),
+            'is_sole_trader' => $request->validated('personalDetails.isSoleTrader', false) ?? false,
         ]);
     }
 }

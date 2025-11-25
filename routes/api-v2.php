@@ -416,6 +416,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                     Route::middleware(EnsureFeaturesAreActive::using(CommercialSoleTrader::class))->prefix('individual')->name('individual.')->group(function () {
                         Route::get('/', Enquiry\PrimaryBorrower\GetPrimaryIndividualController::class)->name('show');
+                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryIndividualController::class)->name('store');
+                        Route::patch('{person:id}', Enquiry\PrimaryBorrower\UpdatePrimaryIndividualController::class)->name('update');
                     });
                 });
 

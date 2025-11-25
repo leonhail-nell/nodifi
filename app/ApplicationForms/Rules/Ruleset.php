@@ -121,6 +121,10 @@ class Ruleset
                     'nullable',
                     new AustralianPhone(),
                 ],
+                "{$prefix}isSoleTrader" => [
+                    'nullable',
+                    'boolean',
+                ],
             ];
     }
 
