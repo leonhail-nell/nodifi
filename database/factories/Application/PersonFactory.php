@@ -4,6 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Enums\Applications\BankruptcyStatus;
 use App\Models\Application\Address;
+use App\Enums\CommercialLending\AnzsicCode;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
@@ -183,6 +184,17 @@ class PersonFactory extends Factory
             'kind_id' => (string) PersonKind::individual(),
             'first_name' => 'Christian',
             'last_name' => 'Wolff',
+        ]);
+    }
+
+    public function soleTrader()
+    {
+        return $this->state(fn () => [
+            'is_sole_trader' => true,
+            'abn' => '12345678901',
+            'abn_registration_date' => Date::create(2015, 5, 15),
+            'gst_registration_date' => Date::create(2018, 8, 20),
+            'anzsic_code' => AnzsicCode::Code1334,
         ]);
     }
 

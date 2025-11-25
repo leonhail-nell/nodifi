@@ -456,6 +456,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('{person:id}', People\GetPersonController::class)->name('show');
                     Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
                     Route::patch('{person:id}/remove', People\RemovePersonController::class)->name('remove');
+                    Route::middleware(EnsureFeaturesAreActive::using(CommercialSoleTrader::class))->get('{person:id}/business-details', People\GetBusinessDetailsController::class)->name('business-details');
                     Route::patch('{person:id}/change-role', People\ChangeRoleController::class)->name('change-role');
                     Route::get('{person:id}/copyable-addresses', People\GetCopyableAddressesController::class)->name('copyable-addresses');
                     Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
