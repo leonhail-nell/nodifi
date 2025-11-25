@@ -9,6 +9,7 @@ import { productTypeOptionsForApplication } from '../../constants';
 import { useAccessibleUsers, useCreateApplication, useCurrentUser } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { createApplicationSchema, CreateApplicationSchemaType } from '../../schemas';
+import { AccessibleUsersField } from '../Forms/AccessibleUsersField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
@@ -61,23 +62,15 @@ export const CreateApplicationForm = () => {
             control={control}
             name={'assignTo'}
             render={({ field: { ref, onChange, value, ...field } }) => {
-              if (!value && assignees && assignees?.length > 0) {
-                onChange(assignees.find((assignee) => assignee.id === currentUser?.user?.id)?.id || null);
-              }
+              const selectedUser = assignees?.find((u) => u.id === value) || null;
 
               return (
-                <Autocomplete
-                  id={'assignTo'}
-                  noOptionsText={'No assignees found'}
-                  getOptionLabel={(option) => option?.name || ''}
-                  disabled={isFetchingAssignees}
-                  loading={isFetchingAssignees}
-                  onChange={(_, data) => {
-                    onChange(data?.id || null);
-                  }}
-                  value={assignees?.find((option) => option.id === value) || null}
-                  options={assignees || []}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                <AccessibleUsersField
+                  {...field}
+                  value={selectedUser}
+                  onChange={(_, user) => onChange(user?.id ?? null)}
+                  renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
+                  canOwnApplications
                 />
               );
             }}

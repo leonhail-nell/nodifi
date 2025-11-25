@@ -16,28 +16,12 @@
         "email": "testing.admin@nodifi.com.au"
     },
     {
-        "id": "2",
-        "name": "testing.tenant_app_manager",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.tenant_app_manager",
-        "email": "testing.tenant_app_manager@nodifi.com.au"
-    },
-    {
         "id": "3",
         "name": "testing.app_viewer",
         "firstName": "",
         "lastName": "",
         "username": "testing.app_viewer",
         "email": "testing.app_viewer@nodifi.com.au"
-    },
-    {
-        "id": "4",
-        "name": "testing.user_manager",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.user_manager",
-        "email": "testing.user_manager@nodifi.com.au"
     },
     {
         "id": "5",
@@ -64,11 +48,27 @@
         "email": "testing.group_user_manager@nodifi.com.au"
     },
     {
+        "id": "2",
+        "name": "testing.tenant_app_manager",
+        "firstName": "",
+        "lastName": "",
+        "username": "testing.tenant_app_manager",
+        "email": "testing.tenant_app_manager@nodifi.com.au"
+    },
+    {
         "id": "8",
         "name": "testing.user",
         "firstName": "",
         "lastName": "",
         "username": "testing.user",
         "email": "testing.user@nodifi.com.au"
+    },
+    {
+        "id": "4",
+        "name": "testing.user_manager",
+        "firstName": "",
+        "lastName": "",
+        "username": "testing.user_manager",
+        "email": "testing.user_manager@nodifi.com.au"
     }
 ]

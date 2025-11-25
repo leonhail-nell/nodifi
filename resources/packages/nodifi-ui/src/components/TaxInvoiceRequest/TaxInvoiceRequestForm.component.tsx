@@ -32,13 +32,14 @@ export const TaxInvoiceRequestForm = ({
         <FieldWrapper
           fieldId="taxInvoiceRequestAccessibleUserId"
           label="User"
-          renderField={() => (
+          renderField={(error) => (
             <AccessibleUsersField
               id="taxInvoiceRequestAccessibleUserId"
               disableClearable
               value={replyTo}
               onChange={(_, option) => setReplyTo(option)}
               fullWidth
+              renderInput={(params) => <TextField {...params} error={!!error} />}
             />
           )}
         />

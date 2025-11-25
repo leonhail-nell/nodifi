@@ -30,7 +30,7 @@ final readonly class GetAccessibleUsers
             ->when($canOwnApplications,
                 fn ($query) => $query->canOwnApplications($user)
             )
-            ->orderByDesc('updated_at')
+            ->orderBy('name')
             ->limit(20)
             ->get();
     }
