@@ -360,6 +360,10 @@ export { useFinancialScorecardForm } from './FinancialScorecard/useFinancialScor
 export { useGetFinancialScorecardCalculator } from './FinancialScorecard/useGetFinancialScorecardCalculator';
 export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedFinancialsForm';
 
+// New CRM
+export { useCreateIndividual } from './useCreateIndividual';
+export { useGetDuplicates } from './useGetDuplicates';
+
 // Property Development Funding Worksheet
 export { useCreatePropertyDevelopmentFundingWorksheetCalculator } from './PropertyDevelopmentFundingWorksheet/useCreatePropertyDevelopmentFundingWorksheetCalculator';
 export { useEditPropertyDevelopmentFundingWorksheetCalculator } from './PropertyDevelopmentFundingWorksheet/useEditPropertyDevelopmentFundingWorksheetCalculator';

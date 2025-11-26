@@ -626,9 +626,9 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { ArchiveIndividualDialog } from './NewCRM/ArchiveIndividualDialog.component';
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
-export { CreateIndividualForm } from './NewCRM/CreateIndividualForm.component';
 export { DealsEnquirySummaryContent } from './NewCRM/DealsEnquirySummaryContent.component';
 export { DealsList } from './NewCRM/DealsList.component';
 export { DealsOpportunitySummaryContent } from './NewCRM/DealsOpportunitySummaryContent.component';
