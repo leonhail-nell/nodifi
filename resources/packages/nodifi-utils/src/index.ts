@@ -43,6 +43,7 @@ export {
   getRoleTreeNodes,
 } from './getNodesAndEdgesFromStructure';
 export { getNodeTitle } from './getNodeTitle';
+export { getOrdinalSuffix } from './getOrdinalSuffix';
 export { getPercentageFees } from './getPercentageFees';
 export { getReferralHubFeesData } from './getReferralHubFeesData';
 export { getSearchParamsFromRequest } from './getSearchParams';

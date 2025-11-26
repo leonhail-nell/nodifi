@@ -54,6 +54,7 @@ beforeEach(function () {
             'abn' => '11111111111',
             'business_name' => 'Test Business',
             'legal_entity_name' => 'Test Business Pty Ltd',
+            'date_of_birth' => Date::create(2000, 1, 1),
             'abn_registration_date' => Date::create(2000, 7, 23),
             'gst_registration_date' => Date::create(2010, 11, 4),
             'primary_business_location_id' => Address::factory()->create([
@@ -217,6 +218,7 @@ it('can get individual data', function () {
             ->where('firstName', 'John')
             ->where('lastName', 'Smith')
             ->where('middleName', 'King')
+            ->where('dateOfBirth', '2000-01-01')
             ->where('preferredName', 'Jonny')
             ->where('name', 'John (Jonny) King Smith')
             ->where('phone', '0445 786 315')

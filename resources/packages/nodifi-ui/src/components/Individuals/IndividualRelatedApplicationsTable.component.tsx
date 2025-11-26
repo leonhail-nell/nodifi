@@ -1,4 +1,6 @@
 import { Chip, Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import { getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
@@ -6,54 +8,33 @@ import { createActionsDisplayColumn, NodifiTable } from '..';
 import { DateFormat } from '../../constants';
 import { LenderLogo } from '../common/LenderLogo.component';
 
-interface ApplicationType {
-  id: string;
-  roleType: string[];
-  applicant: string;
-  description: string;
-  status: string;
-  lender: string;
-  updatedAt: string;
-}
-
-export const IndividualRelatedApplicationsTable = () => {
-  const applications: ApplicationType[] = [
-    {
-      id: '1234',
-      roleType: ['Trustee'],
-      applicant: 'Wine Brothers',
-      description: '$80,000 2025 Toyota Supra',
-      status: 'Submitted',
-      lender: 'ANZ',
-      updatedAt: '2025-10-30 11:23:24',
-    },
-    {
-      id: '4567',
-      roleType: ['Accountant'],
-      applicant: 'John Doe',
-      description: '$80,000 2025 Toyota Supra',
-      status: 'Submitted',
-      lender: 'ANZ',
-      updatedAt: '2025-10-29 11:23:24',
-    },
-  ];
-
-  const columnHelper = createColumnHelper<ApplicationType>();
+export const IndividualRelatedApplicationsTable = ({
+  applications = [],
+}: {
+  applications: App.Crm.Individuals.Data.Responses.RelatedRowApplicationData[];
+}) => {
+  const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.RelatedRowApplicationData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<ApplicationType, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.RelatedRowApplicationData, any>[]>(
     () => [
-      columnHelper.accessor('roleType', {
+      columnHelper.accessor('roles', {
         header: 'Role Type',
         minSize: 200,
-        cell: (context) => <Chip label={context.getValue()} variant="info" size="small" />,
+        cell: (context) => (
+          <Stack direction={'row'} alignItems={'center'} spacing={1}>
+            {context.getValue().map((value: string) => (
+              <Chip key={value} label={getKindById(NodifiEnumKindsPart, value).name} variant="info" size="small" />
+            ))}
+          </Stack>
+        ),
       }),
       columnHelper.accessor('applicant', {
         header: 'Applicant',
         minSize: 150,
       }),
       columnHelper.accessor('description', {
-        header: 'Product',
+        header: 'Description',
         size: 200,
       }),
       columnHelper.accessor('status', {
@@ -74,13 +55,13 @@ export const IndividualRelatedApplicationsTable = () => {
           </Stack>
         ),
       }),
-      columnHelper.accessor('updatedAt', {
+      columnHelper.accessor('lastUpdated', {
         header: 'Last Updated',
         size: 150,
         cell: (context) => (
           <Typography variant="small" noWrap>
-            {context.row.original.updatedAt
-              ? format(context.row.original.updatedAt, DateFormat.DAY_MONTH_YEAR_TIME)
+            {context.row.original.lastUpdated
+              ? format(context.row.original.lastUpdated, DateFormat.DAY_MONTH_YEAR_TIME)
               : '-'}
           </Typography>
         ),

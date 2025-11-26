@@ -363,6 +363,7 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 // New CRM
 export { useCreateIndividual } from './useCreateIndividual';
 export { useGetDuplicates } from './useGetDuplicates';
+export { useGetIndividualHome } from './useGetIndividualHome';
 
 // Property Development Funding Worksheet
 export { useCreatePropertyDevelopmentFundingWorksheetCalculator } from './PropertyDevelopmentFundingWorksheet/useCreatePropertyDevelopmentFundingWorksheetCalculator';

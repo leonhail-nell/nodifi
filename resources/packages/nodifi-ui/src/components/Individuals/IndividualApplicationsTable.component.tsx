@@ -6,42 +6,15 @@ import { createActionsDisplayColumn, NodifiTable } from '..';
 import { DateFormat } from '../../constants';
 import { LenderLogo } from '../common/LenderLogo.component';
 
-interface ApplicationType {
-  id: string;
-  description: string;
-  assignedTo: string;
-  product: string;
-  startDate: string;
-  lender: string;
-  updatedAt: string;
-}
-
-export const IndividualLoansTable = () => {
-  const applications: ApplicationType[] = [
-    {
-      id: '1234',
-      description: '$80,000 2025 Toyota Supra',
-      assignedTo: 'John Ultimo',
-      product: 'Chattel Mortgage / SSA',
-      lender: 'ANZ',
-      startDate: '2025-10-30 11:23:24',
-      updatedAt: '2025-10-30 11:23:24',
-    },
-    {
-      id: '4567',
-      description: '$80,000 2025 Toyota Supra',
-      assignedTo: 'John Ultimo',
-      product: 'Chattel Mortgage / SSA',
-      lender: 'ANZ',
-      startDate: '2025-10-30 11:23:24',
-      updatedAt: '2025-10-29 11:23:24',
-    },
-  ];
-
-  const columnHelper = createColumnHelper<ApplicationType>();
+export const IndividualApplicationsTable = ({
+  applications = [],
+}: {
+  applications: App.Crm.Individuals.Data.Responses.ApplicationRowData[];
+}) => {
+  const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.ApplicationRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<ApplicationType, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.ApplicationRowData, any>[]>(
     () => [
       columnHelper.accessor('description', {
         header: 'Description',
@@ -51,9 +24,13 @@ export const IndividualLoansTable = () => {
         header: 'Assigned To',
         minSize: 150,
       }),
-      columnHelper.accessor('product', {
+      columnHelper.accessor('productType', {
         header: 'Product',
         size: 200,
+      }),
+      columnHelper.accessor('status', {
+        header: 'Status',
+        size: 150,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
@@ -69,24 +46,13 @@ export const IndividualLoansTable = () => {
           </Stack>
         ),
       }),
-      columnHelper.accessor('startDate', {
-        header: 'Start Date',
-        size: 150,
-        cell: (context) => (
-          <Typography variant="small" noWrap>
-            {context.row.original.startDate
-              ? format(context.row.original.startDate, DateFormat.DAY_MONTH_YEAR_TIME)
-              : '-'}
-          </Typography>
-        ),
-      }),
-      columnHelper.accessor('updatedAt', {
+      columnHelper.accessor('lastUpdated', {
         header: 'Last Updated',
         size: 150,
         cell: (context) => (
           <Typography variant="small" noWrap>
-            {context.row.original.updatedAt
-              ? format(context.row.original.updatedAt, DateFormat.DAY_MONTH_YEAR_TIME)
+            {context.row.original.lastUpdated
+              ? format(context.row.original.lastUpdated, DateFormat.DAY_MONTH_YEAR_TIME)
               : '-'}
           </Typography>
         ),
@@ -108,17 +74,15 @@ export const IndividualLoansTable = () => {
     [columnHelper]
   );
 
-  if (applications.length === 0) return null;
-
   return (
     <Stack spacing={2}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-        <Typography variant={'h4'}>Loans</Typography>
+        <Typography variant={'h4'}>Applications</Typography>
       </Stack>
       <NodifiTable
         slotProps={{
           tableProps: {
-            'data-testid': 'loans-table',
+            'data-testid': 'applications-table',
           },
         }}
         data={applications}
