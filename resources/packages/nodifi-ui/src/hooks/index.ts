@@ -470,6 +470,7 @@ export { useCookie } from './useCookie';
 export { useCreateApplication } from './useCreateApplication';
 export { useCreateCreditPaperApplication } from './useCreateCreditPaperApplication';
 export { useCurrentUser } from './useCurrentUser';
+export { useDealSummaryTabs } from './useDealSummaryTabs';
 export { useDebounce } from './useDebounce';
 export { useDefaultGroupUsers } from './useDefaultGroupUsers';
 export { useDocuments } from './useDocuments';

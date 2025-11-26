@@ -1,9 +1,20 @@
-import { DealsEnquirySummaryContent, PageContainer, PageContent } from '@nodifi/ui';
+import {
+  DealsEnquirySummaryContent,
+  DealSummaryHeading,
+  DealSummaryTabs,
+  PageContainer,
+  PageContent,
+  PageHeader,
+} from '@nodifi/ui';
 
 const DealsEnquirySummary = () => {
   return (
     <PageContainer size={'xl'}>
-      <PageContent>
+      <PageHeader>
+        <DealSummaryHeading />
+      </PageHeader>
+      <PageContent spacing={2}>
+        <DealSummaryTabs />
         <DealsEnquirySummaryContent />
       </PageContent>
     </PageContainer>

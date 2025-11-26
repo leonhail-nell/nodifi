@@ -639,6 +639,8 @@ export { DealsEnquirySummaryContent } from './NewCRM/DealsEnquirySummaryContent.
 export { DealsList } from './NewCRM/DealsList.component';
 export { DealsOpportunitySummaryContent } from './NewCRM/DealsOpportunitySummaryContent.component';
 export { DealsSummaryContent } from './NewCRM/DealsSummaryContent.component';
+export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
+export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { EditIndividualDetailsForm } from './NewCRM/EditIndividualDetailsForm.component';
 export { IndividualsList } from './NewCRM/IndividualsList.component';
