@@ -1,0 +1,47 @@
+{
+  "data": {
+    "settlementDate": "25th May 2025",
+    "maturityDate": "23rd May 2025",
+    "totalCommission": "$99,999,999.99",
+    "loanDetailsSummary": {
+      "lender": "plenti",
+      "lenderReference": "00112234",
+      "totalAmountFinance": "$ 99,999,999.99",
+      "regularRepayment": "$ 99,999.99 fortnightly",
+      "loanTerm": "130 Fortnights (60 months)",
+      "balloon": "$ 99,999,999.99"
+    },
+    "keyDates": {
+      "createdAt": "15th May 2025",
+      "closeDate": "28th May 2025",
+      "updatedAt": "29th May 2025"
+    },
+    "tableData": [
+      {
+        "id": 1,
+        "name": "Judy Thompson",
+        "role": "Applicant",
+        "phone": "0400 000 000",
+        "email": "name@email.com",
+        "category": "Involved Parties"
+      },
+      {
+        "id": 2,
+        "name": "Wine Brothers",
+        "role": "Applicant",
+        "phone": "0400 000 000",
+        "email": "name@email.com",
+        "category": "Related Contacts",
+        "isBusiness": true
+      },
+      {
+        "id": 3,
+        "name": "John",
+        "role": "Applicant",
+        "phone": "0400 000 000",
+        "email": "name@email.com",
+        "category": "Related Contacts"
+      }
+    ]
+  }
+}

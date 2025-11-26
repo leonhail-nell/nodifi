@@ -5,6 +5,7 @@ import {
   TableBody,
   TableCell,
   TableContainer,
+  TableFooter,
   TableHead,
   TableProps,
   TableRow,
@@ -154,6 +155,7 @@ type NodifiTableProps<TData> = {
   data: TData[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<TData, any>[];
+  showFooter?: boolean;
   rowConfig?: {
     onClickRow?: (row: TData) => void;
   };
@@ -177,6 +179,7 @@ export const NodifiTable = <TData,>({
   isFetchingNextPage = false,
   isLoading = false,
   isError = false,
+  showFooter = false,
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const [rowSelection, setRowSelection] = useState({});
@@ -354,6 +357,27 @@ export const NodifiTable = <TData,>({
             </TableRow>
           )}
         </TableBody>
+        {showFooter && (
+          <TableFooter
+            sx={(theme) => ({
+              '.MuiTableCell-footer': {
+                borderTop: `solid 1px ${theme.palette.grey[200]}`,
+                borderBottom: 'none',
+                backgroundColor: 'white',
+              },
+            })}
+          >
+            {table.getFooterGroups().map((row) => (
+              <StyledBodyRow key={row.id}>
+                {row.headers.map((header) => (
+                  <StyledBodyCell key={header.id}>
+                    {header.isPlaceholder ? null : flexRender(header.column.columnDef.footer, header.getContext())}
+                  </StyledBodyCell>
+                ))}
+              </StyledBodyRow>
+            ))}
+          </TableFooter>
+        )}
       </Table>
     </TableContainer>
   );

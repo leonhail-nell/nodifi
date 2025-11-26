@@ -9,15 +9,9 @@ import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../common/LenderLogo.component';
 import dealsData from './DealsOpportunitySummaryMockData.json';
+import { KeyDates } from './KeyDates.component';
+import { StyledIcon } from './StyledIcon.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-
-const StyledIcon = ({ icon }: { icon: JSX.Element }) => {
-  return (
-    <Box sx={(theme) => ({ backgroundColor: theme.palette.grey[50], padding: 1, borderRadius: 2, maxHeight: 40 })}>
-      {icon}
-    </Box>
-  );
-};
 
 export const DealsOpportunitySummaryContent = () => {
   const { data } = dealsData;
@@ -89,12 +83,7 @@ export const DealsOpportunitySummaryContent = () => {
         sx={{ whiteSpace: 'break-spaces' }}
       />
 
-      <Typography variant={'h4'}>Key Dates</Typography>
-      <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-        <KeyValue keyText={'Created Date'} valueText={data.keyDates.createdAt} />
-        <KeyValue keyText={'Closed Date'} valueText={data.keyDates.closeDate} />
-        <KeyValue keyText={'Last Updated Date'} valueText={data.keyDates.updatedAt} />
-      </LayoutGrid>
+      <KeyDates data={data.keyDates} />
     </Stack>
   );
 };

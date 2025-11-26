@@ -3,19 +3,12 @@ import AttachMoneyOutlined from '@mui/icons-material/AttachMoneyOutlined';
 import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
 import Edit from '@mui/icons-material/Edit';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import dealsData from './DealsEquirySummaryMockData.json';
+import { StyledIcon } from './StyledIcon.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-
-const StyledIcon = ({ icon }: { icon: JSX.Element }) => {
-  return (
-    <Box sx={(theme) => ({ backgroundColor: theme.palette.grey[50], padding: 1, borderRadius: 2, maxHeight: 40 })}>
-      {icon}
-    </Box>
-  );
-};
 
 export const DealsEnquirySummaryContent = () => {
   const { data } = dealsData;
