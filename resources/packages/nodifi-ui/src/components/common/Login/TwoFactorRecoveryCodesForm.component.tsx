@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import ContentCopy from '@mui/icons-material/ContentCopy';
-import { Alert, Box, Button, FormControlLabel, Grid2 as Grid, Stack, Tooltip, Typography } from '@mui/material';
+import { Alert, Box, Button, FormControlLabel, Grid, Stack, Tooltip, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';

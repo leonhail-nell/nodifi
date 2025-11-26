@@ -1,5 +1,5 @@
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import {
   EquifaxEnumsConsentAndReport,
   EquifaxEnumsFormRequestPermissionType,
@@ -113,7 +113,7 @@ export const EquifaxReportsApplyOptions = ({
                 <>
                   <Grid container spacing={2}>
                     {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
-                      <Grid {...breakPoints} key={scorecard}>
+                      <Grid size={breakPoints} key={scorecard}>
                         <Controller
                           name={`reportsApplyOptions.scorecardId`}
                           control={control}

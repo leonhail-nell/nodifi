@@ -1,5 +1,5 @@
 import Add from '@mui/icons-material/Add';
-import TabList from '@mui/lab/TabList';
+import { TabList } from '@mui/lab';
 import { Button, Stack, Tab } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { truncate } from 'lodash';

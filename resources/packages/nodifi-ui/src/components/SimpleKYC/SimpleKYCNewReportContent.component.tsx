@@ -176,7 +176,7 @@ export const SimpleKYCNewReportContent = ({
         <Stack spacing={1} py={2}>
           <TabContext value={businessDetailsTab}>
             <Grid container rowSpacing={4} columnSpacing={8}>
-              <Grid item xs={12} sm={12} md={6}>
+              <Grid size={{ xs: 12, sm: 12, md: 6 }}>
                 <Stack direction="column" spacing={2} sx={{ marginBottom: 2 }}>
                   <Typography variant="h4">Business Details</Typography>
                 </Stack>
@@ -188,7 +188,7 @@ export const SimpleKYCNewReportContent = ({
                 </Box>
                 <TabPanel value="1" sx={{ padding: 0 }}>
                   <Grid container columnSpacing={8} paddingTop={2}>
-                    <Grid item xs={12} sm={12} md={6}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6 }}>
                       <Stack direction="column" marginBottom={2}>
                         <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                           Entity Name
@@ -222,7 +222,7 @@ export const SimpleKYCNewReportContent = ({
                         </Typography>
                       </Stack>
                     </Grid>
-                    <Grid item xs={12} sm={12} md={6}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6 }}>
                       <Stack direction="column" marginBottom={2}>
                         <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                           Entity Type
@@ -259,7 +259,7 @@ export const SimpleKYCNewReportContent = ({
                   </Stack>
                 </TabPanel>
               </Grid>
-              <Grid item xs={12} sm={12} md={6}>
+              <Grid size={{ xs: 12, sm: 12, md: 6 }}>
                 <Stack direction="column" spacing={2}>
                   <Typography variant="h4">Report Option</Typography>
                   <SimpleKYCReportOptions value={reportOption} onClick={onOptionClick} />

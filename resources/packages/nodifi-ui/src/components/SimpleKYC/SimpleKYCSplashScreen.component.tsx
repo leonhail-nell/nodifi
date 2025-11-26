@@ -24,7 +24,7 @@ export const SimpleKYCSplashScreen = () => {
 
         <Box sx={{ width: '100%' }}>
           <Grid container rowSpacing={4} columnSpacing={4}>
-            <Grid item sm={12} md={6}>
+            <Grid size={{ sm: 12, md: 6 }}>
               <Stack direction="column" spacing={2} sx={{ marginBottom: 4 }}>
                 <Typography variant="h2">What is SimpleKYC?</Typography>
                 <Typography variant="body1">
@@ -41,7 +41,7 @@ export const SimpleKYCSplashScreen = () => {
                 Integration Settings
               </Button>
             </Grid>
-            <Grid item sm={12} md={6}>
+            <Grid size={{ sm: 12, md: 6 }}>
               <Stack direction="column" spacing={2}>
                 <Typography variant="h2">How to subscribe</Typography>
                 <Typography variant="body1">

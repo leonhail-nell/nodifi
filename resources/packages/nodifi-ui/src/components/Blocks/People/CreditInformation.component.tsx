@@ -1,5 +1,5 @@
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
-import Grid2 from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import { NodifiInsights } from '@nodifi/insights';
 import { EnumsApplicationsBankruptcyClaimed, InsightsEnumsInsightType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
@@ -172,8 +172,8 @@ export const CreditInformation = () => {
           />
         </LayoutGrid>
 
-        <Grid2 container columnSpacing={3}>
-          <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid container columnSpacing={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <FieldWrapper
               fieldId={'bankruptcyClaimed'}
               label={'Bankruptcy Claimed In Past'}
@@ -195,11 +195,11 @@ export const CreditInformation = () => {
                 </ToggleButtonField>
               )}
             />
-          </Grid2>
+          </Grid>
 
           {showBankruptcyFields && (
             <>
-              <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <FieldWrapper
                   fieldId={'bankruptcyPart9'}
                   label={'Was it a Part 9 Bankruptcy?'}
@@ -215,9 +215,9 @@ export const CreditInformation = () => {
                     </ToggleButtonField>
                   )}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <FieldWrapper
                   fieldId="bankruptcyDeclaredDate"
                   label="Bankruptcy Declared Date"
@@ -234,10 +234,10 @@ export const CreditInformation = () => {
                     />
                   )}
                 />
-              </Grid2>
+              </Grid>
 
               {bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged && (
-                <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                   <FieldWrapper
                     fieldId="bankruptcyDischargedDate"
                     label="Bankruptcy Discharged Date"
@@ -254,11 +254,11 @@ export const CreditInformation = () => {
                       />
                     )}
                   />
-                </Grid2>
+                </Grid>
               )}
             </>
           )}
-        </Grid2>
+        </Grid>
       </Box>
     </Stack>
   );

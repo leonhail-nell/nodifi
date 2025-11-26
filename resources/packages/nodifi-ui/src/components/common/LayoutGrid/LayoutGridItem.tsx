@@ -1,4 +1,4 @@
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import { LayoutGridProps } from './LayoutGrid';
 
 export const LayoutGridItem = ({ children, breakPoints, ...rest }: LayoutGridProps) => {

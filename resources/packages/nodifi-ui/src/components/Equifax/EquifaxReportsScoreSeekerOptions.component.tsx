@@ -8,7 +8,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsInterfaceScoreCard } from '@nodifi/types';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -147,7 +147,7 @@ export const EquifaxReportsScoreSeekerOptions = ({
               <>
                 <Grid container spacing={2}>
                   {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
-                    <Grid {...breakPoints} key={scorecard}>
+                    <Grid size={breakPoints} key={scorecard}>
                       <Controller
                         name={`scoreSeekerOptions.scorecardId`}
                         control={control}

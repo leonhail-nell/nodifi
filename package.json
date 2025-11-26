@@ -23,9 +23,9 @@
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
     "@hookform/resolvers": "^3.10.0",
-    "@mui/icons-material": "^6.4.7",
-    "@mui/lab": "^6.0.0-dev.240424162023-9968b4889d",
-    "@mui/material": "^6.4.7",
+    "@mui/icons-material": "^7.3.5",
+    "@mui/lab": "^7.0.1-beta.19",
+    "@mui/material": "^7.3.5",
     "@mui/styles": "^6.4.7",
     "@swc/core": "1.12.9",
     "@tanstack/react-query": "^4.36.1",

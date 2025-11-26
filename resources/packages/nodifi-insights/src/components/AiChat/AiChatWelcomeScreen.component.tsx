@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Chip, Divider, Grid2 as Grid, Stack, Typography } from '@mui/material';
+import { Box, Chip, Divider, Grid, Stack, Typography } from '@mui/material';
 import { NodifiBrokerBibleEnumsApplicationType, TypeOfNodifiBrokerBibleEnumsApplicationType } from '@nodifi/types';
 import { RadioButton, RadioButtonField } from '@nodifi/ui';
 import { useCallback } from 'react';

@@ -1,8 +1,8 @@
-import Grid, { Grid2Props, GridSize } from '@mui/material/Grid2';
+import Grid, { GridProps, GridSize } from '@mui/material/Grid';
 import { Children, isValidElement } from 'react';
 import { LayoutGridItem } from './LayoutGridItem';
 
-export interface LayoutGridProps extends Grid2Props {
+export interface LayoutGridProps extends GridProps {
   breakPoints?: {
     xs?: GridSize;
     sm?: GridSize;

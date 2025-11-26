@@ -1,6 +1,4 @@
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import TabPanel from '@mui/lab/TabPanel';
+import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
 import { EquifaxEnumsProduct } from '@nodifi/types';
 import reject from 'lodash/reject';

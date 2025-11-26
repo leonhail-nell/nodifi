@@ -1,4 +1,4 @@
-import { SimplePaletteColorOptions, alpha } from '@mui/material';
+import { alpha } from '@mui/material';
 import { green, lightBlue, orange, red } from '@mui/material/colors';
 import { TypeOfEnumsBrandLogoPreference } from '@nodifi/types';
 import { getColorSwatches } from '@nodifi/utils';
@@ -15,7 +15,7 @@ interface IGradientsPaletteOptions {
   error: string;
 }
 
-declare module '@mui/material/styles/createPalette' {
+declare module '@mui/material/styles' {
   interface SimplePaletteColorOptions {
     lighter: string;
     darker: string;
@@ -24,18 +24,25 @@ declare module '@mui/material/styles/createPalette' {
     lighter: string;
     darker: string;
   }
-  interface Palette {
-    gradients: IGradientsPaletteOptions;
-  }
-  interface PaletteOptions {
-    gradients: IGradientsPaletteOptions;
-  }
   interface TypeBackground {
     sidebar: string;
     sidebarContrast: string;
   }
-
+  interface PaletteOptions {
+    tertiary: SimplePaletteColorOptions;
+    gradients: IGradientsPaletteOptions;
+    red: typeof red;
+    green: typeof green;
+    lightBlue: typeof lightBlue;
+    orange: typeof orange;
+  }
   interface Palette {
+    tertiary: SimplePaletteColorOptions;
+    gradients: IGradientsPaletteOptions;
+    red: typeof red;
+    green: typeof green;
+    lightBlue: typeof lightBlue;
+    orange: typeof orange;
     sidebar: {
       main: string;
       contrast: string;
@@ -56,23 +63,6 @@ declare module '@mui/material/styles/createPalette' {
         crmLogo?: string;
       };
     };
-  }
-}
-
-declare module '@mui/material/styles' {
-  interface PaletteOptions {
-    tertiary: SimplePaletteColorOptions;
-    red: typeof red;
-    green: typeof green;
-    lightBlue: typeof lightBlue;
-    orange: typeof orange;
-  }
-  interface Palette {
-    tertiary: SimplePaletteColorOptions;
-    red: typeof red;
-    green: typeof green;
-    lightBlue: typeof lightBlue;
-    orange: typeof orange;
   }
 }
 

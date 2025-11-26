@@ -1,6 +1,6 @@
 import DeleteOutlined from '@mui/icons-material/Delete';
 import PostAddOutlined from '@mui/icons-material/PostAddOutlined';
-import TabPanel, { TabPanelProps } from '@mui/lab/TabPanel';
+import { TabPanel, TabPanelProps } from '@mui/lab';
 import {
   Button,
   Checkbox,

@@ -94,7 +94,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
 
   return (
     <Grid container columnSpacing={3} rowSpacing={1}>
-      <Grid item xs={12} xl={6}>
+      <Grid size={{ xs: 12, xl: 6 }}>
         <FieldWrapper
           fieldId="originationFee"
           label="Origination Fee"
@@ -129,7 +129,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
         />
       </Grid>
       {!isForBusiness && (
-        <Grid item xs={12} xl={6}>
+        <Grid size={{ xs: 12, xl: 6 }}>
           <FieldWrapper
             fieldId="customerRateReduction"
             label="Customer Rate Reduction"
@@ -151,10 +151,10 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
       )}
       {isForBusiness && (
         <>
-          <Grid item xs={12} marginBottom={2}>
+          <Grid size={12} sx={{ marginBottom: 2 }}>
             <Typography variant={'h3'}>Brokerage</Typography>
           </Grid>
-          <Grid item xs={12} xl={6}>
+          <Grid size={{ xs: 12, xl: 6 }}>
             <FieldWrapper
               fieldId="brokerageMethod"
               label="Method"
@@ -186,7 +186,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
             />
           </Grid>
           {brokerageMethod === BrokerageMethods.preferredRate ? (
-            <Grid item xs={12} xl={6}>
+            <Grid size={{ xs: 12, xl: 6 }}>
               <FieldWrapper
                 fieldId="preferredRate"
                 label={'Preferred Rate'}
@@ -206,7 +206,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
               />
             </Grid>
           ) : (
-            <Grid item xs={12} xl={6}>
+            <Grid size={{ xs: 12, xl: 6 }}>
               <FieldWrapper
                 fieldId="brokerageAmount"
                 label={
