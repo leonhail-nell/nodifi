@@ -643,6 +643,7 @@ export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { NewCrmPersonalDetails } from './NewCRM/NewCrmPersonalDetails.component';
 export { NewCrmTabs } from './NewCRM/NewCrmTabs.component';
 export { NotesList } from './NewCRM/NotesList.component';
+export { OrganisationList } from './NewCRM/OrganisationList.component';
 export { SoleTraderBusinessDetails } from './NewCRM/SoleTraderBusinessDetails.component';
 export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';
