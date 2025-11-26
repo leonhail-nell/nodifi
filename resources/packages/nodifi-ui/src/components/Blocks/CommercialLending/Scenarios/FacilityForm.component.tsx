@@ -2,7 +2,7 @@ import { Divider, Stack, Typography } from '@mui/material';
 import { EnumsCommercialLendingFacilityType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useScenarioFacilityCalculations } from '../../../../hooks';
 import { ScenarioFacilityCalculationsParams } from '../../../../hooks/CommercialLending/Scenarios/useScenarioFacilityCalculations';
 import { SaveScenarioFacilitySchemaType } from '../../../../schemas';

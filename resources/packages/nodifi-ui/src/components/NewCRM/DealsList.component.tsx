@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import { format } from 'date-fns';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { DateFormat } from '../../constants';
 import { SortableFields } from '../../hooks/useApplications';
 import { Order } from '../../types';

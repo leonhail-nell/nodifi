@@ -3,7 +3,7 @@ import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { fetchApplicationType, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
-import { redirect } from 'react-router-dom';
+import { redirect } from 'react-router';
 
 interface ApplicationLoaderProps {
   queryClient: QueryClient;

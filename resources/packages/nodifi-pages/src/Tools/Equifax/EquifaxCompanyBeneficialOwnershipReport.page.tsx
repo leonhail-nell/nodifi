@@ -21,7 +21,7 @@ import {
 import { formatAcn } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EquifaxCompanyBeneficialOwnershipReport = () => {
   const params = useParams();

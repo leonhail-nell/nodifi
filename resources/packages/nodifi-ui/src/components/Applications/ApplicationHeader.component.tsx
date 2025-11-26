@@ -2,7 +2,7 @@ import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Stack } from '@mui/material';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Modal } from '../../constants';
 import {
   useApplication,

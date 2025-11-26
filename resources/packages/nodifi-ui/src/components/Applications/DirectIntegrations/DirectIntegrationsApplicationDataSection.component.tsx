@@ -3,7 +3,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Divider, IconButton, Stack, Typography } from '@mui/material';
 import { TypeOfEnablementApplicationValidationEnumsLocation } from '@nodifi/types';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetDirectIntegrationsValidation } from '../../../hooks';
 import { DirectIntegrationsApplicationDataSectionItem } from './DirectIntegrationsApplicationDataSectionItem.component';
 

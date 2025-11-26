@@ -15,7 +15,7 @@ import {
 import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { booleanToYesNoString } from '@nodifi/utils';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useApplication, useGetLoanSpecificDetails, useGetSecurities } from '../../hooks';
 import { PurchasesSummary } from '../Blocks/Securities/PurchasesSummary.component';
 import { SecurityTableRowCollapse } from '../Blocks/Securities/SecurityTableRowCollapse.component';

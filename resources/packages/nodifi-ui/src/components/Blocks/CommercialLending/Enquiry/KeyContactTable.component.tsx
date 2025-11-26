@@ -4,7 +4,7 @@ import Edit from '@mui/icons-material/Edit';
 import { Button, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
 import { orderBy } from 'lodash';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { Modal } from '../../../../constants';
 import { useDeleteKeyContact, useModal } from '../../../../hooks';
 import { useNotifications } from '../../../../providers/NotificationsProvider';

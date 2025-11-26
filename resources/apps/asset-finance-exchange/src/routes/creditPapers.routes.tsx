@@ -1,7 +1,7 @@
 import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { ErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router';
 
 export const creditPapersRoutes = (): RouteObject[] => [
   {

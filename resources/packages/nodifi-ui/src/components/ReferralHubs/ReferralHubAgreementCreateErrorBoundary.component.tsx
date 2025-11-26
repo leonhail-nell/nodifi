@@ -3,7 +3,7 @@ import { List, ListItem, Stack, Typography } from '@mui/material';
 import { AxiosError } from 'axios';
 import { startCase } from 'lodash';
 import { useMemo } from 'react';
-import { useNavigate, useRouteError } from 'react-router-dom';
+import { useNavigate, useRouteError } from 'react-router';
 import { HTTP_STATUS } from '../../constants';
 import { ValidationErrorResponse } from '../../types';
 import { NavigationBack } from '../common/Navigation/NavigationBack.component';

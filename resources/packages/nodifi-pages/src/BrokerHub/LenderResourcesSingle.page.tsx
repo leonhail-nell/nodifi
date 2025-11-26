@@ -11,7 +11,7 @@ import {
   useLenderResources,
 } from '@nodifi/ui';
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { BusinessContactsProps, IndividualContactsData } from './BrokerHub.page';
 
 const LenderResourcesSingle = () => {

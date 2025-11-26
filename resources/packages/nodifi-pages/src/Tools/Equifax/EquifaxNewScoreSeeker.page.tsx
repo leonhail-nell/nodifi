@@ -29,7 +29,7 @@ import {
 import { getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router';
 import { z } from 'zod';
 
 const newScoreSeekerReportSchema = z.object({

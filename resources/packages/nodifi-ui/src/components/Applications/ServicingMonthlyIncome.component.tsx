@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableContainer, TableFooter, TableHead } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetServicingDetails } from '../../hooks';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 

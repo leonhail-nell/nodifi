@@ -1,6 +1,6 @@
 import { PageLoader, useApplication, useAuthTokenContext, useCurrentUser, useGetLenderFlow } from '@nodifi/ui';
 import { ReactElement, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const SubmitToLender = (): ReactElement => {
   const { authToken } = useAuthTokenContext();

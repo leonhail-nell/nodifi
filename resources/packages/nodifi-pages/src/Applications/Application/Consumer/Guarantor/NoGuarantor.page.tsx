@@ -2,7 +2,7 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import { Button, Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { PageContainer, PageContent } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const NoGuarantor = () => {
   const { application } = useParams();

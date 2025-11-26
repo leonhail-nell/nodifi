@@ -3,7 +3,7 @@ import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal, expensesFrequencyOptions, situationOptions } from '../../../constants';
 import { useDeleteAccommodationExpenses, useEditAccommodationExpenses, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers';

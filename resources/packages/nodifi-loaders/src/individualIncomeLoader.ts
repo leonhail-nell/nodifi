@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { redirect } from 'react-router-dom';
+import { redirect } from 'react-router';
 
 interface IndividualIncomeLoaderProps {
   queryClient: QueryClient;

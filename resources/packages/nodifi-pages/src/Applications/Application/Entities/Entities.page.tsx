@@ -1,6 +1,6 @@
 import { PageLoader, RoleTree, useCurrentUser, useNode } from '@nodifi/ui';
 import { Dispatch, SetStateAction, useEffect, useMemo } from 'react';
-import { useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
 

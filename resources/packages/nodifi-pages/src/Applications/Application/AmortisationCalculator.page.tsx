@@ -28,7 +28,7 @@ import {
 import { StructuredPaymentPeriodsRequest } from '@nodifi/ui/src/hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const AmortisationCalculator = () => {
   const { application } = useParams();

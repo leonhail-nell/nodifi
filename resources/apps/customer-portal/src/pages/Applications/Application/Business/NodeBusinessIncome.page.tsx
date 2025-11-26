@@ -22,7 +22,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const NodeBusinessIncome = () => {
   const ignoreValidationBlockRef = useRef(false);

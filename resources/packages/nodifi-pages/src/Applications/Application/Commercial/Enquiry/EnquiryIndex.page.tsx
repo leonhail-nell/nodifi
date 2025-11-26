@@ -1,6 +1,6 @@
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EditEnquiryForm, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EnquiryIndex = () => {
   const { application } = useParams();

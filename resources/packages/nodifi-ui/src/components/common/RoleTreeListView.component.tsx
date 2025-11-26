@@ -4,7 +4,7 @@ import TableRowsIcon from '@mui/icons-material/TableRows';
 import { Button, List, Stack, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useRoleTreeViewModeContext } from '../../providers';
 import { RoleTreeListNode } from './RoleTreeListNode.component';
 

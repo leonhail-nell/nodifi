@@ -18,7 +18,7 @@ import {
 import { deepFlatten } from '@nodifi/utils';
 import { find } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router';
 
 const AddAssetsAndLiabilities = () => {
   const { application, structure, node: nodeId, person } = useParams();

@@ -1,6 +1,6 @@
 import { Box, Card, Stack, Typography } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 interface ContactCardProps extends ComponentPropsWithoutRef<typeof Card> {
   name: string;

@@ -2,7 +2,7 @@ import { FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
 import { NodifiInsights } from '@nodifi/insights';
 import { InsightsEnumsInsightType, NodifiEnumValuesState } from '@nodifi/types';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useFeatureAccess } from '../../../hooks';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
 import { InsightsThemeProvider } from '../../../themes';

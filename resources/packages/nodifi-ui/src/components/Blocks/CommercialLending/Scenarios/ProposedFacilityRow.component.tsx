@@ -1,7 +1,7 @@
 import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Box, IconButton, TableCell, TableRow, Typography } from '@mui/material';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Motion } from '../../../common/Motion';
 import { TableRowCollapse } from '../../../Tables/TableRowCollapse.component';
 

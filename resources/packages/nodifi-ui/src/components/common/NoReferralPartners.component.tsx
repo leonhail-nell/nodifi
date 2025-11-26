@@ -1,6 +1,6 @@
 import { Button, Stack, Typography } from '@mui/material';
 import { marketplace as paths } from '@nodifi/paths/shared/marketplace.paths';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { PageContainer } from './Page/PageContainer.component';
 
 interface NoReferralPartnersProps {

@@ -4,7 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsQuoteSourceType, NodifiEnumValuesAppLoanType, TypeOfEnumsQuoteSourceType } from '@nodifi/types';
 import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useApplication, useCreateApplicationQuote } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { NavigationCard } from '../Cards/NavigationCard.component';

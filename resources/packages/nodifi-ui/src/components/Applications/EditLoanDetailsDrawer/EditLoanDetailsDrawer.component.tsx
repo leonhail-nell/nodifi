@@ -10,7 +10,7 @@ import {
 } from '@nodifi/types';
 import { ReactNode, useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../../constants';
 import {
   useApplication,

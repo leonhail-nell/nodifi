@@ -3,7 +3,7 @@ import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFinancialInstitution } from '@nodifi/types';
 import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { expensesFrequencyOptions } from '../../../constants';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';

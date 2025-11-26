@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { defaultStatementOfPositionItem, Modal } from '../../constants';
 import { useModal, useStatementOfPositionPrefillPersonAssetsLiabilities } from '../../hooks';
 import { statementOfPositionMap } from '../../hooks/StatementOfPosition/useGetStatementOfPositionCalculator';

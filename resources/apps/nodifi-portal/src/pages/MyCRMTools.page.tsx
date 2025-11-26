@@ -1,5 +1,5 @@
 import { CRMTools, LayoutGrid, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const MyCRMTools = () => {
   return (

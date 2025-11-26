@@ -1,7 +1,7 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { Control, UseFormGetValues, UseFormRegister, UseFormResetField, UseFormSetValue } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { UseStepperReturn } from '../../hooks/useStepper';
 import { QuoteFormSchemaType } from '../../schemas';
 import { QuoteWizardStepper, QuoteWizardSteps } from '../../types';

@@ -40,7 +40,7 @@ import { getServerError, isLender } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();

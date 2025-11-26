@@ -6,7 +6,7 @@ import {
 } from '@nodifi/types';
 import { kebabCase } from 'lodash';
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { IndustryNameMap } from '../../constants';
 import { useBrokerHubContext } from '../../providers';
 import { NavigationCard } from '../Cards/NavigationCard.component';

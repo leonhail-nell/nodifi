@@ -2,7 +2,7 @@ import { Stack, Tab, Tabs } from '@mui/material';
 import { EditFinancialAnalysisSchemaType, useBusiness, useFinancialAnalysis, useNode, useRoleTree } from '@nodifi/ui';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, Outlet, useParams } from 'react-router-dom';
+import { Link, Outlet, useParams } from 'react-router';
 
 const FinancialAnalysisLayout = () => {
   const [currentTab, setCurrentTab] = useState<string | false>(false);

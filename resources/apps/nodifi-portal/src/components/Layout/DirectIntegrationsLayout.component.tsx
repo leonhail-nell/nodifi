@@ -8,7 +8,7 @@ import {
   useGetCurrentDirectIntegration,
   useValidatedParams,
 } from '@nodifi/ui';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 
 export const DirectIntegrationsLayout = () => {
   const { application } = useValidatedParams('application');

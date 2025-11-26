@@ -1,7 +1,7 @@
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { fetchApplicationType } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { redirect } from 'react-router-dom';
+import { redirect } from 'react-router';
 
 export interface ApplicationLoaderProps {
   queryClient: QueryClient;

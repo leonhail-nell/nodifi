@@ -1,5 +1,5 @@
 import { Stack, Typography } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetLoanSpecificDetails } from '../../../hooks';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';

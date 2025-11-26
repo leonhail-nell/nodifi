@@ -3,7 +3,7 @@ import { useAuth } from '@nodifi/auth';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { PageTitleMeta, TwoFactorAuthenticationForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const TwoFactorAuthentication = () => {
   const { twoFactorChallenge } = useAuth();

@@ -1,6 +1,6 @@
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { convertModule } from '@nodifi/utils';
-import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 
 export const individualsRoutes = (): RouteObject[] => [
   {

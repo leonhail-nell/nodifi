@@ -17,7 +17,7 @@ import {
   useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const CreateAssetsAndLiabilities = () => {
   const navigate = useNavigate();

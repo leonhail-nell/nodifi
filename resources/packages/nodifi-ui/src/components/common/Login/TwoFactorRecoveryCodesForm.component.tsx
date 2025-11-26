@@ -3,7 +3,7 @@ import ContentCopy from '@mui/icons-material/ContentCopy';
 import { Alert, Box, Button, FormControlLabel, Grid2 as Grid, Stack, Tooltip, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { twoFactoryRecoveryCodesFormSchema } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
 

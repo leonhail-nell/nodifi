@@ -30,7 +30,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const PersonDetails = () => {
   const ignoreValidationBlockRef = useRef(false);

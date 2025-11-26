@@ -3,7 +3,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { ReferralHubAgreementCreateErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { Navigate, RouteObject } from 'react-router';
 
 export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {

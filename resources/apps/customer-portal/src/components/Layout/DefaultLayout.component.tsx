@@ -2,7 +2,7 @@ import { navigationItems } from '@/constants/navigation';
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation } from '@nodifi/ui';
-import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { Outlet, ScrollRestoration } from 'react-router';
 
 export const DefaultLayout = () => {
   const { logout } = useAuth();

@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { LenderResource } from '@nodifi/types';
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { LenderLogos, LoadingStatus } from '../../constants';
 import { useLenderResources } from '../../hooks';
 import { KeyOfLenderLogos } from '../../types';

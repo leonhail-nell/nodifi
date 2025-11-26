@@ -9,7 +9,7 @@ import {
   useBankStatementClientExperienceDetails,
   useNavigation,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const ViewBankStatementRequest = () => {
   const navigate = useNavigate();

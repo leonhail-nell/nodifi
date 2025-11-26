@@ -22,7 +22,7 @@ import {
 import { addExistingBusiness, addNewBusiness } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Location, useLocation, useNavigate } from 'react-router-dom';
+import { Location, useLocation, useNavigate } from 'react-router';
 
 const AddBusinessNode = () => {
   const navigate = useNavigate();

@@ -3,7 +3,7 @@ import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
 import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useFinancialAnalysis } from '../../../hooks';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { FinancialAnalysisTableData } from '../../../types';

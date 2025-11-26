@@ -1,6 +1,6 @@
 import { Box, Stack, styled, Typography } from '@mui/material';
 import { AuthFooter } from '@nodifi/ui';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 
 const HighlightedLineTypography = styled(Typography)(() => ({
   display: 'inline',

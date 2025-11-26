@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { useMatches } from 'react-router-dom';
+import { useMatches } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRouteHandle } from '../../hooks/useRouteHandle';
 import type { RouteHandle } from '../../types/route';
@@ -28,6 +28,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/test',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: undefined,
       },
       {
@@ -35,6 +36,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/test/nested',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: undefined,
       },
     ]);
@@ -57,6 +59,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/test',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: routeHandle,
       },
     ]);
@@ -84,6 +87,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: handle1,
       },
       {
@@ -91,6 +95,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent/child',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: handle2,
       },
     ]);
@@ -120,6 +125,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/user',
         params: {},
         data: routeData,
+        loaderData: routeData,
         handle: handleFunction,
       },
     ]);
@@ -154,6 +160,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: staticHandle,
       },
       {
@@ -161,6 +168,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent/child',
         params: {},
         data: routeData,
+        loaderData: routeData,
         handle: handleFunction,
       },
     ]);
@@ -190,6 +198,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/applications',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: handle1,
       },
       {
@@ -197,6 +206,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/applications/details',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: handle2,
       },
     ]);
@@ -225,6 +235,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: handle1,
       },
       {
@@ -232,6 +243,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent/middle',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: undefined,
       },
       {
@@ -239,6 +251,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/parent/middle/child',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: handle3,
       },
     ]);
@@ -265,6 +278,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/test',
         params: {},
         data: null,
+        loaderData: null,
         handle: handleFunction,
       },
     ]);
@@ -301,6 +315,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: rootHandle,
       },
       {
@@ -308,6 +323,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/layout',
         params: {},
         data: layoutData,
+        loaderData: layoutData,
         handle: layoutHandleFunction,
       },
       {
@@ -315,6 +331,7 @@ describe('useRouteHandle hook', () => {
         pathname: '/layout/page',
         params: {},
         data: undefined,
+        loaderData: undefined,
         handle: pageHandle,
       },
     ]);

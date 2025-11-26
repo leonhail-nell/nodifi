@@ -4,7 +4,7 @@ import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { PageLoader, useEntityStructureLayoutRoute, useRoleTree } from '@nodifi/ui';
 import { useState } from 'react';
-import { Link, Outlet, useParams } from 'react-router-dom';
+import { Link, Outlet, useParams } from 'react-router';
 
 const EntityStructureRoleTreeLayout = () => {
   const { application } = useParams();

@@ -1,7 +1,7 @@
 import { Autocomplete, FormControlLabel, Stack, TextField } from '@mui/material';
 import { useEffect, useMemo } from 'react';
 import { Controller, useFormContext, useFormState } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { usePaginatedScenarios } from '../../../hooks';
 import { CreditPaperContentSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';

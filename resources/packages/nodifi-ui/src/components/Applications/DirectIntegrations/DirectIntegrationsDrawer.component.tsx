@@ -2,7 +2,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BaseDrawer, Logo, PageLoader, StyledTableRow } from '../../../components';
 import { BaseDrawerSizes, LenderLogosFromSlug, Modal } from '../../../constants';
 import { useGetSupportedDirectIntegrations, useModal } from '../../../hooks';

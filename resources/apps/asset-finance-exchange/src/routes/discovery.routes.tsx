@@ -2,7 +2,7 @@ import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { ErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 import { businessIncomeLoader } from './loaders/businessIncomeLoader';
 import { discoveryLoader } from './loaders/discoveryLoader';
 import { roleTreeEditDetailsLoader } from './loaders/roleTreeEditDetailsLoader';

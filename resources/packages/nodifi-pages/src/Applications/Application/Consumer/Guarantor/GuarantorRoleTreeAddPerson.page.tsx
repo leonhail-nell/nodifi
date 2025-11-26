@@ -18,7 +18,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router';
 
 const GuarantorRoleTreeAddPerson = () => {
   const { application } = useParams();

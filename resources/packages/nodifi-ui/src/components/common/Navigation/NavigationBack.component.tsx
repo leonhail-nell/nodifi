@@ -1,6 +1,6 @@
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import { Button, ButtonProps, Stack, StackProps } from '@mui/material';
-import { Link, To } from 'react-router-dom';
+import { Link, To } from 'react-router';
 
 interface NavigationBackProps extends StackProps {
   to?: To;

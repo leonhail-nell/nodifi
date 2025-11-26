@@ -1,7 +1,7 @@
 import PostAddOutlined from '@mui/icons-material/PostAddOutlined';
 import { marketplace as paths } from '@nodifi/paths/shared/marketplace.paths';
 import { LayoutGrid, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const NewReferral = () => {
   return (

@@ -4,7 +4,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { BankStatementErrorBoundary } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router';
 
 export const bankStatementsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {

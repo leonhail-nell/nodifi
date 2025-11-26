@@ -19,7 +19,7 @@ import {
 import { addExistingSpv, addSpv } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router';
 
 const AddSpv = () => {
   const { application } = useParams();

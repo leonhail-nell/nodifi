@@ -20,7 +20,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const Expenses = () => {
   const ignoreValidationBlockRef = useRef(false);

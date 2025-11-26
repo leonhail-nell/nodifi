@@ -4,7 +4,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
-import { redirect, RouteObject } from 'react-router-dom';
+import { redirect, RouteObject } from 'react-router';
 
 export const directIntegrationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {

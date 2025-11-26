@@ -14,7 +14,7 @@ import {
 } from '@nodifi/ui';
 import { updateDocumentTitle } from '@nodifi/utils';
 import { ReactElement, useMemo } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router';
 
 const CreditPapersIndex = (): ReactElement => {
   const { application } = useParams();

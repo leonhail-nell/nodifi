@@ -34,7 +34,7 @@ import { getServerError } from '@nodifi/utils';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();

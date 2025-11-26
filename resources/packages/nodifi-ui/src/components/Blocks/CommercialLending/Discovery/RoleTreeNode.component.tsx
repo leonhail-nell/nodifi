@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams, useRevalidator } from 'react-router-dom';
+import { useNavigate, useParams, useRevalidator } from 'react-router';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';
 import { useDeleteNode } from '../../../../hooks';
 import { useNotifications } from '../../../../providers/NotificationsProvider';

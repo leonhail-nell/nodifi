@@ -12,7 +12,7 @@ import {
 import { formatCurrency } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { IncomeSplitFormSchemaType, IndividualIncomeDetailsFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../../Forms/CurrencyField.component';

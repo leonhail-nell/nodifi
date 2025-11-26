@@ -1,7 +1,7 @@
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationErrorBoundary } from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 import { creditPapersRoutes } from './creditPapers.routes';
 import { discoveryRoutes } from './discovery.routes';
 import { enquiryRoutes } from './enquiry.routes';

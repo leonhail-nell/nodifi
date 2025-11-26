@@ -1,6 +1,6 @@
 import { PageContainer, PageContent, PageLoader, RoleTreeFlow, useNode } from '@nodifi/ui';
 import { Dispatch, SetStateAction, useEffect } from 'react';
-import { useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router';
 import 'reactflow/dist/style.css';
 const RoleTreeIndex = () => {
   const { application, structure } = useParams();

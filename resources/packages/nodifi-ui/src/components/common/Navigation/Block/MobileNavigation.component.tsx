@@ -4,7 +4,7 @@ import Menu from '@mui/icons-material/Menu';
 import { Box, IconButton, Stack, styled, Typography } from '@mui/material';
 import { NavigationProps } from '@nodifi/types';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { EasingValue } from '../../../../constants';
 import { useRouteMatch } from '../../../../hooks/useRouteMatch';
 import { Motion } from '../../Motion';

@@ -45,7 +45,7 @@ import {
 import { DocumentCollectionRequestConfiguration } from '@nodifi/ui/src/components/Applications/DocumentCollectionRequestsDrawer/DocumentCollectionRequestConfiguration.component';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const ClientPortalConfiguration = () => {
   const { application } = useValidatedParams('application');

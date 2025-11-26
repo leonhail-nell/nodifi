@@ -3,7 +3,7 @@ import { useAuth } from '@nodifi/auth';
 import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { TwoFactorRecoveryCodeForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const TwoFactorRecoveryCodePage = () => {
   const { twoFactorChallenge } = useAuth();

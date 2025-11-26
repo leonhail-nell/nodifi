@@ -1,6 +1,6 @@
 import { Stack } from '@mui/material';
 import { useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../../../constants';
 import { useModal, useNode } from '../../../../hooks';
 import { AddressHistory, AddressHistoryProps } from '../../People/AddressHistory.component';

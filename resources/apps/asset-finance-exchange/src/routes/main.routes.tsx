@@ -1,7 +1,7 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
-import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import { crmLoader } from '@nodifi/loaders';
@@ -14,7 +14,7 @@ import {
 } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router';
 import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authenticationRoutes.routes';
 import { newReferralRoutes } from './newReferral.routes';

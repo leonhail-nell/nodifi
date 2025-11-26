@@ -6,7 +6,7 @@ import {
 } from '@nodifi/types';
 import { ensurePersonOrBusinessKindId } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import {
   BusinessEntityNavigationItems,
   BusinessNavigationItems,

@@ -6,7 +6,7 @@ import { NodifiInsights } from '@nodifi/insights';
 import { InsightsEnumsInsightType, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { format } from 'date-fns';
 import { forwardRef, MutableRefObject, useCallback, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { DateFormat } from '../../../constants';
 import { useFeatureAccess } from '../../../hooks';
 import { InsightsThemeProvider } from '../../../themes';

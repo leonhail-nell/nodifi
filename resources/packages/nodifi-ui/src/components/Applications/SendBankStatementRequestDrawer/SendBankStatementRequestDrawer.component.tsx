@@ -21,7 +21,7 @@ import {
 import { BankStatementsEnumsRequestType, BankStatementsEnumsStatementPeriod } from '@nodifi/types';
 import { Children, cloneElement, isValidElement, useCallback, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BaseDrawerSizes, MAX_SELECTED_INDIVIDUALS, Modal } from '../../../constants';
 import {
   useApplicationType,

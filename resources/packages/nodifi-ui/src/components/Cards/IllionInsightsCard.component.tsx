@@ -1,6 +1,6 @@
 import InsightsIcon from '@mui/icons-material/Insights';
 import { Button, Stack } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BankStatementLogos, Modal } from '../../constants';
 import { useApplicationType, useGetBankStatementInsights, useModal } from '../../hooks';
 import { IllionThemeProvider } from '../../themes';

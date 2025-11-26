@@ -24,7 +24,7 @@ import {
   useValidatedParams,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 
 const IndividualApplicationHome = () => {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { ProductType } from '../../constants';
 import { useGetSecurities, useValidatedParams } from '../../hooks';
 import { QuotePurchaseTotals } from '../../types';

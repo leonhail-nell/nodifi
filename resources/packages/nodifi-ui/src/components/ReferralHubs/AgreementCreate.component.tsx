@@ -4,7 +4,7 @@ import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Modal } from '../../constants';
 import { useCurrentUser, useExecuteReferralHubAgreement, useModal } from '../../hooks';
 import { ReferralHubAgreementSchemaType, referralHubAgreementSchema } from '../../schemas';

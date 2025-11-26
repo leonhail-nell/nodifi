@@ -3,7 +3,7 @@ import { Button, Stack, Typography } from '@mui/material';
 import { NodifiInsights, NodifiInsightsItem } from '@nodifi/insights';
 import { InsightsEnumsInsightType, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useFeatureAccess, useIncomes } from '../../../hooks';
 import { InsightsThemeProvider } from '../../../themes';
 import { IncomeSummary } from '../../Blocks/Income/IncomeSummary.component';

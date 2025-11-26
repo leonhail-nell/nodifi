@@ -7,7 +7,7 @@ import {
   useApplicationType,
   useGetApplicationFiles,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const Documents = () => {
   const navigate = useNavigate();

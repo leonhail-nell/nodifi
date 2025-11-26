@@ -16,7 +16,7 @@ import {
   useEquifaxIntegration,
 } from '@nodifi/ui';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router';
 
 const PeopleIndex = () => {
   const navigate = useNavigate();

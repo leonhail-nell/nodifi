@@ -4,7 +4,7 @@ import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { endOfQuarter, format } from 'date-fns';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { z } from 'zod';
 import { DateFormat } from '../constants';
 import { businessActivityStatementFormSchema, partySchema } from '../schemas';

@@ -1,6 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetPayoutDetails } from '../../hooks';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';

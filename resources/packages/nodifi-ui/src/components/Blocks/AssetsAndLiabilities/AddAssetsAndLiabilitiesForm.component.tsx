@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { useApplicationType, useCreateAssetWithLiability, useGetUnmappedLiabilities } from '../../../hooks';
 import { useNotifications, usePlatformContext } from '../../../providers';
 import {

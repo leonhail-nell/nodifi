@@ -1,7 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import { Button, Stack } from '@mui/material';
 import { FeasibilityTable, PageContentActions } from '@nodifi/ui';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const Feasibility = () => {
   return (

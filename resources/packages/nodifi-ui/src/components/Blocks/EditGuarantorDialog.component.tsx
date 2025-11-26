@@ -1,7 +1,7 @@
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useForm } from 'react-hook-form';
-import { useParams, useRevalidator } from 'react-router-dom';
+import { useParams, useRevalidator } from 'react-router';
 import { useUpdateGuarantor } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';

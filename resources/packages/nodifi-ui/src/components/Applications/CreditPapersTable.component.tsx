@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { DateFormat } from '../../constants';
 import {
   useApplication,

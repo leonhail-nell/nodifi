@@ -16,7 +16,7 @@ import {
 import { useIsMutating } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { ReactElement, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const CreditPaperExport = (): ReactElement => {
   const { application, creditPaper: creditPaperId } = useParams();

@@ -23,7 +23,7 @@ import {
 import { addExistingPerson, addNewPerson } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Location, useLocation, useNavigate } from 'react-router-dom';
+import { Location, useLocation, useNavigate } from 'react-router';
 
 const AddPersonNode = () => {
   const navigate = useNavigate();

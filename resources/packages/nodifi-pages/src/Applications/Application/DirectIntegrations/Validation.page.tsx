@@ -30,7 +30,7 @@ import {
   useValidatedParams,
 } from '@nodifi/ui';
 import { MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 type ValidationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 'divider'> & {
   label: string;

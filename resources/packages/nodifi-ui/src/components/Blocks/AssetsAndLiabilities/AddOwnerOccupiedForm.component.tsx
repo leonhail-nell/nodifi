@@ -3,7 +3,7 @@ import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { useApplicationType, useCreateOwnerOccupiedProperty, useGetUnmappedLiabilities } from '../../../hooks';
 import { useNotifications, usePlatformContext } from '../../../providers';
 import {

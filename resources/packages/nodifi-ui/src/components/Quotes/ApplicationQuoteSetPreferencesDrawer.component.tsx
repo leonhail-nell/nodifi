@@ -10,7 +10,7 @@ import {
 import { getServerError, itemDoesNotExist } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal, ProductType } from '../../constants';
 import { useModal, useSaveBidPreference, useSaveBidSecondaryPreference, useSaveCpddPreference } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';

@@ -29,7 +29,7 @@ import {
 import { getServerError } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const QuoteResultsPage = () => {
   const { id } = useParams();

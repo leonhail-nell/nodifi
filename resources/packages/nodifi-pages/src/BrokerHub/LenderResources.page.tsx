@@ -9,7 +9,7 @@ import {
   PageTitle,
   useRouteLoaderData,
 } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const LenderResources = () => {
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.brokerHub.lenderResources.path);

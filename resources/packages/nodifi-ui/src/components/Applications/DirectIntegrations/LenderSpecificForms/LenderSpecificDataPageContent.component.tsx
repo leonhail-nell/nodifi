@@ -6,7 +6,7 @@ import {
   TypeOfEnablementDirectIntegrationsEnumsLenderSpecificForm,
 } from '@nodifi/types';
 import { ComponentType, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   useGetDirectIntegration,
   useGetLenderSpecificData,

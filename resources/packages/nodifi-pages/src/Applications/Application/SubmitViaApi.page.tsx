@@ -12,7 +12,7 @@ import {
   useSubmitToLender,
 } from '@nodifi/ui';
 import { ReactElement, useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const SubmitViaApi = (): ReactElement => {
   const { application } = useParams();

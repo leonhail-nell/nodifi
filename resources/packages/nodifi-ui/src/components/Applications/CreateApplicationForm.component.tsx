@@ -4,7 +4,7 @@ import { t } from '@nodifi/i18n';
 import { EnumsApplicationsApplicationFormType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { productTypeOptionsForApplication } from '../../constants';
 import { useAccessibleUsers, useCreateApplication, useCurrentUser } from '../../hooks';
 import { useNotifications } from '../../providers';

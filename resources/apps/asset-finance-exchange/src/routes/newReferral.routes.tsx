@@ -3,7 +3,7 @@ import { crmLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { redirect, RouteObject } from 'react-router-dom';
+import { redirect, RouteObject } from 'react-router';
 
 export const newReferralRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {

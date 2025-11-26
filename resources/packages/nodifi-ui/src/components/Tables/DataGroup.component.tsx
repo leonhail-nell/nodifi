@@ -6,7 +6,7 @@ import { Box, Button, Card, Chip, Stack, Typography } from '@mui/material';
 import { DataGroupProps, GroupItem } from '@nodifi/types';
 import { isNull } from '@nodifi/utils';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { DataGroupItem } from './DataGroupItem.component';
 
 export const DataGroup = ({ keys, data, filter, isQuote = false }: DataGroupProps) => {

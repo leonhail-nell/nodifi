@@ -3,7 +3,7 @@ import { useAuth } from '@nodifi/auth';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { PageTitleMeta, ResetPasswordForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 const ResetPasswordPage = () => {
   const { resetPassword } = useAuth();

@@ -3,7 +3,7 @@ import { Stack } from '@mui/material';
 import { NodifiEnumKindsAsset } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import {
   useApplicationType,
   useDeleteAsset,

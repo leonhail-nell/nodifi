@@ -1,7 +1,7 @@
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { Box, Button, Stack, Tooltip, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useRevokeDocumentCollectionRequests } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 

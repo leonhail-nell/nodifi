@@ -15,7 +15,7 @@ import {
   useModal,
   useSendAgreementApproval,
 } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const ReferralHubAgreementCreate = () => {
   const { id } = useParams();

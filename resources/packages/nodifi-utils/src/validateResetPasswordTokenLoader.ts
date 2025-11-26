@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { LoaderFunctionArgs, redirect } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect } from 'react-router';
 
 interface ValidateResetPasswordTokenLoaderParams extends LoaderFunctionArgs {
   loginPath: string;

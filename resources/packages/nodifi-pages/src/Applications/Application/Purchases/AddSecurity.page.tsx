@@ -28,7 +28,7 @@ import {
 import { getKindById, handleChangeSearchTerm } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const AddSecurity = () => {
   const { application } = useParams();

@@ -2,7 +2,7 @@ import { GuarantorRoleTreeLayout } from '@/components/Layout/GuarantorRoleTreeLa
 import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 import { businessIncomeLoader } from './loaders/businessIncomeLoader';
 import { guarantorLoader } from './loaders/guarantorLoader';
 import { roleTreeEditDetailsLoader } from './loaders/roleTreeEditDetailsLoader';

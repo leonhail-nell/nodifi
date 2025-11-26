@@ -4,7 +4,7 @@ import { introducerPortalPaths as paths } from '@nodifi/paths/apps/introducer-po
 import { PageTitleMeta, TwoFactorRecoveryCodeForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const TwoFactorRecoveryCode = () => {
   const { twoFactorChallenge } = useAuth();

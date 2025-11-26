@@ -1,7 +1,7 @@
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation } from '@nodifi/ui';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { navigationItems } from '../../constants/navigation';
 
 export const DefaultLayout = () => {

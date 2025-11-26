@@ -9,7 +9,7 @@ import {
 } from '@nodifi/types';
 import { booleanToYesNoString, formatNumber } from '@nodifi/utils';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { LenderLogosFromSlug } from '../../constants';
 import { useGetLoanSpecificDetails } from '../../hooks';
 import { KeyValue } from '../common/KeyValue.component';

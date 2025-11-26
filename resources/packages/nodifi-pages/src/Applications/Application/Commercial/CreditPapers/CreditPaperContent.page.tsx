@@ -20,7 +20,7 @@ import {
 } from '@nodifi/ui';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const CreditPaperContent = (): ReactElement => {
   const navigate = useNavigate();

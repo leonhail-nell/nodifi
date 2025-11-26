@@ -13,7 +13,7 @@ import {
 } from '@nodifi/ui';
 import { startCase } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useMatch, useNavigate, useParams } from 'react-router-dom';
+import { Link, useMatch, useNavigate, useParams } from 'react-router';
 
 const IncomeIndex = () => {
   const navigate = useNavigate();

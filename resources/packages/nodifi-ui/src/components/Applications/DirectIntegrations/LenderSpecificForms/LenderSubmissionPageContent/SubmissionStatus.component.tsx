@@ -15,7 +15,7 @@ import { NodifiEnumValuesLenderSubmissionStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { DateFormat } from '../../../../../constants';
 import { useGetLenderSubmission, useValidatedParams } from '../../../../../hooks';
 import { KeyValue } from '../../../../common/KeyValue.component';

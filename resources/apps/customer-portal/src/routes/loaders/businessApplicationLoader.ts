@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
-import { redirect } from 'react-router-dom';
+import { redirect } from 'react-router';
 import { ApplicationLoaderProps } from './applicationLoader';
 
 const fetchRoleTreeStructure = async ({ queryClient, application }: ApplicationLoaderProps) => {

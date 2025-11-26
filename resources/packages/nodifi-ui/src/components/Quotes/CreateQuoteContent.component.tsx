@@ -4,7 +4,7 @@ import Person from '@mui/icons-material/Person';
 import Quiz from '@mui/icons-material/Quiz';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { Modal } from '../../constants';
 import { useCurrentUser, useDeleteQuote, useGetQuoteTemplates, useModal } from '../../hooks';
 import { EmptyCard } from '../Cards/EmptyCard.component';

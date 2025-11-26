@@ -8,7 +8,7 @@ import {
 } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { DateFormat, EnablementApplicationStatusStageOptions, Modal } from '../../constants';
 import { useApplication, useChangeApplicationStatus, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';

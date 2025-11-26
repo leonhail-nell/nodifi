@@ -8,7 +8,7 @@ import {
   PageTitle,
   useEquifaxGetPPSRDetails,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EquifaxPPSRDetails = () => {
   const params = useParams();

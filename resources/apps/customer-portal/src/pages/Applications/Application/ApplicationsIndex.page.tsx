@@ -4,7 +4,7 @@ import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { LayoutGrid, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const ApplicationsIndex = () => {
   const { data: applications, isLoading } = useCustomerApplications();

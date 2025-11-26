@@ -8,7 +8,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { ApplicationErrorBoundary } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, RouteObject } from 'react-router';
 import { guarantorRoutes } from './guarantor.routes';
 
 export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [

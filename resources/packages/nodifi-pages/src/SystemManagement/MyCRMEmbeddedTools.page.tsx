@@ -3,7 +3,7 @@ import IntegrationInstructionsOutlined from '@mui/icons-material/IntegrationInst
 import { Stack } from '@mui/material';
 import { systemManagement as paths } from '@nodifi/paths/shared/systemManagement.paths';
 import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle, useFeatureAccess } from '@nodifi/ui';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 export const MyCRMEmbeddedToolsPage = () => {
   const { isAccessible } = useFeatureAccess();

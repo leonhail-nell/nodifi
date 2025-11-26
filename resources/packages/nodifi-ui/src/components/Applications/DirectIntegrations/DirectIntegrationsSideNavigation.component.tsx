@@ -7,7 +7,7 @@ import { TabContext, TabList } from '@mui/lab';
 import { Box, Divider, Stack, Tab, Typography } from '@mui/material';
 import { EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus } from '@nodifi/types';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router';
 import { Logo } from '../../../components';
 import { LenderLogosFromSlug } from '../../../constants';
 import { useApplication, useGetCurrentDirectIntegration } from '../../../hooks';

@@ -7,7 +7,7 @@ import { EnumsQuoteSourceType } from '@nodifi/types';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
 import { useOnInView } from 'react-intersection-observer';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { createActionsDisplayColumn, NodifiTable } from '..';
 import { Modal, PageRowDefault } from '../../constants';
 import { useDeleteLoanCalculator, useDeleteQuote, useGetQuotesInfinite, useModal } from '../../hooks';

@@ -3,7 +3,7 @@ import TabList from '@mui/lab/TabList';
 import { Button, Stack, Tab } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { truncate } from 'lodash';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import 'reactflow/dist/style.css';
 import { ConsolidatedGroupTab } from '../../../../constants';
 

@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { Logo, ThemeProvider } from '@nodifi/ui';
 import { getColorSwatches } from '@nodifi/utils';
-import { Outlet, useLoaderData } from 'react-router-dom';
+import { Outlet, useLoaderData } from 'react-router';
 import z from 'zod';
 
 export const ClientExperienceLayout = () => {

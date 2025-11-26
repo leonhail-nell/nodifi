@@ -14,7 +14,7 @@ import {
   useRoleTreeViewModeContext,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 
 export const BusinessTreeView = () => {
   const { application, structure } = useParams();

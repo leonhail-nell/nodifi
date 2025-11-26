@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import { useGetLenderSubmissionNotes, useModal, useUpdateLenderSubmissionNotes } from '../../../hooks';
 import { useNotifications } from '../../../providers';

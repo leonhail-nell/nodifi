@@ -25,7 +25,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EditKeyContact = () => {
   const { application, id } = useParams();

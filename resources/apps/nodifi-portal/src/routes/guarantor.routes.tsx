@@ -3,7 +3,7 @@ import { businessIncomeLoader, guarantorLoader, roleTreeEditDetailsLoader } from
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 
 export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {

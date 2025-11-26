@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useCreateSubmissionAcknowledgements } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { SubmissionAcknowledgementSchemaType, submissionAcknowledgementSchema } from '../../schemas';

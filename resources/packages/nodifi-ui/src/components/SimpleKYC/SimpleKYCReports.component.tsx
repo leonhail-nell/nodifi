@@ -18,7 +18,7 @@ import {
   styled,
 } from '@mui/material';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { LoadingStatus, SortOrder, TypeOfSortOrder } from '../../constants';
 import { SimpleKYCQuery, useSimpleKYC } from '../../hooks';
 import { useSimpleKYCContext } from '../../providers/SimpleKYCProvider';

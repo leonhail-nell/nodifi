@@ -1,5 +1,5 @@
 import { Button, Stack, Typography } from '@mui/material';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 
 export const ForgotPasswordSummary = ({ email }: { email: string }) => {
   const navigate = useNavigate();

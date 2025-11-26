@@ -4,7 +4,7 @@ import { NodifiInsights } from '@nodifi/insights';
 import { EnumsApplicationsBankruptcyClaimed, InsightsEnumsInsightType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import {
   BankruptcyPart9Options,
   BankruptcyStatusOptions,

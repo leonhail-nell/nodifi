@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../constants';
 import { useModal, usePrintBusinessApplication, usePrintBusinessApplicationConfig } from '../../hooks';
 import { PrintBusinessApplicationRequest } from '../../hooks/Applications/usePrintBusinessApplication';

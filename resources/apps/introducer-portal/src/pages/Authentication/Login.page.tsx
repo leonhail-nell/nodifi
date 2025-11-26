@@ -5,7 +5,7 @@ import { LoginForm, PageTitleMeta, ValidationErrorResponse } from '@nodifi/ui';
 import { isValidationError } from '@nodifi/utils';
 import { useMutation } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const Login = () => {
   const { login } = useAuth();

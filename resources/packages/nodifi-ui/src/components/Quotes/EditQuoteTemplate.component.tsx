@@ -6,7 +6,7 @@ import { Autocomplete, Box, Button, Stack, TextField, Typography } from '@mui/ma
 import { EnumsApplicationsProductType, EnumsFinancialMethod, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { BrokerageMethods, loanPurposeOptions, Modal } from '../../constants';
 import { useCreateQuote, useDeleteQuote, useEditQuote, useModal } from '../../hooks';
 import { quoteFormSchema, QuoteFormSchemaType } from '../../schemas';

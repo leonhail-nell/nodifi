@@ -6,7 +6,7 @@ import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../constants';
 import { useExistingPeople, useModal } from '../../hooks';
 import { SetPeopleSchemaType, setPeopleSchema } from '../../schemas';

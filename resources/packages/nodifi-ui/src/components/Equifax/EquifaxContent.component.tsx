@@ -5,7 +5,7 @@ import { Box, Button, Stack, Tab, Typography } from '@mui/material';
 import { EquifaxEnumsProduct } from '@nodifi/types';
 import reject from 'lodash/reject';
 import { useCallback, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import { EquifaxReportRouteMap, EquifaxTabs, Modal } from '../../constants';
 import { useCurrentUser, useEquifaxProducts, useModal } from '../../hooks';
 import { EquifaxThemeProvider } from '../../themes';

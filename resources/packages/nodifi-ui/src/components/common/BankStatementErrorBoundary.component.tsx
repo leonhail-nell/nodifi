@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import { useMemo } from 'react';
-import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useRouteError } from 'react-router';
 import { ClientExperienceBrandedMessage } from '../ClientExperience/ClientExperienceBrandedMessage.component';
 import { ClientExperienceHeroLayout } from '../ClientExperience/ClientExperienceHeroLayout.component';
 import { PageTitleMeta } from './Page/PageTitleMeta.component';

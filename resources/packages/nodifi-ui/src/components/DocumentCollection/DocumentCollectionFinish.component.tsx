@@ -3,7 +3,7 @@ import WarningAmberOutlined from '@mui/icons-material/WarningAmberOutlined';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { RefObject } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { DocumentCollectionFinishStates, TypeOfDocumentCollectionFinishStates } from '../../constants';
 import { usePlatformContext } from '../../providers';
 import { UploadedDocumentCollectionSubject } from '../../types';

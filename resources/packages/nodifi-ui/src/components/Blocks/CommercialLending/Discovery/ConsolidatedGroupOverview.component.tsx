@@ -4,7 +4,7 @@ import Settings from '@mui/icons-material/Settings';
 import { Button, Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useState } from 'react';
-import { Link, useNavigate, useParams, useRevalidator } from 'react-router-dom';
+import { Link, useNavigate, useParams, useRevalidator } from 'react-router';
 import { Modal } from '../../../../constants';
 import { useDeleteNode, useModal } from '../../../../hooks';
 import { useNotifications } from '../../../../providers/NotificationsProvider';

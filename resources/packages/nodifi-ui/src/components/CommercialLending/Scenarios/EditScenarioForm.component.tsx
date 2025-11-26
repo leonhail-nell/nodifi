@@ -1,6 +1,6 @@
 import { Stack, TextField } from '@mui/material';
 import { Control, Controller, UseFormRegister } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { CommercialEntitySchemaType, EditScenarioSchemaType } from '../../../schemas';
 import { BorrowingEntities } from '../../Blocks/CommercialLending/Scenarios/BorrowingEntities.component';
 import { CommentaryFields } from '../../Blocks/CommercialLending/Scenarios/CommentaryFields.component';

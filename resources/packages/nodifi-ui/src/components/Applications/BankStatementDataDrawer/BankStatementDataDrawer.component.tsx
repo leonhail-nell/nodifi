@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BaseDrawer, FieldWrapper } from '../../../components';
 import { BankStatementToggleOptions, Modal } from '../../../constants';
 import {

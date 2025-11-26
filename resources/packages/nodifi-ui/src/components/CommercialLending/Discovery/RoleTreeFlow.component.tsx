@@ -4,7 +4,7 @@ import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { getNodeTitle } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
 import {

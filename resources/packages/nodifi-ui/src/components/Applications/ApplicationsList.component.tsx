@@ -19,7 +19,7 @@ import { t } from '@nodifi/i18n';
 import { EnumsApplicationsListStatus, TypeOfEnumsApplicationsListStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { DateFormat, Modal, PageRowDefault } from '../../constants';
 import { useApplications, useDebounce, useDuplicateApplication, useFeatureAccess, useModal } from '../../hooks';
 import { ApplicationFilter, DefaultApplicationFilters, SortableFields } from '../../hooks/useApplications';

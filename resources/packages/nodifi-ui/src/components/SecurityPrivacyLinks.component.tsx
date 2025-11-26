@@ -1,6 +1,6 @@
 import OpenInNewIcon from '@mui/icons-material/OpenInNewOutlined';
 import { Stack, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 export const SecurityPrivacyLinks = () => {
   return (

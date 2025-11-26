@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { EnablementDirectIntegrationsEnumsDirectIntegrationStepStatus } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useGetCurrentDirectIntegration, useSubmitToLender, useValidatedParams } from '../../../../../hooks';
 import { useNotifications } from '../../../.././../providers';
 import { SubmissionStatus } from './SubmissionStatus.component';

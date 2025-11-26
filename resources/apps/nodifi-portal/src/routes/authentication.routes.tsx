@@ -1,7 +1,7 @@
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule } from '@nodifi/utils';
 import { validateResetPasswordTokenLoader } from '@nodifi/utils/src/validateResetPasswordTokenLoader';
-import { LoaderFunctionArgs } from 'react-router-dom';
+import { LoaderFunctionArgs } from 'react-router';
 
 export const authenticationRoutes = () => [
   {
@@ -25,14 +25,14 @@ export const authenticationRoutes = () => [
     lazy: async () => await import('@/pages/Authentication/TwoFactorSetup.page').then(convertModule()),
   },
   {
-    loader: async ({ request, params }: LoaderFunctionArgs) =>
-      validateResetPasswordTokenLoader({ loginPath: paths.login.href(), request, params }),
+    loader: async (args: LoaderFunctionArgs) =>
+      validateResetPasswordTokenLoader({ ...args, loginPath: paths.login.href() }),
     path: paths.resetPassword.path,
     lazy: async () => await import('@/pages/Authentication/ResetPassword.page').then(convertModule()),
   },
   {
-    loader: async ({ request, params }: LoaderFunctionArgs) =>
-      validateResetPasswordTokenLoader({ loginPath: paths.login.href(), request, params }),
+    loader: async (args: LoaderFunctionArgs) =>
+      validateResetPasswordTokenLoader({ ...args, loginPath: paths.login.href() }),
     path: paths.accountSetup.path,
     lazy: async () => await import('@/pages/Authentication/AccountSetup.page').then(convertModule()),
   },

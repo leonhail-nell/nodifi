@@ -1,6 +1,6 @@
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule } from '@nodifi/utils';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router';
 
 export const systemManagementRoutes = (): RouteObject[] => [
   {

@@ -4,7 +4,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, RouteObject } from 'react-router';
 import { businessRoutes } from './business.routes';
 import { commercialRoutes } from './commercial.routes';
 import { directIntegrationsRoutes } from './directIntegrations.routes';

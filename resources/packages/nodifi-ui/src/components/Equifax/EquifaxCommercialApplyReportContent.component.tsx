@@ -1,6 +1,6 @@
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import { format } from 'date-fns';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE } from '../../constants';
 import { ApplyReportResponse } from '../../hooks/Equifax/useEquifaxGetApplyReport';
 import { FileNotAvailable } from '../common/FileNotAvailable.component';

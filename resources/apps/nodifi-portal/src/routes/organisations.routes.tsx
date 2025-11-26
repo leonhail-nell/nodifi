@@ -1,5 +1,5 @@
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router';
 
 export const organisationsRoutes = (): RouteObject[] => [
   {

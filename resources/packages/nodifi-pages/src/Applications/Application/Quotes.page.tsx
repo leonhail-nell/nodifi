@@ -1,7 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import { Button } from '@mui/material';
 import { ApplicationQuotesTable, PageContainer, PageContent, PageContentActions } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const Quotes = () => {
   const navigate = useNavigate();

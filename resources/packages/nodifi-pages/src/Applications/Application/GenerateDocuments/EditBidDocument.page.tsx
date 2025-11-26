@@ -1,5 +1,5 @@
 import { EditBidDocumentContent, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 const EditBidDocument = () => {
   const location = useLocation();

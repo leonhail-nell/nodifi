@@ -21,7 +21,7 @@ import {
 import { addExistingPerson, addNewPerson } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, Location, useLocation, useNavigate, useParams } from 'react-router';
 
 const RoleTreeAddPerson = () => {
   const { application, node } = useParams();

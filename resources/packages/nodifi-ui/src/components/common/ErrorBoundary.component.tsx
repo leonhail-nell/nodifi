@@ -1,7 +1,7 @@
 import ErrorOutlined from '@mui/icons-material/ErrorOutlined';
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router';
 import { NavigationBack } from './Navigation/NavigationBack.component';
 import { PageContainer } from './Page/PageContainer.component';
 import { PageContent } from './Page/PageContent.component';

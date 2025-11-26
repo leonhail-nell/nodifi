@@ -3,7 +3,7 @@ import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 import { Button, Stack } from '@mui/material';
 import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../constants';
 import { useApplication, useModal } from '../../hooks';
 import { EditLenderSubmissionNotesDrawer } from './EditLenderSubmissionNotesDrawer/EditLenderSubmissionNotesDrawer.component';

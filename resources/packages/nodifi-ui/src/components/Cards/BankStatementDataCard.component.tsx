@@ -1,6 +1,6 @@
 import { Button, Stack } from '@mui/material';
 import { useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BankStatementDataDrawer, Logo, SendBankStatementRequestDrawer } from '../../components';
 import { BankStatementLogos, Modal } from '../../constants';
 import { useAutoApplyBankStatement, useGetMappedLivingExpenses, useModal, useNode } from '../../hooks';

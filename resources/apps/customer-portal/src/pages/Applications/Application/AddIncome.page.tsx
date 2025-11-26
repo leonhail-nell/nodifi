@@ -23,7 +23,7 @@ import {
 import { subDays } from 'date-fns';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router';
 
 const AddIncome = () => {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../../constants';
 import { useCopyAddressHistory, useCopyableAddressHistories, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers/NotificationsProvider';

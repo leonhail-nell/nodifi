@@ -1,5 +1,5 @@
 import { ApplicationDetailsContent, PageContainer, PageContent, PageLoader, useApplicationDetails } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const ApplicationDetails = () => {
   const { application } = useParams();

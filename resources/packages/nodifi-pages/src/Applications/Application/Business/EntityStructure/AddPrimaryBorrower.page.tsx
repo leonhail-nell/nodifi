@@ -18,7 +18,7 @@ import {
   useNotifications,
 } from '@nodifi/ui';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router';
 
 const AddPrimaryBorrower = () => {
   const { application } = useParams();

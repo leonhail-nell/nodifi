@@ -1,4 +1,4 @@
-import { useMatches } from 'react-router-dom';
+import { useMatches } from 'react-router';
 import { RouteHandle } from '../types/route';
 
 export const useRouteHandle = (): RouteHandle => {

@@ -4,7 +4,7 @@ import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { NodifiEnumValuesOccupancySituation, NodifiEnumValuesResidentialSituation } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { DateFormat, Modal } from '../../../constants';
 import { useCopyExistingAddress, useCopyableAddresses, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers/NotificationsProvider';

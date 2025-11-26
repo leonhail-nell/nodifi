@@ -3,7 +3,7 @@ import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { debounce } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetCalculatorApplicants, useWeightedAverageLeaseExpiry } from '../../hooks';
 import { WeightedAverageLeaseExpiryFormSchemaType } from '../../schemas';
 import { PropertiesAndLeasesTable } from './PropertiesAndLeasesTable.component';

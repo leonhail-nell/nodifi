@@ -27,7 +27,7 @@ import {
 import { FileRequestData } from '@nodifi/ui/src/hooks/DocumentCollection/useSequentialDocumentCollectionFileUpload';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const ViewDocumentCollectionRequest = () => {
   const navigate = useNavigate();

@@ -2,7 +2,7 @@ import { ApplicationProtectedRoute } from '@/components/common/ApplicationProtec
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { convertModule } from '@/utils/convertModule';
-import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
 import { ProtectedRoute } from '@nodifi/auth';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
@@ -13,7 +13,7 @@ import {
   RoleTreeViewModeProvider,
 } from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { LoaderFunctionArgs, Navigate, redirect, RouteObject, RouterProvider } from 'react-router';
 import { applicationLoader } from './loaders/applicationLoader';
 import { businessApplicationLoader } from './loaders/businessApplicationLoader';
 import { guarantorLoader } from './loaders/guarantorLoader';

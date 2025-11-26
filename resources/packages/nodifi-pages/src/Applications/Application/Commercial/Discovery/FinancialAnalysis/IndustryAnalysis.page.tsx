@@ -14,7 +14,7 @@ import {
 } from '@nodifi/ui';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router';
 
 const IndustryAnalysis = () => {
   const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();

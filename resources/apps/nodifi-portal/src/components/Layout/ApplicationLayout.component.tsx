@@ -13,7 +13,7 @@ import {
   useRoleTree,
 } from '@nodifi/ui';
 import { ReactElement, useMemo } from 'react';
-import { Outlet, useParams } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router';
 
 export const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();

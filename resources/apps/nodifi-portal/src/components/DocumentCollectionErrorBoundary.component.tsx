@@ -2,7 +2,7 @@ import { Typography } from '@mui/material';
 import { ClientExperienceBrandedMessage, ClientExperienceHeroLayout, PageTitleMeta } from '@nodifi/ui';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import { useMemo } from 'react';
-import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useRouteError } from 'react-router';
 
 export const DocumentCollectionErrorBoundary = () => {
   const error = useRouteError();

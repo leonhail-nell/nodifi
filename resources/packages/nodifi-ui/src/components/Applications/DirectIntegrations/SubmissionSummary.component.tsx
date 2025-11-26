@@ -1,7 +1,7 @@
 import { Stack } from '@mui/material';
 import { formatNumber } from '@nodifi/utils';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { KeyValue, LayoutGrid } from '../../../components';
 import { useGetCurrentDirectIntegration } from '../../../hooks';
 

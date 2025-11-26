@@ -7,7 +7,7 @@ import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
 import { Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useFeatureAccess } from '../hooks';
 import { NavigationCard } from './Cards/NavigationCard.component';
 import { LayoutGrid } from './common/LayoutGrid/LayoutGrid';

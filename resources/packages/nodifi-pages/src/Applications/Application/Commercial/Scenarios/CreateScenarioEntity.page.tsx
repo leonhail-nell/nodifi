@@ -13,7 +13,7 @@ import {
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const CreateScenarioEntity = () => {
   const { application, scenario } = useParams();

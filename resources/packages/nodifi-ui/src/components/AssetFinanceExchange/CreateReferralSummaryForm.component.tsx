@@ -3,7 +3,7 @@ import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesLoanType } from '@nodifi/types';
 import { formatCurrency } from '@nodifi/utils';
 import { useFormContext } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { CreateReferralWizardSchemaType } from '../../schemas';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';

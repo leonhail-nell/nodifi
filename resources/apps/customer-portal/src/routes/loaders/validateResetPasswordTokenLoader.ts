@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
-import { LoaderFunctionArgs, redirect } from 'react-router-dom';
+import { LoaderFunctionArgs, redirect } from 'react-router';
 
 export const validateResetPasswordTokenLoader = async ({ params, request }: LoaderFunctionArgs) => {
   const { token } = params;

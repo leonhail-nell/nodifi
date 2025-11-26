@@ -1,6 +1,6 @@
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { ButtonBase, Chip, Stack, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 type BankStatementNavButtonProps = {
   bankStatementRequest: App.BankStatements.Data.Responses.ClientExistingRequestRowData;

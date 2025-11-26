@@ -4,7 +4,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { PageLoader, useEntityStructureLayoutRoute, useGuarantorRoleTree } from '@nodifi/ui';
 import { getNodeTitle } from '@nodifi/utils';
 import { useState } from 'react';
-import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useParams } from 'react-router';
 
 export const GuarantorRoleTreeLayout = () => {
   const { application } = useParams();

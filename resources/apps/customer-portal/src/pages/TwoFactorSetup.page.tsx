@@ -10,7 +10,7 @@ import {
   useNavigation,
 } from '@nodifi/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const TwoFactorSetup = () => {
   const navigate = useNavigate();

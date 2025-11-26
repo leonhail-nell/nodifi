@@ -22,7 +22,7 @@ import {
 import { format } from 'date-fns';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const BrokerageAndOriginationFeeInvoice = () => {
   const { data: currentUser, isSuccess } = useCurrentUser();

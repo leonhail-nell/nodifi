@@ -2,7 +2,7 @@ import { Autocomplete, ListItem, Stack, TextField } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { PageLoader, useEntitiesLayoutRoute, useRoleTree } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
-import { Outlet, useNavigate, useParams } from 'react-router-dom';
+import { Outlet, useNavigate, useParams } from 'react-router';
 
 export const EntitiesLayout = () => {
   const { application, structure } = useParams();

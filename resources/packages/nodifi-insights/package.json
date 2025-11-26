@@ -10,8 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@nodifi/i18n": "*",
     "@nodifi/types": "*",
-    "@nodifi/i18n": "*"
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
     "@nodifi/eslint": "*",

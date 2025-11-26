@@ -11,7 +11,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetServicingDetails } from '../../hooks';
 import { Motion } from '../common/Motion';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';

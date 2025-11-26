@@ -22,7 +22,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const CommercialAssetExpensesIndex = () => {
   const { application, structure, node: nodeId } = useParams();

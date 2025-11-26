@@ -2,7 +2,7 @@ import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal
 import { NodifiEnumApplicantType } from '@nodifi/types';
 import { PageLoader, useApplication, useRouteMatch } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Navigate, Outlet, useParams } from 'react-router-dom';
+import { Navigate, Outlet, useParams } from 'react-router';
 
 export const ApplicationProtectedRoute = () => {
   const { application, structure } = useParams();

@@ -2,7 +2,7 @@ import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, RouteObject } from 'react-router-dom';
+import { LoaderFunctionArgs, RouteObject } from 'react-router';
 import { businessRoutes } from './business.routes';
 import { commercialRoutes } from './commercial.routes';
 import { individualRoutes } from './individual.routes';

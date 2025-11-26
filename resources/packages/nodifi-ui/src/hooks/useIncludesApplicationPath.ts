@@ -1,6 +1,6 @@
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 export const useIncludesApplicationPath = () => {
   const { pathname } = useLocation();

@@ -1,14 +1,14 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
-import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
 import { ProtectedRoute } from '@nodifi/auth';
 import { crmLoader, CrmLoaderData } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationErrorBoundary, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router';
 import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';

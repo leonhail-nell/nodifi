@@ -12,7 +12,7 @@ import {
 } from '@nodifi/ui';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const CreditPaperViewExisting = () => {
   const { application, creditPaper: creditPaperId } = useParams();

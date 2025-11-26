@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useUpdateRoleTree } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
 import { EditConsolidatedGroupNameSchemaType, editConsolidatedGroupNameSchema } from '../../../../schemas';

@@ -27,7 +27,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useMatch, useNavigate, useParams } from 'react-router-dom';
+import { useMatch, useNavigate, useParams } from 'react-router';
 
 const EditIncome = () => {
   const { application, structure, node, person, income: incomeId } = useParams();

@@ -22,7 +22,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();

@@ -6,7 +6,7 @@ import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi
 import { generatePersonData } from '@nodifi/utils';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { IdInformationDefaultValues, Modal } from '../../../constants';
 import {
   useApplicants,

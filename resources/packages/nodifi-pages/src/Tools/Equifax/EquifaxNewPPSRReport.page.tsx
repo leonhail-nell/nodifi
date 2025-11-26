@@ -19,7 +19,7 @@ import {
 } from '@nodifi/ui';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EquifaxNewPPSRReport = () => {
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);

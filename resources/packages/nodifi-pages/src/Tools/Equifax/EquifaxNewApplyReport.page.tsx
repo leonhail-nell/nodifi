@@ -27,7 +27,7 @@ import {
 import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@nodifi/utils';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { z } from 'zod';
 
 const newScoreSeekerReportSchema = z.object({

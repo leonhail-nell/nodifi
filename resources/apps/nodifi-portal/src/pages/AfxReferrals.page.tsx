@@ -13,7 +13,7 @@ import {
   useGetReferralHubs,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const DashboardPage = () => {
   const navigate = useNavigate();

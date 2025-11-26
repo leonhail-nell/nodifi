@@ -1,6 +1,6 @@
 import { Box, Divider, Stack, Typography, useMediaQuery } from '@mui/material';
 import { DesktopApplicationNotes, PageContainer, PageLoader, ReferralDetails, useGetReferral } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const ViewReferral = () => {
   const { referralId } = useParams();

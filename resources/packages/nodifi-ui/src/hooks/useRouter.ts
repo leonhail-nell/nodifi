@@ -1,5 +1,4 @@
-import { InitialEntry } from '@remix-run/router';
-import { RouteObject, createBrowserRouter, createMemoryRouter } from 'react-router-dom';
+import { InitialEntry, RouteObject, createBrowserRouter, createMemoryRouter } from 'react-router';
 
 export const useRouter = (routes: RouteObject[], initialEntries?: InitialEntry[], memoryRouter: boolean = false) => {
   if (memoryRouter) {

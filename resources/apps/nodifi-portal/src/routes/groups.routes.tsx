@@ -1,5 +1,5 @@
 import { groups as paths } from '@nodifi/paths/shared/groups.paths';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router';
 
 export const groupsRoutes = (): RouteObject[] => [
   {

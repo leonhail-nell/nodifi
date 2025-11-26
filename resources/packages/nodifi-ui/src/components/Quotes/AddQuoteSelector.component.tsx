@@ -1,7 +1,7 @@
 import Calculate from '@mui/icons-material/Calculate';
 import Compare from '@mui/icons-material/Compare';
 import { Stack, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { NavigationCard } from '../Cards/NavigationCard.component';
 import { UnorderedList, UnorderedListItem } from '../common/UnorderedList.component';
 

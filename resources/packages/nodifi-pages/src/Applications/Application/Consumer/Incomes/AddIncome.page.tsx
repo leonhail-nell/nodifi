@@ -24,7 +24,7 @@ import {
 import { subDays } from 'date-fns';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router';
 
 const AddIncome = () => {
   const { application, structure, node, person } = useParams();

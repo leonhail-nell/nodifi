@@ -21,7 +21,7 @@ import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } 
 import { isKeywordPresent } from '@nodifi/utils';
 import { compareDesc, format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   DateFormat,
   EQUIFAX_DEFAULT_ROWS_PER_PAGE,

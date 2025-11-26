@@ -1,7 +1,7 @@
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { ButtonBase, Stack, Typography } from '@mui/material';
 import { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 type ApplicationHomeNavButtonProps = {
   icon?: ReactNode;

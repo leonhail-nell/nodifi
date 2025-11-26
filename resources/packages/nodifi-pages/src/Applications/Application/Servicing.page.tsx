@@ -11,7 +11,7 @@ import {
   ServicingOverview,
   useGetServicingDetails,
 } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const Servicing = () => {
   const { application } = useParams();

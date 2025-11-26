@@ -9,7 +9,7 @@ import {
   NodifiBrokerBibleEnumsLoanType,
   NodifiEnumValuesAppLoanType,
 } from '@nodifi/types';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useBrokerHubContext } from '../../providers';
 import { NavigationCard } from '../Cards/NavigationCard.component';
 

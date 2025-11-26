@@ -3,7 +3,7 @@ import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsReferralType } from '@nodifi/types';
 import { DesktopApplicationNotes, PageContainer, PageLoader, ReferralDetails, useGetReferral } from '@nodifi/ui';
 import { ReactElement } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router';
 
 const ViewReferralPage = (): ReactElement => {
   const { referralId: id } = useParams();

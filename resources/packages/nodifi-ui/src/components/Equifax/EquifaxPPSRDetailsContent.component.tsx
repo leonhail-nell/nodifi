@@ -1,5 +1,5 @@
 import { EquifaxEnumsStatus } from '@nodifi/types';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { EQUIFAX_DEFAULT_ERROR_CODE } from '../../constants';
 import { PPSRDetailsResponse } from '../../hooks/Equifax/useEquifaxGetPPSRDetails';
 import { PageContent } from '../common/Page/PageContent.component';

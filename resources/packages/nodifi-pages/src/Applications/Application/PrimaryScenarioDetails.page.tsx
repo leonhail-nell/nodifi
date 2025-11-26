@@ -9,7 +9,7 @@ import {
   UseOfFundsTable,
   usePrimaryScenario,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const PrimaryScenarioDetails = () => {
   const { application } = useParams();

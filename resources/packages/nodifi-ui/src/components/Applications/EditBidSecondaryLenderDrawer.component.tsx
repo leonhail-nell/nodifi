@@ -4,7 +4,7 @@ import { removeNonNumeric } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal, PaymentTermOptions } from '../../constants';
 import { useGetBidSecondaryLender, useLenders, useModal, useUpdateBidSecondaryLender } from '../../hooks';
 import { useNotifications } from '../../providers';

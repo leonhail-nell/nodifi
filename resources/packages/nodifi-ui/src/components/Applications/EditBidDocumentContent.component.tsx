@@ -6,7 +6,7 @@ import { itemExists } from '@nodifi/utils';
 import { startCase } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { HTTP_STATUS, UnsavedChangesDialogContent } from '../../constants';
 import {
   useBugReport,

@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { CalculatorTypeSlug, Modal } from '../../../../constants';
 import {
   useApplication,

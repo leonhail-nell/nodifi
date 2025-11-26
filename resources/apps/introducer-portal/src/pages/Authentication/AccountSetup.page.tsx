@@ -3,7 +3,7 @@ import { useAuth } from '@nodifi/auth';
 import { introducerPortalPaths as paths } from '@nodifi/paths/apps/introducer-portal.paths';
 import { AccountSetupForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 const AccountSetup = () => {
   const { accountSetup } = useAuth();

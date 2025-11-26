@@ -1,5 +1,5 @@
 import { DataRequestIframe, NavigationBack, PageContainer, PageContent, PageHeader, PageTitleMeta } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const DataRequestPage = () => {
   const navigate = useNavigate();

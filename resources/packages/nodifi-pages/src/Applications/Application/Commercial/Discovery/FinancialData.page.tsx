@@ -15,7 +15,7 @@ import {
 } from '@nodifi/ui';
 import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const FinancialData = () => {
   const { application } = useParams();

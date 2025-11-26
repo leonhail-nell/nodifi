@@ -2,7 +2,7 @@ import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typograph
 import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useFinancialAnalysis } from '../../../hooks';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { FinancialAnalysisTableData } from '../../../types';

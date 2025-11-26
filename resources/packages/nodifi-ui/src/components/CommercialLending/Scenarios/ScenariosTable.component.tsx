@@ -14,7 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useDeleteScenario, useDuplicateScenario, usePaginatedScenarios } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { ActionsMenu } from '../../common/ActionsMenu.component';

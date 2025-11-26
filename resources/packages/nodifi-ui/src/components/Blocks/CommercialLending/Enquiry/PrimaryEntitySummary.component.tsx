@@ -4,7 +4,7 @@ import { Button, Stack, Typography } from '@mui/material';
 import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types';
 import { formatAbn, formatAcn } from '@nodifi/utils';
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { KeyValue } from '../../../common/KeyValue.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';

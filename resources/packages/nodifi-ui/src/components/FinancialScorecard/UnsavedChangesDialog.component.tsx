@@ -1,5 +1,5 @@
 import { Stack, Typography } from '@mui/material';
-import { useBlocker } from 'react-router-dom';
+import { useBlocker } from 'react-router';
 import { UnsavedChangesDialogContent } from '../../constants';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 

@@ -4,7 +4,7 @@ import { Box, Chip, List, ListItem, ListItemText, Stack, Typography } from '@mui
 import { NodifiEnumValuesLenderSubmissionStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { BaseDrawer, KeyValue, LayoutGrid, Motion } from '../../../components';
 import { DateFormat, Modal } from '../../../constants';
 import { useModal } from '../../../hooks';

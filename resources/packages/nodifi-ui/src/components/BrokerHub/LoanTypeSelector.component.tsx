@@ -20,7 +20,7 @@ import {
 } from '@nodifi/types';
 import { kebabCase } from 'lodash';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap } from '../../constants';
 import { useBrokerHubContext } from '../../providers/BrokerHubProvider';
 import { TypeOfApplicantType, TypeOfLoanType } from '../../types';

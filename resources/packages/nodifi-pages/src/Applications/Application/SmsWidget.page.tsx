@@ -16,7 +16,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const SmsWidget = () => {
   const { application } = useParams();

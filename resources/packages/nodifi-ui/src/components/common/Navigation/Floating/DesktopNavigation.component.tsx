@@ -9,7 +9,7 @@ import {
 } from '@nodifi/types';
 import { getThemeLogo } from '@nodifi/utils';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { EasingValue } from '../../../../constants';
 import { useRouteMatch } from '../../../../hooks/useRouteMatch';
 import { Motion } from '../../Motion';

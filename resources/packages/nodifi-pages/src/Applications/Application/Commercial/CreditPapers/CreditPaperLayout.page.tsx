@@ -1,6 +1,6 @@
 import { Stack } from '@mui/material';
 import { ReactElement } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 
 const CreditPaperLayout = (): ReactElement => {
   return (

@@ -2,7 +2,7 @@ import { Checkbox, FormControlLabel, Radio, RadioGroup, Stack, ToggleButton, Typ
 import { CalculatorsEnumsAggregationMethod, CalculatorsEnumsDataSource } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../../../constants';
 import { useBusinesses, useModal, useSummarisedFinancialsForm } from '../../../../hooks';
 import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';

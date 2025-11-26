@@ -1,5 +1,5 @@
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { StyledTableRow } from '../../../Tables/StyledTableRow.component';
 import { ProposedFacilityRow } from './ProposedFacilityRow.component';
 

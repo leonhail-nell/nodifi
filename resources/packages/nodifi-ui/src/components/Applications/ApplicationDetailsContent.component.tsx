@@ -1,7 +1,7 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useApplication } from '../../hooks';
 import { IncomeTable } from '../Blocks/Income/IncomeTable.component';
 import { ReferencesTable } from '../Blocks/References/ReferencesTable.component';

@@ -2,7 +2,7 @@ import EditOutlined from '@mui/icons-material/EditOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Alert, Button, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { KeyValue } from './KeyValue.component';
 import { LayoutGrid } from './LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from './LayoutGrid/LayoutGridItem';

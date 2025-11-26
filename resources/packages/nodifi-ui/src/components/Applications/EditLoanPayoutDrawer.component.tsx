@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BaseDrawerSizes, DateFormat, Modal } from '../../constants';
 import { useGetPayoutDetails, useModal, useUpdatePayoutDetails } from '../../hooks';
 import { useNotifications } from '../../providers';

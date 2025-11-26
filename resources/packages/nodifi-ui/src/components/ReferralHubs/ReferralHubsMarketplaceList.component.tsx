@@ -5,7 +5,7 @@ import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types
 import { formatPhoneWithPattern } from '@nodifi/utils';
 import { marked } from 'marked';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ReferralHubDefaultFilter } from '../../constants';
 import { useDebounce, useGetReferralHubs } from '../../hooks';
 import { TypeofReferralHubFilter } from '../../types';

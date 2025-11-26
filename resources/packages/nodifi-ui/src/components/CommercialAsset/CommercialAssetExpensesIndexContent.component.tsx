@@ -1,7 +1,7 @@
 import Map from '@mui/icons-material/Map';
 import { Button, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { useNode } from '../../hooks';
 import { ExpensesSchemaType } from '../../schemas';
 import { DisplayableExpenses } from '../../types';

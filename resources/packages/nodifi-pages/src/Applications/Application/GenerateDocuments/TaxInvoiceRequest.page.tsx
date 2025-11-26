@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
 import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, TaxInvoice } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const TaxInvoiceRequest = () => {
   const { application } = useParams();

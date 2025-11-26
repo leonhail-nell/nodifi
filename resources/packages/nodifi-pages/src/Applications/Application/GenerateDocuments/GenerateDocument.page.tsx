@@ -1,6 +1,6 @@
 import BusinessCenterOutlined from '@mui/icons-material/BusinessCenterOutlined';
 import { NavigationBack, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const GenerateDocument = () => {
   return (

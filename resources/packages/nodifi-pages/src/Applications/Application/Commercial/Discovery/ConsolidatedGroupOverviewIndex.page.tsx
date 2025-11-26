@@ -9,7 +9,7 @@ import {
   useModal,
 } from '@nodifi/ui';
 import { Dispatch, SetStateAction, useEffect } from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router';
 
 const ConsolidatedGroupOverviewIndex = () => {
   const [openEditConsolidatedGroupNameDialog] = useModal(Modal.EditConsolidatedGroupNameDialog);

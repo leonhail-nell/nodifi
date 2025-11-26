@@ -4,7 +4,7 @@ import { getServerError } from '@nodifi/utils';
 import { isAxiosError } from 'axios';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { accountCreatedFormSchema } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';

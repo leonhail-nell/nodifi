@@ -11,7 +11,7 @@ import {
   useValidatedParams,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { useMatch, useNavigate } from 'react-router-dom';
+import { useMatch, useNavigate } from 'react-router';
 
 const SelectSpvEntityType = () => {
   const navigate = useNavigate();

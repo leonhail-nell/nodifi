@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { usePlatformContext } from '../../providers';
 
 export const BankStatementsComplete = ({

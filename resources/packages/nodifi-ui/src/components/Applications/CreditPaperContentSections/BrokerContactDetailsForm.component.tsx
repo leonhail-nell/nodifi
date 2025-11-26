@@ -3,7 +3,7 @@ import { Autocomplete, Box, Button, Divider, FormControlLabel, Stack, TextField,
 import { formatAbnAcn } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useCreditPaperGroupUsers } from '../../../hooks';
 import { CreditPaperContentSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';

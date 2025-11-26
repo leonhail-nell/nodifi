@@ -1,5 +1,5 @@
 import { LoanDetailsContent, PageContainer, PageContent, PageLoader, useGetLoanSpecificDetails } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const LoanDetails = () => {
   const { application } = useParams();

@@ -9,7 +9,7 @@ import {
   useBrokerHubContext,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router';
 
 const CommercialFinanceIndustryKnowledge = () => {
   const navigate = useNavigate();

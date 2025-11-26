@@ -4,7 +4,7 @@ import { Alert, AlertTitle, Button, Stack, Typography } from '@mui/material';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { itemDoesNotExist } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal, ProductType } from '../../constants';
 import { useModal, useSaveLoanDetails } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';

@@ -24,7 +24,7 @@ import {
 import { getReferralHubFeesData } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const MarketplaceSettings = () => {
   const { addNotification } = useNotifications();

@@ -1,7 +1,7 @@
 import { Stack } from '@mui/material';
 import { PageContainer, PrimaryEntityRequiredPrompt } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { useMatch } from 'react-router-dom';
+import { useMatch } from 'react-router';
 
 const NoPrimaryEntity = () => {
   const isCreditPaperRoutes = useMatch('/v2/applications/:application/commercial/credit-papers/*');

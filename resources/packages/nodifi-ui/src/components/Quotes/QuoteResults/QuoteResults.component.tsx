@@ -15,7 +15,7 @@ import { parseLenders } from '@nodifi/utils';
 import { debounce } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { LenderLogos, Modal } from '../../../constants';
 import { useLenderResources, useModal } from '../../../hooks';
 import { QuoteFormSchemaType } from '../../../schemas';

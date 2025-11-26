@@ -33,7 +33,7 @@ import {
 import { format } from 'date-fns';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const QuoteWizardPage = () => {
   const { addNotification } = useNotifications();

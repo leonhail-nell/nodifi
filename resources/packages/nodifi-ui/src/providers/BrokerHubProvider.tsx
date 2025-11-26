@@ -9,7 +9,7 @@ import {
 } from '@nodifi/types';
 import { parseLenders } from '@nodifi/utils';
 import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { LenderLogos } from '../constants';
 import { useLenderResources } from '../hooks/BrokerHub/useLenderResources';
 

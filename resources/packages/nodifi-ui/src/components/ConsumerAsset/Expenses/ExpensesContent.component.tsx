@@ -3,7 +3,7 @@ import Map from '@mui/icons-material/Map';
 import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { Modal } from '../../../constants';
 import {
   useAccommodationExpenses,

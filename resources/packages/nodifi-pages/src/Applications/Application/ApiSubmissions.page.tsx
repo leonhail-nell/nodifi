@@ -14,7 +14,7 @@ import {
 } from '@nodifi/ui';
 import { format } from 'date-fns';
 import { useCallback, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 const ApiSubmissions = () => {
   const { application } = useParams();

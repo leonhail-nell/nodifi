@@ -6,7 +6,7 @@ import {
   PageTitleMeta,
   SecurityIncidentReportIframe,
 } from '@nodifi/ui';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const SecurityIncidentReportPage = () => {
   const navigate = useNavigate();

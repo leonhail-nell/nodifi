@@ -19,7 +19,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const CreateCoPilotPage = () => {
   const { addNotification } = useNotifications();

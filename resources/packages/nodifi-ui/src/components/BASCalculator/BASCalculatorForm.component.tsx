@@ -20,7 +20,7 @@ import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { defaultFiscalQuarter, quarterOptions } from '../../constants';
 import { useBASCalculator, useGetCalculatorApplicants } from '../../hooks';
 import { BusinessActivityStatementFormSchemaType } from '../../schemas';

@@ -1,6 +1,6 @@
 import { Box, Stack } from '@mui/material';
 import { AuthFooter } from '@nodifi/ui';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 
 export const AuthenticationLayout = () => {
   return (

@@ -2,7 +2,7 @@ import { Box, Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { ActionBar, ApplicationBar, BlockNavigation, useRouteHandle } from '@nodifi/ui';
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { actionItems, navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {

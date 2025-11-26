@@ -3,7 +3,7 @@ import { t } from '@nodifi/i18n';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { StatementOfPositionCalculatorFormSchemaType, statementOfPositionCalculatorFormSchema } from '../../schemas';
 import { useCreateStatementOfPositionCalculator } from './useCreateStatementOfPositionCalculator';
 import { useEditStatementOfPositionCalculator } from './useEditStatementOfPositionCalculator';

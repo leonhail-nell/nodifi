@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { format } from 'date-fns';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 type DashboardTableProps = {
   page: number;

@@ -32,7 +32,7 @@ import { mapWithIndexAndFilterInvalidRows } from '@nodifi/ui/src/hooks/PropertyD
 import { toPascalCase } from '@nodifi/utils';
 import { ReactNode, useCallback, useMemo, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 type AvailableToolsType = Exclude<
   KeyOfCalculatorsEnumsCalculatorType,

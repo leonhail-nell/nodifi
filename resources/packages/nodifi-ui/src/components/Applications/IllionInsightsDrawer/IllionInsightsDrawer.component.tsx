@@ -1,6 +1,6 @@
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import { useGetBankStatementInsights, useModal } from '../../../hooks';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';

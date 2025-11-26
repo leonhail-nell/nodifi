@@ -2,7 +2,7 @@ import { Alert, Box, Stack } from '@mui/material';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useMemo, useState } from 'react';
 import { Control, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useApplicants } from '../../../hooks';
 import { usePlatformContext } from '../../../providers';
 import { EditIncomeFormSchemaType } from '../../../schemas';

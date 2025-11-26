@@ -1,6 +1,6 @@
 import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import {
   AmortisationTabs,
   ApiSubmissionsTabs,

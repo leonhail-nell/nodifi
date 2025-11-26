@@ -19,9 +19,12 @@ composer helpers                          # Generate IDE helpers for tenant mode
 ```
 
 ### Frontend Commands
+
+**CRITICAL**: This project requires the **hoisted linker** for all Bun operations.
+
 ```bash
 # Development
-bun install                               # Install all workspace dependencies
+bun install --linker=hoisted              # Install all workspace dependencies (MUST use --linker=hoisted)
 bun run generate                          # Generate TypeScript definitions from Laravel
 bun run build                             # Build all applications for production
 
@@ -60,6 +63,132 @@ This is a **multi-tenant Laravel 11 financial services platform** using domain-b
 - **Monorepo Frontend**: Bun/Turbo workspace with React applications in `resources/apps/*`
 - **API-First**: JSON:API v1 and RESTful v2 APIs with TypeScript type generation
 
+### Monorepo Tooling Architecture
+
+This project uses a **Turborepo monorepo** with shared tooling packages. Understanding this architecture is critical for debugging and development.
+
+#### Shared Tooling Packages (`resources/packages/`)
+
+**IMPORTANT**: Development tools (ESLint, TypeScript config, etc.) are NOT installed globally or in the root `node_modules`. They are installed as shared packages that all apps consume:
+
+- **@nodifi/eslint**: Shared ESLint configuration and dependencies
+  - Contains `eslint`, plugins, and all linting dependencies
+  - All apps reference this package via `"@nodifi/eslint": "*"`
+  - **Why you won't find `eslint` in PATH**: It's only in this package's node_modules
+
+- **@nodifi/tsconfig**: Shared TypeScript configurations
+  - Base configs that all apps and packages extend
+  - Includes `base.json`, `package-library.json`, etc.
+
+- **@nodifi/types**: Shared TypeScript type definitions
+  - Auto-generated from Laravel backend via `bun run generate`
+  - Contains all API response types, enums, and shared interfaces
+
+#### How Turbo Orchestrates Commands
+
+Commands like `bun run lint` or `bun run typecheck` use **Turbo** to run tasks across all packages in parallel:
+
+```bash
+# This command:
+bun run lint
+
+# Actually runs (via Turbo):
+# - @nodifi/asset-finance-exchange:lint
+# - @nodifi/customer-portal:lint
+# - @nodifi/introducer-portal:lint
+# - @nodifi/nodifi-portal:lint
+# - @nodifi/ui:lint
+# - @nodifi/pages:lint
+# ... and all other packages with a "lint" script
+```
+
+**Each package's lint script** references ESLint from `@nodifi/eslint`:
+```json
+{
+  "scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "devDependencies": {
+    "@nodifi/eslint": "*"  // References the shared package
+  }
+}
+```
+
+#### Debugging "Command Not Found" Errors
+
+**If you see `eslint: command not found` or similar errors:**
+
+❌ **WRONG**: "ESLint is not installed"
+✅ **RIGHT**: "ESLint IS installed in `@nodifi/eslint` package, this is a PATH or package resolution issue"
+
+**Common causes:**
+1. Package references broken (check `package.json` has `"@nodifi/eslint": "*"`)
+2. Dependencies not installed (run `bun install`)
+3. Turbo cache issue (run `turbo daemon clean`)
+
+**Verification:**
+```bash
+# Check if ESLint exists in the shared package
+ls resources/packages/nodifi-eslint/node_modules/.bin/eslint
+
+# Check if a package correctly references it
+cat resources/apps/customer-portal/package.json | grep eslint
+```
+
+#### Other Shared Packages
+
+Beyond tooling, the monorepo includes shared business logic packages:
+- **@nodifi/ui**: Shared React components (Material-UI based)
+- **@nodifi/auth**: Authentication components and utilities
+- **@nodifi/client-api**: API client and request utilities
+- **@nodifi/loaders**: React Router data loaders
+- **@nodifi/pages**: Shared page components
+- **@nodifi/utils**: Utility functions
+- **@nodifi/i18n**: Internationalization
+- **@nodifi/datadog**: Datadog RUM integration
+- **@nodifi/paths**: Route path definitions
+- **@nodifi/insights**: AI insights components
+
+### Bun Package Manager Configuration
+
+**CRITICAL REQUIREMENT**: This project MUST use Bun's **hoisted linker** for all package operations.
+
+#### Why Hoisted Linker is Required
+
+The monorepo architecture relies on hoisted dependencies to ensure shared packages can access their dependencies correctly. Without `--linker=hoisted`, package resolution will fail and TypeScript will not be able to find type definitions.
+
+#### Commands That MUST Use --linker=hoisted
+
+```bash
+# ✅ CORRECT
+bun install --linker=hoisted
+bun add --linker=hoisted package-name
+bun add --linker=hoisted -D dev-package
+bun update --linker=hoisted package-name
+bun remove --linker=hoisted package-name
+
+# ❌ WRONG - Will break the monorepo
+bun install
+bun add package-name
+bun update package-name
+```
+
+#### Fixing Installations Done Without Hoisted Linker
+
+If you accidentally run `bun install` or `bun add` without `--linker=hoisted`:
+
+# 2. Reinstall with correct linker
+`bun install --linker=hoisted`
+
+#### Every Package Operation Needs --linker=hoisted
+
+This applies to:
+- Root package operations: `bun add --linker=hoisted package-name`
+- App-specific operations: `cd resources/apps/customer-portal && bun add --linker=hoisted package-name`
+- Package-specific operations: `cd resources/packages/nodifi-ui && bun add --linker=hoisted package-name`
+
+**ALWAYS use `--linker=hoisted` for ANY Bun package operation in this project.**
+
 ### Key Business Domains
 
 #### Applications (`app/ApplicationForms/`)
@@ -89,9 +218,14 @@ This is a **multi-tenant Laravel 11 financial services platform** using domain-b
 - **nodifi-portal**: Internal admin interface (React)
 
 #### Shared Packages (`resources/packages/`)
+See the "Monorepo Tooling Architecture" section above for comprehensive details on shared packages.
+
+Key packages:
 - **@nodifi/ui**: Shared React component library
 - **@nodifi/types**: TypeScript type definitions
 - **@nodifi/utils**: Utility functions
+- **@nodifi/eslint**: Shared ESLint configuration
+- **@nodifi/tsconfig**: Shared TypeScript configurations
 
 ## Development Patterns
 

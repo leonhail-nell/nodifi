@@ -1,6 +1,6 @@
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useApplicationTabs } from '../../hooks/useApplicationTabs';
 import { useRouteMatch } from '../../hooks/useRouteMatch';
 

@@ -1,7 +1,7 @@
 import MoreVert from '@mui/icons-material/MoreVert';
 import { Box, IconButton, ListItemText, Menu, MenuItem, MenuList } from '@mui/material';
 import { MouseEvent, useCallback, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useSimpleKYCContext } from '../../providers/SimpleKYCProvider';
 import { SimpleKYCData } from '../../types';
 

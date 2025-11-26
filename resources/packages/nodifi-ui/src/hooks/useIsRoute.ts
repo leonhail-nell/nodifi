@@ -1,4 +1,4 @@
-import { matchPath, useLocation } from 'react-router-dom';
+import { matchPath, useLocation } from 'react-router';
 
 export const useIsRoute = (routes: string[]) => {
   const location = useLocation();

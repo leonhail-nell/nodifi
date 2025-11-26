@@ -19,7 +19,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EditBusinessIncome = () => {
   const { application, structure, node: nodeId } = useParams();

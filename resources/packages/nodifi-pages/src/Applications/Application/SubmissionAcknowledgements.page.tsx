@@ -10,7 +10,7 @@ import {
   useGetSubmissionAcknowledgements,
 } from '@nodifi/ui';
 import { ReactElement } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router';
 
 const SubmissionAcknowledgements = (): ReactElement => {
   const { application } = useParams();

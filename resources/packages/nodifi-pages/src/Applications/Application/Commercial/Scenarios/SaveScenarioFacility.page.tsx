@@ -38,7 +38,7 @@ import {
 import { ScenarioFacilityCalculationsParams } from '@nodifi/ui/src/hooks/CommercialLending/Scenarios/useScenarioFacilityCalculations';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const SaveScenarioFacility = () => {
   const {

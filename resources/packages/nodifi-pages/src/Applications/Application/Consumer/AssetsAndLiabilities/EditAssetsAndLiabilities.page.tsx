@@ -14,7 +14,7 @@ import {
 } from '@nodifi/ui';
 import { useIsFetching } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { useMatch, useNavigate, useParams } from 'react-router-dom';
+import { useMatch, useNavigate, useParams } from 'react-router';
 
 const EditAssetsAndLiabilities = () => {
   const { application, kind, structure, node: nodeId } = useParams();

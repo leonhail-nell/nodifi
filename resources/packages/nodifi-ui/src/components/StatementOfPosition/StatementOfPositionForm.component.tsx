@@ -2,7 +2,7 @@ import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useGetCalculatorApplicants, useStatementOfPosition } from '../../hooks';
 import { StatementOfPositionFormSchemaType } from '../../schemas';
 import { ApplicantAndDescription } from './ApplicantAndDescription.component';

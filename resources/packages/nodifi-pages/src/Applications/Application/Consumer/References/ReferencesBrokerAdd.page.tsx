@@ -22,7 +22,7 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const ReferencesBrokerAdd = () => {
   const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();

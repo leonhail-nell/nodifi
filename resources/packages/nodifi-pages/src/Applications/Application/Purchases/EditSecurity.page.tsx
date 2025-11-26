@@ -29,7 +29,7 @@ import {
 import { handleChangeSearchTerm } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 const EditSecurity = () => {
   const { application, security } = useParams();

@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { Modal } from '../../constants';
 import {
   useApplication,

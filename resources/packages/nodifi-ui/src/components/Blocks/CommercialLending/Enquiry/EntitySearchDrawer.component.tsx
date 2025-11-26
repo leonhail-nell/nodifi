@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Modal } from '../../../../constants';
 import { useChangePrimaryEntity, useCommercialEntities, useModal } from '../../../../hooks';
 import { useNotifications } from '../../../../providers/NotificationsProvider';
