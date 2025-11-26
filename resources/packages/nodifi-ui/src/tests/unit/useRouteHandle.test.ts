@@ -1,12 +1,15 @@
 import { renderHook } from '@testing-library/react';
-import { useMatches } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRouteHandle } from '../../hooks/useRouteHandle';
 import type { RouteHandle } from '../../types/route';
 
-vi.mock('react-router-dom', () => ({
+vi.mock('react-router', () => ({
   useMatches: vi.fn(),
 }));
+
+// Get the mocked function after the mock is set up
+const { useMatches } = await import('react-router');
+const mockUseMatches = vi.mocked(useMatches);
 
 describe('useRouteHandle hook', () => {
   beforeEach(() => {
@@ -14,7 +17,7 @@ describe('useRouteHandle hook', () => {
   });
 
   it('should return empty defaults when no matches exist', () => {
-    vi.mocked(useMatches).mockReturnValue([]);
+    mockUseMatches.mockReturnValue([]);
 
     const { result } = renderHook(() => useRouteHandle());
 
@@ -22,7 +25,7 @@ describe('useRouteHandle hook', () => {
   });
 
   it('should return empty defaults when matches have no handles', () => {
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/test',
@@ -53,7 +56,7 @@ describe('useRouteHandle hook', () => {
       showNavigation: false,
     };
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/test',
@@ -81,7 +84,7 @@ describe('useRouteHandle hook', () => {
       showNavigation: false,
     };
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/parent',
@@ -119,7 +122,7 @@ describe('useRouteHandle hook', () => {
       })
     );
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/user',
@@ -154,7 +157,7 @@ describe('useRouteHandle hook', () => {
       })
     );
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/parent',
@@ -192,7 +195,7 @@ describe('useRouteHandle hook', () => {
       context: 'individuals' as const,
     };
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/applications',
@@ -229,7 +232,7 @@ describe('useRouteHandle hook', () => {
       showNavigation: false,
     };
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/parent',
@@ -272,7 +275,7 @@ describe('useRouteHandle hook', () => {
       })
     );
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'route1',
         pathname: '/test',
@@ -309,7 +312,7 @@ describe('useRouteHandle hook', () => {
       context: 'applications' as const,
     };
 
-    vi.mocked(useMatches).mockReturnValue([
+    mockUseMatches.mockReturnValue([
       {
         id: 'root',
         pathname: '/',
