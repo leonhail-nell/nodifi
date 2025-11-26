@@ -12,7 +12,7 @@ const consumerLoanSchema = z.object({
   template: z.boolean().optional(),
   results: z.any(),
   templateDetails: z.object({
-    name: z.string().min(1, { message: 'Name is required' }),
+    name: z.string().min(1, { error: 'Name is required' }),
     description: z.string(),
   }),
   assetInformation: assetInformationFormSchema,
@@ -27,7 +27,7 @@ const chattelMortgageSchema = z.object({
   template: z.boolean().optional(),
   results: z.any(),
   templateDetails: z.object({
-    name: z.string().min(1, { message: 'Name is required' }),
+    name: z.string().min(1, { error: 'Name is required' }),
     description: z.string(),
   }),
   assetInformation: assetInformationFormSchema,

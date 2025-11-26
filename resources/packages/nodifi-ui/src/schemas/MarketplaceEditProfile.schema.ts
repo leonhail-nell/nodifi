@@ -5,7 +5,7 @@ import z from 'zod';
 export const marketplaceEditProfileSchema = z.object({
   contactPhone: z
     .string()
-    .refine(isValidAustralianPhoneNumber, { message: t('string.phone', { ns: 'fields' }) })
+    .refine(isValidAustralianPhoneNumber, { error: t('string.phone', { ns: 'fields' }) })
     .or(z.literal('')),
   contactEmail: z.string().email().or(z.literal('')),
   companyBackground: z.string(),

@@ -7,15 +7,15 @@ import z from 'zod';
 export const YTDPayCalculatorFormSchema = z
   .object({
     financialYearStart: z.string({
-      required_error: 'Financial Year Start Required',
+      error: 'Financial Year Start Required',
     }),
     isStartedPriorToFinancialYear: z.boolean().optional(),
     midYearStartDate: z.date().or(z.null()),
     paidToDate: z.date({
-      required_error: 'Pay Period Ending Required',
+      error: 'Pay Period Ending Required',
     }),
     payFrequency: z.nativeEnum(CalculatorsYearToDateWagesEnumsFrequency, {
-      required_error: 'Pay Frequency Required',
+      error: 'Pay Frequency Required',
     }),
     income: z.string(),
     type: z.nativeEnum(CalculatorsYearToDateWagesEnumsType),

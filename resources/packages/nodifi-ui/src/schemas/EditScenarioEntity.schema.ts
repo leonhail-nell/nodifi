@@ -25,7 +25,7 @@ export const scenarioEntityFacilitySchema = z.object({
 });
 
 export const editScenarioEntitySchema = z.object({
-  businessId: z.string({ message: t('common.required', { ns: 'fields', field: 'A business' }) }),
+  businessId: z.string({ error: t('common.required', { ns: 'fields', field: 'A business' }) }),
   name: z.string(),
   facilities: z.array(scenarioEntityFacilitySchema),
 });

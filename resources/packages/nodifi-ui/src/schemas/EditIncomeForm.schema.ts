@@ -20,19 +20,17 @@ export const editIncomeFormSchema = z
       NodifiEnumValuesIncomeSituation.Secondary,
     ]),
   })
-  .merge(individualIncomeDetailsFormSchema)
-  .merge(individualIncomeOverviewFormSchema)
-  .merge(individualIncomeEmployerDetailsFormSchema)
-  .merge(individualIncomeBusinessDetailsFormSchema)
-  .merge(incomeSplitFormSchema)
-  .merge(individualIncomeBaseSalaryFormSchema)
-  .merge(individualIncomeAdditionalPackageFormSchema)
-  .merge(individualIncomeRentalAssetDetailsFormSchema)
-  .merge(
-    z.object({
-      propertyAddress: addressFieldFormSchema,
-    })
-  )
+  .extend(individualIncomeDetailsFormSchema.shape)
+  .extend(individualIncomeOverviewFormSchema.shape)
+  .extend(individualIncomeEmployerDetailsFormSchema.shape)
+  .extend(individualIncomeBusinessDetailsFormSchema.shape)
+  .extend(incomeSplitFormSchema.shape)
+  .extend(individualIncomeBaseSalaryFormSchema.shape)
+  .extend(individualIncomeAdditionalPackageFormSchema.shape)
+  .extend(individualIncomeRentalAssetDetailsFormSchema.shape)
+  .extend({
+    propertyAddress: addressFieldFormSchema,
+  })
   .superRefine((data, ctx) => {
     if (
       data.situation === NodifiEnumValuesIncomeSituation.Current &&

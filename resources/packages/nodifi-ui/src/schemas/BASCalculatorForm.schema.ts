@@ -15,10 +15,10 @@ export const businessActivityStatementQuarterSchema = z.object({
 export const businessActivityStatementFormSchema = z.object({
   selectedBusiness: partySchema?.optional(),
   name: z.string({
-    required_error: 'Name Required',
+    error: 'Name Required',
   }),
   description: z.string({
-    required_error: 'Description Required',
+    error: 'Description Required',
   }),
   fiscalQuarters: z.array(businessActivityStatementQuarterSchema),
 });

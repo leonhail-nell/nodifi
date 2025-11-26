@@ -4,24 +4,24 @@ import z from 'zod';
 
 export const createReferralFormSchema = z
   .object({
-    loanAmount: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Loan Amount' }) }),
+    loanAmount: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Loan Amount' }) }),
     isForBusiness: z.boolean({
-      required_error: t('common.required', { ns: 'fields', field: 'Business Use' }),
+      error: t('common.required', { ns: 'fields', field: 'Business Use' }),
     }),
     loanPurpose: z.string().or(z.literal('')),
     isNovatedLease: z.boolean().nullable(),
     employerName: z.string(),
-    submissionNotes: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Submission Notes' }) }),
-    firstName: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'First Name' }) }),
-    lastName: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Last Name' }) }),
+    submissionNotes: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Submission Notes' }) }),
+    firstName: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'First Name' }) }),
+    lastName: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Last Name' }) }),
     mobileNumber: z
       .string()
       .min(1, {
-        message: t('common.required', { ns: 'fields', field: 'Mobile Number' }),
+        error: t('common.required', { ns: 'fields', field: 'Mobile Number' }),
       })
-      .refine(isValidAustralianMobileNumberPrefix, { message: t('string.mobileNumber', { ns: 'fields' }) }),
+      .refine(isValidAustralianMobileNumberPrefix, { error: t('string.mobileNumber', { ns: 'fields' }) }),
     email: z.string().email(),
-    hasClientsConsent: z.boolean().refine((val) => val, { message: t('string.required', { ns: 'fields' }) }),
+    hasClientsConsent: z.boolean().refine((val) => val, { error: t('string.required', { ns: 'fields' }) }),
   })
   .superRefine(({ isNovatedLease, employerName }, ctx) => {
     if (isNovatedLease && !employerName) {

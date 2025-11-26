@@ -6,14 +6,14 @@ import z from 'zod';
 export const changeApplicationStatusSchema = z
   .object({
     status: z.nativeEnum(NodifiEnumValuesApplicationStatus, {
-      message: t('common.required', { ns: 'fields', field: 'Status' }),
+      error: t('common.required', { ns: 'fields', field: 'Status' }),
     }),
     stage: z.nativeEnum(NodifiEnumValuesApplicationStage, {
-      message: t('common.required', { ns: 'fields', field: 'Stage' }),
+      error: t('common.required', { ns: 'fields', field: 'Stage' }),
     }),
     settlementDate: z
       .date()
-      .refine(isNonFutureDate, { message: 'Settlement Date cannot be in the future' })
+      .refine(isNonFutureDate, { error: 'Settlement Date cannot be in the future' })
       .nullable()
       .transform(dateInUtc),
   })

@@ -14,7 +14,7 @@ export const referenceEditorFormSchema = z
     relationship: z.nativeEnum(NodifiEnumValuesRelationship).nullable(),
     businessName: z.string(),
     name: z.string(),
-    phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
+    phone: z.string().refine(isValidAustralianPhoneNumber, { error: 'Invalid phone number' }).or(z.literal('')),
     email: z.string().email().or(z.literal('')),
     address: addressFieldFormSchema.nullable(),
   })

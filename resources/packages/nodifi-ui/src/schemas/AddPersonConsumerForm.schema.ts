@@ -6,7 +6,7 @@ import z from 'zod';
 export const addPersonConsumerFormSchema = z
   .object({
     partKind: z.enum([NodifiEnumKindsPart.Applicant, NodifiEnumKindsPart.NonBorrowingSpouse], {
-      message: t('common.required', { ns: 'fields', field: 'Type' }),
+      error: t('common.required', { ns: 'fields', field: 'Type' }),
     }),
     selectExisting: z.boolean(),
     existingContact: z.string().optional(),
@@ -16,7 +16,7 @@ export const addPersonConsumerFormSchema = z
       lastName: z.string(),
       phone: z
         .string()
-        .refine(isValidAustralianMobileNumber, { message: t('string.mobileNumber', { ns: 'fields' }) })
+        .refine(isValidAustralianMobileNumber, { error: t('string.mobileNumber', { ns: 'fields' }) })
         .or(z.literal('')),
       email: z.string().email().or(z.literal('')),
     }),

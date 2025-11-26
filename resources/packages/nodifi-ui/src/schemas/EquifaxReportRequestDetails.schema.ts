@@ -7,7 +7,7 @@ import { equifaxAddressFieldFormSchema } from './EquifaxAddressField.schema';
 
 export const EquifaxReportRequestDetailsSchema = z
   .object({
-    reportMethod: z.nativeEnum(EquifaxReportMethodEnum, { required_error: 'Report Method is required' }),
+    reportMethod: z.nativeEnum(EquifaxReportMethodEnum, { error: 'Report Method is required' }),
     fileNumber: z.string().optional().nullable(),
     firstGivenName: z.string().optional(),
     otherGivenName: z.string().optional().nullable(),
@@ -27,7 +27,7 @@ export const EquifaxReportRequestDetailsSchema = z
           return value <= sub(new Date(), { years: 18 });
         },
         {
-          message: t('date.over18', { ns: 'fields' }),
+          error: t('date.over18', { ns: 'fields' }),
         }
       )
       .optional(),

@@ -3,7 +3,7 @@ import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { z } from 'zod';
 
 export const assetsAndLiabilitiesLiabilityFormSchema = z.object({
-  assignedTo: z.array(z.string()).min(1, { message: t('common.required', { ns: 'fields', field: 'Assigned to' }) }),
+  assignedTo: z.array(z.string()).min(1, { error: t('common.required', { ns: 'fields', field: 'Assigned to' }) }),
   assignedToKind: z.union([z.literal(NodifiEnumKindsPerson.Person), z.literal(NodifiEnumKindsBusiness.Business)]),
   kind: z.string(),
   description: z.string(),

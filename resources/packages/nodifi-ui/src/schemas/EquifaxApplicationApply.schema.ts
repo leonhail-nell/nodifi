@@ -16,8 +16,9 @@ export const EquifaxApplicationApplySchema = z
       dateOfBirth: z
         .date()
         .transform(dateInUtc)
+        .nullable()
         .refine((v) => (isNull(v) ? false : isOver18(v)), {
-          message: 'Date of Birth',
+          error: 'Date of Birth',
         }),
       gender: z
         .nativeEnum(NodifiEnumValuesGender)
@@ -43,14 +44,14 @@ export const EquifaxApplicationApplySchema = z
       permissionType: z.nativeEnum(EquifaxEnumsFormRequestPermissionType).nullable(),
       creditFileConsent: z
         .boolean()
-        .refine((val) => val, { message: t('common.required', { ns: 'fields', field: 'Written consent' }) }),
+        .refine((val) => val, { error: t('common.required', { ns: 'fields', field: 'Written consent' }) }),
       consumerCommercialConsent: z.boolean().optional(),
     }),
     z.object({
       reportMethod: z.literal(EquifaxReportMethodEnum.FileNumber),
       fileNumber: z
         .string()
-        .min(1, { message: t('common.required', { ns: 'fields', field: 'File Number' }) })
+        .min(1, { error: t('common.required', { ns: 'fields', field: 'File Number' }) })
         .max(10),
       fullName: z.string(),
       firstName: z.string(),
@@ -58,10 +59,10 @@ export const EquifaxApplicationApplySchema = z
       lastName: z.string(),
       gender: z.nativeEnum(NodifiEnumValuesGender).nullable(),
       driversLicenceNumber: z.string(),
-      dateOfBirth: z.date({ message: 'Date of Birth' }).nullable(),
+      dateOfBirth: z.date({ error: 'Date of Birth' }).nullable(),
       scorecardId: z.array(z.string()).max(3, t('common.maximumSelected', { ns: 'fields', max: '3' })),
       permissionType: z.nativeEnum(EquifaxEnumsFormRequestPermissionType).nullable(),
-      creditFileConsent: z.boolean().refine((val) => val, { message: t('string.required', { ns: 'fields' }) }),
+      creditFileConsent: z.boolean().refine((val) => val, { error: t('string.required', { ns: 'fields' }) }),
       consumerCommercialConsent: z.boolean().optional(),
     }),
   ])

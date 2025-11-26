@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const assetsAndLiabilitiesPropertyInvestmentFormSchema = z.object({
-  assignedTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
+  assignedTo: z.array(z.string()).min(1, { error: 'Assigned to is required' }),
   assignedToKind: z.union([z.literal(NodifiEnumKindsPerson.Person), z.literal(NodifiEnumKindsBusiness.Business)]),
   value: z.string(),
   address: addressFieldFormSchema.nullable(),
@@ -28,7 +28,7 @@ export const assetsAndLiabilitiesPropertyInvestmentFormSchema = z.object({
         .date()
         .nullable()
         .refine((date) => (isNull(date) ? true : isNonFutureDate(date)), {
-          message: t('date.past', { ns: 'fields', date: 'Start date' }),
+          error: t('date.past', { ns: 'fields', date: 'Start date' }),
         })
         .transform(dateInUtc),
       amount: z.string(),

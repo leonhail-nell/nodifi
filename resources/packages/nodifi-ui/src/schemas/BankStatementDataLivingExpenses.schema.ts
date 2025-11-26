@@ -19,7 +19,7 @@ export const bankStatementDataLivingExpensesSchema = z.object({
       investmentPropertyCouncilRatesToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
       bodyCorporateStrataLandTaxToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
     })
-    .merge(propertyExpensesSchema),
+    .extend(propertyExpensesSchema.shape),
   utilitiesAndCommunications: z
     .object({
       electricityToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
@@ -28,7 +28,7 @@ export const bankStatementDataLivingExpensesSchema = z.object({
       phoneAndInternetToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
       payTvAndStreamingServicesToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
     })
-    .merge(utilitiesAndCommunicationsSchema),
+    .extend(utilitiesAndCommunicationsSchema.shape),
   insurances: z
     .object({
       homeAndContentsInsuranceToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
@@ -38,7 +38,7 @@ export const bankStatementDataLivingExpensesSchema = z.object({
       sicknessAccidentIncomeLifeInsuranceToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
       otherInsuranceToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
     })
-    .merge(insurancesSchema),
+    .extend(insurancesSchema.shape),
   education: z
     .object({
       earlyChildhoodEducationToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
@@ -46,7 +46,7 @@ export const bankStatementDataLivingExpensesSchema = z.object({
       privateSchoolingToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
       higherEducationAndCoursesToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
     })
-    .merge(educationSchema),
+    .extend(educationSchema.shape),
   vehicleRunningCosts: z
     .object({
       motorVehicleRegistrationToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
@@ -56,7 +56,7 @@ export const bankStatementDataLivingExpensesSchema = z.object({
       otherVehicleMaintenanceToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
       otherVehicleFuelToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
     })
-    .merge(vehicleRunningCostsSchema),
+    .extend(vehicleRunningCostsSchema.shape),
   otherGeneralLiving: z
     .object({
       groceriesFoodAndAlcoholToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
@@ -70,7 +70,7 @@ export const bankStatementDataLivingExpensesSchema = z.object({
       familyMaintenanceToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
       otherGeneralLivingToggle: z.nativeEnum(BankStatementToggleOptions).optional(),
     })
-    .merge(otherGeneralLivingSchema),
+    .extend(otherGeneralLivingSchema.shape),
 });
 
 export type BankStatementDataLivingExpensesSchemaType = z.infer<typeof bankStatementDataLivingExpensesSchema>;

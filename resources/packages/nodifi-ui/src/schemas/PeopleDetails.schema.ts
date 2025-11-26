@@ -4,22 +4,22 @@ import { dateInUtc, isNull, isOver18, isValidAustralianPhoneNumber } from '@nodi
 import z from 'zod';
 
 export const peopleDetailsSchema = z.object({
-  firstName: z.string().max(40, { message: t('string.max', { ns: 'fields', field: 'First Name', max: '40' }) }),
-  middleName: z.string().max(40, { message: t('string.max', { ns: 'fields', field: 'Middle Name', max: '40' }) }),
-  lastName: z.string().max(40, { message: t('string.max', { ns: 'fields', field: 'Last Name', max: '40' }) }),
+  firstName: z.string().max(40, { error: t('string.max', { ns: 'fields', field: 'First Name', max: '40' }) }),
+  middleName: z.string().max(40, { error: t('string.max', { ns: 'fields', field: 'Middle Name', max: '40' }) }),
+  lastName: z.string().max(40, { error: t('string.max', { ns: 'fields', field: 'Last Name', max: '40' }) }),
   dateOfBirth: z
     .date()
     .nullable()
     .transform(dateInUtc)
     .refine((v) => (isNull(v) ? true : isOver18(v)), {
-      message: t('date.over18', { ns: 'fields' }),
+      error: t('date.over18', { ns: 'fields' }),
     }),
-  phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
-  otherPhone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
+  phone: z.string().refine(isValidAustralianPhoneNumber, { error: 'Invalid phone number' }).or(z.literal('')),
+  otherPhone: z.string().refine(isValidAustralianPhoneNumber, { error: 'Invalid phone number' }).or(z.literal('')),
   email: z
     .string()
     .email()
-    .max(255, { message: t('string.max', { ns: 'fields', field: 'Email', max: '255' }) })
+    .max(255, { error: t('string.max', { ns: 'fields', field: 'Email', max: '255' }) })
     .or(z.literal('')),
   gender: z
     .union([
@@ -38,13 +38,13 @@ export const peopleDetailsSchema = z.object({
   knownByPreviousName: z.boolean().nullable(),
   otherFirstName: z
     .string()
-    .max(255, { message: t('string.max', { ns: 'fields', field: 'Previous First Name', max: '255' }) }),
+    .max(255, { error: t('string.max', { ns: 'fields', field: 'Previous First Name', max: '255' }) }),
   otherMiddleName: z
     .string()
-    .max(255, { message: t('string.max', { ns: 'fields', field: 'Previous Middle Name', max: '255' }) }),
+    .max(255, { error: t('string.max', { ns: 'fields', field: 'Previous Middle Name', max: '255' }) }),
   otherLastName: z
     .string()
-    .max(255, { message: t('string.max', { ns: 'fields', field: 'Previous Last Name', max: '255' }) }),
+    .max(255, { error: t('string.max', { ns: 'fields', field: 'Previous Last Name', max: '255' }) }),
 });
 
 export type PeopleDetailsSchemaType = z.infer<typeof peopleDetailsSchema>;

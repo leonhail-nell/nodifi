@@ -5,7 +5,7 @@ const periodSchema = z.object(
     period: z.number(),
     formattedDate: z.string(),
   },
-  { message: 'To and From periods are required' }
+  { error: 'To and From periods are required' }
 );
 
 export const structuredPaymentsFormSchema = z

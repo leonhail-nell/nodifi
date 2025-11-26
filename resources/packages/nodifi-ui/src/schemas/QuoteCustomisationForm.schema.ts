@@ -8,7 +8,7 @@ export const quoteCustomisationFormSchema = z.object({
 export const quoteCustomisationCommercialFormSchema = z.object({
   originationFee: z.string(),
   brokerageMethod: z.union([z.literal('$'), z.literal('%'), z.literal('preferredRate')], {
-    required_error: 'Brokerage Method required',
+    error: 'Brokerage Method required',
   }),
   brokerageAmount: z.string(),
   preferredRate: z.string(),

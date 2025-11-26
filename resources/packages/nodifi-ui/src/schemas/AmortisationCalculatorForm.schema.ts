@@ -13,7 +13,7 @@ export const amortisationCalculatorFormSchema = z
     lender: z.string().nullable(),
     otherLenderName: z.string(),
     type: z.nativeEnum(EnumsApplicationsProductType),
-    estimatedSettlementDate: z.date().transform(dateInUtc),
+    estimatedSettlementDate: z.date().transform(dateInUtc).nullable(),
     purchaseAmountExGst: z.string(),
     isGstExempt: z.boolean(),
     purchaseAmount: z.string(),
@@ -27,7 +27,7 @@ export const amortisationCalculatorFormSchema = z
     gstFreeAmount: z.string(),
     paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm),
     loanReason: z.string(),
-    term: z.string().refine((value) => Number(value) > 0, { message: 'Term must be greater than 0' }),
+    term: z.string().refine((value) => Number(value) > 0, { error: 'Term must be greater than 0' }),
     paymentFrequency: z.union([
       z.literal(NodifiEnumValuesFrequency.Weekly),
       z.literal(NodifiEnumValuesFrequency.Fortnightly),
@@ -37,7 +37,7 @@ export const amortisationCalculatorFormSchema = z
       z.literal(NodifiEnumValuesFrequency.Annual),
       z.literal('Structured'),
     ]),
-    wholesaleRate: z.string().refine((value) => Number(value) > 0, { message: 'Rate must be greater than 0%' }),
+    wholesaleRate: z.string().refine((value) => Number(value) > 0, { error: 'Rate must be greater than 0%' }),
     balloon: z.object({
       method: z.nativeEnum(EnumsFinancialMethod),
       amount: z.string(),

@@ -67,12 +67,12 @@ export const editLoanSpecificDetailsSchema = z.object({
   feeRequirements: feeRequirementsSchema,
   paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency),
   paymentTerm: z.string().refine((val) => Number(val) > 0, {
-    message: 'The term must be above zero.',
+    error: 'The term must be above zero.',
   }),
   estimatedSettlement: z.date().nullable().transform(dateInUtc),
   settlementDate: z
     .date()
-    .refine(isNonFutureDate, { message: 'Settlement Date cannot be in the future' })
+    .refine(isNonFutureDate, { error: 'Settlement Date cannot be in the future' })
     .nullable()
     .transform(dateInUtc),
   maturityDate: z.date().nullable().transform(dateInUtc),

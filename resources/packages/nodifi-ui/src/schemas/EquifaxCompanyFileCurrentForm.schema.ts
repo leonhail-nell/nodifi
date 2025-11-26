@@ -5,10 +5,10 @@ import z from 'zod';
 export const EquifaxCompanyFileCurrentFormSchema = z.object({
   acn: z
     .string()
-    .min(9, { message: t('maskedNumber.acn', { ns: 'fields' }) })
+    .min(9, { error: t('maskedNumber.acn', { ns: 'fields' }) })
     .or(z.literal(''))
     .refine((val) => isValidACN(val), {
-      message: t('common.invalidFormat', { ns: 'fields', field: 'ACN' }),
+      error: t('common.invalidFormat', { ns: 'fields', field: 'ACN' }),
     }),
 });
 

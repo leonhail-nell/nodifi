@@ -8,7 +8,7 @@ export const citizenshipInformationSchema = z.object({
   visa: z.string().or(z.null()),
   visaExpiryDate: z
     .date()
-    .refine((value) => (value ? isFuture(value) : false), { message: t('date.future', { ns: 'fields' }) })
+    .refine((value) => (value ? isFuture(value) : false), { error: t('date.future', { ns: 'fields' }) })
     .or(z.null()),
 });
 

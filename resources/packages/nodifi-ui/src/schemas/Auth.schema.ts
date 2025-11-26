@@ -20,7 +20,7 @@ export const resetPasswordFormSchema = z
     repeatPassword: passwordSchema,
   })
   .refine((data) => data.password === data.repeatPassword, {
-    message: 'Passwords must match',
+    error: 'Passwords must match',
     path: ['repeatPassword'],
   });
 
@@ -30,11 +30,11 @@ export const accountCreatedFormSchema = z
     password: passwordSchema,
     repeatPassword: passwordSchema,
     termsOfUse: z.boolean().refine((val) => val === true, {
-      message: 'Please agree to the Privacy Policy and Terms and Conditions of Use to continue',
+      error: 'Please agree to the Privacy Policy and Terms and Conditions of Use to continue',
     }),
   })
   .refine((data) => data.password === data.repeatPassword, {
-    message: 'Passwords must match',
+    error: 'Passwords must match',
     path: ['repeatPassword'],
   });
 
@@ -48,7 +48,7 @@ export const twoFactorRecoveryCodeFormSchema = z.object({
 
 export const twoFactoryRecoveryCodesFormSchema = z.object({
   savedCodes: z.boolean().refine((val) => val === true, {
-    message: 'You must confirm that you have saved the recovery codes',
+    error: 'You must confirm that you have saved the recovery codes',
   }),
 });
 
@@ -63,7 +63,7 @@ export const accountSecurityChangePasswordFormSchema = z
     passwordConfirmation: passwordSchema,
   })
   .refine((data) => data.password === data.passwordConfirmation, {
-    message: 'Passwords must match',
+    error: 'Passwords must match',
     path: ['passwordConfirmation'],
   });
 

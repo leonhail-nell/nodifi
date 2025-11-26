@@ -11,7 +11,7 @@ export const individualIncomeOverviewFormSchema = z.object({
         .date()
         .nullable()
         .refine((date) => (isNull(date) ? true : isNonFutureDate(date)), {
-          message: t('date.past', { ns: 'fields', date: 'Start date' }),
+          error: t('date.past', { ns: 'fields', date: 'Start date' }),
         })
         .transform(dateInUtc),
       endDate: z.date().nullable().transform(dateInUtc),

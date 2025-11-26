@@ -601,6 +601,8 @@ export const EditLoanCalculatorFormDefaults = {
   otherBankFees: '',
   otherBankFeesFinanced: false,
   monthlyFee: '',
+  upfrontFees: '',
+  financedFees: '',
   brokerage: {
     method: EnumsFinancialMethod.Dollar,
     amount: '',

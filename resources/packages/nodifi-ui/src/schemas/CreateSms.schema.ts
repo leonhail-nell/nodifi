@@ -5,7 +5,7 @@ export const createSmsSchema = z
   .object({
     recipientId: z.string(),
     mobileNumber: z.string(),
-    message: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'A message' }) }),
+    message: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'A message' }) }),
   })
   .superRefine(({ recipientId, mobileNumber }, ctx) => {
     if (!(recipientId || mobileNumber)) {

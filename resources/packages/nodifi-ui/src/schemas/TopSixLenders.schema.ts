@@ -3,12 +3,12 @@ import z from 'zod';
 
 export const topSixLenderSchema = z
   .object({
-    lenderOne: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender One' }) }),
-    lenderTwo: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender Two' }) }),
-    lenderThree: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender Three' }) }),
-    lenderFour: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender Four' }) }),
-    lenderFive: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender Five' }) }),
-    lenderSix: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender Six' }) }),
+    lenderOne: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Lender One' }) }),
+    lenderTwo: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Lender Two' }) }),
+    lenderThree: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Lender Three' }) }),
+    lenderFour: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Lender Four' }) }),
+    lenderFive: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Lender Five' }) }),
+    lenderSix: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Lender Six' }) }),
   })
   .superRefine((data, ctx) => {
     const fieldsWithDuplicatedValues = Object.entries(data).reduce<string[]>((acc, [currentKey, currentValue]) => {

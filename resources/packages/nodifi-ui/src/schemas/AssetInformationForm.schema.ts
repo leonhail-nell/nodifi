@@ -12,39 +12,39 @@ import { heavyVehicleSubtypeOptions, leisureGoodsSubtypeOptions, otherEquipmentS
 export const assetInformationFormSchema = z
   .object({
     assetType: z.nativeEnum(EnumsQuoteAssetType, {
-      required_error: 'Asset Type required',
+      error: 'Asset Type required',
     }),
     assetSubtype: z
       .string({
-        required_error: 'Asset Subtype required',
+        error: 'Asset Subtype required',
       })
       .optional(),
     vendorType: z.enum(
       [NodifiEnumValuesSaleType.Dealer, NodifiEnumValuesSaleType.PrivateSale, NodifiEnumValuesSaleType.Refinance],
       {
-        required_error: 'Vendor Type required',
+        error: 'Vendor Type required',
       }
     ),
     assetCondition: z.enum([NodifiEnumValuesCondition.New, NodifiEnumValuesCondition.Used], {
-      required_error: 'Asset Condition required',
+      error: 'Asset Condition required',
     }),
     vehicleKnown: z
       .boolean({
-        required_error: 'Vehicle Known required',
+        error: 'Vehicle Known required',
       })
       .optional(),
     assetNvic: z
       .string({
-        required_error: 'NVIC required',
+        error: 'NVIC required',
       })
       .optional(),
     assetRetailValue: z.string().optional(),
     assetDealerValue: z.string().optional(),
     yearOfManufacture: z
       .string({
-        required_error: 'Year of manufacture is required.',
+        error: 'Year of manufacture is required.',
       })
-      .length(4, { message: 'Year of manufacture is required.' })
+      .length(4, { error: 'Year of manufacture is required.' })
       .superRefine((value, ctx) => {
         const year = parseInt(value);
 
@@ -57,7 +57,7 @@ export const assetInformationFormSchema = z
       }),
     electricVehicle: z
       .enum([EnumsQuoteElectricVehicle.No, EnumsQuoteElectricVehicle.FullElectric, EnumsQuoteElectricVehicle.PHEV], {
-        required_error: 'Electric Vehicle required',
+        error: 'Electric Vehicle required',
       })
       .optional(),
   })

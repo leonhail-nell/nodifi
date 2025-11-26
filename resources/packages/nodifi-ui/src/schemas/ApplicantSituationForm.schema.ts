@@ -9,24 +9,24 @@ export const applicantSituationFormSchema = z
   .object({
     dateOfBirth: z
       .date({
-        required_error: 'Date Of Birth required',
+        error: 'Date Of Birth required',
       })
       .optional(),
     employmentType: z.nativeEnum(NodifiEnumValuesEmploymentJobStatus, {
-      required_error: 'Employment Type required',
+      error: 'Employment Type required',
     }),
     residentialStatus: z.nativeEnum(NodifiEnumValuesResidentialSituation, {
-      required_error: 'Residential Status required',
+      error: 'Residential Status required',
     }),
     hasInvestmentProperty: z.boolean().optional(),
     creditDefaults: z.nativeEnum(NodifiEnumValuesCreditStatus, {
-      required_error: 'Credit Defaults required',
+      error: 'Credit Defaults required',
     }),
     bankruptcyClaimed: z.boolean({
-      required_error: 'Bankruptcy Claimed required',
+      error: 'Bankruptcy Claimed required',
     }),
     hasCreditScore: z.boolean({
-      required_error: 'Credit Score Known required',
+      error: 'Credit Score Known required',
     }),
     creditScore: z.string().optional(),
   })

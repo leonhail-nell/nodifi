@@ -27,7 +27,7 @@ export const creditInformationSchema = z
     bankruptcyPart9: z.boolean().nullable(),
     bankruptcyDeclaredDate: z
       .date()
-      .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
+      .refine((value) => (value ? isPast(value) : true), { error: t('date.past', { ns: 'fields' }) })
       .or(z.null())
       .transform(dateInUtc),
     bankruptcyDischargedDate: z.date().or(z.null()).transform(dateInUtc),

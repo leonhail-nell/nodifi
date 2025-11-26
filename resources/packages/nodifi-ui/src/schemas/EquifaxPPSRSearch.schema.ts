@@ -4,7 +4,7 @@ import z from 'zod';
 
 export const EquifaxPPSRSearchSchema = z
   .object({
-    collateralClass: z.nativeEnum(EquifaxEnumsCollateralClass, { required_error: 'Collateral Class is required' }),
+    collateralClass: z.nativeEnum(EquifaxEnumsCollateralClass, { error: 'Collateral Class is required' }),
     numberType: z.string().optional().nullable(),
     searchTerm: z.string(),
   })

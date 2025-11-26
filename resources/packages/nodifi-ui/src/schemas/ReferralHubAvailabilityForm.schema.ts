@@ -5,7 +5,7 @@ import { availabilityTypes } from '../constants';
 export const referralHubAvailabilityFormSchema = z.object({
   availabilityType: z
     .nativeEnum(availabilityTypes, {
-      required_error: t('common.required', { ns: 'fields', field: 'Referral Hub Availability' }),
+      error: t('common.required', { ns: 'fields', field: 'Referral Hub Availability' }),
     })
     .or(z.literal('')),
 });

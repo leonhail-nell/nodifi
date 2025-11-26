@@ -15,7 +15,7 @@ export const idInformationSchema = z.object({
   medicare: z.object({
     number: z
       .string()
-      .min(10, { message: t('maskedNumber.medicare', { ns: 'fields' }) })
+      .min(10, { error: t('maskedNumber.medicare', { ns: 'fields' }) })
       .or(z.literal('')),
     expiryDate: z.date().or(z.null()).transform(dateInUtc),
     cardPosition: z.string(),
@@ -37,7 +37,7 @@ export const idInformationSchema = z.object({
         .or(z.null())
         .transform(dateInUtc)
         .refine((v) => (isNull(v) ? true : isNonFutureDate(v)), {
-          message: t('date.past', { ns: 'fields' }),
+          error: t('date.past', { ns: 'fields' }),
         }),
       expiryDate: z.date().or(z.null()).transform(dateInUtc),
       hasPassportInformation: z.boolean(),

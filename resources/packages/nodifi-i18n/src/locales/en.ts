@@ -26,12 +26,10 @@ import {
   NodifiEnumValuesPaymentTerm,
 } from "@nodifi/types";
 
-import translation from "zod-i18n-map/locales/en/zod.json";
 import { country } from "../constants/countries";
 import { state } from "../constants/states";
 
 export default {
-  zod: translation,
   http: {
     error: {
       unspecific: "An error occurred",

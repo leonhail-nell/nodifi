@@ -6,7 +6,7 @@ export const flatFee = z
   .object({
     minimumNaf: z.string().nullable(),
     maximumNaf: z.string().nullable(),
-    feePaid: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Fee Paid' }) }),
+    feePaid: z.string().min(1, { error: t('common.required', { ns: 'fields', field: 'Fee Paid' }) }),
   })
   .superRefine(({ minimumNaf, maximumNaf }, ctx) => {
     if (maximumNaf && minimumNaf && parseFloat(maximumNaf) <= parseFloat(minimumNaf)) {
@@ -51,10 +51,10 @@ export const percentageFee = z
 
 export const referralFeePricingSchema = z.object({
   loanType: z.nativeEnum(EnumsReferralHubsReferralHubLoanType, {
-    required_error: t('common.required', { ns: 'fields', field: 'Loan Type' }),
+    error: t('common.required', { ns: 'fields', field: 'Loan Type' }),
   }),
   feeType: z.nativeEnum(EnumsReferralHubsReferralHubFeeType, {
-    required_error: t('common.required', { ns: 'fields', field: 'Pricing Method' }),
+    error: t('common.required', { ns: 'fields', field: 'Pricing Method' }),
   }),
   flatFee: z.array(flatFee).superRefine((items, ctx) => {
     items.forEach((item, index) => {

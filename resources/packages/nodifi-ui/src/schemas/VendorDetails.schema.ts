@@ -8,14 +8,14 @@ export const vendorDetailsSchema = z.object({
   vendorFound: z.boolean().or(z.undefined()),
   vendorType: z
     .nativeEnum(EnumsPurchasesVendorType, {
-      required_error: 'Vendor Type Required',
+      error: 'Vendor Type Required',
     })
     .or(z.undefined()),
   vendorBusiness: z.string(),
   name: z.string(),
   phone: z
     .string()
-    .refine((value) => isValidAustralianPhoneNumber(value), { message: t('string.phone', { ns: 'fields' }) })
+    .refine((value) => isValidAustralianPhoneNumber(value), { error: t('string.phone', { ns: 'fields' }) })
     .or(z.literal('')),
   email: z.string().email().or(z.literal('')),
   vendorAddress: addressFieldFormSchema.nullable(),

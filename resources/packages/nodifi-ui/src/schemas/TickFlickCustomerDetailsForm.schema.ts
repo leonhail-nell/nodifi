@@ -3,29 +3,29 @@ import z from 'zod';
 
 export const tickFlickCustomerDetailsFormSchema = z.object({
   firstName: z.string().min(1, {
-    message: 'First Name is required',
+    error: 'First Name is required',
   }),
   lastName: z.string().min(1, {
-    message: 'Last Name is required',
+    error: 'Last Name is required',
   }),
   mobileNumber: z
     .string()
     .min(1, {
-      message: 'Mobile Number is required',
+      error: 'Mobile Number is required',
     })
-    .refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }),
+    .refine(isValidAustralianPhoneNumber, { error: 'Invalid phone number' }),
   otherContactNumber: z
     .string()
-    .refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' })
+    .refine(isValidAustralianPhoneNumber, { error: 'Invalid phone number' })
     .or(z.literal('')),
   email: z
     .string()
     .min(1, {
-      message: 'Email is required',
+      error: 'Email is required',
     })
     .email(),
   submissionNotes: z.string().min(1, {
-    message: 'Submission Notes is required',
+    error: 'Submission Notes is required',
   }),
 });
 

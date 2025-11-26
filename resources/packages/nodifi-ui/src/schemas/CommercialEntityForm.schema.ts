@@ -7,15 +7,15 @@ import { addressFieldFormSchema } from './AddressField.schema';
 
 export const commercialEntityFormSchema = z.object({
   id: z.string(),
-  entityType: z.nativeEnum(NodifiEnumKindsBusiness, { required_error: 'Entity type is required' }).or(z.null()),
+  entityType: z.nativeEnum(NodifiEnumKindsBusiness, { error: 'Entity type is required' }).or(z.null()),
   trustType: z.nativeEnum(EnumsTrustType).nullable().optional(),
   abn: z
     .string()
-    .min(11, { message: t('maskedNumber.abn', { ns: 'fields' }) })
+    .min(11, { error: t('maskedNumber.abn', { ns: 'fields' }) })
     .or(z.literal('')),
   acn: z
     .string()
-    .min(9, { message: t('maskedNumber.acn', { ns: 'fields' }) })
+    .min(9, { error: t('maskedNumber.acn', { ns: 'fields' }) })
     .or(z.literal('')),
   legalEntityName: z.string(),
   businessName: z.string(),
@@ -24,12 +24,12 @@ export const commercialEntityFormSchema = z.object({
   website: z.string(),
   abnRegistrationDate: z
     .date()
-    .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
+    .refine((value) => (value ? isPast(value) : true), { error: t('date.past', { ns: 'fields' }) })
     .or(z.null())
     .transform(dateInUtc),
   gstRegistrationDate: z
     .date()
-    .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
+    .refine((value) => (value ? isPast(value) : true), { error: t('date.past', { ns: 'fields' }) })
     .or(z.null())
     .transform(dateInUtc),
   businessNotes: z.string(),

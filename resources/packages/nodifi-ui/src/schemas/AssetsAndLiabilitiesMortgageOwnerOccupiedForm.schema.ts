@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema = z.object({
-  assignedTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
+  assignedTo: z.array(z.string()).min(1, { error: 'Assigned to is required' }),
   assignedToKind: z.union([z.literal(NodifiEnumKindsPerson.Person), z.literal(NodifiEnumKindsBusiness.Business)]),
   value: z.string(),
   ownedOutright: z.boolean().nullable(),
