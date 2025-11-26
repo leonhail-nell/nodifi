@@ -7,12 +7,15 @@ namespace App\ApplicationForms\Data\Models;
 use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
+use App\ApplicationForms\People\Requests\UpdateBusinessDetailsRequest;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
 use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\Data\Data;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
+use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\YesNo;
 use DateTimeInterface;
 use RuntimeException;
@@ -64,6 +67,10 @@ class UpdatePersonData extends Data
         public Optional|string|null $other_middle_name,
         public Optional|string|null $other_last_name,
         public Optional|bool $is_sole_trader,
+        public Optional|string|null $abn,
+        public Optional|DateTimeInterface|null $abn_registration_date,
+        public Optional|DateTimeInterface|null $gst_registration_date,
+        public Optional|AnzsicCode|null $anzsic_code,
     ) {}
 
     public static function fromUpdatePersonRequest(UpdatePersonRequest $request): self
@@ -168,6 +175,10 @@ class UpdatePersonData extends Data
             : Optional::create(),
             commercial_role: Optional::create(),
             is_sole_trader: $request->validated('personalDetails.isSoleTrader', false) ?? Optional::create(),
+            abn: Optional::create(),
+            abn_registration_date: Optional::create(),
+            gst_registration_date: Optional::create(),
+            anzsic_code: Optional::create(),
         );
     }
 
@@ -196,6 +207,26 @@ class UpdatePersonData extends Data
             'mobile_phone' => $request->optional('personalDetails.phone'),
             'email' => $request->optional('personalDetails.email'),
             'is_sole_trader' => $request->validated('personalDetails.isSoleTrader', false) ?? false,
+        ]);
+    }
+
+    public static function fromUpdateBusinessDetailsRequest(
+        UpdateBusinessDetailsRequest $request,
+    ): self {
+        return static::defaultOptional([
+            'abn' => $request->optional('abn'),
+            'abn_registration_date' => $request->optional(
+                'abnRegistrationDate',
+                fn () => $request->localDate('abnRegistrationDate'),
+            ),
+            'gst_registration_date' => $request->optional(
+                'gstRegistrationDate',
+                fn () => $request->localDate('gstRegistrationDate'),
+            ),
+            'anzsic_code' => $request->optional(
+                'anzsicCode',
+                fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
+            ),
         ]);
     }
 }

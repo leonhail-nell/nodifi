@@ -12,6 +12,7 @@ use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryEntityRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
+use App\ApplicationForms\People\Requests\UpdateBusinessDetailsRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
@@ -33,7 +34,8 @@ class UpdateAddressData extends Data
     ) {}
 
     public static function fromUpdateAddressRequest(
-        UpdateBusinessRequest
+        UpdateBusinessDetailsRequest
+        |UpdateBusinessRequest
         |AddBusinessToRoleTreeRequest
         |UpdatePrimaryEntityRequest
         |CreatePrimaryEntityRequest
