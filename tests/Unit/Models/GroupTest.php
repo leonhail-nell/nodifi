@@ -405,4 +405,10 @@ describe(Group::class, function () {
                 'still-here.customer.test',
             ]);
     });
+
+    it('identifies a direct originination platform group', function () {
+        expect(Group::factory()->directOrigination()->make())->usesOriginationPlatform()->toBe(true)
+            ->and(Group::factory()->nodifiCrm()->make())->usesOriginationPlatform()->toBe(false)
+            ->and(Group::factory()->mycrm()->make())->usesOriginationPlatform()->toBe(false);
+    });
 });

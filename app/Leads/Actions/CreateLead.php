@@ -65,7 +65,7 @@ class CreateLead
             'business_1_abn' => $leadData->business?->abn,
             'form' => $leadData->form,
             'notes' => $leadData->notes,
-            'finance_for_business_purposes' => YesNo::fromBooleanValue($leadData->forBusinessUse) ?: YesNo::No,
+            'finance_for_business_purposes' => (YesNo::fromBooleanValue($leadData->forBusinessUse) ?: YesNo::No)->value,
             'loan_type' => LoanType::assetFinance(),
             'external_id' => $leadData->externalId,
             'utm_content' => $leadData->utm?->content,

@@ -486,6 +486,11 @@ class Group extends Model implements LodataReadonly
         return $this->lenders()->wherePivot('show_on_privacy', true)->orderBy('name');
     }
 
+    public function usesOriginationPlatform(): bool
+    {
+        return $this->crm === null && $this->platform === Platform::Nodifi;
+    }
+
     protected function fullAddress(): Attribute
     {
         return Attribute::get(

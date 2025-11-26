@@ -5,9 +5,16 @@ declare(strict_types=1);
 namespace Tests\Feature\Leads;
 
 use App\Enums\YesNo;
+use App\Leads\Actions\CreateLead;
+use App\Leads\Data\AddressData;
+use App\Leads\Data\LeadData;
+use App\Leads\Data\PersonData;
+use App\Leads\Data\PurchaseData;
 use App\Leads\Webhooks\LeadWebhook;
+use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Money\Money;
 use App\User;
 use Illuminate\Support\Facades\Bus;
 use Spatie\WebhookClient\Models\WebhookCall;
@@ -193,4 +200,29 @@ it('will not queue the webhook job if request is invalid', function () {
 
     Bus::assertNotDispatched(LeadWebhook::class);
     expect(WebhookCall::count())->toEqual(0);
+});
+
+it('will automatically expand a lead for a group that is using the direct orignation platform', function () {
+    $group = Group::factory()->directOrigination()->withGroupAppManager()->create();
+
+    $lead = app(CreateLead::class)->__invoke(
+        new LeadData(
+            person: new PersonData(
+                firstName: 'Sam',
+                lastName: 'Greenwood',
+                mobile: '0423456789',
+                email: 'sam.greenwood@lmg.broker'
+            ),
+            purchase: new PurchaseData(
+                amount: Money::make(10_000),
+            ),
+            address: new AddressData(
+                postcode: '5000'
+            ),
+            form: Form::lead(),
+            groupId: (int) $group->id,
+            notes: 'This is a test of the computers navigational systems'
+        ));
+
+    expect($lead)->expanded->toBe(1);
 });

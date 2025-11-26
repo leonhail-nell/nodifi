@@ -55,6 +55,14 @@ class GroupFactory extends Factory
         ]);
     }
 
+    public function directOrigination()
+    {
+        return $this->state([
+            'crm' => null,
+            'platform' => Platform::Nodifi,
+        ]);
+    }
+
     public function customer(string $domain = 'portal.customer.test')
     {
         return $this->state([

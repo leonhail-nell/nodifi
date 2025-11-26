@@ -16,6 +16,10 @@ class LeadObserver
     public function created(Lead $lead): void
     {
         $this->routeLeadToCrm($lead);
+
+        if ($lead->application?->group?->usesOriginationPlatform()) {
+            $lead->update(['should_expand' => true]);
+        }
     }
 
     public function saving(Lead $lead): void
