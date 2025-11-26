@@ -54,7 +54,7 @@ class CustomerPortalUserSeeder extends Seeder
         $consumerApp->users()->syncWithPivotValues(
             $customer,
             [
-                'person_id' => $consumerApp->primaryPerson->id,
+                'person_id' => $consumerApp->getPrimaryPerson()?->id,
                 'fact_find_enabled' => true,
             ],
             false
