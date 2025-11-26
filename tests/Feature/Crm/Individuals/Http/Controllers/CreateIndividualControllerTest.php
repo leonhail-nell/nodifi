@@ -44,7 +44,12 @@ it('can create an individual', function () {
             'phone' => '0445786315',
             'email' => 'individual@example.test',
         ]
-    )->assertNoContent();
+    )
+        ->assertCreated()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('id')
+            ->etc()
+        );
 });
 
 it('will not allow creating if duplicates exist and have not been acknowledged', function () {
@@ -103,5 +108,10 @@ it('allows creation of duplicate individuals of the duplicates are acknowledged'
             'email' => 'individual2@example.test',
             'duplicatesChecked' => true,
         ]
-    )->assertNoContent();
+    )
+        ->assertCreated()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('id')
+            ->etc()
+        );
 });
