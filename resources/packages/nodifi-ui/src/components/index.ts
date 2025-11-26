@@ -632,6 +632,7 @@ export { CreateIndividualForm } from './NewCRM/CreateIndividualForm.component';
 export { DealsEnquirySummaryContent } from './NewCRM/DealsEnquirySummaryContent.component';
 export { DealsList } from './NewCRM/DealsList.component';
 export { DealsOpportunitySummaryContent } from './NewCRM/DealsOpportunitySummaryContent.component';
+export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { EditIndividualDetailsForm } from './NewCRM/EditIndividualDetailsForm.component';
 export { IndividualApplicationsTable } from './NewCRM/IndividualApplicationsTable.component';
 export { IndividualLoansTable } from './NewCRM/IndividualLoansTable.component';
