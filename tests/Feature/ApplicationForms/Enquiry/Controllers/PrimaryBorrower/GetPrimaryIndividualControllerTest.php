@@ -62,7 +62,7 @@ describe(GetPrimaryIndividualController::class, function () {
 
     it('returns an error if not commercial application', function () {
         actingAs($this->actor);
-        
+
         getJson(
             route('api.v2.applications.forms.enquiry.individual.show', [
                 'application' => Application::factory()->commercialIndividual()->create([
@@ -76,7 +76,7 @@ describe(GetPrimaryIndividualController::class, function () {
 
     it('returns an error if no primary applicant on the commercial application', function () {
         actingAs($this->actor);
-        
+
         getJson(
             route('api.v2.applications.forms.enquiry.individual.show', [
                 'application' => Application::factory()->commercialLending()->withLoan()->create([
@@ -90,7 +90,7 @@ describe(GetPrimaryIndividualController::class, function () {
 
     it('returns primary individual data in the correct format', function () {
         actingAs($this->actor);
-        
+
         getJson(
             route('api.v2.applications.forms.enquiry.individual.show', [
                 'application' => $this->application,

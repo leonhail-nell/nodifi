@@ -41,7 +41,7 @@ class BrandedConsumerBaseRateTableSeeder extends Seeder
                 'asset_condition' => AssetCondition::UsedMoreThanNineYears,
                 'rate' => 9.25,
             ],
-            
+
             [
                 'category_type' => CategoryType::AssetBacked,
                 'equifax_score_range' => EquifaxScoreRange::TierOne,
@@ -69,7 +69,7 @@ class BrandedConsumerBaseRateTableSeeder extends Seeder
                 'asset_condition' => AssetCondition::UsedMoreThanNineYears,
                 'rate' => 10.29,
             ],
-            
+
             [
                 'category_type' => CategoryType::AssetBacked,
                 'equifax_score_range' => EquifaxScoreRange::TierTwo,
@@ -97,7 +97,7 @@ class BrandedConsumerBaseRateTableSeeder extends Seeder
                 'asset_condition' => AssetCondition::UsedMoreThanNineYears,
                 'rate' => 10.70,
             ],
-            
+
             [
                 'category_type' => CategoryType::AssetBacked,
                 'equifax_score_range' => EquifaxScoreRange::TierThree,
@@ -125,7 +125,7 @@ class BrandedConsumerBaseRateTableSeeder extends Seeder
                 'asset_condition' => AssetCondition::UsedMoreThanNineYears,
                 'rate' => 11.95,
             ],
-            
+
             [
                 'category_type' => CategoryType::AssetBacked,
                 'equifax_score_range' => EquifaxScoreRange::TierFour,

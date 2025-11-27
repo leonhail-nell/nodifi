@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Data\Responses;
 
-use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Data\Data;
 use App\Enums\CommercialLending\ConductRating;
 use App\Models\Application\Application;
@@ -46,7 +45,7 @@ class EnquiryData extends Data
             initialRequirements: $application->commercialEnquiry?->initial_requirements ?: '',
             customerBackground: $application->commercialEnquiry?->customer_background ?: '',
             businessStrategy: $application->commercialEnquiry?->business_strategy ?: '',
-            managementExperience:$application->commercialEnquiry?->management_experience ?: '',
+            managementExperience: $application->commercialEnquiry?->management_experience ?: '',
             numberOfEmployees: $application->commercialEnquiry?->number_of_employees,
             primaryBank: CommercialLenderData::tryFrom($application->commercialEnquiry?->primaryBank ?: $application->commercialEnquiry?->other_bank),
             tenureWithBank: $application->commercialEnquiry?->tenure_with_primary_bank,

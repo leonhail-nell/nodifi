@@ -97,7 +97,7 @@ describe(CreateOrUpdatePrimaryIndividual::class, function () {
 
     it('throws an error if an existing person is not the associated the primary applicant on provided application', function () {
         withoutExceptionHandling();
-        
+
         $application = Application::factory()->withLoan()->create();
 
         $otherApplication = Application::factory()->withLoan()->create();
@@ -355,7 +355,7 @@ describe(CreateOrUpdatePrimaryIndividual::class, function () {
 
     it('accepts sole trader flag to be updated on an existing person', function () {
         $application = Application::factory()->withLoan()->create();
-        
+
         $application->people()->save(
             $primary = Person::factory()->primaryPerson()->applicant()->create([
                 'is_sole_trader' => false,

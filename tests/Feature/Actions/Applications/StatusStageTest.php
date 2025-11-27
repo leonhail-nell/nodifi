@@ -5,7 +5,6 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Carbon\CarbonImmutable;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)

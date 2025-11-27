@@ -10,7 +10,6 @@ use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryIndividual;
 use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
 use App\ApplicationForms\RoleTree\Events\RootIndividualAddedToRoleTree;
-use App\ApplicationForms\RoleTree\Events\RootPersonAddedToRoleTree;
 use App\Models\Application\Application;
 
 final readonly class CreatePrimaryIndividualController

@@ -8,7 +8,6 @@ use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\ApplicationForms\People\Actions\UpdateBusinessDetails;
 use App\ApplicationForms\People\Data\Responses\BusinessDetailsData;
-use App\ApplicationForms\People\Data\Responses\PersonData;
 use App\ApplicationForms\People\Requests\UpdateBusinessDetailsRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Person;

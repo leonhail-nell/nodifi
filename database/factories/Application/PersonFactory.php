@@ -3,8 +3,8 @@
 namespace Database\Factories\Application;
 
 use App\Enums\Applications\BankruptcyStatus;
-use App\Models\Application\Address;
 use App\Enums\CommercialLending\AnzsicCode;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;

@@ -16,7 +16,7 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class)->group('ApiIntegrations');
 
 beforeEach(function () {
-    Route::post('/test-client-group-request', function (TestClientGroupFormRequest $request) {
+    Route::post('/test-client-group-request', function (ClientGroupFormRequestTest $request) {
         return response()->json([
             'message' => "You're in!",
         ]);
@@ -86,7 +86,7 @@ describe(ClientGroupFormRequest::class, function () {
     it('resolves group from request', function () {
         $group = Group::factory()->hasAttached(test()->createClient())->create();
 
-        $request = new TestClientGroupFormRequest();
+        $request = new ClientGroupFormRequestTest();
         $request->headers->set(RequestHeader::NodifiGroupId->value, $group->id);
 
         expect($request->group())->is($group)->toBeTrue();
@@ -95,14 +95,14 @@ describe(ClientGroupFormRequest::class, function () {
     it('resolves loan writer from request', function () {
         $user = User::factory()->active()->create();
 
-        $request = new TestClientGroupFormRequest();
+        $request = new ClientGroupFormRequestTest();
         $request->headers->set(RequestHeader::NodifiUserId->value, $user->id);
 
         expect($request->loanWriter())->is($user)->toBeTrue();
     });
 });
 
-class TestClientGroupFormRequest extends ClientGroupFormRequest
+class ClientGroupFormRequestTest extends ClientGroupFormRequest
 {
     //
 }

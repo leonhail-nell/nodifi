@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\People\Controllers;
 
 use App\ApplicationForms\People\Data\Responses\BusinessDetailsData;
-use App\ApplicationForms\People\Data\Responses\PersonData;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Features\CommercialSoleTrader;
@@ -91,12 +90,12 @@ describe('the update business details controller endpoint', function () {
             ->tap(function ($response) {
                 expect($response)
                     ->toHaveDataStructure(BusinessDetailsData::class)
-                ->and($response->json())
+                    ->and($response->json())
                     ->abn->toBe('98765432109')
                     ->abnRegisteredDate->toBe('2020-01-01')
                     ->gstRegisteredDate->toBe('2021-06-15')
                     ->industry->toBe(AnzsicDescription::Beekeeping->value)
-                ->and($this->person->fresh())
+                    ->and($this->person->fresh())
                     ->abn->toBe('98765432109')
                     ->abn_registration_date->format('Y-m-d')->toBe('2020-01-01')
                     ->gst_registration_date->format('Y-m-d')->toBe('2021-06-15')
@@ -124,14 +123,14 @@ describe('the update business details controller endpoint', function () {
             ->tap(function ($response) {
                 expect($response)
                     ->toHaveDataStructure(BusinessDetailsData::class)
-                ->and($response->json())
+                    ->and($response->json())
                     ->primaryBusinessAddress->streetNumber->toBe('123')
                     ->primaryBusinessAddress->streetName->toBe('Main')
                     ->primaryBusinessAddress->streetType->toBe('Street')
                     ->primaryBusinessAddress->suburb->toBe('Melbourne')
                     ->primaryBusinessAddress->postcode->toBe('3000')
                     ->primaryBusinessAddress->state->toBe('Victoria')
-                ->and($this->person->fresh()->primaryBusinessLocation)
+                    ->and($this->person->fresh()->primaryBusinessLocation)
                     ->street_number->toBe('123')
                     ->street_name->toBe('Main')
                     ->street_type->toBe('Street')

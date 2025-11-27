@@ -8,7 +8,6 @@ use App\ApplicationForms\Data\Responses\PersonData;
 use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use Illuminate\Validation\ValidationException;
-use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 
 final readonly class GetPrimaryIndividualController
 {

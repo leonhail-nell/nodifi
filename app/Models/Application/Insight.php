@@ -110,7 +110,7 @@ class Insight extends Model
         return $query->where('type', '!=', InsightType::Address)
             ->orWhere('type', InsightType::Address)
             ->where(function (Builder $query) {
-              $query->where('data->data->lastReportedAt', '>=', Date::now()->subYears(4)->format('Y-m-d'));
+                $query->where('data->data->lastReportedAt', '>=', Date::now()->subYears(4)->format('Y-m-d'));
             });
     }
 }

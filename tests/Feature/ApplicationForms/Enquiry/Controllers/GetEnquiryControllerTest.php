@@ -12,7 +12,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\Person;
-use App\Nodifi\BrokerBible\Parsers\LowDoc\Commercial;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -85,19 +84,18 @@ describe('the get application enquiry endpoint', function () {
             $this->authenticateAs($this->actor)
         )
             ->assertOk()
-            ->tap(fn ($response) =>
-                expect($response->json('primaryBorrower'))
-                    ->entityType->toBe(CommercialEntityType::Company->value)
-                    ->name->toBe('Example Legal Name Pty Ltd')
-                    ->businessName->toBe('Another Registered Business Name')
-                    ->email->toBe('')
-                    ->phone->toBe('')
-                    ->abn->toBe('12345678901')
-                    ->acn->toBe('123456789')
-                    ->website->toBe('https://www.example.com')
-                    ->industry->toBe(AnzsicDescription::VegetableGrowingOutdoors->value)
-                    ->primaryBusinessLocation->not->toBeNull()
-                );
+            ->tap(fn ($response) => expect($response->json('primaryBorrower'))
+                ->entityType->toBe(CommercialEntityType::Company->value)
+                ->name->toBe('Example Legal Name Pty Ltd')
+                ->businessName->toBe('Another Registered Business Name')
+                ->email->toBe('')
+                ->phone->toBe('')
+                ->abn->toBe('12345678901')
+                ->acn->toBe('123456789')
+                ->website->toBe('https://www.example.com')
+                ->industry->toBe(AnzsicDescription::VegetableGrowingOutdoors->value)
+                ->primaryBusinessLocation->not->toBeNull()
+            );
     });
 
     it('returns correct payload for an individual sole trader as the primary borrower', function () {
@@ -119,17 +117,16 @@ describe('the get application enquiry endpoint', function () {
             $this->authenticateAs($this->actor)
         )
             ->assertOk()
-            ->tap(fn ($response) =>
-                expect($response->json('primaryBorrower'))
-                    ->entityType->toBe(CommercialEntityType::SoleTrader->value)
-                    ->name->toBe('Jane Smith')
-                    ->abn->toBe('98765432101')
-                    ->acn->toBe('')
-                    ->website->toBe('')
-                    ->industry->toBe(AnzsicDescription::VegetableGrowingOutdoors->value)
-                    ->primaryBusinessLocation->not->toBeNull()
-                    ->email->toBe('jane.smith@example.com')
-                    ->phone->toBe('0400 000 000')
+            ->tap(fn ($response) => expect($response->json('primaryBorrower'))
+                ->entityType->toBe(CommercialEntityType::SoleTrader->value)
+                ->name->toBe('Jane Smith')
+                ->abn->toBe('98765432101')
+                ->acn->toBe('')
+                ->website->toBe('')
+                ->industry->toBe(AnzsicDescription::VegetableGrowingOutdoors->value)
+                ->primaryBusinessLocation->not->toBeNull()
+                ->email->toBe('jane.smith@example.com')
+                ->phone->toBe('0400 000 000')
             );
     });
 });

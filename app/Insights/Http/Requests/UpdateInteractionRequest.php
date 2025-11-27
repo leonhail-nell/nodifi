@@ -18,7 +18,7 @@ final class UpdateInteractionRequest extends FormRequest
             'title' => [
                 'sometimes',
                 'string',
-                'nullable'
+                'nullable',
             ],
         ];
     }

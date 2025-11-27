@@ -59,7 +59,7 @@ final class InsightData extends Data
     public static function fromAddressInsight(Insight $insight): self
     {
         $streetNumber = $insight->asAddress()->unitNumber
-            ? $insight->asAddress()->unitNumber . '/' . $insight->asAddress()->streetNumber
+            ? $insight->asAddress()->unitNumber.'/'.$insight->asAddress()->streetNumber
             : $insight->asAddress()->streetNumber;
 
         return new self(

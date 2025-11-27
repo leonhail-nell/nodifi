@@ -6,9 +6,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
+use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Vinkla\Hashids\Facades\Hashids;
-use Illuminate\Http\Response;
 
 final readonly class PrivacyController
 {

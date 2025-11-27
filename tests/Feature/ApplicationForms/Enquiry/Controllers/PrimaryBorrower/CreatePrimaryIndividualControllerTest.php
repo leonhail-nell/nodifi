@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryIndividualController;
-use App\ApplicationForms\RoleTree\Events\PersonAddedToRoleTree;
 use App\ApplicationForms\RoleTree\Events\RootIndividualAddedToRoleTree;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
@@ -45,7 +44,7 @@ describe(CreatePrimaryIndividualController::class, function () {
 
     it('authorises the endpoint', function () {
         actingAs($this->resolveActor('user'));
-        
+
         postJson(
             uri: route('api.v2.applications.forms.enquiry.individual.store', [
                 'application' => $this->application->guid,
@@ -57,7 +56,6 @@ describe(CreatePrimaryIndividualController::class, function () {
     it('prevents access if requesting user does not have feature enabled', function () {
         Feature::define(CommercialSoleTrader::class, false);
         actingAs($this->actor);
-
 
         postJson(
             uri: route('api.v2.applications.forms.enquiry.individual.store', [
