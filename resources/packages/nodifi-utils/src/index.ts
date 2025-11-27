@@ -1,5 +1,10 @@
 export { abnEntityDetails } from './abnEntityDetails';
-export { getAbnCurrentEntityTable, getAbnHistoricalEntityTable } from './abnLookup';
+export {
+  AbnBusinessDetailsCurrent,
+  AbnBusinessDetailsHistorical,
+  getAbnCurrentEntityTable,
+  getAbnHistoricalEntityTable,
+} from './abnLookup';
 export { fetchApplicationType } from './application';
 export { ApplicationError, isApplicationError } from './ApplicationError';
 export { booleanToYesNoString } from './booleanToYesNoString';

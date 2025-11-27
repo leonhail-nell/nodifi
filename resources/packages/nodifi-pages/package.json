@@ -9,8 +9,7 @@
   },
   "dependencies": {
     "@nodifi/loaders": "*",
-    "@nodifi/types": "*",
-    "@nodifi/ui": "*"
+    "@nodifi/types": "*"
   },
   "devDependencies": {
     "@nodifi/eslint": "*",

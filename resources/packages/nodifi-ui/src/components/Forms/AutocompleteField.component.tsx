@@ -10,9 +10,9 @@ interface AutocompleteFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > extends Omit<
-    AutocompleteProps<Value, Multiple, DisableClearable, FreeSolo, ChipComponent>,
-    'renderInput' | 'onChange'
-  > {
+  AutocompleteProps<Value, Multiple, DisableClearable, FreeSolo, ChipComponent>,
+  'renderInput' | 'onChange'
+> {
   name: TName;
   options: ReadonlyArray<Value>;
   error?: boolean;

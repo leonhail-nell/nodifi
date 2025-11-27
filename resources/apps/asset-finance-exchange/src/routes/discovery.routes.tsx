@@ -60,17 +60,17 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.details.person
                           .path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.details
                           .business.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page').then(
+                            convertModule()
+                          ),
                       },
                     ],
                   },
@@ -78,32 +78,32 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.financialData
                       .path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialData.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialData.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.personCreate.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.businessCreate
                       .path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.financialAnalysis
                       .path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FinancialAnalysisLayout.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FinancialAnalysisLayout.page').then(
+                        convertModule()
+                      ),
                     children: [
                       {
                         index: true,
@@ -120,49 +120,49 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
                           .financialAnalysis.profitability.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Profitability.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Profitability.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
                           .financialAnalysis.cashFlow.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/CashFlow.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/CashFlow.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
                           .financialAnalysis.fundingDebtServicing.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FundingAndDebtServicing.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FundingAndDebtServicing.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
                           .financialAnalysis.businessValue.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/BusinessValue.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/BusinessValue.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
                           .financialAnalysis.industryAnalysis.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/IndustryAnalysis.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/IndustryAnalysis.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
                           .financialAnalysis.observations.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Observations.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Observations.page').then(
+                            convertModule()
+                          ),
                       },
                     ],
                   },
@@ -178,9 +178,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
                           .business.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node.income.person
@@ -189,9 +189,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                           {
                             index: true,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
@@ -200,9 +200,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                               {
                                 index: true,
                                 lazy: async () =>
-                                  await import(
-                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page'
-                                  ).then(convertModule()),
+                                  await import('@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
+                                    convertModule()
+                                  ),
                               },
                             ],
                           },
@@ -214,17 +214,17 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                                 path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
                                   .person.employment.create.path,
                                 lazy: async () =>
-                                  await import(
-                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page'
-                                  ).then(convertModule()),
+                                  await import('@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
+                                    convertModule()
+                                  ),
                               },
                               {
                                 path: paths.applications.application.commercial.discovery.roleTree.structure.node.income
                                   .person.employment.income.path,
                                 lazy: async () =>
-                                  await import(
-                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
-                                  ).then(convertModule()),
+                                  await import('@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page').then(
+                                    convertModule()
+                                  ),
                               },
                             ],
                           },
@@ -235,9 +235,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                               {
                                 index: true,
                                 lazy: async () =>
-                                  await import(
-                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
-                                  ).then(convertModule()),
+                                  await import('@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page').then(
+                                    convertModule()
+                                  ),
                               },
                             ],
                           },
@@ -252,9 +252,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                       {
                         index: true,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.commercial.discovery.roleTree.structure.node
@@ -264,9 +264,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                             path: paths.applications.application.commercial.discovery.roleTree.structure.node
                               .assetsAndLiabilities.entity.create.path,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.commercial.discovery.roleTree.structure.node
@@ -280,9 +280,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                                     path: paths.applications.application.commercial.discovery.roleTree.structure.node
                                       .assetsAndLiabilities.entity.asset.kind.edit.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page'
-                                      ).then(convertModule()),
+                                      await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -298,9 +298,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                       {
                         index: true,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page').then(
+                            convertModule()
+                          ),
                       },
                     ],
                   },
@@ -315,9 +315,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Commercial/Discovery/ConsolidatedGroupOverviewIndex.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Commercial/Discovery/ConsolidatedGroupOverviewIndex.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup.financialData.path,
@@ -330,9 +330,9 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                 path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup.financialAnalysis
                   .path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FinancialAnalysisLayout.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FinancialAnalysisLayout.page').then(
+                    convertModule()
+                  ),
                 children: [
                   {
                     index: true,
@@ -347,49 +347,49 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup
                       .financialAnalysis.profitability.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Profitability.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Profitability.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup
                       .financialAnalysis.cashFlow.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/CashFlow.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/CashFlow.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup
                       .financialAnalysis.fundingDebtServicing.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FundingAndDebtServicing.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/FundingAndDebtServicing.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup
                       .financialAnalysis.businessValue.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/BusinessValue.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/BusinessValue.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup
                       .financialAnalysis.industryAnalysis.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/IndustryAnalysis.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/IndustryAnalysis.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.discovery.roleTree.consolidatedGroup
                       .financialAnalysis.observations.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Observations.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialAnalysis/Observations.page').then(
+                        convertModule()
+                      ),
                   },
                 ],
               },

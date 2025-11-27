@@ -166,9 +166,9 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           {
             path: paths.applications.application.generateDocuments.brokerageOriginationFeeInvoice.path,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page').then(
+                convertModule()
+              ),
           },
         ],
       },

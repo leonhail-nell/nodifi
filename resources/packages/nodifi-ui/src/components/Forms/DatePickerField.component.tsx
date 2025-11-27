@@ -2,8 +2,11 @@ import { TextFieldProps } from '@mui/material';
 import { DesktopDatePicker, DesktopDatePickerProps } from '@mui/x-date-pickers';
 import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
 
-interface DatePickerFieldProps<TDate, TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>>
-  extends DesktopDatePickerProps<TDate> {
+interface DatePickerFieldProps<
+  TDate,
+  TFieldValues extends FieldValues,
+  TName extends FieldPath<TFieldValues>,
+> extends DesktopDatePickerProps<TDate> {
   name: TName;
   control: Control<TFieldValues>;
   shouldUnregister?: boolean;

@@ -29,9 +29,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
           {
             path: paths.applications.application.business.entityStructure.roleTree.path,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureRoleTreeLayout.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureRoleTreeLayout.page').then(
+                convertModule()
+              ),
             children: [
               {
                 path: paths.applications.application.business.entityStructure.roleTree.structure.path,
@@ -70,17 +70,17 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node
                               .details.person.path,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonDetails.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node
                               .details.business.path,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditBusinessDetails.page').then(
+                                convertModule()
+                              ),
                           },
                         ],
                       },
@@ -88,17 +88,17 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                         path: paths.applications.application.business.entityStructure.roleTree.structure.node
                           .personCreate.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddPerson.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.business.entityStructure.roleTree.structure.node
                           .businessCreate.path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeAddBusiness.page').then(
+                            convertModule()
+                          ),
                       },
                       {
                         path: paths.applications.application.business.entityStructure.roleTree.structure.node.income
@@ -113,9 +113,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node.income
                               .business.path,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/EditBusinessIncome.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node.income
@@ -124,9 +124,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                               {
                                 index: true,
                                 lazy: async () =>
-                                  await import(
-                                    '@nodifi/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page'
-                                  ).then(convertModule()),
+                                  await import('@nodifi/pages/Applications/Application/Consumer/Incomes/IncomeIndex.page').then(
+                                    convertModule()
+                                  ),
                               },
                               {
                                 path: paths.applications.application.business.entityStructure.roleTree.structure.node
@@ -135,9 +135,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                                   {
                                     index: true,
                                     lazy: async () =>
-                                      await import(
-                                        '@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page'
-                                      ).then(convertModule()),
+                                      await import('@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -149,17 +149,17 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                                     path: paths.applications.application.business.entityStructure.roleTree.structure
                                       .node.income.person.employment.create.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page'
-                                      ).then(convertModule()),
+                                      await import('@nodifi/pages/Applications/Application/Consumer/Incomes/AddIncome.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.business.entityStructure.roleTree.structure
                                       .node.income.person.employment.income.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
-                                      ).then(convertModule()),
+                                      await import('@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -170,9 +170,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                                   {
                                     index: true,
                                     lazy: async () =>
-                                      await import(
-                                        '@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page'
-                                      ).then(convertModule()),
+                                      await import('@nodifi/pages/Applications/Application/Consumer/Incomes/EditIncome.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -187,9 +187,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                           {
                             index: true,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node
@@ -199,9 +199,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                                 path: paths.applications.application.business.entityStructure.roleTree.structure.node
                                   .assetsAndLiabilities.entity.create.path,
                                 lazy: async () =>
-                                  await import(
-                                    '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page'
-                                  ).then(convertModule()),
+                                  await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page').then(
+                                    convertModule()
+                                  ),
                               },
                               {
                                 path: paths.applications.application.business.entityStructure.roleTree.structure.node
@@ -215,9 +215,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                                         path: paths.applications.application.business.entityStructure.roleTree.structure
                                           .node.assetsAndLiabilities.entity.asset.kind.edit.path,
                                         lazy: async () =>
-                                          await import(
-                                            '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page'
-                                          ).then(convertModule()),
+                                          await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page').then(
+                                            convertModule()
+                                          ),
                                       },
                                     ],
                                   },
@@ -234,17 +234,17 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                           {
                             index: true,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesIndex.page').then(
+                                convertModule()
+                              ),
                           },
                           {
                             path: paths.applications.application.business.entityStructure.roleTree.structure.node
                               .expenses.edit.path,
                             lazy: async () =>
-                              await import(
-                                '@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesWizard.page'
-                              ).then(convertModule()),
+                              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/CommercialAssetExpensesWizard.page').then(
+                                convertModule()
+                              ),
                           },
                         ],
                       },
@@ -260,9 +260,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureSelectEntity.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureSelectEntity.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.business.entityStructure.create.business.path,
@@ -272,18 +272,18 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
               {
                 path: paths.applications.application.business.entityStructure.create.individual.path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureAddIndividualSpv.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureAddIndividualSpv.page').then(
+                    convertModule()
+                  ),
               },
             ],
           },
           {
             path: paths.applications.application.business.entityStructure.addPrimaryBorrower.path,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/Business/EntityStructure/AddPrimaryBorrower.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/Business/EntityStructure/AddPrimaryBorrower.page').then(
+                convertModule()
+              ),
           },
         ],
       },
@@ -293,9 +293,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
           {
             index: true,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/Consumer/References/ReferencesBrokerIndex.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/Consumer/References/ReferencesBrokerIndex.page').then(
+                convertModule()
+              ),
           },
           {
             path: paths.applications.application.business.references.create.path,

@@ -31,9 +31,9 @@ export const scenariosRoutes = (): RouteObject[] => [
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Commercial/Scenarios/EditScenarioEntity.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Commercial/Scenarios/EditScenarioEntity.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.commercial.scenarios.scenario.entity.facilities.path,
@@ -41,16 +41,16 @@ export const scenariosRoutes = (): RouteObject[] => [
                   {
                     index: true,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page').then(
+                        convertModule()
+                      ),
                   },
                   {
                     path: paths.applications.application.commercial.scenarios.scenario.entity.facilities.facility.path,
                     lazy: async () =>
-                      await import(
-                        '@nodifi/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page'
-                      ).then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/Commercial/Scenarios/SaveScenarioFacility.page').then(
+                        convertModule()
+                      ),
                   },
                 ],
               },
@@ -59,9 +59,9 @@ export const scenariosRoutes = (): RouteObject[] => [
           {
             path: paths.applications.application.commercial.scenarios.scenario.create.path,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/Commercial/Scenarios/CreateScenarioEntity.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/Commercial/Scenarios/CreateScenarioEntity.page').then(
+                convertModule()
+              ),
           },
         ],
       },

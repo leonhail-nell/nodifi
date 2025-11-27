@@ -3,8 +3,10 @@ import { ChangeEvent, forwardRef, useCallback } from 'react';
 import { ColorInputFallbackColor } from '../../../constants';
 import { ColorInputButton } from './ColorInputButton.component';
 
-interface ColorInputFieldProps
-  extends Omit<OutlinedInputProps, 'onChange' | 'select' | 'type' | 'multiline' | 'defaultValue'> {
+interface ColorInputFieldProps extends Omit<
+  OutlinedInputProps,
+  'onChange' | 'select' | 'type' | 'multiline' | 'defaultValue'
+> {
   value: string;
   onChange?: (value: string) => void;
 }

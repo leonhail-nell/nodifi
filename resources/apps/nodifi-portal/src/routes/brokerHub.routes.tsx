@@ -24,9 +24,9 @@ export const brokerHubRoutes = ({ queryClient }: { queryClient: QueryClient }): 
           {
             index: true,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceKnowledge.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceKnowledge.page').then(
+                convertModule()
+              ),
           },
           {
             path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.path,
@@ -34,16 +34,16 @@ export const brokerHubRoutes = ({ queryClient }: { queryClient: QueryClient }): 
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceIndustryKnowledge.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceIndustryKnowledge.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.industry.path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceIndustryKnowledge.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceIndustryKnowledge.page').then(
+                    convertModule()
+                  ),
               },
             ],
           },

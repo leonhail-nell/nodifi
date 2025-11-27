@@ -7,16 +7,14 @@ import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
-import {
-  DeleteDialog,
-  EditGuarantorDialog,
-  EditSpvDialog,
-  EntitySearchDrawer,
-  RoleTree as RoleTreeBlock,
-} from '../../../components';
 import { Modal } from '../../../constants';
 import { useDeleteNode, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers';
+import { EditSpvDialog } from '../../Blocks/CommercialLending/Discovery/EditSpvDialog.component';
+import { RoleTree as RoleTreeBlock } from '../../Blocks/CommercialLending/Discovery/RoleTree.component';
+import { EntitySearchDrawer } from '../../Blocks/CommercialLending/Enquiry/EntitySearchDrawer.component';
+import { EditGuarantorDialog } from '../../Blocks/EditGuarantorDialog.component';
+import { DeleteDialog } from '../../common/DeleteDialog.component';
 
 type RoleTreeFlowProps = {
   allowDeleteNode?: boolean;

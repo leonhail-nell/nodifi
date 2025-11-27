@@ -1,34 +1,8 @@
-import { AbnBusinessDetails } from '@nodifi/types';
 import { describe, expect, it } from 'vitest';
-import { getAbnCurrentEntityTable } from '../../abnLookup';
+import { AbnBusinessDetailsCurrent, getAbnCurrentEntityTable } from '../../abnLookup';
 
 describe('getAbnCurrentEntityTable function', () => {
   it('should return current entity data', () => {
-    const AbnBusinessDetailsKeyName = {
-      abn: 'abn',
-      acn: 'acn',
-      entityName: 'entity-name',
-      entityType: 'entity-type',
-      abnStatus: 'abn-status',
-      gstStatus: 'gst-status',
-      address: 'address',
-      businessName: 'business-name',
-    } as const;
-
-    const AbnBusinessDetailsCurrent: AbnBusinessDetails[] = [
-      { text: 'ABN', key: 'ABN', keyName: AbnBusinessDetailsKeyName.abn },
-      { text: 'ACN', key: 'ASICNumber', keyName: AbnBusinessDetailsKeyName.acn },
-      { text: 'Entity Name', key: 'mainName', keyName: AbnBusinessDetailsKeyName.entityName },
-      { text: 'Entity Type', key: 'entityType', keyName: AbnBusinessDetailsKeyName.entityType },
-      { text: 'ABN Status', key: 'entityStatus', keyName: AbnBusinessDetailsKeyName.abnStatus },
-      { text: 'Goods and Services Tax', key: 'goodsAndServicesTax', keyName: AbnBusinessDetailsKeyName.gstStatus },
-      {
-        text: 'Main Business Location',
-        key: 'mainBusinessPhysicalAddress',
-        keyName: AbnBusinessDetailsKeyName.address,
-      },
-    ];
-
     const AbnBusinessDetails = {
       recordLastUpdatedDate: '2024-03-07T12:12:46.539Z',
       ABN: [

@@ -2,11 +2,10 @@ import { Autocomplete, AutocompleteProps } from '@mui/material';
 import { useState } from 'react';
 import { useAccessibleUsers, useDebounce } from '../../hooks';
 
-interface AccessibleUsersFieldProps
-  extends Omit<
-    AutocompleteProps<App.Data.UserListData, false, boolean | undefined, false>,
-    'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions'
-  > {
+interface AccessibleUsersFieldProps extends Omit<
+  AutocompleteProps<App.Data.UserListData, false, boolean | undefined, false>,
+  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions'
+> {
   groupId?: string;
   canOwnApplications?: boolean;
 }

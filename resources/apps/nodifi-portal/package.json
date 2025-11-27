@@ -17,7 +17,6 @@
     "@nodifi/pages": "*",
     "@nodifi/paths": "*",
     "@nodifi/types": "*",
-    "@nodifi/ui": "*",
     "@nodifi/utils": "*",
     "@ai-sdk/react": "^2.0.0",
     "ai": "^5.0.0"

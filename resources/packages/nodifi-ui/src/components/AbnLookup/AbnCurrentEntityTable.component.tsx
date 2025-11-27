@@ -1,9 +1,8 @@
 import ContentCopy from '@mui/icons-material/ContentCopy';
 import TaskAlt from '@mui/icons-material/TaskAlt';
 import { Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
-import { getAbnCurrentEntityTable } from '@nodifi/utils';
+import { AbnBusinessDetailsCurrent, getAbnCurrentEntityTable } from '@nodifi/utils';
 import { useCallback, useState } from 'react';
-import { AbnBusinessDetailsCurrent } from '../../constants';
 
 export const AbnCurrentEntityTable = ({
   businessEntityDetails,

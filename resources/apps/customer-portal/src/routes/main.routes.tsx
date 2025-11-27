@@ -161,23 +161,23 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                   {
                                     index: true,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/AssetsAndLiabilitiesDetails.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/AssetsAndLiabilitiesDetails.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.individual.assetsAndLiabilities.create.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/CreateAssetsAndLiabilities.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/CreateAssetsAndLiabilities.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.individual.assetsAndLiabilities.edit.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/EditAssetsAndLiabilities.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/EditAssetsAndLiabilities.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -225,9 +225,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                       {
                                         index: true,
                                         lazy: async () =>
-                                          await import(
-                                            '@/pages/Applications/Application/Guarantor/GuarantorRoleTreeIndex.page'
-                                          ).then(convertModule()),
+                                          await import('@/pages/Applications/Application/Guarantor/GuarantorRoleTreeIndex.page').then(
+                                            convertModule()
+                                          ),
                                       },
                                       {
                                         path: paths.applications.application.individual.guarantor.roleTree.structure
@@ -258,25 +258,25 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                               {
                                                 index: true,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/Business/NodeIndex.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/Business/NodeIndex.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                               {
                                                 path: paths.applications.application.individual.guarantor.roleTree
                                                   .structure.node.details.business.path,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/Business/NodeBusinessDetails.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/Business/NodeBusinessDetails.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                               {
                                                 path: paths.applications.application.individual.guarantor.roleTree
                                                   .structure.node.details.person.path,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/Business/NodePersonDetails.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/Business/NodePersonDetails.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                             ],
                                           },
@@ -288,9 +288,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                                 path: paths.applications.application.individual.guarantor.roleTree
                                                   .structure.node.income.business.path,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/Business/NodeBusinessIncome.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/Business/NodeBusinessIncome.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                               {
                                                 path: paths.applications.application.individual.guarantor.roleTree
@@ -299,25 +299,25 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                                   {
                                                     index: true,
                                                     lazy: async () =>
-                                                      await import(
-                                                        '@/pages/Applications/Application/IncomeDetails.page'
-                                                      ).then(convertModule()),
+                                                      await import('@/pages/Applications/Application/IncomeDetails.page').then(
+                                                        convertModule()
+                                                      ),
                                                   },
                                                   {
                                                     path: paths.applications.application.individual.guarantor.roleTree
                                                       .structure.node.income.person.create.path,
                                                     lazy: async () =>
-                                                      await import(
-                                                        '@/pages/Applications/Application/AddIncome.page'
-                                                      ).then(convertModule()),
+                                                      await import('@/pages/Applications/Application/AddIncome.page').then(
+                                                        convertModule()
+                                                      ),
                                                   },
                                                   {
                                                     path: paths.applications.application.individual.guarantor.roleTree
                                                       .structure.node.income.person.edit.path,
                                                     lazy: async () =>
-                                                      await import(
-                                                        '@/pages/Applications/Application/EditIncome.page'
-                                                      ).then(convertModule()),
+                                                      await import('@/pages/Applications/Application/EditIncome.page').then(
+                                                        convertModule()
+                                                      ),
                                                   },
                                                 ],
                                               },
@@ -330,9 +330,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                               {
                                                 index: true,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/Business/NodePersonExpenses.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/Business/NodePersonExpenses.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                             ],
                                           },
@@ -343,9 +343,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                               {
                                                 index: true,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/Business/NodeAssetsAndLiabilities.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/Business/NodeAssetsAndLiabilities.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                               {
                                                 path: paths.applications.application.individual.guarantor.roleTree
@@ -355,9 +355,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                                     path: paths.applications.application.individual.guarantor.roleTree
                                                       .structure.node.assetsAndLiabilities.entity.create.path,
                                                     lazy: async () =>
-                                                      await import(
-                                                        '@/pages/Applications/Application/CreateAssetsAndLiabilities.page'
-                                                      ).then(convertModule()),
+                                                      await import('@/pages/Applications/Application/CreateAssetsAndLiabilities.page').then(
+                                                        convertModule()
+                                                      ),
                                                   },
                                                   {
                                                     path: paths.applications.application.individual.guarantor.roleTree
@@ -373,9 +373,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                                               .structure.node.assetsAndLiabilities.entity.asset.kind
                                                               .edit.path,
                                                             lazy: async () =>
-                                                              await import(
-                                                                '@/pages/Applications/Application/EditAssetsAndLiabilities.page'
-                                                              ).then(convertModule()),
+                                                              await import('@/pages/Applications/Application/EditAssetsAndLiabilities.page').then(
+                                                                convertModule()
+                                                              ),
                                                           },
                                                         ],
                                                       },
@@ -389,17 +389,17 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                             path: paths.applications.application.individual.guarantor.roleTree.structure
                                               .node.businessCreate.path,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/AddBusinessNode.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/AddBusinessNode.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                           {
                                             path: paths.applications.application.individual.guarantor.roleTree.structure
                                               .node.personCreate.path,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/AddPersonNode.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/AddPersonNode.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                         ],
                                       },
@@ -413,23 +413,23 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                   {
                                     index: true,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Business/SelectSpvEntityType.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Business/SelectSpvEntityType.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.individual.guarantor.create.business.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Guarantor/AddBusinessGuarantor.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Guarantor/AddBusinessGuarantor.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.individual.guarantor.create.individual.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Guarantor/AddIndividualGuarantor.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Guarantor/AddIndividualGuarantor.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -462,9 +462,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                   {
                                     index: true,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Business/BusinessApplicationHome.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Business/BusinessApplicationHome.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.business.entities.structure.node.path,
@@ -494,25 +494,25 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                           {
                                             index: true,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/NodeIndex.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/NodeIndex.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                           {
                                             path: paths.applications.application.business.entities.structure.node
                                               .details.business.path,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/NodeBusinessDetails.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/NodeBusinessDetails.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                           {
                                             path: paths.applications.application.business.entities.structure.node
                                               .details.person.path,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/NodePersonDetails.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/NodePersonDetails.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                         ],
                                       },
@@ -524,9 +524,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                             path: paths.applications.application.business.entities.structure.node.income
                                               .business.path,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/NodeBusinessIncome.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/NodeBusinessIncome.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                           {
                                             path: paths.applications.application.business.entities.structure.node.income
@@ -535,9 +535,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                               {
                                                 index: true,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/IncomeDetails.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/IncomeDetails.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                               {
                                                 path: paths.applications.application.business.entities.structure.node
@@ -566,9 +566,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                           {
                                             index: true,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/NodePersonExpenses.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/NodePersonExpenses.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                         ],
                                       },
@@ -579,9 +579,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                           {
                                             index: true,
                                             lazy: async () =>
-                                              await import(
-                                                '@/pages/Applications/Application/Business/NodeAssetsAndLiabilities.page'
-                                              ).then(convertModule()),
+                                              await import('@/pages/Applications/Application/Business/NodeAssetsAndLiabilities.page').then(
+                                                convertModule()
+                                              ),
                                           },
                                           {
                                             path: paths.applications.application.business.entities.structure.node
@@ -591,9 +591,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                                 path: paths.applications.application.business.entities.structure.node
                                                   .assetsAndLiabilities.entity.create.path,
                                                 lazy: async () =>
-                                                  await import(
-                                                    '@/pages/Applications/Application/CreateAssetsAndLiabilities.page'
-                                                  ).then(convertModule()),
+                                                  await import('@/pages/Applications/Application/CreateAssetsAndLiabilities.page').then(
+                                                    convertModule()
+                                                  ),
                                               },
                                               {
                                                 path: paths.applications.application.business.entities.structure.node
@@ -607,9 +607,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                                         path: paths.applications.application.business.entities.structure
                                                           .node.assetsAndLiabilities.entity.asset.kind.edit.path,
                                                         lazy: async () =>
-                                                          await import(
-                                                            '@/pages/Applications/Application/EditAssetsAndLiabilities.page'
-                                                          ).then(convertModule()),
+                                                          await import('@/pages/Applications/Application/EditAssetsAndLiabilities.page').then(
+                                                            convertModule()
+                                                          ),
                                                       },
                                                     ],
                                                   },
@@ -623,17 +623,17 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                         path: paths.applications.application.business.entities.structure.node
                                           .businessCreate.path,
                                         lazy: async () =>
-                                          await import(
-                                            '@/pages/Applications/Application/Business/AddBusinessNode.page'
-                                          ).then(convertModule()),
+                                          await import('@/pages/Applications/Application/Business/AddBusinessNode.page').then(
+                                            convertModule()
+                                          ),
                                       },
                                       {
                                         path: paths.applications.application.business.entities.structure.node
                                           .personCreate.path,
                                         lazy: async () =>
-                                          await import(
-                                            '@/pages/Applications/Application/Business/AddPersonNode.page'
-                                          ).then(convertModule()),
+                                          await import('@/pages/Applications/Application/Business/AddPersonNode.page').then(
+                                            convertModule()
+                                          ),
                                       },
                                     ],
                                   },
@@ -645,9 +645,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                         path: paths.applications.application.business.entities.structure.bankStatements
                                           .hash.path,
                                         lazy: async () =>
-                                          await import(
-                                            '@/pages/Applications/Application/ViewBankStatementRequest.page'
-                                          ).then(convertModule()),
+                                          await import('@/pages/Applications/Application/ViewBankStatementRequest.page').then(
+                                            convertModule()
+                                          ),
                                       },
                                     ],
                                   },
@@ -655,9 +655,9 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                     path: paths.applications.application.business.entities.structure.documentCollection
                                       .path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/ViewDocumentCollectionRequest.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/ViewDocumentCollectionRequest.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },
@@ -667,23 +667,23 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                                   {
                                     index: true,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Business/SelectSpvEntityType.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Business/SelectSpvEntityType.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.business.entities.create.business.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Business/AddBusinessSpv.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Business/AddBusinessSpv.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                   {
                                     path: paths.applications.application.business.entities.create.individual.path,
                                     lazy: async () =>
-                                      await import(
-                                        '@/pages/Applications/Application/Business/AddIndividualSpv.page'
-                                      ).then(convertModule()),
+                                      await import('@/pages/Applications/Application/Business/AddIndividualSpv.page').then(
+                                        convertModule()
+                                      ),
                                   },
                                 ],
                               },

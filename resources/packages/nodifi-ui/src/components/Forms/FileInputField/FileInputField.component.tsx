@@ -5,8 +5,10 @@ import prettyBytes from 'pretty-bytes';
 import { ChangeEvent, DragEvent, forwardRef, useCallback, useMemo } from 'react';
 import { FileInput } from './FileInput.component';
 
-interface FileInputFieldProps
-  extends Omit<TextFieldProps, 'onChange' | 'select' | 'type' | 'multiline' | 'defaultValue'> {
+interface FileInputFieldProps extends Omit<
+  TextFieldProps,
+  'onChange' | 'select' | 'type' | 'multiline' | 'defaultValue'
+> {
   acceptedTypes?: Readonly<FileInputAcceptType[]>;
   showFileSize?: boolean;
   clearIconButtonProps?: IconButtonProps;

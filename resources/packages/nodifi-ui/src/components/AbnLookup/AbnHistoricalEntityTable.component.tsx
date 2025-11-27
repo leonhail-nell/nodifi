@@ -1,6 +1,5 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
-import { getAbnHistoricalEntityTable } from '@nodifi/utils';
-import { AbnBusinessDetailsHistorical } from '../../constants';
+import { AbnBusinessDetailsHistorical, getAbnHistoricalEntityTable } from '@nodifi/utils';
 
 export const AbnHistoricalEntityTable = ({
   businessEntityDetails,

@@ -25,9 +25,9 @@ export const generatePersonData = (
 
   const includePreviousAddress = Boolean(
     previousAddress &&
-      previousAddress.address?.streetName &&
-      previousAddress.address?.streetType &&
-      previousAddress.address?.state
+    previousAddress.address?.streetName &&
+    previousAddress.address?.streetType &&
+    previousAddress.address?.state
   );
 
   return {

@@ -122,16 +122,16 @@ export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }):
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.individual.assetsAndLiabilities.household.create.path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.individual.assetsAndLiabilities.household.asset.path,
@@ -143,9 +143,9 @@ export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }):
                         path: paths.applications.application.individual.assetsAndLiabilities.household.asset.kind.edit
                           .path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page').then(
+                            convertModule()
+                          ),
                       },
                     ],
                   },
@@ -159,16 +159,16 @@ export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }):
               {
                 index: true,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.individual.assetsAndLiabilities.person.create.path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/AddAssetsAndLiabilities.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.individual.assetsAndLiabilities.person.asset.path,
@@ -180,9 +180,9 @@ export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }):
                         path: paths.applications.application.individual.assetsAndLiabilities.person.asset.kind.edit
                           .path,
                         lazy: async () =>
-                          await import(
-                            '@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page'
-                          ).then(convertModule()),
+                          await import('@nodifi/pages/Applications/Application/Consumer/AssetsAndLiabilities/EditAssetsAndLiabilities.page').then(
+                            convertModule()
+                          ),
                       },
                     ],
                   },
@@ -217,9 +217,9 @@ export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }):
           {
             index: true,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/Consumer/References/ReferencesBrokerIndex.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/Consumer/References/ReferencesBrokerIndex.page').then(
+                convertModule()
+              ),
           },
           {
             path: paths.applications.application.individual.references.create.path,

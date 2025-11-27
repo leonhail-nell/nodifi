@@ -21,9 +21,9 @@ export const feasibilityRoutes = (): RouteObject[] => [
           {
             index: true,
             lazy: async () =>
-              await import(
-                '@nodifi/pages/Applications/Application/Commercial/Feasibility/FeasibilityAddTool.page'
-              ).then(convertModule()),
+              await import('@nodifi/pages/Applications/Application/Commercial/Feasibility/FeasibilityAddTool.page').then(
+                convertModule()
+              ),
           },
           {
             path: paths.applications.application.commercial.feasibility.tools.toolType.path,
@@ -31,16 +31,16 @@ export const feasibilityRoutes = (): RouteObject[] => [
               {
                 path: paths.applications.application.commercial.feasibility.tools.toolType.create.path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Commercial/Feasibility/FeasibilityTool.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Commercial/Feasibility/FeasibilityTool.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.commercial.feasibility.tools.toolType.edit.path,
                 lazy: async () =>
-                  await import(
-                    '@nodifi/pages/Applications/Application/Commercial/Feasibility/FeasibilityTool.page'
-                  ).then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/Commercial/Feasibility/FeasibilityTool.page').then(
+                    convertModule()
+                  ),
               },
             ],
           },

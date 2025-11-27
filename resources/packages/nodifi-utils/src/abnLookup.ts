@@ -19,6 +19,24 @@ const AbnBusinessDetailsKeyName = {
   businessName: 'business-name',
 } as const;
 
+export const AbnBusinessDetailsCurrent: AbnBusinessDetails[] = [
+  { text: 'ABN', key: 'ABN', keyName: AbnBusinessDetailsKeyName.abn },
+  { text: 'ACN', key: 'ASICNumber', keyName: AbnBusinessDetailsKeyName.acn },
+  { text: 'Entity Name', key: 'mainName', keyName: AbnBusinessDetailsKeyName.entityName },
+  { text: 'Entity Type', key: 'entityType', keyName: AbnBusinessDetailsKeyName.entityType },
+  { text: 'ABN Status', key: 'entityStatus', keyName: AbnBusinessDetailsKeyName.abnStatus },
+  { text: 'Goods and Services Tax', key: 'goodsAndServicesTax', keyName: AbnBusinessDetailsKeyName.gstStatus },
+  { text: 'Main Business Location', key: 'mainBusinessPhysicalAddress', keyName: AbnBusinessDetailsKeyName.address },
+];
+
+export const AbnBusinessDetailsHistorical: AbnBusinessDetails[] = [
+  { text: 'Entity Name', key: 'mainName', keyName: AbnBusinessDetailsKeyName.entityName },
+  { text: 'ABN Status', key: 'entityStatus', keyName: AbnBusinessDetailsKeyName.abnStatus },
+  { text: 'GST Status', key: 'goodsAndServicesTax', keyName: AbnBusinessDetailsKeyName.gstStatus },
+  { text: 'Main Business Location', key: 'mainBusinessPhysicalAddress', keyName: AbnBusinessDetailsKeyName.address },
+  { text: 'Business Name(s)', key: 'businessName', keyName: AbnBusinessDetailsKeyName.businessName },
+];
+
 export const getAbnCurrentEntityTable = (
   businessEntity: App.Nodifi.Abr.Data.BusinessEntity,
   abnBusinessDetailsCurrent: AbnBusinessDetails[]
