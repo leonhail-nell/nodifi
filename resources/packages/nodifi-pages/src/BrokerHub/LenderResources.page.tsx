@@ -18,9 +18,7 @@ const LenderResources = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        {!isNodifiCRM && (
-          <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
-        )}
+        {!isNodifiCRM && <NavigationBack label="Broker Hub" onClick={() => navigate(paths.brokerHub.href())} />}
         <PageTitle title="Lender Resources" />
       </PageHeader>
       <PageContent>

@@ -8,7 +8,7 @@ import {
   TypeOfNodifiEnumValuesAppLoanType,
 } from '@nodifi/types';
 import { parseLenders } from '@nodifi/utils';
-import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
+import { ReactElement, createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Outlet } from 'react-router';
 import { LenderLogos } from '../constants';
 import { useLenderResources } from '../hooks/BrokerHub/useLenderResources';
@@ -20,8 +20,9 @@ interface BrokerHubContextInterface {
   industry?: TypeOfNodifiBrokerBibleEnumsIndustry | null;
   parsedLenders: GroupItem[];
   loanCategory?: string | null;
+  reset: () => void;
   setLoanType: (loanType: TypeOfNodifiBrokerBibleEnumsLoanType | null) => void;
-  setApplicantType: (applicantType: TypeOfNodifiBrokerBibleEnumsApplicantType) => void;
+  setApplicantType: (applicantType: TypeOfNodifiBrokerBibleEnumsApplicantType | null) => void;
   setClassification: (classification: TypeOfNodifiBrokerBibleEnumsCategory | null) => void;
   setIndustry: (industry: TypeOfNodifiBrokerBibleEnumsIndustry | null) => void;
   setLoanCategory: (loanCategory: TypeOfNodifiEnumValuesAppLoanType | TypeOfNodifiBrokerBibleEnumsLoanType) => void;
@@ -58,6 +59,13 @@ export const BrokerHubProvider = (): ReactElement => {
     [lenders, applicantType, loanType]
   );
 
+  const reset = useCallback(() => {
+    setLoanType(null);
+    setClassification(null);
+    setIndustry(null);
+    setLoanCategory(null);
+  }, []);
+
   const contextValue = useMemo(
     () => ({
       parsedLenders,
@@ -66,13 +74,14 @@ export const BrokerHubProvider = (): ReactElement => {
       classification,
       industry,
       loanCategory,
+      reset,
       setApplicantType,
       setLoanType,
       setLoanCategory,
       setClassification,
       setIndustry,
     }),
-    [loanType, applicantType, classification, industry, loanCategory, parsedLenders]
+    [loanType, applicantType, classification, industry, loanCategory, parsedLenders, reset]
   );
 
   return (

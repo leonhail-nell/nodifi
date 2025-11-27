@@ -17,12 +17,20 @@ import {
   useBrokerHubContext,
   useFeatureAccess,
 } from '@nodifi/ui';
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AssetFinanceKnowledgeNavigation } from './AssetFinanceKnowledgeNavigation.page';
 
 const AssetFinanceKnowledgeContent = () => {
-  const { parsedLenders, loanType } = useBrokerHubContext();
+  const { parsedLenders, loanType, reset } = useBrokerHubContext();
   const { isAccessible } = useFeatureAccess();
   const { isFullscreen, isMinimised, handleOpen, hasExistingConversation } = useKnowledgeBaseChat();
+  const navigate = useNavigate();
+
+  const handleNavigateBack = useCallback(() => {
+    reset();
+    return navigate(paths.brokerHub.href());
+  }, [reset, navigate]);
 
   if (!loanType) {
     return <AssetFinanceKnowledgeNavigation />;
@@ -41,7 +49,7 @@ const AssetFinanceKnowledgeContent = () => {
           <PageHeader mt={2}>
             <Stack direction={'row'} justifyContent={'space-between'}>
               <Stack spacing={1}>
-                <NavigationBack label="Broker Hub" to={paths.brokerHub.href()} />
+                <NavigationBack label="Broker Hub" onClick={() => handleNavigateBack()} />
 
                 <PageTitle title="LMG Asset Finance Knowledge" />
               </Stack>
