@@ -19,6 +19,14 @@ final readonly class RevokeAccessToApplication
             new RuntimeException('User for this person does not exist against the application')
         );
 
+        if (($documentCollectionRequest = $person->active_document_collection_request)?->is_enabled_in_client_portal) {
+            $documentCollectionRequest->revoke();
+        }
+
+        $person->bankStatementRequests
+            ->reject->is_void
+            ->each->revoke();
+
         $application->users()->detach($user->id);
     }
 }

@@ -358,7 +358,7 @@ const ClientPortalConfiguration = () => {
             onClick: handleUpdateConfiguration,
             buttonProps: {
               variant: 'light',
-              disabled: !isDirty || !recipient?.clientPortalAccessSent,
+              disabled: !isDirty || !recipient?.clientPortalAccessSent || !recipient?.factFindEnabled,
             },
           }}
           secondaryAction={{
@@ -381,7 +381,7 @@ const ClientPortalConfiguration = () => {
             },
           }}
           quaternaryAction={{
-            text: recipient?.clientPortalAccessSent ? 'Resend Invite' : 'Send Invite',
+            text: recipient?.clientPortalAccessSent && recipient?.factFindEnabled ? 'Resend Invite' : 'Send Invite',
             onClick: handleSendInvite,
             buttonProps: {
               disabled: !recipient || !isDirty,
