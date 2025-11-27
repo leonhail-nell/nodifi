@@ -13,6 +13,13 @@ import { AccessibleUsersField } from '../Forms/AccessibleUsersField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
+const CreateApplicationDefaultValues: CreateApplicationSchemaType = {
+  assignTo: '',
+  applicationType: EnumsApplicationsApplicationFormType.Individual,
+  isForBusiness: false,
+  productType: null,
+};
+
 export const CreateApplicationForm = () => {
   const { data: currentUser } = useCurrentUser();
   const { mutate: createApplication, isPending } = useCreateApplication();
@@ -22,13 +29,9 @@ export const CreateApplicationForm = () => {
 
   const methods = useForm<CreateApplicationSchemaType>({
     resolver: zodResolver(createApplicationSchema),
-    defaultValues: {
-      assignTo: currentUser?.user?.id,
-      applicationType: EnumsApplicationsApplicationFormType.Individual,
-      isForBusiness: false,
-      productType: null,
-    },
+    defaultValues: CreateApplicationDefaultValues,
     mode: 'onChange',
+    ...(currentUser && { values: { ...CreateApplicationDefaultValues, assignTo: currentUser?.user?.id } }),
   });
 
   const {
@@ -37,7 +40,10 @@ export const CreateApplicationForm = () => {
     control,
   } = methods;
 
-  const [applicationType, isForBusiness] = useWatch({ control, name: ['applicationType', 'isForBusiness'] });
+  const [applicationType, isForBusiness] = useWatch({
+    control,
+    name: ['applicationType', 'isForBusiness'],
+  });
 
   const handleSubmitForm = useCallback(async () => {
     handleSubmit((data) => {
@@ -61,19 +67,15 @@ export const CreateApplicationForm = () => {
           <Controller
             control={control}
             name={'assignTo'}
-            render={({ field: { ref, onChange, value, ...field } }) => {
-              const selectedUser = assignees?.find((u) => u.id === value) || null;
-
-              return (
-                <AccessibleUsersField
-                  {...field}
-                  value={selectedUser}
-                  onChange={(_, user) => onChange(user?.id ?? null)}
-                  renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
-                  canOwnApplications
-                />
-              );
-            }}
+            render={({ field: { ref, onChange, value, ...field } }) => (
+              <AccessibleUsersField
+                {...field}
+                value={assignees?.find((u) => u.id === value) || null}
+                onChange={(_, user) => onChange(user?.id)}
+                renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
+                canOwnApplications
+              />
+            )}
           />
         )}
       />
@@ -163,7 +165,7 @@ export const CreateApplicationForm = () => {
       <Stack direction={'row'} spacing={2} justifyContent={'flex-end'} borderTop={1} borderColor={'grey.300'} pt={2}>
         <Button
           onClick={handleSubmitForm}
-          disabled={isPending || !isValid}
+          disabled={isPending || isFetchingAssignees || !isValid}
           loading={isPending}
           variant={'contained'}
           color={'primary'}
