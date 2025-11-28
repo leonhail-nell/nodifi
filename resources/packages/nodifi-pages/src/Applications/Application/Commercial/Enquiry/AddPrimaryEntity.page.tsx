@@ -147,7 +147,7 @@ const AddPrimaryEntity = () => {
       <PageHeader paddingX={2}>
         <NavigationBack label={'Enquiry'} to={paths.applications.application.commercial.enquiry.href(application)} />
 
-        <PageTitle title={isExisting ? 'Edit Primary Entity' : 'Add Primary Entity'} />
+        <PageTitle title={isExisting ? 'Edit Primary Organisation' : 'Add Primary Organisation'} />
       </PageHeader>
 
       <PageContent paddingX={2}>

@@ -201,6 +201,7 @@ export { useEnquiry } from './CommercialLending/Enquiry/useEnquiry';
 export { useEnquiryPeople } from './CommercialLending/Enquiry/useEnquiryPeople';
 export { useKeyContact } from './CommercialLending/Enquiry/useKeyContact';
 export { usePrimaryEntity } from './CommercialLending/Enquiry/usePrimaryEntity';
+export { usePrimaryIndividual } from './CommercialLending/Enquiry/usePrimaryIndividual';
 export { useUpdateEnquiry } from './CommercialLending/Enquiry/useUpdateEnquiry';
 
 // Commercial Lending - Feasibility

@@ -90,7 +90,7 @@ export { PayoutDetails } from './Applications/PayoutDetails.component';
 export { PersonalDetails } from './Applications/PersonalDetails.component';
 export { PolicyEditForm } from './Applications/PolicyEditForm.component';
 export { PolicyTypeSelector } from './Applications/PolicyTypeSelector.component';
-export { PrimaryEntityRequiredPrompt } from './Applications/PrimaryEntityRequiredPrompt.component';
+export { PrimaryBorrowerRequiredPrompt } from './Applications/PrimaryBorrowerRequiredPrompt.component';
 export { PrimaryLenderDetails } from './Applications/PrimaryLenderDetails.component';
 export { SecondaryLenderSummaryCard } from './Applications/SecondaryLenderSummaryCard.component';
 export { SectionHeader } from './Applications/SectionHeader.component';

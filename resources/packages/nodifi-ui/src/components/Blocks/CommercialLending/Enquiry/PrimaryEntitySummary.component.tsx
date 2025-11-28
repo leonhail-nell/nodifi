@@ -1,31 +1,36 @@
+import Add from '@mui/icons-material/Add';
 import Edit from '@mui/icons-material/Edit';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Button, Stack, Typography } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types';
 import { formatAbn, formatAcn } from '@nodifi/utils';
-import { useCallback } from 'react';
-import { useNavigate } from 'react-router';
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { useFeatureAccess } from '../../../../hooks';
 import { KeyValue } from '../../../common/KeyValue.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
 
 interface PrimaryEntitySummaryProps {
+  application: string;
   openModal: () => void;
   activeBorrower?: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData | null;
 }
 
-export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
-  const navigate = useNavigate();
-  const handleSetPrimaryEntity = useCallback(() => navigate('primary-entity/create'), [navigate]);
-  const handleEditPrimaryEntity = useCallback(
-    (primaryEntityId: string) => navigate(`primary-entity/${primaryEntityId}/edit`),
-    [navigate]
+export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
+  const { isAccessible } = useFeatureAccess();
+  const isIndividual = useMemo(
+    () =>
+      activeBorrower?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Individual ||
+      activeBorrower?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.SoleTrader,
+    [activeBorrower]
   );
 
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-        <Typography variant={'h4'}>Primary Entity</Typography>
+        <Typography variant={'h4'}>Primary Borrower</Typography>
 
         {activeBorrower ? (
           <Button
@@ -37,9 +42,29 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
             Change
           </Button>
         ) : (
-          <Button variant={'contained'} data-testid={'page-borrower-button-set'} onClick={handleSetPrimaryEntity}>
-            Set Primary Entity
-          </Button>
+          <Stack direction={'row'} spacing={1}>
+            <Button
+              component={Link}
+              to={paths.applications.application.commercial.enquiry.primaryEntity.create.href(application)}
+              variant={'contained'}
+              data-testid={'page-borrower-button-set'}
+              startIcon={<Add />}
+            >
+              Organisation
+            </Button>
+
+            {isAccessible('commercialSoleTrader') && (
+              <Button
+                component={Link}
+                to={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(application)}
+                variant={'contained'}
+                data-testid={'page-borrower-button-set'}
+                startIcon={<Add />}
+              >
+                Individual
+              </Button>
+            )}
+          </Stack>
         )}
       </Stack>
 
@@ -62,11 +87,22 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
 
               <Button
                 key={'Borrower'}
+                component={Link}
+                to={
+                  isIndividual
+                    ? paths.applications.application.commercial.enquiry.primaryIndividual.edit.href(
+                        application,
+                        activeBorrower.id
+                      )
+                    : paths.applications.application.commercial.enquiry.primaryEntity.edit.href(
+                        application,
+                        activeBorrower.id
+                      )
+                }
                 variant={'text'}
                 data-testid={'page-borrower-button-edit'}
                 color={'info'}
                 startIcon={<Edit fontSize={'small'} />}
-                onClick={() => handleEditPrimaryEntity(activeBorrower.id)}
               >
                 Edit
               </Button>
@@ -91,7 +127,7 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
             <KeyValue keyText={'Industry'} valueText={activeBorrower.industry} />
           </LayoutGridItem>
 
-          <KeyValue keyText={'Business Name'} valueText={activeBorrower.businessName} />
+          {!isIndividual && <KeyValue keyText={'Business Name'} valueText={activeBorrower.businessName} />}
 
           <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
 

@@ -1,4 +1,5 @@
 import { Alert, Stack } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import {
   ApplicationHeader,
@@ -7,26 +8,34 @@ import {
   PageContainer,
   PageHeader,
   PageLoader,
-  PrimaryEntityRequiredPrompt,
+  PrimaryBorrowerRequiredPrompt,
   useApplication,
   useBusinessOrCommercialLayoutRoute,
+  useFeatureAccess,
   useRoleTree,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { ReactElement, useMemo } from 'react';
-import { Outlet, useParams } from 'react-router';
+import { Outlet } from 'react-router';
 
 const ApplicationLayout = (): ReactElement => {
-  const { application } = useParams();
+  const { application } = useValidatedParams(['application']);
   const { data: applicationData, isLoading } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
+  const { isAccessible } = useFeatureAccess();
+
+  const isCommercialApplication = useMemo(
+    () => applicationData?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial,
+    [applicationData?.applicationFormType]
+  );
 
   const addPrimaryEntityPath = useMemo(
     () =>
-      applicationData?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial
-        ? '/enquiry/primary-entity/create'
-        : '/entity-structure/add-primary-borrower',
-    [applicationData?.applicationFormType]
+      isCommercialApplication
+        ? paths.applications.application.commercial.enquiry.primaryEntity.create.href(application)
+        : paths.applications.application.business.entityStructure.addPrimaryBorrower.href(application),
+    [isCommercialApplication, application]
   );
 
   if (isLoading) {
@@ -58,9 +67,12 @@ const ApplicationLayout = (): ReactElement => {
       {isRoute && roleTreeData?.structures.length === 0 ? (
         <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
           <Stack alignContent={'center'} justifyContent={'center'} width={350}>
-            <PrimaryEntityRequiredPrompt
-              description={'Please add a primary entity prior to viewing the application.'}
-              linkTo={`./${applicationData?.applicationFormType}${addPrimaryEntityPath}`}
+            <PrimaryBorrowerRequiredPrompt
+              primaryButtonLink={addPrimaryEntityPath}
+              showSecondaryButton={isCommercialApplication && isAccessible('commercialSoleTrader')}
+              secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
+                application
+              )}
             />
           </Stack>
         </Stack>

@@ -1,26 +1,22 @@
 import { Stack } from '@mui/material';
-import { PageContainer, PrimaryEntityRequiredPrompt } from '@nodifi/ui';
-import { useMemo } from 'react';
-import { useMatch } from 'react-router';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { PageContainer, PrimaryBorrowerRequiredPrompt, useFeatureAccess, useValidatedParams } from '@nodifi/ui';
 
 const NoPrimaryEntity = () => {
-  const isCreditPaperRoutes = useMatch('/v2/applications/:application/commercial/credit-papers/*');
-  const isFeasibilityRoutes = useMatch('/v2/applications/:application/commercial/feasibility/*');
-  const isScenarioRoutes = useMatch('/v2/applications/:application/commercial/scenarios/*');
-
-  const description = useMemo(() => {
-    if (isCreditPaperRoutes) return 'Please add a primary entity prior to adding a credit paper.';
-    if (isFeasibilityRoutes) return 'Please add a primary entity prior to adding feasibility tools.';
-    if (isScenarioRoutes) return 'Please add a primary entity prior to adding a scenario.';
-
-    return 'Please add a primary entity prior to completing the discovery step.';
-  }, [isCreditPaperRoutes, isFeasibilityRoutes, isScenarioRoutes]);
+  const { application } = useValidatedParams(['application']);
+  const { isAccessible } = useFeatureAccess();
 
   return (
-    <PageContainer size="sm" disableGutters={false}>
+    <PageContainer size={'sm'} disableGutters={false}>
       <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
         <Stack alignContent={'center'} justifyContent={'center'} width={350}>
-          <PrimaryEntityRequiredPrompt description={description} />
+          <PrimaryBorrowerRequiredPrompt
+            primaryButtonLink={paths.applications.application.commercial.enquiry.primaryEntity.create.href(application)}
+            showSecondaryButton={isAccessible('commercialSoleTrader')}
+            secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
+              application
+            )}
+          />
         </Stack>
       </Stack>
     </PageContainer>

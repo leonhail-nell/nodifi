@@ -54,6 +54,25 @@ export const enquiryRoutes = (): RouteObject[] => [
           },
         ],
       },
+      {
+        path: paths.applications.application.commercial.enquiry.primaryIndividual.path,
+        children: [
+          {
+            path: paths.applications.application.commercial.enquiry.primaryIndividual.create.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/CreateAndUpdatePrimaryIndividual.page').then(
+                convertModule()
+              ),
+          },
+          {
+            path: paths.applications.application.commercial.enquiry.primaryIndividual.edit.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/Commercial/Enquiry/CreateAndUpdatePrimaryIndividual.page').then(
+                convertModule()
+              ),
+          },
+        ],
+      },
     ],
   },
 ];

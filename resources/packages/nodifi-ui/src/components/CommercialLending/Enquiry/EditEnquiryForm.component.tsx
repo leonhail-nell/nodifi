@@ -2,9 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router';
 import { Modal } from '../../../constants';
-import { useEnquiry, useModal, useUpdateEnquiry } from '../../../hooks';
+import { useEnquiry, useModal, useUpdateEnquiry, useValidatedParams } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EnquiryFormSchemaType, enquirySchema } from '../../../schemas';
 import { EntitySearchDrawer } from '../../Blocks/CommercialLending/Enquiry/EntitySearchDrawer.component';
@@ -15,7 +14,7 @@ import { QuestionnaireBlock } from '../../Blocks/CommercialLending/Enquiry/Quest
 import { UnsavedChangesDialog } from '../../FinancialScorecard/UnsavedChangesDialog.component';
 
 export const EditEnquiryForm = () => {
-  const { application } = useParams();
+  const { application } = useValidatedParams(['application']);
   const { addNotification } = useNotifications();
   const { data: enquiry, isSuccess: isEnquirySuccess, isLoading: isEnquiryLoading } = useEnquiry(application);
   const { mutate: updateEnquiry } = useUpdateEnquiry();
@@ -77,7 +76,7 @@ export const EditEnquiryForm = () => {
           isKeyContactsLoading={isEnquiryLoading}
         />
 
-        <PrimaryEntitySummary openModal={open} activeBorrower={enquiry?.primaryBorrower} />
+        <PrimaryEntitySummary application={application} openModal={open} activeBorrower={enquiry?.primaryBorrower} />
 
         {isEnquirySuccess && <QuestionnaireBlock />}
 
