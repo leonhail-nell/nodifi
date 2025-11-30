@@ -75,7 +75,7 @@ export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDet
         </LayoutGridItem>
       </LayoutGrid>
 
-      {situation === NodifiEnumValuesIncomeSituation.Current && (
+      {situation !== NodifiEnumValuesIncomeSituation.Previous && (
         <Stack spacing={1}>
           <Typography variant={'h6'}>Contact Person</Typography>
 
