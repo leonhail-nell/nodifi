@@ -56,6 +56,8 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
+use App\Crm\Deals\Http\Controllers\SearchIndividualsController;
+use App\Crm\Deals\Http\Controllers\SearchOrganisationsController;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\Crm\Individuals\Http\Controllers\ArchiveIndividualController;
@@ -706,6 +708,18 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::middleware(RequireCrmAccess::class)->prefix('collections')->name('collections.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Collection::class)->group(function () {
             //
+        });
+    });
+
+    Route::middleware(RequireCrmAccess::class)->prefix('deals')->name('deals.')->group(function () {
+        Route::prefix('{application:guid}')->group(function () {
+            Route::prefix('related-contacts')->name('related-contacts.')->group(function () {
+                Route::get('search/individuals', SearchIndividualsController::class)->name('search.individuals')
+                    ->middleware(AuthorizeCrmEntity::class.':'.Individual::class);
+
+                Route::get('search/organisations', SearchOrganisationsController::class)->name('search.organisations')
+                    ->middleware(AuthorizeCrmEntity::class.':'.Organisation::class);
+            });
         });
     });
 

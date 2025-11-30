@@ -17,6 +17,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -163,6 +164,11 @@ class Organisation extends Model
             ->map(fn (Business $business) => $business->application)
             ->filter()
             ->values();
+    }
+
+    public function scopeNotArchived(Builder $query): Builder
+    {
+        return $query->whereNull('archived_at');
     }
 
     /**

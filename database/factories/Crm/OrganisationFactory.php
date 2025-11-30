@@ -12,6 +12,7 @@ use App\Nodifi\Enum\Kinds\Business;
 use App\Values\AustralianPhoneNumber;
 use Faker\Generator;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Crm\Organisation>
@@ -74,6 +75,13 @@ class OrganisationFactory extends Factory
     {
         return $this->state([
             'kind_id' => Business::trust(),
+        ]);
+    }
+
+    public function archived(): self
+    {
+        return $this->state([
+            'archived_at' => Date::now(),
         ]);
     }
 

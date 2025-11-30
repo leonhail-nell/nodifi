@@ -18,6 +18,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -250,6 +251,11 @@ class Individual extends Model
         return $this
             ->applicationsAsApplicant()
             ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false);
+    }
+
+    public function scopeNotArchived(Builder $query): Builder
+    {
+        return $query->whereNull('archived_at');
     }
 
     /**
