@@ -89,7 +89,7 @@ export const AddLiabilityForm = ({
 
     setValue('financialInstitution', location.state.financialInstitution);
     setValue('otherInstitution', location.state.otherInstitution);
-    setValue('amountOwing', location.state.amount);
+    setValue('creditLimit', location.state.amount);
   }, [location, setValue]);
 
   return (
