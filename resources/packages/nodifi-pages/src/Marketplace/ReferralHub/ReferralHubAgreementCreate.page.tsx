@@ -13,12 +13,14 @@ import {
   PageTitle,
   useGetReferralHubAgreement,
   useModal,
+  useNotifications,
   useSendAgreementApproval,
 } from '@nodifi/ui';
 import { useParams } from 'react-router';
 
 const ReferralHubAgreementCreate = () => {
   const { id } = useParams();
+  const { addNotification } = useNotifications();
   const { data, isLoading } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
 
   const sendAgreementApproval = useSendAgreementApproval();
@@ -57,7 +59,14 @@ const ReferralHubAgreementCreate = () => {
             onClick: () =>
               sendAgreementApproval.mutate(
                 { referralHub: data?.hub.id },
-                { onSuccess: () => open(), onError: () => openError() }
+                {
+                  onSuccess: () =>
+                    addNotification({
+                      title: 'Sent pending agreement for approval.',
+                      severity: 'success',
+                    }),
+                  onError: () => openError(),
+                }
               ),
           }}
         />
