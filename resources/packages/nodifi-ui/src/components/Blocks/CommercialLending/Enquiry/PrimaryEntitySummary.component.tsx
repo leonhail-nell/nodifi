@@ -69,75 +69,83 @@ export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }:
       </Stack>
 
       {activeBorrower && (
-        <LayoutGrid
-          container
+        <Stack
           rowGap={1}
           padding={2}
           sx={(theme) => ({
             bgcolor: theme.palette.grey['100'],
             borderRadius: 1,
           })}
-          breakPoints={{ xs: 12, md: 6 }}
         >
-          <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-              <Typography data-testid={'primary-borrower-business-name'} variant={'body2'}>
-                {activeBorrower.name}
-              </Typography>
+          <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+            <Typography data-testid={'primary-borrower-business-name'} variant={'body2'}>
+              {activeBorrower.name}
+            </Typography>
 
-              <Button
-                key={'Borrower'}
-                component={Link}
-                to={
-                  isIndividual
-                    ? paths.applications.application.commercial.enquiry.primaryIndividual.edit.href(
-                        application,
-                        activeBorrower.id
-                      )
-                    : paths.applications.application.commercial.enquiry.primaryEntity.edit.href(
-                        application,
-                        activeBorrower.id
-                      )
-                }
-                variant={'text'}
-                data-testid={'page-borrower-button-edit'}
-                color={'info'}
-                startIcon={<Edit fontSize={'small'} />}
-              >
-                Edit
-              </Button>
-            </Stack>
-          </LayoutGridItem>
+            <Button
+              key={'Borrower'}
+              component={Link}
+              to={
+                isIndividual
+                  ? paths.applications.application.commercial.enquiry.primaryIndividual.edit.href(
+                      application,
+                      activeBorrower.id
+                    )
+                  : paths.applications.application.commercial.enquiry.primaryEntity.edit.href(
+                      application,
+                      activeBorrower.id
+                    )
+              }
+              variant={'text'}
+              data-testid={'page-borrower-button-edit'}
+              color={'info'}
+              startIcon={<Edit fontSize={'small'} />}
+            >
+              Edit
+            </Button>
+          </Stack>
 
-          <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType} />
-          </LayoutGridItem>
+          {isIndividual ? (
+            <LayoutGrid container rowGap={1} breakPoints={{ xs: 12, md: 6 }}>
+              <KeyValue keyText={'Phone Number'} valueText={activeBorrower.phone} />
 
-          <LayoutGridItem breakPoints={{ xs: 6, sm: 3 }}>
-            <KeyValue keyText={'ABN'} valueText={formatAbn(activeBorrower.abn)} />
-          </LayoutGridItem>
+              <KeyValue keyText={'Email'} valueText={activeBorrower.email} />
 
-          <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
-            {activeBorrower.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Company && (
-              <KeyValue keyText={'ACN'} valueText={formatAcn(activeBorrower.acn)} />
-            )}
-          </LayoutGridItem>
+              <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType} />
 
-          <LayoutGridItem breakPoints={{ xs: 12, md: 3 }}>
-            <KeyValue keyText={'Industry'} valueText={activeBorrower.industry} />
-          </LayoutGridItem>
+              <KeyValue keyText={'ABN'} valueText={formatAbn(activeBorrower.abn)} />
+            </LayoutGrid>
+          ) : (
+            <LayoutGrid container rowGap={1} breakPoints={{ xs: 12, md: 6 }}>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+                <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType} />
+              </LayoutGridItem>
 
-          {!isIndividual && <KeyValue keyText={'Business Name'} valueText={activeBorrower.businessName} />}
+              <LayoutGridItem breakPoints={{ xs: 6, sm: 3 }}>
+                <KeyValue keyText={'ABN'} valueText={formatAbn(activeBorrower.abn)} />
+              </LayoutGridItem>
 
-          <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
+              <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
+                {activeBorrower.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Company && (
+                  <KeyValue keyText={'ACN'} valueText={formatAcn(activeBorrower.acn)} />
+                )}
+              </LayoutGridItem>
 
-          <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <KeyValue
-              keyText={'Primary Business Location'}
-              valueText={activeBorrower.primaryBusinessLocation?.fullAddress}
-            />
-          </LayoutGridItem>
-        </LayoutGrid>
+              <LayoutGridItem breakPoints={{ xs: 12, md: 3 }}>
+                <KeyValue keyText={'Industry'} valueText={activeBorrower.industry} />
+              </LayoutGridItem>
+
+              <KeyValue keyText={'Business Name'} valueText={activeBorrower.businessName} />
+
+              <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
+            </LayoutGrid>
+          )}
+
+          <KeyValue
+            keyText={'Primary Business Location'}
+            valueText={activeBorrower.primaryBusinessLocation?.fullAddress}
+          />
+        </Stack>
       )}
     </>
   );

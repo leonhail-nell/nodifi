@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 
-use App\ApplicationForms\Data\Responses\PersonData;
+use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use Illuminate\Validation\ValidationException;
@@ -21,6 +21,6 @@ final readonly class GetPrimaryIndividualController
             ])
         );
 
-        return PersonData::fromPerson($primaryApplicant);
+        return PersonalDetailsData::fromPerson($primaryApplicant);
     }
 }

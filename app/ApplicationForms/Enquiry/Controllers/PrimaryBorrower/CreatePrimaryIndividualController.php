@@ -6,8 +6,8 @@ namespace App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
-use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryIndividual;
+use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
 use App\ApplicationForms\RoleTree\Events\RootIndividualAddedToRoleTree;
 use App\Models\Application\Application;
@@ -31,6 +31,6 @@ final readonly class CreatePrimaryIndividualController
 
         RootIndividualAddedToRoleTree::dispatch($application, $parentPart);
 
-        return PersonData::fromPerson($person);
+        return PersonalDetailsData::fromPerson($person);
     }
 }

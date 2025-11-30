@@ -11,6 +11,7 @@ export const personalDetailsFormSchema = z
     phone: z.string(),
     email: z.string().email().or(z.literal('')),
     address: addressFieldFormSchema,
+    isSoleTrader: z.boolean().optional(),
   })
   .superRefine(({ phone }, ctx) => {
     if (phone !== '' && !isValidAustralianPhoneNumber(phone)) {

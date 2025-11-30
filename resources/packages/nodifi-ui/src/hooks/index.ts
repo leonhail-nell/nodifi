@@ -194,6 +194,7 @@ export { useAddPrimaryEntity } from './CommercialLending/Enquiry/useAddPrimaryEn
 export { useChangePrimaryEntity } from './CommercialLending/Enquiry/useChangePrimaryEntity';
 export { useCommercialEntities } from './CommercialLending/Enquiry/useCommercialEntities';
 export { useCommercialLenders } from './CommercialLending/Enquiry/useCommercialLenders';
+export { useCreatePrimaryIndividual } from './CommercialLending/Enquiry/useCreatePrimaryIndividual';
 export { useDeleteKeyContact } from './CommercialLending/Enquiry/useDeleteKeyContact';
 export { useEditKeyContact } from './CommercialLending/Enquiry/useEditKeyContact';
 export { useEditPrimaryEntity } from './CommercialLending/Enquiry/useEditPrimaryEntity';
@@ -203,6 +204,7 @@ export { useKeyContact } from './CommercialLending/Enquiry/useKeyContact';
 export { usePrimaryEntity } from './CommercialLending/Enquiry/usePrimaryEntity';
 export { usePrimaryIndividual } from './CommercialLending/Enquiry/usePrimaryIndividual';
 export { useUpdateEnquiry } from './CommercialLending/Enquiry/useUpdateEnquiry';
+export { useUpdatePrimaryIndividual } from './CommercialLending/Enquiry/useUpdatePrimaryIndividual';
 
 // Commercial Lending - Feasibility
 export { usePaginatedBusinessesCalculator } from './CommercialLending/Feasibility/usePaginatedBusinessesCalculator';

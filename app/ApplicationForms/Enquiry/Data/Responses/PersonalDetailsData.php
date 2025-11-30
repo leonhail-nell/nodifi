@@ -20,6 +20,7 @@ class PersonalDetailsData extends Data
         public string $phone,
         public string $email,
         public ?AddressData $address,
+        public bool $isSoleTrader,
     ) {}
 
     public static function fromPerson(Person $person): self
@@ -32,6 +33,7 @@ class PersonalDetailsData extends Data
             phone: $person->mobile_phone ?: '',
             email: $person->email ?: '',
             address: AddressData::tryFrom($person->current_address),
+            isSoleTrader: $person->is_sole_trader,
         );
     }
 }

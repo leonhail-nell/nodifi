@@ -47,6 +47,7 @@ export const AddPersonFormDefaults = {
       postcode: '',
       fullAddress: undefined,
     },
+    isSoleTrader: false,
   },
 };
 

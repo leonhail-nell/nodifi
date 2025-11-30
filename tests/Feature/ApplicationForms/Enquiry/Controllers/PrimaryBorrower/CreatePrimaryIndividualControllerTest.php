@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryIndividualController;
+use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\ApplicationForms\RoleTree\Events\RootIndividualAddedToRoleTree;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
@@ -84,9 +84,10 @@ describe(CreatePrimaryIndividualController::class, function () {
             ->assertCreated()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class)
+                    ->toHaveDataStructure(PersonalDetailsData::class)
                     ->and($response->json())
-                    ->name->toBe('John Doe')
+                    ->firstName->toBe('John')
+                    ->lastName->toBe('Doe')
                     ->phone->toBe('')
                     ->email->toBe('');
             });
@@ -124,7 +125,7 @@ describe(CreatePrimaryIndividualController::class, function () {
             ->assertCreated()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class);
+                    ->toHaveDataStructure(PersonalDetailsData::class);
 
                 expect(Person::latest()->first())
                     ->first_name->toBe('John')

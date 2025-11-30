@@ -11,6 +11,7 @@ import { PersonalDetailsForm } from './PersonalDetailsForm.component';
 
 interface PersonAddProps {
   showRoleField?: boolean;
+  showSoleTrader?: boolean;
   existingPeople?: App.ApplicationForms.Data.Responses.PersonData[];
   isSpv?: boolean;
 }
@@ -21,14 +22,21 @@ const ExistingContactOption = memo(({ option }: { option: App.ApplicationForms.D
       key={option.id}
       primary={getPersonPrimaryLabel(option)}
       secondary={getPersonSecondaryLabel(option)}
-      secondaryTypographyProps={{
-        variant: 'small',
+      slotProps={{
+        secondary: {
+          variant: 'small',
+        },
       }}
     />
   );
 });
 
-export const AddPerson = ({ showRoleField = false, existingPeople = [], isSpv = false }: PersonAddProps) => {
+export const AddPerson = ({
+  showRoleField = false,
+  showSoleTrader = false,
+  existingPeople = [],
+  isSpv = false,
+}: PersonAddProps) => {
   const {
     formState: { errors },
     control,
@@ -102,7 +110,7 @@ export const AddPerson = ({ showRoleField = false, existingPeople = [], isSpv = 
       ) : (
         <Stack spacing={2}>
           <Typography variant={'h4'}>Personal Details</Typography>
-          <PersonalDetailsForm />
+          <PersonalDetailsForm showSoleTrader={showSoleTrader} />
 
           {showRoleField && (
             <FieldWrapper

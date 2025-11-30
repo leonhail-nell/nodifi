@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryIndividualController;
+use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -25,7 +25,7 @@ beforeEach(function () {
     ]);
 
     $this->application->people()->save(
-        $this->primaryBorrower = Person::factory()->primaryPerson()->applicant()->withCurrentOccupancy()->create()
+        $this->primaryBorrower = Person::factory()->primaryPerson()->applicant()->withCurrentOccupancy()->soleTrader()->create()
     );
 });
 
@@ -99,9 +99,13 @@ describe(GetPrimaryIndividualController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class)
+                    ->toHaveDataStructure(PersonalDetailsData::class)
                     ->and($response->json())
-                    ->id->toBe($this->primaryBorrower->id);
+                    ->firstName->toBe($this->primaryBorrower->first_name)
+                    ->middleName->toBe($this->primaryBorrower->middle_name)
+                    ->lastName->toBe($this->primaryBorrower->last_name)
+                    ->email->toBe($this->primaryBorrower->email)
+                    ->isSoleTrader->toBe($this->primaryBorrower->is_sole_trader);
             });
     });
 });

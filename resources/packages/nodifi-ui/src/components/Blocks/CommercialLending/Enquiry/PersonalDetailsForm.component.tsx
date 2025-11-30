@@ -1,13 +1,18 @@
-import { Stack, TextField } from '@mui/material';
+import { FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 import { PersonalDetailsFormSchemaType } from '../../../../schemas';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
 import { AddressField } from '../../../Forms/AddressField/AddressField.component';
+import { CheckboxField } from '../../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../../../Forms/MaskedPhoneField.component';
 
-export const PersonalDetailsForm = () => {
+interface PersonalDetailsFormProps {
+  showSoleTrader?: boolean;
+}
+
+export const PersonalDetailsForm = ({ showSoleTrader = false }: PersonalDetailsFormProps) => {
   const {
     formState: { errors },
     register,
@@ -69,6 +74,18 @@ export const PersonalDetailsForm = () => {
           <AddressField name={'personalDetails.address'} fieldId={'address'} label={'Current Address'} />
         </LayoutGridItem>
       </LayoutGrid>
+
+      {showSoleTrader && (
+        <Stack spacing={2}>
+          <Typography variant={'h4'}>Sole Trader</Typography>
+
+          <FormControlLabel
+            label={'This individual operates as a sole trader entity'}
+            control={<CheckboxField control={control} name={'personalDetails.isSoleTrader'} />}
+            sx={{ ml: 1 }}
+          />
+        </Stack>
+      )}
     </Stack>
   );
 };

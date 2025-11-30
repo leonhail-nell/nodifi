@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryIndividualController;
+use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -104,9 +104,9 @@ describe(UpdatePrimaryIndividualController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class)
+                    ->toHaveDataStructure(PersonalDetailsData::class)
                     ->and($response->json())
-                    ->name->toContain('UpdatedName')
+                    ->firstName->toBe('UpdatedName')
                     ->and(Person::latest()->first())
                     ->first_name->toBe('UpdatedName');
             });
@@ -128,7 +128,7 @@ describe(UpdatePrimaryIndividualController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class)
+                    ->toHaveDataStructure(PersonalDetailsData::class)
                     ->and(Person::latest()->first())
                     ->middle_name->toBeNull();
             });
@@ -163,7 +163,7 @@ describe(UpdatePrimaryIndividualController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class);
+                    ->toHaveDataStructure(PersonalDetailsData::class);
 
                 expect(Person::find($this->primaryBorrower->id))
                     ->first_name->toBe('UpdatedFirstName')
@@ -203,7 +203,7 @@ describe(UpdatePrimaryIndividualController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PersonData::class);
+                    ->toHaveDataStructure(PersonalDetailsData::class);
 
                 expect(Person::find($this->primaryBorrower->id))
                     ->first_name->toBeNull()
