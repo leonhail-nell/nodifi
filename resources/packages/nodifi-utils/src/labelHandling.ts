@@ -23,24 +23,3 @@ export const handlePersonOption = (option: App.ApplicationForms.Data.Responses.P
   const secondary = getPersonSecondaryLabel(option);
   return secondary ? `${primary} - ${secondary}` : primary;
 };
-
-export const getBusinessPrimaryLabel = (option: App.ApplicationForms.Data.Responses.BusinessData) => {
-  return option.name;
-};
-
-export const getBusinessSecondaryLabel = (option: App.ApplicationForms.Data.Responses.BusinessData) => {
-  const additional = Object.entries(option).map((e) => {
-    switch (e[0]) {
-      case 'entityType':
-        return (e[1] as App.Data.KindData).name;
-      case 'abn':
-        if (`${e[1]}`.length < 0) {
-          return null;
-        }
-        return `${e[1]}`;
-      default:
-        return null;
-    }
-  });
-  return additional.filter((n) => n).length > 0 ? `${additional.filter((n) => n).join(' • ')}` : null;
-};

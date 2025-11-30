@@ -14,7 +14,7 @@ export const EntitySearchDrawer = ({ onSuccess }: { onSuccess?: () => void }) =>
   const [, close, isOpen] = useModal(Modal.ExistingEntitiesDrawer);
 
   const changeSelectedEntities = useCallback(
-    (selectedEntity: App.ApplicationForms.Data.Responses.BusinessData) => {
+    (selectedEntity: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData) => {
       if (!selectedEntity.id || !application) {
         return addNotification({
           title: 'Application ID or Entity ID not found',

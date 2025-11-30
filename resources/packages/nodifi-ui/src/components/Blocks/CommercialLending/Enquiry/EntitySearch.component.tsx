@@ -1,27 +1,29 @@
 import { Divider, ListItem, ListItemButton, ListItemText, Stack, TextField } from '@mui/material';
-import { filterCommercialEntities, getBusinessPrimaryLabel, getBusinessSecondaryLabel } from '@nodifi/utils';
+import { filterCommercialEntities } from '@nodifi/utils';
 import { memo, useMemo, useState } from 'react';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface EntitySearchProps {
-  entities?: App.ApplicationForms.Data.Responses.BusinessData[];
-  onClick: (business: App.ApplicationForms.Data.Responses.BusinessData) => void;
+  entities?: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData[];
+  onClick: (business: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData) => void;
 }
 
 export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
   const [filter, setFilter] = useState('');
 
-  const EntityRow = memo(({ row }: { row: App.ApplicationForms.Data.Responses.BusinessData }) => {
+  const EntityRow = memo(({ row }: { row: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData }) => {
     return (
       <ListItem disablePadding>
         <ListItemText
-          primary={getBusinessPrimaryLabel(row)}
-          primaryTypographyProps={{
-            variant: 'body2',
-          }}
-          secondary={getBusinessSecondaryLabel(row)}
-          secondaryTypographyProps={{
-            variant: 'body1',
+          primary={row.name}
+          secondary={row.abn.length > 0 ? `${row.entityType} • ${row.abn}` : row.entityType}
+          slotProps={{
+            primary: {
+              variant: 'body2',
+            },
+            secondary: {
+              variant: 'body1',
+            },
           }}
         />
       </ListItem>
@@ -45,8 +47,10 @@ export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
         <ListItem>
           <ListItemText
             primary={'No results found.'}
-            primaryTypographyProps={{
-              variant: 'body1',
+            slotProps={{
+              primary: {
+                variant: 'body2',
+              },
             }}
           />
         </ListItem>

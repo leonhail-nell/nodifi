@@ -414,13 +414,14 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryEntityController::class)->name('store');
                         Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryEntityController::class)->name('show');
                         Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryEntityController::class)->name('update');
-                        Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
+                        Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\MakeEntityPrimaryBorrowerController::class)->name('make-primary');
                     });
 
                     Route::middleware(EnsureFeaturesAreActive::using(CommercialSoleTrader::class))->prefix('individual')->name('individual.')->group(function () {
                         Route::get('/', Enquiry\PrimaryBorrower\GetPrimaryIndividualController::class)->name('show');
                         Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryIndividualController::class)->name('store');
                         Route::patch('{person:id}', Enquiry\PrimaryBorrower\UpdatePrimaryIndividualController::class)->name('update');
+                        Route::patch('{person:id}/make-primary', Enquiry\PrimaryBorrower\MakeIndividualPrimaryBorrowerController::class)->name('make-primary');
                     });
                 });
 

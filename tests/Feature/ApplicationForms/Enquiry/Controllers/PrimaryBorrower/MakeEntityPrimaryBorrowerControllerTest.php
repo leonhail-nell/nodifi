@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Data\Responses\BusinessData;
-use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\MakeEntityPrimaryBorrowerController;
+use App\ApplicationForms\Enquiry\Data\Responses\PrimaryBorrowerData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Part;
@@ -31,7 +31,7 @@ beforeEach(function () {
     ]);
 });
 
-describe(ChangePrimaryBorrowerController::class, function () {
+describe(MakeEntityPrimaryBorrowerController::class, function () {
     it('authenticates the endpoint', function () {
         patchJson(
             route('api.v2.applications.forms.enquiry.business.make-primary', [
@@ -63,7 +63,7 @@ describe(ChangePrimaryBorrowerController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(BusinessData::class)
+                    ->toHaveDataStructure(PrimaryBorrowerData::class)
                     ->and($response->json())
                     ->id->toBe($this->alternate->id);
 

@@ -77,13 +77,7 @@ export { isValidEmail } from './isValidEmail';
 export { isValidFileType } from './isValidFileType';
 export { isValidVIN } from './isValidVIN';
 export { itemDoesNotExist, itemExists } from './itemExistsDoesNotExist';
-export {
-  getBusinessPrimaryLabel,
-  getBusinessSecondaryLabel,
-  getPersonPrimaryLabel,
-  getPersonSecondaryLabel,
-  handlePersonOption,
-} from './labelHandling';
+export { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from './labelHandling';
 export { parseAbrResults, type ParsedAbrResult } from './parseAbrResults';
 export { parseLenders } from './parseLenders';
 export { pascalToSentence } from './pascalToSentence';
