@@ -6,11 +6,13 @@ use App\Auth\NodifiUserProvider;
 use App\Crm\Policies\CollectionPolicy;
 use App\Crm\Policies\IndividualPolicy;
 use App\Crm\Policies\OrganisationPolicy;
+use App\Crm\Policies\RelatedContactPolicy;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
 use App\Models\Crm\Collection;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\NodifiData;
 use App\Nodifi\Support\Specifications\Services\Specification;
 use Auth;
@@ -181,5 +183,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Individual::class, IndividualPolicy::class);
         Gate::policy(Organisation::class, OrganisationPolicy::class);
         Gate::policy(Collection::class, CollectionPolicy::class);
+        Gate::policy(RelatedContact::class, RelatedContactPolicy::class);
     }
 }

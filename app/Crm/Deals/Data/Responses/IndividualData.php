@@ -18,7 +18,7 @@ final class IndividualData extends Data
         public readonly ?string $email,
         /** @var \App\Crm\Enum\TaggedRole[] */
         public readonly array $roles = [],
-        /** @var \App\Crm\Deals\Data\Responses\OrganisationData[] */
+        /** @var \App\Crm\Deals\Data\Responses\RelatedOrganisationData[] */
         public readonly array $relatedOrganisations = [],
     ) {}
 
@@ -32,7 +32,7 @@ final class IndividualData extends Data
             // TODO: Need to figure out Individual Roles
             roles: [],
             // TODO: Need to attach related organisations
-            relatedOrganisations: [],
+            relatedOrganisations: collect()->map(RelatedOrganisationData::fromOrganisation(...))->toArray(),
         );
     }
 }

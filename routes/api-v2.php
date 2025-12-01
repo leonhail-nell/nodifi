@@ -56,8 +56,11 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
+use App\Crm\Deals\Http\Controllers\CreateRelatedContactController;
+use App\Crm\Deals\Http\Controllers\RemoveRelatedContactController;
 use App\Crm\Deals\Http\Controllers\SearchIndividualsController;
 use App\Crm\Deals\Http\Controllers\SearchOrganisationsController;
+use App\Crm\Deals\Http\Controllers\UpdateRelatedContactController;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\Crm\Individuals\Http\Controllers\ArchiveIndividualController;
@@ -720,6 +723,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::get('search/organisations', SearchOrganisationsController::class)->name('search.organisations')
                     ->middleware(AuthorizeCrmEntity::class.':'.Organisation::class);
+
+                Route::post('/', CreateRelatedContactController::class)->name('store');
+                Route::patch('{relatedContact}', UpdateRelatedContactController::class)->name('update')
+                    ->can('update', 'relatedContact');
+                Route::delete('{relatedContact}', RemoveRelatedContactController::class)->name('destroy')
+                    ->can('delete', 'relatedContact');
             });
         });
     });

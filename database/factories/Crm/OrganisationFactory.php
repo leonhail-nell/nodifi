@@ -53,7 +53,7 @@ class OrganisationFactory extends Factory
     public function ownedByBrokerGroup(?Group $group = null): self
     {
         return $this->state([
-            'owning_broker_group_id' => $group?->id ?: Group::factory()->make(),
+            'owning_broker_group_id' => $group?->id ?: Group::factory()->create(),
         ]);
     }
 

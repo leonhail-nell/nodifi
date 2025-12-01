@@ -10,7 +10,7 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\RoleName;
 use App\User;
 
-abstract class CrmEntityPolicy
+class CrmEntityPolicy
 {
     public function before(User $user): ?bool
     {

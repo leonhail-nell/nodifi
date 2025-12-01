@@ -78,7 +78,6 @@ it('gets a list of organisations', function () {
         ->assertJson(fn (AssertableJson $json) => $json
             ->has('data.0', fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('role', 'Accountant')
                 ->where('name', 'Company Org')
                 ->where('type', Kinds\Business::company()->value)
                 ->where('abn', '11111111111')
@@ -88,7 +87,6 @@ it('gets a list of organisations', function () {
             )
             ->has('data.1', fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('role', 'Accountant')
                 ->where('name', 'Partnership Org')
                 ->where('type', Kinds\Business::partnership()->value)
                 ->where('abn', '33333333333')
@@ -98,7 +96,6 @@ it('gets a list of organisations', function () {
             )
             ->has('data.2', fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('role', 'Accountant')
                 ->where('name', 'Trust Org')
                 ->where('type', Kinds\Business::trust()->value)
                 ->where('abn', '22222222222')

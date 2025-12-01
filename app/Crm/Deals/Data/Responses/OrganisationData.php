@@ -14,14 +14,13 @@ final class OrganisationData extends Data
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $role,
         public readonly string $name,
         public readonly Kinds\Business $type,
         public readonly ?string $abn,
         public readonly ?string $acn,
         /** @var \App\Crm\Enum\TaggedRole[] */
         public readonly array $roles = [],
-        /** @var \App\Crm\Deals\Data\Responses\OrganisationData[] */
+        /** @var \App\Crm\Deals\Data\Responses\RelatedOrganisationData[] */
         public readonly array $relatedOrganisations = [],
     ) {}
 
@@ -29,15 +28,13 @@ final class OrganisationData extends Data
     {
         return new self(
             id: $organisation->id,
-            // TODO: Need to put the actual role here
-            role: 'Accountant',
             name: $organisation->display_name,
             type: $organisation->organisation_type,
             abn: $organisation->abn,
             acn: $organisation->acn,
             roles: $organisation->roles->toArray(),
             // TODO: Need to attach related organisations
-            relatedOrganisations: [],
+            relatedOrganisations: collect()->map(RelatedOrganisationData::fromOrganisation(...))->toArray(),
         );
     }
 }
