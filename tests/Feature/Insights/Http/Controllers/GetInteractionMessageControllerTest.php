@@ -51,6 +51,7 @@ describe(GetInteractionMessageController::class, function () {
                 ->has('id')
                 ->has('pinned')
                 ->has('title')
+                ->has('numberOfRetrievalResults')
                 ->where('insight', Insight::KnowledgeBase->value)
                 ->where('llmModel', LlmModel::default())
                 ->where('knowledgeBase', KnowledgeBase::default())
@@ -64,6 +65,9 @@ describe(GetInteractionMessageController::class, function () {
                     ->where('content', 'How many lenders do you have?')
                     ->has('createdAt')
                     ->has('metadata')
+                    ->has('retrievalResults')
+                    ->has('queryDecomposition')
+                    ->has('scratchpadContent')
                 )
                 ->has('messages.1', fn (AssertableJson $json) => $json
                     ->has('id')
@@ -71,6 +75,9 @@ describe(GetInteractionMessageController::class, function () {
                     ->where('content', 'I have 10 lenders available.')
                     ->has('createdAt')
                     ->has('metadata')
+                    ->has('retrievalResults')
+                    ->has('queryDecomposition')
+                    ->has('scratchpadContent')
                 ));
     });
 });

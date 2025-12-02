@@ -35,6 +35,7 @@ it('returns the user', function () {
                 'directIntegrations' => false,
                 'applicationInsights' => false,
                 'commercialSoleTrader' => false,
+                'nodifiInsightsConsole' => false,
             ],
         ]);
 });
