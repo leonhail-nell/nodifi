@@ -33,7 +33,7 @@ class Ruleset
             "{$prefix}streetNumber" => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:40',
             ],
             "{$prefix}streetName" => [
                 'nullable',
@@ -43,12 +43,12 @@ class Ruleset
             "{$prefix}streetType" => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:50',
             ],
             "{$prefix}suburb" => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:80',
             ],
             "{$prefix}postcode" => [
                 'nullable',

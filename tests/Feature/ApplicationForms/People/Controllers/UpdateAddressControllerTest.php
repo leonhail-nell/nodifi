@@ -221,4 +221,37 @@ describe('the update address for application form endpoint', function () {
             ->assets->first()->toBeNull()
             ->expenses->first()->toBeNull();
     });
+
+    it('validates address string size', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.people.addresses.update', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+                'occupancy' => $this->occupancy->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'startDate' => '2020-06-24',
+                'endDate' => '2022-06-24',
+                'address' => [
+                    'streetNumber' => '12847-Block92-Street56-Zone8-Unit301-A12B',
+                    'streetName' => 'Outback',
+                    'streetType' => 'GrandMeadowParkwayExtensionZoneSectorAlpha77-Block1',
+                    'suburb' => 'RiverdaleHillsideNorthcrestMeadowviewTerraceSouthwoodEstateHighlandRidgeZone12Bay',
+                    'postcode' => '000010',
+                    'state' => State::southAustralia()->value,
+                    'country' => Country::australia()->value,
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'address.streetNumber' => 'The address.street number field must not be greater than 40 characters',
+                'address.streetType' => 'The address.street type field must not be greater than 50 characters.',
+                'address.suburb' => 'The address.suburb field must not be greater than 80 characters.',
+                'address.postcode' => 'The address.postcode field must be 4 characters.',
+            ]);
+    });
 });

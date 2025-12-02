@@ -1,11 +1,18 @@
+import { t } from '@nodifi/i18n';
 import z from 'zod';
 
 export const addressFieldFormSchema = z.object({
   placeId: z.string().optional(),
-  streetNumber: z.string().optional(),
+  streetNumber: z
+    .string()
+    .max(40, { error: t('string.max', { ns: 'fields', field: 'Street Number', max: '40' }) })
+    .optional(),
   streetName: z.string(),
-  streetType: z.string(),
-  suburb: z.string().nullable(),
+  streetType: z.string().max(50, { error: t('string.max', { ns: 'fields', field: 'Street Type', max: '50' }) }),
+  suburb: z
+    .string()
+    .max(80, { error: t('string.max', { ns: 'fields', field: 'Suburb', max: '80' }) })
+    .nullable(),
   state: z.string().nullable(),
   postcode: z.string(),
   fullAddress: z.string().optional(),
