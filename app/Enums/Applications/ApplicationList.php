@@ -20,7 +20,5 @@ enum ApplicationList: string
 
     case Lost = 'lost';
 
-    case Archived = 'archived';
-
     case CommercialLending = 'commercialLending';
 }

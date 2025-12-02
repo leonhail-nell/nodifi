@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Enums\Applications\ApplicationList;
 use App\Enums\Applications\ListProduct;
-use App\Enums\Applications\ListStatus;
 use App\Enums\Applications\ProductType;
 use App\Enums\LenderSlug;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
@@ -17,7 +16,7 @@ use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('ApplicationFiltering');
 
 describe(GetApplicationsController::class, function () {
     it('authorises the endpoint', function () {
@@ -44,29 +43,6 @@ describe(GetApplicationsController::class, function () {
             ->meta->total->toBe(1);
     });
 
-    it('will ignore archived commercial lending applications', function () {
-        $this->actor = $this->resolveActor('admin');
-
-        $applications = Application::factory()->count(3)->withLoan()->commercialLending()->create([
-            'owner_user_id' => $this->actor->id,
-        ]);
-
-        $applications->first()->update([
-            'archived_at' => now(),
-        ]);
-
-        $response = getJson(
-            uri: route('api.v2.applications.index', [
-                'productTypes' => [ListProduct::Commercial->value],
-            ]),
-            headers: $this->authenticateAsActor(),
-        )->assertOk();
-
-        expect($response->json())
-            ->meta->total->toBe(2)
-            ->and(Application::commercialLending()->whereNotNull('archived_at'))->count()->toBeOne();
-    });
-
     it('returns data structure to suit applications table', function () {
         $this->actor = $this->resolveActor('user');
 
@@ -79,6 +55,7 @@ describe(GetApplicationsController::class, function () {
             ->create([
                 'guid' => 'test-guid',
                 'owner_user_id' => $this->actor->id,
+                'created_at' => '2025-11-27 17:15:00',
             ]);
 
         $application->loan?->forceFill([
@@ -95,6 +72,7 @@ describe(GetApplicationsController::class, function () {
                 'id' => '12345678910',
                 'guid' => 'test-guid2',
                 'owner_user_id' => $this->actor->id,
+                'created_at' => '2025-11-27 17:15:02',
             ]);
 
         $response = getJson(
@@ -161,44 +139,6 @@ describe(GetApplicationsController::class, function () {
                 'requiredLoanAmountMax',
                 'dateFrom',
                 'dateTo',
-            );
-    });
-
-    it('will resolve archived applications correct when associated status passed in', function () {
-        $this->actor = $this->resolveActor('user');
-
-        Application::factory()
-            ->withPrimaryIndividualApplicant([
-                'first_name' => 'Test',
-                'last_name' => 'User',
-            ])
-            ->draft()
-            ->archived()
-            ->create([
-                'owner_user_id' => $this->actor->id,
-            ]);
-
-        Application::factory()
-            ->withPrimaryIndividualApplicant([
-                'first_name' => 'Test2',
-                'last_name' => 'User2',
-            ])
-            ->draft()
-            ->create([
-                'owner_user_id' => $this->actor->id,
-            ]);
-
-        getJson(
-            uri: route('api.v2.applications.index', [
-                'statuses' => [ListStatus::Archived->value],
-            ]),
-            headers: $this->authenticateAsActor(),
-        )
-            ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json('data.0'))
-                ->name->toBe('Test User')
-                ->product->toBe(ListProduct::ConsumerLoan->value)
-                ->isCoPilot->toBeFalse()
             );
     });
 

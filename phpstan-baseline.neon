@@ -70,12 +70,6 @@ parameters:
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
 			identifier: method.notFound
 			count: 1
-			path: app/Actions/Applications/GetApplications.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
-			identifier: method.notFound
-			count: 1
 			path: app/Actions/Applications/GetSubmissions.php
 
 		-
@@ -83,24 +77,6 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: app/Actions/Applications/GetSubmissions.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Actions/Applications/GetTotalSubmissions.php
-
-		-
-			message: '#^Cannot access property \$slug on App\\Models\\Application\\Group\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Actions/Applications/InviteApplicant.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:archived\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Actions/Applications/ListApplications.php
 
 		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:commercialLending\(\)\.$#'
@@ -143,6 +119,12 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/Actions/Applications/ListApplications.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Actions/Applications/GetTotalSubmissions.php
 
 		-
 			message: '#^Method App\\Actions\\Applications\\SubmitToLender\:\:__invoke\(\) should return App\\Models\\Application\\Application but returns App\\Models\\Application\\Application\|null\.$#'

@@ -7,23 +7,18 @@ use App\Enums\Applications\ProductType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
-    ->group('Applications');
+    ->group('Applications', 'ApplicationFiltering');
 
 beforeEach(function () {
     $this->action = $this->app->get(GetApplications::class);
 
     $this->gam = $this->resolveActor('group_app_manager');
     $this->user = $this->resolveActor('user');
-
-    $this->archivedApplications = Application::factory()
-        ->for($this->gam, 'owner')
-        ->commercialEntity()
-        ->archived()
-        ->createMany(2);
 
     $this->businessApplications = Application::factory()
         ->for($this->gam, 'owner')
@@ -75,25 +70,17 @@ beforeEach(function () {
     });
 });
 
-it('returns all applications excluding archived ones', function () {
+it('returns all applications', function () {
     expect($this->action->__invoke(
         user: $this->gam,
     )->count())->toBe(15);
 });
 
-it('returns can get all archived applications ones', function () {
+it('can filter by statuses', function () {
     expect($this->action->__invoke(
         user: $this->gam,
-        includeArchived: true,
-    )->count())->toBe(2);
-});
-
-it('returns can get archived applications and statuses', function () {
-    expect($this->action->__invoke(
-        user: $this->gam,
-        includeArchived: true,
         statuses: [ApplicationStatus::draft()->value],
-    )->count())->toBe(7);
+    )->count())->toBe(5);
 });
 
 it('will only show self owned applications for user with base permissions', function () {
@@ -356,4 +343,27 @@ it('handles pagination correctly', function () {
         ->total()->toBe(15)
         ->currentPage()->toBe(1)
         ->lastPage()->toBe(3);
+});
+
+it('handles filtering for an owner when the request user can access to all users', function () {
+    Application::factory()
+        ->has(Loan::factory())
+        ->owned($this->gam)
+        ->consumerIndividual()
+        ->submitted()
+        ->createMany(2);
+
+    $result = $this->action->__invoke(
+        user: $this->resolveActor('admin'),
+        ownerUsers: [$this->user->id],
+    );
+
+    expect($result)
+        ->toHaveCount(8)
+        ->where('owner_user_id', 8)->toHaveCount(8);
+
+    expect($this->action->__invoke(
+        user: $this->resolveActor('admin'),
+        perPage: 20
+    ))->toHaveCount(17);
 });

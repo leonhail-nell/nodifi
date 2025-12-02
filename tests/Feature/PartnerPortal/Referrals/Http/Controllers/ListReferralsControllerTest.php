@@ -19,7 +19,7 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)
-    ->group('PartnerPortals');
+    ->group('PartnerPortals', 'ApplicationFiltering');
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');

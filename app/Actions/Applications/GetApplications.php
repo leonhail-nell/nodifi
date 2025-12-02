@@ -9,6 +9,7 @@ use App\User;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 final readonly class GetApplications
 {
@@ -34,45 +35,42 @@ final readonly class GetApplications
         float $requiredLoanAmountMax = 0.0,
         ?CarbonInterface $dateFrom = null,
         ?CarbonInterface $dateTo = null,
-        bool $includeArchived = false,
         bool $filterCommercial = false,
     ): LengthAwarePaginator {
+        // Rather than performing a `whereHas` (`EXISTS`) query to get applications for accessible
+        // users, we first fetch the accessible users for the relevant user we then filter down
+        // for explicit application owner, and limit results based on the users of interest.
+        $searchUsers = collect()->when(
+            value: $user->canRead('all', User::TYPE),
+            // A user that can access all users still needs to filter when `$ownerUsers` are set
+            callback: fn (Collection $users) => $users->merge($ownerUsers),
+            // When a user can't access all users, we need to ensure that we limit the owner
+            // filtering to just the subset of users that the user actually has access to.
+            default: fn (Collection $users) => $users->merge(
+                User::active()->accessible($user)->select('id')->pluck('id')
+            )->when(filled($ownerUsers), fn (Collection $users) => $users->intersect($ownerUsers))
+        )
+            ->unique()
+            ->values();
+
         return Application::with([
             'owner',
-            'loan',
             'loan.actualLender',
             'people.parentParts',
             'businesses.parentParts',
             'leads',
         ])
-            ->whereHas('owner', fn ($query) => $query->active()->accessible($user))
-            ->when(filled($nameFilter),
-                fn (Builder $applications) => $applications->whereNameLike($nameFilter)
-            )
-            ->when(filled($ownerUsers),
-                fn (Builder $applications) => $applications->whereIn('owner_user_id', $ownerUsers)
-            )
+            ->when(filled($nameFilter), fn (Builder $query) => $query->whereNameLike($nameFilter))
+            ->when($searchUsers->isNotEmpty(), fn (Builder $query) => $query->whereIntegerInRaw('owner_user_id', $searchUsers))
+            ->when(filled($statuses), fn (Builder $query) => $query->whereIn('status', $statuses))
             ->when(filled($dateTo),
-                fn (Builder $applications) => $applications->whereDate('created_at', '<=', $dateTo?->endOfDay()->toDateString())
+                fn (Builder $query) => $query->whereDate('created_at', '<=', $dateTo?->endOfDay()->toDateString())
             )
             ->when(filled($dateFrom),
-                fn (Builder $applications) => $applications->whereDate('created_at', '>=', $dateFrom?->startOfDay()->toDateString())
+                fn (Builder $query) => $query->whereDate('created_at', '>=', $dateFrom?->startOfDay()->toDateString())
             )
-            ->when($includeArchived || filled($statuses),
-                fn (Builder $applications) => $applications->where(function (Builder $query) use ($includeArchived, $statuses) {
-                    if (filled($statuses)) {
-                        $query->whereIn('status', $statuses);
-                    }
-
-                    $query->when($includeArchived,
-                        fn (Builder $q) => $q->orWhereNotNull('archived_at'),
-                        fn (Builder $q) => $q->whereNull('archived_at')
-                    );
-                }),
-                fn (Builder $applications) => $applications->whereNull('archived_at')
-            )
-            ->when($filterCommercial || filled($productTypes),
-                fn (Builder $applications) => $applications->where(function (Builder $query) use ($filterCommercial, $productTypes) {
+            ->when($filterCommercial || filled($productTypes), fn (Builder $query) => $query
+                ->where(function (Builder $query) use ($filterCommercial, $productTypes) {
                     if ($filterCommercial) {
                         $query->commercialLending();
                     }
@@ -82,11 +80,11 @@ final readonly class GetApplications
                     }
                 })
             )
-            ->whereHas('loan', function (Builder $loan) use ($lenders, $requiredLoanAmountMin, $requiredLoanAmountMax) {
-                $loan->when(filled($lenders), fn (Builder $query) => $query->whereIn('actual_lender_id', $lenders))
-                    ->when($requiredLoanAmountMin > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '>=', $requiredLoanAmountMin))
-                    ->when($requiredLoanAmountMax > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '<=', $requiredLoanAmountMax));
-            })
+            ->whereHas('loan', fn ($loan) => $loan
+                ->when(filled($lenders), fn (Builder $query) => $query->whereIn('actual_lender_id', $lenders))
+                ->when($requiredLoanAmountMin > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '>=', $requiredLoanAmountMin))
+                ->when($requiredLoanAmountMax > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '<=', $requiredLoanAmountMax))
+            )
             ->orderBy($sortField, $sortOrder)
             ->paginate(
                 perPage: $perPage,

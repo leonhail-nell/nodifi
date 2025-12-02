@@ -7,6 +7,8 @@ namespace App\Actions\Applications;
 use App\Http\Requests\Contracts\HasApplicationFilters;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class GetTotalSubmissions
@@ -16,7 +18,7 @@ class GetTotalSubmissions
         $query = Application::query()
             ->submissions()
             ->where('status', $status)
-            ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()));
+            ->whereHas('owner', fn (Builder $query) => $query->active()->accessible($request->user()));
 
         if (filled($request->nameFilter())) {
             $query->whereNameLike($request->nameFilter());

@@ -463,7 +463,6 @@ export default {
   applications: {
     status: {
       [EnumsApplicationsListStatus.Draft]: "Draft",
-      [EnumsApplicationsListStatus.Archived]: "Archived",
       [EnumsApplicationsListStatus.Submitted]: "Submitted",
       [EnumsApplicationsListStatus.Approved]: "Approved",
       [EnumsApplicationsListStatus.Review]: "Review",
@@ -484,7 +483,6 @@ export default {
     applications: {
       status: {
         [EnumsApplicationsListStatus.Draft]: "Draft",
-        [EnumsApplicationsListStatus.Archived]: "Archived",
         [EnumsApplicationsListStatus.Submitted]: "Submitted",
         [EnumsApplicationsListStatus.Approved]: "Approved",
         [EnumsApplicationsListStatus.Review]: "Review",

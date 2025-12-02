@@ -61,7 +61,6 @@ class ListApplications
             ApplicationList::Submissions => $applications->submissions(),
             ApplicationList::Settled => $applications->settled(),
             ApplicationList::Lost => $applications->lost(),
-            ApplicationList::Archived => $applications->archived(),
             ApplicationList::CommercialLending => $applications->commercialLending()->whereNull('archived_at'),
         };
     }

@@ -20,6 +20,7 @@ use Tests\TenantedTestCase;
 class GetTotalSubmissionsTestRequest extends ListApplicationsRequest {}
 
 #[Group('Applications')]
+#[Group('ApplicationFiltering')]
 class GetTotalSubmissionsTest extends TenantedTestCase
 {
     use InteractsWithTime;

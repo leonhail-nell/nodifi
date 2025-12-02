@@ -37,8 +37,6 @@ final readonly class GetApplicationsController
             requiredLoanAmountMax: $request->float('requiredLoanAmountMax'),
             dateFrom: $request->date('dateFrom'),
             dateTo: $request->date('dateTo'),
-            includeArchived: $request->collect('statuses')
-                ->contains(ListStatus::Archived->value),
             filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value)
         ));

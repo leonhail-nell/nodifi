@@ -24,6 +24,7 @@ use Tests\TenantedTestCase;
 class ListApplicationsTestRequest extends ListApplicationsRequest {}
 
 #[Group('Applications')]
+#[Group('ApplicationFiltering')]
 class ListApplicationsTest extends TenantedTestCase
 {
     use InteractsWithTime;
@@ -55,11 +56,6 @@ class ListApplicationsTest extends TenantedTestCase
         yield 'Lost' => [
             'lost',
             'lost',
-        ];
-
-        yield 'Archived' => [
-            'archived',
-            'archived',
         ];
     }
 
@@ -109,7 +105,6 @@ class ListApplicationsTest extends TenantedTestCase
         Application::factory()->owned()->withLoan()->draft()->create();
         Application::factory()->owned()->withLoan()->settled()->create();
         Application::factory()->owned()->withLoan()->lost()->create();
-        Application::factory()->owned()->withLoan()->archived()->create();
 
         $applications = $this
             ->configureRequest([], $this->resolveActor('admin'))
