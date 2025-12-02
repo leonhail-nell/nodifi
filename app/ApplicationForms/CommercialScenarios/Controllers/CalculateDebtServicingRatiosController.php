@@ -25,7 +25,7 @@ class CalculateDebtServicingRatiosController extends Controller
         $selectedBusinesses = $request->input('debtServicingBusinesses')
             ?: PartTree::make($application)->businesses()->pluck('id');
 
-        $calculators = PartTree::make($application)->hasConsolidatedGroup()
+        $calculators = $application->loan?->hasConsolidatedGroup()
             && $request->enum('debtServicingMethod', DebtServicingMethod::class) === DebtServicingMethod::ConsolidatedGroup
             ? Calculator::financialScorecards()
                 ->forApplication($application)

@@ -32,8 +32,8 @@ class RoleTreeData extends Data
             ->push(...$partTree->specialPurposeVehicles());
 
         return new static(
-            hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
-            consolidatedGroupName: $partTree->consolidatedGroupName(),
+            hasConsolidatedGroup: (bool) $application->loan?->hasConsolidatedGroup(),
+            consolidatedGroupName: $application->loan?->consolidated_group_name ?: '',
             financialScorecardId: static::getFinancialScorecardId($partTree, $application),
             structures: NodeData::collection($structures)
         );
@@ -55,7 +55,7 @@ class RoleTreeData extends Data
 
     private static function getFinancialScorecardId(PartTree $partTree, Application $application): string
     {
-        if (! $partTree->hasConsolidatedGroup()) {
+        if (! $application->loan?->hasConsolidatedGroup()) {
             return '';
         }
 

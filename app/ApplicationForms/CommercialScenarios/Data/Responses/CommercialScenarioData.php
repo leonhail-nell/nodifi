@@ -7,6 +7,7 @@ namespace App\ApplicationForms\CommercialScenarios\Data\Responses;
 use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Data\Data;
 use App\Enums\CommercialLending\DebtServicingMethod;
+use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\PartTree\PartTree;
@@ -78,6 +79,12 @@ class CommercialScenarioData extends Data
 
         $securities = CommercialScenarioSecurityData::collection($commercialScenario->commercialScenarioSecurities);
 
+        $hasSummarisedFinancials = $commercialScenario->application?->loan?->hasConsolidatedGroup() && $commercialScenario
+            ->application
+            ->calculators
+            ->filter(fn (Calculator $calculator) => $calculator->isFinancialScorecard() && $calculator->isForApplication())
+            ->isNotEmpty();
+
         return new static(
             id: $commercialScenario->id,
             name: $commercialScenario->name ?: 'Scenario',
@@ -86,8 +93,8 @@ class CommercialScenarioData extends Data
             proposedCreditConditions: $commercialScenario->proposed_credit_conditions,
             proposedPricing: $commercialScenario->proposed_pricing,
             recommendations: $commercialScenario->recommendations,
-            hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
-            hasSummarisedFinancials: $partTree->hasSummarisedFinancials(),
+            hasConsolidatedGroup: (bool) $commercialScenario->application?->loan?->hasConsolidatedGroup(),
+            hasSummarisedFinancials: $hasSummarisedFinancials,
             proposedLending: Money::make(0)->add(...collect($entities->toCollection())
                 ->map->proposedAmountFinanced
             ),

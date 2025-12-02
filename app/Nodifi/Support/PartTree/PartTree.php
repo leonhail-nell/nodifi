@@ -6,7 +6,6 @@ namespace App\Nodifi\Support\PartTree;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Models\Application\Calculator;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
@@ -27,32 +26,6 @@ final readonly class PartTree
         public readonly Application $application,
     ) {
         throw_if(is_null($this->application->loan), 'Application does not have associated loan.');
-    }
-
-    /**
-     * Checks if this part tree requires a consolidated group.
-     */
-    public function hasConsolidatedGroup(): bool
-    {
-        return $this->application->loan?->hasConsolidatedGroup() ?: false;
-    }
-
-    /**
-     * Get the consolidated group name if this part tree requires one.
-     */
-    public function consolidatedGroupName(): string
-    {
-        return $this->hasConsolidatedGroup()
-            ? $this->application->loan->consolidated_group_name
-            : '';
-    }
-
-    /**
-     * Get the primary borrower.
-     */
-    public function primaryBorrower(): Person|Business|null
-    {
-        return $this->application->primaryApplicant() ?: $this->application->primaryBusiness();
     }
 
     /**
@@ -268,19 +241,6 @@ final readonly class PartTree
         $this->application->refresh();
 
         return $this;
-    }
-
-    /**
-     * Checks if this part tree application has summarized financials.
-     */
-    public function hasSummarisedFinancials(): bool
-    {
-        if (! $this->hasConsolidatedGroup()) {
-            return false;
-        }
-
-        return $this->application->calculators->filter(fn (Calculator $calculator) => $calculator->isFinancialScorecard() && $calculator->isForApplication())
-            ->isNotEmpty();
     }
 
     /**

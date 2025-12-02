@@ -16207,12 +16207,6 @@ parameters:
 			path: app/Nodifi/Support/PartTree/PartTree.php
 
 		-
-			message: '#^Cannot access property \$consolidated_group_name on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
 			message: '#^Method App\\Nodifi\\Support\\PartTree\\PartTree\:\:keyContacts\(\) should return Illuminate\\Support\\Collection&iterable\<App\\Models\\Application\\Person\> but returns Illuminate\\Support\\Collection\<int, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\>\.$#'
 			identifier: return.type
 			count: 1

@@ -32,7 +32,7 @@
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->consolidatedGroup">
-        <x-credit-papers.consolidated-group :creditPaper="$creditPaper" :part-tree="$partTree" />
+        <x-credit-papers.consolidated-group :creditPaper="$creditPaper" />
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->businessStructureTree">

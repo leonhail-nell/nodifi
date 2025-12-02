@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Support\PartTree;
 
-use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Models\Application\Calculator;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
@@ -135,41 +133,6 @@ describe(PartTree::class, function () {
             ->doesntHave(Person::factory()->create())->toBeTrue();
     });
 
-    it('can tell if an application has a consolidated group', function () {
-        $this->application->loan->consolidated_group_name = 'My Consolidated Group';
-
-        expect(PartTree::make($this->application)->hasConsolidatedGroup())->toBeTrue();
-        expect(PartTree::make($this->application)->consolidatedGroupName())->toBe('My Consolidated Group');
-
-        // A consolidated group only exists if an application has an SPV.
-        $this->application
-            ->loan
-            ->childParts()
-            ->where('kind_id', Kinds\Part::specialPurposeVehicle())
-            ->delete();
-
-        expect(PartTree::make($this->application->refresh())->hasConsolidatedGroup())->toBeFalse();
-        expect(PartTree::make($this->application)->consolidatedGroupName())->toBe('');
-    });
-
-    it('can tell if an application consolidated group is configured', function () {
-        $this->application->loan->consolidated_group_name = 'My Consolidated Group';
-
-        expect(PartTree::make($this->application)->hasConsolidatedGroup())->toBeTrue();
-        expect(PartTree::make($this->application)->consolidatedGroupName())->toBe('My Consolidated Group');
-
-        // A consolidated group is configured with summarised financials.
-        Calculator::factory()
-            ->for($this->application)
-            ->create([
-                'type' => CalculatorType::FinancialScorecard,
-            ]);
-
-        expect(PartTree::make($this->application->refresh())->hasConsolidatedGroup())->toBeTrue();
-        expect(PartTree::make($this->application->refresh())->hasSummarisedFinancials())->toBeTrue();
-        expect(PartTree::make($this->application)->consolidatedGroupName())->toBe('My Consolidated Group');
-    });
-
     it('adds a part to the tree', function () {
         $partTree = PartTree::make($this->application);
 
@@ -242,12 +205,6 @@ describe(PartTree::class, function () {
         expect(PartTree::make($this->application)->businesses())
             ->toHaveCount(7)
             ->toContainOnlyInstancesOf(Business::class);
-    });
-
-    it('retrieves the primary borrower', function () {
-        expect(PartTree::make($this->application)->primaryBorrower())
-            ->toBeInstanceOf(Business::class)
-            ->id->toBe($this->applicant->id);
     });
 
     it('retrieves the primary structure', function () {

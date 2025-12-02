@@ -279,6 +279,12 @@ it('checks for a consolidated group when there is one', function () {
         ->consolidated_group_name->toBe('')
         ->hasConsolidatedGroup()->toBeFalse();
 
+    $loan->refresh()->consolidated_group_name = 'This should not be returned.';
+
+    expect($loan)
+        ->consolidated_group_name->toBe('')
+        ->hasConsolidatedGroup()->toBeFalse();
+
     AddApplicationPart::make($loan->application)
         ->add(Business::factory()->create())
         ->toLoan()

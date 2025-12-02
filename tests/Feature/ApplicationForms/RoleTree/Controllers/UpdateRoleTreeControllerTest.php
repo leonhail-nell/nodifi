@@ -7,6 +7,7 @@ namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
 use App\ApplicationForms\RoleTree\Controllers\UpdateRoleTreeController;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Tests\TenantedTestCase;
 
@@ -26,6 +27,12 @@ beforeEach(function () {
         ->add(Business::factory()->trust()->create())
         ->toLoan()
         ->asPrimaryApplicant()
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add(Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
         ->save();
 });
 

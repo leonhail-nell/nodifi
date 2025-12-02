@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\View\Components\CreditPapers;
 
 use App\Models\Application\CreditPaper;
-use App\Nodifi\Support\PartTree\PartTree;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,7 +16,6 @@ class ConsolidatedGroup extends Component
 
     public function __construct(
         private readonly CreditPaper $creditPaper,
-        private readonly PartTree $partTree,
     ) {}
 
     public function render(): View|Closure|string
@@ -29,7 +27,7 @@ class ConsolidatedGroup extends Component
         $scorecard = $this->consolidatedGroupScorecard($this->creditPaper);
 
         return view('components.credit-papers.consolidated-group', [
-            'name' => $this->partTree->consolidatedGroupName() ?: 'Consolidated Group',
+            'name' => $this->creditPaper->application->loan?->consolidated_group_name ?: 'Consolidated Group',
             'shouldDisplayScorecard' => $this->creditPaper->report_data->consolidatedGroup?->financialScorecard,
             'scorecard' => $scorecard->input,
             'shouldDisplayAnalysis' => $this->creditPaper->report_data->consolidatedGroup?->areAnySectionsEnabled(),

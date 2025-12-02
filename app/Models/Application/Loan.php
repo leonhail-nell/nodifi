@@ -578,10 +578,10 @@ class Loan extends Model
     protected function consolidatedGroupName(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this
+            get: fn () => $this->hasConsolidatedGroup() ? ($this
                 ->childParts
                 ->first->isApplicant()
-                ?->metadata?->consolidatedGroupName ?: '',
+                ?->metadata?->consolidatedGroupName ?: '') : '',
             set: function (string $value) {
                 if (is_null($applicant = $this->childParts->first->isApplicant())) {
                     return;

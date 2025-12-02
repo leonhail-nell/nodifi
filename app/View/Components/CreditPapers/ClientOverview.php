@@ -22,7 +22,7 @@ class ClientOverview extends Component
     {
         return view('components.credit-papers.client-overview', [
             'shouldDisplayPrimaryBorrower' => $this->creditPaper->report_data->clientOverview->showPrimaryBorrowerDetails ?? true,
-            'primaryBorrower' => $this->partTree->primaryBorrower(),
+            'primaryBorrower' => $this->creditPaper->application->primaryApplicant() ?: $this->creditPaper->application->primaryBusiness(),
             'keyContacts' => $this->partTree->keyContacts(),
             'shouldDisplayBusinessBackground' => $this->creditPaper->report_data->businessBackground->enabled,
             'businessBackground' => Str::of($this->creditPaper->report_data->businessBackground->text)->toHtmlString(),
