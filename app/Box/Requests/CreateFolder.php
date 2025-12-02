@@ -28,10 +28,27 @@ class CreateFolder extends BoxRequest implements HasBody
         return '/folders';
     }
 
+    public function hasRequestFailed(Response $response): ?bool
+    {
+        if ($response->status() === IlluminateResponse::HTTP_CONFLICT && $response->json('code') === 'item_name_in_use') {
+            return false;
+        }
+
+        return parent::hasRequestFailed($response);
+    }
+
     public function createDtoFromResponse(Response $response): mixed
     {
         if ($response->status() === IlluminateResponse::HTTP_CONFLICT) {
-            return Folder::make(['id' => (int) $response->json('context_info.conflicts.0.id'), 'name' => $this->name]);
+            $code = $response->json('code');
+
+            if ($code === 'operation_blocked_temporary' || $code === 'name_temporarily_reserved') {
+                return Folder::make(['id' => 0, 'name' => $this->name]);
+            }
+
+            if ($code === 'item_name_in_use') {
+                return Folder::make(['id' => (int) $response->json('context_info.conflicts.0.id'), 'name' => $this->name]);
+            }
         }
 
         if ($response->successful()) {

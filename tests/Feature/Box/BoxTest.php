@@ -3,6 +3,7 @@
 namespace Tests\Feature\Box;
 
 use App\Box\Box;
+use App\Box\DataTransferObjects\Folder;
 use App\Box\Enums\BoxScope;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Box\Requests\CancelSignRequest;
@@ -15,12 +16,15 @@ use App\Box\Requests\UploadFile;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Http\Response as IlluminateResponse;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use Saloon\Exceptions\Request\ClientException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -228,3 +232,138 @@ it('sanitises folder name', function (string $folderName, string $expected) {
     'Non-printable ASCII' => ["Bank Statements\x07John Doe and Jane Doe0x00001", 'Bank Statements-John Doe and Jane Doe-001'],
     'Unicode outside BMP' => ["Bank Statements\u{1F600}John Doe and Jane Doe-001", 'Bank Statements-John Doe and Jane Doe-001'],
 ]);
+
+it('throws when attempting to create a nested structure without any folders', function (string $path) {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+    ]);
+
+    $box = app(Box::class);
+
+    expect(fn () => $box->createNestedFolder($path, 203635431518))
+        ->toThrow(InvalidArgumentException::class, 'Cannot create nested folder from empty path');
+})->with([
+    'completely empty' => '',
+    'no folder names' => '/',
+]);
+
+it('can create a set of nested folders', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        MockResponse::make(['id' => 1, 'name' => 'one']),
+        MockResponse::make(['id' => 2, 'name' => 'two']),
+        MockResponse::make(['id' => 3, 'name' => 'three']),
+        MockResponse::make(['id' => 4, 'name' => 'four']),
+    ]);
+
+    $box = app(Box::class);
+
+    expect($box->createNestedFolder('one/two/three/four', 203635431518))
+        ->toBeInstanceOf(Folder::class)
+        ->id->toBe(4)
+        ->name->toBe('four');
+});
+
+it('will continue if a folder already exists', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        MockResponse::make(['id' => 1, 'name' => 'one']),
+        MockResponse::make([
+            'code' => 'item_name_in_use',
+            'context_info' => [
+                'conflicts' => [
+                    [
+                        'id' => 2,
+                    ],
+                ],
+            ],
+        ], IlluminateResponse::HTTP_CONFLICT),
+        MockResponse::make(['id' => 3, 'name' => 'three']),
+        MockResponse::make(['id' => 4, 'name' => 'four']),
+    ]);
+
+    $box = app(Box::class);
+
+    expect($box->createNestedFolder('one/two/three/four', 203635431518))
+        ->toBeInstanceOf(Folder::class)
+        ->id->toBe(4)
+        ->name->toBe('four');
+});
+
+it('will still return last folder if the entire structure already exists', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        MockResponse::make([
+            'code' => 'item_name_in_use',
+            'context_info' => [
+                'conflicts' => [
+                    [
+                        'id' => 1,
+                    ],
+                ],
+            ],
+        ], IlluminateResponse::HTTP_CONFLICT),
+        MockResponse::make([
+            'code' => 'item_name_in_use',
+            'context_info' => [
+                'conflicts' => [
+                    [
+                        'id' => 2,
+                    ],
+                ],
+            ],
+        ], IlluminateResponse::HTTP_CONFLICT),
+        MockResponse::make([
+            'code' => 'item_name_in_use',
+            'context_info' => [
+                'conflicts' => [
+                    [
+                        'id' => 3,
+                    ],
+                ],
+            ],
+        ], IlluminateResponse::HTTP_CONFLICT),
+        MockResponse::make([
+            'code' => 'item_name_in_use',
+            'context_info' => [
+                'conflicts' => [
+                    [
+                        'id' => 4,
+                    ],
+                ],
+            ],
+        ], IlluminateResponse::HTTP_CONFLICT),
+    ]);
+
+    $box = app(Box::class);
+
+    expect($box->createNestedFolder('one/two/three/four', 203635431518))
+        ->toBeInstanceOf(Folder::class)
+        ->id->toBe(4)
+        ->name->toBe('four');
+});
+
+it('will still throw if other failures occur', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+        MockResponse::make(['id' => 1, 'name' => 'one']),
+        MockResponse::make([
+            'code' => 'item_name_in_use',
+            'context_info' => [
+                'conflicts' => [
+                    [
+                        'id' => 2,
+                    ],
+                ],
+            ],
+        ], IlluminateResponse::HTTP_CONFLICT),
+        MockResponse::make([
+            'code' => 'operation_blocked_temporary',
+        ], IlluminateResponse::HTTP_CONFLICT),
+    ]);
+
+    $box = app(Box::class);
+
+    expect(fn () => $box->createNestedFolder('one/two/three/four', 203635431518))
+        ->toThrow(ClientException::class);
+});

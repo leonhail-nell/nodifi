@@ -18,6 +18,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use Throwable;
 
 class Box
@@ -58,6 +59,39 @@ class Box
                 'exception' => $e->getMessage(),
             ])
         );
+    }
+
+    /**
+     * Takes a path and creates the nested folder structure.
+     *
+     * Handles failures if the folder already exists and will return the folder information of
+     * the last folder created.
+     *
+     * For example given the path, 'test/nested/folder' you should expect to always receive the folder
+     * information of 'folder'
+     *
+     * If the Box API returns a 409 with `item_name_in_use` we assume the folder already exists and proceed
+     * with creating the next folder.
+     */
+    public function createNestedFolder(string $path, int $initialParentFolderId): Folder
+    {
+        throw_if(
+            in_array($path, ['/', ''], strict: true),
+            new InvalidArgumentException('Cannot create nested folder from empty path'),
+        );
+
+        return Str::of($path)
+            ->explode('/')
+            ->reduce(
+                callback: fn (Folder|int $parentFolderId, string $folderName) => new CreateFolder(
+                    name: $this->sanitiseFolderName($folderName),
+                    parentFolderId: $parentFolderId instanceof Folder ? $parentFolderId->id : $parentFolderId
+                )
+                    ->send()
+                    ->throw()
+                    ->dto(),
+                initial: $initialParentFolderId
+            );
     }
 
     public function uploadFromStorage(
