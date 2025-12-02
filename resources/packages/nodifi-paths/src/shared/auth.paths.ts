@@ -23,9 +23,9 @@ export const authPaths = {
     path: 'two-factor-setup',
     href: () => '/two-factor-setup' as const,
   },
-  twoFactorRecoveryCodes: {
-    path: 'two-factor-recovery-codes',
-    href: () => '/two-factor-recovery-codes' as const,
+  twoFactorConfirmRecoveryCodes: {
+    path: 'two-factor-confirm-recovery-codes',
+    href: () => '/two-factor-confirm-recovery-codes' as const,
   },
   resetPassword: {
     path: 'reset-password/:token',

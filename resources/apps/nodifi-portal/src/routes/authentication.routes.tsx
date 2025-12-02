@@ -25,6 +25,11 @@ export const authenticationRoutes = () => [
     lazy: async () => await import('@/pages/Authentication/TwoFactorSetup.page').then(convertModule()),
   },
   {
+    path: paths.twoFactorConfirmRecoveryCodes.path,
+    lazy: async () =>
+      await import('@/pages/Authentication/TwoFactorRecoveryCodesConfirmation.page').then(convertModule()),
+  },
+  {
     loader: async (args: LoaderFunctionArgs) =>
       validateResetPasswordTokenLoader({ ...args, loginPath: paths.login.href() }),
     path: paths.resetPassword.path,
