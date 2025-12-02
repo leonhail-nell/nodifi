@@ -1,5 +1,5 @@
 import { Divider, Stack } from '@mui/material';
-import { AccountSettingsLayout } from '../..';
+import { AccountSettingsLayout, usePlatformContext } from '../..';
 import { ChangePasswordForm } from './ChangePasswordForm.component';
 import { ResetTwoFactorForm } from './ResetTwoFactorForm.component';
 
@@ -8,12 +8,14 @@ type AccountSecurityProps = {
 };
 
 export const AccountSecurity = ({ onResetTwoFactorPath }: AccountSecurityProps) => {
+  const { isCustomerPortal } = usePlatformContext();
+
   return (
     <AccountSettingsLayout title={'Security'}>
       <Stack spacing={2} divider={<Divider />}>
         <ChangePasswordForm />
 
-        <ResetTwoFactorForm onResetTwoFactorPath={onResetTwoFactorPath} />
+        {!isCustomerPortal && <ResetTwoFactorForm onResetTwoFactorPath={onResetTwoFactorPath} />}
       </Stack>
     </AccountSettingsLayout>
   );

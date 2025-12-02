@@ -140,6 +140,7 @@ use App\Http\Controllers\Api\Portal\GetPortalThemeController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
+use App\Http\Controllers\Auth\ResendTwoFactorController;
 use App\Http\Controllers\Auth\ResetTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\ValidateResetPasswordTokenController;
@@ -233,7 +234,13 @@ Route::middleware(['client', DefaultHeaders::class])->prefix('client')->name('cl
     });
 });
 
-Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
+Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)
+    ->name('two-factor.setup')
+    ->middleware('throttle:two-factor');
+
+Route::post('/two-factor-resend', ResendTwoFactorController::class)
+    ->name('two-factor.resend')
+    ->middleware('throttle:two-factor-resend');
 
 // Authenticated routes.
 Route::middleware('auth:mycrm,api,sanctum')->group(function () {

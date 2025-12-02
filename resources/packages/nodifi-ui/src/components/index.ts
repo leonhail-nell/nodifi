@@ -926,6 +926,8 @@ export { LoginForm } from './common/Login/LoginForm.component';
 export { ResetPasswordForm } from './common/Login/ResetPasswordForm.component';
 export { ResetPasswordFormRequirements } from './common/Login/ResetPasswordFormRequirements.component';
 export { TwoFactorAuthenticationForm } from './common/Login/TwoFactorAuthenticationForm.component';
+export { TwoFactorEmailAuthenticationForm } from './common/Login/TwoFactorEmailAuthenticationForm.component';
+export { TwoFactorEmailSetupForm } from './common/Login/TwoFactorEmailSetupForm.component';
 export { TwoFactorRecoveryCodeForm } from './common/Login/TwoFactorRecoveryCodeForm.component';
 export { TwoFactorRecoveryCodesForm } from './common/Login/TwoFactorRecoveryCodesForm.component';
 export { TwoFactorSetupForm } from './common/Login/TwoFactorSetupForm.component';

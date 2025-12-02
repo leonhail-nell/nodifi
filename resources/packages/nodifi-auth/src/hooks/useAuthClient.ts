@@ -22,6 +22,7 @@ export const useAuthClient = ({
     twoFactorChallengeRoute = "",
     twoFactorConfirmRoute = "",
     twoFactorQrCodeRoute = "",
+    twoFactorResendRoute,
     forgotPasswordRoute,
     resetPasswordRoute,
     accountSetupRoute,
@@ -96,6 +97,14 @@ export const useAuthClient = ({
 
       return res.data;
     }, [twoFactorQrCodeRoute, axiosInstance]);
+
+  const twoFactorResend = useCallback(
+    async () =>
+      await axiosInstance.post(twoFactorResendRoute, {
+        withCredentials: true,
+      }),
+    [twoFactorResendRoute, axiosInstance],
+  );
 
   const twoFactorVerifyCode = useCallback(
     async (code: string) => {
@@ -403,6 +412,7 @@ export const useAuthClient = ({
     checkAuthentication,
     twoFactorGenerateQrCode,
     twoFactorVerifyCode,
+    twoFactorResend,
     forgotPassword,
     getAccessToken,
     resetPassword,

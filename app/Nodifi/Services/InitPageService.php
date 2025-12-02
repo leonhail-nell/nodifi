@@ -110,6 +110,8 @@ class InitPageService extends Service
                     'remember_token',
                     'two_factor_secret',
                     'two_factor_recovery_codes',
+                    'two_factor_notification_code',
+                    'two_factor_notification_code_expires_at',
                     'contractor_abn',
                     'broker_manager',
                     'birthday',

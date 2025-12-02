@@ -84,4 +84,5 @@ export const Modal = {
   GuarantorUpdateDialog: 'guarantor-update-dialog',
   DirectIntegrationsDrawer: 'direct-integrations-drawer',
   ArchiveIndividualDialog: 'archive-individual-dialog',
+  TwoFactorNotificationSentDialog: 'two-factor-notification-sent-dialog',
 } as const;

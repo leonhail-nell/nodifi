@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Fortify;
 
+use App\Actions\Fortify\TwoFactorHandlers\ResolveTwoFactorHandlerForUser;
 use App\Auth\Concerns\ConfiguresTwoFactorAuthentication;
 use App\User;
 use Illuminate\Contracts\Auth\StatefulGuard;
@@ -11,7 +12,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\LoginRateLimiter;
 
@@ -22,7 +22,7 @@ class RedirectToTwoFactorSetup extends RedirectIfTwoFactorAuthenticatable
     public function __construct(
         StatefulGuard $guard,
         LoginRateLimiter $limiter,
-        private EnableTwoFactorAuthentication $enableTwoFactorAuthentication,
+        private ResolveTwoFactorHandlerForUser $twoFactorHandler,
     ) {
         parent::__construct($guard, $limiter);
     }
@@ -42,9 +42,7 @@ class RedirectToTwoFactorSetup extends RedirectIfTwoFactorAuthenticatable
         Request $request,
         User $user,
     ): Response|RedirectResponse|JsonResponse {
-        if (! $user->isTwoFactorEnabled()) {
-            $this->enableTwoFactorAuthentication->__invoke($user);
-        }
+        $this->twoFactorHandler->__invoke($user)->prepare($user);
 
         $request->session()->put([
             'login.id' => $user->getKey(),

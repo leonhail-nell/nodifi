@@ -11,6 +11,7 @@ export const getAuthConfig = (): AuthConfig => {
     userObjectRoute: `${window.appConfig.authUrl}/api/v2/users/current-user`,
     twoFactorChallengeRoute: `${window.appConfig.authUrl}/two-factor-challenge`,
     twoFactorQrCodeRoute: `${window.appConfig.authUrl}/api/v2/two-factor-setup`,
+    twoFactorResendRoute: `${window.appConfig.authUrl}/api/v2/two-factor-resend`,
     twoFactorConfirmRoute: `${window.appConfig.authUrl}/two-factor-confirm`,
     forgotPasswordRoute: `${window.appConfig.authUrl}/forgot-password`,
     accountSetupRoute: `${window.appConfig.authUrl}/account-setup`,

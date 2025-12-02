@@ -49,6 +49,7 @@ class AccountCreatedNotification extends Notification implements ShouldQueue
     {
         return match (true) {
             $this->platformDomain->platform->isNodifi() => config('mail.from.nodifi.address') ?: '',
+            $this->platformDomain->platform->isCustomerPortal() => config('mail.from.customer-portal.address') ?: '',
             default => config('mail.from.introducer-portal.address') ?: '',
         };
     }

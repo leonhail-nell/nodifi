@@ -11,7 +11,7 @@ const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const theme = useTheme();
-  const { mutate, error, isError } = useMutation({
+  const { mutate, error, isError, isPending } = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
   });
 
@@ -54,6 +54,7 @@ const Login = () => {
         forgotPasswordPath={paths.forgotPassword.href()}
         error={{ isError, message }}
         brandLogo={theme.palette.branding.logos.large.dark}
+        isLoading={isPending}
       />
     </>
   );

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Actions\Fortify\ConfirmTwoFactor;
 use App\Enums\Crm;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
@@ -186,16 +185,8 @@ describe(PasswordController::class, function () {
 
         $user = User::factory()->active()->customer()->create([
             'email' => 'squirtle@nodifi.test',
+            'two_factor_confirmed' => 1,
         ]);
-
-        partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
-            $mock->shouldReceive('generateSecretKey')->andReturn('foo');
-            $mock->shouldReceive('verify')->andReturn(true);
-        });
-
-        app(EnableTwoFactorAuthentication::class)->__invoke($user);
-
-        app(ConfirmTwoFactor::class)->__invoke($user, 'foo');
 
         $token = app(PasswordBroker::class)->createToken($user);
 

@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Actions\Fortify\ConfirmTwoFactor;
 use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Support\Facades\Session;
 use Laravel\Fortify\Http\Requests\TwoFactorLoginRequest;
 use Laravel\Fortify\Http\Responses\TwoFactorLoginResponse;
 
@@ -20,6 +21,8 @@ class ConfirmTwoFactorAndLogInController
             $user = $request->challengedUser(),
             $request->input('code')
         );
+
+        Session::forget('login.id');
 
         $guard->login($user, $request->remember());
 

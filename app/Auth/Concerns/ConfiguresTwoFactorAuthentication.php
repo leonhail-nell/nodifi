@@ -43,12 +43,16 @@ trait ConfiguresTwoFactorAuthentication
 
     protected function enforcesTwoFactorForToken(Token $token): bool
     {
-        return $this->enforcesTwoFactorForUser($token->user)
+        $user = $token->user;
+
+        return $user instanceof User
+            && $this->enforcesTwoFactorForUser($user)
             && $this->usesNodifiCloudClient($token);
     }
 
     protected function usesNodifiCloudClient(Token $token): bool
     {
-        return in_array($token->client?->name, static::TWO_FACTOR_CLIENTS);
+        return isset($token->client->name)
+            && in_array($token->client->name, static::TWO_FACTOR_CLIENTS);
     }
 }

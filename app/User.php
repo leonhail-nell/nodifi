@@ -85,6 +85,8 @@ class User extends Authenticatable implements LodataReadonly
         'password',
         'remember_token',
         'is_invited_applicant',
+        'two_factor_notification_code',
+        'two_factor_notification_code_expires_at',
     ];
 
     // base `route`
@@ -106,6 +108,8 @@ class User extends Authenticatable implements LodataReadonly
         'preferred_name',
         'state',
         'two_factor_confirmed',
+        'two_factor_notification_code',
+        'two_factor_notification_code_expires_at',
         'phone',
         'mycrm_id',
         'is_invited_applicant',
@@ -150,6 +154,8 @@ class User extends Authenticatable implements LodataReadonly
         'default_group_id' => 'string',
         'mycrm_id' => 'string',
         'is_invited_applicant' => 'boolean',
+        'two_factor_notification_code' => 'string',
+        'two_factor_notification_code_expires_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -603,7 +609,7 @@ class User extends Authenticatable implements LodataReadonly
 
     public function isTwoFactorConfirmed(): bool
     {
-        return $this->isTwoFactorEnabled() && (bool) ($this->two_factor_confirmed);
+        return (bool) $this->two_factor_confirmed;
     }
 
     public function isAfxUser(): bool

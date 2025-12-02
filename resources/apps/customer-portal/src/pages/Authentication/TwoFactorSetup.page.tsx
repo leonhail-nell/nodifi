@@ -1,41 +1,77 @@
-import { useTheme } from '@mui/material';
+import { Typography, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
-import { AuthContainer, PageTitleMeta, TwoFactorRecoveryCodesForm, TwoFactorSetupForm } from '@nodifi/ui';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { AuthContainer, BaseDialog, Modal, PageTitleMeta, TwoFactorEmailSetupForm, useModal } from '@nodifi/ui';
+import { getServerError } from '@nodifi/utils';
+import { useMutation } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const TwoFactorSetup = () => {
-  const { twoFactorGenerateQrCode, twoFactorVerifyCode } = useAuth();
+  const { twoFactorVerifyCode, twoFactorResend } = useAuth();
   const theme = useTheme();
-  const { data } = useQuery({
-    queryKey: ['2faQrCode'],
-    queryFn: () => twoFactorGenerateQrCode(),
-  });
-  const { mutate, isError, isLoading, isSuccess } = useMutation({
+  const navigate = useNavigate();
+  const [open, close, isOpen] = useModal(Modal.TwoFactorNotificationSentDialog);
+  const [error, setError] = useState('');
+  const { mutate: verify, isPending: isVerifying } = useMutation({
     mutationFn: (code: string) => twoFactorVerifyCode(code),
   });
+  const { mutate: resend, isPending: isResending } = useMutation({
+    mutationFn: () => twoFactorResend(),
+  });
+
+  const handleVerify = useCallback(
+    (code: string) =>
+      verify(code, {
+        onSuccess: () => navigate(paths.applications.href()),
+        onError: (error) => setError(getServerError(error)),
+      }),
+    [verify, navigate]
+  );
+
+  const handleResend = useCallback(
+    () =>
+      resend(undefined, {
+        onSuccess: open,
+        onError: (error) => setError(getServerError(error)),
+      }),
+    [resend, open]
+  );
 
   return (
     <>
       <PageTitleMeta>
-        <title>2fa Setup</title>
+        <title>Email 2-Factor Setup</title>
       </PageTitleMeta>
 
       <AuthContainer backToLoginPath={paths.login.href()} brandLogo={theme.palette.branding.logos.large.dark}>
-        {isSuccess ? (
-          <TwoFactorRecoveryCodesForm recoveryCodes={data?.recoveryCodes} />
-        ) : (
-          <TwoFactorSetupForm
-            onVerify={mutate}
-            qrCode={data?.qrCode}
-            qrSecret={data?.qrSecret}
-            recoveryCodes={data?.recoveryCodes}
-            isLoading={isLoading}
-            error={isError}
-            showRecoveryCodesStep={isSuccess}
-          />
-        )}
+        <TwoFactorEmailSetupForm
+          onVerify={handleVerify}
+          onResend={handleResend}
+          isLoading={isVerifying}
+          isResending={isResending}
+          error={error}
+        />
       </AuthContainer>
+
+      <BaseDialog
+        title={'Email Verification Code Sent'}
+        open={isOpen}
+        onClose={close}
+        secondaryAction={{
+          text: 'Close',
+          onClick: () => close(),
+          buttonProps: {
+            variant: 'text',
+            color: 'inherit',
+          },
+        }}
+      >
+        <Typography>
+          We&apos;ve sent a new code to your account&apos;s email address. If you don&apos;t see it, please check your
+          Spam or Junk folder.
+        </Typography>
+      </BaseDialog>
     </>
   );
 };

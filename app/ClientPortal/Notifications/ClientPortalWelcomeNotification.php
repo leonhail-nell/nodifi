@@ -43,7 +43,7 @@ class ClientPortalWelcomeNotification extends Notification implements ShouldQueu
             url: $this->url(),
             theme: $this->clientTheme($this->broker)
         ))
-            ->from(config('mail.from.nodifi.address'), 'Client Portal')
+            ->from(config('mail.from.customer-portal.address'), 'Client Portal')
             ->subject("Welcome | {$this->broker->defaultGroup?->name}")
             ->to($this->client->email ?? '')
             ->replyTo($this->broker->email, $this->broker->name);

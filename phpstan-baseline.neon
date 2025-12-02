@@ -253,12 +253,6 @@ parameters:
 			path: app/Actions/Documents/DocumentsForApplication.php
 
 		-
-			message: '#^Parameter \#1 \$value of function decrypt expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Fortify/ConfirmTwoFactor.php
-
-		-
 			message: '#^Method App\\Actions\\Fortify\\CreateNewUser\:\:passwordRules\(\) should return array\<int, array\|Illuminate\\Contracts\\Validation\\Rule\|string\> but returns array\<int, Illuminate\\Validation\\Rules\\Password\|string\|null\>\.$#'
 			identifier: return.type
 			count: 1
@@ -301,44 +295,8 @@ parameters:
 			path: app/Actions/Fortify/PrepareTokenOrAuthenticatedSession.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Actions/Fortify/PreventLoginIfMyCrmUser.php
-
-		-
-			message: '#^Parameter \#1 \$user of method App\\Actions\\Fortify\\PreventLoginIfMyCrmUser\:\:enforcesTwoFactorForUser\(\) expects App\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Fortify/PreventLoginIfMyCrmUser.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Actions/Fortify/PreventLoginIfNodifiCrmUser.php
-
-		-
-			message: '#^Parameter \#1 \$user of method App\\Actions\\Fortify\\PreventLoginIfNodifiCrmUser\:\:enforcesTwoFactorForUser\(\) expects App\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Fortify/PreventLoginIfNodifiCrmUser.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
-
-		-
 			message: '#^Method App\\Actions\\Fortify\\RedirectToTwoFactorSetup\:\:prepareTwoFactorSetupRequiredResponse\(\) never returns Illuminate\\Http\\Response so it can be removed from the return type\.$#'
 			identifier: return.unusedType
-			count: 1
-			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
-
-		-
-			message: '#^Parameter \#1 \$user of method App\\Actions\\Fortify\\RedirectToTwoFactorSetup\:\:enforcesTwoFactorForUser\(\) expects App\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
-			identifier: argument.type
 			count: 1
 			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
 
@@ -16393,19 +16351,7 @@ parameters:
 			path: app/Observers/Application/LeadObserver.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
 			message: '#^Parameter \#1 \$user of method App\\Actions\\Fortify\\ConfirmTwoFactor\:\:__invoke\(\) expects App\\User, App\\User\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: '#^Parameter \#1 \$user of method App\\Observers\\TokenObserver\:\:enforcesTwoFactorForUser\(\) expects App\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Observers/TokenObserver.php

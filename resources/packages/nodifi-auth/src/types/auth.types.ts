@@ -11,6 +11,7 @@ export type AuthConfig = {
   twoFactorChallengeRoute?: string;
   twoFactorQrCodeRoute?: string;
   twoFactorConfirmRoute?: string;
+  twoFactorResendRoute: string;
   forgotPasswordRoute: string;
   resetPasswordRoute: string;
   accountSetupRoute: string;
