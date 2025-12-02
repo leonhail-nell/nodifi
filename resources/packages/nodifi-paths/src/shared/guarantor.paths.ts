@@ -105,7 +105,7 @@ export const guarantor = {
                     asset: string,
                     kind: string
                   ) =>
-                    `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/create/${asset}/${kind}` as const,
+                    `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/${asset}/${kind}` as const,
                   edit: {
                     path: 'edit',
                     href: (
@@ -116,7 +116,7 @@ export const guarantor = {
                       asset?: string,
                       kind?: string
                     ) =>
-                      `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/create/${asset}/${kind}/edit` as const,
+                      `/v2/applications/${application}/individual/guarantor/role-tree/${structure}/${node}/assets-and-liabilities/${entity}/${asset}/${kind}/edit` as const,
                   },
                 },
               },
