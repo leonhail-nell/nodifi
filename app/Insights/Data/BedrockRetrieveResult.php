@@ -17,8 +17,17 @@ final class BedrockRetrieveResult extends Data
     public static function fromArray(array $data): self
     {
         return new self(
-            text: $data['content']['text'] ?? '',
+            text: $data['text'] ?? '',
             metadata: BedrockRetrieveResultMetadata::fromArray($data['metadata']),
+            score: $data['score'],
+        );
+    }
+
+    public static function fromBedrockResult(array $data): self
+    {
+        return new self(
+            text: $data['content']['text'] ?? '',
+            metadata: BedrockRetrieveResultMetadata::fromBedrockResult($data['metadata']),
             score: $data['score'],
         );
     }

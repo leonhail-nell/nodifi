@@ -26,7 +26,7 @@ final readonly class RetrieveKnowledgeBaseDocuments
         $retrieveResponse = $this->bedrockAgentRuntimeClient->retrieve($retrieveRequest);
 
         return collect($retrieveResponse['retrievalResults'] ?? [])
-            ->map(BedrockRetrieveResult::fromArray(...));
+            ->map(BedrockRetrieveResult::fromBedrockResult(...));
     }
 
     private function buildRetrieveRequest(KnowledgeBase $knowledgeBase, string $content): array

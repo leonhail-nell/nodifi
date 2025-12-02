@@ -52,6 +52,7 @@ class InsightsInteraction extends Model
         'system_role' => 'string',
         'task_prompt' => 'string',
         'temperature' => 'float',
+        'number_of_retrieval_results' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',

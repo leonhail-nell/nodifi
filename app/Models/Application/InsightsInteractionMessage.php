@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Enums\Role;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\LaravelData\DataCollection;
 
 /**
  * @property-read \App\Models\Application\InsightsInteraction $interaction
@@ -35,6 +37,7 @@ class InsightsInteractionMessage extends Model
         'id' => 'string',
         'interaction_id' => 'string',
         'role' => \App\Insights\Enums\Role::class,
+        'retrieval_results' => DataCollection::class.':'.BedrockRetrieveResult::class,
         'input_token_count' => 'integer',
         'output_token_count' => 'integer',
         'request' => 'array',

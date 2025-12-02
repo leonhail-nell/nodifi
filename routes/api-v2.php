@@ -972,6 +972,13 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
             Route::post('knowledge-base/chat', Insights\KnowledgeBaseChatController::class)->name('knowledge-base.chat');
             Route::get('/prompts', Insights\GetDefaultPromptsController::class)->name('prompts');
+
+            Route::prefix('console')->name('console.')->group(function () {
+                Route::get('/', Insights\Console\GetConsoleInteractionsController::class)->name('index');
+                Route::post('chat', Insights\Console\InteractionConsoleChatController::class)->name('chat');
+                Route::get('{interaction}', Insights\Console\GetConsoleInteractionMessageController::class)->name('show');
+            });
+
             Route::get('/{interaction}', Insights\GetInteractionMessageController::class)->name('show');
             Route::delete('/{interaction}', Insights\DeleteInteractionController::class)->name('destroy');
             Route::patch('/{interaction}', Insights\UpdateInteractionController::class)->name('update');

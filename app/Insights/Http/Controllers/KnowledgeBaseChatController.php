@@ -66,12 +66,14 @@ final readonly class KnowledgeBaseChatController
                     $message = $interaction->messages()->create([
                         'role' => Role::Assistant,
                         'content' => '',
+                        'retrieval_results' => $retrieveResults->values()->all(),
                     ]);
 
                     $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message);
 
                     $message->update([
                         'content' => $result->content,
+                        'scratchpad_content' => $result->scratchpadContent,
                         'response' => $result->messageChunks,
                         'input_token_count' => $result->inputTokens,
                         'output_token_count' => $result->outputTokens,

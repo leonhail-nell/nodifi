@@ -6,7 +6,7 @@ import { Outlet } from 'react-router';
 import { actionItems, navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const [open, setOpen] = useState(true);
   const theme = useTheme();
   const { showApplicationBar, showActionBar, showNavigation } = useRouteHandle();
@@ -18,7 +18,7 @@ export const DefaultLayout = () => {
           <Stack sx={{ zIndex: 5 }}>
             <BlockNavigation
               logos={theme.palette.branding?.logos}
-              items={navigationItems()}
+              items={navigationItems(user)}
               footer={
                 <Box
                   component="img"

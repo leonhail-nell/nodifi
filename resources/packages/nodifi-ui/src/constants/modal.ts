@@ -85,4 +85,5 @@ export const Modal = {
   DirectIntegrationsDrawer: 'direct-integrations-drawer',
   ArchiveIndividualDialog: 'archive-individual-dialog',
   TwoFactorNotificationSentDialog: 'two-factor-notification-sent-dialog',
+  InsightsInteractionConsoleDrawer: 'insights-interaction-console-drawer',
 } as const;

@@ -25,6 +25,7 @@ final readonly class CreateInteraction
         ?string $systemRole = null,
         ?string $taskPrompt = null,
         ?float $temperature = null,
+        ?int $numberOfRetrievalResults = null,
     ): InsightsInteraction {
         return InsightsInteraction::create([
             'user_id' => $createdBy->id,
@@ -36,6 +37,7 @@ final readonly class CreateInteraction
             'system_role' => $systemRole,
             'task_prompt' => $taskPrompt,
             'temperature' => $temperature,
+            'number_of_retrieval_results' => $numberOfRetrievalResults,
         ]);
     }
 }

@@ -86,7 +86,7 @@ final readonly class RetrieveQueries
         $bedrockResults = $fulfilled
             ->map(fn ($result) => $result['value'])
             ->flatMap(fn ($response) => collect($response['retrievalResults'] ?? []))
-            ->map(BedrockRetrieveResult::fromArray(...));
+            ->map(BedrockRetrieveResult::fromBedrockResult(...));
 
         Log::info('Parallel retrievals completed', [
             'successful_requests' => $fulfilled->count(),

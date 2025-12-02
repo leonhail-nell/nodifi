@@ -71,6 +71,10 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
             errorElement: <ApplicationErrorBoundary />,
             children: [
               {
+                path: paths.interactions.path,
+                lazy: async () => await import('../pages/Interactions/Console.page').then(convertModule()),
+              },
+              {
                 path: paths.accountSettings.path,
                 children: [
                   {

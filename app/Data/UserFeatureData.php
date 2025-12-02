@@ -10,6 +10,7 @@ use App\Features\CommercialSoleTrader;
 use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
 use App\Features\NodifiInsights;
+use App\Features\NodifiInsightsConsole;
 use App\Features\PrimaryScenarios;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -34,6 +35,7 @@ class UserFeatureData
         public bool $directIntegrations,
         public bool $applicationInsights,
         public bool $commercialSoleTrader,
+        public bool $nodifiInsightsConsole,
     ) {}
 
     public static function fromUser(User $user): self
@@ -55,6 +57,7 @@ class UserFeatureData
             directIntegrations: $user->features()->active(DirectIntegrations::class),
             applicationInsights: $user->features()->active(ApplicationInsights::class),
             commercialSoleTrader: $user->features()->active(CommercialSoleTrader::class),
+            nodifiInsightsConsole: $user->features()->active(NodifiInsightsConsole::class),
         );
     }
 }

@@ -4,6 +4,7 @@ import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlin
 import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 
 export const defaults = {
@@ -11,7 +12,7 @@ export const defaults = {
   pageOptions: [10, 25, 50, 100],
 } as const;
 
-export const navigationItems = () => [
+export const navigationItems = (user?: App.Data.UserData) => [
   { route: paths.applications.path, label: 'Applications', icon: FolderOutlinedIcon },
   { route: paths.afxReferrals.path, label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
   {
@@ -34,6 +35,15 @@ export const navigationItems = () => [
     label: 'System Management',
     icon: SettingsOutlinedIcon,
   },
+  ...(user?.features.nodifiInsightsConsole
+    ? [
+        {
+          route: paths.interactions.path,
+          label: 'Interactions Console',
+          icon: SmartToyOutlinedIcon,
+        },
+      ]
+    : []),
 ];
 
 export const actionItems = [
