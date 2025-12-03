@@ -243,7 +243,7 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
           {
             index: true,
             lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureSelectEntity.page').then(
+              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeSelectEntity.page').then(
                 convertModule()
               ),
           },

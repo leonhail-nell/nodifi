@@ -14,15 +14,18 @@ import {
   useAddSpv,
   useApplicationType,
   useExistingBusinesses,
+  useFeatureAccess,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { addExistingSpv, addSpv } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
-const AddSpv = () => {
-  const { application } = useParams();
+const AddBusinessSpv = () => {
+  const { application } = useValidatedParams(['application']);
+  const { isAccessible } = useFeatureAccess();
   const { isCommercial } = useApplicationType();
   const { addNotification } = useNotifications();
   const { mutate: addSpvMutation, isPending } = useAddSpv();
@@ -36,13 +39,26 @@ const AddSpv = () => {
   });
   const { handleSubmit } = methods;
 
-  const { to, label } = useMemo(
-    () =>
-      isCommercial
-        ? { to: paths.applications.application.commercial.discovery.href(application), label: 'Discovery' }
-        : { to: paths.applications.application.business.entityStructure.create.href(application), label: 'Add Entity' },
-    [isCommercial, application]
-  );
+  const { to, label } = useMemo(() => {
+    if (isCommercial && isAccessible('commercialSoleTrader')) {
+      return {
+        to: paths.applications.application.commercial.discovery.spvCreate.href(application),
+        label: 'Add Entity',
+      };
+    }
+
+    if (isCommercial) {
+      return {
+        to: paths.applications.application.commercial.discovery.href(application),
+        label: 'Entity Structure',
+      };
+    }
+
+    return {
+      to: paths.applications.application.business.entityStructure.create.href(application),
+      label: 'Add Entity',
+    };
+  }, [isCommercial, isAccessible, application]);
 
   const handleAdd = useCallback(() => {
     handleSubmit(
@@ -100,9 +116,7 @@ const AddSpv = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={to}>
-          <NavigationBack label={label} />
-        </Link>
+        <NavigationBack to={to} label={label} />
 
         <PageTitle title={'Add Entity'} />
       </PageHeader>
@@ -130,4 +144,4 @@ const AddSpv = () => {
   );
 };
 
-export default AddSpv;
+export default AddBusinessSpv;

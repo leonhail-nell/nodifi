@@ -258,19 +258,21 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
               {
                 index: true,
                 lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureSelectEntity.page').then(
+                  await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeSelectEntity.page').then(
                     convertModule()
                   ),
               },
               {
                 path: paths.applications.application.business.entityStructure.create.business.path,
                 lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/RoleTree/AddSpv.page').then(convertModule()),
+                  await import('@nodifi/pages/Applications/Application/RoleTree/AddBusinessSpv.page').then(
+                    convertModule()
+                  ),
               },
               {
                 path: paths.applications.application.business.entityStructure.create.individual.path,
                 lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/Business/EntityStructure/EntityStructureAddIndividualSpv.page').then(
+                  await import('@nodifi/pages/Applications/Application/RoleTree/AddIndividualSpv.page').then(
                     convertModule()
                   ),
               },

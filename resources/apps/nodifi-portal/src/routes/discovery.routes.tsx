@@ -397,8 +397,27 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
       },
       {
         path: paths.applications.application.commercial.discovery.spvCreate.path,
-        lazy: async () =>
-          await import('@nodifi/pages/Applications/Application/RoleTree/AddSpv.page').then(convertModule()),
+        children: [
+          {
+            index: true,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeSelectEntity.page').then(
+                convertModule()
+              ),
+          },
+          {
+            path: paths.applications.application.commercial.discovery.spvCreate.organisation.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/RoleTree/AddBusinessSpv.page').then(convertModule()),
+          },
+          {
+            path: paths.applications.application.commercial.discovery.spvCreate.individual.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/RoleTree/AddIndividualSpv.page').then(
+                convertModule()
+              ),
+          },
+        ],
       },
       {
         path: paths.applications.application.commercial.discovery.noPrimaryEntity.path,

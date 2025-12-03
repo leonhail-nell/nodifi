@@ -13,7 +13,6 @@ import {
   primaryIndividualFormSchema,
   PrimaryIndividualFormSchemaType,
   useCreatePrimaryIndividual,
-  useFeatureAccess,
   useNotifications,
   usePrimaryIndividual,
   useUpdatePrimaryIndividual,
@@ -21,14 +20,13 @@ import {
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { redirect, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 
 const CreateAndUpdatePrimaryIndividual = () => {
   const { application } = useValidatedParams(['application']);
   const { id } = useParams();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { isAccessible } = useFeatureAccess();
   const { data: primaryIndividual } = usePrimaryIndividual(application, id);
 
   const { mutate: createPrimaryIndividual } = useCreatePrimaryIndividual();
@@ -89,10 +87,6 @@ const CreateAndUpdatePrimaryIndividual = () => {
   const handleSave = useCallback(() => {
     handleSubmit((data) => (isExistingIndividual ? handleUpdate(data) : handleCreate(data)))();
   }, [handleSubmit, isExistingIndividual, handleUpdate, handleCreate]);
-
-  if (!isAccessible('commercialSoleTrader')) {
-    redirect(paths.applications.application.commercial.enquiry.href(application));
-  }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

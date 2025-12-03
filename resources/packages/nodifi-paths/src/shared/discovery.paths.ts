@@ -223,6 +223,16 @@ export const discovery = {
     spvCreate: {
       path: 'spv/create',
       href: (application?: string) => `/v2/applications/${application}/commercial/discovery/spv/create` as const,
+      organisation: {
+        path: 'organisation',
+        href: (application?: string) =>
+          `/v2/applications/${application}/commercial/discovery/spv/create/organisation` as const,
+      },
+      individual: {
+        path: 'individual',
+        href: (application?: string) =>
+          `/v2/applications/${application}/commercial/discovery/spv/create/individual` as const,
+      },
     },
     noPrimaryEntity: {
       path: 'no-primary-entity',

@@ -1,28 +1,54 @@
+import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types';
 import { useCallback } from 'react';
-import { useParams } from 'react-router';
 import { Modal } from '../../../../constants';
-import { useChangePrimaryEntity, useCommercialEntities, useModal } from '../../../../hooks';
+import {
+  useChangePrimaryEntity,
+  useChangePrimaryIndividual,
+  useCommercialEntities,
+  useModal,
+  useValidatedParams,
+} from '../../../../hooks';
 import { useNotifications } from '../../../../providers/NotificationsProvider';
 import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
 import { EntitySearch } from './EntitySearch.component';
 
 export const EntitySearchDrawer = ({ onSuccess }: { onSuccess?: () => void }) => {
-  const { application } = useParams();
+  const { application } = useValidatedParams(['application']);
   const { addNotification } = useNotifications();
   const { data: existingEntities } = useCommercialEntities(application);
-  const changePrimaryEntity = useChangePrimaryEntity();
+  const { mutate: changePrimaryEntity, isPending: isChangingPrimaryEntity } = useChangePrimaryEntity();
+  const { mutate: changePrimaryIndividual, isPending: isChangingPrimaryIndividual } = useChangePrimaryIndividual();
   const [, close, isOpen] = useModal(Modal.ExistingEntitiesDrawer);
 
   const changeSelectedEntities = useCallback(
     (selectedEntity: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData) => {
-      if (!selectedEntity.id || !application) {
+      if (!selectedEntity.id) {
         return addNotification({
-          title: 'Application ID or Entity ID not found',
+          title: 'Entity ID not found',
           severity: 'error',
         });
       }
 
-      changePrimaryEntity.mutate(
+      if (
+        selectedEntity.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Individual ||
+        selectedEntity.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.SoleTrader
+      ) {
+        changePrimaryIndividual(
+          {
+            id: selectedEntity.id,
+            application,
+          },
+          {
+            onSuccess: () => {
+              close();
+              onSuccess?.();
+            },
+          }
+        );
+        return;
+      }
+
+      changePrimaryEntity(
         {
           id: selectedEntity.id,
           application,
@@ -35,7 +61,7 @@ export const EntitySearchDrawer = ({ onSuccess }: { onSuccess?: () => void }) =>
         }
       );
     },
-    [addNotification, application, changePrimaryEntity, close, onSuccess]
+    [addNotification, application, changePrimaryEntity, changePrimaryIndividual, close, onSuccess]
   );
 
   return (
@@ -48,7 +74,7 @@ export const EntitySearchDrawer = ({ onSuccess }: { onSuccess?: () => void }) =>
         text: 'Cancel',
         buttonProps: {
           variant: 'light',
-          loading: changePrimaryEntity.isLoading,
+          loading: isChangingPrimaryEntity || isChangingPrimaryIndividual,
         },
         onClick: () => close(),
       }}

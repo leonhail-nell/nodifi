@@ -13,25 +13,35 @@ import {
   PageTitle,
   addPersonSchema,
   useAddIndividualSpv,
+  useApplicationType,
   useExistingPeople,
+  useFeatureAccess,
   useNotifications,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
-const EntityStructureAddIndividualSpv = () => {
-  const { application } = useParams();
+const AddIndividualSpv = () => {
+  const { application } = useValidatedParams(['application']);
+  const { isCommercial } = useApplicationType();
   const navigate = useNavigate();
-  const { mutate, isLoading } = useAddIndividualSpv();
+  const { mutate, isPending } = useAddIndividualSpv();
   const { addNotification } = useNotifications();
   const { data: existingPeople } = useExistingPeople(application);
+  const { isAccessible } = useFeatureAccess();
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
     defaultValues: EntityStructureAddIndividualSpvFormDefaults,
   });
   const { handleSubmit } = methods;
+
+  const showSoleTrader = useMemo(
+    () => isCommercial && isAccessible('commercialSoleTrader'),
+    [isAccessible, isCommercial]
+  );
 
   const handleError = useCallback(() => {
     addNotification({
@@ -53,13 +63,15 @@ const EntityStructureAddIndividualSpv = () => {
         {
           onSuccess: (data) =>
             navigate(
-              paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+              isCommercial
+                ? paths.applications.application.commercial.discovery.roleTree.structure.href(application, data.id)
+                : paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
             ),
           onError: handleError,
         }
       );
     },
-    [application, mutate, navigate, handleError]
+    [mutate, application, handleError, navigate, isCommercial]
   );
 
   const addNewPerson = useCallback(
@@ -75,13 +87,15 @@ const EntityStructureAddIndividualSpv = () => {
         {
           onSuccess: (data) =>
             navigate(
-              paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
+              isCommercial
+                ? paths.applications.application.commercial.discovery.roleTree.structure.href(application, data.id)
+                : paths.applications.application.business.entityStructure.roleTree.structure.href(application, data.id)
             ),
           onError: handleError,
         }
       );
     },
-    [application, mutate, navigate, handleError]
+    [mutate, application, handleError, navigate, isCommercial]
   );
 
   const handleAdd = async () => {
@@ -102,7 +116,11 @@ const EntityStructureAddIndividualSpv = () => {
       <PageHeader paddingX={3}>
         <NavigationBack
           label={'Add Entity'}
-          to={paths.applications.application.business.entityStructure.create.href(application)}
+          to={
+            isCommercial
+              ? paths.applications.application.commercial.discovery.spvCreate.href(application)
+              : paths.applications.application.business.entityStructure.create.href(application)
+          }
         />
 
         <PageTitle title={'Add Entity'} />
@@ -111,7 +129,7 @@ const EntityStructureAddIndividualSpv = () => {
       <PageContent paddingX={3}>
         <FormProvider {...methods}>
           <Stack spacing={3}>
-            <AddPersonBlock existingPeople={existingPeople} isSpv />
+            <AddPersonBlock existingPeople={existingPeople} isSpv showSoleTrader={showSoleTrader} />
           </Stack>
         </FormProvider>
       </PageContent>
@@ -121,16 +139,21 @@ const EntityStructureAddIndividualSpv = () => {
           text: 'Add',
           onClick: handleAdd,
           buttonProps: {
-            loading: isLoading,
+            loading: isPending,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(paths.applications.application.business.entityStructure.href(application)),
+          onClick: () =>
+            navigate(
+              isCommercial
+                ? paths.applications.application.commercial.discovery.href(application)
+                : paths.applications.application.business.entityStructure.href(application)
+            ),
         }}
       />
     </PageContainer>
   );
 };
 
-export default EntityStructureAddIndividualSpv;
+export default AddIndividualSpv;

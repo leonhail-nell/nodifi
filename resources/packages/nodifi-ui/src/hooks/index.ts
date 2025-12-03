@@ -192,6 +192,7 @@ export { useUpdateSpv } from './CommercialLending/Discovery/useUpdateSpv';
 export { useAddKeyContact } from './CommercialLending/Enquiry/useAddKeyContact';
 export { useAddPrimaryEntity } from './CommercialLending/Enquiry/useAddPrimaryEntity';
 export { useChangePrimaryEntity } from './CommercialLending/Enquiry/useChangePrimaryEntity';
+export { useChangePrimaryIndividual } from './CommercialLending/Enquiry/useChangePrimaryIndividual';
 export { useCommercialEntities } from './CommercialLending/Enquiry/useCommercialEntities';
 export { useCommercialLenders } from './CommercialLending/Enquiry/useCommercialLenders';
 export { useCreatePrimaryIndividual } from './CommercialLending/Enquiry/useCreatePrimaryIndividual';

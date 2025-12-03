@@ -45,5 +45,6 @@ export const EntityStructureAddIndividualSpvFormDefaults = {
       postcode: '',
       fullAddress: undefined,
     },
+    isSoleTrader: false,
   },
 };

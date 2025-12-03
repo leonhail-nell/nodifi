@@ -9,11 +9,15 @@ export const useApplicationType = () => {
   return {
     isLoading,
     isIndividualForBusiness:
-      applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === true,
+      applicationData?.applicantType === NodifiEnumApplicantType.Person &&
+      applicationData.isCommercial === true &&
+      applicationData?.applicationType !== NodifiEnumValuesApplicationType.CommercialLending,
     isIndividualNotForBusiness:
       applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === false,
     isBusiness:
-      applicationData?.applicantType === NodifiEnumApplicantType.Business && applicationData.isCommercial === true,
+      applicationData?.applicantType === NodifiEnumApplicantType.Business &&
+      applicationData.isCommercial === true &&
+      applicationData?.applicationType !== NodifiEnumValuesApplicationType.CommercialLending,
     isCommercial: applicationData?.applicationType === NodifiEnumValuesApplicationType.CommercialLending,
   };
 };
