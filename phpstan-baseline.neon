@@ -16203,13 +16203,7 @@ parameters:
 		-
 			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Loan\|null\.$#'
 			identifier: property.nonObject
-			count: 3
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: '#^Method App\\Nodifi\\Support\\PartTree\\PartTree\:\:keyContacts\(\) should return Illuminate\\Support\\Collection&iterable\<App\\Models\\Application\\Person\> but returns Illuminate\\Support\\Collection\<int, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\>\.$#'
-			identifier: return.type
-			count: 1
+			count: 2
 			path: app/Nodifi/Support/PartTree/PartTree.php
 
 		-

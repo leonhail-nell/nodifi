@@ -28,7 +28,7 @@
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->clientOverview">
-        <x-credit-papers.client-overview :creditPaper="$creditPaper" :part-tree="$partTree" />
+        <x-credit-papers.client-overview :creditPaper="$creditPaper" />
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->consolidatedGroup">

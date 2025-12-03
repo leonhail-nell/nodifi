@@ -141,18 +141,18 @@ describe(PartTree::class, function () {
             ->as(Kinds\Part::keyContact())
             ->save();
 
-        expect($partTree->refresh()->keyContacts())
+        expect($this->application->refresh()->loan->keyContacts())
             ->toHaveCount(2);
     });
 
     it('removes a part from the role tree', function () {
         $partTree = PartTree::make($this->application);
 
-        $keyContact = $partTree->keyContacts()->first();
+        $keyContact = $this->application->loan->keyContacts()->first();
 
         $partTree->remove($keyContact->parentParts->first());
 
-        expect($partTree->refresh()->keyContacts())
+        expect($this->application->refresh()->loan->keyContacts())
             ->toBeEmpty();
     });
 
@@ -174,14 +174,6 @@ describe(PartTree::class, function () {
         exceptionCode: AddApplicationPartException::ADDING_CYCLIC_DEPENDENCY
     );
 
-    it('lists guarantors', function () {
-        expect(PartTree::make($this->application)->guarantors())
-            ->toHaveCount(2)
-            ->first()->toBeInstanceOf(Part::class)
-            ->first()->child->id->toBe($this->guarantor1->id)
-            ->last()->child->id->toBe($this->guarantor2->id);
-    });
-
     it('lists people', function () {
         expect(PartTree::make($this->application)->people())
             ->toHaveCount(6)
@@ -198,13 +190,6 @@ describe(PartTree::class, function () {
         expect(PartTree::make($this->application)->businesses())
             ->toHaveCount(7)
             ->toContainOnlyInstancesOf(Business::class);
-    });
-
-    it('lists key contacts', function () {
-        expect(PartTree::make($this->application)->keyContacts())
-            ->toHaveCount(1)
-            ->toContainOnlyInstancesOf(Person::class)
-            ->first()->id->toBe($this->keyContact->id);
     });
 
     it('throws when a cyclic dependency is encountered', function () {

@@ -41,9 +41,7 @@ class RoleTreeData extends Data
 
     public static function fromApplicationForCommercialIndividual(Application $application): self
     {
-        $partTree = PartTree::make($application);
-
-        $structures = collect($partTree->guarantors());
+        $structures = collect($application->loan?->guarantors());
 
         return new self(
             hasConsolidatedGroup: false,

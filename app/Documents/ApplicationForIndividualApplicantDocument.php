@@ -69,8 +69,8 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
             ->unique->id
             ->values();
 
-        $structures = $tree->guarantors() ?
-            collect($tree->guarantors()) :
+        $structures = $this->application->loan?->guarantors() ?
+            collect($this->application->loan->guarantors()) :
                 collect();
         $displayStructures = $structures->isNotEmpty() && $this->application->isCommercialIndividual();
         $guarantorAndRelatedPeople = $tree->people()

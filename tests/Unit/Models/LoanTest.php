@@ -935,6 +935,130 @@ it('returns SPVs on an application', function () {
         ]);
 });
 
+it('returns guarantors attached to a loan', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    // Add some non-guarantor parts first
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    // Add guarantor parts
+    $guarantor1Part = AddApplicationPart::make($application)
+        ->add($guarantor1 = Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $guarantor2Part = AddApplicationPart::make($application)
+        ->add($guarantor2 = Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $guarantors = $application->loan->guarantors();
+
+    expect($guarantors)
+        ->toHaveCount(2)
+        ->toContainOnlyInstancesOf(Part::class);
+
+    expect($guarantors->pluck('child.id')->all())
+        ->toEqualCanonicalizing([
+            $guarantor1->id,
+            $guarantor2->id,
+        ]);
+});
+
+it('returns empty collection when no guarantors are attached', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    // Add some non-guarantor parts
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    expect($application->loan->guarantors())
+        ->toBeEmpty();
+});
+
+it('returns key contacts attached to a loan', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    // Add some non-key-contact parts first
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    // Add key contact parts
+    $keyContact1 = AddApplicationPart::make($application)
+        ->add($contact1 = Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    $keyContact2 = AddApplicationPart::make($application)
+        ->add($contact2 = Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    $keyContacts = $application->loan->keyContacts();
+
+    expect($keyContacts)
+        ->toHaveCount(2)
+        ->toContainOnlyInstancesOf(Person::class);
+
+    expect($keyContacts->pluck('id')->all())
+        ->toEqualCanonicalizing([
+            $contact1->id,
+            $contact2->id,
+        ]);
+});
+
+it('returns empty collection when no key contacts are attached', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    // Add some non-key-contact parts
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    expect($application->loan->keyContacts())
+        ->toBeEmpty();
+});
+
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
 

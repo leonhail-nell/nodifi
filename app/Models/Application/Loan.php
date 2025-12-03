@@ -584,6 +584,34 @@ class Loan extends Model
             ->values();
     }
 
+    /**
+     * Get the Guarantors structures attached to this loan.
+     *
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
+     */
+    public function guarantors(): ?Collection
+    {
+        return $this
+            ->childParts
+            ->filter->isGuarantor()
+            ->values();
+    }
+
+    /**
+     * Get the key contacts attached to this loan.
+     *
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     */
+    public function keyContacts(): Collection
+    {
+        return $this
+            ->childParts
+            ->filter->isKeyContact()
+            ->map->child
+            ->filter(fn ($child) => $child instanceof Person)
+            ->values();
+    }
+
     protected function totalNaf(): Attribute
     {
         return Attribute::make(
