@@ -1,7 +1,7 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
-import { ProtectedRoute } from '@nodifi/auth';
+import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { introducerPortalPaths as paths } from '@nodifi/paths/apps/introducer-portal.paths';
 import { ApplicationErrorBoundary, AuthLayout, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
@@ -19,6 +19,7 @@ const mainRoutes = (): RouteObject[] => [
       },
       {
         element: <AuthLayout />,
+        middleware: [ensuresUnauthenticated],
         children: [...authenticationRoutes()],
       },
       {

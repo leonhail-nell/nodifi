@@ -2,7 +2,7 @@ import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.c
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
-import { ProtectedRoute } from '@nodifi/auth';
+import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { crmLoader, CrmLoaderData } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationErrorBoundary, HandleViteModuleError, PageLoader } from '@nodifi/ui';
@@ -35,6 +35,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       },
       {
         element: <AuthenticationLayout />,
+        middleware: [ensuresUnauthenticated],
         children: [...authenticationRoutes()],
       },
       {

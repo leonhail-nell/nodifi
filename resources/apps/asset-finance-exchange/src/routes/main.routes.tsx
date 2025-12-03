@@ -2,7 +2,7 @@ import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.c
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
-import { ProtectedRoute } from '@nodifi/auth';
+import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import { crmLoader } from '@nodifi/loaders';
 import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
@@ -52,6 +52,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       },
       {
         element: <AuthenticationLayout />,
+        middleware: [ensuresUnauthenticated],
         children: [...authenticationRoutes()],
       },
       {

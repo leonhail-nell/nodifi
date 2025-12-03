@@ -3,7 +3,7 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
-import { ProtectedRoute } from '@nodifi/auth';
+import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
   ApplicationErrorBoundary,
@@ -30,6 +30,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       },
       {
         element: <AuthLayout />,
+        middleware: [ensuresUnauthenticated],
         children: [
           {
             path: paths.login.path,
