@@ -21,5 +21,6 @@ export const useAccessibleUsers = ({
         canOwnApplications: canOwnApplications ? 1 : 0,
       }),
     enabled: enabled,
+    keepPreviousData: true,
   });
 };

@@ -36,7 +36,8 @@ export const TaxInvoiceRequestForm = ({
             <AccessibleUsersField
               id="taxInvoiceRequestAccessibleUserId"
               disableClearable
-              value={replyTo}
+              value={replyTo?.id || ''}
+              defaultSelectedUser={replyTo || null}
               onChange={(_, option) => setReplyTo(option)}
               fullWidth
               renderInput={(params) => <TextField {...params} error={!!error} />}

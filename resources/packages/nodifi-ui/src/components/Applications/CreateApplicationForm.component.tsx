@@ -2,11 +2,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Button, Stack, TextField, ToggleButton } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { EnumsApplicationsApplicationFormType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
+import { useIsFetching } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { productTypeOptionsForApplication } from '../../constants';
-import { useAccessibleUsers, useCreateApplication, useCurrentUser } from '../../hooks';
+import { useCreateApplication, useCurrentUser } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { createApplicationSchema, CreateApplicationSchemaType } from '../../schemas';
 import { AccessibleUsersField } from '../Forms/AccessibleUsersField.component';
@@ -23,7 +24,11 @@ const CreateApplicationDefaultValues: CreateApplicationSchemaType = {
 export const CreateApplicationForm = () => {
   const { data: currentUser } = useCurrentUser();
   const { mutate: createApplication, isPending } = useCreateApplication();
-  const { data: assignees, isFetching: isFetchingAssignees } = useAccessibleUsers({ canOwnApplications: true });
+  const isFetchingAssignees = Boolean(
+    useIsFetching({
+      queryKey: ['users', 'accessible-users'],
+    })
+  );
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
@@ -67,12 +72,12 @@ export const CreateApplicationForm = () => {
           <Controller
             control={control}
             name={'assignTo'}
-            render={({ field: { ref, onChange, value, ...field } }) => (
+            render={({ field: { ref, onChange, ...field } }) => (
               <AccessibleUsersField
                 {...field}
-                value={assignees?.find((u) => u.id === value) || null}
                 onChange={(_, user) => onChange(user?.id)}
                 renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
+                defaultSelectedUser={currentUser?.user || null}
                 canOwnApplications
               />
             )}

@@ -4,32 +4,44 @@ import { useAccessibleUsers, useDebounce } from '../../hooks';
 
 interface AccessibleUsersFieldProps extends Omit<
   AutocompleteProps<App.Data.UserListData, false, boolean | undefined, false>,
-  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions'
+  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'value'
 > {
+  value?: string;
+  defaultSelectedUser?: App.Data.UserListData | null;
   groupId?: string;
   canOwnApplications?: boolean;
 }
 
-export const AccessibleUsersField = ({ groupId, canOwnApplications = false, ...props }: AccessibleUsersFieldProps) => {
-  const [inputValue, setInputValue] = useState('');
+export const AccessibleUsersField = ({
+  groupId,
+  canOwnApplications = false,
+  defaultSelectedUser = null,
+  onChange,
+  ...props
+}: AccessibleUsersFieldProps) => {
+  const [inputValue, setInputValue] = useState(defaultSelectedUser?.name || '');
   const debouncedFilter = useDebounce(inputValue, 400);
 
-  const { data: users, isFetching } = useAccessibleUsers({
+  const { data: users } = useAccessibleUsers({
     filter: debouncedFilter,
     groupId,
     canOwnApplications,
   });
 
+  const [selectedUser, setSelectedUser] = useState(defaultSelectedUser);
+
   return (
     <Autocomplete
       {...props}
       isOptionEqualToValue={(option, value) => option.id === value.id}
-      loading={isFetching}
       getOptionLabel={(option) => option.name || option.email || 'Unknown User'}
       onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
-      options={users ?? []}
-      filterOptions={(x) => x}
-      renderInput={props.renderInput}
+      options={users || []}
+      value={selectedUser || null}
+      onChange={(_, newValue, reason) => {
+        setSelectedUser(newValue);
+        onChange?.(_, newValue, reason);
+      }}
     />
   );
 };
