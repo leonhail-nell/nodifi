@@ -7,7 +7,6 @@ namespace App\Actions\Applications;
 use App\Http\Requests\Contracts\HasApplicationFilters;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 

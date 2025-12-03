@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\View\Components\CreditPapers;
 
 use App\Models\Application\CreditPaper;
-use App\Nodifi\Support\PartTree\PartTree;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -17,7 +16,6 @@ class TableOfContents extends Component
 
     public function __construct(
         private CreditPaper $creditPaper,
-        private PartTree $partTree,
     ) {}
 
     public function render(): View|Closure|string
@@ -28,7 +26,7 @@ class TableOfContents extends Component
             'hasIntroduction' => $this->shouldDisplayIntroduction($this->creditPaper),
             'hasClientOverview' => $this->creditPaper->report_data->sections?->clientOverview->enabled ?? true,
             'hasConsolidatedGroup' => $this->shouldDisplayConsolidatedGroup($this->creditPaper),
-            'hasEntityStructures' => $this->shouldDisplayEntityStructures($this->partTree, $this->creditPaper),
+            'hasEntityStructures' => $this->shouldDisplayEntityStructures($this->creditPaper),
             'hasBusinesses' => $this->shouldDisplayBusinesses($this->creditPaper),
             'hasProposedFacilities' => $this->shouldDisplayProposedFacilities($this->creditPaper),
             'hasAnnexures' => $this->shouldDisplayCalculators($this->creditPaper)

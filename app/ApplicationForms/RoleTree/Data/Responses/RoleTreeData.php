@@ -28,8 +28,8 @@ class RoleTreeData extends Data
         $partTree = PartTree::make($application);
 
         $structures = collect()
-            ->pushWhen(filled($primary = $partTree->primaryStructure()), $primary)
-            ->push(...$partTree->specialPurposeVehicles());
+            ->pushWhen(filled($primary = $application->loan?->primaryStructure()), $primary)
+            ->push(...($application->loan?->specialPurposeVehicles() ?: []));
 
         return new static(
             hasConsolidatedGroup: (bool) $application->loan?->hasConsolidatedGroup(),

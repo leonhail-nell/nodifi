@@ -64,8 +64,8 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
             'application' => $this->application,
             'hasReferences' => $this->application->references->isNotEmpty(),
             'structures' => collect()
-                ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
-                ->push(...$tree->specialPurposeVehicles()),
+                ->pushWhen(filled($primary = $this->application->loan?->primaryStructure()), $primary)
+                ->push(...($this->application->loan?->specialPurposeVehicles() ?: [])),
             'businesses' => $tree->businesses(),
             'people' => $tree->people(),
         ];

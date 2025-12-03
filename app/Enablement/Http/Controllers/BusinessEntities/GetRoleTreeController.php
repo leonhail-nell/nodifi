@@ -7,7 +7,6 @@ namespace App\Enablement\Http\Controllers\BusinessEntities;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
-use App\Nodifi\Support\PartTree\PartTree;
 use Illuminate\Http\Response;
 
 class GetRoleTreeController extends Controller
@@ -20,7 +19,7 @@ class GetRoleTreeController extends Controller
         );
 
         abort_unless(
-            filled($primaryStructure = PartTree::make($application)->primaryStructure()),
+            filled($primaryStructure = $application->loan->primaryStructure()),
             Response::HTTP_NOT_FOUND
         );
 

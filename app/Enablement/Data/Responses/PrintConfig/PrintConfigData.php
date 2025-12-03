@@ -27,8 +27,8 @@ final class PrintConfigData extends Data
 
         return new self(
             structures: collect()
-                ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
-                ->push(...$tree->specialPurposeVehicles())
+                ->pushWhen(filled($primary = $application->loan?->primaryStructure()), $primary)
+                ->push(...($application->loan?->specialPurposeVehicles() ?: []))
                 ->map(IdentifierData::fromPart(...))
                 ->all(),
             businesses: $tree->businesses()

@@ -29,32 +29,6 @@ final readonly class PartTree
     }
 
     /**
-     * Get the primary borrower's tree structure.
-     */
-    public function primaryStructure(): ?Part
-    {
-        return $this->application
-            ->loan
-            ?->childParts
-            ->filter->isApplicant()
-            ->first();
-    }
-
-    /**
-     * Get the SPV structures attached to this part tree.
-     *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
-     */
-    public function specialPurposeVehicles(): Collection
-    {
-        return $this->application
-            ->loan
-            ->childParts
-            ->filter->isSpecialPurposeVehicle()
-            ->values();
-    }
-
-    /**
      * Get the Guarantors structures attached to this part tree.
      *
      * @return \Illuminate\Support\Collection<\App\Models\Application\Part>

@@ -12,7 +12,6 @@ use App\Data\CreditPapers\PersonData;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CreditPaper;
-use App\Nodifi\Support\PartTree\PartTree;
 use Illuminate\Support\Collection;
 
 trait InteractsWithCreditPaperReports
@@ -26,9 +25,9 @@ trait InteractsWithCreditPaperReports
             ->first();
     }
 
-    public function shouldDisplayEntityStructures(PartTree $partTree, CreditPaper $creditPaper): bool
+    public function shouldDisplayEntityStructures(CreditPaper $creditPaper): bool
     {
-        return (bool) $partTree->primaryStructure()
+        return (bool) $creditPaper->application->loan?->primaryStructure()
             && $creditPaper->report_data->sections?->businessStructureTree?->enabled;
     }
 

@@ -8,7 +8,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
-use App\Nodifi\Support\PartTree\PartTree;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -88,7 +87,7 @@ describe(MakeEntityPrimaryBorrowerController::class, function () {
             headers: $this->authenticateAsActor()
         )->assertOk();
 
-        expect(PartTree::make($this->application)->refresh()->specialPurposeVehicles())
+        expect($this->application->refresh()->loan->specialPurposeVehicles())
             ->toBeEmpty();
     });
 

@@ -33,6 +33,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -559,6 +560,28 @@ class Loan extends Model
             ? $this->application?->purchases->pluck('formatted_description')->implode(',')
             : ($this->personal_loan_reason ?? '')
         );
+    }
+
+    /**
+     * @return Part|null The `Part` that attaches the primary borrower to this `Loan`.
+     */
+    public function primaryStructure(): ?Part
+    {
+        return $this
+            ->childParts
+            ->filter->isApplicant()
+            ->first();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Part> The `Part`s that attach special purpose vehicles to this loan.
+     */
+    public function specialPurposeVehicles(): Collection
+    {
+        return $this
+            ->childParts
+            ->filter->isSpecialPurposeVehicle()
+            ->values();
     }
 
     protected function totalNaf(): Attribute

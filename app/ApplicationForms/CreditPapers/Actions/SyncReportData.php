@@ -181,8 +181,8 @@ class SyncReportData
         PartTree $tree,
     ): Data\BusinessStructureTreeData {
         $parts = collect()
-            ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
-            ->push(...$tree->specialPurposeVehicles());
+            ->pushWhen(filled($primary = $creditPaper->application->loan?->primaryStructure()), $primary)
+            ->push(...($creditPaper->application->loan?->specialPurposeVehicles() ?: []));
 
         $structures = collect($creditPaper->report_data->businessStructureTree?->structures?->toCollection() ?? []);
 

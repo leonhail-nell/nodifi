@@ -16,7 +16,7 @@
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->tableOfContents">
-        <x-credit-papers.table-of-contents :credit-paper="$creditPaper" :part-tree="$partTree" />
+        <x-credit-papers.table-of-contents :credit-paper="$creditPaper" />
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->brokerContactDetails">

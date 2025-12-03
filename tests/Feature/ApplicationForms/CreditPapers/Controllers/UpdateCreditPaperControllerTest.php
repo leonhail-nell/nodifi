@@ -115,11 +115,11 @@ it('updates a full payload of data', function () {
                     'pageBreak' => true,
                     'structures' => [
                         [
-                            'id' => $tree->primaryStructure()->id,
+                            'id' => $this->application->loan->primaryStructure()->id,
                             'enabled' => true,
                         ],
                         [
-                            'id' => $tree->specialPurposeVehicles()->first()->id,
+                            'id' => $this->application->loan->specialPurposeVehicles()->first()->id,
                             'enabled' => false,
                         ],
                     ],
@@ -245,7 +245,7 @@ it('updates a full payload of data', function () {
         ]
     )
         ->assertOk()
-        ->tap(function (TestResponse $response) use ($tree) {
+        ->tap(function (TestResponse $response) {
             expect($response->json())
                 ->id->toBe($this->paper->id)
                 ->name->toBe('Updated name')
@@ -326,22 +326,22 @@ it('updates a full payload of data', function () {
                     'expanded' => true,
                     'structures' => [
                         [
-                            'id' => $tree->primaryStructure()->id,
+                            'id' => $this->application->loan->primaryStructure()->id,
                             'name' => 'Smith Scaffolding',
                             'enabled' => true,
                         ],
                         [
-                            'id' => $tree->specialPurposeVehicles()->first()->id,
+                            'id' => $this->application->loan->specialPurposeVehicles()->first()->id,
                             'name' => 'Smith Scaffolding HR',
                             'enabled' => false,
                         ],
                         [
-                            'id' => $tree->specialPurposeVehicles()->get(1)->id,
+                            'id' => $this->application->loan->specialPurposeVehicles()->get(1)->id,
                             'name' => 'Smith Backup Scaffolding',
                             'enabled' => true,
                         ],
                         [
-                            'id' => $tree->specialPurposeVehicles()->get(2)->id,
+                            'id' => $this->application->loan->specialPurposeVehicles()->get(2)->id,
                             'name' => 'Smith & Smith Scaffolding',
                             'enabled' => true,
                         ],

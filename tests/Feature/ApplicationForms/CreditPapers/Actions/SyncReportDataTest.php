@@ -13,7 +13,6 @@ use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
-use App\Nodifi\Support\PartTree\PartTree;
 use App\User;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Carbon;
@@ -161,12 +160,11 @@ it('will not sync or update the credit paper if already published', function () 
 it('syncs structure data', function () {
     // Add two structures.
     $reportData = $this->paper->report_data;
-    $tree = PartTree::make($this->paper->application);
-    $spv = $tree->specialPurposeVehicles()->first();
+    $spv = $this->application->loan->specialPurposeVehicles()->first();
     $reportData->businessStructureTree = new BusinessStructureTreeData(
         structures: BusinessStructureTreeNodeData::collection([
             new BusinessStructureTreeNodeData(
-                id: $tree->primaryStructure()->id,
+                id: $this->paper->application->loan->primaryStructure()->id,
             ),
             new BusinessStructureTreeNodeData(
                 id: $spv->id,

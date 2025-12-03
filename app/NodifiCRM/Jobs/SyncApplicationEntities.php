@@ -8,7 +8,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
-use App\Nodifi\Support\PartTree\PartTree;
 use App\NodifiCRM\Data\Contact;
 use App\NodifiCRM\Data\OpportunityContactRoleData;
 use App\NodifiCRM\Data\Organisation;
@@ -29,8 +28,10 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
     {
         $this->salesforceClient = $salesforce;
 
-        $partTree = PartTree::make($this->application)
-            ->primaryStructure();
+        $partTree = $this
+            ->application
+            ->loan
+            ?->primaryStructure();
 
         throw_unless(filled($partTree), new RuntimeException('No part tree structure for this application so unable to sync entities.'));
 

@@ -11,6 +11,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
@@ -874,6 +875,65 @@ it('formats unsecured loan description correctly', function (?PersonalLoanReason
         'Home Improvements',
     ],
 ]);
+
+it('returns the primary structure of an application', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    $part = AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    expect($application->loan->primaryStructure()->id)->toBe($part->id);
+});
+
+it('returns SPVs on an application', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    $part1 = AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $part2 = AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    expect($application->loan->specialPurposeVehicles())
+        ->toContainOnlyInstancesOf(Part::class)
+        ->pluck('id')->all()->toEqualCanonicalizing([
+            $part1->id,
+            $part2->id,
+        ]);
+});
 
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];

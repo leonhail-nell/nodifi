@@ -174,13 +174,6 @@ describe(PartTree::class, function () {
         exceptionCode: AddApplicationPartException::ADDING_CYCLIC_DEPENDENCY
     );
 
-    it('lists special purpose vehicles', function () {
-        expect(PartTree::make($this->application)->specialPurposeVehicles())
-            ->toHaveCount(2)
-            ->first()->toBeInstanceOf(Part::class)
-            ->first()->child->id->toBe($this->spv1->id);
-    });
-
     it('lists guarantors', function () {
         expect(PartTree::make($this->application)->guarantors())
             ->toHaveCount(2)
@@ -205,12 +198,6 @@ describe(PartTree::class, function () {
         expect(PartTree::make($this->application)->businesses())
             ->toHaveCount(7)
             ->toContainOnlyInstancesOf(Business::class);
-    });
-
-    it('retrieves the primary structure', function () {
-        expect(PartTree::make($this->application)->primaryStructure())
-            ->toBeInstanceOf(Part::class)
-            ->child->id->toBe($this->applicant->id);
     });
 
     it('lists key contacts', function () {
@@ -259,12 +246,6 @@ describe(PartTree::class, function () {
             ->save();
 
         expect(PartTree::make($this->application->refresh())->hasCyclicDepencency())->toBeTrue();
-    });
-
-    it('handles app without a primary borrower', function () {
-        $application = Application::factory()->withLoan()->create();
-
-        expect(PartTree::make($application)->primaryStructure())->toBeNull();
     });
 
     it('can fetch possible applicants of a given type', function () {

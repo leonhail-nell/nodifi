@@ -9,7 +9,6 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\Nodifi\Support\PartTree\PartTree;
 use Illuminate\Http\Request;
 
 final readonly class GetCommercialEntitiesController
@@ -22,8 +21,7 @@ final readonly class GetCommercialEntitiesController
 
         if ($application->application_form_type === ApplicationFormType::Commercial && $request->authenticatedUser()->features()->active(CommercialSoleTrader::class)) {
             $availableEntities = $availableEntities->concat(
-                PartTree::make($application)
-                    ->specialPurposeVehicles()
+                ($application->loan?->specialPurposeVehicles() ?: collect())
                     ->filter(fn ($part) => $part->child instanceof Person)
                     ->pluck('child')
             );

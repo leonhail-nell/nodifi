@@ -55,8 +55,8 @@ final readonly class ConfigData
         $tree = PartTree::make($application);
 
         $structures = collect()
-            ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
-            ->push(...$tree->specialPurposeVehicles());
+            ->pushWhen(filled($primary = $application->loan?->primaryStructure()), $primary)
+            ->push(...($application->loan?->specialPurposeVehicles() ?: []));
 
         return new self(
             applicationSummary: true,
