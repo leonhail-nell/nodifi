@@ -6,9 +6,12 @@ namespace Tests\Feature\Support\PartTree;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Group;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPartException;
@@ -255,4 +258,178 @@ describe(PartTree::class, function () {
             ->applicants(Person::class)->toContainOnlyInstancesOf(Person::class) // Only return Person
             ->applicants(Business::class)->toContainOnlyInstancesOf(Business::class); // Only return Business
     });
+});
+
+it('requires an application to have a loan', function () {
+    $application = Application::factory()->create();
+
+    PartTree::make($application);
+})->throws(
+    exception: PartTreeException::class,
+    exceptionCode: PartTreeException::APPLICATION_REQUIRES_LOAN
+);
+
+it('can be created from organisations and individuals', function () {
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    expect(new PartTree($individual))->toBeInstanceOf(PartTree::class);
+
+    expect(new PartTree($organisation))->toBeInstanceOf(PartTree::class);
+});
+
+it('returns the entities on the part tree without an application', function () {
+    $group = Group::factory()->create();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    Part::create()
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($individual)
+        ->child()->associate($organisation)
+        ->save();
+
+    $partTree = new PartTree($individual);
+
+    expect($partTree->entities())
+        ->toHaveCount(1)
+        ->toContainOnlyInstancesOf(Organisation::class);
+});
+
+it('fails when traversing from a non-application part to an application part', function () {
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    $business = Business::factory()
+        ->withApplication()
+        ->create();
+
+    Part::create()
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($individual)
+        ->child()->associate($business)
+        ->save();
+
+    $partTree = new PartTree($individual);
+
+    $partTree->entities();
+})->throws(
+    exception: PartTreeException::class,
+    exceptionCode: PartTreeException::TRAVERSAL_BETWEEN_UNRELATED_TREES
+);
+
+it('fails when traversing from an application part to a non-application part', function () {
+    $business = Business::factory()
+        ->withApplication()
+        ->create();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    Part::create()
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($business)
+        ->child()->associate($organisation)
+        ->save();
+
+    $partTree = new PartTree($business);
+
+    $partTree->entities();
+})->throws(
+    exception: PartTreeException::class,
+    exceptionCode: PartTreeException::TRAVERSAL_BETWEEN_UNRELATED_TREES
+);
+
+it('fails when traversing to a node with a different owning broker group', function () {
+    $organisation1 = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    $organisation2 = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    Part::create()
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($organisation1)
+        ->child()->associate($organisation2)
+        ->save();
+
+    $partTree = new PartTree($organisation1);
+
+    $partTree->entities();
+})->throws(
+    exception: PartTreeException::class,
+    exceptionCode: PartTreeException::TRAVERSAL_BETWEEN_UNRELATED_TREES
+);
+
+it('handles nodes with no child parts', function () {
+    $person = Person::factory()
+        ->withApplication()
+        ->create();
+
+    $partTree = new PartTree($person);
+
+    expect($partTree->entities())->toHaveCount(0);
+    expect($partTree->parts())->toHaveCount(0);
+});
+
+it('prioritises parts', function () {
+    $group = Group::factory()->create();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    $individual1 = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['id' => 1]);
+
+    $individual2 = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['id' => 2]);
+
+    $individual3 = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['id' => 3]);
+
+    Part::create(['priority' => null])
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($organisation)
+        ->child()->associate($individual1)
+        ->save();
+
+    Part::create(['priority' => '2'])
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($organisation)
+        ->child()->associate($individual2)
+        ->save();
+
+    Part::create(['priority' => '1'])
+        ->kind()->associate(Kinds\Part::guarantor())
+        ->parent()->associate($organisation)
+        ->child()->associate($individual3)
+        ->save();
+
+    $partTree = new PartTree($organisation);
+
+    expect($partTree->entities())
+        ->toHaveCount(3)
+        ->toContainOnlyInstancesOf(Individual::class)
+        ->get(0)->id->toBe($individual3->id)
+        ->get(1)->id->toBe($individual2->id)
+        ->get(2)->id->toBe($individual1->id);
 });

@@ -375,6 +375,8 @@ it('returns a flag to indicate displaying dependent expenses when conditions met
                     ->has(LivingExpense::factory()->publicSchooling())
                     ->livingExpenses(),
             )->afterCreating(function (Application $application) use ($part, $person) {
+                $person->application()->associate($application)->save();
+                $part->application()->associate($application)->save();
                 $part->parent()->associate($application->loan);
                 $part->child()->associate($person);
                 $part->save();
@@ -390,6 +392,8 @@ it('returns a flag to indicate displaying dependent expenses when conditions met
             ->hasPeople($person = Person::factory()->secondaryPerson()->withDependents(2)->create())
             ->hasParts($part = Part::factory()->nonBorrowingSpouse()->create())
             ->afterCreating(function (Application $application) use ($part, $person) {
+                $person->application()->associate($application)->save();
+                $part->application()->associate($application);
                 $part->parent()->associate($application->loan);
                 $part->child()->associate($person);
                 $part->save();

@@ -25,10 +25,7 @@ class IndividualFactory extends Factory
             'middle_name' => $this->faker->optional()->firstName(),
             'last_name' => $this->faker->lastName(),
             'email' => $this->faker->email(),
-            'phone' => $this->faker->randomElement([
-                AustralianPhoneNumber::make($this->faker->phoneNumber()),
-                AustralianPhoneNumber::make($this->faker->mobileNumber()),
-            ]),
+            'phone' => AustralianPhoneNumber::make($this->faker->numerify('04########')),
             'date_of_birth' => $this->faker->date(),
             'residential_address_id' => Address::factory(),
         ];

@@ -16,6 +16,7 @@ class CalculatorApplicantsController
         CalculatorType $calculatorType,
     ) {
         return CalculatorApplicantsData::from(
+            $application,
             PartTree::make($application),
             $calculatorType,
         );

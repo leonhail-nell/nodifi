@@ -739,7 +739,7 @@ parameters:
 			path: app/ApplicationForms/CommercialScenarios/Data/DebtServicingRatios/ProposedCommitment.php
 
 		-
-			message: '#^Parameter \#1 \$application of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
+			message: '#^Parameter \#1 \$entity of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application\|App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation, App\\Models\\Application\\Application\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/ApplicationForms/CommercialScenarios/Data/Responses/CommercialScenarioData.php
@@ -1117,7 +1117,7 @@ parameters:
 			path: app/ApplicationForms/People/Controllers/ChangeRoleController.php
 
 		-
-			message: '#^Parameter \#1 \$application of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
+			message: '#^Parameter \#1 \$entity of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application\|App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation, App\\Models\\Application\\Application\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/ApplicationForms/People/Controllers/ChangeRoleController.php
@@ -11737,13 +11737,7 @@ parameters:
 			path: app/Models/Application/CommercialScenarioEntity.php
 
 		-
-			message: '#^Parameter \#1 \$application of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Models/Application/CommercialScenarioEntity.php
-
-		-
-			message: '#^Parameter \#1 \$model of method App\\Nodifi\\Support\\PartTree\\PartTree\:\:has\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference, App\\Models\\Application\\Business\|null given\.$#'
+			message: '#^Parameter \#1 \$entity of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application\|App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation, App\\Models\\Application\\Application\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Models/Application/CommercialScenarioEntity.php
@@ -16181,18 +16175,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/Support/OriginationFee.php
-
-		-
-			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 2
-			path: app/Nodifi/Support/PartTree/PartTreeException.php
 
 		-
 			message: '#^Cannot call method isEmbr\(\) on App\\Nodifi\\Enum\\Values\\Form\|null\.$#'

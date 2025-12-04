@@ -6,26 +6,36 @@ namespace App\Nodifi\Support\PartTree;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
-use App\Nodifi\Concerns\Makeable;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
+use App\Models\Model;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Closure;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use RuntimeException;
 
-/**
- * @method static self make(\App\Models\Application\Application $application)
- */
 final readonly class PartTree
 {
-    use Makeable;
+    private Loan|Individual|Business|Person|Organisation|Reference $root;
 
     public function __construct(
-        public readonly Application $application,
+        private readonly Application|Loan|Individual|Business|Person|Organisation|Reference $entity,
     ) {
-        throw_if(is_null($this->application->loan), 'Application does not have associated loan.');
+        $this->root = match (true) {
+            $entity instanceof Application => $entity->loan ?: throw PartTreeException::applicationRequiresLoan($entity),
+            default => $entity,
+        };
+    }
+
+    public static function make(
+        Application|Loan|Individual|Business|Person|Organisation|Reference $entity,
+    ): self {
+        return new self($entity);
     }
 
     /**
@@ -37,7 +47,8 @@ final readonly class PartTree
      */
     public function people(): Collection
     {
-        return $this->entities()
+        return $this
+            ->entities()
             ->whereInstanceOf(Person::class)
             ->values();
     }
@@ -51,7 +62,8 @@ final readonly class PartTree
      */
     public function businesses(): Collection
     {
-        return $this->entities()
+        return $this
+            ->entities()
             ->whereInstanceOf(Business::class)
             ->values();
     }
@@ -65,7 +77,8 @@ final readonly class PartTree
      */
     public function entities(): Collection
     {
-        return $this->application->loan->childParts
+        return $this
+            ->childParts($this->root)
             ->map(fn ($rootPart) => $this->traverse(
                 $rootPart,
                 fn (Part $part) => $part->child
@@ -108,7 +121,8 @@ final readonly class PartTree
      */
     public function parts(): Collection
     {
-        return $this->application->loan->childParts
+        return $this
+            ->childParts($this->root)
             ->map(fn ($rootPart) => $this->traverse(
                 $rootPart,
                 fn (Part $part) => $part
@@ -123,8 +137,12 @@ final readonly class PartTree
      *
      * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
      */
-    public function has(Person|Business|Reference $model): bool
+    public function has(Individual|Business|Person|Organisation|Reference|null $model): bool
     {
+        if (is_null($model)) {
+            return false;
+        }
+
         return $this
             ->entities()
             ->containsStrict('id', $model->id);
@@ -133,7 +151,7 @@ final readonly class PartTree
     /**
      * Checks if a model is not in the part tree.
      */
-    public function doesntHave(Person|Business|Reference $model): bool
+    public function doesntHave(Individual|Business|Person|Organisation|Reference|null $model): bool
     {
         return ! $this->has($model);
     }
@@ -145,7 +163,12 @@ final readonly class PartTree
      */
     public function add(Person|Business|Reference $child): AddApplicationPart
     {
-        return AddApplicationPart::make($this->application)
+        throw_unless(
+            $this->entity instanceof Application,
+            new RuntimeException('Not implemented.'),
+        );
+
+        return AddApplicationPart::make($this->entity)
             ->add($child);
     }
 
@@ -183,7 +206,7 @@ final readonly class PartTree
      */
     public function refresh(): self
     {
-        $this->application->refresh();
+        $this->root->refresh();
 
         return $this;
     }
@@ -206,6 +229,12 @@ final readonly class PartTree
             PartTreeException::cyclicDependency($part, $part->child)
         );
 
+        // Detect if we have moved to another application or group's part tree.
+        throw_if(
+            filled($part->child) && $this->ownerId($part->child) !== $this->ownerId($this->root),
+            PartTreeException::traversalBetweenUnrelatedTrees($part),
+        );
+
         // Process the node.
         $traveller[] = $fn($part);
 
@@ -214,9 +243,9 @@ final readonly class PartTree
         $visited[$entityKey] = (bool) $entityKey;
 
         // Process the children.
-        $traveller = $part->child
-            ?->childParts
-            ?->reduce(
+        $traveller = $this
+            ->childParts($part->child)
+            ->reduce(
                 fn ($acc, $child) => $this->traverse($child, $fn, $visited, $acc),
                 $traveller
             ) ?: $traveller;
@@ -226,5 +255,33 @@ final readonly class PartTree
         $visited[$entityKey] = false;
 
         return $traveller;
+    }
+
+    private function ownerId(Model $entity): string
+    {
+        return (string) match (true) {
+            $entity instanceof Application => $entity->id,
+            $entity instanceof Loan,
+            $entity instanceof Person,
+            $entity instanceof Business,
+            $entity instanceof Reference => $entity->application_id,
+            $entity instanceof Organisation,
+            $entity instanceof Individual => $entity->owning_broker_group_id,
+            default => '',
+        };
+    }
+
+    private function childParts(?Model $entity): Collection
+    {
+        return match (true) {
+            $entity instanceof Loan,
+            $entity instanceof Business,
+            $entity instanceof Organisation,
+            $entity instanceof Individual => $entity
+                ->childParts
+                ->sort(fn (Part $a, Part $b) => ($a->priority ?: INF) <=> ($b->priority ?: INF))
+                ->values(),
+            default => collect(),
+        };
     }
 }
