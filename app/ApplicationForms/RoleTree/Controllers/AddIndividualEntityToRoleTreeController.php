@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -13,10 +14,13 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 class AddIndividualEntityToRoleTreeController extends RoleTreeController
 {
-    public function __invoke(AddIndividualEntityToRoleTreeRequest $request, Application $application)
-    {
+    public function __invoke(
+        AddIndividualEntityToRoleTreeRequest $request,
+        Application $application,
+        CreateEntityScorecard $createEntityScorecard,
+    ) {
         $part = AddApplicationPart::make($application)
-            ->add($this->savePersonFromRequest(
+            ->add($personSpv = $this->savePersonFromRequest(
                 person: $request->selectExisting ? Person::where('id', $request->personId)->firstOrFail() : null,
                 application: $application,
                 request: $request,
@@ -30,6 +34,8 @@ class AddIndividualEntityToRoleTreeController extends RoleTreeController
                 'metadata->purpose' => $request->purpose ?: '',
             ]);
         }
+
+        $createEntityScorecard->__invoke($personSpv->refresh());
 
         return NodeData::from($part);
     }

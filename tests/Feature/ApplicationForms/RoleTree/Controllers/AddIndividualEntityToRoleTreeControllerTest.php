@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Controllers\AddIndividualEntityToRoleTreeController;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -205,5 +206,55 @@ describe(AddIndividualEntityToRoleTreeController::class, function () {
                 'personalDetails.email',
                 'personalDetails.address.state'
             );
+    });
+
+    it('creates a financial scorecard for the individual when on role tree', function () {
+        $application = Application::factory()->withLoan()->commercialLending()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.role-tree.individual-spv.store', [
+                'application' => $application->guid,
+            ]),
+            data: [
+                'selectExisting' => false,
+                'personId' => null,
+                'partKindId' => Kinds\Part::specialPurposeVehicle()->value,
+                'purpose' => 'Guarantor',
+                'personalDetails' => [
+                    'firstName' => 'Max',
+                    'middleName' => 'G',
+                    'lastName' => 'String',
+                    'phone' => '0412312323',
+                    'email' => 'test@gmail.com',
+                    'address' => [
+                        'streetNumber' => '1',
+                        'streetName' => 'Foo',
+                        'streetType' => 'Road',
+                        'suburb' => 'Fake Suburb',
+                        'postcode' => '5000',
+                        'state' => 'New South Wales',
+                    ],
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        // Assert person has a financial scorecard
+        expect(($person = $application->refresh()->people->first())->calculators)
+            ->toHaveCount(1)
+            ->and($person->calculators->first())
+            ->type->toBe(CalculatorType::FinancialScorecard)
+            ->analysis()->exists()->toBeTrue();
+
+        expect($application->calculators()
+            ->financialScorecards()
+            ->whereJsonContains('aggregate_children', $person->calculators->first()->id)
+            ->first()
+        )
+            ->not->toBeNull()
+            ->type->toBe(CalculatorType::FinancialScorecard);
     });
 });

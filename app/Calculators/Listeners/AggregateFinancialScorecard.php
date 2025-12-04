@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Calculators\Listeners;
 
-use App\ApplicationForms\RoleTree\Events\BusinessRemovedFromRoleTree;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Events\FinancialScorecardWasAggregated;
@@ -19,14 +18,13 @@ class AggregateFinancialScorecard
 
     protected ?Calculator $calculator;
 
-    public function handle(ApplicationCalculatorWasCreated|ApplicationCalculatorWasUpdated|BusinessRemovedFromRoleTree $event): void
+    public function handle(ApplicationCalculatorWasCreated|ApplicationCalculatorWasUpdated $event): void
     {
         $this->calculator = match (true) {
-            $event instanceof ApplicationCalculatorWasCreated => $event->calculator,
             // When an aggregate root is updated, we assume it is to update aggregate children
-            $event instanceof ApplicationCalculatorWasUpdated && $event->calculator->isAggregateRoot() => $event->calculator,
-            $event instanceof BusinessRemovedFromRoleTree => $event->calculator,
-            default => $event->calculator->parent(),
+            $event->calculator->isAggregateRoot(),
+            $event instanceof ApplicationCalculatorWasCreated => $event->calculator,
+            $event instanceof ApplicationCalculatorWasUpdated => $event->calculator->parent(),
         };
 
         if (! $this->calculator) {

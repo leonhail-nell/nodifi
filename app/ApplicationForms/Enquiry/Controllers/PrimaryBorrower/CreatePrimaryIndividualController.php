@@ -9,7 +9,7 @@ use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryIndividual;
 use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
-use App\ApplicationForms\RoleTree\Events\RootIndividualAddedToRoleTree;
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Models\Application\Application;
 
 final readonly class CreatePrimaryIndividualController
@@ -18,6 +18,7 @@ final readonly class CreatePrimaryIndividualController
         CreateOrUpdatePrimaryIndividualRequest $request,
         Application $application,
         CreateOrUpdatePrimaryIndividual $createPrimaryIndividual,
+        CreateEntityScorecard $createEntityScorecard,
     ) {
         $person = $createPrimaryIndividual->__invoke(
             application: $application,
@@ -25,11 +26,7 @@ final readonly class CreatePrimaryIndividualController
             addressData: UpdateAddressData::fromPersonalDetailsRequest($request),
         );
 
-        throw_if(
-            is_null($parentPart = $person->parentParts->first()),
-        );
-
-        RootIndividualAddedToRoleTree::dispatch($application, $parentPart);
+        $createEntityScorecard->__invoke($person);
 
         return PersonalDetailsData::fromPerson($person);
     }

@@ -110,4 +110,26 @@ describe(CreateBusinessApplication::class, function () {
         'ConsumerLoan' => [ProductType::ConsumerLoan],
         'PersonalLoan' => [ProductType::PersonalLoan],
     ])->throws(RuntimeException::class, 'Unsupported product type for commercial company application.');
+
+    it('creates the a financial scorecard with the new created business', function () {
+        Event::fake([
+            ApplicationCreated::class,
+        ]);
+
+        $actor = $this->resolveActor('admin');
+
+        $application = app(CreateBusinessApplication::class)
+            ->__invoke($actor->groups->first()->id, $actor->id);
+
+        /** @var Application $application */
+        $application = Application::first();
+
+        expect($application
+            ->calculators()
+            ->financialScorecards()
+            ->first()->input
+        )->not->toBeNull();
+
+        Event::assertDispatched(ApplicationCreated::class);
+    });
 });

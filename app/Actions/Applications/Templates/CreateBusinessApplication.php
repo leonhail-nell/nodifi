@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications\Templates;
 
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -13,6 +14,10 @@ use RuntimeException;
 
 final class CreateBusinessApplication extends BaseCreateApplication
 {
+    public function __construct(
+        protected CreateEntityScorecard $createEntityScorecard,
+    ) {}
+
     public function __invoke(string $groupId, string $ownerId, ProductType $productType = ProductType::ChattelMortgageSSA): Application
     {
         throw_unless(
@@ -29,12 +34,16 @@ final class CreateBusinessApplication extends BaseCreateApplication
         );
 
         AddApplicationPart::make($application)
-            ->add(Business::create([
+            ->add($business = Business::create([
                 'kind_id' => Kinds\Business::company(),
             ]))
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
+
+        $this->createEntityScorecard->__invoke(
+            entity: $business,
+        );
 
         return $this->completeApplicationCreation($application);
     }

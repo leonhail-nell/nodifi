@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryIndividualController;
 use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
-use App\ApplicationForms\RoleTree\Events\RootIndividualAddedToRoleTree;
+use App\Calculators\Enums\CalculatorType;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -66,7 +65,6 @@ describe(CreatePrimaryIndividualController::class, function () {
     });
 
     it('creates a primary individual record with only some fields provided', function () {
-        Event::fake();
         actingAs($this->actor);
 
         postJson(
@@ -91,12 +89,9 @@ describe(CreatePrimaryIndividualController::class, function () {
                     ->phone->toBe('')
                     ->email->toBe('');
             });
-
-        Event::assertDispatched(RootIndividualAddedToRoleTree::class);
     });
 
     it('creates a primary individual record with all fields on the request', function () {
-        Event::fake();
         actingAs($this->actor);
 
         postJson(
@@ -136,7 +131,57 @@ describe(CreatePrimaryIndividualController::class, function () {
                     ->is_sole_trader->toBeTrue()
                     ->currentOccupancy->address->fullAddress()->toBe('123 Test Street, Testville, South Australia, 5000');
             });
+    });
 
-        Event::assertDispatched(RootIndividualAddedToRoleTree::class);
+    it('creates a financial scorecard for the primary if for a commercial application', function () {
+        actingAs($this->actor);
+
+        $application = Application::factory()->withLoan()->commercialLending()->create([
+            'guid' => 'my-commercial-application',
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        postJson(
+            route('api.v2.applications.forms.enquiry.individual.store', [
+                'application' => $application->guid,
+            ]),
+            [
+                'personalDetails' => [
+                    'firstName' => 'John',
+                    'middleName' => 'Middle',
+                    'lastName' => 'Doe',
+                    'phone' => '0412345678',
+                    'email' => 'john@example.com',
+                    'address' => [
+                        'streetNumber' => '123',
+                        'streetName' => 'Test',
+                        'streetType' => 'Street',
+                        'suburb' => 'Testville',
+                        'postcode' => '5000',
+                        'state' => State::southAustralia(),
+                    ],
+                ],
+            ],
+        )
+            ->assertCreated();
+
+        // Assert person has a financial scorecard
+        expect(($person = $application->refresh()->people->first())->calculators)
+            ->toHaveCount(1)
+            ->and($person->calculators->first())
+            ->type->toBe(CalculatorType::FinancialScorecard)
+            ->analysis()->exists()->toBeTrue();
+
+        expect($consolidatedScorecard = $application->calculators()
+            ->financialScorecards()
+            ->whereJsonContains('aggregate_children', $person->calculators->first()->id)
+            ->first()
+        )
+            ->not->toBeNull()
+            ->type->toBe(CalculatorType::FinancialScorecard);
+
+        expect($consolidatedScorecard->aggregate_children)
+            ->toHaveCount(1)
+            ->toContain($person->calculators->first()->id);
     });
 });

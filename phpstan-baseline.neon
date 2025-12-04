@@ -1381,12 +1381,6 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Controllers/RemoveNodeFromRoleTreeController.php
 
 		-
-			message: '#^Parameter \#2 \$business of event class App\\ApplicationForms\\RoleTree\\Events\\BusinessRemovedFromRoleTree constructor expects App\\Models\\Application\\Business in App\\ApplicationForms\\RoleTree\\Events\\BusinessRemovedFromRoleTree\:\:dispatchIf\(\), App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/RoleTree/Controllers/RemoveNodeFromRoleTreeController.php
-
-		-
 			message: '#^Cannot access property \$consolidated_group_name on App\\Models\\Application\\Loan\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -1457,18 +1451,6 @@ parameters:
 			identifier: assign.propertyType
 			count: 1
 			path: app/ApplicationForms/RoleTree/Events/BusinessAddedToRoleTree.php
-
-		-
-			message: '#^Cannot access property \$id on App\\Models\\Application\\Calculator\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/ApplicationForms/RoleTree/Listeners/RemoveFromConsolidatedGroupScorecard.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_diff expects array, array\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/RoleTree/Listeners/RemoveFromConsolidatedGroupScorecard.php
 
 		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
