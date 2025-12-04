@@ -15,6 +15,7 @@
     "@nodifi/datadog": "*",
     "@nodifi/i18n": "*",
     "@nodifi/types": "*",
+    "@nodifi/ui": "*",
     "@nodifi/utils": "*"
   },
   "devDependencies": {

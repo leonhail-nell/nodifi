@@ -17,9 +17,8 @@
     "@nodifi/pages": "*",
     "@nodifi/paths": "*",
     "@nodifi/types": "*",
-    "@nodifi/utils": "*",
-    "@ai-sdk/react": "^2.0.0",
-    "ai": "^5.0.0"
+    "@nodifi/ui": "*",
+    "@nodifi/utils": "*"
   },
   "devDependencies": {
     "@nodifi/eslint": "*",

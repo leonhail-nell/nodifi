@@ -16,6 +16,7 @@
     "@nodifi/i18n": "*",
     "@nodifi/pages": "*",
     "@nodifi/types": "*",
+    "@nodifi/ui": "*",
     "@nodifi/utils": "*"
   },
   "devDependencies": {

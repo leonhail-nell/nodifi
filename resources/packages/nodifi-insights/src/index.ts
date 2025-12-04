@@ -3,9 +3,8 @@
 export { AiChat } from './components/AiChat/AiChat.component';
 export { ChatErrorMessage } from './components/AiChat/ChatErrorMessage.component';
 export { KnowledgeBaseChatFeatureButton } from './components/AiChat/KnowledgeBaseChatFeatureButton.component';
-export { LoadingDots } from './components/AiChat/LoadingDots.component';
+export * from './components/AiChat/LoadingDots.component';
 export * from './components/NodifiInsights.component';
-export { NodifiInsights } from './components/NodifiInsights.component';
 export { NodifiInsightsCard } from './components/NodifiInsightsCard.component';
 
 // Hooks
