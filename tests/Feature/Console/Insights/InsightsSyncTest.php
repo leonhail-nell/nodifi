@@ -76,6 +76,7 @@ it('will remove documents', function () {
 
     InsightsKnowledgeBaseDocument::create([
         'hash_id' => 'test-hash-id-1',
+        'knowledge_base_id' => 'test-kb-id',
         'lender' => 'Firstmac',
         'content' => 'The first policy',
     ]);
@@ -83,6 +84,7 @@ it('will remove documents', function () {
     // This file should be deleted.
     InsightsKnowledgeBaseDocument::create([
         'hash_id' => 'test-hash-id-2',
+        'knowledge_base_id' => 'test-kb-id',
         'lender' => 'Firstmac',
         'content' => 'The first policy',
     ]);

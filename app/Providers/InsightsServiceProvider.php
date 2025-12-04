@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Console\Commands\Insights\InsightsSync;
 use App\Insights\ContentGenerators\ContentGenerator;
+use App\Insights\ContentGenerators\PreserveNewlineContentGenerator;
 use App\Insights\ContentGenerators\TemplateStringContentGenerator;
 use App\Insights\Publishers\EquifaxAccountInsightsPublisher;
 use App\Insights\Publishers\EquifaxAddressInsightsPublisher;
@@ -27,6 +28,7 @@ class InsightsServiceProvider extends ServiceProvider
             ->give(function (Application $app) {
                 return [
                     $app->make(TemplateStringContentGenerator::class),
+                    $app->make(PreserveNewlineContentGenerator::class),
                 ];
             });
 

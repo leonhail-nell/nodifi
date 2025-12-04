@@ -49,7 +49,9 @@ final class InsightsSync extends Command
         $this->info("Starting knowledge base synchronization for {$knowledgeBaseId}...");
 
         $changes = InsightsKnowledgeBaseChange::where('classification', null)->get();
-        $existingDocuments = InsightsKnowledgeBaseDocument::all()->keyBy('hash_id');
+        $existingDocuments = InsightsKnowledgeBaseDocument::where('knowledge_base_id', $knowledgeBaseId)
+            ->get()
+            ->keyBy('hash_id');
 
         $this->info("Found {$changes->count()} changes and {$existingDocuments->count()} existing documents");
 
@@ -65,6 +67,7 @@ final class InsightsSync extends Command
 
             $document = InsightsKnowledgeBaseDocument::create([
                 'hash_id' => $change->hash_id,
+                'knowledge_base_id' => $knowledgeBaseId,
                 'source' => $change->source,
                 'lender' => $change->lender,
                 'applicant_type' => $change->applicant_type,
@@ -91,7 +94,9 @@ final class InsightsSync extends Command
 
         if ($orphanedDocuments->isNotEmpty()) {
             $deleted = 0;
-            $orphanedDocumentsToDelete = InsightsKnowledgeBaseDocument::whereIn('hash_id', $orphanedDocuments->toArray())->get();
+            $orphanedDocumentsToDelete = InsightsKnowledgeBaseDocument::whereIn('hash_id', $orphanedDocuments->toArray())
+                ->where('knowledge_base_id', $knowledgeBaseId)
+                ->get();
 
             foreach ($orphanedDocumentsToDelete as $document) {
                 Storage::disk('insights_knowledge_bases')->delete([

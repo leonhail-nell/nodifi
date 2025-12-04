@@ -65,7 +65,7 @@ final class DownloadProductBibleSheets
 
         Log::info("Successfully downloaded: {$config->filename()}");
 
-        Sleep::for(2)->seconds();
+        Sleep::for(4)->seconds();
     }
 
     private function validate(): true
