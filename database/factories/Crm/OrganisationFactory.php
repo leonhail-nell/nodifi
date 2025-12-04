@@ -85,6 +85,13 @@ class OrganisationFactory extends Factory
         ]);
     }
 
+    public function box(?string $folderId = null): self
+    {
+        return $this->state([
+            'box_folder_id' => filled($folderId) ? $folderId : $this->faker->randomNumber(4, true),
+        ]);
+    }
+
     protected function withFaker(): Generator
     {
         return \Faker\Factory::create('en_AU');

@@ -61,6 +61,7 @@ class Individual extends Model
         'gst_registration_date' => 'date:Y-m-d',
         'introducer_agreement_type' => IntroducerAgreementType::class,
         'introducer_category' => IntroducerCategory::class,
+        'box_folder_id' => 'string',
     ];
 
     /**

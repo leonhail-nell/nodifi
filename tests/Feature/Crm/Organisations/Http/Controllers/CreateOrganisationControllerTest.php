@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Enums\TrustType;
 use App\Models\Crm\Organisation;
@@ -280,4 +281,22 @@ it('validates trust type enum', function () {
     ])
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['trustType']);
+});
+
+it('dispatches the job to create the box folder', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    actingAs($user);
+
+    postJson(
+        uri: route('api.v2.organisations.store'),
+        data: [
+            'entityType' => Kinds\Business::partnership()->value,
+        ]
+    )->assertNoContent();
+
+    Queue::assertPushed(CreateBoxFolderForCrmEntity::class);
 });

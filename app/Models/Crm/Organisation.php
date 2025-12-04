@@ -71,6 +71,7 @@ class Organisation extends Model
         'introducer_agreement_type' => IntroducerAgreementType::class,
         'introducer_category' => IntroducerCategory::class,
         'introducer_other_category' => 'string',
+        'box_folder_id' => 'string',
         'archived_at' => 'date',
     ];
 

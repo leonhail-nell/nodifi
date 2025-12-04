@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -114,4 +115,18 @@ it('allows creation of duplicate individuals of the duplicates are acknowledged'
             ->has('id')
             ->etc()
         );
+});
+
+it('dispatches the job to create the box folder', function () {
+    postJson(
+        uri: route('api.v2.individuals.store'),
+        data: [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+            'phone' => '0445786315',
+            'email' => 'individual@example.test',
+        ]
+    )->assertCreated();
+
+    Queue::assertPushed(CreateBoxFolderForCrmEntity::class);
 });

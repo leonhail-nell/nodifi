@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
+use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Crm\Organisations\Http\Requests\SaveOrganisationRequest;
 use App\Enums\TrustType;
@@ -48,7 +49,7 @@ class CreateOrganisationController
             ])
         );
 
-        Organisation::create([
+        $organisation = Organisation::create([
             'owning_broker_group_id' => $request->authenticatedUser()->defaultGroup->id,
             'kind_id' => Kinds\Business::from($request->input('entityType')),
             'trust_type' => TrustType::tryFromNull($request->input('trustType')),
@@ -57,6 +58,8 @@ class CreateOrganisationController
             'legal_name' => $request->input('legalName'),
             'business_name' => $request->input('businessName'),
         ]);
+
+        CreateBoxFolderForCrmEntity::dispatch($organisation);
 
         return response()->noContent();
     }

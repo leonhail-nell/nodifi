@@ -3,6 +3,7 @@
 namespace Tests;
 
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
@@ -36,6 +37,7 @@ abstract class TenantedTestCase extends TestCase
         // Don't create box folder when applications are created
         Queue::fake([
             CreateFoldersForApplication::class,
+            CreateBoxFolderForCrmEntity::class,
         ]);
     }
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Box\Enums\BoxScope;
 use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\TokenRequest;
-use App\Enablement\Actions\GetBoxTokenForApplication;
+use App\Enablement\Actions\GetLimitedScopeBoxTokenForFolder;
 use App\Models\Application\Application;
 use Laravel\Passport\Passport;
 use Lcobucci\JWT\Configuration;
@@ -23,40 +23,10 @@ beforeEach(function () {
         InMemory::base64Encoded('MXQwTUJIMTdnTzBsRGpVcHhDVmpNcE1JSnB4VkJkMjg=') // This was generated with base64_encode(Str::random(32))
     ));
 
-    $this->getBoxTokenForApplication = app(GetBoxTokenForApplication::class);
+    $this->getLimitedScopeBoxTokenForFolder = app(GetLimitedScopeBoxTokenForFolder::class);
 });
 
-describe(GetBoxTokenForApplication::class, function () {
-    it('returns null for no box related to the application', function () {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token'),
-        ]);
-
-        $application = Application::factory()->create([
-            'owner_user_id' => $this->resolveActor('user'),
-        ]);
-
-        $boxToken = $this->getBoxTokenForApplication->__invoke($application);
-
-        expect($boxToken)->toBeNull();
-    });
-
-    it('returns box token for application with empty box scope', function () {
-        Saloon::fake([
-            TokenRequest::class => MockResponse::fixture('box_token_request'),
-            DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token'),
-        ]);
-
-        $application = Application::factory()->withBox()->create([
-            'owner_user_id' => $this->resolveActor('user'),
-        ]);
-
-        $boxToken = $this->getBoxTokenForApplication->__invoke($application->refresh());
-
-        expect($boxToken)->not->toBeNull();
-    });
-
+describe(GetLimitedScopeBoxTokenForFolder::class, function () {
     it('returns box token for application', function () {
         Saloon::fake([
             TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -69,7 +39,7 @@ describe(GetBoxTokenForApplication::class, function () {
 
         Passport::actingAs($user);
 
-        $boxToken = $this->getBoxTokenForApplication->__invoke($application->refresh(), collect([
+        $boxToken = $this->getLimitedScopeBoxTokenForFolder->__invoke($application->refresh()->box->id, collect([
             BoxScope::BaseExplorer,
             BoxScope::ItemDownload,
             BoxScope::ItemUpload,
