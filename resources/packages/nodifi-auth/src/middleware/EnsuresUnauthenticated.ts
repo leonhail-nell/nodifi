@@ -11,11 +11,11 @@ export async function ensuresUnauthenticated({
 
   if (
     authInstance &&
-    authInstance.authenticated &&
+    authInstance.authenticated === true &&
     request.url.includes(paths.twoFactorConfirmRecoveryCodes.path) === false
   ) {
     // throwing to root path as each app will handle its own routing
-    // from there to relevant authenticated page itself
-    throw redirect("/");
+    // from there to relevant authenticated entry page
+    return redirect(paths.home.href());
   }
 }

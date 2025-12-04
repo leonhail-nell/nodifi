@@ -8,6 +8,7 @@ export const storeRedirectPath = (): void => {
       currentPath.startsWith("/forgot-password") ||
       currentPath.startsWith("/two-factor") ||
       currentPath.startsWith("/account-setup") ||
+      currentPath.startsWith("/two-factor-confirm-recovery-codes") ||
       currentPath.startsWith("/reset-password");
 
     if (!isAuthPage) {
