@@ -626,14 +626,15 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { IndividualApplicationsTable } from './Individuals/IndividualApplicationsTable.component';
 export { IndividualBirthdayAlert } from './Individuals/IndividualBirthdayAlert.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
 export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetails.component';
 export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRelatedApplicationsTable.component';
+export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
-export { ArchiveIndividualDialog } from './NewCRM/ArchiveIndividualDialog.component';
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
 export { DealsEnquirySummaryContent } from './NewCRM/DealsEnquirySummaryContent.component';
 export { DealsList } from './NewCRM/DealsList.component';
@@ -643,7 +644,6 @@ export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { EditIndividualDetailsForm } from './NewCRM/EditIndividualDetailsForm.component';
-export { IndividualsList } from './NewCRM/IndividualsList.component';
 export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { NewCrmTabs } from './NewCRM/NewCrmTabs.component';
