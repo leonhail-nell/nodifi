@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace App\Insights\Http\Controllers\Console;
 
-use App\Insights\Actions\ConverseWithBedrock;
 use App\Insights\Actions\CreateInteraction;
-use App\Insights\Actions\DecomposeQuery;
-use App\Insights\Actions\RetrieveQueries;
 use App\Insights\Actions\StreamAwsBedrockConverse;
+use App\Insights\Data\TraceOutputs\ConverseWithBedrockOutputData;
 use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Enums\Role;
+use App\Insights\Enums\TraceStepType;
 use App\Insights\Http\Requests\Console\InteractionConsoleChatRequest;
+use App\Insights\Pipelines\KnowledgeBaseMessage;
+use App\Insights\Pipelines\KnowledgeBaseRag;
+use App\Insights\Pipelines\KnowledgeBaseRagContext;
 use App\Models\Application\InsightsInteraction;
+use App\Models\Evaluations\TraceRun;
 use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,10 +26,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 final readonly class InteractionConsoleChatController
 {
     public function __construct(
-        private RetrieveQueries $retrieveQueries,
-        private DecomposeQuery $decomposeQuery,
-        private ConverseWithBedrock $converseWithBedrock,
         private CreateInteraction $createInteraction,
+        private KnowledgeBaseRag $knowledgeBaseRag,
     ) {}
 
     public function __invoke(
@@ -48,29 +49,36 @@ final readonly class InteractionConsoleChatController
                 numberOfRetrievalResults: is_null($request->input('numberOfRetrievalResults')) ? null : $request->integer('numberOfRetrievalResults'),
             );
 
-        $queries = $this->decomposeQuery->__invoke($request->input('content'), $interaction);
+        $userMessage = $interaction->messages()->create([
+            'role' => Role::User,
+            'content' => $request->input('content'),
+        ]);
 
-        /** @var \App\Nodifi\BrokerBible\Enums\ApplicationType $applicationType */
-        $applicationType = $interaction->application_types?->first() ?? ApplicationType::ConsumerAsset;
-
-        $retrieveResults = $this->retrieveQueries->__invoke(
-            queries: $queries,
-            knowledgeBase: KnowledgeBase::LenderFacets,
-            applicationType: $applicationType
+        $context = $this->knowledgeBaseRag->__invoke(
+            new KnowledgeBaseRagContext(
+                interactionMessageId: $userMessage->id,
+                userQuery: $request->input('content'),
+                conversationHistory: $interaction->conversation_messages->map(KnowledgeBaseMessage::fromInteractionMessage(...)),
+                knowledgeBase: KnowledgeBase::LenderFacets,
+                applicationType: $interaction->application_types?->first() ?? ApplicationType::ConsumerAsset,
+                llmModel: $interaction->llm_model,
+                taskPrompt: $interaction->task_prompt,
+                temperature: $interaction->temperature,
+                numberOfRetrievalResults: $interaction->number_of_retrieval_results,
+                stream: true,
+            )
         );
 
         return response()->stream(
-            function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {
-                DB::transaction(function () use ($interaction, $streamAwsBedrockConverse, $retrieveResults, $request) {
-                    $response = $this->converseWithBedrock->converseStream($interaction, $retrieveResults, $request->input('content'));
-
+            function () use ($interaction, $streamAwsBedrockConverse, $context, $userMessage) {
+                DB::transaction(function () use ($interaction, $streamAwsBedrockConverse, $context, $userMessage) {
                     $message = $interaction->messages()->create([
                         'role' => Role::Assistant,
                         'content' => '',
-                        'retrieval_results' => $retrieveResults->values()->all(),
+                        'retrieval_results' => $context->retrievalResults?->values()->all() ?? [],
                     ]);
 
-                    $result = $streamAwsBedrockConverse->__invoke($response->get('stream'), $message);
+                    $result = $streamAwsBedrockConverse->__invoke($context->resultIterator->get('stream'), $message);
 
                     $message->update([
                         'content' => $result->content,
@@ -79,6 +87,20 @@ final readonly class InteractionConsoleChatController
                         'input_token_count' => $result->inputTokens,
                         'output_token_count' => $result->outputTokens,
                     ]);
+
+                    TraceRun::where('interaction_message_id', $userMessage->id)
+                        ->where('step_type', TraceStepType::LlmGeneration->value)
+                        ->where('finished_at', null)
+                        ->first()
+                        ?->update([
+                            'output_data' => new ConverseWithBedrockOutputData(
+                                content: $result->content,
+                                scratchpadContent: $result->scratchpadContent,
+                                inputTokens: $result->inputTokens,
+                                outputTokens: $result->outputTokens,
+                            ),
+                            'finished_at' => now()->format('Y-m-d H:i:s.u'),
+                        ]);
                 });
             },
             Response::HTTP_CREATED,

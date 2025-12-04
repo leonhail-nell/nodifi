@@ -21,6 +21,16 @@ class EvaluatorResult extends Model
         'deleted_at',
     ];
 
+    protected $casts = [
+        'id' => 'string',
+        'evaluation_run_id' => 'string',
+        'example_id' => 'string',
+        'started_at' => 'datetime:Y-m-d H:i:s.u',
+        'finished_at' => 'datetime:Y-m-d H:i:s.u',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<EvaluationRun, $this>
      */

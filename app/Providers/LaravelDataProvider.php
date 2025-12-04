@@ -16,7 +16,15 @@ use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditScoreInsight;
 use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
+use App\Insights\Data\TraceInputs\ConverseWithBedrockInputData;
+use App\Insights\Data\TraceInputs\DecomposeQueryInputData;
+use App\Insights\Data\TraceInputs\RetrieveQueriesInputData;
+use App\Insights\Data\TraceInputs\UserQueryInputData;
+use App\Insights\Data\TraceOutputs\ConverseWithBedrockOutputData;
+use App\Insights\Data\TraceOutputs\DecomposeQueryOutputData;
+use App\Insights\Data\TraceOutputs\RetrieveQueriesOutputData;
 use App\Insights\Enums\InsightType;
+use App\Insights\Enums\TraceStepType;
 use Illuminate\Support\ServiceProvider;
 use Spatie\LaravelData\Support\DataConfig;
 
@@ -36,6 +44,13 @@ class LaravelDataProvider extends ServiceProvider
             InsightType::CreditScore->morphMapKey() => CreditScoreInsight::class,
             InsightType::DriversLicence->morphMapKey() => DriversLicenceInsight::class,
             InsightType::Employment->morphMapKey() => EmploymentInsight::class,
+            TraceStepType::UserQuery->morphMapKey('input') => UserQueryInputData::class,
+            TraceStepType::QueryDecomposition->morphMapKey('input') => DecomposeQueryInputData::class,
+            TraceStepType::QueryDecomposition->morphMapKey('output') => DecomposeQueryOutputData::class,
+            TraceStepType::Retrieval->morphMapKey('input') => RetrieveQueriesInputData::class,
+            TraceStepType::Retrieval->morphMapKey('output') => RetrieveQueriesOutputData::class,
+            TraceStepType::LlmGeneration->morphMapKey('input') => ConverseWithBedrockInputData::class,
+            TraceStepType::LlmGeneration->morphMapKey('output') => ConverseWithBedrockOutputData::class,
         ]);
     }
 }

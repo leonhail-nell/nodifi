@@ -414,11 +414,10 @@ const InteractionsConsolePage = () => {
                   return message.parts.map(
                     (part, index) =>
                       part.type === 'text' && (
-                        <Stack key={index} sx={{ marginLeft: 5 }}>
+                        <Stack key={index} sx={{ marginLeft: 5 }} spacing={1}>
                           <Typography align="right" variant={'small'}>
                             User
                           </Typography>
-
                           <Box
                             padding={1.5}
                             sx={(theme) => ({
@@ -430,6 +429,16 @@ const InteractionsConsolePage = () => {
                           >
                             {part.text}
                           </Box>
+
+                          <Stack direction="row" justifyContent="flex-end">
+                            <Button
+                              variant="outlined"
+                              size={'small'}
+                              onClick={() => handleClickMessageDetails(message.id)}
+                            >
+                              Details
+                            </Button>
+                          </Stack>
                         </Stack>
                       )
                   );
@@ -457,11 +466,6 @@ const InteractionsConsolePage = () => {
                             </Box>
                           )
                       )}
-                      <Stack direction="row" justifyContent="flex-end">
-                        <Button variant="outlined" size={'small'} onClick={() => handleClickMessageDetails(message.id)}>
-                          Details
-                        </Button>
-                      </Stack>
                     </Stack>
                   );
                 }

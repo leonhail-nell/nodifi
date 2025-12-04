@@ -11,6 +11,7 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\LaravelData\DataCollection;
@@ -58,6 +59,14 @@ class InsightsInteractionMessage extends Model
     public function feedback(): HasOne
     {
         return $this->hasOne(InsightsInteractionMessageFeedback::class, 'insights_interaction_message_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Evaluations\TraceRun, $this>
+     */
+    public function traceRuns(): HasMany
+    {
+        return $this->hasMany(\App\Models\Evaluations\TraceRun::class, 'interaction_message_id');
     }
 
     public function scopeUserAndAssistant(Builder $query): void
