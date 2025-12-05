@@ -68,7 +68,7 @@ it('can get an individual', function () {
             'abn_registration_date' => Date::create(2000, 7, 23),
             'gst_registration_date' => Date::create(2010, 11, 4),
             'business_background' => 'Some business background',
-            'introducer_agreement_type' => IntroducerAgreementType::LMG,
+            'introducer_agreement_type' => IntroducerAgreementType::AFX,
             'introducer_category' => IntroducerCategory::Other,
             'introducer_other_category' => 'Other category',
             'introducer_primary_email' => 'primary@introducer.test',
@@ -94,7 +94,7 @@ it('can get an individual', function () {
             ->where('isSoleTrader', true)
             ->where('middleName', 'King')
             ->where('preferredName', 'Jonny')
-            ->where('phone', '0445 786 315')
+            ->where('phone', '0445786315')
             ->where('email', 'individual@example.test')
             ->where('dateOfBirth', '2000-05-14')
             ->has('residentialAddress', fn (AssertableJson $json) => $json
@@ -131,7 +131,7 @@ it('can get an individual', function () {
             ->where('abnRegistrationDate', '2000-07-23')
             ->where('gstRegistrationDate', '2010-11-04')
             ->where('businessBackground', 'Some business background')
-            ->where('introducerAgreementType', IntroducerAgreementType::LMG->value)
+            ->where('introducerAgreementType', IntroducerAgreementType::AFX->value)
             ->where('introducerCategory', IntroducerCategory::Other->value)
             ->where('introducerOtherCategory', 'Other category')
             ->where('introducerPrimaryEmail', 'primary@introducer.test')

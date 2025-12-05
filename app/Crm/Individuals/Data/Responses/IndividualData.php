@@ -19,7 +19,7 @@ final class IndividualData extends Data
         public readonly string $id,
         public readonly bool $isArchived,
         public readonly string $firstName,
-        public readonly string $lastName,
+        public readonly ?string $lastName,
         public readonly bool $isSoleTrader,
         public readonly ?string $middleName,
         public readonly ?string $preferredName,
@@ -56,7 +56,7 @@ final class IndividualData extends Data
             isSoleTrader: $individual->is_sole_trader,
             middleName: $individual->middle_name,
             preferredName: $individual->preferred_name,
-            phone: $individual->phone?->formatted(),
+            phone: $individual->phone?->value(),
             email: $individual->email,
             dateOfBirth: $individual->date_of_birth,
             residentialAddress: filled($individual->residentialAddress)

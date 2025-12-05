@@ -14,7 +14,7 @@ enum IntroducerAgreementType: string
 {
     case None = 'None';
 
-    case LMG = 'LMG';
+    case AFX = 'AFX';
 
     case PrivatePaid = 'Private - Paid';
 

@@ -57,6 +57,7 @@ export * from './EditConsolidatedGroupName.schema';
 export * from './EditCpdDocument.schema';
 export * from './EditFinancialAnalysis.schema';
 export * from './EditIncomeForm.schema';
+export * from './EditIndividual.schema';
 export * from './EditLenderSubmissionNotes.schema';
 export * from './EditLoanPayout.schema';
 export * from './EditLoanSpecificDetails.schema';

@@ -43,7 +43,7 @@ beforeEach(function () {
             'abn_registration_date' => '2020-01-01',
             'gst_registration_date' => '2021-01-01',
             'business_background' => 'Original background',
-            'introducer_agreement_type' => IntroducerAgreementType::LMG,
+            'introducer_agreement_type' => IntroducerAgreementType::AFX,
             'introducer_category' => IntroducerCategory::Accountant,
             'introducer_other_category' => null,
             'introducer_primary_email' => 'primary@original.com',
@@ -436,7 +436,7 @@ it('validates introducer agreement type enum', function () {
 it('validates introducer category enum', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
-        'introducerAgreementType' => IntroducerAgreementType::LMG->value,
+        'introducerAgreementType' => IntroducerAgreementType::AFX->value,
         'introducerCategory' => 'invalid-category',
     ])
         ->assertUnprocessable()
@@ -446,7 +446,7 @@ it('validates introducer category enum', function () {
 it('requires introducer other category when category is Other', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
-        'introducerAgreementType' => IntroducerAgreementType::LMG->value,
+        'introducerAgreementType' => IntroducerAgreementType::AFX->value,
         'introducerCategory' => IntroducerCategory::Other->value,
         'introducerOtherCategory' => null,
     ])
@@ -457,7 +457,7 @@ it('requires introducer other category when category is Other', function () {
 it('requires introducer category when agreement type is not None', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
-        'introducerAgreementType' => IntroducerAgreementType::LMG->value,
+        'introducerAgreementType' => IntroducerAgreementType::AFX->value,
         'introducerCategory' => null,
     ])
         ->assertUnprocessable()

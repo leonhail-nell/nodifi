@@ -25,7 +25,7 @@ class UpdateIndividualRequest extends FormRequest
                 'string',
             ],
             'lastName' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'preferredName' => [

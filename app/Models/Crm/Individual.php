@@ -62,6 +62,9 @@ class Individual extends Model
         'introducer_agreement_type' => IntroducerAgreementType::class,
         'introducer_category' => IntroducerCategory::class,
         'box_folder_id' => 'string',
+        'residential_address_id' => 'string',
+        'postal_address_id' => 'string',
+        'primary_business_location_id' => 'string',
     ];
 
     /**

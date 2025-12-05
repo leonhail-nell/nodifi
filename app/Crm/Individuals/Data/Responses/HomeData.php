@@ -19,7 +19,7 @@ final class HomeData extends Data
         public readonly bool $isArchived,
         public readonly bool $isSoleTrader,
         public readonly string $firstName,
-        public readonly string $lastName,
+        public readonly ?string $lastName,
         public readonly ?string $middleName,
         public readonly ?string $preferredName,
         public readonly string $name,

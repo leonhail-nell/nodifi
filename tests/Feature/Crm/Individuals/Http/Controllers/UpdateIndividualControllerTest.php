@@ -69,7 +69,7 @@ it('can update an individual', function () {
             'abn_registration_date' => Date::create(2000, 7, 23),
             'gst_registration_date' => Date::create(2010, 11, 4),
             'business_background' => 'Some business background',
-            'introducer_agreement_type' => IntroducerAgreementType::LMG,
+            'introducer_agreement_type' => IntroducerAgreementType::AFX,
             'introducer_category' => IntroducerCategory::Other,
             'introducer_other_category' => 'Other category',
             'introducer_primary_email' => 'primary@introducer.test',
@@ -144,7 +144,7 @@ it('can update an individual', function () {
             ->where('isSoleTrader', true)
             ->where('middleName', 'Middle')
             ->where('preferredName', 'Preferred')
-            ->where('phone', '0400 000 000')
+            ->where('phone', '0400000000')
             ->where('email', 'updated@example.test')
             ->where('dateOfBirth', '1988-01-01')
             ->has('residentialAddress', fn (AssertableJson $json) => $json
@@ -154,6 +154,7 @@ it('can update an individual', function () {
                 ->where('suburb', 'Sydney')
                 ->where('state', 'New South Wales')
                 ->where('postcode', '2000')
+                ->where('fullAddress', '321 Name Road Sydney New South Wales 2000 Australia')
                 ->etc()
             )
             ->has('postalAddress', fn (AssertableJson $json) => $json
@@ -163,6 +164,7 @@ it('can update an individual', function () {
                 ->where('suburb', 'Sydney')
                 ->where('state', 'New South Wales')
                 ->where('postcode', '2000')
+                ->where('fullAddress', '654 Name Road Sydney New South Wales 2000 Australia')
                 ->etc()
             )
             ->where('abn', '22222222222')
@@ -175,6 +177,7 @@ it('can update an individual', function () {
                 ->where('suburb', 'Sydney')
                 ->where('state', 'New South Wales')
                 ->where('postcode', '2000')
+                ->where('fullAddress', '987 Name Road Sydney New South Wales 2000 Australia')
                 ->etc()
             )
             ->where('website', 'https://new.example.com')

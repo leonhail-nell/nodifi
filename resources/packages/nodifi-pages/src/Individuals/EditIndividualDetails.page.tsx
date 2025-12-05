@@ -1,0 +1,137 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { CrmEnumIntroducerAgreementType } from '@nodifi/types';
+import {
+  ArchiveIndividualDialog,
+  EditIndividualDetailsForm,
+  editIndividualSchema,
+  EditIndividualSchemaType,
+  Modal,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useGetIndividual,
+  useModal,
+  useNotifications,
+  useUpdateIndividual,
+  useValidatedParams,
+} from '@nodifi/ui';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+const EditIndividualDetails = () => {
+  const { individual } = useValidatedParams('individual');
+  const { data, isSuccess } = useGetIndividual(individual);
+  const navigate = useNavigate();
+  const { addNotification } = useNotifications();
+  const [open] = useModal(Modal.ArchiveIndividualDialog);
+  const { mutate } = useUpdateIndividual();
+
+  const methods = useForm<EditIndividualSchemaType>({
+    mode: 'onBlur',
+    defaultValues: {
+      isSoleTrader: false,
+      introducerAgreementType: null,
+      introducerCategory: null,
+    },
+    resolver: zodResolver(editIndividualSchema),
+    ...(isSuccess && {
+      values: {
+        firstName: data.firstName,
+        middleName: data.middleName,
+        lastName: data.lastName,
+        preferredName: data.preferredName,
+        phone: data.phone,
+        email: data.email,
+        dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null,
+        isSoleTrader: data.isSoleTrader,
+        residentialAddress: data.residentialAddress,
+        postalAddress: data.postalAddress,
+        abn: data.abn,
+        primaryBusinessLocation: data.primaryBusinessLocation,
+        legalEntityName: data.legalEntityName,
+        businessName: data.businessName,
+        website: data.website,
+        abnRegistrationDate: data.abnRegistrationDate ? new Date(data.abnRegistrationDate) : null,
+        gstRegistrationDate: data.gstRegistrationDate ? new Date(data.gstRegistrationDate) : null,
+        businessBackground: data.businessBackground,
+        introducerAgreementType: data.introducerAgreementType ?? CrmEnumIntroducerAgreementType.None,
+        introducerCategory: data.introducerCategory,
+        introducerOtherCategory: data.introducerOtherCategory,
+        introducerPrimaryEmail: data.introducerPrimaryEmail,
+        introducerSecondaryEmail: data.introducerSecondaryEmail,
+        introducerBankAccountName: data.introducerBankAccountName,
+        introducerBankAccountBsb: data.introducerBankAccountBsb,
+        introducerBankAccountNumber: data.introducerBankAccountNumber,
+      },
+    }),
+  });
+
+  const {
+    handleSubmit,
+    formState: { isDirty },
+  } = methods;
+
+  const handleSave = useCallback(() => {
+    if (!isDirty) return;
+    handleSubmit(
+      (data) => {
+        mutate(
+          {
+            individual,
+            data: {
+              ...data,
+            },
+          },
+          {
+            onSuccess: () =>
+              addNotification({
+                description: `Successfully saved individual details.`,
+                severity: 'success',
+              }),
+            onError: () =>
+              addNotification({
+                description: 'Failed to save individual details.',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [isDirty, handleSubmit, individual, mutate, addNotification]);
+
+  return (
+    <PageContainer size={'md'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack title={'Back'} to={'../'} />
+        <PageTitle title={'Edit Details'} />
+      </PageHeader>
+      <PageContent>
+        <FormProvider {...methods}>
+          <EditIndividualDetailsForm />
+        </FormProvider>
+      </PageContent>
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate(`../`),
+        }}
+        tertiaryAction={{
+          text: 'Archive',
+          onClick: open,
+        }}
+      />
+      <ArchiveIndividualDialog />
+    </PageContainer>
+  );
+};
+
+export default EditIndividualDetails;

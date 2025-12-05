@@ -368,8 +368,10 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateIndividual } from './useCreateIndividual';
 export { useGetDuplicates } from './useGetDuplicates';
+export { useGetIndividual } from './useGetIndividual';
 export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';
+export { useUpdateIndividual } from './useUpdateIndividual';
 
 // Property Development Funding Worksheet
 export { useCreatePropertyDevelopmentFundingWorksheetCalculator } from './PropertyDevelopmentFundingWorksheet/useCreatePropertyDevelopmentFundingWorksheetCalculator';

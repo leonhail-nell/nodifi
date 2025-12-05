@@ -8,6 +8,7 @@ use App\Crm\Enum\IntroducerAgreementType;
 use App\Crm\Enum\IntroducerCategory;
 use App\Crm\Individuals\Data\Responses\IndividualData;
 use App\Crm\Individuals\Http\Requests\UpdateIndividualRequest;
+use App\Models\Application\Address;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\State;
 use App\Values\AustralianPhoneNumber;
@@ -52,22 +53,36 @@ final readonly class UpdateIndividualController
             'introducer_bank_account_number' => $request->input('introducerBankAccountNumber'),
         ]);
 
-        $individual->residentialAddress()->updateOrCreate(
-            attributes: ['id' => $individual->residential_address_id],
-            values: $this->addressAttributesFromRequest($request->array('residentialAddress'))
-        );
+        if (! empty($request->array('residentialAddress'))) {
+            $residentialAddress = Address::updateOrCreate(
+                ['id' => $individual->residential_address_id],
+                $this->addressAttributesFromRequest($request->array('residentialAddress'))
+            );
 
-        $individual->postalAddress()->updateOrCreate(
-            attributes: ['id' => $individual->postal_address_id],
-            values: $this->addressAttributesFromRequest($request->array('postalAddress'))
-        );
+            $individual->residential_address_id = $residentialAddress->id;
+        }
 
-        $individual->primaryBusinessLocation()->updateOrCreate(
-            attributes: ['id' => $individual->primary_business_location_id],
-            values: $this->addressAttributesFromRequest($request->array('primaryBusinessLocation'))
-        );
+        if (! empty($request->array('postalAddress'))) {
+            $postalAddress = Address::updateOrCreate(
+                ['id' => $individual->postal_address_id],
+                $this->addressAttributesFromRequest($request->array('postalAddress'))
+            );
 
-        return IndividualData::fromIndividual($individual->refresh());
+            $individual->postal_address_id = $postalAddress->id;
+        }
+
+        if (! empty($request->array('primaryBusinessLocation'))) {
+            $primaryBusinessLocation = Address::updateOrCreate(
+                ['id' => $individual->primary_business_location_id],
+                $this->addressAttributesFromRequest($request->array('primaryBusinessLocation'))
+            );
+
+            $individual->primary_business_location_id = $primaryBusinessLocation->id;
+        }
+
+        $individual->save();
+
+        return IndividualData::fromIndividual($individual);
     }
 
     private function addressAttributesFromRequest(array $address): array
