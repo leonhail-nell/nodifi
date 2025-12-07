@@ -10,24 +10,23 @@ import {
   PageHeader,
   PageTitle,
   PageTitleProps,
-  useBusiness,
   useModal,
   useNode,
   useNotifications,
   useRoleTree,
   useUpdateFinancialAnalysis,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useOutletContext, useParams } from 'react-router';
+import { useOutletContext } from 'react-router';
 
 const FundingAndDebtServicing = () => {
-  const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
-  const { application, node: nodeId } = useParams();
+  const { mutate: updateFinancialAnalysis, isPending: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
+  const { application, node: nodeId } = useValidatedParams(['application', 'node']);
   const [openFormulas] = useModal(Modal.FormulaDrawer);
-  const roleTree = useRoleTree(application);
-  const node = useNode(application, nodeId);
-  const business = useBusiness(application, node.data?.entity.id);
+  const { data: roleTree } = useRoleTree(application);
+  const { data: node } = useNode(application, nodeId);
   const notification = useNotifications();
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -40,8 +39,8 @@ const FundingAndDebtServicing = () => {
     ];
   }, [openFormulas]);
   const calculator = useMemo(
-    () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
-    [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
+    () => node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId,
+    [node?.meta?.financialScorecardId, roleTree?.financialScorecardId]
   );
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();

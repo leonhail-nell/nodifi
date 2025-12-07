@@ -97,34 +97,36 @@ const IncomeIndex = () => {
       </PageHeader>
 
       <PageContent height={'auto'} flexGrow={1} spacing={3}>
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          sx={{
-            borderBottom: 1,
-            borderColor: 'divider',
-            backgroundColor: 'white',
-          }}
-        >
-          <Tabs value={checkApplicantExists(tabValue)} onChange={(_, value) => setCurrentTab(value)}>
-            {applicants?.map((applicant) => (
-              <Tab
-                key={applicant.id}
-                label={
-                  <Stack alignItems={'self-start'}>
-                    <Typography color={'inherit'} textTransform={'capitalize'}>
-                      {startCase(applicant.entity.name)}
-                    </Typography>
-                    {applicant.kind && <Typography color={'inherit'}>{applicant.kind.name}</Typography>}
-                  </Stack>
-                }
-                component={Link}
-                to={paths.applications.application.individual.income.person.href(application, applicant.entity.id)}
-                value={applicant.entity.id}
-              />
-            ))}
-          </Tabs>
-        </Stack>
+        {!isCommercial && (
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            sx={{
+              borderBottom: 1,
+              borderColor: 'divider',
+              backgroundColor: 'white',
+            }}
+          >
+            <Tabs value={checkApplicantExists(tabValue)} onChange={(_, value) => setCurrentTab(value)}>
+              {applicants?.map((applicant) => (
+                <Tab
+                  key={applicant.id}
+                  label={
+                    <Stack alignItems={'self-start'}>
+                      <Typography color={'inherit'} textTransform={'capitalize'}>
+                        {startCase(applicant.entity.name)}
+                      </Typography>
+                      {applicant.kind && <Typography color={'inherit'}>{applicant.kind.name}</Typography>}
+                    </Stack>
+                  }
+                  component={Link}
+                  to={paths.applications.application.individual.income.person.href(application, applicant.entity.id)}
+                  value={applicant.entity.id}
+                />
+              ))}
+            </Tabs>
+          </Stack>
+        )}
 
         <IncomeContent />
       </PageContent>

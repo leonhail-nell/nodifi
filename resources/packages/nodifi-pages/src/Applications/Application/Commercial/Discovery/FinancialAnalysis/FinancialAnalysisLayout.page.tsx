@@ -1,19 +1,24 @@
 import { Stack, Tab, Tabs } from '@mui/material';
-import { EditFinancialAnalysisSchemaType, useBusiness, useFinancialAnalysis, useNode, useRoleTree } from '@nodifi/ui';
+import {
+  EditFinancialAnalysisSchemaType,
+  useFinancialAnalysis,
+  useNode,
+  useRoleTree,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, Outlet, useParams } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
 const FinancialAnalysisLayout = () => {
   const [currentTab, setCurrentTab] = useState<string | false>(false);
   const ref = useRef<HTMLDivElement>(null);
-  const { application, node: nodeId } = useParams();
+  const { application, node: nodeId } = useValidatedParams(['application', 'node']);
   const { data: roleTree } = useRoleTree(application);
-  const node = useNode(application, nodeId);
-  const business = useBusiness(application, node.data?.entity.id);
+  const { data: node } = useNode(application, nodeId);
   const financialAnalysis = useFinancialAnalysis(
     application,
-    business.data?.financialScorecardId ?? roleTree?.financialScorecardId
+    node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId
   );
 
   const methods = useForm<EditFinancialAnalysisSchemaType>({

@@ -74,6 +74,16 @@ const RoleTreeEditPersonDetails = () => {
 
   const { to } = useMemo(() => {
     if (isCommercial) {
+      if (node?.meta?.isRootNode) {
+        return {
+          to: paths.applications.application.commercial.discovery.roleTree.structure.node.financialData.href(
+            application,
+            structure,
+            nodeId
+          ),
+        };
+      }
+
       return {
         to: paths.applications.application.commercial.discovery.roleTree.structure.node.income.href(
           application,
@@ -100,7 +110,7 @@ const RoleTreeEditPersonDetails = () => {
         nodeId
       ),
     };
-  }, [isCommercial, application, structure, nodeId, isIndividualForBusiness]);
+  }, [isCommercial, isIndividualForBusiness, application, structure, nodeId, node?.meta?.isRootNode]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 

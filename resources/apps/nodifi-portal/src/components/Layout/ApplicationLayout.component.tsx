@@ -46,7 +46,9 @@ export const ApplicationLayout = (): ReactElement => {
     <PageContainer disableGutters={false}>
       <PageHeader>
         <ApplicationHeader application={application} />
-        <IndividualDetails application={application} applicantType={applicationData?.applicantType} />
+        {!isCommercialApplication && (
+          <IndividualDetails application={application} applicantType={applicationData?.applicantType} />
+        )}
         {!!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
           <Alert severity={'info'}>This application is locked and can not been edited at this time.</Alert>
         )}

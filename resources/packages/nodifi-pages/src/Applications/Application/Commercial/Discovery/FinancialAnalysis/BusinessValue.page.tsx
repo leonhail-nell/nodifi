@@ -10,28 +10,28 @@ import {
   PageHeader,
   PageTitle,
   PageTitleProps,
-  useBusiness,
   useIndicativeValuation,
   useModal,
   useNode,
   useNotifications,
   useRoleTree,
   useUpdateFinancialAnalysis,
+  useValidatedParams,
 } from '@nodifi/ui';
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useOutletContext, useParams } from 'react-router';
+import { useOutletContext } from 'react-router';
 
 const BusinessValue = () => {
-  const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
-  const { application, node: nodeId } = useParams();
+  const { mutate: updateFinancialAnalysis, isPending: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
+  const { application, node: nodeId } = useValidatedParams(['application', 'node']);
   const [openFormulas] = useModal(Modal.FormulaDrawer);
-  const roleTree = useRoleTree(application);
-  const node = useNode(application, nodeId);
-  const business = useBusiness(application, node.data?.entity.id);
-  const notification = useNotifications();
-  const { mutate: updateIndicativeValuation, isLoading } = useIndicativeValuation();
+  const { data: roleTree } = useRoleTree(application);
+  const { data: node } = useNode(application, nodeId);
+  const { addNotification } = useNotifications();
+  const { mutate: updateIndicativeValuation, isPending } = useIndicativeValuation();
+
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
@@ -42,9 +42,10 @@ const BusinessValue = () => {
       },
     ];
   }, [openFormulas]);
+
   const calculator = useMemo(
-    () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
-    [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
+    () => node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId,
+    [node?.meta?.financialScorecardId, roleTree?.financialScorecardId]
   );
 
   const debounceMutation = debounce(updateIndicativeValuation, 500);
@@ -63,12 +64,12 @@ const BusinessValue = () => {
           },
           {
             onSuccess: () =>
-              notification.addNotification({
+              addNotification({
                 title: 'Successfully Saved',
                 severity: 'success',
               }),
             onError: () =>
-              notification.addNotification({
+              addNotification({
                 title: 'Failed to update financial analysis',
                 severity: 'error',
               }),
@@ -76,7 +77,7 @@ const BusinessValue = () => {
         ),
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, addNotification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('business-value');
@@ -115,7 +116,7 @@ const BusinessValue = () => {
               setTimeout(() => setFocus(name), 0);
             },
             onError: () =>
-              notification.addNotification({
+              addNotification({
                 title: 'Failed to refresh indicative valuation values',
                 severity: 'error',
               }),
@@ -125,7 +126,16 @@ const BusinessValue = () => {
     });
 
     return () => subscription.unsubscribe();
-  }, [application, calculator, debounceMutation, notification, setFocus, setValue, updateIndicativeValuation, watch]);
+  }, [
+    application,
+    calculator,
+    debounceMutation,
+    addNotification,
+    setFocus,
+    setValue,
+    updateIndicativeValuation,
+    watch,
+  ]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
@@ -134,7 +144,7 @@ const BusinessValue = () => {
       </PageHeader>
 
       <PageContent>
-        <BusinessValueContent control={control} calculator={calculator} isLoading={isLoading} />
+        <BusinessValueContent control={control} calculator={calculator} isLoading={isPending} />
       </PageContent>
 
       <FormulaDrawer />

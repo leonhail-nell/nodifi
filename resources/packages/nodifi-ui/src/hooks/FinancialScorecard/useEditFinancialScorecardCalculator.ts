@@ -20,7 +20,7 @@ export const useEditFinancialScorecardCalculator = () => {
         parties: data?.input?.selectedBusiness ? [data.input.selectedBusiness] : [],
       }),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

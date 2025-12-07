@@ -8,7 +8,8 @@ import { transformPeriodResponseData } from '@nodifi/utils';
 import { getYear } from 'date-fns';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router';
+import { useParams } from 'react-router-dom';
+import { useValidatedParams } from '../..';
 import { NumberOfPeriodsOptions } from '../../constants';
 import { useNotifications } from '../../providers';
 import {
@@ -16,7 +17,6 @@ import {
   financialScorecardCalculatorSchema,
   FinancialScorecardCalculatorSchemaType,
 } from '../../schemas';
-import { useBusiness } from '../CommercialLending/Discovery/useBusiness';
 import { useRoleTree } from '../CommercialLending/Discovery/useRoleTree';
 import { useNode } from '../useNode';
 import { useCreateFinancialScorecardCalculator } from './useCreateFinancialScorecardCalculator';
@@ -24,14 +24,14 @@ import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecard
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator';
 
 export const useFinancialScorecardForm = () => {
-  const { application, node: nodeId } = useParams();
+  const { application } = useValidatedParams(['application']);
+  const { node: nodeId } = useParams();
   const { addNotification } = useNotifications();
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
-  const { data: business } = useBusiness(application, node?.entity.id);
   const { data, isSuccess, isLoading } = useGetFinancialScorecardCalculator(
     application,
-    nodeId ? business?.financialScorecardId : roleTree?.financialScorecardId
+    nodeId ? node?.meta?.financialScorecardId : roleTree?.financialScorecardId
   );
   const { mutate: createCalculatorMutation } = useCreateFinancialScorecardCalculator();
   const { mutate: editCalculatorMutation } = useEditFinancialScorecardCalculator();
@@ -102,9 +102,9 @@ export const useFinancialScorecardForm = () => {
     () =>
       handleSubmit(
         (data) =>
-          business?.financialScorecardId || roleTree?.financialScorecardId
+          node?.meta?.financialScorecardId || roleTree?.financialScorecardId
             ? editCalculatorMutation(
-                { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
+                { application, calculator: node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId, data },
                 {
                   onSuccess: () =>
                     addNotification({
@@ -125,7 +125,7 @@ export const useFinancialScorecardForm = () => {
               ),
         (errors) => console.error('Form errors:', errors)
       )(),
-    [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, addNotification]
+    [application, node, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, addNotification]
   );
 
   return { methods, store, isLoading };

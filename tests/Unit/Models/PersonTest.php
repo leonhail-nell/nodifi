@@ -14,6 +14,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Calculator;
 use App\Models\Application\Commitment;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Employment;
@@ -1053,6 +1054,18 @@ it('identifies correct external link for a person', function (?Crm $crm, array $
         'expected' => null,
     ],
 ]);
+
+it('gets the financial scorecard for a person', function () {
+    $person = Person::factory()
+        ->for(Application::factory())
+        ->hasAttached(Calculator::factory())
+        ->hasAttached(Calculator::factory()->financialScorecard())
+        ->create();
+
+    expect($person)
+        ->calculators->count()->toBe(2)
+        ->financialScorecard()->id->toBe($person->calculators->first->isFinancialScorecard()->id);
+});
 
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [

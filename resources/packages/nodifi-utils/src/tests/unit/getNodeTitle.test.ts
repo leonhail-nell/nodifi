@@ -94,5 +94,7 @@ const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = {
   meta: {
     purpose: '',
     consolidatedGroupName: '',
+    financialScorecardId: '',
+    isRootNode: false,
   },
 };

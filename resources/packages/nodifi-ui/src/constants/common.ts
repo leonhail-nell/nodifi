@@ -158,6 +158,6 @@ export const PageOptionsDefault = [25, 50, 75, 100, 125, 150, 175, 200];
 export const PageRowDefault = 100;
 
 export const YesNoOptions = [
-  { label: 'No', value: false },
   { label: 'Yes', value: true },
+  { label: 'No', value: false },
 ] as const;

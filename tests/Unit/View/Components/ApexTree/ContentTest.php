@@ -30,7 +30,7 @@ describe('apextree content tests', function () {
                 acn: ''
             ),
             children: new DataCollection(NodeData::class, []),
-            meta: new MetaData(purpose: '', consolidatedGroupName: '', applicationType: null)
+            meta: new MetaData(purpose: '', consolidatedGroupName: '', isRootNode: false, financialScorecardId: '', applicationType: null)
         );
 
         $content = Content::fromNodeData($nodeData);
@@ -59,7 +59,7 @@ describe('apextree content tests', function () {
                 brokerAcknowledgementStatus: IndividualDetailsStatus::NotSent
             ),
             children: new DataCollection(NodeData::class, []),
-            meta: new MetaData(purpose: '', consolidatedGroupName: '', applicationType: null)
+            meta: new MetaData(purpose: '', consolidatedGroupName: '', isRootNode: false, financialScorecardId: '', applicationType: null)
         );
 
         $content = Content::fromNodeData($nodeData);

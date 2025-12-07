@@ -21,6 +21,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Partnership',
@@ -49,6 +51,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Trust',
@@ -77,6 +81,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Company',
@@ -105,6 +111,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: '03-2907-3014',
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Individual',
@@ -133,6 +141,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Trust',
@@ -161,6 +171,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: '5486 9106',
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Individual',
@@ -189,6 +201,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: '+61.2.5743.4873',
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Individual',
@@ -217,6 +231,8 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           mobileNumber: '03-2132-0306',
           meta: {
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
             purpose: '',
           },
           kindName: 'Individual',
@@ -376,18 +392,24 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
               meta: {
                 purpose: '',
                 consolidatedGroupName: '',
+                financialScorecardId: '',
+                isRootNode: false,
               },
             },
           ],
           meta: {
             purpose: '',
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
           },
         },
       ],
       meta: {
         purpose: '',
         consolidatedGroupName: '',
+        financialScorecardId: '',
+        isRootNode: false,
       },
     },
     {
@@ -438,6 +460,8 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
           meta: {
             purpose: '',
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
           },
         },
         {
@@ -467,12 +491,16 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
           meta: {
             purpose: '',
             consolidatedGroupName: '',
+            financialScorecardId: '',
+            isRootNode: false,
           },
         },
       ],
       meta: {
         purpose: '',
         consolidatedGroupName: '',
+        financialScorecardId: '',
+        isRootNode: false,
       },
     },
     {
@@ -502,11 +530,15 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
       meta: {
         purpose: '',
         consolidatedGroupName: '',
+        financialScorecardId: '',
+        isRootNode: false,
       },
     },
   ],
   meta: {
     purpose: '',
     consolidatedGroupName: '',
+    financialScorecardId: '',
+    isRootNode: false,
   },
 };

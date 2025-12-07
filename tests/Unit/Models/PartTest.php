@@ -62,4 +62,10 @@ describe(Part::class, function () {
 
         expect($part->isNotGuarantor())->toBe(true);
     });
+
+    it('identifies a non borrowing spouse part', function () {
+        $part = Part::factory()->nonBorrowingSpouse()->create();
+
+        expect($part->isNonBorrowingSpouse())->toBe(true);
+    });
 });

@@ -1405,12 +1405,6 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Data/Responses/MetaData.php
 
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/ApplicationForms/RoleTree/Data/Responses/MetaData.php
-
-		-
 			message: '#^Cannot access constant class on App\\Models\\Application\\Reference\|null\.$#'
 			identifier: classConstant.nonObject
 			count: 1

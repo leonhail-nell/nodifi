@@ -28,6 +28,7 @@ type NodeListProps = {
   nodeId: string;
   entityParentKindId: string;
   structureId?: string;
+  isRootNode?: boolean;
 };
 
 const ConsolidatedGroupList = () => {
@@ -96,7 +97,7 @@ const ApplicationList = () => {
   );
 };
 
-const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) => {
+const NodeList = ({ nodeId, entityParentKindId, structureId, isRootNode = false }: NodeListProps) => {
   const { application } = useApplicationNavigationContext();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
 
@@ -119,7 +120,13 @@ const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) =>
     if (isCommercial) {
       return ensurePersonOrBusinessKindId(entityParentKindId) === NodifiEnumKindsBusiness.Business
         ? CommercialLendingNodeBusinessNavigationItems
-        : CommercialLendingNodePeopleNavigationItems;
+        : CommercialLendingNodePeopleNavigationItems.filter((item) => {
+            if (!isRootNode && (item.route === 'financial-data' || item.route === 'financial-analysis')) {
+              return false;
+            }
+
+            return true;
+          });
     }
 
     if (isBusiness || isIndividualForBusiness) {
@@ -129,7 +136,7 @@ const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) =>
     }
 
     return [];
-  }, [isCommercial, isBusiness, entityParentKindId, isIndividualForBusiness]);
+  }, [isCommercial, isBusiness, isIndividualForBusiness, entityParentKindId, isRootNode]);
 
   if (!application?.applicationType) {
     throw new Error('Application type is required');
@@ -271,6 +278,7 @@ export const NavigationSidebar = () => {
               nodeId={node.id}
               structureId={structure?.id}
               entityParentKindId={node.entity.parentKind.id}
+              isRootNode={node.meta?.isRootNode}
             />
           ) : (
             <ApplicationList />

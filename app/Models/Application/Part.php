@@ -157,6 +157,11 @@ class Part extends Model implements FamResource
         return $this->kind_type === PartKind::applicant();
     }
 
+    public function isNonBorrowingSpouse(): bool
+    {
+        return $this->kind_type === PartKind::nonBorrowingSpouse();
+    }
+
     public function isKeyContact(): bool
     {
         return $this->kind_type === PartKind::keyContact();

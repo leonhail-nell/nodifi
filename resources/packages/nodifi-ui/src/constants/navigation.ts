@@ -152,6 +152,16 @@ export const CommercialLendingNodePeopleNavigationItems = [
     icon: BusinessOutlined,
   },
   {
+    route: 'financial-data',
+    title: 'Financial Data',
+    icon: AttachMoneyOutlined,
+  },
+  {
+    route: 'financial-analysis',
+    title: 'Financial Analysis',
+    icon: AnalyticsOutlined,
+  },
+  {
     route: 'income',
     title: 'Income',
     icon: AttachMoneyOutlined,

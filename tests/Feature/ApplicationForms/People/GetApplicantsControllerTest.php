@@ -74,3 +74,35 @@ it('only returns the primary applicant for commercial individual application', f
                 ->{0}->entity->id->toBe($application->primaryApplicant()->id);
         });
 });
+
+it('ignores any individual SPVs if attached to the loan', function () {
+    $actor = $this->resolveActor('user');
+
+    Passport::actingAs($actor);
+
+    $application = Application::factory()->commercialIndividual()->create([
+        'owner_user_id' => $actor->id,
+    ]);
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Part::specialPurposeVehicle())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Part::specialPurposeVehicle())
+        ->save();
+
+    getJson(route('api.v2.applications.forms.people.applicants', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(function ($response) use ($application) {
+            expect($response->json())
+                ->toHaveCount(1)
+                ->{0}->entity->id->toBe($application->primaryApplicant()->id);
+        });
+});

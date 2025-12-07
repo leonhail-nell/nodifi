@@ -608,6 +608,11 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         return ($this->date_of_birth->age ?? 0) >= 18;
     }
 
+    public function financialScorecard(): ?Calculator
+    {
+        return $this->calculators->first->isFinancialScorecard();
+    }
+
     public function scopePrimaryApplicant($query)
     {
         $query->whereHas('parentParts', function ($query) {
