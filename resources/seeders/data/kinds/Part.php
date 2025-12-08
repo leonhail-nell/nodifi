@@ -19,4 +19,6 @@ return [
     ['id' => '13', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Trustee'],
     ['id' => '14', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Key Contact'],
     ['id' => '15', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Special Purpose Vehicle'],
+    ['id' => '16', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Solicitor'],
+    ['id' => '17', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Accountant'],
 ];

@@ -89,13 +89,16 @@ class Part extends Model implements FamResource
         return $this->belongsTo(Kind::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\Models\Application\Loan|\App\Models\Application\Business|\App\Models\Application\Person|\App\Models\Application\Reference|\App\Models\Crm\Organisation|\App\Models\Crm\Individual, $this>
+     */
     public function parent(): MorphTo
     {
         return $this->morphTo(type: 'parent_partable_type', id: 'parent_partable_id');
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\Models\Application\Business|\App\Models\Application\Person|\App\Models\Application\Reference, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\Models\Application\Business|\App\Models\Application\Person|\App\Models\Application\Reference|\App\Models\Crm\Organisation|\App\Models\Crm\Individual, $this>
      */
     public function child(): MorphTo
     {

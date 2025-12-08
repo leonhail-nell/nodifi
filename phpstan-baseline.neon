@@ -1333,7 +1333,7 @@ parameters:
 			path: app/ApplicationForms/References/Data/Responses/ReferenceData.php
 
 		-
-			message: '#^Parameter \#1 \$parent of method App\\Nodifi\\Support\\AddApplicationPart\\AddApplicationPart\:\:to\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
+			message: '#^Parameter \#1 \$parent of method App\\Nodifi\\Support\\AddApplicationPart\\AddApplicationPart\:\:to\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/ApplicationForms/RoleTree/Controllers/AddBusinessToRoleTreeController.php
@@ -1345,7 +1345,7 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Controllers/AddBusinessToRoleTreeController.php
 
 		-
-			message: '#^Parameter \#1 \$parent of method App\\Nodifi\\Support\\AddApplicationPart\\AddApplicationPart\:\:to\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
+			message: '#^Parameter \#1 \$parent of method App\\Nodifi\\Support\\AddApplicationPart\\AddApplicationPart\:\:to\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/ApplicationForms/RoleTree/Controllers/AddPersonToRoleTreeController.php
@@ -1405,13 +1405,13 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Data/Responses/MetaData.php
 
 		-
-			message: '#^Cannot access constant class on App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access constant class on App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: classConstant.nonObject
 			count: 1
 			path: app/ApplicationForms/RoleTree/Data/Responses/NodeData.php
 
 		-
-			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 1
 			path: app/ApplicationForms/RoleTree/Data/Responses/NodeData.php
@@ -1441,7 +1441,7 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Data/Responses/RoleTreeData.php
 
 		-
-			message: '#^Property App\\ApplicationForms\\RoleTree\\Events\\BusinessAddedToRoleTree\:\:\$business \(App\\Models\\Application\\Business\) does not accept App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Property App\\ApplicationForms\\RoleTree\\Events\\BusinessAddedToRoleTree\:\:\$business \(App\\Models\\Application\\Business\) does not accept App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: app/ApplicationForms/RoleTree/Events/BusinessAddedToRoleTree.php
@@ -2989,61 +2989,61 @@ parameters:
 			path: app/Data/Applications/PurchaseData.php
 
 		-
-			message: '#^Cannot access property \$abn_number on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$abn_number on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$acn_number on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$acn_number on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$business_legal_name on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$business_legal_name on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 1
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$email on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$email on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 1
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$id on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$id on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$kind on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$kind on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot access property \$mobile_phone on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$mobile_phone on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 1
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot call method fullname\(\) on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot call method fullname\(\) on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Cannot call method parentParts\(\) on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot call method parentParts\(\) on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: method.nonObject
 			count: 2
 			path: app/Data/Applications/RoleData.php
@@ -3061,7 +3061,7 @@ parameters:
 			path: app/Data/Applications/RoleData.php
 
 		-
-			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Database\\Eloquent\\Relations\\MorphMany\<App\\Models\\Application\\Part, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\>\. Use \-\> instead\.$#'
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Database\\Eloquent\\Relations\\MorphMany\<App\\Models\\Application\\Part, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\>\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 2
 			path: app/Data/Applications/RoleData.php
@@ -3541,19 +3541,19 @@ parameters:
 			path: app/Documents/Jobs/SendPrivacyAndCreditGuideNotification.php
 
 		-
-			message: '#^Cannot access property \$current_address on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$current_address on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Enablement/Data/Responses/BusinessPartData.php
 
 		-
-			message: '#^Cannot access property \$display_name on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot access property \$display_name on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: property.nonObject
 			count: 4
 			path: app/Enablement/Data/Responses/BusinessPartData.php
 
 		-
-			message: '#^Cannot call method ownsProperty\(\) on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Cannot call method ownsProperty\(\) on App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: method.nonObject
 			count: 1
 			path: app/Enablement/Data/Responses/BusinessPartData.php
@@ -3589,7 +3589,7 @@ parameters:
 			path: app/Enablement/Http/Controllers/GetLoanDetailsController.php
 
 		-
-			message: '#^Parameter \#1 \$person of static method App\\Enablement\\Data\\IndividualDetailsData\:\:fromPerson\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference given\.$#'
+			message: '#^Parameter \#1 \$person of static method App\\Enablement\\Data\\IndividualDetailsData\:\:fromPerson\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Enablement/Http/Controllers/IndividualDetailsController.php
@@ -8965,7 +8965,7 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Asset.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$external_identifier\.$#'
+			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\:\:\$external_identifier\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicant.php
@@ -9025,13 +9025,13 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicant.php
 
 		-
-			message: '#^Parameter \#1 \$business of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Commercial\\AdditionalApplicant\:\:fromBusiness\(\) expects App\\Models\\Application\\Business, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
+			message: '#^Parameter \#1 \$business of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Commercial\\AdditionalApplicant\:\:fromBusiness\(\) expects App\\Models\\Application\\Business, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicant.php
 
 		-
-			message: '#^Parameter \#1 \$person of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Commercial\\AdditionalApplicant\:\:fromPerson\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
+			message: '#^Parameter \#1 \$person of static method App\\Lenders\\Integrations\\Pepper\\DataTransferObjects\\Commercial\\AdditionalApplicant\:\:fromPerson\(\) expects App\\Models\\Application\\Person, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicant.php
@@ -10411,7 +10411,7 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
 
 		-
-			message: '#^Parameter \#1 \$model of static method App\\Nodifi\\ModelStore\:\:remember\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
+			message: '#^Parameter \#1 \$model of static method App\\Nodifi\\ModelStore\:\:remember\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/DirectorsType.php
@@ -10669,12 +10669,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/PersonApplicantType.php
 
 		-
-			message: '#^Parameter \#1 \$model of static method App\\Nodifi\\ModelStore\:\:remember\(\) expects App\\Models\\Model, Illuminate\\Database\\Eloquent\\Model given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/PersonApplicantType.php
-
-		-
 			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Part\>\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
@@ -10729,7 +10723,7 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/TrustApplicantType.php
 
 		-
-			message: '#^Parameter \#1 \$model of static method App\\Nodifi\\ModelStore\:\:remember\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null given\.$#'
+			message: '#^Parameter \#1 \$model of static method App\\Nodifi\\ModelStore\:\:remember\(\) expects App\\Models\\Model, App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/TrusteesType.php
@@ -11491,6 +11485,12 @@ parameters:
 			path: app/Models/Application/AppObject.php
 
 		-
+			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\:\:\$kind_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Application/Application.php
+
+		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
 			identifier: method.notFound
 			count: 2
@@ -11551,7 +11551,7 @@ parameters:
 			path: app/Models/Application/Application.php
 
 		-
-			message: '#^Method App\\Models\\Application\\Application\:\:getPrimaryPerson\(\) should return App\\Models\\Application\\Person\|null but returns App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null\.$#'
+			message: '#^Method App\\Models\\Application\\Application\:\:getPrimaryPerson\(\) should return App\\Models\\Application\\Person\|null but returns App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Models/Application/Application.php
@@ -11665,7 +11665,7 @@ parameters:
 			path: app/Models/Application/Builders/EquifaxReportBuilder.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\:\:\$parentParts\.$#'
+			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\:\:\$parentParts\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Models/Application/Business.php
@@ -11674,12 +11674,6 @@ parameters:
 			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{class\-string\<T\>, ''from''\} given\.$#'
 			identifier: argument.type
 			count: 2
-			path: app/Models/Application/Business.php
-
-		-
-			message: '#^Parameter \#1 \$parent of method App\\Models\\Application\\Business\:\:detectCyclicDependency\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
-			identifier: argument.type
-			count: 1
 			path: app/Models/Application/Business.php
 
 		-
@@ -12073,7 +12067,13 @@ parameters:
 			path: app/Models/Application/Part.php
 
 		-
-			message: '#^Method App\\Models\\Application\\Part\:\:child\(\) should return Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference, \$this\(App\\Models\\Application\\Part\)\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<Illuminate\\Database\\Eloquent\\Model, \$this\(App\\Models\\Application\\Part\)\>\.$#'
+			message: '#^Method App\\Models\\Application\\Part\:\:child\(\) should return Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation, \$this\(App\\Models\\Application\\Part\)\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<Illuminate\\Database\\Eloquent\\Model, \$this\(App\\Models\\Application\\Part\)\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Application/Part.php
+
+		-
+			message: '#^Method App\\Models\\Application\\Part\:\:parent\(\) should return Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation, \$this\(App\\Models\\Application\\Part\)\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<Illuminate\\Database\\Eloquent\\Model, \$this\(App\\Models\\Application\\Part\)\>\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Models/Application/Part.php
@@ -12085,7 +12085,7 @@ parameters:
 			path: app/Models/Application/Part.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\:\:\$parentParts\.$#'
+			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\:\:\$parentParts\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Models/Application/Person.php
@@ -12100,12 +12100,6 @@ parameters:
 			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{class\-string\<T\>, ''from''\} given\.$#'
 			identifier: argument.type
 			count: 2
-			path: app/Models/Application/Person.php
-
-		-
-			message: '#^Parameter \#1 \$parent of method App\\Models\\Application\\Person\:\:detectCyclicDependency\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
-			identifier: argument.type
-			count: 1
 			path: app/Models/Application/Person.php
 
 		-
@@ -12259,14 +12253,8 @@ parameters:
 			path: app/Models/Application/Theme.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\:\:\$parentParts\.$#'
+			message: '#^Access to an undefined property App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\:\:\$parentParts\.$#'
 			identifier: property.notFound
-			count: 1
-			path: app/Models/Application/Trust.php
-
-		-
-			message: '#^Parameter \#1 \$parent of method App\\Models\\Application\\Trust\:\:detectCyclicDependency\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
-			identifier: argument.type
 			count: 1
 			path: app/Models/Application/Trust.php
 
@@ -13489,7 +13477,7 @@ parameters:
 			path: app/Nodifi/FillApplication/SimpleKyc.php
 
 		-
-			message: '#^Method App\\Nodifi\\FillApplication\\SimpleKyc\:\:findOrCreateRootBusiness\(\) should return App\\Models\\Application\\Business but returns App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\.$#'
+			message: '#^Method App\\Nodifi\\FillApplication\\SimpleKyc\:\:findOrCreateRootBusiness\(\) should return App\\Models\\Application\\Business but returns App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Nodifi/FillApplication/SimpleKyc.php
@@ -13501,7 +13489,13 @@ parameters:
 			path: app/Nodifi/FillApplication/SimpleKyc.php
 
 		-
-			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference,App\\Models\\Application\\Part\>\:\:associate\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation,App\\Models\\Application\\Part\>\:\:associate\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Nodifi/FillApplication/SimpleKyc.php
+
+		-
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation,App\\Models\\Application\\Part\>\:\:associate\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Nodifi/FillApplication/SimpleKyc.php
@@ -15895,18 +15889,6 @@ parameters:
 			path: app/Nodifi/Support/AddApplicationPart/AddApplicationPart.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:child\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Support/AddApplicationPart/AddApplicationPart.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Support\\HigherOrderTapProxy\<mixed\>\:\:save\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Support/AddApplicationPart/AddApplicationPart.php
-
-		-
 			message: '#^Call to function is_null\(\) with App\\Models\\Model will always evaluate to false\.$#'
 			identifier: function.impossibleType
 			count: 1
@@ -15914,6 +15896,18 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\BelongsTo\<App\\Models\\Application\\Kind,App\\Models\\Application\\Part\>\:\:associate\(\) expects App\\Models\\Application\\Kind\|int\|string\|null, App\\Nodifi\\Enum\\Kinds\\Part given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Nodifi/Support/AddApplicationPart/AddApplicationPart.php
+
+		-
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation,App\\Models\\Application\\Part\>\:\:associate\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null, App\\Models\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Nodifi/Support/AddApplicationPart/AddApplicationPart.php
+
+		-
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\MorphTo\<App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation,App\\Models\\Application\\Part\>\:\:associate\(\) expects App\\Models\\Application\\Business\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation\|null, App\\Models\\Model given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Nodifi/Support/AddApplicationPart/AddApplicationPart.php

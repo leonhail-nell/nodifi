@@ -103,6 +103,16 @@
         "name": "Special Purpose Vehicle",
         "id": "3-15",
         "children": []
+      },
+      {
+        "name": "Solicitor",
+        "id": "3-16",
+        "children": []
+      },
+      {
+        "name": "Accountant",
+        "id": "3-17",
+        "children": []
       }
     ]
   },

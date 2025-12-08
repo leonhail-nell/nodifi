@@ -15,6 +15,8 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPartException;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
+use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\Nodifi\Support\PartTree\PartTreeException;
 use Tests\TenantedTestCase;
@@ -433,3 +435,146 @@ it('prioritises parts', function () {
         ->get(1)->id->toBe($individual2->id)
         ->get(2)->id->toBe($individual1->id);
 });
+
+it('stops when a cyclic dependency is detected', function () {
+    $organisation1 = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    $part = AddCrmPart::make($organisation1->owningBrokerGroup)
+        ->add($organisation1)
+        ->to($organisation1)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $edges = PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Stop)
+        ->parts();
+
+    expect($edges)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($part->id)
+        ->get(0)->parent_partable_id->toBe($organisation1->id)
+        ->get(0)->child_partable_id->toBe($organisation1->id);
+});
+
+it('stops when a deep cyclic dependency is detected', function () {
+    $group = Group::factory()->create();
+
+    $organisation1 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+    $organisation2 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+    $organisation3 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+    $organisation4 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+
+    AddCrmPart::make($group)
+        ->add($organisation2)
+        ->to($organisation1)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    AddCrmPart::make($group)
+        ->add($organisation3)
+        ->to($organisation2)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    AddCrmPart::make($group)
+        ->add($organisation4)
+        ->to($organisation3)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    // Close the circle by linking org 4 back to org 1.
+    AddCrmPart::make($group)
+        ->add($organisation1)
+        ->to($organisation4)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $edges = PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Stop)
+        ->parts();
+
+    expect($edges)
+        ->toHaveCount(4);
+});
+
+it('continues when a cyclic dependency is detected', function () {
+    $organisation1 = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    $part = AddCrmPart::make($organisation1->owningBrokerGroup)
+        ->add($organisation1)
+        ->to($organisation1)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $edges = PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Continue, 4)
+        ->parts();
+
+    expect($edges)
+        ->toHaveCount(1) // This is "1" as we return unique graph edges.
+        ->get(0)->id->toBe($part->id)
+        ->get(0)->parent_partable_id->toBe($organisation1->id)
+        ->get(0)->child_partable_id->toBe($organisation1->id);
+});
+
+it('continues when a deep cyclic dependency is detected', function () {
+    $group = Group::factory()->create();
+
+    $organisation1 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+    $organisation2 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+    $organisation3 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+    $organisation4 = Organisation::factory()->ownedByBrokerGroup($group)->create();
+
+    AddCrmPart::make($group)
+        ->add($organisation2)
+        ->to($organisation1)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    AddCrmPart::make($group)
+        ->add($organisation3)
+        ->to($organisation2)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    AddCrmPart::make($group)
+        ->add($organisation4)
+        ->to($organisation3)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $edges = PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Continue, 3)
+        ->parts();
+
+    expect($edges)->toHaveCount(3);
+
+    $edges = PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Continue, 4)
+        ->parts();
+
+    expect($edges)->toHaveCount(3);
+
+    $edges = PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Continue, 2)
+        ->parts();
+
+    expect($edges)->toHaveCount(2);
+});
+
+it('requires a depth when cyclic dependencies are allowed', function () {
+    $organisation1 = Organisation::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    PartTree::make($organisation1)
+        ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Continue)
+        ->parts();
+})->throws(
+    exception: PartTreeException::class,
+    exceptionCode: PartTreeException::DEPTH_IS_REQUIRED,
+);

@@ -22,6 +22,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self trustee()
  * @method static self keyContact()
  * @method static self specialPurposeVehicle()
+ * @method static self solicitor()
+ * @method static self accountant()
  * @method static bool isPart(int|string $value = null)
  * @method static bool isApplicant(int|string $value = null)
  * @method static bool isBeneficialOwner(int|string $value = null)
@@ -37,6 +39,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isTrustee(int|string $value = null)
  * @method static bool isKeyContact(int|string $value = null)
  * @method static bool isSpecialPurposeVehicle(int|string $value = null)
+ * @method static bool isSolicitor(int|string $value = null)
+ * @method static bool isAccountant(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
@@ -60,6 +64,8 @@ class Part extends Kind
             'trustee' => '3-13',
             'keyContact' => '3-14',
             'specialPurposeVehicle' => '3-15',
+            'solicitor' => '3-16',
+            'accountant' => '3-17',
         ];
     }
 

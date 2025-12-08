@@ -23,6 +23,8 @@ class PartTreeException extends RuntimeException
 
     const TRAVERSAL_BETWEEN_UNRELATED_TREES = 4;
 
+    const DEPTH_IS_REQUIRED = 5;
+
     public static function cyclicDependency(Part $part, Person|Business|Organisation|Individual|Reference|null $entity): self
     {
         return new self(vsprintf('Cyclic dependency encountered in the Part Tree for part `%s` and node%s.', [
@@ -52,6 +54,14 @@ class PartTreeException extends RuntimeException
         return new self(
             "Part `{$part->id}` represents a traversal to a different part tree and cannot be followed.",
             static::TRAVERSAL_BETWEEN_UNRELATED_TREES,
+        );
+    }
+
+    public static function depthIsRequired(): self
+    {
+        return new self(
+            'A traversal depth must be specified when cyclic detection is disabled.',
+            static::DEPTH_IS_REQUIRED,
         );
     }
 

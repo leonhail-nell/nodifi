@@ -12,8 +12,9 @@ use App\Models\Application\Person;
 use App\Models\Application\Reference;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
-use App\Models\Model;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
+use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
 use Closure;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -21,10 +22,14 @@ use RuntimeException;
 
 final readonly class PartTree
 {
+    use InteractsWithPartTree;
+
     private Loan|Individual|Business|Person|Organisation|Reference $root;
 
     public function __construct(
         private readonly Application|Loan|Individual|Business|Person|Organisation|Reference $entity,
+        private CyclicDependencyStrategy $strategy = CyclicDependencyStrategy::Fail,
+        private ?int $depth = null,
     ) {
         $this->root = match (true) {
             $entity instanceof Application => $entity->loan ?: throw PartTreeException::applicationRequiresLoan($entity),
@@ -36,6 +41,22 @@ final readonly class PartTree
         Application|Loan|Individual|Business|Person|Organisation|Reference $entity,
     ): self {
         return new self($entity);
+    }
+
+    public function withCyclicDependencyStrategy(
+        CyclicDependencyStrategy $strategy,
+        ?int $depth = null,
+    ): self {
+        throw_if(
+            condition: $strategy === CyclicDependencyStrategy::Continue && is_null($depth),
+            exception: PartTreeException::depthIsRequired(),
+        );
+
+        return new self(
+            entity: $this->entity,
+            strategy: $strategy,
+            depth: $depth
+        );
     }
 
     /**
@@ -78,7 +99,7 @@ final readonly class PartTree
     public function entities(): Collection
     {
         return $this
-            ->childParts($this->root)
+            ->childPartsForModel($this->root)
             ->map(fn ($rootPart) => $this->traverse(
                 $rootPart,
                 fn (Part $part) => $part->child
@@ -122,7 +143,7 @@ final readonly class PartTree
     public function parts(): Collection
     {
         return $this
-            ->childParts($this->root)
+            ->childPartsForModel($this->root)
             ->map(fn ($rootPart) => $this->traverse(
                 $rootPart,
                 fn (Part $part) => $part
@@ -218,25 +239,39 @@ final readonly class PartTree
      *
      * https://en.wikipedia.org/wiki/Tree_traversal#Pre-order,_NLR
      */
-    private function traverse(Part $part, Closure $fn, array $visited = [], array $traveller = [])
-    {
+    private function traverse(
+        Part $part,
+        Closure $fn,
+        array $visited = [],
+        array $traveller = [],
+        int $depth = 1,
+    ) {
         $partKey = $part::class.$part->id;
         $entityKey = $part->child ? $part->child::class.$part->child->id : null;
-
-        // Detect cyclic dependencies to prevent infinite loops.
-        throw_if(
-            ($visited[$partKey] ?? false) || ($visited[$entityKey] ?? false),
-            PartTreeException::cyclicDependency($part, $part->child)
-        );
+        $isCyclicDependency = ($visited[$partKey] ?? false) || ($visited[$entityKey] ?? false);
 
         // Detect if we have moved to another application or group's part tree.
         throw_if(
-            filled($part->child) && $this->ownerId($part->child) !== $this->ownerId($this->root),
+            filled($part->child) && $this->ownerFingerprint($part->child) !== $this->ownerFingerprint($this->root),
             PartTreeException::traversalBetweenUnrelatedTrees($part),
         );
 
         // Process the node.
         $traveller[] = $fn($part);
+
+        // Throw on cyclic dependencies to prevent infinite loops.
+        throw_if(
+            $this->strategy === CyclicDependencyStrategy::Fail && $isCyclicDependency,
+            PartTreeException::cyclicDependency($part, $part->child)
+        );
+
+        // Stop on cyclic dependencies to prevent infinite loops.
+        if (
+            ($isCyclicDependency && $this->strategy === CyclicDependencyStrategy::Stop)
+            || (filled($depth) && $depth === $this->depth)
+        ) {
+            return $traveller;
+        }
 
         // Set cyclic dependency detection flags.
         $visited[$partKey] = true;
@@ -244,9 +279,9 @@ final readonly class PartTree
 
         // Process the children.
         $traveller = $this
-            ->childParts($part->child)
+            ->childPartsForModel($part->child)
             ->reduce(
-                fn ($acc, $child) => $this->traverse($child, $fn, $visited, $acc),
+                fn ($acc, $child) => $this->traverse($child, $fn, $visited, $acc, $depth + 1),
                 $traveller
             ) ?: $traveller;
 
@@ -255,33 +290,5 @@ final readonly class PartTree
         $visited[$entityKey] = false;
 
         return $traveller;
-    }
-
-    private function ownerId(Model $entity): string
-    {
-        return (string) match (true) {
-            $entity instanceof Application => $entity->id,
-            $entity instanceof Loan,
-            $entity instanceof Person,
-            $entity instanceof Business,
-            $entity instanceof Reference => $entity->application_id,
-            $entity instanceof Organisation,
-            $entity instanceof Individual => $entity->owning_broker_group_id,
-            default => '',
-        };
-    }
-
-    private function childParts(?Model $entity): Collection
-    {
-        return match (true) {
-            $entity instanceof Loan,
-            $entity instanceof Business,
-            $entity instanceof Organisation,
-            $entity instanceof Individual => $entity
-                ->childParts
-                ->sort(fn (Part $a, Part $b) => ($a->priority ?: INF) <=> ($b->priority ?: INF))
-                ->values(),
-            default => collect(),
-        };
     }
 }
