@@ -110,3 +110,23 @@ it('will handles different content structures', function (string $content, strin
         'expected' => '  OData  is  cool!  But  not  really ',
     ],
 ]);
+
+it('can create a note with super cool emojis in the subject', function () {
+    $this->actingAs($this->resolveActor('admin'));
+
+    $application = Application::factory()->owned()->create();
+
+    $this->postJson('/odata/Notes', [
+        'application_id' => $application->id,
+        'public' => true,
+        'created_by_id' => $application->owner_user_id,
+        'subject' => '😊 😀 OData 😁 is 😅 cool! 😊 But 😜 not 😟 really 😡',
+    ])->assertCreated();
+
+    assertDatabaseHas('notes', [
+        'application_id' => $application->id,
+        'public' => true,
+        'created_by_id' => $application->owner_user_id,
+        'subject' => '😊 😀 OData 😁 is 😅 cool! 😊 But 😜 not 😟 really 😡',
+    ]);
+});

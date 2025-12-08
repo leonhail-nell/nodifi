@@ -282,4 +282,43 @@ describe(CreateReferralNoteController::class, function () {
 
         Queue::assertNotPushed(SyncNoteToNodifiCrm::class);
     });
+
+    it('allows to create a note including emojis in the subject', function () {
+        Date::setTestNow('2025-01-01 00:00:00');
+
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'first_name' => 'test',
+            'last_name' => 'referrer',
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
+
+        $application = Application::factory()->approved()->create([
+            'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
+            'referred_by_id' => $user->id,
+        ]);
+
+        postJson(route('client.referrals.notes.create', [
+            'content' => 'This is a test',
+            'subject' => '🥳 It works!',
+            'referral' => $application->guid,
+        ]),
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ])->assertCreated();
+
+        assertDatabaseHas('notes', [
+            'created_by_id' => $user->id,
+            'application_id' => $application->id,
+            'public' => true,
+            'content' => 'This is a test',
+            'subject' => '🥳 It works!',
+        ]);
+    });
 });
