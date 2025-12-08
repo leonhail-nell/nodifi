@@ -367,7 +367,7 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 // New CRM
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateIndividual } from './useCreateIndividual';
-export { useGetDuplicates } from './useGetDuplicates';
+export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
 export { useGetIndividual } from './useGetIndividual';
 export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';

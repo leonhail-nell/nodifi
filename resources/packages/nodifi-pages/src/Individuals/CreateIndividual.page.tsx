@@ -11,7 +11,7 @@ import {
   PageTitle,
   useCreateIndividual,
   useDebounce,
-  useGetDuplicates,
+  useGetDuplicateIndividuals,
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
@@ -41,7 +41,7 @@ const CreateIndividual = () => {
   const debouncedIndividualFieldValues = useDebounce(individualFieldValues, 800);
   const duplicatesCheckedValue = watch('duplicatesChecked');
 
-  const { data: duplicateData, isFetching: isFetchingDuplicates } = useGetDuplicates({
+  const { data: duplicateData, isFetching: isFetchingDuplicates } = useGetDuplicateIndividuals({
     firstName: debouncedIndividualFieldValues.firstName,
     lastName: debouncedIndividualFieldValues.lastName,
     phone: debouncedIndividualFieldValues.phone,

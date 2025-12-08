@@ -33,6 +33,7 @@ export { fullAddressString } from './fullAddressString';
 export { generatePersonData } from './generatePersonData';
 export { generateQuarters } from './generateQuarters';
 export { calculateYearsToAdd, generateYearOptions } from './generateYearsOptions';
+export { getBirthdayMessage } from './getBirthdayMessage';
 export { getColorSwatches } from './getColorSwatches';
 export { getEquifaxDefaultAddressValues } from './getEquifaxDefaultAddressValues';
 export { getFileDetails } from './getFileDetails';

@@ -13,6 +13,10 @@ export const individuals = {
         path: 'edit',
         href: () => '/edit' as const,
       },
+      duplicates: {
+        path: 'duplicates',
+        href: (individual?: string) => `/individuals/${individual}/duplicates` as const,
+      },
       home: {
         path: 'home',
         href: (individual?: string) => `/individuals/${individual}/home` as const,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getOrdinalSuffix } from '../../getOrdinalSuffix';
 
-describe('getPercentageFees function', () => {
+describe('getOrdinalSuffix function', () => {
   it('should return correct number suffix', () => {
     expect(getOrdinalSuffix(1)).toEqual('st');
     expect(getOrdinalSuffix(2)).toEqual('nd');

@@ -630,7 +630,6 @@ export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.c
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsForm.component';
 export { IndividualApplicationsTable } from './Individuals/IndividualApplicationsTable.component';
-export { IndividualBirthdayAlert } from './Individuals/IndividualBirthdayAlert.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
 export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetails.component';
 export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRelatedApplicationsTable.component';
@@ -897,6 +896,7 @@ export { LayoutGridItem } from './common/LayoutGrid/LayoutGridItem';
 // common > Page components
 export { PageActions } from './common/Page/PageActions.component';
 export { PageActionsMobile } from './common/Page/PageActionsMobile.component';
+export { PageAlert } from './common/Page/PageAlert.component';
 export { PageContainer } from './common/Page/PageContainer.component';
 export { PageContent } from './common/Page/PageContent.component';
 export { PageContentActions } from './common/Page/PageContentActions.component';
