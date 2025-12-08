@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
-
 use App\ApplicationForms\CommercialScenarios\Controllers\UpdateScenarioController;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -196,16 +196,25 @@ describe(UpdateScenarioController::class, function () {
             );
     });
 
-    it('syncs businesses', function () {
+    it('syncs different scorecard entities to the scenario', function () {
+        $business = Business::factory()
+            ->has(Calculator::factory()->for($this->application)->financialScorecard())
+            ->for($this->application)
+            ->create();
+        $person = Person::factory()
+            ->has(Calculator::factory()->for($this->application)->financialScorecard())
+            ->for($this->application)
+            ->create();
+
         patchJson(
             uri: route('api.v2.applications.forms.commercial-scenarios.update', [
                 'application' => $this->application->guid,
                 'commercialScenario' => $this->scenario->id,
             ]),
             data: [
-                'debtServicingBusinesses' => [
-                    $business1 = Business::factory()->for($this->application)->create()->id,
-                    $business2 = Business::factory()->for($this->application)->create()->id,
+                'debtServicingScorecards' => [
+                    $scorecard1 = $business->financialScorecard()->id,
+                    $scorecard2 = $person->financialScorecard()->id,
                 ],
             ]
         )
@@ -221,25 +230,111 @@ describe(UpdateScenarioController::class, function () {
         )
             ->assertOk();
 
-        expect($this->scenario->refresh()->businesses)
-            ->toHaveCount(2)
-            ->first()->id->toBe($business1)
-            ->last()->id->toBe($business2);
+        expect($this->scenario->refresh())
+            ->businesses->toHaveCount(1)
+            ->people->toHaveCount(1)
+            ->businesses->first()->financialScorecard()->id->toBe($scorecard1)
+            ->people->first()->financialScorecard()->id->toBe($scorecard2);
     });
 
-    it('removes businesses', function () {
+    it('syncs multiple scorecard business entities to the scenario', function () {
+        $business = Business::factory()
+            ->has(Calculator::factory()->for($this->application)->financialScorecard())
+            ->for($this->application)
+            ->create();
+
+        $business2 = Business::factory()
+            ->has(Calculator::factory()->for($this->application)->financialScorecard())
+            ->for($this->application)
+            ->create();
+
         patchJson(
             uri: route('api.v2.applications.forms.commercial-scenarios.update', [
                 'application' => $this->application->guid,
                 'commercialScenario' => $this->scenario->id,
             ]),
             data: [
-                'debtServicingBusinesses' => null,
+                'debtServicingScorecards' => [
+                    $scorecard1 = $business->financialScorecard()->id,
+                    $scorecard2 = $business2->financialScorecard()->id,
+                ],
             ]
         )
             ->assertOk();
 
-        expect($this->scenario->refresh()->businesses)
-            ->toHaveCount(0);
+        // Updates without the payload should leave the businesses alone.
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: []
+        )
+            ->assertOk();
+
+        expect($this->scenario->refresh())
+            ->businesses->toHaveCount(2)
+            ->people->toHaveCount(0)
+            ->businesses->first()->financialScorecard()->id->toBe($scorecard1)
+            ->businesses->last()->financialScorecard()->id->toBe($scorecard2);
+    });
+
+    it('syncs multiple scorecard person entities to the scenario', function () {
+        $person = Person::factory()
+            ->has(Calculator::factory()->for($this->application)->financialScorecard())
+            ->for($this->application)
+            ->create();
+
+        $person2 = Person::factory()
+            ->has(Calculator::factory()->for($this->application)->financialScorecard())
+            ->for($this->application)
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: [
+                'debtServicingScorecards' => [
+                    $scorecard1 = $person->financialScorecard()->id,
+                    $scorecard2 = $person2->financialScorecard()->id,
+                ],
+            ]
+        )
+            ->assertOk();
+
+        // Updates without the payload should leave the businesses alone.
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: []
+        )
+            ->assertOk();
+
+        expect($this->scenario->refresh())
+            ->businesses->toHaveCount(0)
+            ->people->toHaveCount(2)
+            ->people->first()->financialScorecard()->id->toBe($scorecard1)
+            ->people->last()->financialScorecard()->id->toBe($scorecard2);
+    });
+
+    it('removes scorecards', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: [
+                'debtServicingScorecards' => null,
+            ]
+        )
+            ->assertOk();
+
+        expect($this->scenario->refresh())
+            ->people->toHaveCount(0)
+            ->businesses->toHaveCount(0);
     });
 });

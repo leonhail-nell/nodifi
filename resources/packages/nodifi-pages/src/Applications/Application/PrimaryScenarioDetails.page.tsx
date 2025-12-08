@@ -8,20 +8,21 @@ import {
   useDebtServicingRatios,
   UseOfFundsTable,
   usePrimaryScenario,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const PrimaryScenarioDetails = () => {
-  const { application } = useParams();
+  const { application } = useValidatedParams(['application']);
   const navigate = useNavigate();
   const { data: scenario, isLoading: primaryScenarioIsLoading, isError } = usePrimaryScenario(application);
-  const { data: availableScorecards } = useAvailableScorecards(application, scenario?.id);
+  const { data: availableScorecards } = useAvailableScorecards(application);
   const { data: debtRatios } = useDebtServicingRatios({
     application,
     scenario: scenario?.id,
     data: {
       debtServicingMethod: scenario?.debtServicingMethod ?? null,
-      debtServicingBusinesses: scenario?.debtServicingBusinesses?.map((business) => business.id) ?? [],
+      debtServicingScorecards: scenario?.debtServicingScorecards?.map((scorecard) => scorecard.scorecardId) ?? [],
     },
   });
 

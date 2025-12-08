@@ -77,7 +77,7 @@ export const editScenarioSchema = z.object({
   proposedPricing: z.string(),
   recommendations: z.string(),
   debtServicingMethod: z.nativeEnum(EnumsCommercialLendingDebtServicingMethod).or(z.null()),
-  debtServicingBusinesses: z.array(z.string()),
+  debtServicingScorecards: z.array(z.string()),
   isPrimary: z.boolean().optional(),
 });
 

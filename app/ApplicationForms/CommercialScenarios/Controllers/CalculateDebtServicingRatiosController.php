@@ -8,40 +8,48 @@ use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatio
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
 use App\ApplicationForms\CommercialScenarios\Requests\DebtServicingRatioRequest;
 use App\Enums\CommercialLending\DebtServicingMethod;
-use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
+use App\Models\Application\Person;
 use App\Nodifi\Support\PartTree\PartTree;
 
-class CalculateDebtServicingRatiosController extends Controller
+final readonly class CalculateDebtServicingRatiosController
 {
     public function __invoke(
-        CalculateDebtServicingRatios $calculateDebtServicingRatios,
+        DebtServicingRatioRequest $request,
         Application $application,
         CommercialScenario $commercialScenario,
-        DebtServicingRatioRequest $request,
+        CalculateDebtServicingRatios $calculateDebtServicingRatios,
     ) {
-        $selectedBusinesses = $request->input('debtServicingBusinesses')
-            ?: PartTree::make($application)->businesses()->pluck('id');
+        $selectedScorecards = $request->collect('debtServicingScorecards')->isNotEmpty()
+            ? Calculator::whereIn(
+                'id',
+                $request->input('debtServicingScorecards', []),
+            )->get()
+            : PartTree::make($application)
+                ->entities()
+                ->filter(fn ($entity) => $entity instanceof Business || $entity instanceof Person)
+                ->map->financialScorecard()
+                ->filter()
+                ->values();
 
-        $calculators = $application->loan?->hasConsolidatedGroup()
+        if ($application->loan?->hasConsolidatedGroup()
             && $request->enum('debtServicingMethod', DebtServicingMethod::class) === DebtServicingMethod::ConsolidatedGroup
-            ? Calculator::financialScorecards()
+        ) {
+            $selectedScorecards = collect(Calculator::financialScorecards()
                 ->forApplication($application)
                 ->forConsolidatedGroup()
                 ->latest()
                 ->take(1)
                 ->get()
-            : Calculator::financialScorecards()
-                ->forApplication($application)
-                ->forBusinesses(...$selectedBusinesses)
-                ->get()
-                ->filter->isForBusiness();
+            );
+        }
 
-        return response(
-            DebtServicingRatioOutput::from(
-                $calculateDebtServicingRatios($commercialScenario, $calculators->map->input)
+        return response()->json(
+            DebtServicingRatioOutput::fromDebtServicingRatios(
+                $calculateDebtServicingRatios->__invoke(scenario: $commercialScenario, scorecards: $selectedScorecards->map->input)
             )
         );
     }

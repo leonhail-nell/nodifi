@@ -34,10 +34,7 @@ use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasControlle
 use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
 use App\Calculators\Controllers\CalculatorApplicantsController;
 use App\Calculators\Controllers\CalculatorController;
-use App\Calculators\FinancialScorecards\Controllers\AnnualiseFinancialPeriodController;
-use App\Calculators\FinancialScorecards\Controllers\CalculateFinancialScorecardController;
-use App\Calculators\FinancialScorecards\Controllers\CalculateIndicativeValuation;
-use App\Calculators\FinancialScorecards\Controllers\FinancialAnalysisController;
+use App\Calculators\FinancialScorecards\Controllers as FinancialScorecards;
 use App\Calculators\LoanCalculators\Controllers as LoanCalculators;
 use App\Calculators\LoanCalculators\Controllers\DownloadAmortisationScheduleCsvController;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\CalculatePropertyDevelopmentFundingWorksheetController;
@@ -352,7 +349,6 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::patch('{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
                     Route::delete('/{commercialScenario:id}', CommercialScenarios\DeleteScenarioController::class)->name('destroy');
                     Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
-                    Route::get('{commercialScenario:id}/available-scorecards', CommercialScenarios\GetAvailableScorecardsController::class)->name('available-scorecards');
                     Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
                     Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
                     Route::get('{commercialScenario:id}/available-securities-owners', CommercialScenarios\GetAvailableScenarioSecuritiesOwners::class)->name('available-securities-owners');
@@ -394,17 +390,18 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::prefix('calculators')->name('calculators.')->group(function () {
                     Route::get('/', [CalculatorController::class, 'index'])->name('index');
                     Route::post('/', [CalculatorController::class, 'store'])->name('store');
+                    Route::get('/available-scorecards', FinancialScorecards\GetAvailableScorecardsController::class)->name('available-scorecards');
                     Route::get('{calculator:id}', [CalculatorController::class, 'show'])->name('show');
                     Route::patch('{calculator:id}', [CalculatorController::class, 'update'])->name('update');
                     Route::delete('{calculator:id}', [CalculatorController::class, 'destroy'])->name('destroy');
                 });
 
                 Route::prefix('discovery')->name('discovery.')->group(function () {
-                    Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'show'])
+                    Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialScorecards\FinancialAnalysisController::class, 'show'])
                         ->name('financial-analysis.show');
-                    Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
+                    Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialScorecards\FinancialAnalysisController::class, 'update'])
                         ->name('financial-analysis.update');
-                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', CalculateIndicativeValuation::class)
+                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', FinancialScorecards\CalculateIndicativeValuation::class)
                         ->name('calculate-indicative-valuation');
                 });
 
@@ -758,9 +755,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             ->name('property-development-funding-worksheet');
         Route::post('property-development-funding-worksheet/download', DownloadPropertyDevelopmentFundingWorksheetController::class)
             ->name('property-development-funding-worksheet.download');
-        Route::post('financial-scorecard', CalculateFinancialScorecardController::class)
+        Route::post('financial-scorecard', FinancialScorecards\CalculateFinancialScorecardController::class)
             ->name('financial-scorecard');
-        Route::post('financial-scorecard/annualise', AnnualiseFinancialPeriodController::class)
+        Route::post('financial-scorecard/annualise', FinancialScorecards\AnnualiseFinancialPeriodController::class)
             ->name('annualise-financial-period');
         Route::post('weighted-average-lease-expiry', CalculateWaleController::class)
             ->name('weighted-average-lease-expiry');

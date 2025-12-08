@@ -7,9 +7,11 @@ namespace Tests\Unit\Models;
 use App\Enums\CommercialLending\FacilityType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Tests\TenantedTestCase;
@@ -152,5 +154,63 @@ describe(CommercialScenario::class, function () {
         expect($scenario->totalProposedAmountFinanced->toFloat())->toBe(3_000_000.0);
         expect($scenario->totalProposedMonthlyRepayment->toFloat())->toBe(3_600_000.0);
         expect($scenario->totalFacilityCount)->toBe(9);
+    });
+
+    it('retrieves the scorecards from attach business and people entities', function () {
+        $scenario = CommercialScenario::factory()
+            ->for($application = Application::factory())
+            ->create();
+
+        $person = Person::factory()
+            ->has(Calculator::factory()->for($application)->financialScorecard())
+            ->for($application)
+            ->create();
+
+        $personNoScorecard = Person::factory()
+            ->for($application)
+            ->create();
+
+        $business = Business::factory()
+            ->has(Calculator::factory()->for($application)->financialScorecard())
+            ->for($application)
+            ->create();
+
+        $scenario->people()->sync([$person->id, $personNoScorecard->id]);
+        $scenario->businesses()->attach($business->id);
+
+        expect($scenario->debt_servicing_financial_scorecards->count())
+            ->toBe(2)
+            ->and($scenario->debt_servicing_financial_scorecards->pluck('id')->toArray())
+            ->toEqual([
+                $person->financialScorecard()->id,
+                $business->financialScorecard()->id,
+            ]);
+    });
+
+    it('handles when no scorecards are present on attached entities', function () {
+        $scenario = CommercialScenario::factory()
+            ->for($application = Application::factory())
+            ->create();
+
+        $person = Person::factory()
+            ->for($application)
+            ->create();
+
+        $business = Business::factory()
+            ->for($application)
+            ->create();
+
+        $scenario->people()->sync([$person->id]);
+        $scenario->businesses()->attach($business->id);
+
+        expect($scenario->debt_servicing_financial_scorecards->count())->toBe(0);
+    });
+
+    it('handles when no businesses or people scorecards are present', function () {
+        $scenario = CommercialScenario::factory()
+            ->for($application = Application::factory())
+            ->create();
+
+        expect($scenario->debt_servicing_financial_scorecards->count())->toBe(0);
     });
 });

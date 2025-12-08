@@ -29,15 +29,16 @@ import {
   useScenario,
   useSetPrimaryScenario,
   useUpdateScenario,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { getServerError } from '@nodifi/utils';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const EditScenario = () => {
-  const { application, scenario: scenarioId } = useParams();
+  const { application, scenario: scenarioId } = useValidatedParams(['application', 'scenario']);
   const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -50,7 +51,7 @@ const EditScenario = () => {
   const { data: scenario, isLoading: scenarioIsLoading } = useScenario(application, scenarioId, {
     useErrorBoundary: true,
   });
-  const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
+  const { data: availableScorecards } = useAvailableScorecards(application);
   const { mutate: setPrimaryScenario, isPending: isSetPrimaryScenarioLoading } = useSetPrimaryScenario();
 
   const { mutate: updateScenario, isPending: updateScenarioLoading } = useUpdateScenario();
@@ -60,10 +61,13 @@ const EditScenario = () => {
   const isPrimaryScenarioAccessible = useMemo(() => currentUser?.user.features.primaryScenarios, [currentUser]);
 
   const [formState, setFormState] = useState<
-    Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingBusinesses'>
+    Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingScorecards'>
   >({
     debtServicingMethod: scenario?.debtServicingMethod ?? null,
-    debtServicingBusinesses: scenario?.debtServicingBusinesses?.map((business) => business.id) ?? [],
+    debtServicingScorecards:
+      scenario?.debtServicingScorecards?.map(
+        (scorecard: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData) => scorecard.scorecardId
+      ) ?? [],
   });
   const { data: debtRatios } = useDebtServicingRatios({
     application,
@@ -81,7 +85,7 @@ const EditScenario = () => {
       proposedPricing: '',
       recommendations: '',
       debtServicingMethod: null,
-      debtServicingBusinesses: [],
+      debtServicingScorecards: [],
     },
     ...(scenario
       ? {
@@ -96,7 +100,9 @@ const EditScenario = () => {
             debtServicingMethod: scenario.hasConsolidatedGroup
               ? scenario.debtServicingMethod
               : EnumsCommercialLendingDebtServicingMethod.SelectBusinesses,
-            debtServicingBusinesses: scenario.debtServicingBusinesses.map((business) => business.id),
+            debtServicingScorecards: scenario.debtServicingScorecards.map(
+              (scorecard: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData) => scorecard.scorecardId
+            ),
             isPrimary: scenario.isPrimary,
           },
         }
@@ -267,7 +273,7 @@ const EditScenario = () => {
           (values) => {
             setFormState({
               debtServicingMethod: values?.debtServicingMethod ?? null,
-              debtServicingBusinesses: values?.debtServicingBusinesses ?? [],
+              debtServicingScorecards: values?.debtServicingScorecards ?? [],
             });
           },
           (errors) => console.error('Form errors: ', errors)
@@ -325,7 +331,6 @@ const EditScenario = () => {
           <EditScenarioForm
             control={control}
             scenario={scenario}
-            debtServicingBusinesses={scenario?.debtServicingBusinesses}
             register={register}
             availableScorecards={availableScorecards}
             debtRatios={debtRatios}

@@ -8,19 +8,30 @@ use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioDa
 use App\ApplicationForms\CommercialScenarios\Requests\UpdateScenarioRequest;
 use App\ApplicationForms\Data\Models\UpdateCommercialScenarioData;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use Illuminate\Validation\ValidationException;
 
-class UpdateScenarioController
+final readonly class UpdateScenarioController
 {
     public function __invoke(
         UpdateScenarioRequest $request,
         Application $application,
         CommercialScenario $commercialScenario,
     ) {
-        if ($request->has('debtServicingBusinesses')) {
+        if ($request->has('debtServicingScorecards')) {
+            [$businessCalculators, $personCalculators] = Calculator::whereKey($request->input('debtServicingScorecards', []))
+                ->get()
+                ->partition(
+                    fn (Calculator $calculator) => $calculator->isForBusiness()
+                );
+
             $commercialScenario->businesses()->sync(
-                $request->input('debtServicingBusinesses', [])
+                $businessCalculators?->map->businesses->flatten()->pluck('id')->all() ?: []
+            );
+
+            $commercialScenario->people()->sync(
+                $personCalculators?->map->people->flatten()->pluck('id')->all() ?: []
             );
         }
 
@@ -36,7 +47,7 @@ class UpdateScenarioController
             ValidationException::withMessages(['primary-scenarios' => "Primary scenarios only allow for new funding or refinancing through a single lender. Any additional funds or updated facilities must also come from this sole lender if their proposed value isn't $0."])
         );
 
-        return CommercialScenarioData::from(
+        return CommercialScenarioData::fromCommercialScenario(
             tap($commercialScenario)->update(
                 UpdateCommercialScenarioData::from($request)->toArray()
             )

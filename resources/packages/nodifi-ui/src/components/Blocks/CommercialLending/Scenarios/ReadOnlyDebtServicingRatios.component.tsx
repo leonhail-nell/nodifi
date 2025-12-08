@@ -9,13 +9,13 @@ import { ServiceRatiosTable } from './ServiceRatiosTable.component';
 
 interface ReadOnlyDebtServicingRatiosProps {
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
-  scorecards?: App.ApplicationForms.Data.Responses.BusinessData[];
+  scorecards?: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData[];
 }
 
 export const ReadOnlyDebtServicingRatios = ({ debtRatios, scorecards }: ReadOnlyDebtServicingRatiosProps) => {
   const [openFormulas] = useModal(Modal.FormulaDrawer);
 
-  const businessName = useMemo(() => scorecards?.map((entity) => entity.name), [scorecards]);
+  const businessName = useMemo(() => scorecards?.map((scorecard) => scorecard.entityName), [scorecards]);
 
   return (
     <Stack spacing={3}>

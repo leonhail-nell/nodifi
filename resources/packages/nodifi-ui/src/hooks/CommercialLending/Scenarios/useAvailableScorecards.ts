@@ -1,11 +1,11 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useAvailableScorecards = (application?: string, scenario?: string) => {
+export const useAvailableScorecards = (application?: string) => {
   return useQuery({
-    queryKey: ['applications', application, 'forms', 'commercial-scenarios', scenario, 'available-scorecards'],
-    queryFn: (): Promise<App.ApplicationForms.Data.Responses.BusinessData[]> =>
-      clientApi.get(`applications/${application}/forms/commercial-scenarios/${scenario}/available-scorecards`),
-    enabled: !!application && !!scenario,
+    queryKey: ['applications', application, 'forms', 'calculators', 'available-scorecards'],
+    queryFn: (): Promise<App.Calculators.FinancialScorecards.Data.Responses.ScorecardData[]> =>
+      clientApi.get(`applications/${application}/forms/calculators/available-scorecards`),
+    enabled: !!application,
   });
 };

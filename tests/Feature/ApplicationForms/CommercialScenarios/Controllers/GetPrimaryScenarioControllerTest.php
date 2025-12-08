@@ -9,6 +9,7 @@ use App\ApplicationForms\CommercialScenarios\Controllers\GetScenarioController;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
@@ -32,6 +33,10 @@ beforeEach(function () {
         )
         ->hasAttached($this->business = Business::factory()
             ->for($this->application)
+            ->has(Calculator::factory()
+                ->forApplication()
+                ->financialScorecard()
+            )
             ->create())
         ->withEntity()
         ->create();
@@ -67,7 +72,7 @@ describe(GetScenarioController::class, function () {
                 expect($response)->toHaveDataStructure(CommercialScenarioData::class)
                     ->and($response->json())
                     ->id->toBe($this->scenario->id)
-                    ->debtServicingBusinesses->toHaveCount(1)
+                    ->debtServicingScorecards->toHaveCount(1)
                     ->hasConsolidatedGroup->toBeFalse()
                     ->entities->toHaveCount(1);
             });

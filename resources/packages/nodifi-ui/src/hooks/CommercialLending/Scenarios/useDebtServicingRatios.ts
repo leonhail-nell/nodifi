@@ -5,7 +5,7 @@ import { EditScenarioSchemaType } from '../../../schemas';
 interface DebtServicingRatiosParams {
   application?: string;
   scenario?: string;
-  data: Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingBusinesses'>;
+  data: Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingScorecards'>;
 }
 
 export const useDebtServicingRatios = (data?: DebtServicingRatiosParams) => {

@@ -1,5 +1,6 @@
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Modal } from '../../../../constants';
@@ -13,7 +14,7 @@ import { ServiceRatiosTable } from './ServiceRatiosTable.component';
 
 interface DebtServicingRatiosProps {
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
-  scorecards?: App.ApplicationForms.Data.Responses.BusinessData[];
+  scorecards?: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData[];
   hasConsolidatedGroup?: boolean;
   hasSummarisedFinancials?: boolean;
 }
@@ -27,7 +28,7 @@ export const DebtServicingRatios = ({
   const { control, watch } = useFormContext<EditScenarioSchemaType>();
   const [openFormulas] = useModal(Modal.FormulaDrawer);
   const debtServicingMethod = watch('debtServicingMethod');
-  const selectedScorecards = watch('debtServicingBusinesses');
+  const selectedScorecards = watch('debtServicingScorecards');
 
   return (
     <Stack spacing={3}>
@@ -48,7 +49,7 @@ export const DebtServicingRatios = ({
               <ToggleButtonField id={'debtServicingMethod'} name={'debtServicingMethod'} control={control} exclusive>
                 {Object.values(EnumsCommercialLendingDebtServicingMethod).map((value) => (
                   <ToggleButton key={value} value={value}>
-                    {value}
+                    {t(value, { ns: 'commercialDebtServicingMethod' })}
                   </ToggleButton>
                 ))}
               </ToggleButtonField>
@@ -59,24 +60,24 @@ export const DebtServicingRatios = ({
         {(debtServicingMethod === EnumsCommercialLendingDebtServicingMethod.SelectBusinesses ||
           !hasConsolidatedGroup) && (
           <FieldWrapper
-            fieldId={'debtServicingBusinesses'}
+            fieldId={'debtServicingScorecards'}
             label={'Select Servicing Scorecard'}
             helpText={'Servicing ratios will be calculated based on the scorecard selected.'}
             renderField={(error) => (
               <Controller
                 control={control}
-                name={'debtServicingBusinesses'}
+                name={'debtServicingScorecards'}
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
-                    id={'debtServicingBusinesses'}
+                    id={'debtServicingScorecards'}
                     ChipProps={{ size: 'small' }}
                     onChange={(_, data) => {
-                      onChange(data?.map((item) => item.id) ?? []);
+                      onChange(data?.map((item) => item.scorecardId) ?? []);
                     }}
-                    value={scorecards.filter((scorecard) => value.includes(scorecard.id))}
-                    getOptionKey={(option) => option.id}
-                    getOptionLabel={(option) => option.name}
-                    isOptionEqualToValue={(option, value) => option.id === value.id}
+                    value={scorecards.filter((scorecard) => value.includes(scorecard.scorecardId))}
+                    getOptionKey={(option) => option.scorecardId}
+                    getOptionLabel={(option) => option.entityName}
+                    isOptionEqualToValue={(option, value) => option.scorecardId === value.scorecardId}
                     options={scorecards ?? []}
                     renderInput={(params) => (
                       <TextField

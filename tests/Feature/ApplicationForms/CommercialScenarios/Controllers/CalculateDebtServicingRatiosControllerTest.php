@@ -76,7 +76,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ]),
             [
                 'debtServicingMethod' => null,
-                'debtServicingBusinesses' => null,
+                'debtServicingScorecards' => null,
             ],
             $this->authenticateAsActor()
         )
@@ -102,7 +102,11 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
+                'debtServicingScorecards' => Calculator::financialScorecards()
+                    ->forApplication($this->application)
+                    ->forBusinesses(...$this->businesses)
+                    ->pluck('id')
+                    ->all(),
             ],
             $this->authenticateAsActor()
         )
@@ -138,7 +142,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => [],
+                'debtServicingScorecards' => [],
             ],
             $this->authenticateAsActor()
         )
@@ -176,7 +180,11 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
+                'debtServicingScorecards' => Calculator::financialScorecards()
+                    ->forApplication($this->application)
+                    ->forBusinesses(...$this->businesses)
+                    ->pluck('id')
+                    ->all(),
             ],
             $this->authenticateAsActor()
         )
@@ -206,7 +214,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::ConsolidatedGroup,
-                'debtServicingBusinesses' => null,
+                'debtServicingScorecards' => null,
             ],
             $this->authenticateAsActor()
         )
@@ -236,7 +244,11 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
+                'debtServicingScorecards' => Calculator::financialScorecards()
+                    ->forApplication($this->application)
+                    ->forBusinesses(...$this->businesses)
+                    ->pluck('id')
+                    ->all(),
             ],
             $this->authenticateAsActor()
         )
@@ -315,7 +327,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => [],
+                'debtServicingScorecards' => [],
             ],
             $this->authenticateAsActor()
         )

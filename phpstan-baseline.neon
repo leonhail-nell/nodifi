@@ -715,12 +715,6 @@ parameters:
 			path: app/ApplicationForms/CommercialScenarios/Actions/CalculateDebtServicingRatios.php
 
 		-
-			message: '#^Parameter \#1 \$content of function response expects array\|Illuminate\\Contracts\\View\\View\|string\|null, App\\ApplicationForms\\CommercialScenarios\\Data\\Responses\\DebtServicingRatios\\DebtServicingRatioOutput given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Controllers/CalculateDebtServicingRatiosController.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
@@ -741,12 +735,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$entity of static method App\\Nodifi\\Support\\PartTree\\PartTree\:\:make\(\) expects App\\Models\\Application\\Application\|App\\Models\\Application\\Business\|App\\Models\\Application\\Loan\|App\\Models\\Application\\Person\|App\\Models\\Application\\Reference\|App\\Models\\Crm\\Individual\|App\\Models\\Crm\\Organisation, App\\Models\\Application\\Application\|null given\.$#'
 			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Data/Responses/CommercialScenarioData.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
 			count: 1
 			path: app/ApplicationForms/CommercialScenarios/Data/Responses/CommercialScenarioData.php
 

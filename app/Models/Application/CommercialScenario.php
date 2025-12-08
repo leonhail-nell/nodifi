@@ -24,6 +24,7 @@ use Illuminate\Database\Query\Builder;
  * @property-read \App\Nodifi\Money\Money $total_existing_monthly_repayment
  * @property-read \App\Nodifi\Money\Money $total_proposed_amount_financed
  * @property-read \App\Nodifi\Money\Money $total_proposed_monthly_repayment
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Calculator> $debt_servicing_financial_scorecards
  * @property-read int $total_facility_count
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $facilities
  */
@@ -76,7 +77,15 @@ class CommercialScenario extends Model
      */
     public function businesses(): BelongsToMany
     {
-        return $this->belongsToMany(Business::class);
+        return $this->belongsToMany(Business::class, 'commercial_scenario_debt_servicing_entity');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     */
+    public function people(): BelongsToMany
+    {
+        return $this->belongsToMany(Person::class, 'commercial_scenario_debt_servicing_entity');
     }
 
     /**
@@ -159,5 +168,16 @@ class CommercialScenario extends Model
     public function scopePrimary(Builder $query)
     {
         return $query->where('is_primary', true);
+    }
+
+    protected function debtServicingFinancialScorecards(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->people
+            ->concat($this->businesses)
+            ->map->financialScorecard()
+            ->filter()
+            ->values()
+        );
     }
 }

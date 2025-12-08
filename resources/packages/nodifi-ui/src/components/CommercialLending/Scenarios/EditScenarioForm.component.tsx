@@ -1,7 +1,7 @@
 import { Stack, TextField } from '@mui/material';
 import { Control, Controller, UseFormRegister } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { CommercialEntitySchemaType, EditScenarioSchemaType } from '../../../schemas';
+import { EditScenarioSchemaType } from '../../../schemas';
 import { BorrowingEntities } from '../../Blocks/CommercialLending/Scenarios/BorrowingEntities.component';
 import { CommentaryFields } from '../../Blocks/CommercialLending/Scenarios/CommentaryFields.component';
 import { DebtServicingRatios } from '../../Blocks/CommercialLending/Scenarios/DebtServicingRatios.component';
@@ -11,13 +11,12 @@ import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
 
 interface EditScenarioFormProps {
-  availableScorecards?: App.ApplicationForms.Data.Responses.BusinessData[];
+  availableScorecards?: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData[];
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
   scenario?: Omit<
     App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData,
-    'debtServicingBusinesses'
+    'debtServicingScorecards'
   >;
-  debtServicingBusinesses?: (CommercialEntitySchemaType & { availableReports: App.Equifax.Data.ProductData[] })[];
   control: Control<EditScenarioSchemaType>;
   register: UseFormRegister<EditScenarioSchemaType>;
   onAddBorrowingEntity: () => void;

@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Rules;
 
+use App\Calculators\Enums\CalculatorType;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Enums\Kind;
 use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -217,17 +219,15 @@ class Ruleset
                 'nullable',
                 new Enum(DebtServicingMethod::class),
             ],
-            "{$prefix}debtServicingBusinesses" => [
+            "{$prefix}debtServicingScorecards" => [
                 'nullable',
                 'array',
             ],
-            "{$prefix}debtServicingBusinesses.*" => [
+            "{$prefix}debtServicingScorecards.*" => [
                 'string',
-                Rule::exists(Business::class, 'id'),
-                new BelongsToApplication(
-                    Business::class,
-                    $application
-                ),
+                Rule::exists(Calculator::class, 'id')
+                    ->where('application_id', $application?->id)
+                    ->where('type', CalculatorType::FinancialScorecard),
             ],
         ];
     }

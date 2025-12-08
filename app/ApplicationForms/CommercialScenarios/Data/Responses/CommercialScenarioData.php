@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\Responses;
 
-use App\ApplicationForms\Data\Responses\BusinessData;
+use App\Calculators\FinancialScorecards\Data\Responses\ScorecardData;
 use App\Data\Data;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Calculator;
@@ -30,8 +30,8 @@ class CommercialScenarioData extends Data
         public bool $hasSummarisedFinancials,
         public Money $proposedLending,
         public DebtServicingMethod $debtServicingMethod,
-        #[DataCollectionOf(BusinessData::class)]
-        public DataCollection $debtServicingBusinesses,
+        /** @var \App\Calculators\FinancialScorecards\Data\Responses\ScorecardData[] */
+        public array $debtServicingScorecards,
         #[DataCollectionOf(CommercialScenarioEntityData::class)]
         public DataCollection $entities,
         #[DataCollectionOf(CommercialScenarioSecurityData::class)]
@@ -48,7 +48,7 @@ class CommercialScenarioData extends Data
         public bool $isPrimary,
     ) {}
 
-    public static function fromCommercialScenario(CommercialScenario $commercialScenario): static
+    public static function fromCommercialScenario(CommercialScenario $commercialScenario): self
     {
         $commercialScenario->load([
             'application',
@@ -72,11 +72,6 @@ class CommercialScenarioData extends Data
             $commercialScenario->sources_of_additional_funds->map(fn ($facility) => SourcesOfAdditionalFundsData::fromCommercialScenarioFacility($facility))
         );
 
-        $businesses = BusinessData::collection($commercialScenario->businesses
-            ->filter(fn ($business) => filled($business) && $partTree->has($business))
-            ->values()
-        );
-
         $securities = CommercialScenarioSecurityData::collection($commercialScenario->commercialScenarioSecurities);
 
         $hasSummarisedFinancials = $commercialScenario->application?->loan?->hasConsolidatedGroup() && $commercialScenario
@@ -85,7 +80,7 @@ class CommercialScenarioData extends Data
             ->filter(fn (Calculator $calculator) => $calculator->isFinancialScorecard() && $calculator->isForApplication())
             ->isNotEmpty();
 
-        return new static(
+        return new self(
             id: $commercialScenario->id,
             name: $commercialScenario->name ?: 'Scenario',
             description: $commercialScenario->description ?: '',
@@ -99,7 +94,9 @@ class CommercialScenarioData extends Data
                 ->map->proposedAmountFinanced
             ),
             debtServicingMethod: $commercialScenario->debt_servicing_method,
-            debtServicingBusinesses: $businesses,
+            debtServicingScorecards: $commercialScenario->debt_servicing_financial_scorecards
+                ->map(ScorecardData::fromCalculator(...))
+                ->all(),
             entities: $entities,
             securities: $securities,
             sourcesOfAdditionalFunds: $sourcesOfAdditionalFunds,

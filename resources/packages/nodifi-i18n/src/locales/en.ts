@@ -5,6 +5,7 @@ import {
   EnumsApplicationsApplicationFormType,
   EnumsApplicationsListStatus,
   EnumsApplicationsProductType,
+  EnumsCommercialLendingDebtServicingMethod,
   EnumsCommercialLendingFacilityType,
   EnumsKind,
   EnumsReferralType,
@@ -404,6 +405,12 @@ export default {
   commercialFeasibility: {
     [EnumsKind.Business]: "Organisations",
     [EnumsKind.Person]: "Individuals",
+  },
+  commercialDebtServicingMethod: {
+    [EnumsCommercialLendingDebtServicingMethod.ConsolidatedGroup]:
+      "Consolidated Group",
+    [EnumsCommercialLendingDebtServicingMethod.SelectBusinesses]:
+      "Select Entities",
   },
   referralTypeValue: {
     [EnumsReferralType.CoPilot]: "Co-Pilot",
