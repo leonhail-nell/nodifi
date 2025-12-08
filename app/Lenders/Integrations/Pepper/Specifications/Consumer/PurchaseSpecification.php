@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Specifications\Consumer;
 
-use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetType;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Condition;
@@ -22,9 +21,6 @@ class PurchaseSpecification extends ValidatorSpecification
 
     public function rules(): array
     {
-        /** @var \App\Lenders\Integrations\Pepper\Enum\Consumer\AssetType|null $type */
-        $type = AssetType::fromNodifi($this->purchase->kind_id);
-
         return [
             'Type' => [
                 'required',
@@ -40,7 +36,7 @@ class PurchaseSpecification extends ValidatorSpecification
                 'max:50',
             ],
             'HIN' => [
-                $type?->hasHin() ? 'required' : 'nullable',
+                'nullable',
                 'string',
                 'between:12,14',
             ],
