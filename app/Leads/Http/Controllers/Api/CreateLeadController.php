@@ -13,9 +13,12 @@ use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 use Illuminate\Http;
 
-#[Group('Leads API')]
+#[Group('Leads')]
 class CreateLeadController extends Controller
 {
+    /**
+     * Create a Lead.
+     */
     #[
         HeaderParameter(
             name: RequestHeader::NodifiGroupId->value,
@@ -30,7 +33,7 @@ class CreateLeadController extends Controller
             required: false,
             type: 'integer',
             example: 1032149333775630336
-        ),
+        )
     ]
     public function __invoke(CreateLeadRequest $leadRequest, CreateLead $createLead): CreateLeadResponse
     {

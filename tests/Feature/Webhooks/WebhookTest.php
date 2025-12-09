@@ -2,25 +2,24 @@
 
 declare(strict_types=1);
 
+use App\Enums\RequestHeader;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Webhooks\WebhookSubscription;
-use App\Nodifi\Enum\Kinds\FinancialLog as FinancialLogKind;
 use App\User;
-use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
+use App\Webhooks\Enums\WebhookEvent;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\URL;
+use Laravel\Passport\Passport;
 use Spatie\WebhookServer\CallWebhookJob;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\deleteJson;
+use function Pest\Laravel\postJson;
 
 uses(
     TenantedTestCase::class,
 );
-
-beforeEach(function () {
-    URL::useOrigin(URL::formatScheme().'app.nodifi.testing.localhost/');
-});
 
 it('sends webhooks in the old mycrm format when there is no group id linked to the webhook', function () {
     Bus::fake();
@@ -273,176 +272,59 @@ it('does not send webhooks to mycrm if the default group is null', function () {
     Bus::assertNotDispatched(CallWebhookJob::class);
 });
 
-it('sends delayed webhooks for finance logs created', function () {
-    Date::setTestNow('2024-01-01 00:00:00');
+it('a user can self register a webhook', function () {
+    $client = test()->createClient();
 
-    Bus::fake();
+    Passport::actingAsClient(client: $client, scopes: []);
 
-    $referrerGroup = Group::factory()->create();
-    $referrerUser = User::factory()
-        ->create([
-            'first_name' => 'Referral',
-            'last_name' => 'Partner',
-            'email' => 'referral@partner.com',
-            'default_group_id' => $referrerGroup->id,
-        ]);
+    $group = Group::factory()->hasAttached($client)->create();
 
-    $hubGroup = Group::factory()->create();
-    $hubUser = User::factory()
-        ->create([
-            'first_name' => 'Hub',
-            'last_name' => 'Worker',
-            'email' => 'worker@hub.com',
-            'default_group_id' => $hubGroup->id,
-        ]);
-
-    /** @var Application $application */
-    $application = Application::factory()
-        ->create([
-            'id' => 1031150455346032640,
-            'guid' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-            'owner_user_id' => $hubUser->id,
-            'group_id' => $hubGroup->id,
-            'referred_by_id' => $referrerUser,
-            'referred_to_id' => ReferralHub::factory()->create(),
-        ]);
-
-    // Create the webhook for both the create and update events
-    WebhookSubscription::factory()->create([
-        'signing_key' => 'secret',
-        'events' => ['financial_log.created', 'financial_log.updated'],
-        'group_id' => $hubGroup->id,
+    $user = User::factory()->active()->hasAttached($group)->create([
+        'email' => 'webhook@nodifi.test',
     ]);
 
-    $financialLog = $application->financialLogs()->forceCreate([
-        'id' => 1234567891011121314,
-        'kind_id' => FinancialLogKind::aggregatorCommission(),
-    ]);
+    postJson(
+        uri: route('webhooks.create'),
+        data: [
+            'url' => 'https://www.example.com/webhook',
+            'signing_key' => 'thisissecret',
+            'events' => [
+                WebhookEvent::ReferralUpdated->value,
+            ],
+        ],
+        headers: [
+            RequestHeader::NodifiGroupId->value => $group->id,
+            RequestHeader::NodifiUserId->value => $user->id,
+        ])->assertCreated();
 
-    // Now let's modify the financial log and make sure we get an updated webhook
-    $financialLog->update([
-        'date_paid' => '2025-01-01',
+    $this->assertDatabaseHas('webhook_subscriptions', [
+        'url' => 'https://www.example.com/webhook',
+        'signing_key' => 'thisissecret',
     ]);
-
-    Bus::assertDispatched(DispatchFinancialLogWebhook::class, function (DispatchFinancialLogWebhook $job) {
-        return filled($job->delay);
-    });
 });
 
-it('sends forces the url to append to app tenant if not present', function () {
-    Date::setTestNow('2024-01-01 00:00:00');
-    Bus::fake();
+it('a user can deregister a webhook', function () {
+    $client = test()->createClient();
 
-    Url::forceRootUrl('http://fake.domain.com/');
+    Passport::actingAsClient(client: $client, scopes: []);
 
-    $referrerGroup = Group::factory()->create();
-    $referrerUser = User::factory()
-        ->create([
-            'first_name' => 'Referral',
-            'last_name' => 'Partner',
-            'email' => 'referral@partner.com',
-            'default_group_id' => $referrerGroup->id,
-        ]);
+    $group = Group::factory()->hasAttached($client)->create();
 
-    $hubGroup = Group::factory()->create();
-    $hubUser = User::factory()
-        ->create([
-            'first_name' => 'Hub',
-            'last_name' => 'Worker',
-            'email' => 'worker@hub.com',
-            'default_group_id' => $hubGroup->id,
-        ]);
-
-    /** @var Application $application */
-    $application = Application::factory()
-        ->create([
-            'id' => 1031150455346032640,
-            'guid' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-            'group_id' => $hubGroup->id,
-            'referred_by_id' => $referrerUser,
-            'referred_to_id' => ReferralHub::factory()->create(),
-        ]);
-
-    WebhookSubscription::factory()->create(['events' => ['notes.created'], 'group_id' => $referrerGroup->id]);
-
-    $application->brokerNotes()->create([
-        'id' => $noteId = \Illuminate\Support\Str::orderedUuid()->toString(),
-        'created_by_id' => $hubUser->id,
-        'public' => true,
-        'content' => 'This is a test of the computers navigational systems.',
+    $user = User::factory()->active()->hasAttached($group)->create([
+        'email' => 'webhook@nodifi.test',
     ]);
 
-    Bus::assertDispatched(CallWebhookJob::class, fn ($job) => expect($job->payload)
-        ->id->toBeUuid()
-        ->and($job->payload)
-        ->toMatchArray([
-            'resource' => 'note',
-            'type' => 'created',
-            'created_at' => '2024-01-01T00:00:00+00:00',
-            'data' => [
-                'id' => $noteId,
-                'referral_id' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-                'url' => 'http://app.fake.domain.com/api/client/referrals/76a51ea9-bc7a-4350-9895-9bff15719494/notes/'.$noteId,
-            ],
-        ]));
-});
-
-it('leaves the url as current if app tenant already present', function () {
-    Date::setTestNow('2024-01-01 00:00:00');
-    Bus::fake();
-
-    $referrerGroup = Group::factory()->create();
-    $referrerUser = User::factory()
-        ->create([
-            'first_name' => 'Referral',
-            'last_name' => 'Partner',
-            'email' => 'referral@partner.com',
-            'default_group_id' => $referrerGroup->id,
-        ]);
-
-    $hubGroup = Group::factory()->create();
-    $hubUser = User::factory()
-        ->create([
-            'first_name' => 'Hub',
-            'last_name' => 'Worker',
-            'email' => 'worker@hub.com',
-            'default_group_id' => $hubGroup->id,
-        ]);
-
-    /** @var Application $application */
-    $application = Application::factory()
-        ->create([
-            'id' => 1031150455346032640,
-            'guid' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-            'group_id' => $hubGroup->id,
-            'referred_by_id' => $referrerUser,
-            'referred_to_id' => ReferralHub::factory()->create(),
-        ]);
-
-    WebhookSubscription::factory()->create([
-        'signing_key' => 'secret',
-        'events' => ['notes.created'],
-        'group_id' => $referrerGroup->id,
+    $subscription = WebhookSubscription::factory()->create([
+        'user_id' => $user->id,
+        'group_id' => $group->id,
     ]);
 
-    $application->brokerNotes()->create([
-        'id' => $noteId = \Illuminate\Support\Str::orderedUuid()->toString(),
-        'created_by_id' => $hubUser->id,
-        'public' => true,
-        'content' => 'This is a test of the computers navigational systems.',
-    ]);
+    expect($subscription->deleted_at)->toBeNull();
 
-    Bus::assertDispatched(CallWebhookJob::class, fn ($job) => expect($job->payload)
-        ->id->toBeUuid()
-        ->and($job->payload)
-        ->toMatchArray([
-            'resource' => 'note',
-            'type' => 'created',
-            'created_at' => '2024-01-01T00:00:00+00:00',
-            'data' => [
-                'id' => $noteId,
-                'referral_id' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-                'url' => 'http://app.nodifi.testing.localhost/api/client/referrals/76a51ea9-bc7a-4350-9895-9bff15719494/notes/'.$noteId,
-            ],
-        ]));
+    deleteJson(
+        uri: route('webhooks.delete', $subscription->id),
+        headers: [
+            RequestHeader::NodifiGroupId->value => $group->id,
+            RequestHeader::NodifiUserId->value => $user->id,
+        ])->assertNoContent();
 });

@@ -19,4 +19,6 @@ enum Scope: string
     case SubmitLeads = 'leads.submit';
 
     case SubmitReferral = 'referral.submit';
+
+    case WebhookSubscription = 'webhooks';
 }

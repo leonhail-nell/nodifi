@@ -15,7 +15,7 @@ use App\ReferralHubs\Http\Responses\GetHubsResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 
-#[Group('Asset Finance Exchange API')]
+#[Group('Referrals')]
 final class GetAvailableHubsController extends Controller
 {
     #[

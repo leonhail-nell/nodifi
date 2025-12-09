@@ -60,6 +60,8 @@ use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
 use App\ReferralHubs\Http\Controllers\GetReferralController;
 use App\ReferralHubs\Http\Controllers\GetReferralNoteController;
 use App\ReferralHubs\Http\Controllers\GetReferralNotesController;
+use App\Webhooks\Http\Controllers\DeleteWebhookController;
+use App\Webhooks\Http\Controllers\RegisterWebhookController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
@@ -79,6 +81,17 @@ Route::middleware([
     Route::post('/submit', SubmitController::class)->name('submit');
 });
 
+Route::middleware([
+    'client',
+    ResolvePlatformContext::class,
+    'throttle:tenant',
+    DefaultHeaders::class,
+])->group(function () {
+    Route::prefix('webhooks')->name('webhooks.')->group(function () {
+        Route::post('/', RegisterWebhookController::class)->name('create');
+        Route::delete('/{id}', DeleteWebhookController::class)->name('delete');
+    });
+});
 // Client credentials routes.
 Route::middleware([
     'client',

@@ -5,17 +5,20 @@ declare(strict_types=1);
 namespace App\Models\Webhooks;
 
 use App\Models\Application\Group;
+use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class WebhookSubscription extends Model
 {
     use HasFactory;
     use HasSnowflakes;
+    use SoftDeletes;
 
     /** @var list<string> */
     protected $fillable = [
@@ -32,8 +35,9 @@ class WebhookSubscription extends Model
      */
     protected $casts = [
         'id' => 'string',
+        'user_id' => 'string',
         'group_id' => 'string',
-        'events' => 'json',
+        'events' => 'array',
     ];
 
     public function scopeActive(Builder $query): void
@@ -55,6 +59,14 @@ class WebhookSubscription extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function scopeForEvent(Builder $query, string $event): void

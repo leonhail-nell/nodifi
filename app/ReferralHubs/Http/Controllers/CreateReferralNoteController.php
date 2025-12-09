@@ -15,7 +15,7 @@ use Dedoc\Scramble\Attributes\HeaderParameter;
 use Dedoc\Scramble\Attributes\PathParameter;
 use Illuminate\Support\Facades\Gate;
 
-#[Group('Asset Finance Exchange API')]
+#[Group('Referrals')]
 final class CreateReferralNoteController extends Controller
 {
     #[

@@ -8,7 +8,8 @@ use App\Models\Application\Note;
 use App\Models\Model;
 use App\Models\Webhooks\WebhookSubscription;
 use App\Webhooks\Concerns\DispatchesWebhook;
-use App\Webhooks\Data\ReferralChanged;
+use App\Webhooks\Data\NoteData;
+use App\Webhooks\Enums\WebhookEvent;
 use Ramsey\Uuid\UuidInterface;
 
 /**
@@ -27,7 +28,7 @@ final class NoteObserver extends ConditionalWebhookObserver
             // Explicitly exclude MyCRM entries
             ->whereNotNull('group_id')
             ->active()
-            ->forEvent('notes.created')
+            ->forEvent(WebhookEvent::NoteCreated->value)
             ->each(function (WebhookSubscription $webhookSubscription) use ($note) {
                 // Don't send the webhook if the note was created by the referrer.
                 if ($webhookSubscription->group_id === $note->createdBy->defaultGroup?->id) {
@@ -36,7 +37,7 @@ final class NoteObserver extends ConditionalWebhookObserver
 
                 $this->dispatchWebhook(
                     subscription: $webhookSubscription,
-                    payloadFactory: fn (UuidInterface $uuid) => ReferralChanged::noteCreated($uuid, $note),
+                    payloadFactory: fn (UuidInterface $uuid) => NoteData::created($uuid, $note),
                     model: $note,
                 );
             });

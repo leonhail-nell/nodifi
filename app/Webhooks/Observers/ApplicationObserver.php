@@ -8,7 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Webhooks\WebhookSubscription;
 use App\Webhooks\Concerns\DispatchesWebhook;
 use App\Webhooks\Data\MyCrmApplicationUpdated;
-use App\Webhooks\Data\ReferralChanged;
+use App\Webhooks\Data\ReferralData;
 use Ramsey\Uuid\UuidInterface;
 
 class ApplicationObserver
@@ -45,7 +45,7 @@ class ApplicationObserver
                 if ($application->isReferral()) {
                     $this->dispatchWebhook(
                         subscription: $webhookSubscription,
-                        payloadFactory: fn (UuidInterface $uuid) => ReferralChanged::referralUpdated($uuid, $application),
+                        payloadFactory: fn (UuidInterface $uuid) => ReferralData::updated($uuid, $application),
                     );
                 }
             });

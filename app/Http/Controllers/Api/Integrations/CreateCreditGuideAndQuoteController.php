@@ -12,7 +12,7 @@ use App\MyCRM\MyCrm;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 
-#[Group('Integration Partners')]
+#[Group('Documents')]
 class CreateCreditGuideAndQuoteController
 {
     /**

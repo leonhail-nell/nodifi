@@ -11,7 +11,7 @@ use App\Http\Requests\Api\Integrations\CreatePrivacyDisclosureRequest;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 
-#[Group('Integration Partners')]
+#[Group('Documents')]
 class CreatePrivacyDisclosureController
 {
     /**

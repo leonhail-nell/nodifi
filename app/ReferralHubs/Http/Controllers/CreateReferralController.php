@@ -16,7 +16,7 @@ use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 use Illuminate\Validation\ValidationException;
 
-#[Group('Asset Finance Exchange API')]
+#[Group('Referrals')]
 final class CreateReferralController extends Controller
 {
     #[

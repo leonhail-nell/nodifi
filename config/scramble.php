@@ -30,7 +30,7 @@ return [
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
-        'description' => file_get_contents(resource_path('api.md')),
+        'description' => '',
     ],
 
     /*
@@ -40,7 +40,7 @@ return [
         /*
          * Define the title of the documentation's website. App name is used when this config is `null`.
          */
-        'title' => 'LMG Asset Finance',
+        'title' => '',
 
         /*
          * Define the theme of the documentation. Available options are `light` and `dark`.
@@ -80,11 +80,13 @@ return [
     'servers' => null,
 
     'middleware' => [
+        \App\Http\Middleware\ResolvePlatformContext::class,
         'web',
     ],
 
     'extensions' => [
         SecurityOperationExtension::class,
         LaravelPassportOperationExtension::class,
+        \App\Scramble\CallbackExtension::class,
     ],
 ];

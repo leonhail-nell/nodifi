@@ -19,7 +19,6 @@ use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
 use App\Salesforce\InstanceManager;
-use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
 use Illuminate\Support\ServiceProvider;
 use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
@@ -56,7 +55,6 @@ class SalesforceServiceProvider extends ServiceProvider
                 SyncNoteToNodifiCrm::class,
                 SyncPrivateIntroducer::class,
                 SyncReferredByApplication::class,
-                DispatchFinancialLogWebhook::class,
                 DeactivateUser::class,
             ],
 

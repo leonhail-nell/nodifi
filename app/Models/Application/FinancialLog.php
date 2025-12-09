@@ -9,9 +9,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
-use App\Webhooks\Observers\FinancialLogObserver;
 use Glhd\Bits\Database\HasSnowflakes;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -30,7 +28,6 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property \App\Nodifi\Enum\Kinds\FinancialLog $kind_name
  * @property-read float $variance_inc_gst
  */
-#[ObservedBy(FinancialLogObserver::class)]
 class FinancialLog extends Model implements FamResource
 {
     use CastsEnums;
