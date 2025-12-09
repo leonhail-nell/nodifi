@@ -1,4 +1,5 @@
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
+import { convertModule } from '@nodifi/utils';
 import { RouteObject } from 'react-router';
 
 export const organisationsRoutes = (): RouteObject[] => [
@@ -8,6 +9,17 @@ export const organisationsRoutes = (): RouteObject[] => [
     children: [
       {
         index: true,
+        lazy: async () => await import('@nodifi/pages/NewCRM/Organisations/Organisation.page').then(convertModule()),
+      },
+      {
+        path: paths.organisations.organisation.path,
+        children: [
+          {
+            path: paths.organisations.organisation.introducer.path,
+            lazy: async () =>
+              await import('@nodifi/pages/NewCRM/Organisations/OrganisationIntroducer.page').then(convertModule()),
+          },
+        ],
       },
     ],
   },
