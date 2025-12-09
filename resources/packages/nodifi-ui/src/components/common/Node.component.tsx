@@ -269,6 +269,7 @@ export const Node = ({
     const details = [];
 
     if (kindId === NodifiEnumKindsPerson.Individual) {
+      if (abn) details.push(`ABN: ${formatAbn(abn)}`);
       if (email) details.push(email);
       if (mobileNumber) details.push(formatPhoneWithPattern(mobileNumber));
     } else {

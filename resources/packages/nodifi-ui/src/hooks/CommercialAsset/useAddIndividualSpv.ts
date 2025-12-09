@@ -13,6 +13,9 @@ type AddIndividualSpvRequest = AddIndividualSpvParams &
           selectExisting: true;
           personId: string;
           partKindId?: string;
+          personalDetails?: {
+            isSoleTrader?: boolean;
+          };
         };
       }
     | {

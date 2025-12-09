@@ -73,19 +73,19 @@ export const PersonalDetailsForm = ({ showSoleTrader = false }: PersonalDetailsF
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <AddressField name={'personalDetails.address'} fieldId={'address'} label={'Current Address'} />
         </LayoutGridItem>
+
+        {showSoleTrader && (
+          <Stack spacing={2}>
+            <Typography variant={'h4'}>Sole Trader</Typography>
+
+            <FormControlLabel
+              label={'This individual operates as a sole trader entity'}
+              control={<CheckboxField control={control} name={'personalDetails.isSoleTrader'} />}
+              sx={{ ml: 1 }}
+            />
+          </Stack>
+        )}
       </LayoutGrid>
-
-      {showSoleTrader && (
-        <Stack spacing={2}>
-          <Typography variant={'h4'}>Sole Trader</Typography>
-
-          <FormControlLabel
-            label={'This individual operates as a sole trader entity'}
-            control={<CheckboxField control={control} name={'personalDetails.isSoleTrader'} />}
-            sx={{ ml: 1 }}
-          />
-        </Stack>
-      )}
     </Stack>
   );
 };

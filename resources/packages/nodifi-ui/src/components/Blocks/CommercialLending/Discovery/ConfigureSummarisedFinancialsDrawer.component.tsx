@@ -1,10 +1,10 @@
 import { Checkbox, FormControlLabel, Radio, RadioGroup, Stack, ToggleButton, Typography } from '@mui/material';
 import { CalculatorsEnumsAggregationMethod, CalculatorsEnumsDataSource } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
-import { FormProvider } from 'react-hook-form';
+import { FormProvider, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { Modal } from '../../../../constants';
-import { useBusinesses, useModal, useSummarisedFinancialsForm } from '../../../../hooks';
+import { useAvailableScorecards, useModal, useSummarisedFinancialsForm } from '../../../../hooks';
 import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../../../Forms/ToggleButtonField.component';
@@ -12,72 +12,66 @@ import { ToggleButtonField } from '../../../Forms/ToggleButtonField.component';
 export const ConfigureSummarisedFinancialsDrawer = () => {
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.ConfigureSummarisedFinancials);
-  const { data: businesses } = useBusinesses(application);
+  const { data: scorecards } = useAvailableScorecards(application);
   const { methods, store, loading } = useSummarisedFinancialsForm();
 
   const {
     setValue,
-    watch,
     register,
     control,
     formState: { errors },
   } = methods;
 
-  const selectedMethod = watch('method');
-  const selectedBusinesses = watch('businesses');
-  const dataSource = watch('dataSource');
+  const [selectedMethod, selectedStructures, dataSource] = useWatch({
+    control,
+    name: ['method', 'scorecards', 'dataSource'],
+  });
 
-  const filteredBusinesses = useMemo(
-    () =>
-      businesses
-        ?.filter((business) => business?.financialScorecardId)
-        ?.map((business) => business.financialScorecardId) ?? [],
-    [businesses]
-  );
+  const filteredStructures = useMemo(() => scorecards?.map((scorecard) => scorecard.scorecardId) ?? [], [scorecards]);
 
   const handleChangeMethod = useCallback(
     (value: string) => {
       if (value === CalculatorsEnumsAggregationMethod.Automatic) {
         setValue('dataSource', CalculatorsEnumsDataSource.All);
-        setValue('businesses', filteredBusinesses);
+        setValue('scorecards', filteredStructures);
       } else {
         setValue('dataSource', null);
-        setValue('businesses', []);
+        setValue('scorecards', []);
       }
     },
-    [filteredBusinesses, setValue]
+    [filteredStructures, setValue]
   );
 
   const handleBusinessChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      if (selectedBusinesses.includes(event.target.value)) {
+      if (selectedStructures.includes(event.target.value)) {
         return setValue(
-          'businesses',
-          selectedBusinesses.filter((id) => id !== event.target.value)
+          'scorecards',
+          selectedStructures.filter((id) => id !== event.target.value)
         );
       }
 
-      return setValue('businesses', [...selectedBusinesses, event.target.value]);
+      return setValue('scorecards', [...selectedStructures, event.target.value]);
     },
-    [selectedBusinesses, setValue]
+    [selectedStructures, setValue]
   );
 
   const handleDataSourceChange = useCallback(
     (_: React.MouseEvent<HTMLElement>, value: string) => {
       if (value === CalculatorsEnumsDataSource.Manual) {
-        return setValue('businesses', []);
+        return setValue('scorecards', []);
       }
 
-      return setValue('businesses', filteredBusinesses);
+      return setValue('scorecards', filteredStructures);
     },
-    [setValue, filteredBusinesses]
+    [setValue, filteredStructures]
   );
 
   const handleSave = useCallback(() => {
-    if (dataSource === CalculatorsEnumsDataSource.All && selectedBusinesses.length === 0) {
-      setValue('businesses', filteredBusinesses);
+    if (dataSource === CalculatorsEnumsDataSource.All && selectedStructures.length === 0) {
+      setValue('scorecards', filteredStructures);
     }
-  }, [dataSource, selectedBusinesses, setValue, filteredBusinesses]);
+  }, [dataSource, selectedStructures, setValue, filteredStructures]);
 
   return (
     <BaseDrawer
@@ -92,7 +86,7 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
         },
         buttonProps: {
           name: 'save-summarised-financials',
-          loading: loading,
+          loading,
         },
       }}
       secondaryAction={{
@@ -103,24 +97,24 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
       <Stack spacing={3}>
         <FormProvider {...methods}>
           <Stack spacing={2}>
-            <Typography id="method-radio-buttons" variant="h6">
+            <Typography id={'method-radio-buttons'} variant={'h5'}>
               Method
             </Typography>
 
             <RadioGroup
-              aria-labelledby="method-radio-buttons-label"
-              defaultValue="auto-populate"
-              name="method-radio-buttons-group"
+              aria-labelledby={'method-radio-buttons-label'}
+              defaultValue={'auto-populate'}
+              name={'method-radio-buttons-group'}
               onChange={(_, value) => handleChangeMethod(value)}
             >
               <Stack spacing={2}>
                 <FieldWrapper
-                  fieldId="automatic"
+                  fieldId={'automatic'}
                   renderField={() => (
                     <FormControlLabel
                       control={
                         <Radio
-                          id="Automatic"
+                          id={'Automatic'}
                           value={CalculatorsEnumsAggregationMethod.Automatic}
                           checked={selectedMethod === CalculatorsEnumsAggregationMethod.Automatic}
                           {...register('method')}
@@ -128,10 +122,10 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
                       }
                       label={
                         <Stack>
-                          <Typography variant="body2">Automatically Populate Data</Typography>
+                          <Typography variant={'body2'}>Automatically Populate Data</Typography>
                           <Typography>
-                            Select which businesses to use and automatically merge their financial scorecards. Financial
-                            data is kept up to date when a business’ individual financial scorecard is updated.
+                            Select which structures to use and automatically merge their financial scorecards. Financial
+                            data is kept up to date when a structure's individual financial scorecard is updated.
                           </Typography>
                         </Stack>
                       }
@@ -140,12 +134,12 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
                 />
 
                 <FieldWrapper
-                  fieldId="manual"
+                  fieldId={'manual'}
                   renderField={() => (
                     <FormControlLabel
                       control={
                         <Radio
-                          id="Manual"
+                          id={'Manual'}
                           value={CalculatorsEnumsAggregationMethod.Manual}
                           checked={selectedMethod === CalculatorsEnumsAggregationMethod.Manual}
                           {...register('method')}
@@ -153,7 +147,7 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
                       }
                       label={
                         <Stack>
-                          <Typography variant="body2">Manually Input Data</Typography>
+                          <Typography variant={'body2'}>Manually Input Data</Typography>
                           <Typography>
                             Enter custom summarised financial data for the consolidated lending group.{' '}
                           </Typography>
@@ -167,7 +161,7 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
           </Stack>
           {selectedMethod === CalculatorsEnumsAggregationMethod.Automatic && (
             <Stack spacing={2}>
-              <Typography variant="h6">Financial Data</Typography>
+              <Typography variant={'h5'}>Financial Data</Typography>
 
               <Stack spacing={1}>
                 <FieldWrapper
@@ -189,36 +183,30 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
               </Stack>
 
               {dataSource === CalculatorsEnumsDataSource.Manual && (
-                <Stack spacing={1} data-testid="data-source-manual-options">
-                  {errors.businesses?.message && (
+                <Stack spacing={1} data-testid={'data-source-manual-options'}>
+                  <Typography variant={'h6'}>Entities</Typography>
+
+                  {errors.scorecards?.message && (
                     <Stack spacing={1}>
                       <Typography sx={(theme) => ({ color: theme.palette.error.main })}>
-                        {errors.businesses.message}
+                        {errors.scorecards.message}
                       </Typography>
                     </Stack>
                   )}
-                  {businesses?.map((business, index) => (
+                  {scorecards?.map((scorecard, index) => (
                     <FormControlLabel
-                      key={`${business.businessName}-${index}`}
+                      key={`${scorecard.entityName}-${index}`}
                       control={
                         <Checkbox
-                          value={business.financialScorecardId}
-                          checked={selectedBusinesses.includes(business.financialScorecardId)}
+                          value={scorecard.scorecardId}
+                          checked={selectedStructures.includes(scorecard.scorecardId)}
                           onChange={handleBusinessChange}
                         />
                       }
                       label={
                         <Stack>
-                          <Typography variant="body2">{business.name}</Typography>
-
-                          <Typography>
-                            {business.entityType?.name}{' '}
-                            {!business.financialScorecardId && (
-                              <Typography component="span" sx={(theme) => ({ color: theme.palette.error.main })}>
-                                (No Data)
-                              </Typography>
-                            )}
-                          </Typography>
+                          <Typography variant={'body2'}>{scorecard.entityName}</Typography>
+                          <Typography variant={'subtitle2'}>{scorecard.entityType}</Typography>
                         </Stack>
                       }
                     />

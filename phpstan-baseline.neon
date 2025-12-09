@@ -859,12 +859,6 @@ parameters:
 			path: app/ApplicationForms/Data/Responses/BusinessData.php
 
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/ApplicationForms/Data/Responses/PersonData.php
-
-		-
 			message: '#^Parameter \#3 \$person of method App\\ApplicationForms\\Actions\\SavePersonForApplication\:\:__invoke\(\) expects App\\Models\\Application\\Person\|null, App\\Models\\Application\\Person\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Person\>\|null given\.$#'
 			identifier: argument.type
 			count: 1

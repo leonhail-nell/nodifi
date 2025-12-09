@@ -1,10 +1,20 @@
-import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import {
+  Autocomplete,
+  FormControlLabel,
+  ListItem,
+  ListItemText,
+  Stack,
+  TextField,
+  ToggleButton,
+  Typography,
+} from '@mui/material';
 import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '@nodifi/utils';
 import { memo } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { AddPersonSchemaType } from '../../../../schemas';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
+import { CheckboxField } from '../../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../../../Forms/ToggleButtonField.component';
 import { PersonalDetailsForm } from './PersonalDetailsForm.component';
@@ -41,11 +51,10 @@ export const AddPerson = ({
     formState: { errors },
     control,
     register,
-    watch,
     setValue,
   } = useFormContext<AddPersonSchemaType>();
 
-  const selectExisting = watch('selectExisting');
+  const [selectExisting, personId] = useWatch({ control, name: ['selectExisting', 'personId'] });
 
   return (
     <LayoutGrid rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -86,6 +95,7 @@ export const AddPerson = ({
                 isOptionEqualToValue={(option, value) => option.id === value.id}
                 onChange={(_, selected) => {
                   setValue('personId', selected?.id ?? '');
+                  setValue('personalDetails.isSoleTrader', selected?.isSoleTrader ?? false);
                 }}
                 renderOption={(props, option) => (
                   <ListItem {...props} disablePadding>
@@ -97,6 +107,7 @@ export const AddPerson = ({
               />
             )}
           />
+
           {showRoleField && (
             <FieldWrapper
               fieldId={'role'}
@@ -105,6 +116,18 @@ export const AddPerson = ({
               errorMessage={errors?.role?.message}
               renderField={(error) => <TextField id={'role'} {...register('role')} error={error} />}
             />
+          )}
+
+          {showSoleTrader && !!personId && (
+            <Stack spacing={2}>
+              <Typography variant={'h4'}>Sole Trader</Typography>
+
+              <FormControlLabel
+                label={'This individual operates as a sole trader entity'}
+                control={<CheckboxField control={control} name={'personalDetails.isSoleTrader'} />}
+                sx={{ ml: 1 }}
+              />
+            </Stack>
           )}
         </Stack>
       ) : (

@@ -115,7 +115,7 @@ describe(GetPeopleCalculatorController::class, function () {
             });
     });
 
-    it('it returns only people calculators without scorecard', function () {
+    it('it returns only people calculators without scorecard with indexes reset', function () {
         $person3 = Person::factory()
             ->for($this->application)
             ->createOne();
@@ -128,20 +128,29 @@ describe(GetPeopleCalculatorController::class, function () {
 
         $calculator3->people()->attach($person3);
 
+        $calculator4 = Calculator::factory()
+            ->for(Application::factory())
+            ->create([
+                'type' => EnumsCalculatorType::BusinessActivityStatement,
+            ]);
+        $calculator4->people()->attach($person3);
+
         getJson(route('api.v2.applications.forms.feasibility.people', [
             'application' => $this->application->guid,
             'page' => 1,
             'per_page' => 25,
         ]))
             ->assertOk()
-            ->tap(function ($response) {
+            ->tap(function ($response) use ($person3) {
                 expect($response->json('data'))
-                    ->toHaveCount(2);
+                    ->toHaveCount(3)
+                    ->{2}->person->id->toBe($person3->id)
+                    ->{2}->calculators->{0}->type->toBe(EnumsCalculatorType::BusinessActivityStatement->value);
 
                 expect($response->json('meta'))
                     ->current_page->toEqual(1)
                     ->per_page->toEqual(25)
-                    ->total->toEqual(2);
+                    ->total->toEqual(3);
             });
     });
 });

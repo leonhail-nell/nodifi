@@ -20,7 +20,8 @@ final readonly class GetAvailableScorecardsController
             ->filter(fn ($entity) => $entity instanceof Business || $entity instanceof Person)
             ->map->financialScorecard()
             ->filter()
-            ->values()
-            ->map(ScorecardData::fromCalculator(...));
+            ->map(ScorecardData::fromCalculator(...))
+            ->sortBy('entityName')
+            ->values();
     }
 }

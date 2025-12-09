@@ -18,16 +18,18 @@ class PersonData extends Data
         public string $name,
         public string $phone,
         public string $email,
+        public bool $isSoleTrader,
     ) {}
 
     public static function fromPerson(Person $person): self
     {
-        return new static(
+        return new self(
             id: $person->id,
             kind: KindData::from($person->kind),
             name: $person->display_name,
             phone: $person->mobile_phone ?: $person->other_phone ?: '',
-            email: $person->email ?: ''
+            email: $person->email ?: '',
+            isSoleTrader: $person->is_sole_trader,
         );
     }
 }

@@ -133,10 +133,13 @@ describe(GetAvailableScorecardsController::class, function () {
             );
     });
 
-    it('returns scorecards for both businesses and people', function () {
-        $business = Business::factory()->for($this->application)->create();
+    it('returns scorecards for both businesses and people sorted by name', function () {
+        $business = Business::factory()->for($this->application)->create([
+            'business_legal_name' => 'Zebra Corp',
+        ]);
 
         $person = Person::factory()->for($this->application)->create([
+            'first_name' => 'Aardvark',
             'is_sole_trader' => false,
         ]);
 
@@ -173,6 +176,8 @@ describe(GetAvailableScorecardsController::class, function () {
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())
                 ->toHaveLength(2)
+                ->{0}->entityName->toContain('Aardvark')
+                ->{1}->entityName->toContain('Zebra Corp')
             );
     });
 

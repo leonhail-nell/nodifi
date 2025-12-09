@@ -29,6 +29,7 @@ class PersonCalculatorData extends Data
                 ->calculators
                 ->reject->isFinancialScorecard()
                 ->reject->isAmortisationCalculator()
+                ->values()
             ),
         );
     }

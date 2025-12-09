@@ -16,16 +16,15 @@ import {
   useNotifications,
   useRoleTree,
   useUpdateFinancialAnalysis,
-  useValidatedParams,
 } from '@nodifi/ui';
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useOutletContext } from 'react-router';
+import { useOutletContext, useParams } from 'react-router';
 
 const BusinessValue = () => {
   const { mutate: updateFinancialAnalysis, isPending: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
-  const { application, node: nodeId } = useValidatedParams(['application', 'node']);
+  const { application, node: nodeId } = useParams();
   const [openFormulas] = useModal(Modal.FormulaDrawer);
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);

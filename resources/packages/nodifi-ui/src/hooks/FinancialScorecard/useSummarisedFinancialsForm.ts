@@ -19,14 +19,14 @@ const summarisedFinancialsSchema = z
   .object({
     method: z.enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual]),
     dataSource: z.enum([CalculatorsEnumsDataSource.All, CalculatorsEnumsDataSource.Manual]).or(z.null()),
-    businesses: z.string().optional().array(),
+    scorecards: z.string().optional().array(),
   })
-  .superRefine(({ method, businesses }, ctx) => {
-    if (method === CalculatorsEnumsAggregationMethod.Automatic && businesses.length === 0) {
+  .superRefine(({ method, scorecards }, ctx) => {
+    if (method === CalculatorsEnumsAggregationMethod.Automatic && scorecards.length === 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Please select one or more businesses',
-        path: ['businesses'],
+        message: 'Please select one or more structures.',
+        path: ['scorecards'],
       });
     }
   });
@@ -38,7 +38,7 @@ const transformToScorecardDataRequest = (data?: SummarisedFinancialsSchemaType) 
     type: CalculatorsEnumsCalculatorType.FinancialScorecard,
     parties: [],
     aggregationMethod: data?.method ?? CalculatorsEnumsAggregationMethod.Automatic,
-    aggregateChildren: data?.businesses,
+    aggregateChildren: data?.scorecards,
     dataSource: data?.dataSource,
   };
 };
@@ -58,14 +58,14 @@ export const useSummarisedFinancialsForm = () => {
     defaultValues: {
       method: CalculatorsEnumsAggregationMethod.Automatic,
       dataSource: CalculatorsEnumsDataSource.All,
-      businesses: [],
+      scorecards: [],
     },
     ...(isSuccess && data
       ? {
           values: {
             method: data.aggregationMethod || CalculatorsEnumsAggregationMethod.Automatic,
             dataSource: data.dataSource || CalculatorsEnumsDataSource.All,
-            businesses: data.aggregateChildren,
+            scorecards: data.aggregateChildren,
           },
         }
       : {}),

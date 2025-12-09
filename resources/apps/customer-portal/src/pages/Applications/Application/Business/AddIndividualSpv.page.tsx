@@ -52,6 +52,7 @@ const AddIndividualSpv = () => {
           data: {
             personId: data.personId,
             selectExisting: true,
+            personalDetails: { isSoleTrader: data.personalDetails.isSoleTrader ?? false },
           },
         },
         {
