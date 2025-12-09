@@ -61,7 +61,7 @@ interface Definitions
         'Sale/Hireback' => 2,
         'Asset > 15 Years EOT' => 2,
         'Asset > 10 years EOT' => 1,
-        'ABN & GST < 24 months' => 3,
+        'ABN & GST < 24 months' => 2,
         'Loan Amount <= $25,000' => 2,
         'Loan Term > 60 months' => 1.25,
         'Prime Movers' => 1,

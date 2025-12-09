@@ -14,13 +14,17 @@ enum CreditScoreRange: string
 
     case FourHundredFiftyToFiveHundredThirtyNine = '450-539';
 
-    public static function fromCreditScore(int $creditScore): self
+    case ThreeHundredFiftyToFourHundredFortyNine = '350-449';
+
+    public static function fromCreditScore(int $creditScore): ?self
     {
         return match (true) {
             $creditScore >= 730 => self::OverSevenHundredThirty,
             $creditScore === 0,
             $creditScore >= 540 => self::FiveHundredFourtyToSevenHundredTwentyNine,
-            default => self::FourHundredFiftyToFiveHundredThirtyNine,
+            $creditScore >= 450 => self::FourHundredFiftyToFiveHundredThirtyNine,
+            $creditScore >= 350 => self::ThreeHundredFiftyToFourHundredFortyNine,
+            default => null,
         };
     }
 }

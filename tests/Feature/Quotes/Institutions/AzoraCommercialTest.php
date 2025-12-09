@@ -38,6 +38,8 @@ describe(Calculations::class, function () {
     it('correctly gets rate loading add ons', function (
         string $vendorType,
         string $subAssetType,
+        int $gstRegisteredTerm,
+        string $propertyOwner,
         int $year,
         float $expected,
     ) {
@@ -45,15 +47,19 @@ describe(Calculations::class, function () {
             'vendor_type' => $vendorType,
             'sub_asset_type' => $subAssetType,
             'vehicle_year' => $year,
+            'gst_registered_term' => $gstRegisteredTerm,
+            'property_owner' => $propertyOwner,
+            'vehicle_year' => $year,
         ]));
 
         expect($azora->getRateLoadings())->toBe($expected);
     })->with([
-        'Non-Dealer vendor type' => ['Private Sale', '', 0, 1.0],
-        'Dealer vendor type' => ['Dealer', '', 0, 0.0],
-        'Trailer Trucks with gt 20 years age' => ['Private Sale', 'Trailer (truck)', 2001, -.5],
-        'Trailer Trucks with lt 20 years age' => ['Private Sale', 'Trailer (truck)', 2023, 1.0],
-        'No inputs' => ['', '', 0, 1.0],
+        'Non-Dealer vendor type' => ['Private Sale', '', 0, 'Yes', 0, 1.0],
+        'Dealer vendor type' => ['Dealer', '', 0, 'Yes', 0, 0.0],
+        'Trailer Trucks with gt 20 years age' => ['Dealer', 'Trailer (truck)', 3, 'Yes', 2001, -0.5],
+        'Trailer Trucks with gt 20 years age non property owner' => ['Dealer', 'Trailer (truck)', 3, 'No', 2001, -1.0],
+        'Trailer Trucks with no gt' => ['Dealer', 'Trailer (truck)', 0, 'Yes', 2023, 0.0],
+        'No inputs' => ['', '', 0, '', 0, 1.0],
     ]);
 
     it('correctly gets the asset type', function (
@@ -95,7 +101,7 @@ describe(Calculations::class, function () {
     })->with([
         '0 gst' => [0.0, 'Heavy Vehicles', 'Trailer (truck)', 50000, '2018', 0],
         'Happy inputs' => [4.0, 'Heavy Vehicles', 'Trailer (truck)', 50000, '2018', 60],
-        'Happy inputs for Non Trailer Truck' => [4.0, 'Heavy Vehicles', 'Prime Mover', 53000, '2009', 48],
+        'Happy inputs for Non Trailer Truck' => [4.0, 'Heavy Vehicles', 'Prime Mover', 53000, '2009', 60],
         'Negative inputs' => [-4.0, 'Heavy Vehicles', 'Trailer (truck)', -50000, '-2018', 0],
         'No inputs' => [0.0, '', '', 0, null, 0],
     ]);

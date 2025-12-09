@@ -6,7 +6,6 @@ use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
-use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -283,7 +282,7 @@ class Calculations implements Definitions
             'age' => $this->getRateColumn(),
         ])->value('rate') ?: 0;
 
-        return $rate > 0 ? $rate + $this->getRateDiscount() : 0.0;
+        return $rate > 0 ? $rate : 0.0;
     }
 
     public function getBrokerageLoading()
@@ -400,19 +399,6 @@ class Calculations implements Definitions
                 'customer-rate' => (float) $brokerageLoadings['max_rate_to_customer'][(count($brokerageLoadings['max_rate_to_customer']) - 1)],
             ],
         ];
-    }
-
-    public function getRateDiscount(): float
-    {
-        if (! $this->isAPlusEligible() && ! $this->isAPlusDoubleEligible()) {
-            return 0.0;
-        }
-
-        return ($this->getNaf() > 300000
-            && IncomeVerificationMethod::tryFrom($this->input->businessIncomeVerificationMethod)?->isFullDocumentation()
-            && $this->getResidenceDetailed() === 'Mortgage')
-                ? static::RATE_DISCOUNT
-                : 0.0;
     }
 
     public function isAPlusEligible()

@@ -517,12 +517,12 @@ class Calculations implements Definitions
         $tierResult = array_sum($this->tierCalc());
 
         return match ($tierResult) {
-            1 => 300000,
-            2 => 250000,
-            3 => 50000,
-            4 => 150000,
-            5 => 75000,
-            6 => 25000,
+            1 => 300_000,
+            2 => 250_000,
+            3 => 150_000,
+            4 => 150_000,
+            5 => 100_000,
+            6 => 75_000,
             default => 0,
         };
     }

@@ -72,33 +72,6 @@ describe(Calculations::class, function () {
         'EOT 20' => [2005, 'ABN > 2 - EOT 20'],
     ]);
 
-    it('correctly identifies rate discount', function (
-        int $vehicleYear,
-        float $naf,
-        float $expected,
-    ) {
-        test()->travelTo('2025-05-07');
-        $angle = new Calculations(Input::fromArray([
-            'residential_status' => 'Mortgage - Owner Occupied',
-            'asset_type' => 'Motor Vehicle',
-            'abn_registered_term' => 8,
-            'gst_registered_term' => 4,
-            'has_credit_score' => true,
-            'credit_score_range' => 600,
-            'employment_type' => 'Full Time',
-            'amount_required' => $naf,
-            'vehicle_year' => $vehicleYear,
-            'business_income_verification_method' => 'Full Documentation',
-        ]));
-
-        expect($angle->getRateDiscount())->toBe($expected);
-    })->with([
-        'Eligible with naf gt 300000' => [2020, 400000.0, -.5],
-        'Birthday Special with naf gt 300000' => [2023, 400000.0, -.5],
-        'Naf lt 300000' => [2023, 10000.0, 0.0],
-        'Zero values' => [0, 0, 0.0],
-    ]);
-
     it('correctly determines A+ eligibility', function (
         ?int $abnTerm,
         ?int $gstTerm,

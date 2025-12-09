@@ -30,13 +30,37 @@ class WisrAutoRatesTableSeeder extends Seeder
                 'category' => CategoryType::HomeOwner,
                 'credit_score' => CreditScoreRange::OverFourHundredFifty,
                 'age' => AgeRange::FiveToSevenYears,
-                'rate' => 10.04,
+                'rate' => 9.54,
             ],
             [
                 'category' => CategoryType::HomeOwner,
                 'credit_score' => CreditScoreRange::OverFourHundredFifty,
                 'age' => AgeRange::EightToTwelveYears,
-                'rate' => 11.04,
+                'rate' => 10.29,
+            ],
+            [
+                'category' => CategoryType::HomeOwner,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::ZeroToOneYears,
+                'rate' => 13.99,
+            ],
+            [
+                'category' => CategoryType::HomeOwner,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::TwoToFourYears,
+                'rate' => 14.49,
+            ],
+            [
+                'category' => CategoryType::HomeOwner,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::FiveToSevenYears,
+                'rate' => 14.99,
+            ],
+            [
+                'category' => CategoryType::HomeOwner,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::EightToTwelveYears,
+                'rate' => 15.74,
             ],
             [
                 'category' => CategoryType::Renters,
@@ -111,6 +135,30 @@ class WisrAutoRatesTableSeeder extends Seeder
                 'rate' => 15.24,
             ],
             [
+                'category' => CategoryType::Renters,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::ZeroToOneYears,
+                'rate' => 18.49,
+            ],
+            [
+                'category' => CategoryType::Renters,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::TwoToFourYears,
+                'rate' => 18.99,
+            ],
+            [
+                'category' => CategoryType::Renters,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::FiveToSevenYears,
+                'rate' => 19.49,
+            ],
+            [
+                'category' => CategoryType::Renters,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::EightToTwelveYears,
+                'rate' => 20.24,
+            ],
+            [
                 'category' => CategoryType::BoarderLivingAtHome,
                 'credit_score' => CreditScoreRange::OverSevenHundredThirty,
                 'age' => AgeRange::ZeroToOneYears,
@@ -181,6 +229,30 @@ class WisrAutoRatesTableSeeder extends Seeder
                 'credit_score' => CreditScoreRange::FourHundredFiftyToFiveHundredThirtyNine,
                 'age' => AgeRange::EightToTwelveYears,
                 'rate' => 16.49,
+            ],
+            [
+                'category' => CategoryType::BoarderLivingAtHome,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::ZeroToOneYears,
+                'rate' => 21.49,
+            ],
+            [
+                'category' => CategoryType::BoarderLivingAtHome,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::TwoToFourYears,
+                'rate' => 21.99,
+            ],
+            [
+                'category' => CategoryType::BoarderLivingAtHome,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::FiveToSevenYears,
+                'rate' => 22.49,
+            ],
+            [
+                'category' => CategoryType::BoarderLivingAtHome,
+                'credit_score' => CreditScoreRange::ThreeHundredFiftyToFourHundredFortyNine,
+                'age' => AgeRange::EightToTwelveYears,
+                'rate' => 23.24,
             ],
         ]);
     }

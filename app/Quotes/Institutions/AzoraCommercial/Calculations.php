@@ -70,11 +70,11 @@ class Calculations implements Definitions
 
         $naf = $this->getNaf();
 
-        if ($naf <= static::STREAMLINE_TERM_NAF_THRESHOLD || $this->input->subAssetType === AssetTypeHeavyVehicle::TrailerTruck->value) {
+        if ($naf <= self::STREAMLINE_TERM_NAF_THRESHOLD || $this->input->subAssetType === AssetTypeHeavyVehicle::TrailerTruck->value) {
             return LoanTerm::TERM_60_MONTHS->value;
         }
 
-        if ($naf >= static::STREAMLINE_TERM_NAF_THRESHOLD && $this->input->subAssetType !== AssetTypeHeavyVehicle::TrailerTruck->value) {
+        if ($naf >= self::STREAMLINE_TERM_NAF_THRESHOLD || $this->input->subAssetType !== AssetTypeHeavyVehicle::TrailerTruck->value) {
             return $this->matchTermByAssetAge();
         }
 
@@ -173,12 +173,12 @@ class Calculations implements Definitions
     public function getMinCreditScore(): int
     {
         if ($this->getProductType() !== ProductType::Streamline) {
-            return static::MINIMUM_CREDIT_SCORE_STANDARD;
+            return self::MINIMUM_CREDIT_SCORE_STREAMLINE;
         }
 
-        return $this->input->amountRequired > static::STREAMLINE_CREDIT_SCORE_NAF_THRESHOLD
-            ? static::MINIMUM_CREDIT_SCORE_STANDARD
-            : static::MINIMUM_CREDIT_SCORE_STREAMLINE;
+        return $this->input->amountRequired > self::STREAMLINE_CREDIT_SCORE_NAF_THRESHOLD
+            ? self::MINIMUM_CREDIT_SCORE_STANDARD
+            : self::MINIMUM_CREDIT_SCORE_STREAMLINE;
     }
 
     public function getMaxLoanAmount(): int
@@ -445,9 +445,17 @@ class Calculations implements Definitions
 
     private function trailerDiscount(): float
     {
-        return $this->input->subAssetType === AssetTypeHeavyVehicle::TrailerTruck->value && $this->input->securityAge() > 20
-            ? static::TRAILER_DISCOUNT
-            : 0.0;
+        if ($this->getProductType() === ProductType::Accelerate) {
+            return 0.0;
+        }
+
+        if ($this->input->subAssetType === AssetTypeHeavyVehicle::TrailerTruck->value && $this->input->securityAge() > 20) {
+            return $this->input->isPropertyOwner()
+                ? self::TRAILER_DISCOUNT_PROPERTY_OWNER
+                : self::TRAILER_DISCOUNT_NON_PROPERTY_OWNER;
+        }
+
+        return 0.0;
     }
 
     private function hasReducedMaxLoanCriteria(): bool
@@ -476,11 +484,11 @@ class Calculations implements Definitions
         $age = $this->input->securityAge();
 
         return match (true) {
-            $age <= 15 => LoanTerm::TERM_60_MONTHS->value,
-            $age <= 16 => LoanTerm::TERM_48_MONTHS->value,
-            $age <= 17 => LoanTerm::TERM_36_MONTHS->value,
-            $age <= 18 => LoanTerm::TERM_24_MONTHS->value,
-            $age <= 19 => LoanTerm::TERM_12_MONTHS->value,
+            $age <= 20 => LoanTerm::TERM_60_MONTHS->value,
+            $age <= 21 => LoanTerm::TERM_48_MONTHS->value,
+            $age <= 22 => LoanTerm::TERM_36_MONTHS->value,
+            $age <= 23 => LoanTerm::TERM_24_MONTHS->value,
+            $age <= 24 => LoanTerm::TERM_12_MONTHS->value,
             default => 0
         };
     }

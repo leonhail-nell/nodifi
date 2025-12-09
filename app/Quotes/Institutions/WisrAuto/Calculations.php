@@ -369,7 +369,7 @@ class Calculations implements Definitions
         return 65000;
     }
 
-    private function creditScoreRange(): CreditScoreRange
+    private function creditScoreRange(): ?CreditScoreRange
     {
         return $this->input->isPropertyOwner()
             ? CreditScoreRange::OverFourHundredFifty

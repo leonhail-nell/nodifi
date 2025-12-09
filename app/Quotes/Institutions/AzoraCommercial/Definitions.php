@@ -8,7 +8,7 @@ interface Definitions
 {
     public const int ACCELERATE_MONTHLY_FEE = 15;
 
-    public const int ACCELERATE_NON_PROPERTY_OWNER_LIMIT = 35_000;
+    public const int ACCELERATE_NON_PROPERTY_OWNER_LIMIT = 50_000;
 
     public const int ACCELERATE_PROPERTY_OWNER_LIMIT = 100_000;
 
@@ -100,7 +100,9 @@ interface Definitions
 
     public const int STREAMLINE_TERM_NAF_THRESHOLD = 50_000;
 
-    public const float TRAILER_DISCOUNT = -1.5;
+    public const float TRAILER_DISCOUNT_NON_PROPERTY_OWNER = -1.0;
+
+    public const float TRAILER_DISCOUNT_PROPERTY_OWNER = -0.5;
 
     /** @var array<string, int> */
     public const array SUB_ASSET_TYPE_LOOKUP = [
