@@ -38,22 +38,25 @@ final class ConverseWithBedrock
                 'role' => strtolower($message->role->value),
                 'content' => [
                     [
-                        'text' => $message->content,
+                        'text' => $message->llm_input ?? $message->content,
                     ],
                 ],
             ];
         })->toArray();
 
+        $message = $this->constructMessage($content, $retrieveResults, $interaction);
+
         $userMessage = $interaction->messages()->create([
             'role' => Role::User,
             'content' => $content,
+            'llm_input' => $this->buildUserPrompt($content, $retrieveResults, $interaction),
         ]);
 
         $request = [
             'modelId' => $interaction->llm_model->toBedrockModelId(),
             'messages' => [
                 ...$conversationMessages,
-                $this->constructMessage($content, $retrieveResults, $interaction),
+                $message,
             ],
             'system' => [
                 [
@@ -74,20 +77,23 @@ final class ConverseWithBedrock
 
     private function constructMessage(string $content, Collection $retrieveResults, InsightsInteraction $interaction): array
     {
-        $isFirstMessage = $interaction->conversation_messages->isEmpty();
-
-        $prompt = $isFirstMessage
-            ? $this->renderInitialPrompt($content, $retrieveResults, $interaction)
-            : $this->renderConversationPrompt($content, $retrieveResults);
-
         return [
             'role' => strtolower(Role::User->value),
             'content' => [
                 [
-                    'text' => $prompt,
+                    'text' => $this->buildUserPrompt($content, $retrieveResults, $interaction),
                 ],
             ],
         ];
+    }
+
+    private function buildUserPrompt(string $content, Collection $retrieveResults, InsightsInteraction $interaction): string
+    {
+        $isFirstMessage = $interaction->conversation_messages->isEmpty();
+
+        return $isFirstMessage
+            ? $this->renderInitialPrompt($content, $retrieveResults, $interaction)
+            : $this->renderConversationPrompt($content, $retrieveResults);
     }
 
     private function renderInitialPrompt(string $content, Collection $retrieveResults, InsightsInteraction $interaction): string

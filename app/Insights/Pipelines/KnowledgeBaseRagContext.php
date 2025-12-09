@@ -37,6 +37,7 @@ class KnowledgeBaseRagContext
         public bool $stream = false,
         public int $llmInputTokens = 0,
         public int $llmOutputTokens = 0,
+        public ?string $llmInput = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -127,6 +128,7 @@ class KnowledgeBaseRagContext
         mixed $resultIterator = null,
         ?int $llmInputTokens = null,
         ?int $llmOutputTokens = null,
+        ?string $llmInput = null,
     ): self {
         return new self(
             interactionMessageId: $this->interactionMessageId,
@@ -149,6 +151,7 @@ class KnowledgeBaseRagContext
             stream: $this->stream,
             llmInputTokens: $llmInputTokens ?? $this->llmInputTokens,
             llmOutputTokens: $llmOutputTokens ?? $this->llmOutputTokens,
+            llmInput: $llmInput ?? $this->llmInput
         );
     }
 }

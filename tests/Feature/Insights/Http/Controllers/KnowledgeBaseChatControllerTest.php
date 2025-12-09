@@ -182,4 +182,94 @@ describe(KnowledgeBaseChatController::class, function () {
             ->messages->get(1)->input_token_count->toBe(150)
             ->messages->get(1)->output_token_count->toBe(75);
     });
+
+    it('saves llm_input with prompt on user messages', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
+
+        Str::createRandomStringsUsingSequence([
+            'new-interaction-id',
+            'some_text_part_id',
+        ]);
+
+        $res = postJson(
+            uri: route('api.v2.insights.interactions.knowledge-base.chat'),
+            data: [
+                'content' => 'I want a loan for a motorcycle, please suggest some lenders.',
+                'systemRole' => 'You are a helpful financial advisor.',
+                'taskPrompt' => 'Help users find suitable loan options.',
+            ]
+        );
+
+        $res->assertCreated();
+
+        $interactionId = Str::betweenFirst($res->streamedContent(), '"interactionId":"', '"');
+        $interaction = InsightsInteraction::where('id', $interactionId)->first();
+
+        $userMessage = $interaction->messages->get(0);
+
+        $llmInput = view('prompts.initial-prompt', [
+            'userInput' => 'I want a loan for a motorcycle, please suggest some lenders.',
+            'contextData' => collect([]),
+            'taskPrompt' => 'Help users find suitable loan options.',
+        ])->render();
+
+        expect($userMessage)
+            ->content->toBe('I want a loan for a motorcycle, please suggest some lenders.')
+            ->llm_input->toBe($llmInput);
+    });
+
+    it('saves llm_input and uses conversation prompt when previous messages exist', function () {
+        $user = $this->resolveActor('user');
+        Passport::actingAs($user);
+
+        $interaction = InsightsInteraction::factory()
+            ->withUser($user)
+            ->create();
+
+        $interaction->messages()->create([
+            'role' => \App\Insights\Enums\Role::User,
+            'content' => 'What are my options?',
+            'llm_input' => 'Enhanced prompt: What are my options? [Context: Previous RAG results...]',
+        ]);
+
+        $interaction->messages()->create([
+            'role' => \App\Insights\Enums\Role::Assistant,
+            'content' => 'Here are some options for you.',
+        ]);
+
+        $this->travelTo(now()->addMinutes(5));
+
+        mockBedrockRetrieveAndConverseResponse('Here are more specific motorcycle loan options.');
+
+        Str::createRandomStringsUsingSequence([
+            '',
+            'some_text_part_id',
+        ]);
+
+        $res = postJson(
+            uri: route('api.v2.insights.interactions.knowledge-base.chat'),
+            data: [
+                'content' => 'What about motorcycles specifically?',
+                'interactionId' => $interaction->id,
+            ]
+        );
+
+        $res->assertCreated();
+
+        $llmInput = view('prompts.conversation-prompt', [
+            'userInput' => 'What about motorcycles specifically?',
+            'contextData' => collect(),
+            'taskPrompt' => null,
+        ])->render();
+
+        $res->streamedContent();
+
+        $latestUserMessage = $interaction->refresh()->messages()->latest()->first();
+
+        expect($latestUserMessage)
+            ->content->toBe('What about motorcycles specifically?')
+            ->llm_input->toBe($llmInput);
+    });
 });

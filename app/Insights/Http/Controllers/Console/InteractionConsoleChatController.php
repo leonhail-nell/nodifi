@@ -49,6 +49,10 @@ final readonly class InteractionConsoleChatController
                 numberOfRetrievalResults: is_null($request->input('numberOfRetrievalResults')) ? null : $request->integer('numberOfRetrievalResults'),
             );
 
+        // Capture conversation history BEFORE creating the user message
+        // This ensures we correctly detect if this is the first message
+        $conversationHistory = $interaction->conversation_messages->map(KnowledgeBaseMessage::fromInteractionMessage(...));
+
         $userMessage = $interaction->messages()->create([
             'role' => Role::User,
             'content' => $request->input('content'),
@@ -58,7 +62,7 @@ final readonly class InteractionConsoleChatController
             new KnowledgeBaseRagContext(
                 interactionMessageId: $userMessage->id,
                 userQuery: $request->input('content'),
-                conversationHistory: $interaction->conversation_messages->map(KnowledgeBaseMessage::fromInteractionMessage(...)),
+                conversationHistory: $conversationHistory,
                 knowledgeBase: KnowledgeBase::LenderFacets,
                 applicationType: $interaction->application_types?->first() ?? ApplicationType::ConsumerAsset,
                 llmModel: $interaction->llm_model,
@@ -68,6 +72,10 @@ final readonly class InteractionConsoleChatController
                 stream: true,
             )
         );
+
+        $userMessage->update([
+            'llm_input' => $context->llmInput,
+        ]);
 
         return response()->stream(
             function () use ($interaction, $streamAwsBedrockConverse, $context, $userMessage) {

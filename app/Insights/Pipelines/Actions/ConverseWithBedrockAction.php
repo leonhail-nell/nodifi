@@ -23,11 +23,14 @@ final readonly class ConverseWithBedrockAction implements TraceableAction
 
     public function __invoke(KnowledgeBaseRagContext $context, Closure $next): KnowledgeBaseRagContext
     {
+        $userPrompt = $this->buildUserPrompt($context);
+
         if ($context->stream) {
             $result = $this->converseStream($context);
 
             return $next($context->withLlmGeneration(
                 resultIterator: $result,
+                llmInput: $userPrompt,
             ));
         }
 
@@ -35,6 +38,7 @@ final readonly class ConverseWithBedrockAction implements TraceableAction
 
         return $next($context->withLlmGeneration(
             response: $response,
+            llmInput: $userPrompt,
         ));
     }
 
@@ -101,20 +105,23 @@ final readonly class ConverseWithBedrockAction implements TraceableAction
 
     private function constructMessage(KnowledgeBaseRagContext $context): array
     {
-        $isFirstMessage = collect($context->conversationHistory)->isEmpty();
-
-        $prompt = $isFirstMessage
-            ? $this->renderInitialPrompt($context)
-            : $this->renderConversationPrompt($context);
-
         return [
             'role' => strtolower(Role::User->value),
             'content' => [
                 [
-                    'text' => $prompt,
+                    'text' => $this->buildUserPrompt($context),
                 ],
             ],
         ];
+    }
+
+    private function buildUserPrompt(KnowledgeBaseRagContext $context): string
+    {
+        $isFirstMessage = collect($context->conversationHistory)->isEmpty();
+
+        return $isFirstMessage
+            ? $this->renderInitialPrompt($context)
+            : $this->renderConversationPrompt($context);
     }
 
     private function renderInitialPrompt(KnowledgeBaseRagContext $context): string
