@@ -161,7 +161,7 @@ final class UpdateBidLenderData extends Data
             'payment_terms' => $loan->actual_payment_terms,
             'base_rate' => $loan->actual_base_rate,
             'customer_rate' => $loan->actual_customer_rate,
-            'brokerage_commission' => $loan->total_commissions->toDecimal(),
+            'brokerage_commission' => $loan->brokerage_inc_gst->amount->nullIfZero()?->toDecimal(),
             'total_commission' => $loan->total_commissions->toDecimal(),
             'monthly_payment' => $loan->actual_monthly_payments,
             'regular_repayment' => $loan->regular_repayment?->toFloat() ?: 0.00,

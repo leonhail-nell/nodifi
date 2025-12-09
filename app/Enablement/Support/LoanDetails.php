@@ -12,6 +12,7 @@ use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -22,6 +23,7 @@ use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 use Illuminate\Database\RecordNotFoundException;
 use Illuminate\Support\Collection;
+use RuntimeException;
 
 /**
  * @property \Illuminate\Support\Collection<array-key, \App\Enablement\Data\ScheduledPaymentData> $scheduledPayments
@@ -132,6 +134,16 @@ final class LoanDetails
                 ->collect('structuredPayments')
                 ->map(fn ($arr) => ScheduledPaymentData::fromRequestArray($arr)),
         );
+    }
+
+    public static function fromLoan(Loan $loan): self
+    {
+        throw_if(
+            is_null($loan->application),
+            new RuntimeException('Loan has no application.')
+        );
+
+        return self::fromApplication($loan->application);
     }
 
     public static function fromApplication(Application $application): self

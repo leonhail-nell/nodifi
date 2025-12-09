@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Documents\Jobs\SendBidDocumentToSign;
 use App\Enablement\Http\Controllers\Bid\SendBidController;
+use App\Enums\FinancialMethod;
 use App\Enums\LenderSlug;
 use App\Enums\Settlement;
 use App\Enums\YesNo;
@@ -29,6 +30,7 @@ use Saloon\Laravel\Facades\Saloon;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\postJson;
 
@@ -886,5 +888,89 @@ describe(SendBidController::class, function () {
         ]);
 
         Queue::assertPushed(SendBidDocumentToSign::class);
+    });
+
+    it('generates with the correct brokerage information coming from loan details', function () {
+        Queue::fake();
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $broker = tap($this->resolveActor('user'))->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
+        ]), fn (Group $group) => $group->users()->attach($broker));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($broker)
+            ->create([
+                'group_id' => $group->id,
+            ]);
+
+        $application->loan->update([
+            'actual_term_months' => 60,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Wisr->value)->value('id'),
+            'actual_broker_commission_inc_gst' => 375,
+            'brokerage_method' => FinancialMethod::Dollar,
+            'brokerage_percentage' => 2.5,
+        ]);
+
+        $bid = $application->bid()->save(
+            Bid::factory()->make([
+                'client_additional_payments' => YesNo::Yes->value,
+                'client_settlement' => Settlement::Days7->value,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->alternative()->make([
+                'lender_name' => 'Plenti',
+                'monthly_payment' => 329.82,
+                'loan_term' => 60,
+                'brokerage_commission' => '550.00',
+                'total_commission' => null,
+            ])
+        );
+
+        actingAs($broker);
+
+        postJson(route('api.v2.applications.enablement.bid.send', [
+            'application' => $application->guid,
+        ]),
+            [
+                'cost' => 'A random cost',
+                'customerStatedPriorities' => 'Some priorities',
+                'customerStatedNeedsAndObjectives' => 'Some objectives',
+                'customerPersonalCircumstances' => 'A personal circumstance',
+                'otherRationaleOrComments' => 'Some other comments',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'payingReferralFees' => false,
+                'referralPartnerName' => null,
+                'referralFeeMethod' => null,
+                'referralFeeEstimate' => null,
+                'secondaryLenderReason' => 'secondary lender reason',
+                'hasChangingCircumstances' => true,
+                'changingCircumstancesDetails' => 'Changing job.',
+            ]
+        )
+            ->assertCreated();
+
+        expect($bid->refresh()->primary_lender)
+            ->brokerage_commission->toBe('375.00');
     });
 });

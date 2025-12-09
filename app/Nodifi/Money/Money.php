@@ -206,4 +206,9 @@ class Money extends AbstractMoney
             ->multipliedBy(10)
             ->toMoney();
     }
+
+    public function nullIfZero(): ?Money
+    {
+        return $this->isZero() ? null : $this;
+    }
 }
