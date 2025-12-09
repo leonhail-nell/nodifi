@@ -236,6 +236,14 @@ class ApplicationFactory extends Factory
         });
     }
 
+    public function won(): self
+    {
+        return $this->afterCreating(fn (Application $application) => $application->update([
+            'status' => ApplicationStatus::closedWon(),
+            'stage' => ApplicationStage::closedWon(),
+        ]));
+    }
+
     public function archived()
     {
         return $this->afterCreating(function (Application $application) {

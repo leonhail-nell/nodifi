@@ -321,6 +321,14 @@ class Group extends Model implements LodataReadonly
         return $this->hasMany(Organisation::class, 'owning_broker_group_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Collection, $this>
+     */
+    public function collections(): HasMany
+    {
+        return $this->hasMany(\App\Models\Crm\Collection::class, 'owning_broker_group_id');
+    }
+
     public function canOwnApps()
     {
         return $this->can_own_applications === 1;

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Database\Factories\Crm;
 
 use App\Models\Application\Group;
+use App\Models\Crm\Collection;
+use App\Models\Crm\Individual;
 use Faker\Generator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -24,8 +26,22 @@ class CollectionFactory extends Factory
     public function ownedByBrokerGroup(?Group $group = null): self
     {
         return $this->state([
-            'owning_broker_group_id' => $group?->id ?: Group::factory()->make(),
+            'owning_broker_group_id' => $group?->id ?: Group::factory()->create(),
         ]);
+    }
+
+    public function hasIndividual(?Individual $individual = null): self
+    {
+        return $this->afterCreating(fn (Collection $collection) => $collection->individualMembers()->save($individual ?: Individual::factory()
+            ->ownedByBrokerGroup($collection->owningBrokerGroup)
+            ->create()
+        )
+        );
+    }
+
+    public function archived(): self
+    {
+        return $this->state(['archived_at' => now()]);
     }
 
     protected function withFaker(): Generator

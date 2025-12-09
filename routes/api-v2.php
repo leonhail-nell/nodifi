@@ -53,6 +53,7 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
+use App\Crm\Collections\Http\Controllers as Collections;
 use App\Crm\Deals\Http\Controllers\CreateRelatedContactController;
 use App\Crm\Deals\Http\Controllers\RemoveRelatedContactController;
 use App\Crm\Deals\Http\Controllers\SearchIndividualsController;
@@ -716,9 +717,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         });
     });
 
-    Route::middleware(RequireCrmAccess::class)->prefix('collections')->name('collections.')->group(function () {
+    Route::middleware(RequireCrmAccess::class)->prefix('groups')->name('groups.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Collection::class)->group(function () {
-            //
+            Route::get('/', Collections\GetCollectionsController::class)->name('index');
         });
     });
 

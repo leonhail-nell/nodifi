@@ -7,13 +7,16 @@ namespace App\Models\Crm;
 use App\Models\Application\Group;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
+ * @property-read bool $is_archived
  */
 class Collection extends Model
 {
@@ -33,6 +36,7 @@ class Collection extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'archived_at' => 'datetime',
     ];
 
     /**
@@ -51,5 +55,32 @@ class Collection extends Model
         return $this
             ->belongsToMany(Individual::class, 'collection_individuals')
             ->withTimestamps();
+    }
+
+    public function totalWonLoans(): int
+    {
+        return $this
+            ->individualMembers
+            ->sum(fn (Individual $individual) => $individual->wonApplicationsAsApplicant()->count());
+    }
+
+    public function archive(): void
+    {
+        if (! $this->is_archived) {
+            $this->update(['archived_at' => Date::now()]);
+        }
+    }
+
+    public function unarchive(): void
+    {
+        $this->update(['archived_at' => null]);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     */
+    protected function isArchived(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->archived_at));
     }
 }
