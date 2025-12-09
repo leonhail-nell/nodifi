@@ -29,6 +29,10 @@ export const useDiscoveryLayoutRoute = () => {
     '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/expenses/*'
   );
 
+  const isPersonBusinessDetailsRoute = useMatch(
+    '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/business-details'
+  );
+
   const isRoute =
     isNodeDetailsRoute ||
     isCreateBusinessRoute ||
@@ -38,7 +42,8 @@ export const useDiscoveryLayoutRoute = () => {
     isConsolidatedGroupRoute ||
     isIncomeRoute ||
     isAssetsAndLiabilitiesRoute ||
-    isExpensesRoute;
+    isExpensesRoute ||
+    isPersonBusinessDetailsRoute;
 
   return { isRoute };
 };

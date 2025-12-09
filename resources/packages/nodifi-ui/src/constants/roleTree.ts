@@ -62,6 +62,7 @@ export const RoleTreeEditPersonFormDefaults = {
     email: '',
     gender: undefined,
     maritalStatus: undefined,
+    isSoleTrader: false,
   },
   dependants: {
     numberOfDependants: '',

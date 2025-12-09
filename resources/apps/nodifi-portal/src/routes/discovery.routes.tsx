@@ -73,6 +73,14 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                     ],
                   },
                   {
+                    path: paths.applications.application.commercial.discovery.roleTree.structure.node.businessDetails
+                      .path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/RoleTree/Structure/RoleTreeEditPersonBusinessDetails.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
                     path: paths.applications.application.commercial.discovery.roleTree.structure.node.financialData
                       .path,
                     lazy: async () =>

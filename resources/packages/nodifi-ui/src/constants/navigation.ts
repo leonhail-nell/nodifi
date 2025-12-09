@@ -9,6 +9,7 @@ import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
 import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
 import HouseOutlined from '@mui/icons-material/HouseOutlined';
 import PeopleOutline from '@mui/icons-material/PeopleOutline';
+import PersonOutline from '@mui/icons-material/PersonOutline';
 import PriceCheckOutlinedIcon from '@mui/icons-material/PriceCheckOutlined';
 import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 
@@ -149,6 +150,11 @@ export const CommercialLendingNodePeopleNavigationItems = [
   {
     route: 'details',
     title: 'Details',
+    icon: PersonOutline,
+  },
+  {
+    route: 'business-details',
+    title: 'Business Details',
     icon: BusinessOutlined,
   },
   {

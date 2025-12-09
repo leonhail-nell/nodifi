@@ -4,6 +4,7 @@ import { sub } from 'date-fns';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { DateFormat, GenderOptions, MartialStatusOptions, YesNoOptions } from '../../../constants';
+import { useFeatureAccess } from '../../../hooks';
 import { PeopleDetailsSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
@@ -12,6 +13,7 @@ import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
 export const PeopleDetails = () => {
+  const { isAccessible } = useFeatureAccess();
   const {
     formState: { errors },
     register,
@@ -225,6 +227,26 @@ export const PeopleDetails = () => {
             )}
           />
         </LayoutGridItem>
+
+        {isAccessible('commercialSoleTrader') && (
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 6, xl: 3 }}>
+            <FieldWrapper
+              fieldId={'isSoleTrader'}
+              label={'Sole Trader'}
+              error={!!errors.personalDetails?.isSoleTrader}
+              errorMessage={errors.personalDetails?.isSoleTrader?.message}
+              renderField={() => (
+                <ToggleButtonField name="personalDetails.isSoleTrader" control={control}>
+                  {YesNoOptions.map((option) => (
+                    <ToggleButton key={option.label} value={option.value}>
+                      {option.label}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonField>
+              )}
+            />
+          </LayoutGridItem>
+        )}
 
         <LayoutGridItem breakPoints={{ xs: 12, sm: 6, xl: 3 }}>
           <FieldWrapper

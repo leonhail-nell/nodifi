@@ -86,6 +86,7 @@ export * from './GroupSettingWidgetEdit.schema';
 export * from './IdInformation.schema';
 export * from './IncomeExpenseAdjustment.schema';
 export * from './IncomeSplitForm.schema';
+export * from './IndividualBusinessDetails.schema';
 export * from './IndividualIncomeAdditionalPackageForm.schema';
 export * from './IndividualIncomeBaseSalaryForm.schema';
 export * from './IndividualIncomeBusinessDetailsForm.schema';

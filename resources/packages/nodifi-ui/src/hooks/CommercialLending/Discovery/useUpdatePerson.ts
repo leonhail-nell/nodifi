@@ -42,6 +42,10 @@ export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) =
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
       });
 
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.roleTree.all(application),
+      });
+
       onSuccess?.();
     },
     onError: () => onError?.(),

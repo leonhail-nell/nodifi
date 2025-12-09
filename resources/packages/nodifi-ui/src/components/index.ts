@@ -270,6 +270,7 @@ export { EditConsolidatedGroupNameDialog } from './Blocks/CommercialLending/Disc
 export { EditPersonDetails } from './Blocks/CommercialLending/Discovery/EditPersonDetails.component';
 export { EditSpvDialog } from './Blocks/CommercialLending/Discovery/EditSpvDialog.component';
 export { GrossProfitMarginChart } from './Blocks/CommercialLending/Discovery/GrossProfitMarginChart.component';
+export { IndividualBusinessDetailsContent } from './Blocks/CommercialLending/Discovery/IndividualBusinessDetailsContent.component';
 export { InterestCoverChart } from './Blocks/CommercialLending/Discovery/InterestCoverChart.component';
 export { InventoryDays } from './Blocks/CommercialLending/Discovery/InventoryDays.component';
 export { NetProfitMarginChart } from './Blocks/CommercialLending/Discovery/NetProfitMarginChart.component';

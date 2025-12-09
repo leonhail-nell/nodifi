@@ -35,6 +35,7 @@ export const peopleDetailsSchema = z.object({
       z.literal(NodifiEnumValuesMaritalStatus.Married),
     ])
     .nullable(),
+  isSoleTrader: z.boolean().nullable(),
   knownByPreviousName: z.boolean().nullable(),
   otherFirstName: z
     .string()

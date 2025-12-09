@@ -30,6 +30,8 @@ export const queryKeys = {
           [...queryKeys.applications.forms.people.show(application, person), 'expenses', 'accommodation'] as const,
         expensesLiving: (application: string, person: string) =>
           [...queryKeys.applications.forms.people.show(application, person), 'expenses', 'living'] as const,
+        businessDetails: (application: string, person: string) =>
+          [...queryKeys.applications.forms.people.show(application, person), 'business-details'] as const,
       },
       income: {
         all: (application: string) => [...queryKeys.applications.show(application), 'forms', 'incomes'] as const,

@@ -29,6 +29,7 @@ type NodeListProps = {
   entityParentKindId: string;
   structureId?: string;
   isRootNode?: boolean;
+  isSoleTrader?: boolean;
 };
 
 const ConsolidatedGroupList = () => {
@@ -97,7 +98,13 @@ const ApplicationList = () => {
   );
 };
 
-const NodeList = ({ nodeId, entityParentKindId, structureId, isRootNode = false }: NodeListProps) => {
+const NodeList = ({
+  nodeId,
+  entityParentKindId,
+  structureId,
+  isRootNode = false,
+  isSoleTrader = false,
+}: NodeListProps) => {
   const { application } = useApplicationNavigationContext();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
 
@@ -125,6 +132,10 @@ const NodeList = ({ nodeId, entityParentKindId, structureId, isRootNode = false 
               return false;
             }
 
+            if (!isSoleTrader && item.route === 'business-details') {
+              return false;
+            }
+
             return true;
           });
     }
@@ -136,7 +147,7 @@ const NodeList = ({ nodeId, entityParentKindId, structureId, isRootNode = false 
     }
 
     return [];
-  }, [isCommercial, isBusiness, isIndividualForBusiness, entityParentKindId, isRootNode]);
+  }, [isCommercial, isBusiness, isIndividualForBusiness, entityParentKindId, isRootNode, isSoleTrader]);
 
   if (!application?.applicationType) {
     throw new Error('Application type is required');
@@ -279,6 +290,7 @@ export const NavigationSidebar = () => {
               structureId={structure?.id}
               entityParentKindId={node.entity.parentKind.id}
               isRootNode={node.meta?.isRootNode}
+              isSoleTrader={'isSoleTrader' in node.entity ? node.entity.isSoleTrader : false}
             />
           ) : (
             <ApplicationList />

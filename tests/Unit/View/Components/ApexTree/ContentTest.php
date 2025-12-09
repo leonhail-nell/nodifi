@@ -54,6 +54,7 @@ describe('apextree content tests', function () {
                 name: 'John Smith',
                 phone: '0400000000',
                 email: 'email@example.com',
+                isSoleTrader: false,
                 privacyStatus: IndividualDetailsStatus::NotSent,
                 factFindStatus: IndividualDetailsStatus::NotSent,
                 brokerAcknowledgementStatus: IndividualDetailsStatus::NotSent

@@ -17,6 +17,7 @@ const transformResponse = (
       otherMiddleName: data.personalDetails.otherMiddleName,
       otherLastName: data.personalDetails.otherLastName,
       knownByPreviousName: data.personalDetails.knownByPreviousName,
+      isSoleTrader: data.personalDetails.isSoleTrader,
       // MUI datepicker breaks if the date is set to epoch (1970-01-01T00:00:00.000Z)
       // so we add 1 millisecond to ensure it is not set to epoch
       dateOfBirth: data.personalDetails.dateOfBirth

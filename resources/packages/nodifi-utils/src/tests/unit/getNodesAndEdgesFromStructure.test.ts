@@ -387,6 +387,7 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
                 privacyStatus: 'Not Sent',
                 brokerAcknowledgementStatus: 'Not Sent',
                 factFindStatus: 'Not Sent',
+                isSoleTrader: false,
               },
               children: [],
               meta: {
@@ -455,6 +456,7 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
             privacyStatus: 'Not Sent',
             brokerAcknowledgementStatus: 'Not Sent',
             factFindStatus: 'Not Sent',
+            isSoleTrader: false,
           },
           children: [],
           meta: {
@@ -483,6 +485,7 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
             name: 'Fletcher Labadie Lind',
             phone: '+61.2.5743.4873',
             email: 'mmedhurst@example.net',
+            isSoleTrader: false,
             privacyStatus: 'Not Sent',
             brokerAcknowledgementStatus: 'Not Sent',
             factFindStatus: 'Not Sent',
@@ -525,6 +528,7 @@ export const mockStructure: App.ApplicationForms.RoleTree.Data.Responses.NodeDat
         privacyStatus: 'Not Sent',
         brokerAcknowledgementStatus: 'Not Sent',
         factFindStatus: 'Not Sent',
+        isSoleTrader: false,
       },
       children: [],
       meta: {

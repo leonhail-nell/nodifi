@@ -28,6 +28,11 @@ export const discovery = {
                 `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/details/business` as const,
             },
           },
+          businessDetails: {
+            path: 'business-details',
+            href: (application?: string, structure?: string, node?: string) =>
+              `/v2/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/business-details` as const,
+          },
           financialData: {
             path: 'financial-data',
             href: (application?: string, structure?: string, node?: string) =>

@@ -32,11 +32,12 @@ import {
   usePerson,
   usePersonAddresses,
   useUpdatePerson,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { generatePersonData } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const RoleTreeEditPersonDetails = () => {
   const navigate = useNavigate();
@@ -47,7 +48,7 @@ const RoleTreeEditPersonDetails = () => {
     onError: () => addNotification({ severity: 'error', title: 'Failed to save person details' }),
   });
   const { mutate: deleteNode, isPending: deleteNodeIsPending } = useDeleteNode();
-  const { application, structure, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { data: node } = useNode(application, nodeId);
   const { data: personOccupancyHistory } = usePersonAddresses(application, node?.entity.id);
   const deleteAddress = useDeleteAddress();
@@ -72,8 +73,23 @@ const RoleTreeEditPersonDetails = () => {
     formState: { isValid, isDirty },
   } = methods;
 
+  const isSoleTrader = useWatch({
+    control,
+    name: 'personalDetails.isSoleTrader',
+  });
+
   const { to } = useMemo(() => {
     if (isCommercial) {
+      if (isSoleTrader) {
+        return {
+          to: paths.applications.application.commercial.discovery.roleTree.structure.node.businessDetails.href(
+            application,
+            structure,
+            nodeId
+          ),
+        };
+      }
+
       if (node?.meta?.isRootNode) {
         return {
           to: paths.applications.application.commercial.discovery.roleTree.structure.node.financialData.href(
@@ -110,7 +126,7 @@ const RoleTreeEditPersonDetails = () => {
         nodeId
       ),
     };
-  }, [isCommercial, isIndividualForBusiness, application, structure, nodeId, node?.meta?.isRootNode]);
+  }, [isCommercial, isIndividualForBusiness, application, structure, nodeId, isSoleTrader, node?.meta?.isRootNode]);
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 
