@@ -7,7 +7,9 @@ namespace App\Crm\Collections\Data\Responses;
 use App\Data\Data;
 use App\Models\Crm\Collection;
 use Carbon\CarbonInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class CollectionRowData extends Data
 {
     public function __construct(

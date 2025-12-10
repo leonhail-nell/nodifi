@@ -86,4 +86,5 @@ export const Modal = {
   ArchiveIndividualDialog: 'archive-individual-dialog',
   TwoFactorNotificationSentDialog: 'two-factor-notification-sent-dialog',
   InsightsInteractionConsoleDrawer: 'insights-interaction-console-drawer',
+  ArchiveGroupDialog: 'archive-group-dialog',
 } as const;

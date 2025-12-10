@@ -627,6 +627,7 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { GroupsList } from './Groups/GroupsList.component';
 export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsForm.component';

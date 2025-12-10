@@ -370,6 +370,7 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateIndividual } from './useCreateIndividual';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
+export { useGetGroups } from './useGetGroups';
 export { useGetIndividual } from './useGetIndividual';
 export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';
