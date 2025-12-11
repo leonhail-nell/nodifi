@@ -7,6 +7,7 @@ namespace App;
 use App\Auth\Concerns\TwoFactorAuthenticatable;
 use App\Enums\Platform;
 use App\Events\User\Saved;
+use App\Exceptions\UserException;
 use App\Lodata\LodataReadonly;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
@@ -674,5 +675,15 @@ class User extends Authenticatable implements LodataReadonly
         };
 
         return $platformDomain ?? throw new RuntimeException('Platform domain is not able to be resolved.');
+    }
+
+    /**
+     * @throws \App\Exceptions\UserException
+     */
+    public function defaultGroupOrFail(): Group
+    {
+        return filled($this->defaultGroup)
+            ? $this->defaultGroup
+            : throw UserException::hasNoDefaultGroup($this);
     }
 }

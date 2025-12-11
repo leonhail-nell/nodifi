@@ -720,6 +720,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::middleware(RequireCrmAccess::class)->prefix('groups')->name('groups.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Collection::class)->group(function () {
             Route::get('/', Collections\GetCollectionsController::class)->name('index');
+
+            Route::post('/', Collections\CreateCollectionController::class)->name('store');
+
+            Route::post('{collection}/archive', Collections\ArchiveCollectionController::class)->name('archive');
+            Route::post('{collection}/unarchive', Collections\UnarchiveCollectionController::class)->name('unarchive');
         });
     });
 
