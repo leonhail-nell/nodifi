@@ -51,6 +51,7 @@ export const ConsolidatedGroupOverview = ({
           setSelectedNode(undefined);
           revalidate();
           onSuccessDeleteNode?.();
+          closeNodeDeleteDialog();
         },
         onError: () =>
           addNotification({
@@ -59,7 +60,16 @@ export const ConsolidatedGroupOverview = ({
           }),
       }
     );
-  }, [deleteNode, addNotification, setSelectedNode, revalidate, onSuccessDeleteNode, application, selectedNode]);
+  }, [
+    deleteNode,
+    addNotification,
+    setSelectedNode,
+    revalidate,
+    onSuccessDeleteNode,
+    application,
+    selectedNode,
+    closeNodeDeleteDialog,
+  ]);
 
   const getPartKindName = useCallback((structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
     switch (structure.kind.id) {
