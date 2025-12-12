@@ -28,7 +28,7 @@ class CrmEntityPolicy
 
     public function view(User $user, Individual|Organisation|Collection $crmEntity): bool
     {
-        return filled($user->defaultGroup) && $user->defaultGroup->id === $crmEntity->owningBrokerGroup->id;
+        return $user->defaultGroupOrFail()->id === $crmEntity->owningBrokerGroup->id;
     }
 
     public function create(User $user): bool

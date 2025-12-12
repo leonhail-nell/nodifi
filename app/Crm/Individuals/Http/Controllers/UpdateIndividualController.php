@@ -12,7 +12,6 @@ use App\Models\Application\Address;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\State;
 use App\Values\AustralianPhoneNumber;
-use RuntimeException;
 
 final readonly class UpdateIndividualController
 {
@@ -20,11 +19,6 @@ final readonly class UpdateIndividualController
         UpdateIndividualRequest $request,
         Individual $individual,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         $individual->update([
             'first_name' => $request->input('firstName'),
             'middle_name' => $request->input('middleName'),

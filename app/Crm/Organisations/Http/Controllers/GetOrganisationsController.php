@@ -8,20 +8,14 @@ use App\Crm\Enum\TaggedRole;
 use App\Crm\Organisations\Data\Responses\OrganisationRowData;
 use App\Crm\Organisations\Http\Requests\GetOrganisationsRequest;
 use App\Nodifi\Enum\Kinds;
-use RuntimeException;
 
 class GetOrganisationsController
 {
     public function __invoke(GetOrganisationsRequest $request)
     {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         return OrganisationRowData::collection($request
             ->authenticatedUser()
-            ->defaultGroup
+            ->defaultGroupOrFail()
             ->organisations()
             ->when(
                 ! $request->boolean('showArchived'),

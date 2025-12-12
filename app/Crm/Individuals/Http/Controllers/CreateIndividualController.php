@@ -10,7 +10,6 @@ use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Crm\Individuals\Http\Requests\CreateIndividualRequest;
 use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use Illuminate\Validation\ValidationException;
-use RuntimeException;
 
 final readonly class CreateIndividualController
 {
@@ -18,14 +17,9 @@ final readonly class CreateIndividualController
         CreateIndividualRequest $request,
         CreateIndividual $createIndividual,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         try {
             $individual = $createIndividual->__invoke(
-                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 firstName: $request->input('firstName'),
                 lastName: $request->input('lastName'),
                 duplicatesChecked: $request->boolean('duplicatesChecked'),

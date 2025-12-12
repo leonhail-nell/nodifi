@@ -14,7 +14,6 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\State;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Validation\ValidationException;
-use RuntimeException;
 
 class UpdateOrganisationController
 {
@@ -23,14 +22,9 @@ class UpdateOrganisationController
         Organisation $organisation,
         CheckForDuplicates $checkForDuplicates,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         $hasAllowableDuplicates = $checkForDuplicates
             ->__invoke(
-                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 abn: $request->input('abn'),
                 acn: $request->input('acn'),
                 legalName: $request->input('legalName'),
@@ -40,7 +34,7 @@ class UpdateOrganisationController
 
         $hasDuplicates = $checkForDuplicates
             ->__invoke(
-                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 abn: $request->input('abn'),
                 acn: $request->input('acn'),
             )
@@ -54,7 +48,7 @@ class UpdateOrganisationController
         );
 
         $organisation->update([
-            'owning_broker_group_id' => $request->authenticatedUser()->defaultGroup->id,
+            'owning_broker_group_id' => $request->authenticatedUser()->defaultGroupOrFail()->id,
             'kind_id' => Kinds\Business::from($request->input('entityType')),
             'trust_type' => TrustType::tryFromNull($request->input('trustType')),
             'abn' => $request->input('abn'),

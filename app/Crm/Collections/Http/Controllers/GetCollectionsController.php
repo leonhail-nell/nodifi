@@ -7,7 +7,6 @@ namespace App\Crm\Collections\Http\Controllers;
 use App\Crm\Collections\Data\Responses\CollectionRowData;
 use App\Crm\Collections\Enum\CollectionListView;
 use App\Crm\Collections\Http\Requests\GetCollectionsRequest;
-use App\Exceptions\UserException;
 use Illuminate\Database\Eloquent\Builder;
 
 final readonly class GetCollectionsController
@@ -15,17 +14,12 @@ final readonly class GetCollectionsController
     public function __invoke(
         GetCollectionsRequest $request,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            UserException::hasNoDefaultGroup($request->authenticatedUser())
-        );
-
         $view = $request->enum('view', CollectionListView::class) ?: CollectionListView::AllGroups;
 
         return CollectionRowData::collection(
             $request
                 ->authenticatedUser()
-                ->defaultGroup
+                ->defaultGroupOrFail()
                 ->collections()
                 ->when(
                     $view->isAllGroups(),

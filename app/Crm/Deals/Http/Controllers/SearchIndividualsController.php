@@ -7,7 +7,6 @@ namespace App\Crm\Deals\Http\Controllers;
 use App\Crm\Deals\Data\Responses\IndividualData;
 use App\Crm\Deals\Http\Requests\SearchRequest;
 use App\Models\Application\Application;
-use RuntimeException;
 
 final readonly class SearchIndividualsController
 {
@@ -15,14 +14,9 @@ final readonly class SearchIndividualsController
         SearchRequest $request,
         Application $application,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         return IndividualData::collection($request
             ->authenticatedUser()
-            ->defaultGroup
+            ->defaultGroupOrFail()
             ->individuals()
             ->notArchived()
             ->when(

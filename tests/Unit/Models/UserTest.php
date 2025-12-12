@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\Platform;
+use App\Exceptions\UserException;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -273,6 +274,15 @@ it('returns correct platform domain for customer portal user', function () {
     ]);
 
     expect($user->platformDomain()->domain)->toBe('portal.customer.test');
+});
+
+it('will throw if the default group does not exist', function () {
+    $user = User::factory()->create([
+        'default_group_id' => null,
+    ]);
+
+    expect(fn () => $user->defaultGroupOrFail())
+        ->toThrow(UserException::class, 'has no default group.');
 });
 
 dataset('usernameDataProvider', function () {

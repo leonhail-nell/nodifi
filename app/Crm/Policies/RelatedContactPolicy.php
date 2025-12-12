@@ -81,7 +81,7 @@ final readonly class RelatedContactPolicy
             return Response::deny(self::applicationError($operation));
         }
 
-        return filled($user->defaultGroup) && $user->defaultGroup->id === $contact->owningBrokerGroup->id
+        return $user->defaultGroupOrFail()->id === $contact->owningBrokerGroup->id
             ? Response::allow()
             : Response::deny(self::contactError($operation));
     }

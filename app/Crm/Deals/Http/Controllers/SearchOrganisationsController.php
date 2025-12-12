@@ -7,7 +7,6 @@ namespace App\Crm\Deals\Http\Controllers;
 use App\Crm\Deals\Data\Responses\OrganisationData;
 use App\Crm\Deals\Http\Requests\SearchRequest;
 use App\Models\Application\Application;
-use RuntimeException;
 
 final readonly class SearchOrganisationsController
 {
@@ -15,14 +14,9 @@ final readonly class SearchOrganisationsController
         SearchRequest $request,
         Application $application,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         return OrganisationData::collection($request
             ->authenticatedUser()
-            ->defaultGroup
+            ->defaultGroupOrFail()
             ->organisations()
             ->notArchived()
             ->when(

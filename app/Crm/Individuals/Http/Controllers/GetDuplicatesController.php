@@ -7,7 +7,6 @@ namespace App\Crm\Individuals\Http\Controllers;
 use App\Crm\Individuals\Actions\CheckForDuplicates;
 use App\Crm\Individuals\Data\Responses\DuplicateData;
 use App\Crm\Individuals\Http\Requests\GetDuplicatesRequest;
-use RuntimeException;
 
 final readonly class GetDuplicatesController
 {
@@ -15,13 +14,8 @@ final readonly class GetDuplicatesController
         GetDuplicatesRequest $request,
         CheckForDuplicates $checkForDuplicates,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         return $checkForDuplicates->__invoke(
-            ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+            ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
             firstName: $request->query('firstName'),
             lastName: $request->query('lastName'),
             phone: $request->query('phone'),

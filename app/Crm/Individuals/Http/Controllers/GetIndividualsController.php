@@ -8,24 +8,18 @@ use App\Crm\Individuals\Data\Responses\IndividualRowData;
 use App\Crm\Individuals\Enum\IndividualListView;
 use App\Crm\Individuals\Http\Requests\GetIndividualsRequest;
 use Illuminate\Database\Eloquent\Builder;
-use RuntimeException;
 
 final readonly class GetIndividualsController
 {
     public function __invoke(
         GetIndividualsRequest $request,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         $view = $request->enum('view', IndividualListView::class) ?: IndividualListView::AllIndividuals;
 
         return IndividualRowData::collection(
             $request
                 ->authenticatedUser()
-                ->defaultGroup
+                ->defaultGroupOrFail()
                 ->individuals()
                 ->when(
                     $view->isAllIndividuals(),

@@ -7,7 +7,6 @@ namespace App\Crm\Organisations\Http\Controllers;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Crm\Organisations\Data\Responses\DuplicateData;
 use App\Crm\Organisations\Http\Requests\SaveOrganisationRequest;
-use RuntimeException;
 
 class GetDuplicatesController
 {
@@ -15,14 +14,9 @@ class GetDuplicatesController
         SaveOrganisationRequest $request,
         CheckForDuplicates $checkForDuplicates,
     ) {
-        throw_if(
-            is_null($request->authenticatedUser()->defaultGroup),
-            new RuntimeException()
-        );
-
         return $checkForDuplicates
             ->__invoke(
-                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroup,
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 abn: $request->input('abn'),
                 acn: $request->input('acn'),
                 legalName: $request->input('legalName'),
