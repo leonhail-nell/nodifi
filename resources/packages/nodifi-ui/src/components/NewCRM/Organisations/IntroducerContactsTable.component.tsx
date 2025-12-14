@@ -1,12 +1,11 @@
 import Add from '@mui/icons-material/Add';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
-import { Button, Chip, Stack, Typography } from '@mui/material';
+import { Button, Chip, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
-import { StyledIcon } from '../StyledIcon.component';
 
 type ContactDataType = {
   id: string;
@@ -56,7 +55,9 @@ export const IntroducerContactsTable = () => {
       columnHelper.accessor('name', {
         cell: (context) => (
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
-            <StyledIcon icon={<PersonOutlineOutlined />} />
+            <IconButton color={'grey'}>
+              <PersonOutlineOutlined />
+            </IconButton>
             <Typography variant="body2">{context.getValue()}</Typography>
           </Stack>
         ),

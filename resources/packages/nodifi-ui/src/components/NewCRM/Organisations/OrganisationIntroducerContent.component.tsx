@@ -1,11 +1,9 @@
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
-import LoginOutlined from '@mui/icons-material/LoginOutlined';
-import { Stack, Typography } from '@mui/material';
+import { IconButton, Stack, Typography } from '@mui/material';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { NewCrmInsights } from '../NewCrmInsights.component';
-import { StyledIcon } from '../StyledIcon.component';
 import { IntroducerApplicationsTable } from './IntroducerApplicationsTable.component';
 import { IntroducerContactsTable } from './IntroducerContactsTable.component';
 import { IntroducerLoansTable } from './IntroducerLoansTable.component';
@@ -31,15 +29,21 @@ export const OrganisationIntroducerContent = () => {
       <Typography variant={'h4'}>Business Details</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<LocationOnOutlined fontSize={'small'} />} />
+          <IconButton color={'grey'}>
+            <LocationOnOutlined />
+          </IconButton>
           <KeyValue keyText={'Agreement Type'} valueText={data.agreementType} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<LocalPhoneOutlined />} />
+          <IconButton color={'grey'}>
+            <LocalPhoneOutlined />
+          </IconButton>
           <KeyValue keyText={'Introducer Category'} valueText={data.introducerCategory} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<LoginOutlined />} />
+          <IconButton color={'grey'}>
+            <LocalPhoneOutlined />
+          </IconButton>
           <KeyValue keyText={'Referral Portal'} valueText={data.referralPortal} />
         </Stack>
       </LayoutGrid>

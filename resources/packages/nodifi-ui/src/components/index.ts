@@ -649,12 +649,12 @@ export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { NewCrmTabs } from './NewCRM/NewCrmTabs.component';
 export { NotesList } from './NewCRM/NotesList.component';
-export { OrganisationList } from './NewCRM/OrganisationList.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { OrganisationTabs } from './NewCRM/Organisations/OrganisationTabs.component';
 export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';
+export { OrganisationList } from './Organisations/OrganisationList.component';
 
 // IntegrationSettings > LenderSettingsDescription components
 export { CapitalSettingsDescription } from './IntegrationSettings/LenderSettingsDescription/CapitalSettingsDescription.component';

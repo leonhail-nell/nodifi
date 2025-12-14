@@ -367,6 +367,8 @@ export { useGetFinancialScorecardCalculator } from './FinancialScorecard/useGetF
 export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedFinancialsForm';
 
 // New CRM
+export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
+export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateIndividual } from './useCreateIndividual';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';

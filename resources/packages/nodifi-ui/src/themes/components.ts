@@ -36,7 +36,7 @@ export const componentsOverride = (theme: Theme) => {
     Tabs(),
     TableCell(theme),
     TableRow(theme),
-    IconButton(),
+    IconButton(theme),
     Chip(theme),
     Stack(),
     TextField(theme),

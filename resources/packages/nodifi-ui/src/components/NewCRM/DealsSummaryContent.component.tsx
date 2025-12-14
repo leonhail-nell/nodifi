@@ -1,7 +1,7 @@
 import LastPageOutlined from '@mui/icons-material/LastPageOutlined';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
-import { Stack, Typography } from '@mui/material';
+import { IconButton, Stack, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { KeyValue } from '../common/KeyValue.component';
@@ -10,7 +10,6 @@ import { LenderLogo } from '../common/LenderLogo.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import dealsData from './DealsSummaryMockData.json';
 import { KeyDates } from './KeyDates.component';
-import { StyledIcon } from './StyledIcon.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 
 type purchaseDataType = {
@@ -91,15 +90,21 @@ export const DealsSummaryContent = () => {
       <Typography variant={'h4'}>Deals Summary</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<PlaceOutlined fontSize={'small'} />} />
+          <IconButton color={'grey'}>
+            <PlaceOutlined />
+          </IconButton>
           <KeyValue keyText={'Settlement Date'} valueText={data.settlementDate} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<LastPageOutlined />} />
+          <IconButton color={'grey'}>
+            <LastPageOutlined />
+          </IconButton>
           <KeyValue keyText={'Maturity Date'} valueText={data.maturityDate} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<MonetizationOnOutlined />} />
+          <IconButton color={'grey'}>
+            <MonetizationOnOutlined />
+          </IconButton>
           <KeyValue keyText={'Total Commission'} valueText={data.totalCommission} />
         </Stack>
       </LayoutGrid>

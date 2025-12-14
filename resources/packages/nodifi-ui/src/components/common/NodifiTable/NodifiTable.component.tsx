@@ -327,7 +327,7 @@ export const NodifiTable = <TData,>({
 
           {isLoading && !isFetchingNextPage && (
             <TableRow>
-              <StyledLoadingOverlayCell colSpan={columns.length}>
+              <StyledLoadingOverlayCell colSpan={columns.length} sx={{ marginTop: 5 }}>
                 <CircularProgress />
               </StyledLoadingOverlayCell>
             </TableRow>

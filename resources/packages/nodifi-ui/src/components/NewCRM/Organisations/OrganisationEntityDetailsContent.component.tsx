@@ -2,13 +2,12 @@ import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
-import { Box, Button, Collapse, Stack, Typography } from '@mui/material';
+import { Box, Button, Collapse, IconButton, Stack, Typography } from '@mui/material';
 import { marked } from 'marked';
 import { useState } from 'react';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { NewCrmInsights } from '../NewCrmInsights.component';
-import { StyledIcon } from '../StyledIcon.component';
 import { OrganinsationApplicationTable } from './OrganinsationApplicationTable.component';
 import { OrganisationContactsTable } from './OrganisationContactsTable.component';
 import { OrganisationLoansTable } from './OrganisationLoansTable.component';
@@ -35,15 +34,21 @@ export const OrganisationEntityDetailsContent = () => {
       <Typography variant={'h4'}>Business Details</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<LocationOnOutlined fontSize={'small'} />} />
+          <IconButton color={'grey'}>
+            <LocationOnOutlined />
+          </IconButton>
           <KeyValue keyText={'Address'} valueText={data.address} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<LocalPhoneOutlined />} />
+          <IconButton color={'grey'}>
+            <LocalPhoneOutlined />
+          </IconButton>
           <KeyValue keyText={'Phone'} valueText={data.phone} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<CampaignOutlined />} />
+          <IconButton color={'grey'}>
+            <CampaignOutlined />
+          </IconButton>
           <KeyValue keyText={'Original Lead Source'} valueText={data.leadSource} />
         </Stack>
       </LayoutGrid>

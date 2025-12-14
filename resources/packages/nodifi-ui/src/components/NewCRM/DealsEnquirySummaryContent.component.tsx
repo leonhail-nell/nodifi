@@ -3,11 +3,10 @@ import AttachMoneyOutlined from '@mui/icons-material/AttachMoneyOutlined';
 import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
 import Edit from '@mui/icons-material/Edit';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
-import { Button, Stack, Typography } from '@mui/material';
+import { Button, IconButton, Stack, Typography } from '@mui/material';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import dealsData from './DealsEquirySummaryMockData.json';
-import { StyledIcon } from './StyledIcon.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 
 export const DealsEnquirySummaryContent = () => {
@@ -23,15 +22,21 @@ export const DealsEnquirySummaryContent = () => {
       </Stack>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<AddShoppingCartOutlined fontSize={'small'} />} />
-          <KeyValue keyText={'Lead Purpose'} valueText={data.leadPurpose} />
+          <IconButton color={'grey'}>
+            <AddShoppingCartOutlined />
+          </IconButton>
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<AttachMoneyOutlined />} />
+          <IconButton color={'grey'}>
+            <AttachMoneyOutlined />
+          </IconButton>
+
           <KeyValue keyText={'Enquiry Amount'} valueText={data.EnquiryAmount} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<BeachAccessOutlined />} />
+          <IconButton color={'grey'}>
+            <BeachAccessOutlined />
+          </IconButton>
           <KeyValue keyText={'Loan Type'} valueText={data.loanType} />
         </Stack>
       </LayoutGrid>
@@ -61,7 +66,9 @@ export const DealsEnquirySummaryContent = () => {
 
       <Typography variant={'h4'}>Latest Note</Typography>
       <Stack direction={'row'} spacing={2}>
-        <StyledIcon icon={<StickyNote2Outlined />} />
+        <IconButton color={'grey'}>
+          <StickyNote2Outlined />
+        </IconButton>
 
         <Stack sx={{ maxWidth: '70%' }}>
           <Typography variant={'body2'}>Note Heading</Typography>

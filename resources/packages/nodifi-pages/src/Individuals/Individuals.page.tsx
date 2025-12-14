@@ -1,17 +1,9 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import IosShareOutlined from '@mui/icons-material/IosShareOutlined';
 import ViewColumnOutlined from '@mui/icons-material/ViewColumnOutlined';
-import { IconButton, Stack, styled, Tooltip } from '@mui/material';
+import { IconButton, Stack, Tooltip } from '@mui/material';
 import { CrmIndividualsEnumIndividualListView } from '@nodifi/types';
 import { IndividualsList, PageContainer, PageContent, PageHeader, PageTitle, useGetIndividuals } from '@nodifi/ui';
-
-const StyledIconButton = styled(IconButton)(({ theme }) => ({
-  borderRadius: 4,
-  ':hover': {
-    backgroundColor: theme.palette.success.lighter,
-    color: theme.palette.success.main,
-  },
-}));
 
 const Individuals = () => {
   const { data, isFetching } = useGetIndividuals({
@@ -27,19 +19,19 @@ const Individuals = () => {
           actions={
             <Stack direction={'row'} spacing={1}>
               <Tooltip title={'Export'} placement={'top'}>
-                <StyledIconButton>
+                <IconButton color={'success'}>
                   <IosShareOutlined />
-                </StyledIconButton>
+                </IconButton>
               </Tooltip>
               <Tooltip title={'Columns'} placement={'top'}>
-                <StyledIconButton>
+                <IconButton color={'success'}>
                   <ViewColumnOutlined />
-                </StyledIconButton>
+                </IconButton>
               </Tooltip>
               <Tooltip title={'Show Filters'} placement={'top'}>
-                <StyledIconButton>
+                <IconButton color={'success'}>
                   <FilterListOutlined />
-                </StyledIconButton>
+                </IconButton>
               </Tooltip>
             </Stack>
           }

@@ -3,14 +3,13 @@ import Edit from '@mui/icons-material/Edit';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
 import { marked } from 'marked';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../common/LenderLogo.component';
 import dealsData from './DealsOpportunitySummaryMockData.json';
 import { KeyDates } from './KeyDates.component';
-import { StyledIcon } from './StyledIcon.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 
 export const DealsOpportunitySummaryContent = () => {
@@ -21,15 +20,21 @@ export const DealsOpportunitySummaryContent = () => {
       <Typography variant={'h4'}>Opportunity Summary</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<PlaceOutlined fontSize={'small'} />} />
+          <IconButton color={'grey'}>
+            <PlaceOutlined />
+          </IconButton>
           <KeyValue keyText={'Estimated Settlement Date'} valueText={data.estimatedSettlementDate} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<CheckCircleOutlineOutlined />} />
+          <IconButton color={'grey'}>
+            <CheckCircleOutlineOutlined />
+          </IconButton>
           <KeyValue keyText={'First Approval Date'} valueText={data.firstApprovalDate} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledIcon icon={<MonetizationOnOutlined />} />
+          <IconButton color={'grey'}>
+            <MonetizationOnOutlined />
+          </IconButton>
           <KeyValue keyText={'Total Commission'} valueText={data.totalCommission} />
         </Stack>
       </LayoutGrid>
@@ -53,7 +58,9 @@ export const DealsOpportunitySummaryContent = () => {
 
       <Typography variant={'h4'}>Latest Note</Typography>
       <Stack direction={'row'} spacing={2}>
-        <StyledIcon icon={<StickyNote2Outlined />} />
+        <IconButton color={'grey'}>
+          <StickyNote2Outlined />
+        </IconButton>
 
         <Stack sx={{ maxWidth: '70%' }}>
           <Typography variant={'body2'}>Note Heading</Typography>
