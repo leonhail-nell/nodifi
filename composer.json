@@ -208,7 +208,9 @@
     "aws/aws-sdk-php": [
       "BedrockAgentRuntime",
       "BedrockRuntime",
-      "BedrockAgent"
+      "BedrockAgent",
+      "Ses",
+      "SesV2"
     ]
   }
 }
