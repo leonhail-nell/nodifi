@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
 import Send from '@mui/icons-material/Send';
 import { Divider } from '@mui/material';
+import { marketplace as paths } from '@nodifi/paths/shared/marketplace.paths';
 import {
   CreateReferralForm,
   CreateReferralSchemaType,
@@ -18,11 +19,13 @@ import {
   useNotifications,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 const CreateReferral = () => {
+  const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const createReferral = useCreateReferral();
+  const { mutate: createReferral, isPending } = useCreateReferral();
   const { data: groupList, isFetching } = useGetReferralPartners({ useErrorBoundary: true });
 
   const methods = useForm<CreateReferralSchemaType>({
@@ -49,22 +52,22 @@ const CreateReferral = () => {
     mode: 'onBlur',
   });
 
-  const { handleSubmit, watch } = methods;
+  const { handleSubmit, control } = methods;
 
-  const groupId = watch('createReferringPartnerForm.groupId');
+  const groupId = useWatch({ control: control, name: 'createReferringPartnerForm.groupId' });
 
   const { data: referrersList } = useGetGroupReferrers(groupId);
 
   const handleSubmitReferral = useCallback(() => {
     handleSubmit(
       (data) => {
-        createReferral.mutate(
+        createReferral(
           {
             ...data.createReferringPartnerForm,
             ...data.createReferralForm,
           },
           {
-            onSuccess: (data) => (window.location.href = `/marketplace/owned/referrals/${data.applicationGuid}`),
+            onSuccess: (data) => navigate(paths.marketplace.owned.referrals.referral.href(data.applicationGuid)),
             onError: () =>
               addNotification({
                 title: 'Failed to create referral',
@@ -75,7 +78,7 @@ const CreateReferral = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, handleSubmit, createReferral]);
+  }, [handleSubmit, createReferral, navigate, addNotification]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -100,7 +103,7 @@ const CreateReferral = () => {
           text: 'Submit Referral',
           onClick: handleSubmitReferral,
           buttonProps: {
-            loading: createReferral.isLoading,
+            loading: isPending,
             startIcon: <Send />,
           },
         }}

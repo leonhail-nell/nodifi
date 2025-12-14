@@ -72,8 +72,14 @@ export const marketplaceRoutes = ({ queryClient }: { queryClient: QueryClient })
             lazy: async () => await import('@nodifi/pages/Marketplace/Owned/CreateReferral.page').then(convertModule()),
           },
           {
-            path: paths.marketplace.owned.referrals.referral.path,
-            lazy: async () => await import('@nodifi/pages/Marketplace/Owned/ViewReferral.page').then(convertModule()),
+            path: paths.marketplace.owned.referrals.path,
+            children: [
+              {
+                path: paths.marketplace.owned.referrals.referral.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Marketplace/Owned/ViewReferral.page').then(convertModule()),
+              },
+            ],
           },
           {
             path: paths.marketplace.owned.availability.path,
