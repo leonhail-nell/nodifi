@@ -40,7 +40,7 @@ Here's an example that shows how you should reference the conversation history w
 Here is the current conversation history:
 @foreach($conversationHistory as $message)
 @if($message->role->value === 'User')
-<question>{{ $message->content }}</question>
+<question>{{ $message->llm_input ?? $message->content }}</question>
 @elseif($message->role->value === 'Assistant')
 <answer>{{ $message->content }}</answer>
 @endif

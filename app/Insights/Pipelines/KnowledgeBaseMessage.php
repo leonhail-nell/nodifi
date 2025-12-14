@@ -18,7 +18,7 @@ class KnowledgeBaseMessage
     {
         return new KnowledgeBaseMessage(
             role: $message->role,
-            content: $message->content,
+            content: $message->llm_input ?? $message->content,
         );
     }
 }
