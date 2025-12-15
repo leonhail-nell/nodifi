@@ -108,7 +108,9 @@ class ValidateBidDocument
                 'secondaryLenderReason' => $bid->alternative_summary ?? '',
             ],
             'liabilityPaymentFrequencies' => $application
-                ->liabilities
+                ->liabilities()
+                ->whereNotOrphaned()
+                ->get()
                 ->flatMap->expenses
                 ->map->payment_frequency
                 ->all(),

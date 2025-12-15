@@ -625,7 +625,8 @@ describe(SendBidController::class, function () {
                     'payment_frequency' => null,
                 ])
             )
-            ->attachApplication($application);
+            ->attachApplication($application)
+            ->attachParty($application->people->first());
 
         FinancialObject::empty()
             ->addLiability(
@@ -634,7 +635,8 @@ describe(SendBidController::class, function () {
                     'payment_frequency' => null,
                 ])
             )
-            ->attachApplication($application);
+            ->attachApplication($application)
+            ->attachParty($application->people->first());
 
         Passport::actingAs($actor);
 
@@ -972,5 +974,114 @@ describe(SendBidController::class, function () {
 
         expect($bid->refresh()->primary_lender)
             ->brokerage_commission->toBe('375.00');
+    });
+
+    it('excludes orphaned liabilities', function () {
+        Queue::fake();
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $actor = $this->resolveActor('user');
+
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
+        ]), fn (Group $group) => $group->users()->attach($actor));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create([
+                'group_id' => $group->id,
+            ]);
+
+        $application->loan()->update([
+            'actual_term_months' => 27,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
+            'actual_monthly_payments' => 1234,
+        ]);
+
+        $bid = $application->bid()->save(
+            Bid::factory()->make()->forceFill([
+                'application_id' => $application->id,
+                'client_additional_payments' => YesNo::Yes->value,
+                'client_settlement' => Settlement::Days7->value,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->make([
+                'lender_name' => 'Plenti',
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->alternative()->make([
+                'lender_name' => 'Macquarie',
+                'monthly_payment' => 1234,
+            ])
+        );
+
+        FinancialObject::empty()
+            ->addLiability(
+                $liability1 = Liability::factory()->create(),
+                Expense::factory()->create([
+                    'payment_frequency' => null,
+                ])
+            )
+            ->attachApplication($application);
+
+        $liability1->people()->save(Person::factory()->create());
+
+        FinancialObject::empty()
+            ->addLiability(
+                $liability2 = Liability::factory()->create(),
+                Expense::factory()->create([
+                    'payment_frequency' => 'Monthly',
+                ])
+            )
+            ->attachApplication($application);
+
+        $liability2->people()->save(Person::factory()->create());
+
+        Passport::actingAs($actor);
+
+        postJson(route('api.v2.applications.enablement.bid.send', [
+            'application' => $application->guid,
+        ]),
+            [
+                'cost' => 'A random cost',
+                'customerStatedPriorities' => 'Some priorities',
+                'customerStatedNeedsAndObjectives' => 'Some objectives',
+                'customerPersonalCircumstances' => 'A personal circumstance',
+                'otherRationaleOrComments' => 'Some other comments',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'payingReferralFees' => false,
+                'referralPartnerName' => null,
+                'referralFeeMethod' => null,
+                'referralFeeEstimate' => null,
+                'secondaryLenderReason' => 'secondary lender reason',
+                'hasChangingCircumstances' => true,
+                'changingCircumstancesDetails' => 'Changing job.',
+            ]
+        )
+            ->assertCreated();
+
+        expect($application->liabilities()->whereNotOrphaned()->get())->toBeEmpty();
     });
 });
