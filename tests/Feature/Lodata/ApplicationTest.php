@@ -160,3 +160,27 @@ it('exposes the box folder id on the application', function () {
                 ->box_folder_id->toBe('5544332211');
         });
 });
+
+it('updates the partner split', function () {
+    Queue::fake();
+
+    $application = Application::factory()
+        ->for(Group::factory()->nodifiCrm())
+        ->withLoan([
+            'actual_partner_split' => null,
+        ])
+        ->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    $this->actingAs($actor);
+
+    patchJson("/odata/Applications({$application->id})", [
+        'partner_split' => 100.45,
+    ])->assertOk();
+
+    expect($application->refresh())
+        ->actual_partner_split->toBe(100.45)
+        ->and($application->loan->refresh())
+        ->actual_partner_split->toBe(100.45);
+});

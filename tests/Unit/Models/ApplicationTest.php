@@ -1770,6 +1770,29 @@ it('will return a person for a customer user on the application', function () {
         ->id->toBe($personId);
 });
 
+it('will proxy partner splits through to the loan', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'actual_partner_split' => null,
+        ])
+        ->create();
+
+    // Default behaviour when the split isn't set is to return 0.00
+    expect($application->actual_partner_split)
+        ->toBe(0.00)
+        ->and($application->loan->actual_partner_split)
+        ->toBeNull();
+
+    $application->update([
+        'actual_partner_split' => 1_234.56,
+    ]);
+
+    expect($application->actual_partner_split)
+        ->toBe(1_234.56)
+        ->and($application->loan->actual_partner_split)
+        ->toBe(1_234.56);
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

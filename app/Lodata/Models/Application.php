@@ -90,6 +90,7 @@ class Application extends NodifiApplication
         'group_id',
         'owner_user_id',
         'source_application_id',
+        'actual_partner_split',
     ];
 
     protected $with = [

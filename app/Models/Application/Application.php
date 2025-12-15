@@ -73,7 +73,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property-read \App\Nodifi\Money\Money $financed_policies_amount
  * @property-read \App\Enums\Applications\ApplicationFormType|null $application_form_type
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Person> $fact_find_applicants
- * @property-read float $actual_partner_split
+ * @property float $actual_partner_split
  * @property string|null $name
  * @property string $display_name
  * @property-read string $file_path
@@ -138,6 +138,7 @@ class Application extends Model
         'actual_early_payout_date',
         'engagement_external_reference',
         'fact_find_locked',
+        'actual_partner_split',
     ];
 
     /**
@@ -1732,7 +1733,16 @@ class Application extends Model
 
     public function actualPartnerSplit(): Attribute
     {
-        return Attribute::get(fn () => filled($this->loan) ? SplitCalculator::fromLoan($this->loan)->toFloat() : 0.00);
+        return Attribute::make(
+            get: fn () => filled($this->loan) ? SplitCalculator::fromLoan($this->loan)->toFloat() : 0.00,
+            set: function ($value) {
+                if (filled($this->loan)) {
+                    $this->loan->update(['actual_partner_split' => $value]);
+                }
+
+                return [];
+            },
+        );
     }
 
     protected function name(): Attribute
