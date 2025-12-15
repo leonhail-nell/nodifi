@@ -655,6 +655,7 @@ export { OrganisationIntroducerContent } from './NewCRM/Organisations/Organisati
 export { OrganisationTabs } from './NewCRM/Organisations/OrganisationTabs.component';
 export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';
+export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';
 export { OrganisationDocuments } from './Organisations/OrganisationDocuments.component';
 export { OrganisationList } from './Organisations/OrganisationList.component';
 

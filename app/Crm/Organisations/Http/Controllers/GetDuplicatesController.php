@@ -6,12 +6,12 @@ namespace App\Crm\Organisations\Http\Controllers;
 
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Crm\Organisations\Data\Responses\DuplicateData;
-use App\Crm\Organisations\Http\Requests\SaveOrganisationRequest;
+use App\Crm\Organisations\Http\Requests\GetDuplicatesRequest;
 
 class GetDuplicatesController
 {
     public function __invoke(
-        SaveOrganisationRequest $request,
+        GetDuplicatesRequest $request,
         CheckForDuplicates $checkForDuplicates,
     ) {
         return $checkForDuplicates

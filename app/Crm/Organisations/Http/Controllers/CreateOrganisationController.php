@@ -37,9 +37,9 @@ class CreateOrganisationController
             ->isNotEmpty();
 
         throw_if(
-            condition: $hasDuplicates || ($hasAllowableDuplicates && ! $request->boolean('duplicatedChecked')),
+            condition: $hasDuplicates || ($hasAllowableDuplicates && ! $request->boolean('duplicatesChecked')),
             exception: ValidationException::withMessages([
-                'duplicatedChecked' => 'The duplicates checked field must be accepted as this organisation has duplicates.',
+                'duplicatesChecked' => 'The duplicates checked field must be accepted as this organisation has duplicates.',
             ])
         );
 

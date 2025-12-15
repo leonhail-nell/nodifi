@@ -15,7 +15,7 @@ class SaveOrganisationRequest extends FormRequest
     public function rules()
     {
         return [
-            'duplicatedChecked' => [
+            'duplicatesChecked' => [
                 'nullable',
                 'boolean',
             ],
@@ -25,6 +25,7 @@ class SaveOrganisationRequest extends FormRequest
             ],
             'trustType' => [
                 'required_if:entityType,'.Kinds\Business::trust()->value,
+                'nullable',
                 Rule::enum(TrustType::class),
             ],
             'abn' => [

@@ -23,8 +23,8 @@ class DuplicateData extends Data
         return new self(
             id: $organisation->id,
             name: $organisation->display_name,
-            acn: $organisation->abn ?: '',
-            abn: $organisation->acn ?: '',
+            abn: $organisation->abn ?: '',
+            acn: $organisation->acn ?: '',
         );
     }
 }

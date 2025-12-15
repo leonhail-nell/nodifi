@@ -266,7 +266,7 @@ it('requires duplicate check acknowledgment when allowable duplicates exist', fu
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('allows update when allowable duplicate check is acknowledged', function () {
@@ -280,7 +280,7 @@ it('allows update when allowable duplicate check is acknowledged', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
         'legalName' => 'Duplicate Company',
-        'duplicatedChecked' => true,
+        'duplicatesChecked' => true,
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertNoContent();
@@ -304,10 +304,10 @@ it('blocks update when hard duplicates exist (ABN/ACN only)', function () {
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
-it('blocks update when hard duplicates exist even with duplicatedChecked=true', function () {
+it('blocks update when hard duplicates exist even with duplicatesChecked=true', function () {
     CheckForDuplicates::shouldBeInvoked()
         ->twice()
         ->andReturn(
@@ -321,11 +321,11 @@ it('blocks update when hard duplicates exist even with duplicatedChecked=true', 
         'businessName' => 'Another Business',
         'abn' => '55555555555',
         'acn' => '555555555',
-        'duplicatedChecked' => true, // Even with this true, should still fail
+        'duplicatesChecked' => true, // Even with this true, should still fail
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('allows update when both allowable and hard duplicate checks return no duplicates', function () {
@@ -365,7 +365,7 @@ it('blocks update when both allowable and hard duplicates exist without acknowle
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('blocks update when both allowable and hard duplicates exist even with acknowledgment', function () {
@@ -382,11 +382,11 @@ it('blocks update when both allowable and hard duplicates exist even with acknow
         'businessName' => 'Double Business Ack',
         'abn' => '88888888888',
         'acn' => '888888888',
-        'duplicatedChecked' => true, // Even with acknowledgment, hard duplicates block the update
+        'duplicatesChecked' => true, // Even with acknowledgment, hard duplicates block the update
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('throws runtime exception when user has no default group', function () {

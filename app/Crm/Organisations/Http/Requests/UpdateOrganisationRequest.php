@@ -19,7 +19,7 @@ class UpdateOrganisationRequest extends FormRequest
     public function rules()
     {
         return [
-            'duplicatedChecked' => [
+            'duplicatesChecked' => [
                 'nullable',
                 'boolean',
             ],

@@ -194,7 +194,7 @@ it('requires duplicate check acknowledgment when duplicates exist', function () 
         'businessName' => 'Duplicate Business',
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('allows creation when duplicate check is acknowledged', function () {
@@ -218,7 +218,7 @@ it('allows creation when duplicate check is acknowledged', function () {
     postJson(route('api.v2.organisations.store'), [
         'entityType' => Kinds\Business::company()->value,
         'legalName' => 'Duplicate Company',
-        'duplicatedChecked' => true,
+        'duplicatesChecked' => true,
     ])->assertNoContent();
 
     expect(Organisation::query()->count())->toBe(1);
@@ -246,10 +246,10 @@ it('fails creation when duplicate check is triggered for abn and acn', function 
         'entityType' => Kinds\Business::company()->value,
         'abn' => '11111111111',
         'acn' => '111111111',
-        'duplicatedChecked' => true,
+        'duplicatesChecked' => true,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatedChecked']);
+        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('validates entity type enum', function () {
