@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Actions\Tenants;
 
+use Illuminate\Auth\Events\PasswordResetLinkSent;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Collection;
@@ -20,9 +21,14 @@ class EmailAccountCreated extends Action
     public function handle(ActionFields $fields, Collection $models)
     {
         foreach ($models as $model) {
-            Password::broker(config('fortify.passwords'))->sendResetLink(
-                ['id' => $model->id]
-            );
+            /** @var \Illuminate\Auth\Passwords\PasswordBroker $broker */
+            $broker = Password::broker(config('fortify.passwords'));
+
+            $token = $broker->createToken($model);
+
+            $model->sendPasswordResetNotification($token);
+
+            event(new PasswordResetLinkSent($model));
         }
     }
 }
