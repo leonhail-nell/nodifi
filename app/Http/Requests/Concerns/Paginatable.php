@@ -17,9 +17,9 @@ trait Paginatable
         return $this->integer($this->pageParameter, 1);
     }
 
-    public function rowsPerPage(): int
+    public function rowsPerPage(?int $defaultRowsPerPage = null): int
     {
-        return $this->integer($this->rowsPerPageParameter, $this->defaultRowsPerPage);
+        return $this->integer($this->rowsPerPageParameter, $defaultRowsPerPage ?: $this->defaultRowsPerPage);
     }
 
     protected function paginationRules(): array

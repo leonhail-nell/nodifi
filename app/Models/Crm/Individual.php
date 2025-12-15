@@ -262,6 +262,31 @@ class Individual extends Model
         return $query->whereNull('archived_at');
     }
 
+    public function scopeDefaultFilter(Builder $query, ?string $filter): Builder
+    {
+        return $query
+            ->whereNull('archived_at')
+            ->when(
+                filled($filter),
+                function (Builder $query) use ($filter) {
+                    $normalizedFilter = Str::of($filter ?: '')
+                        ->trim()
+                        ->lower();
+
+                    return $query->where(fn ($query) => $query
+                        ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.$normalizedFilter.'%')
+                        ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.$normalizedFilter.'%')
+                        ->orWhereLike('phone', '%'.$normalizedFilter.'%')
+                        ->orWhereRaw('LOWER(email) LIKE ?', '%'.$normalizedFilter.'%')
+                        ->orWhereRaw('LOWER(introducer_primary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                        ->orWhereRaw('LOWER(introducer_secondary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                    );
+                }
+            )
+            ->orderBy('first_name')
+            ->orderBy('last_name');
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
      */

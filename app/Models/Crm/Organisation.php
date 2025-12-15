@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * @property-read \App\Models\Application\Group $owningBrokerGroup
@@ -170,6 +171,29 @@ class Organisation extends Model
     public function scopeNotArchived(Builder $query): Builder
     {
         return $query->whereNull('archived_at');
+    }
+
+    public function scopeDefaultFilter(Builder $query, ?string $filter): Builder
+    {
+        return $query
+            ->whereNull('archived_at')
+            ->when(
+                filled($filter),
+                function ($query) use ($filter) {
+                    $normalizedFilter = Str::of($filter ?: '')
+                        ->trim()
+                        ->lower();
+
+                    return $query->where(fn ($query) => $query
+                        ->whereRaw('LOWER(legal_name) LIKE ?', ['%'.$normalizedFilter.'%'])
+                        ->orWhere(fn ($query) => $query
+                            ->whereNull('legal_name')
+                            ->whereRaw('LOWER(business_name) LIKE ?', ['%'.$normalizedFilter.'%'])
+                        )
+                    );
+                }
+            )
+            ->orderByRaw('COALESCE(legal_name, business_name) ASC');
     }
 
     /**

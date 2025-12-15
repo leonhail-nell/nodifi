@@ -18,18 +18,7 @@ final readonly class SearchOrganisationsController
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->organisations()
-            ->notArchived()
-            ->when(
-                $request->has('search'),
-                fn ($query) => $query->where(fn ($query) => $query
-                    ->whereRaw('LOWER(legal_name) LIKE ?', ['%'.strtolower($request->input('search') ?: '').'%'])
-                    ->orWhere(fn ($query) => $query
-                        ->whereNull('legal_name')
-                        ->whereRaw('LOWER(business_name) LIKE ?', ['%'.strtolower($request->input('search') ?: '').'%'])
-                    )
-                )
-            )
-            ->orderByRaw('COALESCE(legal_name, business_name) ASC')
+            ->defaultFilter($request->input('search'))
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),

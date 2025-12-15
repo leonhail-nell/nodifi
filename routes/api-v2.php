@@ -720,11 +720,17 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::middleware(RequireCrmAccess::class)->prefix('groups')->name('groups.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Collection::class)->group(function () {
             Route::get('/', Collections\GetCollectionsController::class)->name('index');
-
             Route::post('/', Collections\CreateCollectionController::class)->name('store');
 
-            Route::post('{collection}/archive', Collections\ArchiveCollectionController::class)->name('archive');
-            Route::post('{collection}/unarchive', Collections\UnarchiveCollectionController::class)->name('unarchive');
+            Route::prefix('{collection}')->group(function () {
+                Route::get('members', Collections\GetCollectionMembersController::class)->name('members.index');
+                Route::get('members/search', Collections\SearchIndividualsController::class)->name('members.search')
+                    ->middleware(AuthorizeCrmEntity::class.':'.Individual::class);
+                Route::post('members', Collections\AddCollectionMembersController::class)->name('members.add');
+                Route::delete('members/{individual}', Collections\RemoveCollectionMemberController::class)->name('members.remove');
+                Route::post('archive', Collections\ArchiveCollectionController::class)->name('archive');
+                Route::post('unarchive', Collections\UnarchiveCollectionController::class)->name('unarchive');
+            });
         });
     });
 
