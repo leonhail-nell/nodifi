@@ -1793,6 +1793,22 @@ it('will proxy partner splits through to the loan', function () {
         ->toBe(1_234.56);
 });
 
+it('normalises source external reference', function (?string $reference, ?string $expected) {
+    expect(Application::make([
+        'source_external_reference' => $reference,
+    ]))->normalised_external_reference->toBe($expected);
+})->with([
+    'Lixi - Engagement' => ['Lixi-3d6493c2-380f-4ef2-b1cc-d49a01405c01 (Engagement-47404-AssetFinanceReferral)', 'Engagement-47404-AssetFinanceReferral'],
+    'Lixi - Referral' => ['Lixi-c3ce3ece-a6cd-4d8e-a458-1cd965a0eccc (Engagement-3133-AssetFinanceReferral)', 'Engagement-3133-AssetFinanceReferral'],
+    'Lixi - Loan Scenario' => ['Lixi-5d540acd-94bc-47d1-868c-4dc9c9255b88 (LoanScenario-4797197-)', 'LoanScenario-4797197-'],
+    'Loan Scenario' => ['LoanScenario-4431751-', 'LoanScenario-4431751-'],
+    'NodifiCRM' => ['006Mn00000tJcy0IAC', '006Mn00000tJcy0IAC'],
+    'COG' => ['cog-0001ac1e-58bd-4a27-0f69-08d9a4934470', 'cog-0001ac1e-58bd-4a27-0f69-08d9a4934470'],
+    'Engagement' => ['Engagement-5310-AssetFinance', 'Engagement-5310-AssetFinance'],
+    'Empty' => ['', null],
+    'Null' => [null, null],
+]);
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

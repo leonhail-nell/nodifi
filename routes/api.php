@@ -69,178 +69,187 @@ use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
 use Laravel\Passport\Http\Middleware\CheckClientCredentials;
 use Spatie\Csp\AddCspHeaders;
 
-Route::middleware([
-    'throttle',
-])->prefix('widget')->name('widget.')->group(function () {
-    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
-    Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
-    Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
-
-    Route::post('/initialize', InitializeController::class)->name('initialize');
-    Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
-    Route::post('/submit', SubmitController::class)->name('submit');
-});
-
-Route::middleware([
+Route::domain(config('app.external_api_domain'))->middleware([
     'client',
-    ResolvePlatformContext::class,
     'throttle:tenant',
     DefaultHeaders::class,
-])->group(function () {
-    Route::prefix('webhooks')->name('webhooks.')->group(function () {
-        Route::post('/', RegisterWebhookController::class)->name('create');
-        Route::delete('/{id}', DeleteWebhookController::class)->name('delete');
-    });
-});
-// Client credentials routes.
-Route::middleware([
-    'client',
-    ResolvePlatformContext::class,
-    'throttle:tenant',
-    DefaultHeaders::class,
-])->prefix('client')->name('client.')->group(function () {
-    Route::prefix('referrals')->name('referrals.')
-        ->middleware([
-            'client:'.Scope::SubmitReferral->value,
-        ])
-        ->group(function () {
-            Route::post('/', CreateReferralController::class)
-                ->name('create');
+])->name('external-api:')->group(__DIR__.'/external-api.php');
 
-            Route::get('/hubs', GetAvailableHubsController::class)
-                ->name('hubs');
-
-            Route::bind('referral', function ($referral): Application {
-                return Application::where('guid', $referral)->firstOrFail();
-            });
-
-            Route::bind('brokerNote', function (string $note): Note {
-                return Note::findOrFail($note);
-            });
-
-            Route::prefix('{referral:guid}')->group(function () {
-                Route::get('/', GetReferralController::class)->name('get');
-                Route::get('notes', GetReferralNotesController::class)->name('notes');
-                Route::post('notes', CreateReferralNoteController::class)->name('notes.create');
-                Route::get('notes/{brokerNote:id}', GetReferralNoteController::class)->name('notes.show');
-            });
-        });
-
-    Route::name('integrations.')
-        ->withoutMiddleware(['api', CheckClientCredentials::class])
-        ->group(function () {
-            Route::middleware('client:'.Scope::LoanOptionsIntegration->value)->group(function () {
-                Route::prefix('lixi')->name('lixi.')->group(function () {
-                    Route::post('/applications', CreateLixiApplicationController::class)->name('applications.create');
-                });
-            });
-
-            Route::prefix('documents')->name('documents.')->group(function () {
-                Route::post('/privacy-disclosure', CreatePrivacyDisclosureController::class)
-                    ->middleware('client:'.Scope::CreatePrivacyDisclosure->value)
-                    ->name('privacy-disclosure.create');
-
-                Route::post('/credit-guide', CreateCreditGuideAndQuoteController::class)
-                    ->middleware('client:'.Scope::CreateCreditGuideAndQuote->value)
-                    ->name('credit-guide.create');
-            });
-        });
-});
-
-Route::middleware([
-    ResolvePlatformContext::class,
-    'throttle:tenant',
-])->group(function () {
+Route::prefix('api')->group(function () {
     Route::middleware([
-        'request.identify',
-    ])->prefix('v2')->name('api.v2.')->group(base_path('routes/api-v2.php'));
+        'throttle',
+    ])->prefix('widget')->name('widget.')->group(function () {
+        Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
+        Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
+        Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
-    // Signed routes
-    Route::get('/kyc/{lookup}/reports/pdf', SimpleKycPdfReport::class)
-        ->name('kyc.reports.pdf.show');
+        Route::post('/initialize', InitializeController::class)->name('initialize');
+        Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
+        Route::post('/submit', SubmitController::class)->name('submit');
+    });
 
-    Route::get('/kyc/{lookup}/reports/tree', SimpleKycTreeReport::class)
-        ->name('kyc.reports.tree.show');
-
-    Route::prefix('v1')->group(function () {
-        // Auth : Forgot Password
-        Route::prefix('password')->middleware(['auth.token', 'auth.guest:api'])->group(function () {
-            Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
-            Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
+    Route::middleware([
+        'client',
+        ResolvePlatformContext::class,
+        'throttle:tenant',
+        DefaultHeaders::class,
+    ])->group(function () {
+        Route::prefix('webhooks')->name('webhooks.')->group(function () {
+            Route::post('/', RegisterWebhookController::class)->name('create');
+            Route::delete('/{id}', DeleteWebhookController::class)->name('delete');
         });
+    });
 
-        // Bid Docu Sign
-        Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
+    // Client credentials routes.
+    Route::middleware([
+        'client',
+        ResolvePlatformContext::class,
+        'throttle:tenant',
+        DefaultHeaders::class,
+    ])->prefix('client')->name('client.')->group(function () {
+        Route::prefix('referrals')->name('referrals.')
+            ->middleware([
+                'client:'.Scope::SubmitReferral->value,
+            ])
+            ->group(function () {
+                Route::post('/', CreateReferralController::class)
+                    ->name('create');
 
-        // Proxies
-        Route::middleware(['auth.token', 'auth.guest:api', 'nodifi.services', 'request.identify'])->group(function () {
-            Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
+                Route::get('/hubs', GetAvailableHubsController::class)
+                    ->name('hubs');
 
-            Route::post('two-factor-enable', [TwoFactorAuthenticationController::class, 'store'])->name('api.v1.2fa.enable');
-            Route::post('two-factor-confirm', ConfirmTwoFactorAuthenticationController::class)->name('api.v1.2fa.confirm');
-            Route::get('two-factor-qr-code', [TwoFactorQrCodeController::class, 'show'])->name('api.v1.2fa.qr-code');
-            Route::get('two-factor-recovery-codes', [RecoveryCodeController::class, 'index'])->name('api.v1.2fa.recovery-codes');
-
-            Route::prefix('run')->group(function () {
-                // These endpoints are proxied through to the Lightning platform API
-                Route::post('quote', [QuoteController::class, 'run'])->name('run-quote');
-                Route::post('glasses-guide', [GlassesGuideController::class, 'run'])->name('run-glasses-guide');
-                Route::post('abn-lookup', [AbnController::class, 'run'])->name('run-abn-lookup');
-
-                Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
-                    Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
+                Route::bind('referral', function ($referral): Application {
+                    return Application::where('guid', $referral)->firstOrFail();
                 });
 
-                Route::resource('connector-types', ConnectorTypesController::class)->only('index');
-                Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
+                Route::bind('brokerNote', function (string $note): Note {
+                    return Note::findOrFail($note);
+                });
 
-                Route::post('serviceability', ServiceabilityCalculatorController::class)
-                    ->name('run-serviceability-calculator')
-                    ->middleware('feature:serviceability_calculator');
-
-                Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])
-                    ->name('transfer-application-applicable-users');
-                Route::get('transfer-application/applicable-groups', [TransferApplicationController::class, 'applicableGroups'])
-                    ->name('transfer-application-applicable-groups');
-                Route::post('transfer-application', [TransferApplicationController::class, 'transfer'])
-                    ->name('transfer-application');
-
-                Route::post('/lixi-transaction', LixiTransactionServiceController::class)->name('run-lixi-transaction');
-                Route::post('/salesforce-account-provision', AccountProvisionServiceController::class)->name('run-salesforce-account-provision');
-                Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
+                Route::prefix('{referral:guid}')->group(function () {
+                    Route::get('/', GetReferralController::class)->name('get');
+                    Route::get('notes', GetReferralNotesController::class)->name('notes');
+                    Route::post('notes', CreateReferralNoteController::class)->name('notes.create');
+                    Route::get('notes/{brokerNote:id}', GetReferralNoteController::class)->name('notes.show');
+                });
             });
 
-            Route::prefix('mycrm')->group(function () {
-                Route::get('application', [MyCrmApplicationController::class, 'index'])->name('mycrm.application.schema');
-                Route::get('application/{application}', [MyCrmApplicationController::class, 'show'])->name('mycrm.application');
-                Route::put('application/{application}', [MyCrmApplicationController::class, 'update'])->name('mycrm.application.update');
+        Route::name('integrations.')
+            ->withoutMiddleware(['api', CheckClientCredentials::class])
+            ->group(function () {
+                Route::middleware('client:'.Scope::LoanOptionsIntegration->value)->group(function () {
+                    Route::prefix('lixi')->name('lixi.')->group(function () {
+                        Route::post('/applications', CreateLixiApplicationController::class)->name('applications.create');
+                    });
+                });
+
+                Route::prefix('documents')->name('documents.')->group(function () {
+                    Route::post('/privacy-disclosure', CreatePrivacyDisclosureController::class)
+                        ->middleware('client:'.Scope::CreatePrivacyDisclosure->value)
+                        ->name('privacy-disclosure.create');
+
+                    Route::post('/credit-guide', CreateCreditGuideAndQuoteController::class)
+                        ->middleware('client:'.Scope::CreateCreditGuideAndQuote->value)
+                        ->name('credit-guide.create');
+                });
+            });
+    });
+
+    Route::middleware([
+        ResolvePlatformContext::class,
+        'throttle:tenant',
+    ])->group(function () {
+        Route::middleware([
+            'request.identify',
+        ])->prefix('v2')->name('api.v2.')->group(base_path('routes/api-v2.php'));
+
+        // Signed routes
+        Route::get('/kyc/{lookup}/reports/pdf', SimpleKycPdfReport::class)
+            ->name('kyc.reports.pdf.show');
+
+        Route::get('/kyc/{lookup}/reports/tree', SimpleKycTreeReport::class)
+            ->name('kyc.reports.tree.show');
+
+        Route::prefix('v1')->group(function () {
+            // Auth : Forgot Password
+            Route::prefix('password')->middleware(['auth.token', 'auth.guest:api'])->group(function () {
+                Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
+                Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
             });
 
-            Route::get('dashboard', DashboardController::class)->name('dashboard');
+            // Bid Docu Sign
+            Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
 
-            Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
+            // Proxies
+            Route::middleware(['auth.token', 'auth.guest:api', 'nodifi.services', 'request.identify'])->group(function () {
+                Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
 
-            // Simple KYC Tool.
-            Route::prefix('kyc')->name('kyc.')->group(function () {
-                Route::post('/search', KycSearchController::class)->name('search');
+                Route::post('two-factor-enable', [TwoFactorAuthenticationController::class, 'store'])->name('api.v1.2fa.enable');
+                Route::post('two-factor-confirm', ConfirmTwoFactorAuthenticationController::class)->name('api.v1.2fa.confirm');
+                Route::get('two-factor-qr-code', [TwoFactorQrCodeController::class, 'show'])->name('api.v1.2fa.qr-code');
+                Route::get('two-factor-recovery-codes', [RecoveryCodeController::class, 'index'])->name('api.v1.2fa.recovery-codes');
 
-                Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
-                Route::post('/', [KycLookupController::class, 'store'])->name('lookups.store');
-                Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
-                Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
-            });
+                Route::prefix('run')->group(function () {
+                    // These endpoints are proxied through to the Lightning platform API
+                    Route::post('quote', [QuoteController::class, 'run'])->name('run-quote');
+                    Route::post('glasses-guide', [GlassesGuideController::class, 'run'])->name('run-glasses-guide');
+                    Route::post('abn-lookup', [AbnController::class, 'run'])->name('run-abn-lookup');
 
-            Route::prefix('applications')->name('applications.')->group(function () {
-                Route::get('{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('supporting-documents');
-                Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
-                Route::get('{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('people.privacy-disclosures.show');
-                Route::get('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('people.privacy-disclosures.index');
-                Route::post('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('credit-proposal-disclosures.store');
-                Route::patch('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'update'])->name('credit-proposal-disclosures.update');
-                Route::post('{application:guid}/generate-credit-proposal-disclosures', GenerateCreditProposalDisclosure::class)->name('credit-proposal-disclosures.generate');
-                Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
-                Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
-                Route::get('{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('valid-credit-license');
+                    Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
+                        Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
+                    });
+
+                    Route::resource('connector-types', ConnectorTypesController::class)->only('index');
+                    Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
+
+                    Route::post('serviceability', ServiceabilityCalculatorController::class)
+                        ->name('run-serviceability-calculator')
+                        ->middleware('feature:serviceability_calculator');
+
+                    Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])
+                        ->name('transfer-application-applicable-users');
+                    Route::get('transfer-application/applicable-groups', [TransferApplicationController::class, 'applicableGroups'])
+                        ->name('transfer-application-applicable-groups');
+                    Route::post('transfer-application', [TransferApplicationController::class, 'transfer'])
+                        ->name('transfer-application');
+
+                    Route::post('/lixi-transaction', LixiTransactionServiceController::class)->name('run-lixi-transaction');
+                    Route::post('/salesforce-account-provision', AccountProvisionServiceController::class)->name('run-salesforce-account-provision');
+                    Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
+                });
+
+                Route::prefix('mycrm')->group(function () {
+                    Route::get('application', [MyCrmApplicationController::class, 'index'])->name('mycrm.application.schema');
+                    Route::get('application/{application}', [MyCrmApplicationController::class, 'show'])->name('mycrm.application');
+                    Route::put('application/{application}', [MyCrmApplicationController::class, 'update'])->name('mycrm.application.update');
+                });
+
+                Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+                Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
+
+                // Simple KYC Tool.
+                Route::prefix('kyc')->name('kyc.')->group(function () {
+                    Route::post('/search', KycSearchController::class)->name('search');
+
+                    Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
+                    Route::post('/', [KycLookupController::class, 'store'])->name('lookups.store');
+                    Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
+                    Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
+                });
+
+                Route::prefix('applications')->name('applications.')->group(function () {
+                    Route::get('{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('supporting-documents');
+                    Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
+                    Route::get('{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('people.privacy-disclosures.show');
+                    Route::get('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('people.privacy-disclosures.index');
+                    Route::post('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('credit-proposal-disclosures.store');
+                    Route::patch('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'update'])->name('credit-proposal-disclosures.update');
+                    Route::post('{application:guid}/generate-credit-proposal-disclosures', GenerateCreditProposalDisclosure::class)->name('credit-proposal-disclosures.generate');
+                    Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
+                    Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
+                    Route::get('{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('valid-credit-license');
+                });
             });
         });
     });

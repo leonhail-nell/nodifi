@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Leads\Http\Requests\Api;
 
-use App\Enums\RequestHeader;
+use App\ExternalApi\Http\Requests\ClientTokenRequest;
 use App\Leads\Data\LeadData;
 use App\Leads\Enum\LeadSource;
 use App\Leads\Enum\State;
@@ -12,59 +12,10 @@ use App\Nodifi\Enum\Values\Form;
 use App\Rules\Abn;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
-use Illuminate\Auth\Access\Response;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-class CreateLeadRequest extends FormRequest
+class CreateLeadRequest extends ClientTokenRequest
 {
-    public function authorize(): Response|bool
-    {
-        // In order to support PAT authentication, we must check the API guard.
-        /** @var \Laravel\Passport\Guards\TokenGuard */
-        $guard = Auth::guard('api');
-
-        // If we have a user on the guard, we should scrub the headers and return.
-        // When using a PAT, we must use the auth user and their default group.
-        if (! is_null($guard->user())) {
-            $this->headers->remove(RequestHeader::NodifiGroupId->value);
-            $this->headers->remove(RequestHeader::NodifiUserId->value);
-
-            return true;
-        }
-
-        // If we've got this far, we're using client credentials, so the group
-        // and user headers must exist in order to to authorise the request.
-        if (blank($this->headers->get(RequestHeader::NodifiGroupId->value)) ||
-            blank($this->headers->get(RequestHeader::NodifiUserId->value))
-        ) {
-            return Gate::denyWithStatus(403, 'Missing request headers.');
-        }
-
-        // If the group and user headers have been sent, we need to ensure that
-        // those entities are accessible to the request client - not the user.
-        if ($this->headers->get(RequestHeader::NodifiGroupId->value) &&
-            $this->headers->get(RequestHeader::NodifiUserId->value)
-        ) {
-            /** @var \App\Models\Passport\Client */
-            $client = $guard->client();
-
-            return $client->groups()
-                ->where('groups.id', '=', $this->header(RequestHeader::NodifiGroupId->value))
-                ->whereHas('users', function ($query) {
-                    $query->where([
-                        ['users.id', '=', $this->header(RequestHeader::NodifiUserId->value)],
-                        'active' => 1,
-                    ]);
-                })
-                ->exists();
-        }
-
-        return true;
-    }
-
     /**
      * @return array <string, mixed>
      */
@@ -344,13 +295,7 @@ class CreateLeadRequest extends FormRequest
 
     public function form(): Form
     {
-        /** @var \Laravel\Passport\Guards\TokenGuard */
-        $guard = Auth::guard('api');
-
-        /** @var \App\Models\Passport\Client */
-        $client = $guard->client();
-
-        return match ($client->name) {
+        return match ($this->client()->name) {
             'embr' => Form::embr(),
             'leadify' => Form::leadify(),
             'loanoptions' => Form::loanOptions(),

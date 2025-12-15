@@ -39,7 +39,9 @@ it('cant create a lead using a PAT without a scope', function () {
     ];
 
     $this
-        ->postJson(route('api.v2.client.leads.create'), $data, ['Authorization' => "Bearer {$leadToken}"])
+        ->postJson(route('api.v2.client.leads.create'), $data, [
+            'Authorization' => "Bearer {$leadToken}",
+        ])
         ->assertForbidden();
 });
 
@@ -64,7 +66,9 @@ it('can create a lead using a PAT and triggers box creation', function () {
     ];
 
     $this
-        ->postJson(route('api.v2.client.leads.create'), $data, ['Authorization' => "Bearer {$leadToken}"])
+        ->postJson(route('api.v2.client.leads.create'), $data, [
+            'Authorization' => "Bearer {$leadToken}",
+        ])
         ->assertSuccessful();
 
     assertDatabaseHas('leads', [
@@ -189,6 +193,7 @@ it('can create a lead using client credentials with a scope and headers', functi
 
     $group = Group::factory()->hasAttached($client)->create();
     $user = User::factory()
+        ->for($group, 'defaultGroup')
         ->hasAttached($group)
         ->b2b()
         ->active()
@@ -279,7 +284,8 @@ it('requires that user is active', function () {
             RequestHeader::NodifiGroupId->value => $group->id,
             RequestHeader::NodifiUserId->value => $user->id,
         ])
-        ->assertForbidden();
+        ->assertForbidden()
+        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'User inaccessible.'));
 
     assertDatabaseEmpty('applications');
     assertDatabaseEmpty('leads');
@@ -317,7 +323,8 @@ it('requires that user is in the specified group', function () {
             RequestHeader::NodifiGroupId->value => $group->id,
             RequestHeader::NodifiUserId->value => $user->id,
         ])
-        ->assertForbidden();
+        ->assertForbidden()
+        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'User inaccessible.'));
 
     assertDatabaseEmpty('applications');
     assertDatabaseEmpty('leads');
@@ -356,7 +363,8 @@ it('requires that client credentials have access to group and user', function ()
             RequestHeader::NodifiGroupId->value => $group->id,
             RequestHeader::NodifiUserId->value => $user->id,
         ])
-        ->assertForbidden();
+        ->assertForbidden()
+        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'User inaccessible.'));
 
     assertDatabaseEmpty('applications');
     assertDatabaseEmpty('leads');

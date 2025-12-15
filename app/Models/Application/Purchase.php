@@ -318,7 +318,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
             return PurchaseKind::motorVehicle()->label;
         }
 
-        return $this->kind->parent?->name;
+        return $this->kind?->parent?->name;
     }
 
     public function getChangedFields(array $changes = []): bool

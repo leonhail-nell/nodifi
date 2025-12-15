@@ -77,6 +77,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property string|null $name
  * @property string $display_name
  * @property-read string $file_path
+ * @property-read string|null $normalised_external_reference
  */
 #[ObservedBy([ApplicationObserver::class, WebhookApplicationObserver::class])]
 class Application extends Model
@@ -1097,7 +1098,7 @@ class Application extends Model
                 }
             }
 
-            return Str::of($name)->isNotEmpty() ? $name : null;
+            return Str::of((string) $name)->isNotEmpty() ? $name : null;
         }
 
         return $this->primaryBusiness()?->name();
@@ -1491,7 +1492,7 @@ class Application extends Model
 
     public function lixiId(): ?string
     {
-        if (! ($lixiId = Str::of($this->source_external_reference))->startsWith('Lixi-')) {
+        if (! ($lixiId = Str::of((string) $this->source_external_reference))->startsWith('Lixi-')) {
             return null;
         }
 
@@ -1504,7 +1505,7 @@ class Application extends Model
             return null;
         }
 
-        return Str::of($this->source_external_reference)->between('(', ')')->toString();
+        return Str::of((string) $this->source_external_reference)->between('(', ')')->toString();
     }
 
     public function securityType(): ?string
@@ -1513,7 +1514,7 @@ class Application extends Model
             return Kinds\Purchase::motorVehicle()->label;
         }
 
-        return $this->purchases->first()?->kind->parent?->name;
+        return $this->purchases->first()?->kind?->parent?->name;
     }
 
     public function ownerNotificationEmail(): array
@@ -1964,6 +1965,16 @@ class Application extends Model
                 $this->type?->isCommercialLending() => ApplicantType::business(),
                 default => ApplicantType::tryFromNull($this->primaryApplicantType()),
             }
+        );
+    }
+
+    protected function normalisedExternalReference(): Attribute
+    {
+        return Attribute::get(fn () => Str::of((string) $this->source_external_reference)
+            ->after('Lixi-')
+            ->after(' ')
+            ->between('(', ')')
+            ->value() ?: null
         );
     }
 

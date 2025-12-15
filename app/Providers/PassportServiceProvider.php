@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Auth\MyCrmGuard;
 use App\Enums\ClientApi\Scope;
+use App\ExternalApi\Enums;
 use App\Models\Passport\Client;
 use App\Models\Passport\Token;
 use App\Observers\TokenObserver;
@@ -52,6 +53,8 @@ class PassportServiceProvider extends ServiceProvider
             Scope::SubmitLeads->value => 'Submit application Lead records.',
             Scope::SubmitReferral->value => 'Submit a referral through the Asset Finance Exchange.',
             Scope::WebhookSubscription->value => 'Manage webhooks',
+
+            Enums\ApplicationScopes::Read->value => 'Show application records.',
         ]);
     }
 }

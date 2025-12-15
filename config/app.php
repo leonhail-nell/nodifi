@@ -29,6 +29,8 @@ return [
 
     'customer_portal_domains' => array_merge(array_filter(explode(',', env('CUSTOMER_PORTAL_DOMAINS') ?: '')), ['customer.test']),
 
+    'external_api_domain' => env('EXTERNAL_API_DOMAIN', 'nodifi.test'),
+
     'aliases' => Facade::defaultAliases()->merge([
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,

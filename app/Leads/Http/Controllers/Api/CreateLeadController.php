@@ -35,9 +35,9 @@ class CreateLeadController extends Controller
             example: 1032149333775630336
         )
     ]
-    public function __invoke(CreateLeadRequest $leadRequest, CreateLead $createLead): CreateLeadResponse
+    public function __invoke(CreateLeadRequest $request, CreateLead $createLead): CreateLeadResponse
     {
-        abort_if(! $lead = $createLead($leadRequest->dto()), Http\Response::HTTP_UNPROCESSABLE_ENTITY);
+        abort_if(! $lead = $createLead($request->dto()), Http\Response::HTTP_UNPROCESSABLE_ENTITY);
 
         return CreateLeadResponse::make($lead);
     }
