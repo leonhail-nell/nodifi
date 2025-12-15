@@ -377,6 +377,7 @@ export { useGetIndividual } from './useGetIndividual';
 export { useGetIndividualDocuments } from './useGetIndividualDocuments';
 export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';
+export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
 export { useUpdateIndividual } from './useUpdateIndividual';
 
 // Property Development Funding Worksheet
