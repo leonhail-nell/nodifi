@@ -1,0 +1,26 @@
+import { Stack, Typography } from '@mui/material';
+import { useParams } from 'react-router-dom';
+import { useGetIndividualDocuments } from '../../hooks';
+import { ContentExplorer } from '../ContentExplorer.component';
+
+export const IndividualDocuments = () => {
+  const { individual } = useParams();
+  const { data, isSuccess } = useGetIndividualDocuments(individual, { useErrorBoundary: true });
+
+  return (
+    <Stack>
+      {isSuccess && data.folderId ? (
+        <Stack>
+          <ContentExplorer boxFolderId={data.folderId} boxToken={data.token} />
+        </Stack>
+      ) : (
+        <Stack spacing={1}>
+          <Typography variant={'body2'}>
+            Your document file folders are still being set up. Please refresh the page in a few minutes.
+          </Typography>
+          <Typography>If this message persists, please contact support.</Typography>
+        </Stack>
+      )}
+    </Stack>
+  );
+};

@@ -374,6 +374,7 @@ export { useCreateIndividual } from './useCreateIndividual';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
 export { useGetGroups } from './useGetGroups';
 export { useGetIndividual } from './useGetIndividual';
+export { useGetIndividualDocuments } from './useGetIndividualDocuments';
 export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';
 export { useUpdateIndividual } from './useUpdateIndividual';

@@ -632,6 +632,7 @@ export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.c
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsForm.component';
 export { IndividualApplicationsTable } from './Individuals/IndividualApplicationsTable.component';
+export { IndividualDocuments } from './Individuals/IndividualDocuments.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
 export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetails.component';
 export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRelatedApplicationsTable.component';

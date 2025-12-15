@@ -1,5 +1,5 @@
-import { Stack, Typography } from '@mui/material';
-import { NewCrmHeading, NewCrmTabs, PageContainer, PageContent, PageHeader } from '@nodifi/ui';
+import { Stack } from '@mui/material';
+import { IndividualDocuments, NewCrmHeading, NewCrmTabs, PageContainer, PageContent, PageHeader } from '@nodifi/ui';
 
 const Documents = () => {
   return (
@@ -11,7 +11,7 @@ const Documents = () => {
         <Stack direction="row" justifyContent="space-between" sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <NewCrmTabs />
         </Stack>
-        <Typography variant="body2">Documents</Typography>
+        <IndividualDocuments />
       </PageContent>
     </PageContainer>
   );
