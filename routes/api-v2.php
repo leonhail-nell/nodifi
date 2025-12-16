@@ -725,13 +725,17 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('/', Collections\CreateCollectionController::class)->name('store');
 
             Route::prefix('{collection}')->group(function () {
-                Route::get('members', Collections\GetCollectionMembersController::class)->name('members.index');
-                Route::get('members/search', Collections\SearchIndividualsController::class)->name('members.search')
-                    ->middleware(AuthorizeCrmEntity::class.':'.Individual::class);
-                Route::post('members', Collections\AddCollectionMembersController::class)->name('members.add');
-                Route::delete('members/{individual}', Collections\RemoveCollectionMemberController::class)->name('members.remove');
+                Route::get('/', Collections\GetCollectionController::class)->name('show');
                 Route::post('archive', Collections\ArchiveCollectionController::class)->name('archive');
                 Route::post('unarchive', Collections\UnarchiveCollectionController::class)->name('unarchive');
+
+                Route::prefix('members')->name('members.')->group(function () {
+                    Route::get('/', Collections\GetCollectionMembersController::class)->name('index');
+                    Route::get('search', Collections\SearchIndividualsController::class)->name('search')
+                        ->middleware(AuthorizeCrmEntity::class.':'.Individual::class);
+                    Route::post('/', Collections\AddCollectionMembersController::class)->name('store');
+                    Route::delete('{individual}', Collections\RemoveCollectionMemberController::class)->name('destroy');
+                });
             });
         });
     });

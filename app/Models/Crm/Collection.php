@@ -6,6 +6,7 @@ namespace App\Models\Crm;
 
 use App\Models\Application\Group;
 use App\Models\Model;
+use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -62,6 +63,56 @@ class Collection extends Model
         return $this
             ->individualMembers
             ->sum(fn (Individual $individual) => $individual->wonApplicationsAsApplicant()->count());
+    }
+
+    public function numberOfEnquiries(): int
+    {
+        return $this
+            ->individualMembers
+            ->sum(fn (Individual $individual) => $individual->numberOfEnquiries());
+    }
+
+    public function totalLending(): Money
+    {
+        return $this
+            ->individualMembers
+            ->map(fn (Individual $individual) => $individual->totalLending())
+            ->reduce(fn (Money $carry, Money $individualTotalLending) => $carry->add($individualTotalLending), Money::make(0));
+    }
+
+    public function totalCommission(): Money
+    {
+        return $this
+            ->individualMembers
+            ->map(fn (Individual $individual) => $individual->totalCommission())
+            ->reduce(fn (Money $carry, Money $individualTotalCommission) => $carry->add($individualTotalCommission), Money::make(0));
+    }
+
+    public function activeLoans(): int
+    {
+        return $this
+            ->individualMembers
+            ->sum(fn (Individual $individual) => $individual->activeLoans());
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    public function notWonApplicationsFromMembersAsApplicant(): \Illuminate\Support\Collection
+    {
+        return $this
+            ->individualMembers
+            ->flatMap(fn (Individual $individual) => $individual->notWonApplicationsAsApplicant());
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Loan>
+     */
+    public function wonLoansFromMembersAsApplicant(): \Illuminate\Support\Collection
+    {
+        return $this
+            ->individualMembers
+            ->flatMap(fn (Individual $individual) => $individual->wonLoansAsApplicant());
     }
 
     public function archive(): void

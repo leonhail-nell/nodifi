@@ -36,7 +36,7 @@ it('cannot add an individual not owned by the broker group', function () {
         ->create();
 
     postJson(
-        uri: route('api.v2.groups.members.add', [
+        uri: route('api.v2.groups.members.store', [
             'collection' => $collection->id,
         ]),
         data: [
@@ -61,7 +61,7 @@ it('can add an individual to a collection', function () {
         ->create();
 
     postJson(
-        uri: route('api.v2.groups.members.add', [
+        uri: route('api.v2.groups.members.store', [
             'collection' => $collection->id,
         ]),
         data: [
@@ -94,7 +94,7 @@ it('does not add an individual multiple times', function () {
         ]);
 
     postJson(
-        uri: route('api.v2.groups.members.add', [
+        uri: route('api.v2.groups.members.store', [
             'collection' => $collection->id,
         ]),
         data: [
@@ -124,7 +124,7 @@ it('accepts an empty array and makes no changes', function () {
         ->create();
 
     postJson(
-        uri: route('api.v2.groups.members.add', [
+        uri: route('api.v2.groups.members.store', [
             'collection' => $collection->id,
         ]),
         data: [
@@ -150,7 +150,7 @@ it('does not create duplicate member associations when requests contains duplica
         ->create();
 
     postJson(
-        uri: route('api.v2.groups.members.add', [
+        uri: route('api.v2.groups.members.store', [
             'collection' => $collection->id,
         ]),
         data: [
@@ -175,7 +175,7 @@ it('adds multiple individuals in one request', function () {
         ->create();
 
     postJson(
-        uri: route('api.v2.groups.members.add', [
+        uri: route('api.v2.groups.members.store', [
             'collection' => $collection->id,
         ]),
         data: [

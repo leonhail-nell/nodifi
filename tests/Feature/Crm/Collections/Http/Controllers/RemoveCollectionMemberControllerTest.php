@@ -50,7 +50,7 @@ it('displays a list of collection members', function () {
     expect($collection->refresh()->individualMembers)
         ->toHaveCount(2);
 
-    deleteJson(uri: route('api.v2.groups.members.remove', [
+    deleteJson(uri: route('api.v2.groups.members.destroy', [
         'collection' => $collection->id,
         'individual' => $individual2->id,
     ]))->assertNoContent();
