@@ -1836,6 +1836,9 @@ class Application extends Model
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\User|null, never>
+     */
     protected function loanWriter(): Attribute
     {
         return new Attribute(

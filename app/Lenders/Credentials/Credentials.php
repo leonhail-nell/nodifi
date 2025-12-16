@@ -165,7 +165,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     {
         $application->load('creditOfficer.ownedConnectors', 'loan.actualLender');
 
-        if ($application->creditOfficer && static::credentialsForUser($application->creditOfficer, $application)) {
+        if ($application->loanWriter && static::credentialsForUser($application->loanWriter, $application)) {
             return static::$connector->settings;
         }
 
