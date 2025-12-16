@@ -25,6 +25,7 @@ class ApplicationUserContext extends Data
         public bool $areApplicationInsightsAvailable,
         public bool $commercialSoleTraderSupported,
         public bool $canUpdateApplicationOwner = false,
+        public bool $isChangeApplicationTypeDisabled = false,
     ) {}
 
     public static function fromApplicationAndUser(Application $application, User $user): self
@@ -48,7 +49,8 @@ class ApplicationUserContext extends Data
                     ->active()
                     ->accessible($user)
                     ->whereKeyNot($user->id)
-                    ->exists()
+                    ->exists(),
+            isChangeApplicationTypeDisabled: $application->isClosed()
         );
     }
 }

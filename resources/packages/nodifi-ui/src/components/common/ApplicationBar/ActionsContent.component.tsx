@@ -289,6 +289,7 @@ export const ActionsContent = () => {
               label={'Change Application Type'}
               icon={SwapHorizOutlined}
               onClick={handleChangeApplicationType}
+              disabled={applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled}
             />
 
             <ActionButton
@@ -370,6 +371,7 @@ export const ActionsContent = () => {
               label={'Change Application Type'}
               icon={SwapHorizOutlined}
               onClick={handleChangeApplicationType}
+              disabled={applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled}
             />
 
             {showSubmitCoPilotApplication && (

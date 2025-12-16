@@ -204,7 +204,7 @@ export const ApplicationHeaderMenu = ({
               {
                 label: 'Change Application Type',
                 onClick: handleChangeApplicationType,
-                disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
+                disabled: applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled,
                 icon: <SwapHoriz />,
               },
             ]
@@ -312,7 +312,7 @@ export const ApplicationHeaderMenu = ({
         label: 'Change Application Type',
         onClick: handleChangeApplicationType,
         icon: <SwapHoriz />,
-        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
+        disabled: applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled,
       },
       ...(!applicationData?.applicationUserContext?.isCoPilotReferredBy &&
       !!currentUser?.user?.defaultGroup?.canSubmitCoPilot
@@ -347,6 +347,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
     applicationData?.applicationUserContext?.isDocumentCollectionDisabled,
+    applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled,
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
     applicationData?.crm,
