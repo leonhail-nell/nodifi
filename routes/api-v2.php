@@ -713,6 +713,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::patch('{organisation}', Organisations\UpdateOrganisationController::class)->name('update');
             Route::post('{organisation}/archive', Organisations\ArchiveOrganisationController::class)->name('archive');
             Route::post('{organisation}/unarchive', Organisations\UnarchiveOrganisationController::class)->name('unarchive');
+
+            Route::get('{organisation}/home', Organisations\GetHomeController::class)->name('home');
             Route::get('{organisation}/documents', Organisations\GetDocumentsController::class)->name('documents');
         });
     });

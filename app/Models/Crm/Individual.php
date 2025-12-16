@@ -147,9 +147,9 @@ class Individual extends Model
                 Kinds\Part::director(),
                 Kinds\Part::beneficialOwner(),
                 Kinds\Part::partner(),
-                // TODO: Need Solicitor and Supplier as Part kind.
             ])->contains(fn (Kinds\Part $kind) => $person->parentParts->contains('kind_id', $kind->value)))
-            ->filter();
+            ->filter()
+            ->values();
     }
 
     /**

@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Organisations\Data\Responses;
+
+use App\Data\Data;
+use App\Models\Crm\Organisation;
+use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class HomeData extends Data
+{
+    public function __construct(
+        public int $numberOfEnquiries,
+        public Money $totalLending,
+        public Money $totalCommission,
+        public int $activeLoans,
+        public string $address,
+        public string $phone,
+        public ?CarbonInterface $abnRegistrationDate,
+        public ?CarbonInterface $gstRegistrationDate,
+        public string $businessBackground,
+
+        /** @var \App\Crm\Organisations\Data\Responses\KeyContactRowData[] $keyContacts */
+        public array $keyContacts,
+
+        /** @var \App\Crm\Organisations\Data\Responses\ApplicationRowData[] $applications */
+        public array $applications,
+
+        /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] $loans */
+        public array $loans,
+
+        /** @var \App\Crm\Organisations\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
+        public array $relatedApplications,
+    ) {}
+
+    public static function fromOrganisation(Organisation $organisation): self
+    {
+        return new self(
+            numberOfEnquiries: $organisation
+                ->applicationsAsApplicant()
+                ->count(),
+            totalLending: $organisation->totalLending(),
+            totalCommission: $organisation->totalCommission(),
+            activeLoans: $organisation->activeLoans(),
+            address: $organisation->primaryBusinessLocation?->fullAddress() ?: '',
+            phone: $organisation->phone?->formatted(),
+            abnRegistrationDate: $organisation->abn_registration_date,
+            gstRegistrationDate: $organisation->gst_registration_date,
+            businessBackground: $organisation->business_background ?: '',
+            keyContacts: $organisation
+                ->load('childParts.child')
+                ->childParts
+                ->filter->isKeyContact()
+                ->map(KeyContactRowData::fromPart(...))
+                ->values()
+                ->all(),
+            applications: $organisation
+                ->notWonApplicationsAsApplicant()
+                ->map(ApplicationRowData::fromApplication(...))
+                ->values()
+                ->all(),
+            loans: $organisation
+                ->wonApplicationsAsApplicant()
+                ->map(LoanRowData::fromApplication(...))
+                ->values()
+                ->all(),
+            relatedApplications: $organisation
+                ->businessesOnRelatedApplications()
+                ->map(RelatedApplicationRowData::fromBusiness(...))
+                ->values()
+                ->all(),
+        );
+    }
+}

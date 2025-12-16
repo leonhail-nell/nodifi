@@ -38,6 +38,7 @@ use App\Models\Application\ScheduledPayment;
 use App\Models\Application\Sub;
 use App\Models\Application\Term;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Nodifi\CalculationEngine;
@@ -753,6 +754,23 @@ class ApplicationFactory extends Factory
 
             AddApplicationPart::make($application)
                 ->add($person)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save();
+        });
+    }
+
+    public function withApplicantCreatedFromOrganisation(Organisation $organisation)
+    {
+        return $this->afterCreating(function (Application $application) use ($organisation) {
+            $business = $application->businesses()->create([
+                'organisation_id' => $organisation->id,
+            ]);
+
+            $application->loan()->save(Loan::factory()->commercialEntity()->make());
+
+            AddApplicationPart::make($application)
+                ->add($business)
                 ->toLoan()
                 ->asPrimaryApplicant()
                 ->save();

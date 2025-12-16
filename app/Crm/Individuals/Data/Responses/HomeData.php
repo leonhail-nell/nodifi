@@ -74,17 +74,17 @@ final class HomeData extends Data
                 ->notWonApplicationsAsApplicant()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()
-                ->toArray(),
+                ->all(),
             loans: $individual
                 ->wonLoansAsApplicant()
                 ->map(LoanRowData::fromLoan(...))
                 ->values()
-                ->toArray(),
+                ->all(),
             relatedApplications: $individual
                 ->peopleOnRelatedApplications()
                 ->map(RelatedRowApplicationData::fromPerson(...))
                 ->values()
-                ->toArray(),
+                ->all(),
         );
     }
 }

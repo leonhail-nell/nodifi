@@ -7,14 +7,17 @@ namespace App\Models\Crm;
 use App\Crm\Enum\IntroducerAgreementType;
 use App\Crm\Enum\IntroducerCategory;
 use App\Crm\Enum\TaggedRole;
+use App\Enablement\Support\LoanDetails;
 use App\Enums\TrustType;
 use App\Models\Application\Address;
+use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Application\Kind;
 use App\Models\Application\Part;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Money\Money;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
@@ -161,11 +165,85 @@ class Organisation extends Model
     public function applicationsAsApplicant(): Collection
     {
         return $this
+            ->load([
+                'businesses.application.loan',
+                'businesses.application.owner',
+            ])
             ->businesses
             ->filter(fn (Business $business) => $business->isApplicant())
             ->map(fn (Business $business) => $business->application)
             ->filter()
             ->values();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     */
+    public function businessesOnRelatedApplications(): Collection
+    {
+        return $this
+            ->load([
+                'businesses.application.loan',
+                'businesses.application.owner',
+                'businesses.parentParts',
+            ])
+            ->businesses
+            ->filter(fn (Business $business) => collect([
+                Kinds\Part::trustee(),
+                Kinds\Part::guarantor(),
+                Kinds\Part::referenceAccountant(),
+                Kinds\Part::director(),
+                Kinds\Part::beneficialOwner(),
+                Kinds\Part::partner(),
+            ])->contains(fn (Kinds\Part $kind) => $business->parentParts->contains('kind_id', $kind->value)))
+            ->filter()
+            ->values();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    public function notWonApplicationsAsApplicant(): Collection
+    {
+        return $this
+            ->applicationsAsApplicant()
+            ->reject(fn (Application $application) => $application->status?->isClosedWon() ?: false);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     */
+    public function wonApplicationsAsApplicant(): Collection
+    {
+        return $this
+            ->applicationsAsApplicant()
+            ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false);
+    }
+
+    public function totalLending(): Money
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->map(fn (Application $application) => LoanDetails::fromApplication($application)->amountFinanced())
+            ->reduce(fn (Money $carry, Money $loan) => $carry->add($loan), Money::make(0));
+    }
+
+    public function totalCommission(): Money
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->map(fn (Application $application) => $application->loan?->total_commissions ?: Money::make(0))
+            ->reduce(fn (Money $carry, Money $loan) => $carry->add($loan), Money::make(0));
+    }
+
+    public function activeLoans(): int
+    {
+        return $this
+            ->wonApplicationsAsApplicant()
+            ->filter(fn (Application $application) => filled($application->settlement_date)
+                && filled($application->loan?->maturity_date)
+                && Date::now()->between($application->settlement_date, $application->loan->maturity_date))
+            ->count();
     }
 
     public function scopeNotArchived(Builder $query): Builder

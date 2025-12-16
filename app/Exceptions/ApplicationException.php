@@ -72,4 +72,12 @@ final class ApplicationException extends Exception
             (string) $application->getKey(),
         ), 11);
     }
+
+    public static function hasNoLoan(Application $application): self
+    {
+        return new self(sprintf(
+            'Application `%s` does not have an attached loan.',
+            (string) $application->getKey(),
+        ), 12);
+    }
 }

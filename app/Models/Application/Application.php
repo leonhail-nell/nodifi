@@ -10,6 +10,7 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
 use App\Enums\TermSlug;
+use App\Exceptions\ApplicationException;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -1744,6 +1745,16 @@ class Application extends Model
                 return [];
             },
         );
+    }
+
+    /**
+     * @throws \App\Exceptions\ApplicationException
+     */
+    public function loanOrFail(): Loan
+    {
+        return filled($this->loan)
+            ? $this->loan
+            : throw ApplicationException::hasNoLoan($this);
     }
 
     protected function name(): Attribute
