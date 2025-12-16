@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\PositiveSalaryPackaging\Jobs;
 
-use App\Enums\LeadSource;
+use App\Enums\Leads\Source;
 use App\Models\Application\Lead;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
@@ -53,7 +53,7 @@ class PushLeadToPSP extends PspJob implements ShouldQueue
             'MobilePhone' => $this->lead->person_1_mobile,
             'Phone' => $this->lead->person_1_other_phone,
             'Company' => $this->lead->employer_name,
-            'LeadSource' => $this->lead->form?->toLeadSource()->value ?? LeadSource::AssetFinanceExchange->value,
+            'LeadSource' => $this->lead->form?->toLeadSource()->value ?? Source::ReferralAssetFinanceExchange->value,
             'RecordTypeId' => $accountRecordTypeId,
             'Description' => $this->lead->notes,
             'Nodifi_Application_GUID__c' => $this->lead->application->guid,

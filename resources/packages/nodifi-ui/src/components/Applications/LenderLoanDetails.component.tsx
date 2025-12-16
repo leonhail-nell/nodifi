@@ -19,7 +19,7 @@ import {
 import {
   LoanPaymentFrequencyOptions,
   ProductTypeOptions,
-  loanReasonOptions,
+  personalLoanReasonOptions,
   productTypeOptionsForApplication,
 } from '../../constants';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
@@ -187,9 +187,9 @@ export const LenderLoanDetails = ({
                     onChange={(_, data) => {
                       onChange(data?.value ?? null);
                     }}
-                    value={loanReasonOptions?.find((option) => option.value === value) ?? null}
+                    value={personalLoanReasonOptions?.find((option) => option.value === value) ?? null}
                     isOptionEqualToValue={(option, value) => option.value === value?.value}
-                    options={loanReasonOptions}
+                    options={personalLoanReasonOptions}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                   />
                 )}

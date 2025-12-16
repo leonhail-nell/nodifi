@@ -2,11 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Enums;
+namespace App\Enums\Leads;
 
-enum LeadSource: string
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
+enum Source: string
 {
     case ClonedDeal = 'Cloned Deal';
+
+    case ExternalLoan = 'External Loan';
+
+    case NotRecorded = 'Not Recorded';
 
     case Other = 'Other';
 
@@ -22,19 +32,23 @@ enum LeadSource: string
 
     case Purchased = 'Purchased';
 
+    case ReferralAssetFinanceExchange = 'Referral - Asset Finance Exchange';
+
     case ReferralEmployee = 'Referral - Employee';
 
     case ReferralPrivateIntroducer = 'Referral - Private Introducer';
 
     case ReferralWordOfMouth = 'Referral - Word of Mouth';
 
+    case RepeatClientAssetFinanceExchange = 'Repeat Client - Asset Finance Exchange';
+
     case RepeatClientEmailCampaign = 'Repeat Client - Email Campaign';
+
+    case RepeatClientSmsCampaign = 'Repeat Client - SMS Campaign';
 
     case RepeatClientReactive = 'Repeat Client - Reactive';
 
     case WebformContact = 'Webform - Contact';
 
     case WebformNodifiCX = 'Webform - NodifiCX';
-
-    case AssetFinanceExchange = 'Referral - Asset Finance Exchange';
 }

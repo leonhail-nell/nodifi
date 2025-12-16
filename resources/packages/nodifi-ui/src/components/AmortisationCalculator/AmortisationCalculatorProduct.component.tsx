@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { Control, Controller, UseFormRegister, useFormState, UseFormWatch } from 'react-hook-form';
 import {
   AmortisationCalculatorProductOptions,
-  loanReasonOptions,
+  personalLoanReasonOptions,
   ProductType,
   TypeOfProductType,
 } from '../../constants';
@@ -91,9 +91,9 @@ export const AmortisationCalculatorProduct = ({
                     onChange={(_, data) => {
                       onChange(data?.value ?? null);
                     }}
-                    value={loanReasonOptions?.find((option) => option.value === value) ?? null}
+                    value={personalLoanReasonOptions?.find((option) => option.value === value) ?? null}
                     isOptionEqualToValue={(option, value) => option.value === value?.value}
-                    options={loanReasonOptions}
+                    options={personalLoanReasonOptions}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                   />
                 )}

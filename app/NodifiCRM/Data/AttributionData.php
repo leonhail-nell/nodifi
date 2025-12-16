@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Data;
 
-use App\Enums\LeadSource;
+use App\Enums\Leads\Source;
 use App\Leads\Data\UtmData;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
@@ -23,7 +23,7 @@ final readonly class AttributionData implements Arrayable
         public ?string $introducerAccount = null,
         public ?string $introducerContact = null,
         public ?string $lead = null,
-        public ?LeadSource $leadSource = null,
+        public ?Source $leadSource = null,
         public ?string $opportunity = null,
         public ?string $sourceIpAddress = null,
         public ?string $sourceWebsite = null,

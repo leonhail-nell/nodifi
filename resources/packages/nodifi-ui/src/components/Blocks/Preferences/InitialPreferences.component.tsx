@@ -1,7 +1,7 @@
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
 import { NodifiEnumValuesLoanType } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
-import { frequencyOptions, loanReasonOptions, settlementOptions, termOptions } from '../../../constants';
+import { frequencyOptions, personalLoanReasonOptions, settlementOptions, termOptions } from '../../../constants';
 import { InitialPreferencesSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
@@ -74,9 +74,9 @@ export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
                   onChange={(_, data) => {
                     onChange(data?.value ?? null);
                   }}
-                  value={loanReasonOptions.find((o) => o.value === value) ?? null}
+                  value={personalLoanReasonOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={loanReasonOptions}
+                  options={personalLoanReasonOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

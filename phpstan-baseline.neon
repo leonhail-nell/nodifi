@@ -16141,12 +16141,6 @@ parameters:
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
 
 		-
-			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\LeadSource\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
-			count: 1
-			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1

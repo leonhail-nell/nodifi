@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\LeadSource;
+use App\Enums\Leads\Source;
 use App\Nodifi\Enum\Values\Form;
 use Tests\TestCase;
 
@@ -10,68 +10,68 @@ describe(Form::class, function () {
     /**
      * @param  (callable(): \App\Nodifi\Enum\Values\Form)  $form
      */
-    it('correctly maps form type to lead source', function (callable $form, LeadSource $source) {
+    it('correctly maps form type to lead source', function (callable $form, Source $source) {
         expect($form()->toLeadSource())->toBe($source);
     })->with([
         'Start Quote' => [
             fn () => Form::startQuote(),
-            LeadSource::ReferralPrivateIntroducer,
+            Source::ReferralPrivateIntroducer,
         ],
         'Tick n Flick' => [
             fn () => Form::tickNFlick(),
-            LeadSource::RepeatClientReactive,
+            Source::RepeatClientReactive,
         ],
         'Scenario' => [
             fn () => Form::scenario(),
-            LeadSource::RepeatClientEmailCampaign,
+            Source::RepeatClientEmailCampaign,
         ],
         'Price My Car' => [
             fn () => Form::priceMyCar(),
-            LeadSource::PaidNodifiCX,
+            Source::PaidNodifiCX,
         ],
         'Dealercell' => [
             fn () => Form::dealercell(),
-            LeadSource::PaidGoogle,
+            Source::PaidGoogle,
         ],
         'Car Buyers' => [
             fn () => Form::carBuyers(),
-            LeadSource::PaidFacebook,
+            Source::PaidFacebook,
         ],
         'Leadify' => [
             fn () => Form::leadify(),
-            LeadSource::Purchased,
+            Source::Purchased,
         ],
         'Agility' => [
             fn () => Form::agilityReferral(),
-            LeadSource::PaidOther,
+            Source::PaidOther,
         ],
         'Nodifi CX' => [
             fn () => Form::nodifiCx(),
-            LeadSource::Purchased,
+            Source::Purchased,
         ],
         'Quick Quote' => [
             fn () => Form::quickQuote(),
-            LeadSource::Other,
+            Source::Other,
         ],
         'Nodifi CRM' => [
             fn () => Form::nodifiCRM(),
-            LeadSource::WebformContact,
+            Source::WebformContact,
         ],
         'Embr' => [
             fn () => Form::embr(),
-            LeadSource::Purchased,
+            Source::Purchased,
         ],
         'Pre-Approval' => [
             fn () => Form::preApproval(),
-            LeadSource::ReferralWordOfMouth,
+            Source::ReferralWordOfMouth,
         ],
         'Credit Check' => [
             fn () => Form::creditCheck(),
-            LeadSource::ReferralEmployee,
+            Source::ReferralEmployee,
         ],
         'Webform - NodifiCX' => [
             fn () => Form::loanOptions(),
-            LeadSource::WebformNodifiCX,
+            Source::WebformNodifiCX,
         ],
     ]);
 });

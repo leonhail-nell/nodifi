@@ -1,9 +1,9 @@
 import {
   EnumsConsumerAssetCustomerPriority,
-  EnumsLoanReason,
   EnumsQuoteTermRequested,
   EnumsSettlement,
   NodifiEnumValuesFrequency,
+  NodifiEnumValuesPersonalLoanReason,
 } from '@nodifi/types';
 
 export const CustomerPriorityOptions = [
@@ -98,61 +98,61 @@ export const settlementOptions = [
   },
 ];
 
-export const loanReasonOptions = [
+export const personalLoanReasonOptions = [
   {
-    value: EnumsLoanReason.DebtConsolidation,
-    label: EnumsLoanReason.DebtConsolidation,
+    value: NodifiEnumValuesPersonalLoanReason.DebtConsolidation,
+    label: NodifiEnumValuesPersonalLoanReason.DebtConsolidation,
   },
   {
-    value: EnumsLoanReason.Education,
-    label: EnumsLoanReason.Education,
+    value: NodifiEnumValuesPersonalLoanReason.Education,
+    label: NodifiEnumValuesPersonalLoanReason.Education,
   },
   {
-    value: EnumsLoanReason.FuneralExpenses,
-    label: EnumsLoanReason.FuneralExpenses,
+    value: NodifiEnumValuesPersonalLoanReason.FuneralExpenses,
+    label: NodifiEnumValuesPersonalLoanReason.FuneralExpenses,
   },
   {
-    value: EnumsLoanReason.FurnitureAndAppliances,
-    label: EnumsLoanReason.FurnitureAndAppliances,
+    value: NodifiEnumValuesPersonalLoanReason.FurnitureAndAppliances,
+    label: NodifiEnumValuesPersonalLoanReason.FurnitureAndAppliances,
   },
   {
-    value: EnumsLoanReason.HomeImprovements,
-    label: EnumsLoanReason.HomeImprovements,
+    value: NodifiEnumValuesPersonalLoanReason.HomeImprovements,
+    label: NodifiEnumValuesPersonalLoanReason.HomeImprovements,
   },
   {
-    value: EnumsLoanReason.MedicalExpenses,
-    label: EnumsLoanReason.MedicalExpenses,
+    value: NodifiEnumValuesPersonalLoanReason.MedicalExpenses,
+    label: NodifiEnumValuesPersonalLoanReason.MedicalExpenses,
   },
   {
-    value: EnumsLoanReason.MotorLeisureVehicle,
-    label: EnumsLoanReason.MotorLeisureVehicle,
+    value: NodifiEnumValuesPersonalLoanReason.MotorOrLeisureVehicle,
+    label: NodifiEnumValuesPersonalLoanReason.MotorOrLeisureVehicle,
   },
   {
-    value: EnumsLoanReason.Other,
-    label: EnumsLoanReason.Other,
+    value: NodifiEnumValuesPersonalLoanReason.Other,
+    label: NodifiEnumValuesPersonalLoanReason.Other,
   },
   {
-    value: EnumsLoanReason.SolarEnergy,
-    label: EnumsLoanReason.SolarEnergy,
+    value: NodifiEnumValuesPersonalLoanReason.SolarEnergy,
+    label: NodifiEnumValuesPersonalLoanReason.SolarEnergy,
   },
   {
-    value: EnumsLoanReason.TaxDebt,
-    label: EnumsLoanReason.TaxDebt,
+    value: NodifiEnumValuesPersonalLoanReason.TaxDebt,
+    label: NodifiEnumValuesPersonalLoanReason.TaxDebt,
   },
   {
-    value: EnumsLoanReason.Travel,
-    label: EnumsLoanReason.Travel,
+    value: NodifiEnumValuesPersonalLoanReason.Travel,
+    label: NodifiEnumValuesPersonalLoanReason.Travel,
   },
   {
-    value: EnumsLoanReason.VehicleRepairs,
-    label: EnumsLoanReason.VehicleRepairs,
+    value: NodifiEnumValuesPersonalLoanReason.VehicleRepairs,
+    label: NodifiEnumValuesPersonalLoanReason.VehicleRepairs,
   },
   {
-    value: EnumsLoanReason.Repairs,
-    label: EnumsLoanReason.Repairs,
+    value: NodifiEnumValuesPersonalLoanReason.Repairs,
+    label: NodifiEnumValuesPersonalLoanReason.Repairs,
   },
   {
-    value: EnumsLoanReason.Wedding,
-    label: EnumsLoanReason.Wedding,
+    value: NodifiEnumValuesPersonalLoanReason.Wedding,
+    label: NodifiEnumValuesPersonalLoanReason.Wedding,
   },
 ];

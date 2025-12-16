@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Data;
 
-use App\Enums\LeadSource;
+use App\Enums\Leads\Source;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -30,7 +30,7 @@ final readonly class CoPilot implements Arrayable
         private ?string $referralType,
         private ?string $closeDate,
         private ?string $recordTypeId,
-        private LeadSource $leadSource,
+        private Source $leadSource,
     ) {}
 
     public static function fromApplicationAndIntroducer(Application $application, ?string $introducerAccountId, ?string $introducerContactId): self
@@ -51,7 +51,7 @@ final readonly class CoPilot implements Arrayable
             referralType: ($application->lead?->form?->isLoanOptions() ?? false) ? null : $application->referral_type->value,
             closeDate: $application->closed_date?->format('Y-m-d') ?? Carbon::now()->addDays(30)->format('Y-m-d'),
             recordTypeId: config('services.salesforce.instances.nodificrm.record_types.finance_opportunity'),
-            leadSource: $application->lead?->form?->toLeadSource() ?? LeadSource::Other,
+            leadSource: $application->lead?->form?->toLeadSource() ?? Source::Other,
         );
     }
 

@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
-use App\Enums\LeadSource;
+use App\Enums\Leads\Source;
 use App\Enums\ReferralType;
 use InvalidArgumentException;
 
@@ -68,30 +68,30 @@ class Form extends Value
         };
     }
 
-    public function toLeadSource(): LeadSource
+    public function toLeadSource(): Source
     {
         return match ($this) {
-            self::agilityReferral() => LeadSource::PaidOther,
-            self::carBuyers() => LeadSource::PaidFacebook,
-            self::creditCheck() => LeadSource::ReferralEmployee,
-            self::dealercell() => LeadSource::PaidGoogle,
-            self::embr() => LeadSource::Purchased,
-            self::leadify() => LeadSource::Purchased,
-            self::nodifiCRM() => LeadSource::WebformContact,
-            self::nodifiCx() => LeadSource::Purchased,
-            self::preApproval() => LeadSource::ReferralWordOfMouth,
-            self::priceMyCar() => LeadSource::PaidNodifiCX,
-            self::scenario() => LeadSource::RepeatClientEmailCampaign,
-            self::startQuote() => LeadSource::ReferralPrivateIntroducer,
-            self::tickNFlick() => LeadSource::RepeatClientReactive,
-            self::afxCoPilot() => LeadSource::AssetFinanceExchange,
-            self::afxTickFlick() => LeadSource::AssetFinanceExchange,
-            self::myCrmTickFlick() => LeadSource::AssetFinanceExchange,
-            self::myCrmCoPilot() => LeadSource::AssetFinanceExchange,
-            self::brokerWebsite() => LeadSource::WebformContact,
-            self::introducerPortalTickFlick() => LeadSource::ReferralPrivateIntroducer,
-            self::loanOptions() => LeadSource::WebformNodifiCX,
-            default => LeadSource::Other,
+            self::agilityReferral() => Source::PaidOther,
+            self::carBuyers() => Source::PaidFacebook,
+            self::creditCheck() => Source::ReferralEmployee,
+            self::dealercell() => Source::PaidGoogle,
+            self::embr() => Source::Purchased,
+            self::leadify() => Source::Purchased,
+            self::nodifiCRM() => Source::WebformContact,
+            self::nodifiCx() => Source::Purchased,
+            self::preApproval() => Source::ReferralWordOfMouth,
+            self::priceMyCar() => Source::PaidNodifiCX,
+            self::scenario() => Source::RepeatClientEmailCampaign,
+            self::startQuote() => Source::ReferralPrivateIntroducer,
+            self::tickNFlick() => Source::RepeatClientReactive,
+            self::afxCoPilot() => Source::ReferralAssetFinanceExchange,
+            self::afxTickFlick() => Source::ReferralAssetFinanceExchange,
+            self::myCrmTickFlick() => Source::ReferralAssetFinanceExchange,
+            self::myCrmCoPilot() => Source::ReferralAssetFinanceExchange,
+            self::brokerWebsite() => Source::WebformContact,
+            self::introducerPortalTickFlick() => Source::ReferralPrivateIntroducer,
+            self::loanOptions() => Source::WebformNodifiCX,
+            default => Source::Other,
         };
     }
 
