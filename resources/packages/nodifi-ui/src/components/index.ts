@@ -653,6 +653,7 @@ export { NotesList } from './NewCRM/NotesList.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { OrganisationTabs } from './NewCRM/Organisations/OrganisationTabs.component';
+export { RelationshipsContent } from './NewCRM/Organisations/RelationshipsContent.component';
 export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';
 export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';

@@ -1,4 +1,8 @@
 import { TypeOfEnablementEnumsIndividualDetailsStatus } from '@nodifi/types';
+import { RoleTreeListViewVariant } from '../constants';
+
+export type KeyOfRoleTreeListViewVariantTypes = keyof typeof RoleTreeListViewVariant;
+export type TypeOfRoleTreeListViewVariant = (typeof RoleTreeListViewVariant)[KeyOfRoleTreeListViewVariantTypes];
 
 export type NodeData = {
   nodeId: string;

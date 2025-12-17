@@ -8,10 +8,12 @@ import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, List, ListItem, Stack, Theme, Typography } from '@mui/material';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { memo, ReactNode, useCallback, useMemo, useState } from 'react';
-import { Modal } from '../../constants';
+import { Modal, RoleTreeListViewVariant } from '../../constants';
 import { useMenu, useModal } from '../../hooks';
+import { TypeOfRoleTreeListViewVariant } from '../../types';
 import { EditSpvDialog } from '../Blocks/CommercialLending/Discovery/EditSpvDialog.component';
 import { NodeMenu } from '../Blocks/CommercialLending/Discovery/NodeMenu.component';
+import { ActionsMenu } from './ActionsMenu.component';
 import { DeleteDialog } from './DeleteDialog.component';
 
 interface RoleTreeListNodeProps {
@@ -20,6 +22,7 @@ interface RoleTreeListNodeProps {
   isPrimaryStructure: boolean;
   hasSiblings: boolean;
   isReadOnly: boolean;
+  variant?: TypeOfRoleTreeListViewVariant;
   renderChildren: (children: App.ApplicationForms.RoleTree.Data.Responses.NodeData[]) => ReactNode;
   handleNodeClick: () => void;
   handleOnDeleteNode: () => void;
@@ -73,6 +76,7 @@ export const RoleTreeListNode = ({
   hasSiblings,
   isPrimaryStructure,
   isReadOnly,
+  variant = RoleTreeListViewVariant.Structure,
   renderChildren,
   handleNodeClick,
   handleOnDeleteNode,
@@ -84,6 +88,8 @@ export const RoleTreeListNode = ({
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [openEditPurposeDialog, setOpenEditPurposeDialog] = useState(false);
   const [openChangePrimary] = useModal(Modal.ExistingEntitiesDrawer);
+
+  const isStructure = useMemo(() => variant === RoleTreeListViewVariant.Structure, [variant]);
 
   const onRootNodeChange = useCallback(() => {
     if (isPrimaryStructure) {
@@ -163,8 +169,8 @@ export const RoleTreeListNode = ({
               position: 'absolute',
               top: '-73px',
               left: '-12px',
-              borderLeft: '1px dashed',
-              borderBottom: '1px dashed',
+              borderLeft: isStructure ? '1px dashed' : 'none',
+              borderBottom: isStructure ? '1px dashed' : 'none',
               borderColor: 'grey.300',
               width: '20px',
               height: '105px',
@@ -178,7 +184,7 @@ export const RoleTreeListNode = ({
                 position: 'absolute',
                 top: '32px',
                 left: '-12px',
-                borderLeft: '1px dashed',
+                borderLeft: isStructure ? '1px dashed' : 'none',
                 borderColor: 'grey.300',
                 width: '20px',
                 height: '100%',
@@ -240,76 +246,91 @@ export const RoleTreeListNode = ({
                     </Typography>
                   </Stack>
                 </Box>
-
-                <ChevronRight sx={{ visibility: isReadOnly ? 'hidden' : 'visible' }} />
+                {isStructure ? (
+                  <ChevronRight sx={{ visibility: isReadOnly ? 'hidden' : 'visible' }} />
+                ) : (
+                  <ActionsMenu
+                    actions={[
+                      {
+                        title: 'View',
+                        onClick: handleNodeClick,
+                      },
+                      {
+                        title: 'Remove',
+                        onClick: handleOnDeleteNode,
+                      },
+                    ]}
+                  />
+                )}
               </Stack>
             </Box>
-
-            <Stack
-              spacing={{ xs: 0.5, md: 1 }}
-              direction={'row'}
-              alignSelf={{ xs: 'flex-end', md: 'center' }}
-              sx={{ zIndex: 3 }}
-            >
-              <IconButton
-                disabled={isReadOnly}
-                onClick={handleClick}
-                size={'small'}
-                sx={{
-                  backgroundColor: 'success.lighter',
-                  color: 'success.main',
-                  borderRadius: 1,
-                  ':hover': {
-                    backgroundColor: 'success.main',
-                    color: 'common.white',
-                  },
-                  visibility: isPersonEntity ? 'hidden' : 'visible',
-                }}
+            {isStructure && (
+              <Stack
+                spacing={{ xs: 0.5, md: 1 }}
+                direction={'row'}
+                alignSelf={{ xs: 'flex-end', md: 'center' }}
+                sx={{ zIndex: 3 }}
               >
-                <Add />
-              </IconButton>
-              {(node.entity.kind.id === NodifiEnumKindsBusiness.Company ||
-                node.entity.kind.id === NodifiEnumKindsBusiness.Trust ||
-                node.entity.kind.id === NodifiEnumKindsBusiness.Partnership) && (
-                <NodeMenu nodeId={node.id} type={node.entity.kind.id} anchorEl={anchorEl} onClose={handleClose} />
-              )}
+                <IconButton
+                  disabled={isReadOnly}
+                  onClick={handleClick}
+                  size={'small'}
+                  sx={{
+                    backgroundColor: 'success.lighter',
+                    color: 'success.main',
+                    borderRadius: 1,
+                    ':hover': {
+                      backgroundColor: 'success.main',
+                      color: 'common.white',
+                    },
+                    visibility: isPersonEntity ? 'hidden' : 'visible',
+                  }}
+                >
+                  <Add />
+                </IconButton>
+                {(node.entity.kind.id === NodifiEnumKindsBusiness.Company ||
+                  node.entity.kind.id === NodifiEnumKindsBusiness.Trust ||
+                  node.entity.kind.id === NodifiEnumKindsBusiness.Partnership) && (
+                  <NodeMenu nodeId={node.id} type={node.entity.kind.id} anchorEl={anchorEl} onClose={handleClose} />
+                )}
 
-              {isRootNode ? (
-                <IconButton
-                  disabled={isReadOnly}
-                  onClick={onRootNodeChange}
-                  size={'small'}
-                  sx={{
-                    backgroundColor: 'info.lighter',
-                    color: 'info.main',
-                    borderRadius: 1,
-                    ':hover': {
-                      backgroundColor: 'info.main',
-                      color: 'common.white',
-                    },
-                  }}
-                >
-                  {isPrimaryStructure ? <Shuffle /> : <Edit />}
-                </IconButton>
-              ) : (
-                <IconButton
-                  disabled={isReadOnly}
-                  onClick={() => setOpenDeleteDialog(true)}
-                  size={'small'}
-                  sx={{
-                    backgroundColor: 'error.lighter',
-                    color: 'error.main',
-                    borderRadius: 1,
-                    ':hover': {
-                      backgroundColor: 'error.main',
-                      color: 'common.white',
-                    },
-                  }}
-                >
-                  <Delete />
-                </IconButton>
-              )}
-            </Stack>
+                {isRootNode ? (
+                  <IconButton
+                    disabled={isReadOnly}
+                    onClick={onRootNodeChange}
+                    size={'small'}
+                    sx={{
+                      backgroundColor: 'info.lighter',
+                      color: 'info.main',
+                      borderRadius: 1,
+                      ':hover': {
+                        backgroundColor: 'info.main',
+                        color: 'common.white',
+                      },
+                    }}
+                  >
+                    {isPrimaryStructure ? <Shuffle /> : <Edit />}
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    disabled={isReadOnly}
+                    onClick={() => setOpenDeleteDialog(true)}
+                    size={'small'}
+                    sx={{
+                      backgroundColor: 'error.lighter',
+                      color: 'error.main',
+                      borderRadius: 1,
+                      ':hover': {
+                        backgroundColor: 'error.main',
+                        color: 'common.white',
+                      },
+                    }}
+                  >
+                    <Delete />
+                  </IconButton>
+                )}
+              </Stack>
+            )}
           </Stack>
         </Stack>
 

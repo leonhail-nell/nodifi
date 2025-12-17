@@ -1,0 +1,725 @@
+{
+  "connectedOrganisations": {
+    "structures": [
+  {
+    "id": "361741406491164672",
+    "kind": {
+      "id": "3-2",
+      "name": "Applicant"
+    },
+    "entity": {
+      "id": "361741397565685760",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 361741397565685760",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [
+      {
+        "id": "362021977609908224",
+        "kind": {
+          "id": "3-3",
+          "name": "Beneficial Owner"
+        },
+        "entity": {
+          "id": "362021977408581632",
+          "kind": {
+            "id": "5-2",
+            "name": "Company"
+          },
+          "parentKind": {
+            "id": "5-1",
+            "name": "Business"
+          },
+          "name": "Business 362021977408581632",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [
+          {
+            "id": "364243068732358656",
+            "kind": {
+              "id": "3-4",
+              "name": "Director"
+            },
+            "entity": {
+              "id": "364243068640083968",
+              "kind": {
+                "id": "4-2",
+                "name": "Individual"
+              },
+              "parentKind": {
+                "id": "4-1",
+                "name": "Person"
+              },
+              "name": "Person 364243068640083968",
+              "phone": "",
+              "email": "",
+              "isSoleTrader": false,
+              "abn": "",
+              "privacyStatus": "Not Signed",
+              "factFindStatus": null,
+              "brokerAcknowledgementStatus": "Not Sent"
+            },
+            "children": [],
+            "meta": {
+              "purpose": "",
+              "consolidatedGroupName": "",
+              "financialScorecardId": "",
+              "applicationType": "Commercial - Lending",
+              "isRootNode": false
+            }
+          }
+        ],
+        "meta": {
+          "purpose": "",
+          "consolidatedGroupName": "",
+          "financialScorecardId": "362021977731543040",
+          "applicationType": "Commercial - Lending",
+          "isRootNode": false
+        }
+      }
+    ],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "361741406814126080",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "362022362775785472",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "362022354143907840",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 362022354143907840",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "362022362960334848",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "362023052038918144",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "362023043474149376",
+      "kind": {
+        "id": "5-3",
+        "name": "Partnership"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 362023043474149376",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "362023052168941568",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  }
+    ],
+    "consolidatedGroupName": "",
+    "financialScorecardId": "",
+    "hasConsolidatedGroup": false
+  },
+  "relatedEntities": {
+   "structures": [
+  {
+    "id": "346513013335388160",
+    "kind": {
+      "id": "3-2",
+      "name": "Applicant"
+    },
+    "entity": {
+      "id": "346513004133085184",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 346513004133085184",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [
+      {
+        "id": "391109894962368512",
+        "kind": {
+          "id": "3-3",
+          "name": "Beneficial Owner"
+        },
+        "entity": {
+          "id": "391109894425497600",
+          "kind": {
+            "id": "5-2",
+            "name": "Company"
+          },
+          "parentKind": {
+            "id": "5-1",
+            "name": "Business"
+          },
+          "name": "test company",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [
+          {
+            "id": "391109993156734976",
+            "kind": {
+              "id": "3-4",
+              "name": "Director"
+            },
+            "entity": {
+              "id": "391109992984768512",
+              "kind": {
+                "id": "4-2",
+                "name": "Individual"
+              },
+              "parentKind": {
+                "id": "4-1",
+                "name": "Person"
+              },
+              "name": "test",
+              "phone": "",
+              "email": "",
+              "isSoleTrader": false,
+              "abn": "",
+              "privacyStatus": "Not Signed",
+              "factFindStatus": null,
+              "brokerAcknowledgementStatus": "Not Sent"
+            },
+            "children": [],
+            "meta": {
+              "purpose": "",
+              "consolidatedGroupName": "",
+              "financialScorecardId": "",
+              "applicationType": "Commercial - Lending",
+              "isRootNode": false
+            }
+          }
+        ],
+        "meta": {
+          "purpose": "",
+          "consolidatedGroupName": "",
+          "financialScorecardId": "391109895255969792",
+          "applicationType": "Commercial - Lending",
+          "isRootNode": false
+        }
+      },
+      {
+        "id": "391109956476678144",
+        "kind": {
+          "id": "3-3",
+          "name": "Beneficial Owner"
+        },
+        "entity": {
+          "id": "391109956199854080",
+          "kind": {
+            "id": "5-3",
+            "name": "Partnership"
+          },
+          "parentKind": {
+            "id": "5-1",
+            "name": "Business"
+          },
+          "name": "test partnership",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [
+          {
+            "id": "391110042455302144",
+            "kind": {
+              "id": "3-7",
+              "name": "Partner"
+            },
+            "entity": {
+              "id": "391110042178478080",
+              "kind": {
+                "id": "5-2",
+                "name": "Company"
+              },
+              "parentKind": {
+                "id": "5-1",
+                "name": "Business"
+              },
+              "name": "test partner business",
+              "abn": "",
+              "acn": ""
+            },
+            "children": [
+              {
+                "id": "391110065949564928",
+                "kind": {
+                  "id": "3-4",
+                  "name": "Director"
+                },
+                "entity": {
+                  "id": "391110065886650368",
+                  "kind": {
+                    "id": "4-2",
+                    "name": "Individual"
+                  },
+                  "parentKind": {
+                    "id": "4-1",
+                    "name": "Person"
+                  },
+                  "name": "test",
+                  "phone": "",
+                  "email": "",
+                  "isSoleTrader": false,
+                  "abn": "",
+                  "privacyStatus": "Not Signed",
+                  "factFindStatus": null,
+                  "brokerAcknowledgementStatus": "Not Sent"
+                },
+                "children": [],
+                "meta": {
+                  "purpose": "",
+                  "consolidatedGroupName": "",
+                  "financialScorecardId": "",
+                  "applicationType": "Commercial - Lending",
+                  "isRootNode": false
+                }
+              }
+            ],
+            "meta": {
+              "purpose": "",
+              "consolidatedGroupName": "",
+              "financialScorecardId": "391110042652434432",
+              "applicationType": "Commercial - Lending",
+              "isRootNode": false
+            }
+          }
+        ],
+        "meta": {
+          "purpose": "",
+          "consolidatedGroupName": "",
+          "financialScorecardId": "391109956673810432",
+          "applicationType": "Commercial - Lending",
+          "isRootNode": false
+        }
+      }
+    ],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "346513013536714752",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "348689330391830528",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "348689321743175680",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 348689321743175680",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "348689330639294464",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "348706625168039936",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "348706616540356608",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 348706616540356608",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "348706625365172224",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "348706663755972608",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "348689321743175680",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 348689321743175680",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "348689330639294464",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  }
+    ],
+    "consolidatedGroupName": "",
+    "financialScorecardId": "",
+    "hasConsolidatedGroup": false
+  },
+  "professionalContacts": {
+    "structures": [
+  {
+    "id": "346513013335388160",
+    "kind": {
+      "id": "3-2",
+      "name": "Applicant"
+    },
+    "entity": {
+      "id": "346513004133085184",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 346513004133085184",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [
+      {
+        "id": "391109894962368512",
+        "kind": {
+          "id": "3-3",
+          "name": "Beneficial Owner"
+        },
+        "entity": {
+          "id": "391109894425497600",
+          "kind": {
+            "id": "5-2",
+            "name": "Company"
+          },
+          "parentKind": {
+            "id": "5-1",
+            "name": "Business"
+          },
+          "name": "test company",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [
+          {
+            "id": "391109993156734976",
+            "kind": {
+              "id": "3-4",
+              "name": "Director"
+            },
+            "entity": {
+              "id": "391109992984768512",
+              "kind": {
+                "id": "4-2",
+                "name": "Individual"
+              },
+              "parentKind": {
+                "id": "4-1",
+                "name": "Person"
+              },
+              "name": "test",
+              "phone": "",
+              "email": "",
+              "isSoleTrader": false,
+              "abn": "",
+              "privacyStatus": "Not Signed",
+              "factFindStatus": null,
+              "brokerAcknowledgementStatus": "Not Sent"
+            },
+            "children": [],
+            "meta": {
+              "purpose": "",
+              "consolidatedGroupName": "",
+              "financialScorecardId": "",
+              "applicationType": "Commercial - Lending",
+              "isRootNode": false
+            }
+          }
+        ],
+        "meta": {
+          "purpose": "",
+          "consolidatedGroupName": "",
+          "financialScorecardId": "391109895255969792",
+          "applicationType": "Commercial - Lending",
+          "isRootNode": false
+        }
+      },
+      {
+        "id": "391109956476678144",
+        "kind": {
+          "id": "3-3",
+          "name": "Beneficial Owner"
+        },
+        "entity": {
+          "id": "391109956199854080",
+          "kind": {
+            "id": "5-3",
+            "name": "Partnership"
+          },
+          "parentKind": {
+            "id": "5-1",
+            "name": "Business"
+          },
+          "name": "test partnership",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [
+          {
+            "id": "391110042455302144",
+            "kind": {
+              "id": "3-7",
+              "name": "Partner"
+            },
+            "entity": {
+              "id": "391110042178478080",
+              "kind": {
+                "id": "5-2",
+                "name": "Company"
+              },
+              "parentKind": {
+                "id": "5-1",
+                "name": "Business"
+              },
+              "name": "test partner business",
+              "abn": "",
+              "acn": ""
+            },
+            "children": [
+              {
+                "id": "391110065949564928",
+                "kind": {
+                  "id": "3-4",
+                  "name": "Director"
+                },
+                "entity": {
+                  "id": "391110065886650368",
+                  "kind": {
+                    "id": "4-2",
+                    "name": "Individual"
+                  },
+                  "parentKind": {
+                    "id": "4-1",
+                    "name": "Person"
+                  },
+                  "name": "test",
+                  "phone": "",
+                  "email": "",
+                  "isSoleTrader": false,
+                  "abn": "",
+                  "privacyStatus": "Not Signed",
+                  "factFindStatus": null,
+                  "brokerAcknowledgementStatus": "Not Sent"
+                },
+                "children": [],
+                "meta": {
+                  "purpose": "",
+                  "consolidatedGroupName": "",
+                  "financialScorecardId": "",
+                  "applicationType": "Commercial - Lending",
+                  "isRootNode": false
+                }
+              }
+            ],
+            "meta": {
+              "purpose": "",
+              "consolidatedGroupName": "",
+              "financialScorecardId": "391110042652434432",
+              "applicationType": "Commercial - Lending",
+              "isRootNode": false
+            }
+          }
+        ],
+        "meta": {
+          "purpose": "",
+          "consolidatedGroupName": "",
+          "financialScorecardId": "391109956673810432",
+          "applicationType": "Commercial - Lending",
+          "isRootNode": false
+        }
+      }
+    ],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "346513013536714752",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "348689330391830528",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "348689321743175680",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 348689321743175680",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "348689330639294464",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "348706625168039936",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "348706616540356608",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 348706616540356608",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "348706625365172224",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  },
+  {
+    "id": "348706663755972608",
+    "kind": {
+      "id": "3-15",
+      "name": "Special Purpose Vehicle"
+    },
+    "entity": {
+      "id": "348689321743175680",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "Business 348689321743175680",
+      "abn": "",
+      "acn": ""
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "financialScorecardId": "348689330639294464",
+      "applicationType": "Commercial - Lending",
+      "isRootNode": true
+    }
+  }
+    ],
+    "consolidatedGroupName": "",
+    "financialScorecardId": "",
+    "hasConsolidatedGroup": false
+  }
+}
