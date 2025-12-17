@@ -18,6 +18,37 @@ abstract class PartGroup
             Kinds\Part::nonBorrowingSpouse(),
             Kinds\Part::partner(),
             Kinds\Part::trustee(),
+        ];
+    }
+
+    public static function connectedOrganisations(): array
+    {
+        return [
+            Kinds\Part::beneficialOwner(),
+            Kinds\Part::partner(),
+            Kinds\Part::trustee(),
+        ];
+    }
+
+    public static function relatedEntities(): array
+    {
+        return [
+            Kinds\Part::solicitor(),
+            Kinds\Part::accountant(),
+            Kinds\Part::guarantor(),
+        ];
+    }
+
+    public static function primaryContacts(): array
+    {
+        return [
+            Kinds\Part::keyContact(),
+        ];
+    }
+
+    public static function professionalContacts(): array
+    {
+        return [
             Kinds\Part::solicitor(),
             Kinds\Part::accountant(),
         ];

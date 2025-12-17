@@ -98,6 +98,8 @@ class OrganisationFactory extends Factory
 
     public function wineBrothers(?Group $group = null): self
     {
+        // This builds out an organisational structure that mimics an example
+        // structure from the CRM designs.
         return $this
             ->state([
                 'owning_broker_group_id' => $group?->id ?: Group::factory()->create(),
@@ -180,6 +182,106 @@ class OrganisationFactory extends Factory
                         'email' => 'jason.thompson@email.test',
                     ]);
 
+                $grapesGroup = Organisation::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'legal_name' => 'Grapes Group Pty Ltd',
+                        'business_name' => 'Grapes Group',
+                        'kind_id' => Business::partnership(),
+                        'abn' => '12345678905',
+                        'acn' => null,
+                    ]);
+
+                $ultimoAccounting = Organisation::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'legal_name' => 'Ultimo Accounting Pty Ltd',
+                        'business_name' => 'Ultimo Accounting',
+                        'kind_id' => Business::company(),
+                        'abn' => '12345678906',
+                        'acn' => '345678902',
+                    ]);
+
+                $ultimoLaw = Organisation::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'legal_name' => 'Ultimo Law Pty Ltd',
+                        'business_name' => 'Ultimo Law',
+                        'kind_id' => Business::company(),
+                        'abn' => '12345678907',
+                        'acn' => '345678903',
+                    ]);
+
+                $tonyUltimo = Individual::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'first_name' => 'Tony',
+                        'middle_name' => '',
+                        'last_name' => 'Ultimo',
+                        'phone' => new AustralianPhoneNumber('0400000000'),
+                        'email' => 'tony.ultimo@email.test',
+                    ]);
+
+                $kellyUltimo = Individual::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'first_name' => 'Kelly',
+                        'middle_name' => '',
+                        'last_name' => 'Ultimo',
+                        'phone' => new AustralianPhoneNumber('0400000000'),
+                        'email' => 'kelly.ultimo@email.test',
+                    ]);
+
+                $oliviaJohnson = Individual::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'first_name' => 'Olivia',
+                        'middle_name' => '',
+                        'last_name' => 'Johnson',
+                        'phone' => new AustralianPhoneNumber('0400000000'),
+                        'email' => 'olivia.johnson@email.test',
+                    ]);
+
+                $liamSmith = Individual::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'first_name' => 'Liam',
+                        'middle_name' => '',
+                        'last_name' => 'Smith',
+                        'phone' => new AustralianPhoneNumber('0400000000'),
+                        'email' => 'liam.smith@email.test',
+                    ]);
+
+                // Key contacts for organisations. A primary contact has a
+                // priority of `1`.
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($kellyUltimo)
+                    ->to($ultimoLaw)
+                    ->as(Kinds\Part::keyContact())
+                    ->withPriority(1)
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($oliviaJohnson)
+                    ->to($ultimoLaw)
+                    ->as(Kinds\Part::solicitor())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($tonyUltimo)
+                    ->to($ultimoAccounting)
+                    ->as(Kinds\Part::keyContact())
+                    ->withPriority(1)
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($liamSmith)
+                    ->to($ultimoAccounting)
+                    ->as(Kinds\Part::accountant())
+                    ->save();
+
+                // Entity Structure. This is the application part tree, but
+                // attached to an organisation instead of a loan.
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
                     ->add($jasonThompson)
                     ->to($wineBrothers)
@@ -220,6 +322,62 @@ class OrganisationFactory extends Factory
                     ->add($judyThompson)
                     ->to($grapesCo)
                     ->as(Kinds\Part::director())
+                    ->save();
+
+                // Connected Organisations. These are the organisations that
+                // are parents of "Wine Brothers".
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($wineBrothers)
+                    ->to($grapesGroup)
+                    ->as(Kinds\Part::partner())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($wineBrothers)
+                    ->to($grapesCo)
+                    ->as(Kinds\Part::beneficialOwner())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($wineBrothers)
+                    ->to($wineBrothersTrust)
+                    ->as(Kinds\Part::trustee())
+                    ->save();
+
+                // Related entities. These are organisations and individuals
+                // that are solicitors and accountants and guarantors that
+                // are parents of "Wine Brothers".
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($wineBrothers)
+                    ->to($georgeRiddler)
+                    ->as(Kinds\Part::accountant())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($wineBrothers)
+                    ->to($sallyRiddler)
+                    ->as(Kinds\Part::solicitor())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($wineBrothers)
+                    ->to($ultimoAccounting)
+                    ->as(Kinds\Part::guarantor())
+                    ->save();
+
+                // Professional contacts. These are the organisations and
+                // individuals that are solicitors and accountants and
+                // contacts, that are children of "Wine Brothers".
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($ultimoLaw)
+                    ->to($wineBrothers)
+                    ->as(Kinds\Part::solicitor())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($ultimoAccounting)
+                    ->to($wineBrothers)
+                    ->as(Kinds\Part::accountant())
                     ->save();
             });
     }

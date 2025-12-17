@@ -58,6 +58,84 @@ class TreeData extends Data
         );
     }
 
+    public static function fromConnectedOrganisation(Part $part): self
+    {
+        $entity = $part->parent;
+
+        throw_unless(
+            $entity instanceof Organisation,
+            new InvalidArgumentException(sprintf('Part `%s` must have a valid parent.', $part->id)),
+        );
+
+        return new self(
+            edgeId: $part->id,
+            nodeId: $entity->id,
+            entityType: EntityType::Organisation,
+            titlePrefix: sprintf('%s of', Kinds\Part::from($part->kind_id ?: '')->label),
+            title: $entity->display_name,
+            titleSuffix: '',
+            subtitles: self::subtitles($entity),
+            children: [],
+        );
+    }
+
+    public static function fromRelatedEntity(Part $part): self
+    {
+        $entity = $part->parent;
+
+        throw_unless(
+            $entity instanceof Organisation || $entity instanceof Individual,
+            new InvalidArgumentException(sprintf('Part `%s` must have a valid parent.', $part->id)),
+        );
+
+        return new self(
+            edgeId: $part->id,
+            nodeId: $entity->id,
+            entityType: EntityType::fromModel($entity),
+            titlePrefix: sprintf('%s for', Kinds\Part::from($part->kind_id ?: '')->label),
+            title: $entity->display_name,
+            titleSuffix: '',
+            subtitles: self::subtitles($entity),
+            children: $entity
+                ->childParts
+                ->filter(fn ($part) => $part->hasKind(...PartGroup::primaryContacts()))
+                ->filter(fn ($part) => $part->child instanceof Individual && $part->priority === 1)
+                ->map(fn ($part) => TreeData::fromPart($part))
+                ->values()
+                ->all(),
+        );
+    }
+
+    public static function fromProfessionalContact(Part $part): self
+    {
+        $entity = $part->child;
+
+        throw_unless(
+            $entity instanceof Organisation,
+            new InvalidArgumentException(sprintf('Part `%s` must have a valid child.', $part->id)),
+        );
+
+        return new self(
+            edgeId: $part->id,
+            nodeId: $entity->id,
+            entityType: EntityType::fromModel($entity),
+            titlePrefix: sprintf('%s for', Kinds\Part::from($part->kind_id ?: '')->label),
+            title: $entity->display_name,
+            titleSuffix: '',
+            subtitles: self::subtitles($entity),
+            children: $entity
+                ->childParts
+                ->filter(fn ($part) => $part->hasKind(
+                    ...PartGroup::primaryContacts(),
+                    ...PartGroup::professionalContacts(),
+                ))
+                ->filter(fn ($part) => $part->child instanceof Individual)
+                ->map(fn ($part) => TreeData::fromPart($part))
+                ->values()
+                ->all(),
+        );
+    }
+
     private static function fromPart(Part $part): self
     {
         $entity = $part->child;
@@ -71,7 +149,12 @@ class TreeData extends Data
             edgeId: $part->id,
             nodeId: $entity->id,
             entityType: EntityType::fromModel($entity),
-            titlePrefix: '',
+            titlePrefix: match (true) {
+                $part->isKeyContact() && $part->priority === 1 => 'Primary Contact',
+                $part->hasKind(Kinds\Part::accountant()),
+                $part->hasKind(Kinds\Part::solicitor()) => Kinds\Part::from($part->kind_id ?: '')->label,
+                default => '',
+            },
             title: $entity->display_name,
             titleSuffix: Kinds\Part::from($part->kind_id ?: '')->label,
             subtitles: self::subtitles($entity),

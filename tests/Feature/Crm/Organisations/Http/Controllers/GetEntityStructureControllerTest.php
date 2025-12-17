@@ -74,7 +74,7 @@ it('can get organisation entity structure', function () {
         ->titleSuffix->toBe('Partner')
         ->subtitles->toContain('Unit Trust', 'ABN 12 345 678 902')
         ->children->toBeArray()
-        ->children->toHaveCount(1);
+        ->children->toHaveCount(2);
 
     // Test Wine Brothers Trust child (Grapes Co. - Trustee)
     expect($response->json('children.1.children.0'))
@@ -83,7 +83,16 @@ it('can get organisation entity structure', function () {
         ->titleSuffix->toBe('Trustee')
         ->subtitles->toContain('Company', 'ABN 12 345 678 903', 'ACN 345 678 901')
         ->children->toBeArray()
-        ->children->toHaveCount(1);
+        ->children->toHaveCount(2);
+
+    // Test Wine Brothers Trust child (Wine Brothers - Trustee)
+    expect($response->json('children.1.children.1'))
+        ->entityType->toBe('Organisation')
+        ->title->toBe('Wine Brothers Pty Ltd')
+        ->titleSuffix->toBe('Trustee')
+        ->subtitles->toContain('Partnership', 'ABN 12 345 678 901')
+        ->children->toBeArray()
+        ->children->toHaveCount(0); // No children as this is a cyclic dependency.
 
     // Test Grapes Co. child (Judy Thompson - Director)
     expect($response->json('children.1.children.0.children.0'))
@@ -93,6 +102,15 @@ it('can get organisation entity structure', function () {
         ->subtitles->toContain('0400 000 000', 'judy.thompson@email.test')
         ->children->toBeArray()
         ->children->toHaveCount(0);
+
+    // Test Grapes Co. child (Wine Brothers - Beneficial Owner)
+    expect($response->json('children.1.children.0.children.1'))
+        ->entityType->toBe('Organisation')
+        ->title->toBe('Wine Brothers Pty Ltd')
+        ->titleSuffix->toBe('Beneficial Owner')
+        ->subtitles->toContain('Partnership', 'ABN 12 345 678 901')
+        ->children->toBeArray()
+        ->children->toHaveCount(0); // No children as this is a cyclic dependency.
 
     // Test third child (Grapes Pty Ltd - Partner)
     expect($response->json('children.2'))

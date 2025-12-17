@@ -135,7 +135,7 @@ final readonly class PartTree
     {
         return $this
             ->childPartsForModel($this->root)
-            ->filter(fn ($part) => blank($this->traversablePartKinds) || in_array($part->kind_id, $this->traversablePartKinds))
+            ->filter(fn ($part) => blank($this->traversablePartKinds) || $part->hasKind(...$this->traversablePartKinds))
             ->map(fn ($rootPart) => $this->traverse(
                 part: $rootPart,
                 mapFn: $mapFn,

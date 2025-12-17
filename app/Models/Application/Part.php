@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Data\PartMetaData;
+use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
@@ -20,6 +21,7 @@ class Part extends Model implements FamResource
     use CastsEnums;
     use HasFactory;
     use HasSnowflakes;
+    use InteractsWithKinds;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';
