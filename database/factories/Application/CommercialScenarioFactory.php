@@ -7,6 +7,7 @@ namespace Database\Factories\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -49,6 +50,21 @@ class CommercialScenarioFactory extends Factory
                 ->for($commercialScenario)
                 ->for($business)
                 ->withSecuritiesAndFacilities()
+                ->create();
+        });
+    }
+
+    public function withPersonEntity()
+    {
+        return $this->afterCreating(function (CommercialScenario $commercialScenario) {
+            $person = Person::factory()
+                ->soleTrader()
+                ->for($commercialScenario->application)
+                ->create();
+
+            CommercialScenarioEntity::factory()
+                ->for($commercialScenario)
+                ->for($person)
                 ->create();
         });
     }

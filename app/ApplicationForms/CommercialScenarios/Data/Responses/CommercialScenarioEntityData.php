@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\Responses;
 
-use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\Data\Data;
 use App\Models\Application\CommercialScenarioEntity;
 use App\Nodifi\Money\Money;
@@ -15,7 +15,7 @@ class CommercialScenarioEntityData extends Data
 {
     public function __construct(
         public string $id,
-        public BusinessData $business,
+        public BorrowerData $borrower,
         /** @var \App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioFacilityRowData[] */
         public array $existingFacilities,
         /** @var \App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioFacilityRowData[] */
@@ -31,9 +31,9 @@ class CommercialScenarioEntityData extends Data
 
     public static function fromCommercialScenarioEntity(CommercialScenarioEntity $commercialScenarioEntity): self
     {
-        return new static(
+        return new self(
             id: $commercialScenarioEntity->id,
-            business: BusinessData::from($commercialScenarioEntity->business),
+            borrower: BorrowerData::from($commercialScenarioEntity->entity),
             existingFacilities: collect($commercialScenarioEntity->commercialScenarioFacilities)
                 ->filter->hasExistingFinancials()
                 ->map(CommercialScenarioFacilityRowData::existingFinancialsFromCommercialScenarioFacility(...))

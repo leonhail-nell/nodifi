@@ -350,7 +350,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::patch('{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
                     Route::delete('/{commercialScenario:id}', CommercialScenarios\DeleteScenarioController::class)->name('destroy');
                     Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
-                    Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
+                    Route::get('{commercialScenario:id}/available-borrowers', CommercialScenarios\GetAvailableBorrowersForScenarioEntity::class)->name('available-borrowers');
                     Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
                     Route::get('{commercialScenario:id}/available-securities-owners', CommercialScenarios\GetAvailableScenarioSecuritiesOwners::class)->name('available-securities-owners');
                     Route::post('{commercialScenario:id}/set-primary', CommercialScenarios\SetScenarioAsPrimaryController::class)->name('set-primary');

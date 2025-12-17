@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\Enquiry\Controllers;
 
+use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
-use App\ApplicationForms\Enquiry\Data\Responses\PrimaryBorrowerData;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Kinds;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Pennant\Feature;
-use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -62,7 +61,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrimaryBorrowerData::class)
+                    ->toHaveDataStructureInCollection(BorrowerData::class)
                     ->and($response->json())
                     ->toHaveCount(3)
                     ->each(fn ($entity) => $entity->id->not->toBe($this->primary->id));
@@ -83,7 +82,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->toLoan()
             ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
-            
+
         AddApplicationPart::make($this->application)
             ->add(Person::factory()->soleTrader()->create())
             ->toLoan()
@@ -103,7 +102,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrimaryBorrowerData::class)
+                    ->toHaveDataStructureInCollection(BorrowerData::class)
                     ->and($response->json())
                     ->toHaveCount(3);
             });
@@ -119,7 +118,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->toLoan()
             ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
-            
+
         AddApplicationPart::make($this->application)
             ->add(Person::factory()->soleTrader()->create())
             ->toLoan()
@@ -139,7 +138,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrimaryBorrowerData::class)
+                    ->toHaveDataStructureInCollection(BorrowerData::class)
                     ->and($response->json())
                     ->toHaveCount(3);
             });
@@ -159,7 +158,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->toLoan()
             ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
-            
+
         AddApplicationPart::make($this->application)
             ->add(Person::factory()->soleTrader()->create())
             ->toLoan()
@@ -197,7 +196,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->toLoan()
             ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
-            
+
         AddApplicationPart::make($this->application)
             ->add(Person::factory()->soleTrader()->withPrimaryBusinessAddress()->create())
             ->toLoan()
@@ -217,7 +216,7 @@ describe(GetCommercialEntitiesController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrimaryBorrowerData::class)
+                    ->toHaveDataStructureInCollection(BorrowerData::class)
                     ->and($response->json())
                     ->toHaveCount(4);
             });

@@ -79,7 +79,7 @@ const EditScenarioEntity = () => {
 
         <PageTitle
           title={'Business Lending Facilities'}
-          subtitle={scenarioEntity.business.name ?? ''}
+          subtitle={scenarioEntity.borrower.name ?? ''}
           actions={pageActions}
         />
       </PageHeader>

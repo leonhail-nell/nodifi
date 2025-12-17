@@ -1,4 +1,5 @@
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types';
 import {
   AccordionSelector,
   AccordionSelectorItem,
@@ -8,33 +9,89 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  useAvailableBusinesses,
+  useAvailableBorrowers,
   useCreateScenarioEntity,
   useNotifications,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 const CreateScenarioEntity = () => {
   const { application, scenario } = useParams();
   const {
-    data: businesses,
+    data: borrowers,
     isLoading: isLoadingBusinesses,
     isSuccess: isSuccessBusinesses,
-  } = useAvailableBusinesses(application, scenario, {
+  } = useAvailableBorrowers(application, scenario, {
     useErrorBoundary: true,
   });
-  const { mutate: createScenarioEntity, isLoading: isCreatingScenarioEntity } = useCreateScenarioEntity();
+  const { mutate: createScenarioEntity, isPending: isCreatingScenarioEntity } = useCreateScenarioEntity();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
 
+  const groupedBorrowers = useMemo(() => {
+    if (!borrowers) return [];
+
+    const individuals = borrowers.filter(
+      (borrower) =>
+        borrower.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Individual ||
+        borrower.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.SoleTrader
+    );
+
+    const organisations = borrowers.filter(
+      (borrower) =>
+        borrower.entityType !== ApplicationFormsEnquiryEnumsCommercialEntityType.Individual &&
+        borrower.entityType !== ApplicationFormsEnquiryEnumsCommercialEntityType.SoleTrader
+    );
+
+    return [
+      ...(organisations.length > 0
+        ? [
+            {
+              id: 'organisations',
+              label: 'Organisations',
+              value: null,
+              children: organisations.map((borrower) => ({
+                id: borrower.id,
+                label: borrower.name,
+                value: {
+                  ...borrower,
+                  entityType: ApplicationFormsEnquiryEnumsCommercialEntityType.Company,
+                },
+              })),
+            },
+          ]
+        : []),
+      ...(individuals.length > 0
+        ? [
+            {
+              id: 'individuals',
+              label: 'Individuals',
+              value: null,
+              children: individuals.map((borrower) => ({
+                id: borrower.id,
+                label: borrower.name,
+                value: {
+                  ...borrower,
+                  entityType: ApplicationFormsEnquiryEnumsCommercialEntityType.Individual,
+                },
+              })),
+            },
+          ]
+        : []),
+    ];
+  }, [borrowers]);
+
   const handleOnClick = useCallback(
-    (item: AccordionSelectorItem<unknown>) => {
+    (item: AccordionSelectorItem<App.ApplicationForms.Data.Responses.BorrowerData | null>) => {
       createScenarioEntity(
         {
           application,
           scenario,
-          businessId: item.id,
+          businessId:
+            item.value?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Company ? item.id : '',
+          personId:
+            item.value?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Individual ? item.id : '',
         },
         {
           onSuccess: (scenarioEntity) =>
@@ -47,7 +104,7 @@ const CreateScenarioEntity = () => {
             ),
           onError: () => {
             addNotification({
-              title: 'Failed to create scenario business entity.',
+              title: 'Failed to create scenario borrowing entity.',
               severity: 'error',
             });
           },
@@ -64,21 +121,16 @@ const CreateScenarioEntity = () => {
   return (
     <PageContainer size="xs" disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.application.commercial.scenarios.href(application)} label="Back" />
+        <NavigationBack
+          to={paths.applications.application.commercial.scenarios.scenario.href(application, scenario)}
+          label="Back"
+        />
 
-        <PageTitle title="Add Borrowing Entity" />
+        <PageTitle title="Add Borrower" />
       </PageHeader>
 
       <PageContent pb={0}>
-        <AccordionSelector
-          items={businesses?.map((b) => ({
-            id: b.id,
-            label: b.name,
-            value: b,
-          }))}
-          onClick={handleOnClick}
-          noChildren
-        />
+        <AccordionSelector items={groupedBorrowers} onClick={handleOnClick} />
       </PageContent>
     </PageContainer>
   );

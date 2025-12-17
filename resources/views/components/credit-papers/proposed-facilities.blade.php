@@ -29,7 +29,7 @@
             @else
                 @foreach($scenario->commercialScenarioEntities as $entity)
                     <tr>
-                        <td>{{ $entity->business->name }}</td>
+                        <td>{{ $entity->entity->name }}</td>
                         <td class="text-right">{{ $entity->existingAmountFinanced->toDollars() }}</td>
                         <td class="text-right">{{ $entity->existingMonthlyRepayment->toDollars() }}</td>
                         <td class="text-right">{{ $entity->proposedAmountFinanced->toDollars() }}</td>
@@ -68,7 +68,7 @@
             @else
                 @foreach($sourceAndUseOfFunds as $facility)
                     <tr>
-                        <td>{{ $facility->key }}. {{ $facility->commercialScenarioEntity->business->name}}<br><span class="small text-muted">{{ $facility->use_of_funds ?: '-' }}</span></td>
+                        <td>{{ $facility->key }}. {{ $facility->commercialScenarioEntity->entity->display_name ?? '' }}<br><span class="small text-muted">{{ $facility->use_of_funds ?: '-' }}</span></td>
                         <td>{{ $facility->proposed_product}}</td>
                         <td>{{ $facility->lender}}</td>
                         <td class="text-right">{{ $facility->additional_funds->toDollars() }}</td>
@@ -128,7 +128,7 @@
         <table class="table">
             @foreach($scorecards as $scenarioScorecard)
                 @php
-                    // We need yearly data for only this business.
+                    // We need yearly data for only this business or person.
                     $availableServicing = $debtServicingRatios
                         ->years
                         ->toCollection()

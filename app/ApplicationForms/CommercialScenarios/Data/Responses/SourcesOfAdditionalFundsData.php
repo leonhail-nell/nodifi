@@ -30,7 +30,7 @@ class SourcesOfAdditionalFundsData extends Data
         return new self(
             id: (string) $facility->id,
             key: $facility->key,
-            name: $facility->commercialScenarioEntity->business->display_name ?? '',
+            name: $facility->commercialScenarioEntity->entity->display_name ?? '',
             facility: $facility->proposed_product,
             lender: $facility->lender,
             additionalFunds: $facility->additional_funds,

@@ -21,7 +21,7 @@ class ProposedCommitment extends Data
     public static function fromCommercialScenarioEntity(CommercialScenarioEntity $commercialScenarioEntity): self
     {
         return new static(
-            name: $commercialScenarioEntity->business?->name ?: "Business {$commercialScenarioEntity->business->id}",
+            name: $commercialScenarioEntity->entity?->display_name,
             repayments: $commercialScenarioEntity
                 ->commercialScenarioFacilities
                 ->filter->hasProposedFinancials()

@@ -292,7 +292,7 @@ const SaveScenarioFacility = () => {
 
         <PageTitle
           title={type ? t(type, { ns: 'commercialScenarioFacilityTypes' }) : 'Add Facility'}
-          subtitle={scenarioEntity?.business.name}
+          subtitle={scenarioEntity?.borrower.name}
           actions={pageActions}
         />
       </PageHeader>

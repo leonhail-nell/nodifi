@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Data\Responses;
 
+use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\Data\Data;
 use App\Enums\CommercialLending\ConductRating;
 use App\Models\Application\Application;
@@ -19,7 +20,7 @@ class EnquiryData extends Data
         public ?string $applicationGuid,
         #[DataCollectionOf(KeyContactData::class)]
         public ?DataCollection $keyContacts,
-        public ?PrimaryBorrowerData $primaryBorrower,
+        public ?BorrowerData $primaryBorrower,
         public string $initialRequirements,
         public string $customerBackground,
         public string $businessStrategy,
@@ -41,7 +42,7 @@ class EnquiryData extends Data
             id: $application->id,
             applicationGuid: $application->guid,
             keyContacts: KeyContactData::collection($application->people->filter->isKeyContact()->values()),
-            primaryBorrower: PrimaryBorrowerData::tryFrom($application->primaryBusiness() ?: $application->primaryApplicant()),
+            primaryBorrower: BorrowerData::tryFrom($application->primaryBusiness() ?: $application->primaryApplicant()),
             initialRequirements: $application->commercialEnquiry?->initial_requirements ?: '',
             customerBackground: $application->commercialEnquiry?->customer_background ?: '',
             businessStrategy: $application->commercialEnquiry?->business_strategy ?: '',

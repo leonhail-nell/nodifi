@@ -20,6 +20,7 @@ import {
   SetPrimaryScenarioDialog,
   UpdatePrimaryScenarioDialog,
   editScenarioSchema,
+  useAvailableBorrowers,
   useAvailableScorecards,
   useCurrentUser,
   useDebtServicingRatios,
@@ -51,6 +52,7 @@ const EditScenario = () => {
   const { data: scenario, isLoading: scenarioIsLoading } = useScenario(application, scenarioId, {
     useErrorBoundary: true,
   });
+  const { data: availableBorrowingEntities } = useAvailableBorrowers(application, scenarioId);
   const { data: availableScorecards } = useAvailableScorecards(application);
   const { mutate: setPrimaryScenario, isPending: isSetPrimaryScenarioLoading } = useSetPrimaryScenario();
 
@@ -332,6 +334,7 @@ const EditScenario = () => {
             control={control}
             scenario={scenario}
             register={register}
+            availableBorrowingEntities={availableBorrowingEntities}
             availableScorecards={availableScorecards}
             debtRatios={debtRatios}
             onAddBorrowingEntity={handleAddBorrowingEntity}

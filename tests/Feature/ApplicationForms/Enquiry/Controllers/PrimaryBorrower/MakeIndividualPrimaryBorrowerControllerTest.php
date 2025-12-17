@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\MakeIndividualPrimaryBorrowerController;
-use App\ApplicationForms\Enquiry\Data\Responses\PrimaryBorrowerData;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -95,7 +95,7 @@ describe(MakeIndividualPrimaryBorrowerController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PrimaryBorrowerData::class)
+                    ->toHaveDataStructure(BorrowerData::class)
                     ->and($response->json())
                     ->id->toBe($this->personSpv->id);
 

@@ -1,7 +1,4 @@
-export const filterCommercialEntities = (
-  item: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData,
-  filter: string
-) => {
+export const filterCommercialEntities = (item: App.ApplicationForms.Data.Responses.BorrowerData, filter: string) => {
   const sanitise = (value: string | undefined) => value?.trim()?.toLocaleLowerCase() ?? '';
 
   const abnContains = item.abn?.includes(sanitise(filter));

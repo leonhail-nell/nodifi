@@ -24,7 +24,7 @@ import { EditScenarioSecurityDrawer } from './EditScenarioSecurityDrawer.compone
 interface FacilitySecuritiesProps {
   scenario: Omit<
     App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData,
-    'debtServicingBusinesses'
+    'debtServicingScorecards'
   >;
 }
 

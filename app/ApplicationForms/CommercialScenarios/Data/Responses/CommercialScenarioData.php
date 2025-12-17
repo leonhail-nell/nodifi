@@ -64,7 +64,7 @@ class CommercialScenarioData extends Data
 
         $entities = CommercialScenarioEntityData::collection($commercialScenario
             ->commercialScenarioEntities
-            ->filter(fn ($entity) => filled($entity->business) && $partTree->has($entity->business))
+            ->filter(fn ($scenarioEntity) => filled($scenarioEntity->entity) && $partTree->has($scenarioEntity->entity))
             ->values()
         );
 

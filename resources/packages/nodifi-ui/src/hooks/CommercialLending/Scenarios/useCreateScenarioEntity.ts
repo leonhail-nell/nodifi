@@ -6,6 +6,7 @@ interface CreateScenarioEntityParams {
   application?: string;
   scenario?: string;
   businessId?: string;
+  personId?: string;
 }
 
 export const useCreateScenarioEntity = () => {
@@ -17,11 +18,12 @@ export const useCreateScenarioEntity = () => {
     CreateScenarioEntityParams
   >({
     mutationKey: ['useCreateScenarioEntity'],
-    mutationFn: ({ application, scenario, businessId }: CreateScenarioEntityParams) =>
+    mutationFn: ({ application, scenario, businessId, personId }: CreateScenarioEntityParams) =>
       clientApi.post(
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities`,
         {
           businessId,
+          personId,
         }
       ),
     onSuccess: (_, { application }) => {

@@ -32,12 +32,12 @@ export type AccordionSelectorItem<T> = {
 };
 
 const AccordionListItem = styled(ListItem, {
-  shouldForwardProp: (prop) => prop !== 'noChildren',
-})<{ noChildren?: boolean }>(({ noChildren, theme }) => ({
+  shouldForwardProp: (prop) => prop !== 'noChildren' && prop !== 'isLast',
+})<{ noChildren?: boolean; isLast?: boolean }>(({ noChildren, isLast, theme }) => ({
   backgroundColor: noChildren ? 'transparent' : theme.palette.grey[100],
   borderBottomStyle: 'solid',
   borderBottomWidth: 1,
-  borderBottomColor: theme.palette.grey[300],
+  borderBottomColor: isLast ? 'transparent' : theme.palette.grey[300],
 }));
 
 export const AccordionSelector = <T,>({
@@ -147,8 +147,13 @@ export const AccordionSelector = <T,>({
               {item.children && !noChildren && (
                 <Collapse in={openItems.includes(item.id)} timeout={500}>
                   <List component="div" disablePadding data-testid={`${item.label}-type-selector-collapse`}>
-                    {item.children?.map((child) => (
-                      <AccordionListItem key={child.id} disablePadding noChildren>
+                    {item.children?.map((child, childIndex) => (
+                      <AccordionListItem
+                        key={child.id}
+                        disablePadding
+                        noChildren
+                        isLast={childIndex === item.children!.length - 1}
+                      >
                         <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickChild(child)}>
                           <ListItemText>
                             <Typography lineHeight={1} variant={'body1'}>

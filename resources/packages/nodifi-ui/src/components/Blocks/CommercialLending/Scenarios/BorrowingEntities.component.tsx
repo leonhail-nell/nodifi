@@ -39,7 +39,7 @@ export const BorrowingEntities = ({
   return (
     <Stack spacing={2}>
       <Stack direction={'row'} justifyContent={'space-between'}>
-        <Typography variant="h2">Borrowing Entities</Typography>
+        <Typography variant="h2">Borrowers</Typography>
 
         <Button startIcon={<Add />} variant={'light'} {...addBorrowingEntityButtonProps}>
           Borrowing Entity
@@ -47,7 +47,8 @@ export const BorrowingEntities = ({
       </Stack>
 
       <Typography>
-        Enter the current and proposed lending facilities relevant for the business entities on the application.
+        Enter the current and proposed lending facilities relevant for the business entities and individuals on the
+        application.
       </Typography>
 
       <TableContainer>
@@ -77,7 +78,7 @@ export const BorrowingEntities = ({
               borrowingEntities.map((entity) => (
                 <TableRow key={entity.id} onClick={() => onClickBorrowingEntity?.(entity)}>
                   <TableCell data-testid="business-name">
-                    <Typography>{entity.business.name}</Typography>
+                    <Typography>{entity.borrower.name}</Typography>
                   </TableCell>
                   <TableCell data-testid="existing-lending" align="right">
                     {entity.existingAmountFinanced.currency}

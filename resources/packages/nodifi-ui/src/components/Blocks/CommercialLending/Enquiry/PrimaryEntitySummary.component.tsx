@@ -15,7 +15,7 @@ import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
 interface PrimaryEntitySummaryProps {
   application: string;
   openModal: () => void;
-  activeBorrower?: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData | null;
+  activeBorrower?: App.ApplicationForms.Data.Responses.BorrowerData | null;
 }
 
 export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }: PrimaryEntitySummaryProps) => {

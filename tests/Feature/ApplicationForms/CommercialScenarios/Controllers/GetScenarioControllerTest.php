@@ -137,8 +137,8 @@ describe(GetScenarioController::class, function () {
         ]))
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())
-                ->entities->{0}->business->id->toBe($business1->id)
-                ->entities->{1}->business->id->toBe($business2->id)
+                ->entities->{0}->borrower->id->toBe($business1->id)
+                ->entities->{1}->borrower->id->toBe($business2->id)
             );
     });
 

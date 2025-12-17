@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\MakeEntityPrimaryBorrowerController;
-use App\ApplicationForms\Enquiry\Data\Responses\PrimaryBorrowerData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Part;
@@ -62,7 +62,7 @@ describe(MakeEntityPrimaryBorrowerController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(PrimaryBorrowerData::class)
+                    ->toHaveDataStructure(BorrowerData::class)
                     ->and($response->json())
                     ->id->toBe($this->alternate->id);
 

@@ -10,7 +10,7 @@ use App\ApplicationForms\Data\Models\UpdateCommercialScenarioEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 
-class CreateScenarioEntityController
+final readonly class CreateScenarioEntityController
 {
     public function __invoke(
         CreateScenarioEntityRequest $request,
@@ -20,12 +20,13 @@ class CreateScenarioEntityController
         /** @var \App\Models\Application\CommercialScenarioEntity $entity */
         $entity = $commercialScenario
             ->commercialScenarioEntities()
-            ->forceCreate(UpdateCommercialScenarioEntityData::fromCreateScenarioEntityRequest($request)
-                ->toArray()
+            ->forceCreate(
+                UpdateCommercialScenarioEntityData::fromCreateScenarioEntityRequest($request)
+                    ->toArray()
             );
 
         throw_unless($entity);
 
-        return CommercialScenarioEntityData::from($entity->refresh());
+        return CommercialScenarioEntityData::fromCommercialScenarioEntity($entity->refresh());
     }
 }

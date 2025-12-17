@@ -12,6 +12,7 @@ import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.com
 
 interface EditScenarioFormProps {
   availableScorecards?: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData[];
+  availableBorrowingEntities?: App.ApplicationForms.Data.Responses.BorrowerData[];
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
   scenario?: Omit<
     App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData,
@@ -29,6 +30,7 @@ export const EditScenarioForm = ({
   availableScorecards,
   debtRatios,
   scenario,
+  availableBorrowingEntities,
   control,
   register,
   onAddBorrowingEntity,
@@ -74,6 +76,7 @@ export const EditScenarioForm = ({
         totalFacilityCount={scenario?.totalFacilityCount}
         addBorrowingEntityButtonProps={{
           onClick: onAddBorrowingEntity,
+          disabled: availableBorrowingEntities?.length === 0,
         }}
         onClickBorrowingEntity={(entity) => {
           navigate(`./${entity.id}`);

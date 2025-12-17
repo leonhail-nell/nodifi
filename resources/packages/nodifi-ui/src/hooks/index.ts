@@ -214,7 +214,7 @@ export { usePaginatedBusinessesCalculator } from './CommercialLending/Feasibilit
 export { usePaginatedPeopleCalculator } from './CommercialLending/Feasibility/usePaginatedPeopleCalculator';
 
 // Commercial Lending - Scenarios
-export { useAvailableBusinesses } from './CommercialLending/Scenarios/useAvailableBusinesses';
+export { useAvailableBorrowers } from './CommercialLending/Scenarios/useAvailableBorrowers';
 export { useAvailableScorecards } from './CommercialLending/Scenarios/useAvailableScorecards';
 export { useAvailableSecuritiesOwners } from './CommercialLending/Scenarios/useAvailableSecuritiesOwners';
 export { useCreateScenario } from './CommercialLending/Scenarios/useCreateScenario';

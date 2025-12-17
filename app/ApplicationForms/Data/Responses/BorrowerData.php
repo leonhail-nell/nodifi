@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\ApplicationForms\Enquiry\Data\Responses;
+namespace App\ApplicationForms\Data\Responses;
 
-use App\ApplicationForms\Data\Responses\AddressData;
 use App\ApplicationForms\Enquiry\Enums\CommercialEntityType;
 use App\Data\Data;
 use App\Enums\CommercialLending\AnzsicDescription;
@@ -13,7 +12,7 @@ use App\Models\Application\Person;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class PrimaryBorrowerData extends Data
+class BorrowerData extends Data
 {
     public function __construct(
         public string $id,
@@ -28,6 +27,14 @@ class PrimaryBorrowerData extends Data
         public ?AnzsicDescription $industry,
         public ?AddressData $primaryBusinessLocation,
     ) {}
+
+    public static function fromEntity(Business|Person $entity): self
+    {
+        return match (true) {
+            $entity instanceof Business => self::fromBusiness($entity),
+            default => self::fromPerson($entity),
+        };
+    }
 
     public static function fromBusiness(Business $business): self
     {

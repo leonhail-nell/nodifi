@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Controllers;
 
-use App\ApplicationForms\Enquiry\Data\Responses\PrimaryBorrowerData;
+use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\Enums\Applications\ApplicationFormType;
 use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
@@ -28,7 +28,7 @@ final readonly class GetCommercialEntitiesController
         }
 
         return $availableEntities
-            ->map(PrimaryBorrowerData::tryFrom(...))
+            ->map(BorrowerData::tryFrom(...))
             ->sortBy('name')
             ->values();
     }

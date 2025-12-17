@@ -10,6 +10,7 @@ use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\CommercialScenarioFacility;
 use App\Models\Application\CreditPaper;
+use App\Models\Application\Reference;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
 use App\View\Components\CreditPapers\Data\ProposedFacilities\DetailedFacilityBreakdown;
@@ -36,30 +37,39 @@ class ProposedFacilities extends Component
             return '';
         }
 
-        $selectedBusinesses = $scenario->businesses->isNotEmpty()
-            ? $scenario->businesses
-            : PartTree::make($this->creditPaper->application)->businesses()->pluck('id');
+        $selectedScorecards = match (true) {
+            $scenario->businesses->isNotEmpty() => $scenario->businesses->concat($scenario->people)
+                ->map->financialScorecard()
+                ->filter()
+                ->values(),
+            $scenario->people->isNotEmpty() => $scenario->people
+                ->map->financialScorecard()
+                ->filter()
+                ->values(),
+            default => PartTree::make($this->creditPaper->application)
+                ->entities()
+                ->reject(fn ($entity) => $entity instanceof Reference)
+                ->map->financialScorecard()
+                ->filter()
+                ->values(),
+        };
 
         $facilities = $scenario->commercialScenarioEntities
             ->flatMap(fn (CommercialScenarioEntity $entity) => $entity->commercialScenarioFacilities->values())
-            ->sort(fn (CommercialScenarioFacility $a, CommercialScenarioFacility $b) => $a->commercialScenarioEntity?->business?->name <=> $b->commercialScenarioEntity?->business?->name);
+            ->sort(fn (CommercialScenarioFacility $a, CommercialScenarioFacility $b) => $a->commercialScenarioEntity?->entity?->name <=> $b->commercialScenarioEntity?->entity?->name);
 
-        $scorecards = $scenario->debt_servicing_method === DebtServicingMethod::ConsolidatedGroup
-            ? Calculator::financialScorecards()
+        if ($scenario->debt_servicing_method === DebtServicingMethod::ConsolidatedGroup) {
+            $selectedScorecards = Calculator::financialScorecards()
                 ->forApplication($this->creditPaper->application)
                 ->forConsolidatedGroup()
                 ->latest()
                 ->take(1)
-                ->get()
-            : Calculator::financialScorecards()
-                ->forApplication($this->creditPaper->application)
-                ->forBusinesses(...$selectedBusinesses)
-                ->get()
-                ->filter->isForBusiness();
+                ->get();
+        }
 
         $debtServicingRatios = (new CalculateDebtServicingRatios())->__invoke(
             scenario: $scenario,
-            scorecards: $scorecards->map->input
+            scorecards: $selectedScorecards->map->input
         );
 
         return view('components.credit-papers.proposed-facilities', [
@@ -76,7 +86,7 @@ class ProposedFacilities extends Component
             'totalFacilityCount' => $scenario->total_facility_count,
             'shouldShowFacilityDetailedBreakdown' => $this->creditPaper->report_data->proposedScenario->facilitiesDetailsBreakdown,
             'facilities' => $facilities->map(DetailedFacilityBreakdown::fromFacility(...)),
-            'scorecards' => $scorecards,
+            'scorecards' => $selectedScorecards,
             'debtServicingRatios' => $debtServicingRatios,
             'displayServicing' => $this->creditPaper->report_data->proposedScenario->servicing,
             'displayCommentary' => $this->creditPaper->report_data->proposedScenario->commentary && (

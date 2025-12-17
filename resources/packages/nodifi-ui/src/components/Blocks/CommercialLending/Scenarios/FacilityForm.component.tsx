@@ -14,7 +14,7 @@ import { FacilityUseOfFunds } from './FacilityUseOfFunds.component';
 interface FacilityFormProps {
   scenario: Omit<
     App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData,
-    'debtServicingBusinesses'
+    'debtServicingScorecards'
   >;
   lenders: App.ApplicationForms.Enquiry.Data.Responses.CommercialLenderData[];
   input: ScenarioFacilityCalculationsParams['data'];

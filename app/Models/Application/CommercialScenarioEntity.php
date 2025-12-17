@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read \App\Nodifi\Money\Money $proposed_monthly_repayment
  * @property-read \App\Nodifi\Money\Money $proposed_buffered_monthly_repayment
  * @property-read \App\Nodifi\Money\Money $proposed_annual_estimated_interest_paid
+ * @property-read \App\Models\Application\Business|\App\Models\Application\Person|null $entity
  * @property-read int $total_facilities
  */
 class CommercialScenarioEntity extends Model
@@ -36,6 +37,7 @@ class CommercialScenarioEntity extends Model
         'id' => 'string',
         'commercial_scenario_id' => 'string',
         'business_id' => 'string',
+        'person_id' => 'string',
     ];
 
     /**
@@ -52,6 +54,14 @@ class CommercialScenarioEntity extends Model
     public function business(): BelongsTo
     {
         return $this->belongsTo(Business::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     */
+    public function person(): BelongsTo
+    {
+        return $this->belongsTo(Person::class);
     }
 
     public function isInPartTree(): bool
@@ -73,6 +83,13 @@ class CommercialScenarioEntity extends Model
     public function commercialScenarioSecurities(): HasMany
     {
         return $this->hasMany(CommercialScenarioSecurity::class)->orderBy('created_at');
+    }
+
+    protected function entity(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->business ?? $this->person,
+        );
     }
 
     protected function existingAmountFinanced(): Attribute

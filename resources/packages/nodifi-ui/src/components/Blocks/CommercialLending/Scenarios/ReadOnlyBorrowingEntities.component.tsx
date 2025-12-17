@@ -55,7 +55,7 @@ export const ReadOnlyBorrowingEntities = ({
               borrowingEntities.map((entity) => (
                 <TableRow key={entity.id}>
                   <TableCell data-testid="business-name">
-                    <Typography>{entity.business.name}</Typography>
+                    <Typography>{entity.borrower.name}</Typography>
                   </TableCell>
                   <TableCell data-testid="existing-lending" align="right">
                     {entity.existingAmountFinanced.currency}

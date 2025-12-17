@@ -4,14 +4,14 @@ import { memo, useMemo, useState } from 'react';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface EntitySearchProps {
-  entities?: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData[];
-  onClick: (business: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData) => void;
+  entities?: App.ApplicationForms.Data.Responses.BorrowerData[];
+  onClick: (business: App.ApplicationForms.Data.Responses.BorrowerData) => void;
 }
 
 export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
   const [filter, setFilter] = useState('');
 
-  const EntityRow = memo(({ row }: { row: App.ApplicationForms.Enquiry.Data.Responses.PrimaryBorrowerData }) => {
+  const EntityRow = memo(({ row }: { row: App.ApplicationForms.Data.Responses.BorrowerData }) => {
     return (
       <ListItem disablePadding>
         <ListItemText
