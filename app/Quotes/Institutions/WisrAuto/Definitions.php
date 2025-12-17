@@ -29,4 +29,46 @@ interface Definitions
     public const float MAXIMUM_BROKER_FEE_UNDER_20K = 2_000;
 
     public const float MAXIMUM_BROKER_FEE_UNDER_50K = 2_500;
+
+    public const float MAXIMUM_LTV_LESS_THAN_640_CREDIT_SCORE = 150.0;
+
+    public const float MAXIMUM_LTV_MORE_THAN_640_CREDIT_SCORE = 180.0;
+
+    public const float MAXIMUM_LTV_LESS_THAN_12_AGE_ASSET = 180.0;
+
+    public const float MAXIMUM_LTV_LESS_THAN_15_AGE_ASSET = 130.0;
+
+    public const float MAXIMUM_LTV_AGE_ASSET_DEFAULT = 120.0;
+
+    public const float MAXIMUM_LTV_MORE_THAN_80000_LOAN_AMOUNT = 130.0;
+
+    public const float MAXIMUM_LTV_LOAN_AMOUNT_DEFAULT = 180.0;
+
+    public const float MAXIMUM_LTV_MOTORBIKE = 130.0;
+
+    public const float MAXIMUM_LTV_NON_MOTORBIKE = 180.0;
+
+    public const float MAXIMUM_LEND_NON_MOTORBIKE_DEFAULT = 35_000;
+
+    public const float MAXIMUM_LEND_CLIENT_AGE_LESS_THAN_26 = 35_000;
+
+    public const float MAXIMUM_LEND_MORE_THAN_640_CREDIT_SCORE = 150_000;
+
+    public const float MAXIMUM_LEND_LESS_THAN_449_CREDIT_SCORE = 80_000;
+
+    public const float MAXIMUM_LEND_BOARDER_LIVING_AT_HOME = 30_000;
+
+    public const float MAXIMUM_LEND_LESS_THAN_450_CREDIT_SCORE = 35_000;
+
+    public const float MAXIMUM_LEND_HOMEOWNER = 65_000;
+
+    public const float MAXIMUM_LEND_RENTER = 50_000;
+
+    public const float RATE_DISCOUNT_ELECTRIC_VEHICLE = -0.5;
+
+    public const float RATE_LOADING_SEVEN_YEAR_TERM = 0.5;
+
+    public const float RATE_DISCOUNT_CARAVAN = -0.5;
+
+    public const float RATE_LOADING_MOTORBIKE = 1.0;
 }

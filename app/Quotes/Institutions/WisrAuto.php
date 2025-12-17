@@ -47,7 +47,7 @@ class WisrAuto extends Institution implements Definitions
         $knockouts->assessTerm($calc->getActualTerm());
         $knockouts->assessLoanUsage($this->input['loan_product']);
         $knockouts->assessLTV($calc->getMaxAllowableLTV(), $calc->getLTVApplicable());
-        $knockouts->assessAssetType($this->input['asset_type'], $this->input['sub_asset_type']);
+        $knockouts->assessAssetType();
         $knockouts->assessMinLoanSize($this->input['amount_required']);
         $knockouts->assessMaxLoanSize($calc->getNAF(), $calc->getMaxLend());
         $knockouts->assessCreditScore();

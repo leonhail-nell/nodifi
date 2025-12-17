@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\WisrAuto;
 
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\ElectricVehicle;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Institutions\WisrAuto\Enums\AgeRange;
@@ -169,31 +171,14 @@ class Calculations implements Definitions
         }
     }
 
-    public function getMaxAllowableLTV()
+    public function getMaxAllowableLTV(): float
     {
-        if ($this->input['credit_score_range'] > 640) {
-            $ltvBasedCreditScore = 180;
-        } elseif ($this->input['credit_score_range'] < 640 || $this->input['credit_score_range'] == 0) {
-            $ltvBasedCreditScore = 150;
-        } else {
-            $ltvBasedCreditScore = 0;
-        }
-
-        if (($ageOfEOT = $this->ageEOT()) < 12) {
-            $ltvBasedAgeAsset = 180;
-        } elseif (($ageOfEOT > 11) && ($ageOfEOT <= 15)) {
-            $ltvBasedAgeAsset = 130;
-        } else {
-            $ltvBasedAgeAsset = 120;
-        }
-
-        if ($this->input['amount_required'] > 80000) {
-            $ltvBasedLoanAmount = 130;
-        } else {
-            $ltvBasedLoanAmount = 180;
-        }
-
-        return min($ltvBasedCreditScore, $ltvBasedAgeAsset, $ltvBasedLoanAmount);
+        return min([
+            $this->ltvBasedCreditScore(),
+            $this->ltvBasedAgeAsset(),
+            $this->ltvBasedLoanAmount(),
+            $this->ltvBasedMotorbike(),
+        ]);
     }
 
     public function getMaxEarnRate()
@@ -288,20 +273,14 @@ class Calculations implements Definitions
         return (100 - (($this->getDiscountApplied() / 2) * 100)) / 100;
     }
 
-    public function getRateLoadings()
+    public function getRateLoadings(): float
     {
-        $rate = [];
-
-        // Electric Vehicle Disount
-        $rate['Electric Vehicle Disount'] = (in_array(data_get($this->input, 'electric_vehicle'), ['Full Electric', 'Plug-in Hybrid'])) ? -.5 : 0;
-
-        // 7 year term
-        $rate['7 year term'] = 0;
-
-        // Caravan Discount
-        $rate['Caravan Discount'] = (in_array($this->input['sub_asset_type'], ['Caravan', 'Camper Trailer'])) ? -.5 : 0;
-
-        return array_sum($rate);
+        return array_sum([
+            $this->electricVehicleDiscount(),
+            $this->sevenYearTermLoading(),
+            $this->caravanDiscount(),
+            $this->motorbikeAddOn(),
+        ]);
     }
 
     public function getCustomerRate($category)
@@ -360,13 +339,83 @@ class Calculations implements Definitions
 
     public function getMaxLend()
     {
-        if ($this->input['client_age'] > 0 && $this->input['client_age'] < 26) {
-            return 35000;
-        } elseif ($this->input['credit_score_range'] > 640) {
-            return 150000;
+        if ($this->input->subAssetType === AssetTypeLeisure::MotorbikeRoadRegistered->value) {
+            $category = CategoryType::fromResidentialSituation($this->input->residentialStatus);
+
+            return match (true) {
+                $category === CategoryType::BoarderLivingAtHome => self::MAXIMUM_LEND_BOARDER_LIVING_AT_HOME,
+                $this->input->creditScoreRange < 450 => self::MAXIMUM_LEND_LESS_THAN_450_CREDIT_SCORE,
+                $category === CategoryType::HomeOwner => self::MAXIMUM_LEND_HOMEOWNER,
+                default => self::MAXIMUM_LEND_RENTER,
+            };
         }
 
-        return 65000;
+        return match (true) {
+            $this->input->clientAge > 0 && $this->input->clientAge < 26 => self::MAXIMUM_LEND_CLIENT_AGE_LESS_THAN_26,
+            $this->input->creditScoreRange > 640 => self::MAXIMUM_LEND_MORE_THAN_640_CREDIT_SCORE,
+            $this->input->creditScoreRange < 449 => self::MAXIMUM_LEND_LESS_THAN_449_CREDIT_SCORE,
+            default => self::MAXIMUM_LEND_NON_MOTORBIKE_DEFAULT,
+        };
+    }
+
+    private function electricVehicleDiscount(): float
+    {
+        return in_array($this->input->electricVehicle, [
+            ElectricVehicle::FullElectric->value,
+            ElectricVehicle::PHEV->value,
+        ]) ? self::RATE_DISCOUNT_ELECTRIC_VEHICLE : 0.0;
+    }
+
+    private function sevenYearTermLoading(): float
+    {
+        return $this->actual_term === 84 ? self::RATE_LOADING_SEVEN_YEAR_TERM : 0.0;
+    }
+
+    private function caravanDiscount(): float
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeLeisure::Caravan->value,
+            AssetTypeLeisure::CamperTrailer->value,
+        ]) ? self::RATE_DISCOUNT_CARAVAN : 0.0;
+    }
+
+    private function motorbikeAddOn(): float
+    {
+        return $this->input->subAssetType === AssetTypeLeisure::MotorbikeRoadRegistered->value ? self::RATE_LOADING_MOTORBIKE : 0.0;
+    }
+
+    private function ltvBasedCreditScore(): float
+    {
+        return match (true) {
+            $this->input->creditScoreRange > 640 => self::MAXIMUM_LTV_MORE_THAN_640_CREDIT_SCORE,
+            $this->input->creditScoreRange < 640 => self::MAXIMUM_LTV_LESS_THAN_640_CREDIT_SCORE,
+            default => 0.0,
+        };
+    }
+
+    private function ltvBasedAgeAsset(): float
+    {
+        $ageOfEOT = $this->ageEOT();
+
+        return match (true) {
+            $ageOfEOT < 12 => self::MAXIMUM_LTV_LESS_THAN_12_AGE_ASSET,
+            $ageOfEOT >= 12 && $ageOfEOT <= 15 => self::MAXIMUM_LTV_LESS_THAN_15_AGE_ASSET,
+            default => self::MAXIMUM_LTV_AGE_ASSET_DEFAULT,
+        };
+    }
+
+    private function ltvBasedLoanAmount(): float
+    {
+        return ($this->input->amountRequired > 80_000)
+            ? self::MAXIMUM_LTV_MORE_THAN_80000_LOAN_AMOUNT
+            : self::MAXIMUM_LTV_LOAN_AMOUNT_DEFAULT;
+    }
+
+    private function ltvBasedMotorbike(): float
+    {
+        return ($this->input->subAssetType === AssetTypeLeisure::MotorbikeRoadRegistered->value)
+            ? self::MAXIMUM_LTV_MOTORBIKE
+            : self::MAXIMUM_LTV_NON_MOTORBIKE;
     }
 
     private function creditScoreRange(): ?CreditScoreRange

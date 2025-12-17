@@ -46,10 +46,10 @@ describe('Dynamoney commercial scenarios', function () {
     it('returns correct data for scenario 3', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_3'))['lenders'])
             ->has('nod-asset-dynamoney.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 13.04,
-                'customer-rate' => 16.57,
+                'base-rate' => 12.79,
+                'customer-rate' => 16.31,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_743.27,
+                'monthly-payment' => 1_733.85,
                 'commission-inc-gst' => 6_160.0,
                 'bank-fees' => 790.0,
                 'broker-fee' => 990.0,
@@ -116,11 +116,11 @@ describe('Dynamoney commercial scenarios', function () {
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_9'))['lenders'])
             ->has('nod-asset-dynamoney.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 11.54,
-                'customer-rate' => 11.98,
+                'base-rate' => 11.29,
+                'customer-rate' => 11.95,
                 'term-in-months' => 60,
-                'monthly-payment' => 900.25,
-                'commission-inc-gst' => 440.0,
+                'monthly-payment' => 899.64,
+                'commission-inc-gst' => 660.0,
                 'bank-fees' => 790.0,
                 'broker-fee' => 100.0,
             ])->etc());

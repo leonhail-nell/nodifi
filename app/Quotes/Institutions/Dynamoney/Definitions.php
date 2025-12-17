@@ -50,9 +50,9 @@ interface Definitions
 
     public const float RATE_LOADINGS_PRIVATE_SALE = 1.0;
 
-    public const float RATE_LOADINGS_TIER_1_AND_2 = 3.0;
+    public const float RATE_LOADINGS_TIER_1_AND_2 = 3.5;
 
     public const float RATE_LOADINGS_TIER_1_AND_2_UNDER_10 = 0;
 
-    public const float RATE_LOADINGS_TIER_1_AND_2_UNDER_15 = 1.75;
+    public const float RATE_LOADINGS_TIER_1_AND_2_UNDER_15 = 1.5;
 }

@@ -15,7 +15,7 @@ uses(
 beforeEach(function () {
     // Fix time such that all the relative dates, ages, etc. are consistent. This should
     // probably change whenever making updates to calculations from the ultimate calc.
-    test()->travelTo('2025-12-01');
+    test()->travelTo('2025-12-15');
 });
 
 describe(RunQuote::class, function () {
@@ -60,13 +60,13 @@ describe(RunQuote::class, function () {
         // // Consumer lending quotes
         'Consumer - Quote 11' => ['consumer_1', ['alex-bank', 'pepper-consumer', 'latitude', 'plenti', 'liberty', 'wisr-auto', 'now-finance', 'branded-consumer']],
         'Consumer - Quote 12' => ['consumer_2', ['latitude', 'wisr-auto', 'now-finance', 'branded-consumer']],
-        'Consumer - Quote 13' => ['consumer_3', ['pepper-consumer', 'latitude', 'plenti', 'branded-consumer']],
+        'Consumer - Quote 13' => ['consumer_3', ['pepper-consumer', 'latitude', 'plenti', 'branded-consumer', 'wisr-auto']],
         'Consumer - Quote 14' => ['consumer_4', ['pepper-consumer', 'latitude', 'ammf', 'branded-consumer']],
         'Consumer - Quote 15' => ['consumer_5', []],
         'Consumer - Quote 16' => ['consumer_6', ['alex-bank', 'pepper-consumer', 'latitude', 'plenti-auto-mortgage', 'first-mac', 'liberty', 'wisr-auto', 'now-finance', 'metro-consumer', 'autopay-consumer', 'branded-consumer']],
         'Consumer - Quote 17' => ['consumer_7', ['first-mac', 'liberty', 'wisr-auto', 'now-finance', 'metro-consumer', 'autopay-consumer']],
         'Consumer - Quote 18' => ['consumer_8', ['alex-bank', 'latitude', 'branded-consumer']],
-        'Consumer - Quote 19' => ['consumer_9', ['pepper-consumer', 'latitude', 'first-mac', 'wisr-auto', 'now-finance', 'branded-consumer']],
+        'Consumer - Quote 19' => ['consumer_9', ['pepper-consumer', 'latitude', 'first-mac', 'now-finance', 'branded-consumer']],
         'Consumer - Quote 20' => ['consumer_10', ['pepper-consumer', 'latitude', 'plenti', 'liberty', 'wisr-auto', 'now-finance', 'autopay-consumer']],
     ]);
 });

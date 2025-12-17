@@ -45,7 +45,15 @@ describe('Wisr consumer scenarios', function () {
 
     it('returns correct data for scenario 3', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_3'))['lenders'])
-            ->missing('nod-asset-wisr-auto');
+            ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 8.54,
+                'customer-rate' => 9.04,
+                'term-in-months' => 60,
+                'monthly-payment' => 887.45,
+                'commission-inc-gst' => 500.0,
+                'bank-fees' => 730.0,
+                'broker-fee' => 1_500.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 4', function () {
@@ -91,15 +99,7 @@ describe('Wisr consumer scenarios', function () {
 
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_9'))['lenders'])
-            ->has('nod-asset-wisr-auto.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.29,
-                'customer-rate' => 9.29,
-                'term-in-months' => 84,
-                'monthly-payment' => 849.76,
-                'commission-inc-gst' => 0.0,
-                'bank-fees' => 730.0,
-                'broker-fee' => 990.0,
-            ])->etc());
+            ->missing('nod-asset-wisr-auto');
     });
 
     it('returns correct data for scenario 10', function () {

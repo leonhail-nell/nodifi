@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\WisrAuto;
 
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeLeisure;
 use App\Quotes\Data\Input;
 
 class KnockOuts
@@ -83,13 +85,14 @@ class KnockOuts
         }
     }
 
-    /**
-     * FORMULA
-     * =IF(Inputs!C4="MotorVehicle","Pass","Fail")
-     */
-    public function assessAssetType($assetType, $subAssetType)
+    public function assessAssetType(): void
     {
-        $this->asset_type = ($assetType == 'Motor Vehicle' || in_array($subAssetType, ['Caravan', 'Camper Trailer'])) ? true : false;
+        $this->asset_type = ($this->input->assetType === AssetType::MotorVehicle->value ||
+        in_array($this->input->subAssetType, [
+            AssetTypeLeisure::Caravan->value,
+            AssetTypeLeisure::CamperTrailer->value,
+            AssetTypeLeisure::MotorbikeRoadRegistered->value,
+        ]));
     }
 
     /**

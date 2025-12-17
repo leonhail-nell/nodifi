@@ -98,9 +98,9 @@ describe(Dynamoney::class, function () {
         expect($dynamoney->getRateLoadingsTable())->{'Tier 1 and 2 Age Loadings'}->toBe($expected);
     })->with([
         'Tier 1 and Tier 2 under 10 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2015, 0.0],
-        'Tier 1 and Tier 2 under 15 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2013, 1.75],
-        'Tier 1 and Tier 2 over 15 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2005, 3.0],
-        'Negative Inputs' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', -2005, 3.0],
+        'Tier 1 and Tier 2 under 15 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2013, 1.5],
+        'Tier 1 and Tier 2 over 15 vehicle age' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', 2005, 3.5],
+        'Negative Inputs' => ['Heavy Vehicles', 'Rigid Truck (> 4.5t)', -2005, 3.5],
         'Empty Inputs' => ['', '', 2005, 0.0],
         'Missing Fields' => [null, null, null, 0.0],
     ]);
