@@ -28,9 +28,9 @@ class ConsolidatedGroup extends Component
 
         return view('components.credit-papers.consolidated-group', [
             'name' => $this->creditPaper->application->loan?->consolidated_group_name ?: 'Consolidated Group',
-            'shouldDisplayScorecard' => $this->creditPaper->report_data->consolidatedGroup?->financialScorecard,
+            'shouldDisplayScorecard' => $this->creditPaper->report_data->consolidatedGroup->financialScorecard,
             'scorecard' => $scorecard->input,
-            'shouldDisplayAnalysis' => $this->creditPaper->report_data->consolidatedGroup?->areAnySectionsEnabled(),
+            'shouldDisplayAnalysis' => $this->creditPaper->report_data->consolidatedGroup->areAnySectionsEnabled(),
             'analysis' => $scorecard->analysis,
             'consolidatedGroup' => $this->creditPaper->report_data->consolidatedGroup,
         ]);

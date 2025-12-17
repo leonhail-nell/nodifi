@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { BrokerContactDetailsForm } from '../../Applications/CreditPaperContentSections/BrokerContactDetailsForm.component';
 import { BusinessDetailsForm } from '../../Applications/CreditPaperContentSections/BusinessDetailsForm.component';
 import { BusinessStructureTreeForm } from '../../Applications/CreditPaperContentSections/BusinessStructureTreeForm.component';
@@ -19,6 +20,13 @@ interface CreditPaperContentFormProps {
 }
 
 export const CreditPaperContentForm = ({ roleTreeData, themeData, creditPaperData }: CreditPaperContentFormProps) => {
+  const showFeasibilitySection = useMemo(
+    () =>
+      (creditPaperData?.feasibility?.businesses.length ?? 0) > 0 ||
+      (creditPaperData?.feasibility?.people.length ?? 0) > 0,
+    [creditPaperData]
+  );
+
   return (
     <>
       <CreditPaperNameForm />
@@ -34,10 +42,12 @@ export const CreditPaperContentForm = ({ roleTreeData, themeData, creditPaperDat
       <PurposeForm />
       <ClientOverviewForm />
       {roleTreeData?.hasConsolidatedGroup && <ConsolidatedGroupForm />}
-      <BusinessStructureTreeForm />
+      <BusinessStructureTreeForm isPrimaryBorrowerBusiness={creditPaperData?.isPrimaryBorrowerBusiness} />
       <ProposedScenarioForm />
-      <BusinessDetailsForm />
-      <FeasibilityForm />
+      <BusinessDetailsForm isPrimaryBorrowerBusiness={creditPaperData?.isPrimaryBorrowerBusiness} />
+      {showFeasibilitySection && (
+        <FeasibilityForm isPrimaryBorrowerBusiness={creditPaperData?.isPrimaryBorrowerBusiness} />
+      )}
       <PeopleDetailsForm />
       <FormulasForm />
     </>

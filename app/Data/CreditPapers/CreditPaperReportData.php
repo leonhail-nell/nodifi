@@ -15,7 +15,6 @@ class CreditPaperReportData extends Data
     public function __construct(
         public TextData $introduction,
         public TextData $businessBackground,
-        public ?TextData $businessStrategy,
         public TextData $managementExperience,
         public StructureData $structure,
         public ProposedScenarioData $proposedScenario,
@@ -27,25 +26,21 @@ class CreditPaperReportData extends Data
         public DataCollection $businessFeasibilities,
         #[DataCollectionOf(FeasibilityData::class)]
         public DataCollection $personFeasibilities,
-        public ?SectionsData $sections = null,
-        public ?CoverPageData $coverPage = null,
-        public ?ClientOverviewData $clientOverview = null,
-        public ?BrokerContactDetailsData $brokerContactDetails = null,
-        public ?ConsolidatedGroupData $consolidatedGroup = null,
-        public ?BusinessStructureTreeData $businessStructureTree = null,
-    ) {
-        $this->businessStrategy ??= new TextData();
-        $this->sections ??= new SectionsData();
-        $this->coverPage ??= new CoverPageData();
-        $this->brokerContactDetails ??= new BrokerContactDetailsData();
-        $this->clientOverview ??= new ClientOverviewData();
-        $this->consolidatedGroup ??= new ConsolidatedGroupData();
-        $this->businessStructureTree ??= new BusinessStructureTreeData();
-    }
+        public TextData $businessStrategy = new TextData(),
+        public SectionsData $sections = new SectionsData(),
+        public CoverPageData $coverPage = new CoverPageData(),
+        public ClientOverviewData $clientOverview = new ClientOverviewData(),
+        public BrokerContactDetailsData $brokerContactDetails = new BrokerContactDetailsData(),
+        public ConsolidatedGroupData $consolidatedGroup = new ConsolidatedGroupData(),
+        public BusinessStructureTreeData $businessStructureTree = new BusinessStructureTreeData(),
+        public BusinessStructureTreeData $peopleStructureTree = new BusinessStructureTreeData(),
+        /** @param \App\Data\CreditPapers\BusinessData[] */
+        public array $spvDetails = [],
+    ) {}
 
     public static function fromCommercialEnquiry(?CommercialEnquiry $commercialEnquiry): self
     {
-        return new static(
+        return new self(
             introduction: new TextData(
                 text: $commercialEnquiry?->initial_requirements ?: '',
                 enabled: true,
@@ -184,6 +179,16 @@ class CreditPaperReportData extends Data
                         ->all()
                 )
             ),
+            peopleStructureTree: new BusinessStructureTreeData(
+                structures: BusinessStructureTreeNodeData::collection(
+                    $request->collect('reportData.businessStructureTree.personStructures')
+                        ->map(fn ($arr) => new BusinessStructureTreeNodeData(
+                            id: data_get($arr, 'id'),
+                            enabled: data_get($arr, 'enabled'),
+                        ))
+                        ->all()
+                )
+            ),
             proposedScenario: new ProposedScenarioData(
                 includeScenario: $request->input('reportData.proposedScenario.enabled'),
                 id: $request->input('reportData.proposedScenario.scenario'),
@@ -201,6 +206,9 @@ class CreditPaperReportData extends Data
                     financialAnalysis: data_get($arr, 'financialAnalysis'),
                 ))
             ),
+            spvDetails: $request->collect('reportData.businessDetails.people')
+                ->map(BusinessData::fromArray(...))
+                ->all(),
             personDetails: PersonData::collection(
                 $request->collect('reportData.peopleDetails.people')->map(fn ($arr) => new PersonData(
                     id: data_get($arr, 'id'),

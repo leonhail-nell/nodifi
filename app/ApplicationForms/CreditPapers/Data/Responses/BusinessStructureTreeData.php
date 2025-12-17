@@ -18,6 +18,8 @@ class BusinessStructureTreeData extends Data
         public bool $expanded,
         /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BusinessStructureTreeNodeData[] $structures */
         public array $structures,
+        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BusinessStructureTreeNodeData[] $structures */
+        public array $personStructures,
     ) {}
 
     public static function fromCreditPaper(CreditPaper $creditPaper): self
@@ -26,9 +28,12 @@ class BusinessStructureTreeData extends Data
             enabled: $creditPaper->report_data->sections?->businessStructureTree->enabled ?? true,
             expanded: $creditPaper->report_data->sections?->businessStructureTree->expanded ?? true,
             pageBreak: $creditPaper->report_data->sections?->businessStructureTree->pageBreak ?? true,
-            structures: collect($creditPaper->report_data->businessStructureTree?->structures?->toCollection() ?? [])
+            structures: collect($creditPaper->report_data->businessStructureTree->structures?->toCollection() ?? [])
                 ->map(BusinessStructureTreeNodeData::fromCreditPaperData(...))
                 ->all(),
+            personStructures: ($creditPaper->report_data->peopleStructureTree->structures?->toCollection() ?: collect())
+                ->map(BusinessStructureTreeNodeData::fromCreditPaperData(...))
+                ->all()
         );
     }
 }

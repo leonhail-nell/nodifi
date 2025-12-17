@@ -10,7 +10,6 @@ use App\Models\Application\Business;
 use App\Models\Application\CreditPaper;
 use App\Models\Application\Person;
 use App\Nodifi\Support\PartTree\PartTree;
-use App\User;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\DataCollection;
 
@@ -38,9 +37,29 @@ class SyncReportData
 
         $roleTree = PartTree::make($creditPaper->application);
 
-        $businesses = $roleTree->businesses();
+        $businesses = $roleTree->businesses()
+            ->sortBy(fn (Business $business) => [
+                $business->isPrimaryBusiness() ? 0 : 1,
+                $business->display_name,
+            ])
+            ->values();
 
-        $people = $roleTree->people();
+        $people = $roleTree->people()
+            ->sortBy(fn (Person $person) => [
+                $person->isPrimaryApplicant() ? 0 : 1,
+                $person->display_name,
+            ])
+            ->values();
+
+        /** @var \Illuminate\Support\Collection<\App\Models\Application\Person> $spvPeople */
+        $spvPeople = $creditPaper
+            ->application
+            ->loanOrFail()
+            ->childParts
+            ->filter->isPeople()
+            ->reject->isKeyContact()
+            ->map->child
+            ->values();
 
         if (is_null($creditPaper->getRawOriginal('report_data'))) {
             $creditPaper->report_data = CreditPaperReportData::fromCommercialEnquiry($creditPaper->application->commercialEnquiry);
@@ -54,6 +73,7 @@ class SyncReportData
                 structure: $creditPaper->report_data->structure,
                 proposedScenario: $this->syncScenario($creditPaper),
                 businessDetails: $this->syncBusinesses($creditPaper, $businesses),
+                spvDetails: $this->syncSpv($creditPaper, $spvPeople),
                 personDetails: $this->syncPeople($creditPaper, $people),
                 businessFeasibilities: $this->syncBusinessFeasibilities($creditPaper, $businesses),
                 personFeasibilities: $this->syncPersonFeasibilities($creditPaper, $people),
@@ -62,7 +82,8 @@ class SyncReportData
                 clientOverview: $creditPaper->report_data->clientOverview,
                 brokerContactDetails: $this->syncBrokerContactDetails($creditPaper),
                 consolidatedGroup: $creditPaper->report_data->consolidatedGroup,
-                businessStructureTree: $this->syncBusinessStructureTrees($creditPaper, $roleTree),
+                businessStructureTree: $this->syncBusinessStructureTrees($creditPaper),
+                peopleStructureTree: $this->syncIndividualStructureTrees($creditPaper),
             ),
         ]);
 
@@ -76,8 +97,25 @@ class SyncReportData
                 ->report_data
                 ->businessDetails
                 ->filter(fn ($b) => $b->id === $business->id)
-                ->first() ?: Data\BusinessData::from($business)
+                ->first() ?: Data\BusinessData::fromBusiness($business)
         ));
+    }
+
+    private function syncSpv(CreditPaper $creditPaper, Collection $spvPeople): array
+    {
+        return $spvPeople
+            ->sortBy(fn (Person $person) => [
+                $person->isPrimaryApplicant() ? 0 : 1,
+                $person->display_name,
+            ])
+            ->map(
+                fn ($person) => $creditPaper
+                    ->report_data
+                    ->businessDetails
+                    ->filter(fn ($b) => $b->id === $person->id)
+                    ->values()
+                    ->first() ?: Data\BusinessData::fromPerson($person)
+            )->all();
     }
 
     private function syncPeople(CreditPaper $creditPaper, Collection $people): DataCollection
@@ -178,13 +216,33 @@ class SyncReportData
 
     private function syncBusinessStructureTrees(
         CreditPaper $creditPaper,
-        PartTree $tree,
     ): Data\BusinessStructureTreeData {
         $parts = collect()
-            ->pushWhen(filled($primary = $creditPaper->application->loan?->primaryStructure()), $primary)
-            ->push(...($creditPaper->application->loan?->specialPurposeVehicles() ?: []));
+            ->pushWhen(filled($primary = $creditPaper->application->loan?->primaryStructure()) && $primary->isBusiness(), $primary)
+            ->push(...($creditPaper->application->loan?->specialPurposeVehicles()->filter->isBusiness()->values() ?: []));
 
-        $structures = collect($creditPaper->report_data->businessStructureTree?->structures?->toCollection() ?? []);
+        $structures = collect($creditPaper->report_data->businessStructureTree->structures?->toCollection() ?? []);
+
+        return new Data\BusinessStructureTreeData(
+            structures: Data\BusinessStructureTreeNodeData::collection(
+                $parts
+                    ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
+                        id: $part->id,
+                        enabled: $structures->first(fn ($data) => $data->id === $part->id)->enabled ?? true,
+                    ))
+                    ->all()
+            )
+        );
+    }
+
+    private function syncIndividualStructureTrees(
+        CreditPaper $creditPaper,
+    ): Data\BusinessStructureTreeData {
+        $parts = collect()
+            ->pushWhen(filled($primary = $creditPaper->application->loan?->primaryStructure()) && $primary->isPeople(), $primary)
+            ->push(...($creditPaper->application->loan?->specialPurposeVehicles()->filter->isPeople()->values() ?: []));
+
+        $structures = collect($creditPaper->report_data->peopleStructureTree->structures?->toCollection() ?? []);
 
         return new Data\BusinessStructureTreeData(
             structures: Data\BusinessStructureTreeNodeData::collection(

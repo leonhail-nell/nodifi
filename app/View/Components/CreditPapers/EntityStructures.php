@@ -29,7 +29,7 @@ class EntityStructures extends Component
                 ->creditPaper
                 ->report_data
                 ->businessStructureTree
-                ?->structures
+                ->structures
                 ?->toCollection()
                 ->filter(fn (BusinessStructureTreeNodeData $node) => $node->enabled)
                 ->pluck('id')

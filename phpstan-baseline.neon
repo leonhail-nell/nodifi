@@ -3076,19 +3076,7 @@ parameters:
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
-			path: app/Data/CreditPapers/BusinessData.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
 			path: app/Data/CreditPapers/CalculatorData.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/Data/CreditPapers/CreditPaperReportData.php
 
 		-
 			message: '#^Parameter \#1 \$filter of method Spatie\\LaravelData\\DataCollection\<\(int\|string\),mixed\>\:\:filter\(\) expects callable\(mixed\)\: bool, Closure\(mixed\)\: \(App\\Models\\Application\\Calculator\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Calculator\>\|null\) given\.$#'

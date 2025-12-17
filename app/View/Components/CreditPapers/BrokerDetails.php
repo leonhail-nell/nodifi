@@ -19,12 +19,11 @@ class BrokerDetails extends Component
 
     public function render(): View|Closure|string
     {
-        $brokers = $this->creditPaper->report_data->brokerContactDetails?->users
+        $brokers = $this->creditPaper->report_data->brokerContactDetails->users
             ? User::find($this->creditPaper->report_data->brokerContactDetails->users)->chunk(2)
             : [];
 
-        $group = Group::find($this->creditPaper->report_data->brokerContactDetails?->group);
-
+        $group = Group::find($this->creditPaper->report_data->brokerContactDetails->group);
         $locality = $group?->formatAddressLocality() ? ', '.$group->formatAddressLocality() : '';
 
         return view('components.credit-papers.broker-details', [

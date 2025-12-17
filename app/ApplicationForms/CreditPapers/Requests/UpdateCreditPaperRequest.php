@@ -223,6 +223,19 @@ class UpdateCreditPaperRequest extends FormRequest
                 'required',
                 'boolean',
             ],
+            'reportData.businessStructureTree.personStructures' => [
+                'present',
+                'array',
+            ],
+            'reportData.businessStructureTree.personStructures.*.id' => [
+                'required',
+                'string',
+                Rule::exists(Part::class, 'id')->where('application_id', $this->application?->id),
+            ],
+            'reportData.businessStructureTree.personStructures.*.enabled' => [
+                'required',
+                'boolean',
+            ],
 
             // Proposed scenario.
             'reportData.proposedScenario.enabled' => [
@@ -295,6 +308,27 @@ class UpdateCreditPaperRequest extends FormRequest
                 'boolean',
             ],
             'reportData.businessDetails.businesses.*.financialAnalysis' => [
+                'required',
+                'boolean',
+            ],
+            'reportData.businessDetails.people' => [
+                'present',
+                'array',
+            ],
+            'reportData.businessDetails.people.*.id' => [
+                'required',
+                'string',
+                Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
+            ],
+            'reportData.businessDetails.people.*.details' => [
+                'required',
+                'boolean',
+            ],
+            'reportData.businessDetails.people.*.financialScorecard' => [
+                'required',
+                'boolean',
+            ],
+            'reportData.businessDetails.people.*.financialAnalysis' => [
                 'required',
                 'boolean',
             ],

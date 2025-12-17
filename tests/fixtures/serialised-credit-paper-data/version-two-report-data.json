@@ -1,0 +1,163 @@
+{
+    "sections": {
+        "purpose": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "formulas": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "coverPage": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "feasibility": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "peopleDetails": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "clientOverview": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "businessDetails": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "tableOfContents": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "proposedScenario": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "consolidatedGroup": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "brokerContactDetails": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        },
+        "businessStructureTree": {
+            "enabled": true,
+            "expanded": true,
+            "pageBreak": true
+        }
+    },
+    "coverPage": {
+        "title": "",
+        "colour": "",
+        "subtitle": ""
+    },
+    "structure": {
+        "scorecard": true,
+        "treeStructure": true,
+        "includeFormulas": true,
+        "financialAnalysis": true,
+        "annualisedDataComments": true
+    },
+    "introduction": {
+        "text": "<p>The purpose of rice</p>",
+        "enabled": true
+    },
+    "personDetails": [
+        {
+            "id": "391292735771832320",
+            "incomes": true,
+            "idInformation": true,
+            "addressHistory": true,
+            "generalExpenses": true,
+            "personalDetails": true,
+            "creditInformation": true,
+            "assetsAndLiabilities": true
+        },
+        {
+            "id": "391292894794518528",
+            "incomes": true,
+            "idInformation": true,
+            "addressHistory": true,
+            "generalExpenses": true,
+            "personalDetails": true,
+            "creditInformation": true,
+            "assetsAndLiabilities": true
+        }
+    ],
+    "clientOverview": {
+        "showPrimaryBorrowerDetails": true
+    },
+    "businessDetails": [
+        {
+            "id": "391292629033078784",
+            "details": true,
+            "financialAnalysis": true,
+            "financialScorecard": true
+        },
+        {
+            "id": "391292835140345856",
+            "details": true,
+            "financialAnalysis": true,
+            "financialScorecard": true
+        }
+    ],
+    "businessStrategy": {
+        "text": "<p>Whats your rice strategy?</p>",
+        "enabled": true
+    },
+    "proposedScenario": {
+        "id": null,
+        "servicing": true,
+        "commentary": true,
+        "entitySummary": true,
+        "sourceAndFunds": true,
+        "includeScenario": true,
+        "facilitiesDetailsBreakdown": true
+    },
+    "consolidatedGroup": {
+        "cashFlow": true,
+        "observations": true,
+        "businessValue": true,
+        "profitability": true,
+        "industryAnalysis": true,
+        "financialScorecard": true,
+        "fundingAndDebtServicing": true
+    },
+    "businessBackground": {
+        "text": "<p>The background of the customer</p>",
+        "enabled": true
+    },
+    "personFeasibilities": [],
+    "brokerContactDetails": {
+        "group": "2",
+        "users": []
+    },
+    "managementExperience": {
+        "text": "",
+        "enabled": true
+    },
+    "businessFeasibilities": [],
+    "businessStructureTree": {
+        "structures": [
+            {
+                "id": "391292629288931328",
+                "enabled": true
+            }
+        ]
+    }
+}

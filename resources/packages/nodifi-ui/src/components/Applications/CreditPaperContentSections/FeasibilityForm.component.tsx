@@ -12,14 +12,14 @@ import {
 } from '@mui/material';
 import { format } from 'date-fns';
 import { Fragment, useCallback } from 'react';
-import { useFieldArray, useFormContext } from 'react-hook-form';
+import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { DateFormat } from '../../../constants';
 import { CreditPaperContentSchemaType } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { ContentSection } from '../ContentSection.component';
 
-export const FeasibilityForm = () => {
-  const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();
+export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimaryBorrowerBusiness?: boolean }) => {
+  const { control, setValue } = useFormContext<CreditPaperContentSchemaType>();
 
   const { fields: businesses } = useFieldArray({
     control,
@@ -31,7 +31,10 @@ export const FeasibilityForm = () => {
     name: 'feasibility.people',
   });
 
-  const feasibility = watch('feasibility');
+  const feasibility = useWatch({
+    control,
+    name: 'feasibility',
+  });
 
   const optionsSelected =
     feasibility?.businesses?.some((business) => business.tools.some((tool) => tool.enabled)) ||
@@ -65,123 +68,127 @@ export const FeasibilityForm = () => {
           {optionsSelected ? 'Deselect All' : 'Select All'}
         </Button>
 
-        <TableContainer>
-          <Table data-testid="feasibility-businesses-table">
-            <TableHead>
-              <TableRow>
-                <TableCell width={350}>Tool</TableCell>
-                <TableCell>Description</TableCell>
-                <TableCell width={150}>Date Created</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {businesses.length > 0 ? (
-                businesses.map((business, index) => (
-                  <Fragment key={business.id}>
+        <Stack spacing={2} flexDirection={isPrimaryBorrowerBusiness ? 'column' : 'column-reverse'} width={'100%'}>
+          {businesses.length > 0 && (
+            <Stack spacing={2}>
+              <Typography variant={'h4'}>Organisations</Typography>
+
+              <TableContainer>
+                <Table data-testid="feasibility-businesses-table">
+                  <TableHead>
                     <TableRow>
-                      <TableCell colSpan={3}>
-                        <Typography variant={'body2'}>{business.name}</Typography>
-                      </TableCell>
+                      <TableCell width={350}>Tool</TableCell>
+                      <TableCell>Description</TableCell>
+                      <TableCell width={150}>Date Created</TableCell>
                     </TableRow>
-                    {business.tools.length > 0 ? (
-                      business.tools.map((tool, toolIndex) => (
-                        <TableRow key={tool.id}>
-                          <TableCell>
-                            <CheckboxField
-                              control={control}
-                              name={`feasibility.businesses.${index}.tools.${toolIndex}.enabled`}
-                            />
-                            {tool.name}
+                  </TableHead>
+                  <TableBody>
+                    {businesses.map((business, index) => (
+                      <Fragment key={business.id}>
+                        <TableRow>
+                          <TableCell colSpan={3}>
+                            <Typography variant={'body2'}>{business.name}</Typography>
                           </TableCell>
-                          <TableCell>{tool.description}</TableCell>
-                          <TableCell>{format(tool.createdAt, DateFormat.DAY_MONTH_YEAR)}</TableCell>
                         </TableRow>
+                        {business.tools.length > 0 ? (
+                          business.tools.map((tool, toolIndex) => (
+                            <TableRow key={tool.id}>
+                              <TableCell>
+                                <CheckboxField
+                                  control={control}
+                                  name={`feasibility.businesses.${index}.tools.${toolIndex}.enabled`}
+                                />
+                                {tool.name}
+                              </TableCell>
+                              <TableCell>{tool.description}</TableCell>
+                              <TableCell>{format(tool.createdAt, DateFormat.DAY_MONTH_YEAR)}</TableCell>
+                            </TableRow>
+                          ))
+                        ) : (
+                          <TableRow>
+                            <TableCell colSpan={3}>
+                              <Typography align={'center'}>No tools found</Typography>
+                            </TableCell>
+                          </TableRow>
+                        )}
+                        <TableRow>
+                          <TableCell colSpan={3}>
+                            <CheckboxField control={control} name={`feasibility.businesses.${index}.pageBreak`} />
+                            Page Break
+                          </TableCell>
+                        </TableRow>
+                      </Fragment>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </Stack>
+          )}
+
+          {people.length > 0 && (
+            <Stack spacing={2}>
+              <Typography variant={'h4'}>Individuals</Typography>
+
+              <TableContainer>
+                <Table data-testid="feasibility-people-table">
+                  <TableHead>
+                    <TableRow>
+                      <TableCell width={350}>Tool</TableCell>
+                      <TableCell>Description</TableCell>
+                      <TableCell width={150}>Date Created</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {people.length > 0 ? (
+                      people.map((person, index) => (
+                        <Fragment key={person.id}>
+                          <TableRow>
+                            <TableCell colSpan={3}>
+                              <Typography variant={'body2'}>{person.name}</Typography>
+                            </TableCell>
+                          </TableRow>
+                          {person.tools.length > 0 ? (
+                            person.tools.map((tool, toolIndex) => (
+                              <TableRow key={tool.id}>
+                                <TableCell>
+                                  <CheckboxField
+                                    control={control}
+                                    name={`feasibility.people.${index}.tools.${toolIndex}.enabled`}
+                                  />
+                                  {tool.name}
+                                </TableCell>
+                                <TableCell>{tool.description}</TableCell>
+                                <TableCell>{format(tool.createdAt, DateFormat.DAY_MONTH_YEAR)}</TableCell>
+                              </TableRow>
+                            ))
+                          ) : (
+                            <TableRow>
+                              <TableCell colSpan={3}>
+                                <Typography align={'center'}>No tools found</Typography>
+                              </TableCell>
+                            </TableRow>
+                          )}
+                          <TableRow>
+                            <TableCell colSpan={3}>
+                              <CheckboxField control={control} name={`feasibility.people.${index}.pageBreak`} />
+                              Page Break
+                            </TableCell>
+                          </TableRow>
+                        </Fragment>
                       ))
                     ) : (
                       <TableRow>
                         <TableCell colSpan={3}>
-                          <Typography align={'center'}>No tools found</Typography>
+                          <Typography align={'center'}>No people found</Typography>
                         </TableCell>
                       </TableRow>
                     )}
-                    <TableRow>
-                      <TableCell colSpan={3}>
-                        <CheckboxField control={control} name={`feasibility.businesses.${index}.pageBreak`} />
-                        Page Break
-                      </TableCell>
-                    </TableRow>
-                  </Fragment>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={3}>
-                    <Typography align={'center'}>No businesses found</Typography>
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
-
-        <Typography variant={'h4'}>People</Typography>
-
-        <TableContainer>
-          <Table data-testid="feasibility-people-table">
-            <TableHead>
-              <TableRow>
-                <TableCell width={350}>Tool</TableCell>
-                <TableCell>Description</TableCell>
-                <TableCell width={150}>Date Created</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {people.length > 0 ? (
-                people.map((person, index) => (
-                  <Fragment key={person.id}>
-                    <TableRow>
-                      <TableCell colSpan={3}>
-                        <Typography variant={'body2'}>{person.name}</Typography>
-                      </TableCell>
-                    </TableRow>
-                    {person.tools.length > 0 ? (
-                      person.tools.map((tool, toolIndex) => (
-                        <TableRow key={tool.id}>
-                          <TableCell>
-                            <CheckboxField
-                              control={control}
-                              name={`feasibility.people.${index}.tools.${toolIndex}.enabled`}
-                            />
-                            {tool.name}
-                          </TableCell>
-                          <TableCell>{tool.description}</TableCell>
-                          <TableCell>{format(tool.createdAt, DateFormat.DAY_MONTH_YEAR)}</TableCell>
-                        </TableRow>
-                      ))
-                    ) : (
-                      <TableRow>
-                        <TableCell colSpan={3}>
-                          <Typography align={'center'}>No tools found</Typography>
-                        </TableCell>
-                      </TableRow>
-                    )}
-                    <TableRow>
-                      <TableCell colSpan={3}>
-                        <CheckboxField control={control} name={`feasibility.people.${index}.pageBreak`} />
-                        Page Break
-                      </TableCell>
-                    </TableRow>
-                  </Fragment>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={3}>
-                    <Typography align={'center'}>No people found</Typography>
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </Stack>
+          )}
+        </Stack>
 
         <FormControlLabel
           label={'Page break after content'}

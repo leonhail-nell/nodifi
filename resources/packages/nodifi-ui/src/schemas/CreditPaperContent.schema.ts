@@ -77,15 +77,20 @@ export const creditPaperContentSchema = z.object({
     enabled: z.boolean(),
     pageBreak: z.boolean(),
     expanded: z.boolean(),
-    structures: z
-      .array(
-        z.object({
-          id: z.string(),
-          name: z.string(),
-          enabled: z.boolean(),
-        })
-      )
-      .nullable(), // TODO: remove nullable
+    structures: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        enabled: z.boolean(),
+      })
+    ),
+    personStructures: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        enabled: z.boolean(),
+      })
+    ),
   }),
   proposedScenario: z.object({
     enabled: z.boolean(),
@@ -102,17 +107,24 @@ export const creditPaperContentSchema = z.object({
     enabled: z.boolean(),
     pageBreak: z.boolean(),
     expanded: z.boolean(),
-    businesses: z
-      .array(
-        z.object({
-          id: z.string(),
-          name: z.string(),
-          details: z.boolean(),
-          financialScorecard: z.boolean(),
-          financialAnalysis: z.boolean(),
-        })
-      )
-      .nullable(), // TODO: remove nullable
+    businesses: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        details: z.boolean(),
+        financialScorecard: z.boolean(),
+        financialAnalysis: z.boolean(),
+      })
+    ),
+    people: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        details: z.boolean(),
+        financialScorecard: z.boolean(),
+        financialAnalysis: z.boolean(),
+      })
+    ),
   }),
   feasibility: z.object({
     enabled: z.boolean(),

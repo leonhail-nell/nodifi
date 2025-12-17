@@ -29,10 +29,12 @@ class FeasibilityPersonData extends Data
             id: $person->id,
             name: $person->display_name,
             tools: $person->calculators
+                ->reject->isFinancialScorecard()
                 ->map(fn (Calculator $calculator) => FeasibilityCalculatorData::fromCalculator(
                     $calculator,
                     $feasibilityData
                 ))
+                ->values()
                 ->all(),
             pageBreak: $feasibilityData->pageBreak ?? false,
         );

@@ -21,12 +21,12 @@ class Cover extends Component
     public function render(): View|Closure|string
     {
         return view('components.credit-papers.cover', [
-            'colour' => $this->creditPaper->report_data->coverPage?->colour,
+            'colour' => $this->creditPaper->report_data->coverPage->colour,
             'logoUri' => $this->creditPaper->application->group->settings->theme->logoPath ?? ''
                 ? static::fileUrl($this->creditPaper->application->group->settings->theme->logoPath)
                 : '',
-            'title' => $this->creditPaper->report_data->coverPage?->title,
-            'subtitle' => $this->creditPaper->report_data->coverPage?->subtitle,
+            'title' => $this->creditPaper->report_data->coverPage->title,
+            'subtitle' => $this->creditPaper->report_data->coverPage->subtitle,
         ]);
     }
 }

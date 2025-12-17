@@ -31,7 +31,7 @@ class BrokerContactDetailsData extends Data
             people: collect($creditPaper->report_data->brokerContactDetails->users ?? [])
                 ->map(BrokerContactDetailsUserData::fromUserId(...))
                 ->all(),
-            group: filled($creditPaper->report_data->brokerContactDetails?->group)
+            group: filled($creditPaper->report_data->brokerContactDetails->group)
                 ? BrokerContactDetailsGroupData::fromGroupId($creditPaper->report_data->brokerContactDetails->group)
                 : null,
         );

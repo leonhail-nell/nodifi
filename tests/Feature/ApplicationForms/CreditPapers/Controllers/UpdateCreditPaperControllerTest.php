@@ -123,6 +123,7 @@ it('updates a full payload of data', function () {
                             'enabled' => false,
                         ],
                     ],
+                    'personStructures' => [],
                 ],
                 'proposedScenario' => [
                     'enabled' => false,
@@ -166,6 +167,7 @@ it('updates a full payload of data', function () {
                             'financialAnalysis' => false,
                         ],
                     ],
+                    'people' => [],
                 ],
                 'peopleDetails' => [
                     'enabled' => false,
@@ -346,6 +348,7 @@ it('updates a full payload of data', function () {
                             'enabled' => true,
                         ],
                     ],
+                    'personStructures' => [],
                 ])
                 ->proposedScenario->toEqual([
                     'enabled' => false,
@@ -358,41 +361,40 @@ it('updates a full payload of data', function () {
                     'commentary' => true,
                     'facilitiesDetailsBreakdown' => true,
                 ])
-                ->businessDetails->toEqual([
-                    'enabled' => true,
-                    'pageBreak' => true,
-                    'expanded' => false,
-                    'businesses' => [
-                        [
-                            'id' => $this->application->businesses->get(0)->id,
-                            'name' => 'Smith Scaffolding',
-                            'details' => true,
-                            'financialScorecard' => true,
-                            'financialAnalysis' => true,
-                        ],
-                        [
-                            'id' => $this->application->businesses->get(1)->id,
-                            'name' => 'Smith Scaffolding HR',
-                            'details' => false,
-                            'financialScorecard' => false,
-                            'financialAnalysis' => false,
-                        ],
-                        [
-                            'id' => $this->application->businesses->get(2)->id,
-                            'name' => 'Smith Backup Scaffolding',
-                            'details' => true,
-                            'financialScorecard' => true,
-                            'financialAnalysis' => true,
-                        ],
-                        [
-                            'id' => $this->application->businesses->get(3)->id,
-                            'name' => 'Smith & Smith Scaffolding',
-                            'details' => false,
-                            'financialScorecard' => false,
-                            'financialAnalysis' => false,
-                        ],
+                ->businessDetails->enabled->toBeTrue()
+                ->businessDetails->pageBreak->toBeTrue()
+                ->businessDetails->expanded->toBeFalse()
+                ->businessDetails->businesses->toEqual([
+                    [
+                        'id' => $this->application->businesses->get(0)->id,
+                        'name' => 'Smith Scaffolding',
+                        'details' => true,
+                        'financialScorecard' => true,
+                        'financialAnalysis' => true,
+                    ],
+                    [
+                        'id' => $this->application->businesses->get(3)->id,
+                        'name' => 'Smith & Smith Scaffolding',
+                        'details' => false,
+                        'financialScorecard' => false,
+                        'financialAnalysis' => false,
+                    ],
+                    [
+                        'id' => $this->application->businesses->get(2)->id,
+                        'name' => 'Smith Backup Scaffolding',
+                        'details' => true,
+                        'financialScorecard' => true,
+                        'financialAnalysis' => true,
+                    ],
+                    [
+                        'id' => $this->application->businesses->get(1)->id,
+                        'name' => 'Smith Scaffolding HR',
+                        'details' => false,
+                        'financialScorecard' => false,
+                        'financialAnalysis' => false,
                     ],
                 ])
+                ->businessDetails->people->toBeArray()
                 ->feasibility->toEqual([
                     'enabled' => true,
                     'pageBreak' => true,
@@ -443,28 +445,6 @@ it('updates a full payload of data', function () {
                     'expanded' => true,
                     'people' => [
                         [
-                            'id' => $this->application->people->get(0)->id,
-                            'name' => 'Gary Smith',
-                            'personalDetails' => false,
-                            'idInformation' => false,
-                            'creditInformation' => false,
-                            'addressHistory' => false,
-                            'assetsAndLiabilities' => false,
-                            'incomes' => false,
-                            'generalExpenses' => false,
-                        ],
-                        [
-                            'id' => $this->application->people->get(1)->id,
-                            'name' => 'Jenny Smith',
-                            'personalDetails' => true,
-                            'idInformation' => true,
-                            'creditInformation' => true,
-                            'addressHistory' => true,
-                            'assetsAndLiabilities' => true,
-                            'incomes' => true,
-                            'generalExpenses' => true,
-                        ],
-                        [
                             'id' => $this->application->people->get(2)->id,
                             'name' => 'Barry Smith',
                             'personalDetails' => true,
@@ -476,8 +456,30 @@ it('updates a full payload of data', function () {
                             'generalExpenses' => true,
                         ],
                         [
+                            'id' => $this->application->people->get(0)->id,
+                            'name' => 'Gary Smith',
+                            'personalDetails' => false,
+                            'idInformation' => false,
+                            'creditInformation' => false,
+                            'addressHistory' => false,
+                            'assetsAndLiabilities' => false,
+                            'incomes' => false,
+                            'generalExpenses' => false,
+                        ],
+                        [
                             'id' => $this->application->people->get(3)->id,
                             'name' => 'George Smith',
+                            'personalDetails' => true,
+                            'idInformation' => true,
+                            'creditInformation' => true,
+                            'addressHistory' => true,
+                            'assetsAndLiabilities' => true,
+                            'incomes' => true,
+                            'generalExpenses' => true,
+                        ],
+                        [
+                            'id' => $this->application->people->get(1)->id,
+                            'name' => 'Jenny Smith',
                             'personalDetails' => true,
                             'idInformation' => true,
                             'creditInformation' => true,
@@ -550,6 +552,7 @@ it('validates the payload', function () {
             'reportData.businessStructureTree.expanded',
             'reportData.businessStructureTree.pageBreak',
             'reportData.businessStructureTree.structures',
+            'reportData.businessStructureTree.personStructures',
             'reportData.proposedScenario.enabled',
             'reportData.proposedScenario.expanded',
             'reportData.proposedScenario.pageBreak',
@@ -563,6 +566,7 @@ it('validates the payload', function () {
             'reportData.businessDetails.expanded',
             'reportData.businessDetails.pageBreak',
             'reportData.businessDetails.businesses',
+            'reportData.businessDetails.people',
             'reportData.feasibility.enabled',
             'reportData.feasibility.expanded',
             'reportData.feasibility.pageBreak',

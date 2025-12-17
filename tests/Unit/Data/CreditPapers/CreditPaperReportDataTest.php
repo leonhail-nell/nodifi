@@ -101,6 +101,9 @@ it('can deserialise the v1 report data.', function () {
         'businessStructureTree' => [
             'structures' => [],
         ],
+        'peopleStructureTree' => [
+            'structures' => [],
+        ],
         'structure' => [
             'scorecard' => false,
             'treeStructure' => true,
@@ -166,6 +169,7 @@ it('can deserialise the v1 report data.', function () {
                 'financialScorecard' => false,
             ],
         ],
+        'spvDetails' => [],
         'proposedScenario' => [
             'id' => '909988947652943872',
             'servicing' => true,
@@ -221,5 +225,181 @@ it('can deserialise the v1 report data.', function () {
                 'pageBreak' => false,
             ],
         ],
+    ]);
+});
+
+it('can deserialise the v2 report data prior to sole trader updates.', function () {
+    $creditPaper = CreditPaper::factory()->create();
+
+    $creditPaper->setRawAttributes([
+        'report_data' => test()->fixture('serialised-credit-paper-data/version-two-report-data', false),
+    ])->save();
+
+    expect($creditPaper->report_data->toArray())->toEqual([
+        'introduction' => [
+            'text' => '<p>The purpose of rice</p>',
+            'enabled' => true,
+        ],
+        'businessBackground' => [
+            'text' => '<p>The background of the customer</p>',
+            'enabled' => true,
+        ],
+        'managementExperience' => [
+            'text' => '',
+            'enabled' => true,
+        ],
+        'structure' => [
+            'scorecard' => true,
+            'annualisedDataComments' => true,
+            'financialAnalysis' => true,
+            'treeStructure' => true,
+            'includeFormulas' => true,
+        ],
+        'proposedScenario' => [
+            'includeScenario' => true,
+            'id' => null,
+            'servicing' => true,
+            'commentary' => true,
+            'entitySummary' => true,
+            'sourceAndFunds' => true,
+            'facilitiesDetailsBreakdown' => true,
+        ],
+        'businessDetails' => [
+            [
+                'id' => '391292629033078784',
+                'details' => true,
+                'financialScorecard' => true,
+                'financialAnalysis' => true,
+            ],
+            [
+                'id' => '391292835140345856',
+                'details' => true,
+                'financialScorecard' => true,
+                'financialAnalysis' => true,
+            ],
+        ],
+        'personDetails' => [
+            [
+                'id' => '391292735771832320',
+                'personalDetails' => true,
+                'idInformation' => true,
+                'creditInformation' => true,
+                'addressHistory' => true,
+                'assetsAndLiabilities' => true,
+                'incomes' => true,
+                'generalExpenses' => true,
+            ],
+            [
+                'id' => '391292894794518528',
+                'personalDetails' => true,
+                'idInformation' => true,
+                'creditInformation' => true,
+                'addressHistory' => true,
+                'assetsAndLiabilities' => true,
+                'incomes' => true,
+                'generalExpenses' => true,
+            ],
+        ],
+        'businessFeasibilities' => [],
+        'personFeasibilities' => [],
+        'businessStrategy' => [
+            'text' => '<p>Whats your rice strategy?</p>',
+            'enabled' => true,
+        ],
+        'sections' => [
+            'coverPage' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'tableOfContents' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'brokerContactDetails' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'purpose' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'clientOverview' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'consolidatedGroup' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'businessStructureTree' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'proposedScenario' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'businessDetails' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'peopleDetails' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'feasibility' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+            'formulas' => [
+                'enabled' => true,
+                'expanded' => true,
+                'pageBreak' => true,
+            ],
+        ],
+        'coverPage' => [
+            'colour' => '',
+            'title' => '',
+            'subtitle' => '',
+        ],
+        'clientOverview' => [
+            'showPrimaryBorrowerDetails' => true,
+        ],
+        'brokerContactDetails' => [
+            'group' => '2',
+            'users' => [],
+        ],
+        'consolidatedGroup' => [
+            'financialScorecard' => true,
+            'profitability' => true,
+            'cashFlow' => true,
+            'fundingAndDebtServicing' => true,
+            'businessValue' => true,
+            'industryAnalysis' => true,
+            'observations' => true,
+        ],
+        'businessStructureTree' => [
+            'structures' => [
+                [
+                    'id' => '391292629288931328',
+                    'enabled' => true,
+                ],
+            ],
+        ],
+        'peopleStructureTree' => [
+            'structures' => [],
+        ],
+        'spvDetails' => [],
     ]);
 });

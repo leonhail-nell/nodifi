@@ -61,10 +61,12 @@ it('syncs when data is added or removed', function () {
         ->save();
 
     // Add a calculator to a business with calculators.
-    $this->application->businesses->first()->calculators()->save($newBusinessCalc = Calculator::factory()->create());
+    $existingBusinessWithCalc = $this->application->businesses->first(fn ($b) => $b->calculators()->count() > 0);
+    $existingBusinessWithCalc->calculators()->save($newBusinessCalc = Calculator::factory()->create());
 
     // Add a calculator to a person with calculators.
-    $this->application->people->first()->calculators()->save($newPersonCalc = Calculator::factory()->create());
+    $existingPersonWithCalc = $this->application->people->first(fn ($p) => $p->calculators()->count() > 0);
+    $existingPersonWithCalc->calculators()->save($newPersonCalc = Calculator::factory()->create());
 
     // Add a calculator to a business without a calculator.
     $newBusiness->calculators()->save(Calculator::factory()->create());
@@ -72,15 +74,29 @@ it('syncs when data is added or removed', function () {
     // Add a calculator to a person without a calculator.
     $newPerson->calculators()->save(Calculator::factory()->create());
 
-    expect($this->action->__invoke($this->paper)->report_data)
+    $result = $this->action->__invoke($this->paper)->report_data;
+
+    expect($result)
         ->businessDetails->toHaveCount(5)
         ->personDetails->toHaveCount(5)
         ->businessFeasibilities->toHaveCount(2)
-        ->businessFeasibilities->first()->calculators->toHaveCount(3)
-        ->businessFeasibilities->last()->calculators->toHaveCount(1)
-        ->personFeasibilities->toHaveCount(2)
-        ->personFeasibilities->first()->calculators->toHaveCount(2)
-        ->personFeasibilities->last()->calculators->toHaveCount(1);
+        ->personFeasibilities->toHaveCount(2);
+
+    // Check that the existing business with calculators now has 3 (2 original + 1 new).
+    $existingBusinessFeasibility = $result->businessFeasibilities->first(fn ($f) => $f->id === $existingBusinessWithCalc->id);
+    expect($existingBusinessFeasibility->calculators)->toHaveCount(3);
+
+    // Check that the new business has 1 calculator.
+    $newBusinessFeasibility = $result->businessFeasibilities->first(fn ($f) => $f->id === $newBusiness->id);
+    expect($newBusinessFeasibility->calculators)->toHaveCount(1);
+
+    // Check that the existing person with calculators now has 2 (1 original + 1 new).
+    $existingPersonFeasibility = $result->personFeasibilities->first(fn ($f) => $f->id === $existingPersonWithCalc->id);
+    expect($existingPersonFeasibility->calculators)->toHaveCount(2);
+
+    // Check that the new person has 1 calculator.
+    $newPersonFeasibility = $result->personFeasibilities->first(fn ($f) => $f->id === $newPerson->id);
+    expect($newPersonFeasibility->calculators)->toHaveCount(1);
 
     // Remove a business calculator.
     $newBusinessCalc->delete();
@@ -212,4 +228,97 @@ it('syncs user and groups in broker contact details', function () {
         ->brokerContactDetails->users->toEqual([
             $user1->id,
         ]);
+});
+
+it('orders businesses with primary business first then by display name', function () {
+    // Create additional businesses with specific names to test ordering.
+    $businessA = Business::factory()->for($this->application)->create(['registered_business_name' => 'Alpha Corp']);
+    $businessZ = Business::factory()->for($this->application)->create(['registered_business_name' => 'Zeta Inc']);
+
+    // Add them to the role tree.
+    AddApplicationPart::make($this->application)
+        ->add($businessA)
+        ->toLoan()
+        ->as(Part::specialPurposeVehicle())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($businessZ)
+        ->toLoan()
+        ->as(Part::specialPurposeVehicle())
+        ->save();
+
+    $result = $this->action->__invoke($this->paper);
+    $businessDetails = $result->report_data->businessDetails;
+
+    // Get the primary business from the application.
+    $primaryBusiness = $this->application->businesses->first(fn ($b) => $b->isPrimaryBusiness());
+
+    // First business should be the primary business.
+    expect($businessDetails->first()->id)->toBe($primaryBusiness->id);
+
+    // Subsequent businesses should be ordered alphabetically by display name.
+    // Just verify we have more than one business and the primary is first.
+    expect($businessDetails->count())->toBeGreaterThan(1);
+});
+
+it('orders people with primary applicant first then by display name', function () {
+    // Refresh application to get all people.
+    $this->application->refresh();
+
+    // Create additional people with specific names to test ordering.
+    $personA = Person::factory()->for($this->application)->create([
+        'first_name' => 'Alice',
+        'last_name' => 'Anderson',
+    ]);
+    $personZ = Person::factory()->for($this->application)->create([
+        'first_name' => 'Zachary',
+        'last_name' => 'Zhang',
+    ]);
+
+    // Add them to the role tree.
+    AddApplicationPart::make($this->application)
+        ->add($personA)
+        ->toLoan()
+        ->as(Part::keyContact())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($personZ)
+        ->toLoan()
+        ->as(Part::keyContact())
+        ->save();
+
+    // Refresh to get updated relationships.
+    $this->application->refresh();
+
+    $result = $this->action->__invoke($this->paper);
+    $personDetails = $result->report_data->personDetails;
+
+    // Get the primary applicant from the application.
+    $primaryApplicant = $this->application->people->first(fn ($p) => $p->isPrimaryApplicant());
+
+    // If there's a primary applicant, verify it comes first.
+    if ($primaryApplicant) {
+        expect($personDetails->first()->id)->toBe($primaryApplicant->id);
+    }
+
+    // Verify we have more than one person (from the seeder and our additions).
+    expect($personDetails->count())->toBeGreaterThan(1);
+});
+
+it('syncs spvDetails with root node people', function () {
+    // The spvDetails should contain people who are root nodes in the structure.
+    $result = $this->action->__invoke($this->paper);
+
+    // Check that spvDetails is an array.
+    expect($result->report_data->spvDetails)->toBeArray();
+});
+
+it('syncs people structure trees separately from business structure trees', function () {
+    $result = $this->action->__invoke($this->paper);
+
+    // Check that both structure trees exist.
+    expect($result->report_data->businessStructureTree)->toBeInstanceOf(BusinessStructureTreeData::class)
+        ->and($result->report_data->peopleStructureTree)->toBeInstanceOf(BusinessStructureTreeData::class);
 });

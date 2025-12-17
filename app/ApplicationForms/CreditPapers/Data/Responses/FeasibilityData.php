@@ -30,8 +30,17 @@ class FeasibilityData extends Data
     {
         $tree = PartTree::make($creditPaper->application);
 
-        $businesses = $tree->businesses();
-        $people = $tree->people();
+        $businesses = $tree->businesses()
+            ->sortBy(fn (Business $business) => [
+                $business->isPrimaryBusiness() ? 0 : 1,
+                $business->display_name,
+            ]);
+
+        $people = $tree->people()
+            ->sortBy(fn (Person $person) => [
+                $person->isPrimaryApplicant() ? 0 : 1,
+                $person->display_name,
+            ]);
 
         return new self(
             enabled: $creditPaper->report_data->sections?->feasibility->enabled ?? true,
