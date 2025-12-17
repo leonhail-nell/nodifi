@@ -21,6 +21,10 @@ class Example extends Model
         'deleted_at',
     ];
 
+    protected $casts = [
+        'config' => 'array',
+    ];
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Dataset, $this>
      */

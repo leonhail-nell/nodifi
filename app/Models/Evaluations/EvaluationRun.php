@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models\Evaluations;
 
+use App\Insights\Enums\Evaluator;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class EvaluationRun extends Model
@@ -25,6 +27,8 @@ class EvaluationRun extends Model
         'id' => 'string',
         'dataset_id' => 'string',
         'example_id' => 'string',
+        'evaluators' => AsEnumCollection::class.':'.Evaluator::class,
+        'config' => 'array',
         'started_at' => 'datetime:Y-m-d H:i:s.u',
         'finished_at' => 'datetime:Y-m-d H:i:s.u',
         'created_at' => 'datetime',

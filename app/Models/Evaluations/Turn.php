@@ -21,6 +21,11 @@ class Turn extends Model
         'deleted_at',
     ];
 
+    protected $casts = [
+        'id' => 'string',
+        'example_id' => 'string',
+    ];
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Example, $this>
      */

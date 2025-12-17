@@ -24,6 +24,8 @@ final readonly class KnowledgeBaseRag
     public function __invoke(KnowledgeBaseRagContext $context): KnowledgeBaseRagContext
     {
         TraceRun::create([
+            'evaluation_run_id' => $context->evaluationRunId,
+            'turn_id' => $context->turnId,
             'interaction_message_id' => $context->interactionMessageId,
             'step_type' => TraceStepType::UserQuery,
             'input_data' => UserQueryInputData::fromKnowledgeBaseRagContext($context),

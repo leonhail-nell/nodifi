@@ -22,6 +22,7 @@ use App\Insights\Data\TraceInputs\RetrieveQueriesInputData;
 use App\Insights\Data\TraceInputs\UserQueryInputData;
 use App\Insights\Data\TraceOutputs\ConverseWithBedrockOutputData;
 use App\Insights\Data\TraceOutputs\DecomposeQueryOutputData;
+use App\Insights\Data\TraceOutputs\FailedStepOutputData;
 use App\Insights\Data\TraceOutputs\RetrieveQueriesOutputData;
 use App\Insights\Enums\InsightType;
 use App\Insights\Enums\TraceStepType;
@@ -51,6 +52,7 @@ class LaravelDataProvider extends ServiceProvider
             TraceStepType::Retrieval->morphMapKey('output') => RetrieveQueriesOutputData::class,
             TraceStepType::LlmGeneration->morphMapKey('input') => ConverseWithBedrockInputData::class,
             TraceStepType::LlmGeneration->morphMapKey('output') => ConverseWithBedrockOutputData::class,
+            'failed_step_output_data' => FailedStepOutputData::class,
         ]);
     }
 }

@@ -14,6 +14,7 @@ use App\Insights\Pipelines\KnowledgeBaseRagContext;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\Result;
 use Closure;
+use Illuminate\Support\Str;
 
 final readonly class ConverseWithBedrockAction implements TraceableAction
 {
@@ -34,11 +35,16 @@ final readonly class ConverseWithBedrockAction implements TraceableAction
             ));
         }
 
-        $response = $this->converse($context)['output']['message']['content'][0]['text'] ?? null;
+        $result = $this->converse($context);
+        $output = $result['output']['message']['content'][0]['text'] ?? '';
+        $parsed = $this->parseOutput($output);
 
         return $next($context->withLlmGeneration(
-            response: $response,
+            response: $parsed['response'],
+            scratchpadContent: $parsed['scratchpad'],
             llmInput: $userPrompt,
+            llmInputTokens: $result['usage']['inputTokens'],
+            llmOutputTokens: $result['usage']['outputTokens'],
         ));
     }
 
@@ -139,5 +145,26 @@ final readonly class ConverseWithBedrockAction implements TraceableAction
             'userInput' => $context->userQuery,
             'contextData' => $context->retrievalResults,
         ])->render();
+    }
+
+    private function parseOutput(string $output): array
+    {
+        $str = Str::of($output);
+
+        $scratchpad = '';
+        $response = '';
+
+        if ($str->containsAll(['<scratchpad>', '</scratchpad>'])) {
+            $scratchpad = $str->between('<scratchpad>', '</scratchpad>')->trim()->toString();
+        }
+
+        if ($str->containsAll(['<response>', '</response>'])) {
+            $response = $str->between('<response>', '</response>')->trim()->toString();
+        }
+
+        return [
+            'scratchpad' => $scratchpad,
+            'response' => $response,
+        ];
     }
 }

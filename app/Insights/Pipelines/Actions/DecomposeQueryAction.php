@@ -47,9 +47,7 @@ final class DecomposeQueryAction implements TraceableAction
                 'query' => $context->userQuery,
             ]);
 
-            return $next($context->withDecomposeQuery(
-                decomposedQueries: null,
-            ));
+            throw $e;
         }
     }
 

@@ -13,6 +13,8 @@ class KnowledgeBaseRagContext
 {
     public function __construct(
         public ?string $interactionMessageId = null,
+        public ?string $evaluationRunId = null,
+        public ?string $turnId = null,
         // Decomposition specific fields
         public ?string $userQuery = null,
         /** @var \Illuminate\Support\Collection<array-key, \App\Insights\Pipelines\KnowledgeBaseMessage>|null */
@@ -44,6 +46,8 @@ class KnowledgeBaseRagContext
     {
         return new self(
             interactionMessageId: $data['interactionMessageId'] ?? null,
+            evaluationRunId: $data['evaluationRunId'] ?? null,
+            turnId: $data['turnId'] ?? null,
             userQuery: $data['userQuery'] ?? null,
             conversationHistory: $data['conversationHistory'] ?? null,
             decomposedQueries: $data['decomposedQueries'] ?? null,
@@ -73,6 +77,8 @@ class KnowledgeBaseRagContext
     ): self {
         return new self(
             interactionMessageId: $this->interactionMessageId,
+            evaluationRunId: $this->evaluationRunId,
+            turnId: $this->turnId,
             userQuery: $this->userQuery,
             conversationHistory: $this->conversationHistory,
             decomposedQueries: $decomposedQueries ?? $this->decomposedQueries,
@@ -100,6 +106,8 @@ class KnowledgeBaseRagContext
     ): self {
         return new self(
             interactionMessageId: $this->interactionMessageId,
+            evaluationRunId: $this->evaluationRunId,
+            turnId: $this->turnId,
             userQuery: $this->userQuery,
             conversationHistory: $this->conversationHistory,
             decomposedQueries: $this->decomposedQueries,
@@ -132,6 +140,8 @@ class KnowledgeBaseRagContext
     ): self {
         return new self(
             interactionMessageId: $this->interactionMessageId,
+            evaluationRunId: $this->evaluationRunId,
+            turnId: $this->turnId,
             userQuery: $this->userQuery,
             conversationHistory: $this->conversationHistory,
             decomposedQueries: $this->decomposedQueries,
