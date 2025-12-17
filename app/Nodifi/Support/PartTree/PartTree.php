@@ -15,7 +15,6 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
 use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
-use Closure;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use RuntimeException;
@@ -26,10 +25,11 @@ final readonly class PartTree
 
     private Loan|Individual|Business|Person|Organisation|Reference $root;
 
-    public function __construct(
+    private function __construct(
         private readonly Application|Loan|Individual|Business|Person|Organisation|Reference $entity,
         private CyclicDependencyStrategy $strategy = CyclicDependencyStrategy::Fail,
         private ?int $depth = null,
+        private array $traversablePartKinds = [],
     ) {
         $this->root = match (true) {
             $entity instanceof Application => $entity->loan ?: throw PartTreeException::applicationRequiresLoan($entity),
@@ -55,7 +55,18 @@ final readonly class PartTree
         return new self(
             entity: $this->entity,
             strategy: $strategy,
-            depth: $depth
+            depth: $depth,
+            traversablePartKinds: $this->traversablePartKinds,
+        );
+    }
+
+    public function withTraversalOfParts(array $kinds): self
+    {
+        return new self(
+            entity: $this->entity,
+            strategy: $this->strategy,
+            depth: $this->depth,
+            traversablePartKinds: $kinds,
         );
     }
 
@@ -99,13 +110,38 @@ final readonly class PartTree
     public function entities(): Collection
     {
         return $this
-            ->childPartsForModel($this->root)
-            ->map(fn ($rootPart) => $this->traverse(
-                $rootPart,
-                fn (Part $part) => $part->child
-            ))
+            ->mapAndReduce(
+                mapFn: fn (Part $part) => collect([$part->child]),
+                reduceFn: fn (Collection $acc, Collection $child) => $acc->concat($child),
+            )
             ->flatten(1)
-            ->keyBy->id
+            ->filter()
+            ->unique->id
+            ->values();
+    }
+
+    /**
+     *  Provides an abstract method of traversing the part tree. First, maps a
+     *  part to the intended data structure, then reduces the children of
+     *  the mapped data structure.
+     *
+     * @template TReturnType
+     *
+     * @param  callable(\App\Models\Application\Part $part): TReturnType  $mapFn
+     * @param  callable(TReturnType $parent, TReturnType $child): TReturnType  $reduceFn
+     * @return \Illuminate\Support\Collection<array-key, TReturnType>
+     */
+    public function mapAndReduce(callable $mapFn, callable $reduceFn): Collection
+    {
+        return $this
+            ->childPartsForModel($this->root)
+            ->filter(fn ($part) => blank($this->traversablePartKinds) || in_array($part->kind_id, $this->traversablePartKinds))
+            ->map(fn ($rootPart) => $this->traverse(
+                part: $rootPart,
+                mapFn: $mapFn,
+                reduceFn: $reduceFn,
+            ))
+            ->filter()
             ->values();
     }
 
@@ -143,13 +179,13 @@ final readonly class PartTree
     public function parts(): Collection
     {
         return $this
-            ->childPartsForModel($this->root)
-            ->map(fn ($rootPart) => $this->traverse(
-                $rootPart,
-                fn (Part $part) => $part
-            ))
+            ->mapAndReduce(
+                mapFn: fn (Part $part) => collect([$part]),
+                reduceFn: fn (Collection $acc, Collection $child) => $acc->concat($child),
+            )
             ->flatten(1)
-            ->keyBy->id
+            ->filter()
+            ->unique->id
             ->values();
     }
 
@@ -238,12 +274,18 @@ final readonly class PartTree
      * dependency is identified, an exception is thrown for a manual follow up.
      *
      * https://en.wikipedia.org/wiki/Tree_traversal#Pre-order,_NLR
+     *
+     * @template TReturnType
+     *
+     * @param  callable(\App\Models\Application\Part $part): TReturnType  $mapFn
+     * @param  callable(TReturnType $parent, TReturnType $child): TReturnType  $reduceFn
+     * @return TReturnType
      */
     private function traverse(
         Part $part,
-        Closure $fn,
+        callable $mapFn,
+        callable $reduceFn,
         array $visited = [],
-        array $traveller = [],
         int $depth = 1,
     ) {
         $partKey = $part::class.$part->id;
@@ -257,7 +299,7 @@ final readonly class PartTree
         );
 
         // Process the node.
-        $traveller[] = $fn($part);
+        $traveller = $mapFn($part);
 
         // Throw on cyclic dependencies to prevent infinite loops.
         throw_if(
@@ -276,12 +318,17 @@ final readonly class PartTree
         // Set cyclic dependency detection flags.
         $visited[$partKey] = true;
         $visited[$entityKey] = (bool) $entityKey;
+        $visited[$this->root::class.$this->root->id] = true;
 
         // Process the children.
         $traveller = $this
             ->childPartsForModel($part->child)
+            ->filter(fn ($part) => blank($this->traversablePartKinds) || in_array($part->kind_id, $this->traversablePartKinds))
             ->reduce(
-                fn ($acc, $child) => $this->traverse($child, $fn, $visited, $acc, $depth + 1),
+                fn ($acc, $child) => $reduceFn(
+                    $acc,
+                    $this->traverse($child, $mapFn, $reduceFn, $visited, $depth + 1)
+                ),
                 $traveller
             ) ?: $traveller;
 

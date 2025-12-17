@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace App\Crm\Enum;
 
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
+use App\Models\Model;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use InvalidArgumentException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -15,4 +19,16 @@ enum EntityType: string
     case Individual = 'Individual';
 
     case Organisation = 'Organisation';
+
+    public static function fromModel(Model $model): self
+    {
+        return match (true) {
+            $model instanceof Organisation => self::Organisation,
+            $model instanceof Individual => self::Individual,
+            default => throw new InvalidArgumentException(vsprintf('Model `%s` `%s` must be an individual or an organisation.', [
+                $model::class,
+                (string) $model->getKey(),
+            ])),
+        };
+    }
 }

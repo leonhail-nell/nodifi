@@ -280,9 +280,9 @@ it('can be created from organisations and individuals', function () {
         ->ownedByBrokerGroup()
         ->create();
 
-    expect(new PartTree($individual))->toBeInstanceOf(PartTree::class);
+    expect(PartTree::make($individual))->toBeInstanceOf(PartTree::class);
 
-    expect(new PartTree($organisation))->toBeInstanceOf(PartTree::class);
+    expect(PartTree::make($organisation))->toBeInstanceOf(PartTree::class);
 });
 
 it('returns the entities on the part tree without an application', function () {
@@ -302,7 +302,7 @@ it('returns the entities on the part tree without an application', function () {
         ->child()->associate($organisation)
         ->save();
 
-    $partTree = new PartTree($individual);
+    $partTree = PartTree::make($individual);
 
     expect($partTree->entities())
         ->toHaveCount(1)
@@ -324,7 +324,7 @@ it('fails when traversing from a non-application part to an application part', f
         ->child()->associate($business)
         ->save();
 
-    $partTree = new PartTree($individual);
+    $partTree = PartTree::make($individual);
 
     $partTree->entities();
 })->throws(
@@ -347,7 +347,7 @@ it('fails when traversing from an application part to a non-application part', f
         ->child()->associate($organisation)
         ->save();
 
-    $partTree = new PartTree($business);
+    $partTree = PartTree::make($business);
 
     $partTree->entities();
 })->throws(
@@ -370,7 +370,7 @@ it('fails when traversing to a node with a different owning broker group', funct
         ->child()->associate($organisation2)
         ->save();
 
-    $partTree = new PartTree($organisation1);
+    $partTree = PartTree::make($organisation1);
 
     $partTree->entities();
 })->throws(
@@ -383,7 +383,7 @@ it('handles nodes with no child parts', function () {
         ->withApplication()
         ->create();
 
-    $partTree = new PartTree($person);
+    $partTree = PartTree::make($person);
 
     expect($partTree->entities())->toHaveCount(0);
     expect($partTree->parts())->toHaveCount(0);
@@ -426,7 +426,7 @@ it('prioritises parts', function () {
         ->child()->associate($individual3)
         ->save();
 
-    $partTree = new PartTree($organisation);
+    $partTree = PartTree::make($organisation);
 
     expect($partTree->entities())
         ->toHaveCount(3)
