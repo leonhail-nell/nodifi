@@ -1,0 +1,127 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import { CrmEnumIntroducerAgreementType } from '@nodifi/types';
+import {
+  ArchiveIndividualDialog,
+  EditOrganisationDetailsForm,
+  editOrganisationSchema,
+  EditOrganisationSchemaType,
+  Modal,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useGetOrganisation,
+  useModal,
+  useNotifications,
+  useUpdateOrganisation,
+  useValidatedParams,
+} from '@nodifi/ui';
+import { getServerError } from '@nodifi/utils';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+const EditOrganisationDetails = () => {
+  const { id: organisation } = useValidatedParams('id');
+  const { data: organisationData, isSuccess: isSuccessGetOrganisation } = useGetOrganisation(organisation);
+  const navigate = useNavigate();
+  const { addNotification } = useNotifications();
+  const [open] = useModal(Modal.ArchiveIndividualDialog);
+  const { mutate: updateOrganisation } = useUpdateOrganisation();
+
+  const methods = useForm<EditOrganisationSchemaType>({
+    mode: 'onBlur',
+    defaultValues: {
+      introducerAgreementType: null,
+      introducerCategory: null,
+    },
+    resolver: zodResolver(editOrganisationSchema),
+    ...(isSuccessGetOrganisation && {
+      values: {
+        ...organisationData,
+        entityType: organisationData.organisationType,
+        legalName: organisationData.legalEntityName,
+        phone: organisationData.phoneNumber,
+        abnRegistrationDate: organisationData.abnRegistrationDate
+          ? new Date(organisationData.abnRegistrationDate)
+          : null,
+        gstRegistrationDate: organisationData.gstRegistrationDate
+          ? new Date(organisationData.gstRegistrationDate)
+          : null,
+        introducerAgreementType: organisationData.introducerAgreementType ?? CrmEnumIntroducerAgreementType.None,
+      },
+    }),
+  });
+
+  const {
+    handleSubmit,
+    formState: { isDirty },
+  } = methods;
+
+  const handleSave = useCallback(() => {
+    if (!isDirty) return;
+    handleSubmit(
+      (data) => {
+        updateOrganisation(
+          {
+            organisation,
+            data: {
+              ...data,
+            },
+          },
+          {
+            onSuccess: () =>
+              addNotification({
+                description: `Successfully saved organisation details.`,
+                severity: 'success',
+              }),
+            onError: (error) => {
+              addNotification({
+                description: getServerError(error),
+                severity: 'error',
+              });
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [isDirty, handleSubmit, organisation, updateOrganisation, addNotification]);
+
+  return (
+    <PageContainer size={'md'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack title={'Back'} to={'../'} />
+        <PageTitle title={'Edit Details'} />
+      </PageHeader>
+      <PageContent>
+        <FormProvider {...methods}>
+          <EditOrganisationDetailsForm />
+        </FormProvider>
+      </PageContent>
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate(`../`),
+        }}
+        tertiaryAction={{
+          text: 'Archive',
+          onClick: open,
+          buttonProps: {
+            startIcon: <Inventory2OutlinedIcon />,
+          },
+        }}
+      />
+      <ArchiveIndividualDialog />
+    </PageContainer>
+  );
+};
+
+export default EditOrganisationDetails;

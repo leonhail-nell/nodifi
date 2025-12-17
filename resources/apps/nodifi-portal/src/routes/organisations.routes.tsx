@@ -28,8 +28,9 @@ export const organisationsRoutes = (): RouteObject[] => [
             lazy: async () => await import('@nodifi/pages/Organisations/Documents.page').then(convertModule()),
           },
           {
-            path: paths.organisations.create.path,
-            lazy: async () => await import('@nodifi/pages/Organisations/CreateOrganisation.page').then(convertModule()),
+            path: paths.organisations.organisation.edit.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Organisations/EditOrganisationDetails.page').then(convertModule()),
           },
           {
             path: paths.organisations.organisation.relationships.path,

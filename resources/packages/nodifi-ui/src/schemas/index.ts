@@ -62,6 +62,7 @@ export * from './EditIndividual.schema';
 export * from './EditLenderSubmissionNotes.schema';
 export * from './EditLoanPayout.schema';
 export * from './EditLoanSpecificDetails.schema';
+export * from './EditOrganisation.schema';
 export * from './EditPersonDetails.schema';
 export * from './EditPreferencesAndPrioritiesForm.schema';
 export * from './EditScenario.schema';

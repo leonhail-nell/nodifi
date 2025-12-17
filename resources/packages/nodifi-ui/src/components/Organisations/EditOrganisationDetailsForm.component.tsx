@@ -1,0 +1,440 @@
+import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
+import {
+  CrmEnumIntroducerAgreementType,
+  CrmEnumIntroducerCategory,
+  EnumsTrustType,
+  NodifiEnumKindsBusiness,
+} from '@nodifi/types';
+import { removeNonNumeric } from '@nodifi/utils';
+import { useCallback, useMemo } from 'react';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
+import { NumberFormatBase, patternFormatter } from 'react-number-format';
+import { TextEditorField } from '..';
+import { DateFormat, Modal } from '../../constants';
+import { useModal } from '../../hooks';
+import { EditOrganisationSchemaType } from '../../schemas';
+import { AbnLookupDrawer, AbnLookupDrawerProps } from '../AbnLookup/AbnLookupDrawer.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { AbnField } from '../Forms/AbnField.component';
+import { AddressField } from '../Forms/AddressField/AddressField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedPhoneField } from '../Forms/MaskedPhoneField.component';
+
+export const EditOrganisationDetailsForm = () => {
+  const {
+    formState: { errors },
+    control,
+    register,
+    setValue,
+  } = useFormContext<EditOrganisationSchemaType>();
+  const [openAbnModal, closeAbnModal] = useModal(Modal.SearchAbnDrawer);
+
+  const [entityTypeValue, abnValue, introducerAgreementTypeValue, introducerCategoryValue] = useWatch({
+    control,
+    name: ['entityType', 'abn', 'introducerAgreementType', 'introducerCategory'],
+  });
+
+  const entityTypeOptions = useMemo(
+    () => Object.entries(NodifiEnumKindsBusiness).map(([label, value]) => ({ value, label })),
+    []
+  );
+
+  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
+    (selected) => {
+      setValue('legalName', selected.legalEntityName ?? '');
+      setValue('abn', selected.abn ?? '');
+      setValue('acn', selected.acn ?? '');
+      closeAbnModal();
+    },
+    [closeAbnModal, setValue]
+  );
+
+  return (
+    <Stack spacing={1}>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+        <FieldWrapper
+          fieldId={'entityType'}
+          label={'Organisation Type'}
+          error={!!errors.entityType}
+          errorMessage={errors.entityType?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'entityType'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  onChange={(_, value) => onChange(value?.value)}
+                  value={entityTypeOptions?.find((i) => i.value === value) ?? null}
+                  getOptionKey={(option) => option.value}
+                  getOptionLabel={(option) => option.label}
+                  options={entityTypeOptions}
+                  renderInput={(params) => (
+                    <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
+                  )}
+                />
+              )}
+            />
+          )}
+        />
+        {entityTypeValue === NodifiEnumKindsBusiness.Trust && (
+          <FieldWrapper
+            fieldId={'trustType'}
+            label={'Trust Type'}
+            error={!!errors.trustType}
+            errorMessage={errors.trustType?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'trustType'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    onChange={(_, value) => onChange(value)}
+                    value={value}
+                    options={Object.values(EnumsTrustType)}
+                    renderInput={(params) => (
+                      <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
+                    )}
+                  />
+                )}
+              />
+            )}
+          />
+        )}
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
+          <FieldWrapper
+            fieldId={'abn'}
+            label={'ABN'}
+            error={!!errors.abn}
+            errorMessage={errors.abn?.message}
+            renderField={(error, id) => (
+              <AbnField id={id} control={control} name={'abn'} error={error} onSearch={openAbnModal} />
+            )}
+          />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <FieldWrapper
+            fieldId={'legalName'}
+            label={'Legal Entity Name'}
+            renderField={(error, id) => <TextField id={id} error={error} {...register('legalName')} />}
+          />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <FieldWrapper
+            fieldId={'businessName'}
+            label={'Business Name'}
+            renderField={(error, id) => <TextField id={id} error={error} {...register('businessName')} />}
+          />
+        </LayoutGridItem>
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <AddressField
+            name={'primaryBusinessLocation'}
+            fieldId={'primaryBusinessLocation'}
+            label={'Primary Business Location'}
+          />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <FieldWrapper
+            fieldId={'website'}
+            label={'Website'}
+            renderField={(error, id) => <TextField {...register('website')} id={id} error={error} type="url" />}
+          />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
+          <FieldWrapper
+            fieldId={'abnRegistrationDate'}
+            label={'ABN Registration Date'}
+            error={!!errors.abnRegistrationDate}
+            errorMessage={errors.abnRegistrationDate?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'abnRegistrationDate'}
+                render={({ field: { value, onChange, ...field } }) => (
+                  <DesktopDatePicker
+                    format={DateFormat.DAY_MONTH_YEAR}
+                    value={value ?? null}
+                    onChange={(value) => {
+                      onChange(value);
+                    }}
+                    maxDate={new Date()}
+                    {...field}
+                    slotProps={{
+                      textField: {
+                        error,
+                        id: 'abnRegistrationDate',
+                      },
+                    }}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
+          <FieldWrapper
+            fieldId={'gstRegistrationDate'}
+            label={'GST Registration Date'}
+            error={!!errors.gstRegistrationDate}
+            errorMessage={errors.gstRegistrationDate?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'gstRegistrationDate'}
+                render={({ field: { value, onChange, ...field } }) => (
+                  <DesktopDatePicker
+                    format={DateFormat.DAY_MONTH_YEAR}
+                    value={value ?? null}
+                    onChange={(value) => {
+                      onChange(value);
+                    }}
+                    maxDate={new Date()}
+                    {...field}
+                    slotProps={{
+                      textField: {
+                        error,
+                        id: 'gstRegistrationDate',
+                      },
+                    }}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGridItem>
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+          <Typography variant={'h4'}>General Contact</Typography>
+        </LayoutGridItem>
+        <FieldWrapper
+          fieldId={'phone'}
+          label={'Phone'}
+          error={!!errors?.phone}
+          errorMessage={errors?.phone?.message}
+          renderField={(error, id) => (
+            <MaskedPhoneField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                },
+              }}
+              id={id}
+              name={'phone'}
+              control={control}
+              error={error}
+            />
+          )}
+        />
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+          <Typography variant={'h4'}>Business Background</Typography>
+        </LayoutGridItem>
+        <FieldWrapper
+          fieldId={'businessBackground'}
+          error={!!errors.businessBackground}
+          errorMessage={errors.businessBackground?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'businessBackground'}
+              render={({ field: { onChange, onBlur, ref, ...field } }) => (
+                <TextEditorField
+                  {...field}
+                  ref={ref}
+                  error={error}
+                  editable={true}
+                  onChange={onChange}
+                  onBlur={onBlur}
+                  sx={(theme) => ({
+                    minHeight: theme.spacing(25),
+                  })}
+                />
+              )}
+            />
+          )}
+        />
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+          <Typography variant={'h4'}>Introducer Setup</Typography>
+        </LayoutGridItem>
+        <FieldWrapper
+          fieldId={'introducerAgreementType'}
+          label={'Agreement Type'}
+          error={!!errors.introducerAgreementType}
+          errorMessage={errors.introducerAgreementType?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'introducerAgreementType'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={'introducerAgreementType'}
+                  onChange={(_, value) => onChange(value)}
+                  value={value}
+                  readOnly={introducerAgreementTypeValue === CrmEnumIntroducerAgreementType.AFX}
+                  options={Object.values(CrmEnumIntroducerAgreementType).filter(
+                    (option) => option !== CrmEnumIntroducerAgreementType.AFX
+                  )}
+                  renderInput={(params) => (
+                    <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
+                  )}
+                />
+              )}
+            />
+          )}
+        />
+        <FieldWrapper
+          fieldId={'introducerCategory'}
+          label={'Introducer Category'}
+          error={!!errors.introducerCategory}
+          errorMessage={errors.introducerCategory?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'introducerCategory'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={'introducerCategory'}
+                  onChange={(_, value) => onChange(value)}
+                  value={value}
+                  options={Object.values(CrmEnumIntroducerCategory)}
+                  renderInput={(params) => (
+                    <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
+                  )}
+                />
+              )}
+            />
+          )}
+        />
+        {introducerCategoryValue === CrmEnumIntroducerCategory.Other && (
+          <FieldWrapper
+            fieldId={'introducerOtherCategory'}
+            label={'Other Category'}
+            error={!!errors.introducerOtherCategory}
+            errorMessage={errors.introducerOtherCategory?.message}
+            renderField={(error, id) => <TextField {...register('introducerOtherCategory')} id={id} error={error} />}
+          />
+        )}
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+          <Typography variant={'h6'}>Accounts Information</Typography>
+        </LayoutGridItem>
+        <FieldWrapper
+          fieldId={'introducerPrimaryEmail'}
+          label={'Primary Email'}
+          error={!!errors.introducerPrimaryEmail}
+          errorMessage={errors.introducerPrimaryEmail?.message}
+          renderField={(error) => (
+            <TextField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                  inputMode: 'email',
+                },
+              }}
+              id={'introducerPrimaryEmail'}
+              error={error}
+              {...register('introducerPrimaryEmail')}
+            />
+          )}
+        />
+        <FieldWrapper
+          fieldId={'introducerSecondaryEmail'}
+          label={'Secondary Email'}
+          error={!!errors.introducerSecondaryEmail}
+          errorMessage={errors.introducerSecondaryEmail?.message}
+          renderField={(error) => (
+            <TextField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                  inputMode: 'email',
+                },
+              }}
+              id={'introducerSecondaryEmail'}
+              error={error}
+              {...register('introducerSecondaryEmail')}
+            />
+          )}
+        />
+      </LayoutGrid>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+          <Typography variant={'h6'}>Bank Account Details</Typography>
+          <Typography color="text.secondary">
+            Add some text describing when these details are used by the system.
+          </Typography>
+        </LayoutGridItem>
+        <FieldWrapper
+          fieldId={'introducerBankAccountName'}
+          label={'Account Name'}
+          error={!!errors.introducerBankAccountName}
+          errorMessage={errors.introducerBankAccountName?.message}
+          renderField={(error) => (
+            <TextField id={'introducerBankAccountName'} {...register('introducerBankAccountName')} error={error} />
+          )}
+        />
+        <FieldWrapper
+          fieldId={'introducerBankAccountBsb'}
+          label={'BSB'}
+          error={!!errors.introducerBankAccountBsb}
+          errorMessage={errors.introducerBankAccountBsb?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'introducerBankAccountBsb'}
+              render={({ field: { ref, onChange, ...field } }) => (
+                <NumberFormatBase
+                  error={error}
+                  id={id}
+                  customInput={TextField}
+                  format={(value) => patternFormatter(value, { format: '### ###' }).trim()}
+                  inputRef={ref}
+                  onChange={(e) => {
+                    onChange?.(removeNonNumeric(e.target.value));
+                  }}
+                  {...field}
+                />
+              )}
+            />
+          )}
+        />
+        <FieldWrapper
+          fieldId={'introducerBankAccountNumber'}
+          label={'Account Number'}
+          error={!!errors.introducerBankAccountNumber}
+          errorMessage={errors.introducerBankAccountNumber?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'introducerBankAccountNumber'}
+              render={({ field: { ref, onChange, ...field } }) => (
+                <NumberFormatBase
+                  error={error}
+                  id={id}
+                  customInput={TextField}
+                  format={(value) => patternFormatter(value, { format: '#########' }).trim()}
+                  inputRef={ref}
+                  onChange={(e) => {
+                    onChange?.(removeNonNumeric(e.target.value));
+                  }}
+                  {...field}
+                />
+              )}
+            />
+          )}
+        />
+      </LayoutGrid>
+      <AbnLookupDrawer onSelected={handleSelectAbn} value={abnValue} />
+    </Stack>
+  );
+};

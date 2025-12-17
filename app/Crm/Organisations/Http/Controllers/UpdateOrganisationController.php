@@ -9,6 +9,7 @@ use App\Crm\Enum\IntroducerCategory;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Crm\Organisations\Http\Requests\UpdateOrganisationRequest;
 use App\Enums\TrustType;
+use App\Models\Application\Address;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\State;
@@ -30,6 +31,7 @@ class UpdateOrganisationController
                 legalName: $request->input('legalName'),
                 businessName: $request->input('businessName'),
             )
+            ->filter(fn ($item) => $item->id !== $organisation->id)
             ->isNotEmpty();
 
         $hasDuplicates = $checkForDuplicates
@@ -38,6 +40,7 @@ class UpdateOrganisationController
                 abn: $request->input('abn'),
                 acn: $request->input('acn'),
             )
+            ->filter(fn ($item) => $item->id !== $organisation->id)
             ->isNotEmpty();
 
         throw_if(
@@ -56,10 +59,10 @@ class UpdateOrganisationController
             'legal_name' => $request->input('legalName'),
             'business_name' => $request->input('businessName'),
             'website' => $request->input('website'),
-            'phone' => $request->has('phone')
+            'phone' => $request->filled('phone')
                 ? AustralianPhoneNumber::make($request->input('phone'))
                 : null,
-            'abn_registration_date' => $request->date('abnRegisterationDate'),
+            'abn_registration_date' => $request->date('abnRegistrationDate'),
             'gst_registration_date' => $request->date('gstRegistrationDate'),
             'business_background' => $request->input('businessBackground'),
             'introducer_agreement_type' => $request->enum('introducerAgreementType', IntroducerAgreementType::class),
@@ -72,17 +75,22 @@ class UpdateOrganisationController
             'introducer_bank_account_number' => $request->input('introducerBankAccountNumber'),
         ]);
 
-        $organisation->primaryBusinessLocation()->updateOrCreate(
-            attributes: ['id' => $organisation->primary_business_location_id],
-            values: [
-                'street_number' => $request->input('primaryBusinessLocation.streetNumber'),
-                'street_name' => $request->input('primaryBusinessLocation.streetName'),
-                'street_type' => $request->input('primaryBusinessLocation.streetType'),
-                'suburb' => $request->input('primaryBusinessLocation.suburb'),
-                'state' => State::whenFilled($request->input('primaryBusinessLocation.state')),
-                'postcode' => $request->input('primaryBusinessLocation.postcode'),
-            ]
-        );
+        if (! empty($request->array('primaryBusinessLocation'))) {
+            $primaryBusinessLocation = Address::updateOrCreate(
+                attributes: ['id' => $organisation->primary_business_location_id],
+                values: [
+                    'street_number' => $request->input('primaryBusinessLocation.streetNumber'),
+                    'street_name' => $request->input('primaryBusinessLocation.streetName'),
+                    'street_type' => $request->input('primaryBusinessLocation.streetType'),
+                    'suburb' => $request->input('primaryBusinessLocation.suburb'),
+                    'state' => State::whenFilled($request->input('primaryBusinessLocation.state')),
+                    'postcode' => $request->input('primaryBusinessLocation.postcode'),
+                ]
+            );
+
+            $organisation->primary_business_location_id = $primaryBusinessLocation->id;
+            $organisation->save();
+        }
 
         return response()->noContent();
     }

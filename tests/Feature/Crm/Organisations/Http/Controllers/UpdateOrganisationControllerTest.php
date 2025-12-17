@@ -78,7 +78,7 @@ it('updates an organisation successfully', function () {
         'acn' => '222222222',
         'website' => 'https://updated.com',
         'phone' => '0411111111',
-        'abnRegisterationDate' => '2022-01-01',
+        'abnRegistrationDate' => '2022-01-01',
         'gstRegistrationDate' => '2023-01-01',
         'businessBackground' => 'Updated background',
         'introducerAgreementType' => IntroducerAgreementType::PrivatePaid->value,
@@ -476,11 +476,11 @@ it('validates phone number format', function () {
 it('validates date formats', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
-        'abnRegisterationDate' => '2023-02-30', // Invalid date (February doesn't have 30 days)
+        'abnRegistrationDate' => '2023-02-30', // Invalid date (February doesn't have 30 days)
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['abnRegisterationDate']);
+        ->assertJsonValidationErrors(['abnRegistrationDate']);
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,

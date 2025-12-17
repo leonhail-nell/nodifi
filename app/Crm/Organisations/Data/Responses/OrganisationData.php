@@ -65,7 +65,7 @@ class OrganisationData extends Data
             abnRegistrationDate: $organisation->abn_registration_date,
             gstRegistrationDate: $organisation->gst_registration_date,
             website: $organisation->website ?: '',
-            phoneNumber: $organisation->phone?->formatted() ?: '',
+            phoneNumber: $organisation->phone?->value(),
             introducerPrimaryEmail: $organisation->introducer_primary_email ?: '',
             introducerSecondaryEmail: $organisation->introducer_secondary_email ?: '',
             introducerBankAccountName: $organisation->introducer_bank_account_name ?: '',

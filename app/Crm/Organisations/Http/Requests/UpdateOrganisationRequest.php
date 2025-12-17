@@ -57,13 +57,16 @@ class UpdateOrganisationRequest extends FormRequest
                 'string',
                 'url:http,https',
             ],
-            'abnRegisterationDate' => [
+            'abnRegistrationDate' => [
+                'nullable',
                 'date:Y-m-d',
             ],
             'gstRegistrationDate' => [
+                'nullable',
                 'date:Y-m-d',
             ],
             'phone' => [
+                'nullable',
                 new AustralianPhone(),
             ],
             'businessBackground' => [

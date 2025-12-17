@@ -75,7 +75,7 @@ it('returns the organisation', function () {
             ->abnRegistrationDate->toBe('2020-01-01')
             ->gstRegistrationDate->toBe('2020-02-02')
             ->website->toBe('https://foo.bar/example')
-            ->phoneNumber->toBe('0411 111 111')
+            ->phoneNumber->toBe('0411111111')
             ->introducerPrimaryEmail->toBe('primary@example.test')
             ->introducerSecondaryEmail->toBe('secondary@example.test')
             ->introducerBankAccountName->toBe('Bank Acc Name')
