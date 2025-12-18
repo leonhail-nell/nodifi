@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\Leads;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
@@ -42,6 +43,9 @@ class Lead extends Model implements FamResource
         'nodifi_crm_reference',
         'application_type',
         'loan_type',
+        'best_time_to_contact',
+        'purpose',
+        'source',
         'form',
         'form_version',
         'expanded',
@@ -101,6 +105,9 @@ class Lead extends Model implements FamResource
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
+        'best_time_to_contact' => Leads\BestTimeToContact::class,
+        'purpose' => Leads\Purpose::class,
+        'source' => Leads\Source::class,
         'form_version' => 'integer',
         'expanded' => 'integer',
         'should_expand' => 'boolean',

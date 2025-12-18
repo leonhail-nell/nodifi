@@ -14,6 +14,9 @@ class Schema extends BaseSchema
         return Arr::except(parent::getAttributes($resource), [
             'employer-name',
             'client-permission-given',
+            'best-time-to-contact',
+            'purpose',
+            'source',
         ]);
     }
 

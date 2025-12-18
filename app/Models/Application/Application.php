@@ -13,6 +13,7 @@ use App\Enums\TermSlug;
 use App\Exceptions\ApplicationException;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Crm\RelatedContact;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\Step;
 use App\Models\Flex\StepStatus;
@@ -1690,6 +1691,14 @@ class Application extends Model
         return $this->hasMany(Insight::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
+     */
+    public function relatedContacts(): HasMany
+    {
+        return $this->hasMany(RelatedContact::class);
+    }
+
     public function isClosed(): bool
     {
         return $this->status?->isClosedWon() || $this->status?->isClosedLost();
@@ -1755,6 +1764,16 @@ class Application extends Model
         return filled($this->loan)
             ? $this->loan
             : throw ApplicationException::hasNoLoan($this);
+    }
+
+    /**
+     * @throws \App\Exceptions\ApplicationException
+     */
+    public function leadOrFail(): Lead
+    {
+        return filled($this->lead)
+            ? $this->lead
+            : throw ApplicationException::hasNoLead($this);
     }
 
     protected function name(): Attribute

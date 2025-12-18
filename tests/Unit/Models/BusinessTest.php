@@ -13,6 +13,7 @@ use App\Models\Application\Liability;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Collection;
@@ -384,6 +385,22 @@ it('identifies whether a business has assets or liabilities', function () {
             ->create()
             ->hasAssetsOrLiabilities()
     )->toBeFalse();
+});
+
+it('can play multiple roles on the part tree', function () {
+    $business = Business::factory()
+        ->primaryCompanyBusiness()
+        ->create();
+
+    $business->parentParts()->save(
+        Part::factory()->create([
+            'priority' => 1,
+            'kind_id' => (string) PartKind::specialPurposeVehicle(),
+        ])
+    );
+
+    expect($business->roles->toArray())
+        ->toEqualCanonicalizing([Kinds\Part::applicant(), Kinds\Part::specialPurposeVehicle()]);
 });
 
 dataset('abnProvider', function () {

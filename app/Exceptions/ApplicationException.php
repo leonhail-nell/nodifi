@@ -80,4 +80,12 @@ final class ApplicationException extends Exception
             (string) $application->getKey(),
         ), 12);
     }
+
+    public static function hasNoLead(Application $application): self
+    {
+        return new self(sprintf(
+            'Application `%s` does not have an attached lead.',
+            (string) $application->getKey(),
+        ), 13);
+    }
 }

@@ -1,0 +1,252 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Crm\Deals\Enum\DealRole;
+use App\Enums\Leads;
+use App\Enums\ProductType;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Group;
+use App\Models\Application\Person;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
+use App\Models\Crm\RelatedContact;
+use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Values\AustralianPhoneNumber;
+use Illuminate\Testing\Fluent\AssertableJson;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $this->broker = $this->resolveActor('user');
+
+    $this->broker->groups()->attach($brokerGroup);
+    $this->broker->defaultGroup()->associate($brokerGroup);
+
+    actingAs($this->broker);
+});
+
+it('returns an enquiry summary', function () {
+    Date::setTestNow('2025-12-18');
+
+    $application = Application::factory()
+        ->withLoan()
+        ->withCompanyLead([
+            'source' => Leads\Source::PaidGoogle,
+            'purpose' => Leads\Purpose::MotorVehicle,
+            'best_time_to_contact' => Leads\BestTimeToContact::Lunchtime,
+        ])
+        ->create();
+
+    // Create an organisation in the CRM
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->broker->defaultGroup)
+        ->company()
+        ->create();
+
+    // Create a business applicant that is linked to the above organisation
+    $businessApplicant = Business::factory()
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Applicant Company',
+            'business_phone_number' => '1300000001',
+            'organisation_id' => $organisation->id,
+        ]);
+
+    AddApplicationPart::make($application)
+        ->add($businessApplicant)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    // Add some directors that are NOT linked to the CRM so these should show up in the Unlinked Applicants section.
+    // These should also show up in the Involved Parties section.
+    $director1 = Person::factory()
+        ->create([
+            'first_name' => 'Director',
+            'middle_name' => null,
+            'last_name' => 'One',
+            'mobile_phone' => '0400000001',
+            'email' => 'director.one@person.test',
+        ]);
+
+    $director2 = Person::factory()
+        ->create([
+            'first_name' => 'Director',
+            'middle_name' => null,
+            'last_name' => 'Two',
+            'mobile_phone' => '0400000002',
+            'email' => 'director.two@person.test',
+        ]);
+
+    AddApplicationPart::make($application)
+        ->add($director1)
+        ->to($businessApplicant)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add($director2)
+        ->to($businessApplicant)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    // Now let's add a business that is a guarantor for the first
+    $trustApplicant = Business::factory()
+        ->trust()
+        ->create([
+            'business_legal_name' => 'Trust Company',
+            'business_phone_number' => '1300000003',
+            'abn_number' => '12345678910',
+        ]);
+
+    AddApplicationPart::make($application)
+        ->add($trustApplicant)
+        ->to($businessApplicant)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    // Now we also want to add one of the directors as a trustee of the trust
+    AddApplicationPart::make($application)
+        ->add($director2)
+        ->to($trustApplicant)
+        ->as(Kinds\Part::trustee())
+        ->save();
+
+    $individualRelatedContact = Individual::factory()
+        ->ownedByBrokerGroup($this->broker->defaultGroup)
+        ->create([
+            'first_name' => 'Accountant',
+            'middle_name' => null,
+            'preferred_name' => null,
+            'last_name' => 'One',
+            'email' => 'accountant.one@individual.test',
+            'phone' => AustralianPhoneNumber::make('0400000003'),
+        ]);
+
+    $organisationRelatedContact = Organisation::factory()
+        ->ownedByBrokerGroup($this->broker->defaultGroup)
+        ->create([
+            'legal_name' => 'Supplier Organisation',
+            'phone' => AustralianPhoneNumber::make('1300000002'),
+        ]);
+
+    RelatedContact::create([
+        'application_id' => $application->id,
+        'individual_id' => $individualRelatedContact->id,
+        'roles' => collect([DealRole::Accountant, DealRole::FinancialPlanner]),
+    ]);
+
+    RelatedContact::create([
+        'application_id' => $application->id,
+        'organisation_id' => $organisationRelatedContact->id,
+        'roles' => collect([DealRole::Supplier]),
+    ]);
+
+    getJson(
+        uri: route('api.v2.deals.enquiry-summary', [
+            'application' => $application->guid,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->where('leadPurpose', Leads\Purpose::MotorVehicle->value)
+            ->where('enquiryAmount.value', '50000.00')
+            ->where('loanType', ProductType::Unsecured->value)
+            ->where('originalLeadSource', Leads\Source::PaidGoogle->value)
+            ->where('bestTimeToContact', Leads\BestTimeToContact::Lunchtime->value)
+            ->where('numberOfAttempts', 0)
+            ->where('createdDate', '2025-12-18')
+            ->where('closedDate', null)
+            ->where('lastUpdatedDate', '2025-12-18')
+            ->has('latestNote', fn (AssertableJson $json) => $json
+                ->where('heading', 'Test Note')
+                ->where('body', 'Test Note Body')
+                ->where('author', 'Test Author')
+                ->where('createdAt', '2025-12-18')
+            )
+            ->has('unlinkedApplicants', fn (AssertableJson $json) => $json
+                ->has(0, fn (AssertableJson $json) => $json
+                    ->where('applicantType', ApplicantType::person()->value)
+                    ->has('id')
+                    ->where('name', 'Director One')
+                    ->where('phone', '0400000001')
+                    ->where('email', 'director.one@person.test')
+                )
+                ->has(1, fn (AssertableJson $json) => $json
+                    ->where('applicantType', ApplicantType::person()->value)
+                    ->has('id')
+                    ->where('name', 'Director Two')
+                    ->where('phone', '0400000002')
+                    ->where('email', 'director.two@person.test')
+                )
+                ->has(2, fn (AssertableJson $json) => $json
+                    ->where('applicantType', ApplicantType::business()->value)
+                    ->has('id')
+                    ->where('name', 'Trust Company')
+                    ->where('businessType', Kinds\Business::trust()->value)
+                    ->where('abn', '12345678910')
+                )
+            )
+            ->has('involvedParties', fn (AssertableJson $json) => $json
+                ->has(0, fn (AssertableJson $json) => $json
+                    ->where('partyType', ApplicantType::business()->value)
+                    ->has('id')
+                    ->where('name', 'Applicant Company')
+                    ->where('roles', [Kinds\Part::applicant()->value])
+                    ->where('phone', '1300000001')
+                    ->where('email', null)
+                )
+                ->has(1, fn (AssertableJson $json) => $json
+                    ->where('partyType', ApplicantType::person()->value)
+                    ->has('id')
+                    ->where('name', 'Director One')
+                    ->where('roles', [Kinds\Part::director()->value])
+                    ->where('phone', '0400000001')
+                    ->where('email', 'director.one@person.test')
+                )
+                ->has(2, fn (AssertableJson $json) => $json
+                    ->where('partyType', ApplicantType::person()->value)
+                    ->has('id')
+                    ->where('name', 'Director Two')
+                    ->where('roles', [Kinds\Part::director()->value, Kinds\Part::trustee()->value])
+                    ->where('phone', '0400000002')
+                    ->where('email', 'director.two@person.test')
+                )
+                ->has(3, fn (AssertableJson $json) => $json
+                    ->where('partyType', ApplicantType::business()->value)
+                    ->has('id')
+                    ->where('name', 'Trust Company')
+                    ->where('roles', [Kinds\Part::guarantor()->value])
+                    ->where('phone', '1300000003')
+                    ->where('email', null))
+            )
+            ->has('relatedContacts', fn (AssertableJson $json) => $json
+                ->has(0, fn (AssertableJson $json) => $json
+                    ->has('id')
+                    ->where('name', 'Accountant One')
+                    ->where('roles', [DealRole::Accountant->value, DealRole::FinancialPlanner->value])
+                    ->where('phone', '0400000003')
+                    ->where('email', 'accountant.one@individual.test')
+                )
+                ->has(1, fn (AssertableJson $json) => $json
+                    ->has('id')
+                    ->where('name', 'Supplier Organisation')
+                    ->where('roles', [DealRole::Supplier->value])
+                    ->where('phone', '1300000002')
+                    ->where('email', null)
+                )
+            )
+        );
+});

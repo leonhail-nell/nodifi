@@ -1518,3 +1518,14 @@ it('returns the latest non-void document collection request', function () {
 
     expect($person->active_document_collection_request->id)->toBe($latestActiveRequest->id);
 });
+
+it('can play multiple roles on the part tree', function () {
+    $person = Person::factory()
+        ->applicant()
+        ->director()
+        ->keyContact()
+        ->create();
+
+    expect($person->roles->toArray())
+        ->toEqualCanonicalizing([Kinds\Part::applicant(), Kinds\Part::director(), Kinds\Part::keyContact()]);
+});

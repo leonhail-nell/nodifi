@@ -21,6 +21,8 @@ use RuntimeException;
  * @property-read \App\Models\Crm\Organisation|null $organisation
  * @property-read \App\Models\Crm\Individual|\App\Models\Crm\Organisation $contact
  * @property-read \Illuminate\Support\Collection<\App\Crm\Deals\Enum\DealRole> $roles
+ * @property-read \App\Values\AustralianPhoneNumber|null $phone
+ * @property-read string|null $email
  */
 class RelatedContact extends Model implements FamResource
 {
@@ -98,5 +100,24 @@ class RelatedContact extends Model implements FamResource
 
             throw new RuntimeException('No individual or organisation found for this related contact.');
         });
+    }
+
+    protected function phone(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            filled($this->individual) => $this->individual->phone,
+            filled($this->organisation) => $this->organisation->phone,
+            default => null,
+        }
+        );
+    }
+
+    protected function email(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            filled($this->individual) => $this->individual->email,
+            default => null,
+        }
+        );
     }
 }

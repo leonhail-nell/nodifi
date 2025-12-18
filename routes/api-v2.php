@@ -54,11 +54,7 @@ use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\Crm\Collections\Http\Controllers as Collections;
-use App\Crm\Deals\Http\Controllers\CreateRelatedContactController;
-use App\Crm\Deals\Http\Controllers\RemoveRelatedContactController;
-use App\Crm\Deals\Http\Controllers\SearchIndividualsController;
-use App\Crm\Deals\Http\Controllers\SearchOrganisationsController;
-use App\Crm\Deals\Http\Controllers\UpdateRelatedContactController;
+use App\Crm\Deals\Http\Controllers as Deals;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\Crm\Individuals\Http\Controllers\ArchiveIndividualController;
@@ -747,17 +743,19 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::middleware(RequireCrmAccess::class)->prefix('deals')->name('deals.')->group(function () {
         Route::prefix('{application:guid}')->group(function () {
+            Route::get('enquiry-summary', Deals\GetEnquirySummaryController::class)->name('enquiry-summary');
+
             Route::prefix('related-contacts')->name('related-contacts.')->group(function () {
-                Route::get('search/individuals', SearchIndividualsController::class)->name('search.individuals')
+                Route::get('search/individuals', Deals\SearchIndividualsController::class)->name('search.individuals')
                     ->middleware(AuthorizeCrmEntity::class.':'.Individual::class);
 
-                Route::get('search/organisations', SearchOrganisationsController::class)->name('search.organisations')
+                Route::get('search/organisations', Deals\SearchOrganisationsController::class)->name('search.organisations')
                     ->middleware(AuthorizeCrmEntity::class.':'.Organisation::class);
 
-                Route::post('/', CreateRelatedContactController::class)->name('store');
-                Route::patch('{relatedContact}', UpdateRelatedContactController::class)->name('update')
+                Route::post('/', Deals\CreateRelatedContactController::class)->name('store');
+                Route::patch('{relatedContact}', Deals\UpdateRelatedContactController::class)->name('update')
                     ->can('update', 'relatedContact');
-                Route::delete('{relatedContact}', RemoveRelatedContactController::class)->name('destroy')
+                Route::delete('{relatedContact}', Deals\RemoveRelatedContactController::class)->name('destroy')
                     ->can('delete', 'relatedContact');
             });
         });

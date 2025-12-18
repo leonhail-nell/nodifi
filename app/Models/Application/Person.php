@@ -1218,4 +1218,26 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
             },
         );
     }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Nodifi\Enum\Kinds\Part>, never>
+     */
+    protected function roles(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->parentParts
+            ->map(fn (Part $part) => $part->kind_type)
+            ->unique()
+            ->filter()
+            ->values()
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     */
+    protected function isLinkedToCrm(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->individual));
+    }
 }

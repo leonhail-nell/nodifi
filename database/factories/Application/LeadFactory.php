@@ -2,6 +2,9 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\Leads\BestTimeToContact;
+use App\Enums\Leads\Purpose;
+use App\Enums\Leads\Source;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
@@ -21,6 +24,9 @@ class LeadFactory extends Factory
             'application_id' => Application::factory(),
             'application_type' => 'Consumer - Individual',
             'loan_type' => 'Asset Finance',
+            'best_time_to_contact' => BestTimeToContact::Lunchtime,
+            'purpose' => Purpose::MotorVehicle,
+            'source' => Source::ReferralAssetFinanceExchange,
             'form' => (string) Form::startQuote(),
             'form_version' => 1,
             'finance_for_business_purposes' => null,
