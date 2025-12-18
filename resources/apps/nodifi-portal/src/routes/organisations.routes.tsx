@@ -37,6 +37,10 @@ export const organisationsRoutes = (): RouteObject[] => [
             lazy: async () =>
               await import('@nodifi/pages/NewCRM/Organisations/Relationships.page').then(convertModule()),
           },
+          {
+            path: paths.organisations.organisation.notes.path,
+            lazy: async () => await import('@nodifi/pages/NewCRM/Organisations/Notes.page').then(convertModule()),
+          },
         ],
       },
     ],

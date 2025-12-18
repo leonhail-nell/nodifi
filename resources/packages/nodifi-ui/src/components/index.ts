@@ -652,6 +652,7 @@ export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { NewCrmTabs } from './NewCRM/NewCrmTabs.component';
 export { NotesList } from './NewCRM/NotesList.component';
+export { OrganisationNotesList } from './NewCRM/OrganisationNotesList.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { OrganisationTabs } from './NewCRM/Organisations/OrganisationTabs.component';
