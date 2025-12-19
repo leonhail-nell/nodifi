@@ -51,15 +51,10 @@ class SyncReportData
             ])
             ->values();
 
-        /** @var \Illuminate\Support\Collection<\App\Models\Application\Person> $spvPeople */
         $spvPeople = $creditPaper
             ->application
             ->loanOrFail()
-            ->childParts
-            ->filter->isPeople()
-            ->reject->isKeyContact()
-            ->map->child
-            ->values();
+            ->peopleRoots();
 
         if (is_null($creditPaper->getRawOriginal('report_data'))) {
             $creditPaper->report_data = CreditPaperReportData::fromCommercialEnquiry($creditPaper->application->commercialEnquiry);

@@ -207,8 +207,12 @@ export const NavigationSidebar = () => {
       return `/v2/applications/${application?.guid}/individual/guarantor`;
     }
 
+    if (isConsolidatedGroup) {
+      return `/v2/applications/${application?.guid}/commercial/discovery/role-tree/consolidated-group`;
+    }
+
     return `/v2/applications/${application?.guid}/${isCommercial ? 'commercial/discovery' : 'business/entity-structure'}`;
-  }, [application?.guid, isCommercial, isIndividualForBusiness]);
+  }, [application?.guid, isCommercial, isConsolidatedGroup, isIndividualForBusiness]);
 
   const handleNodeClickBack = useCallback(() => navigate(backPathName), [navigate, backPathName]);
 

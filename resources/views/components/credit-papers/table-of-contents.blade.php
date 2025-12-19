@@ -8,7 +8,7 @@
         <li><a href="#toc-contents">Contents</a></li>
 
         @if($hasBrokerContactDetails)
-            <li><a href="#toc-broker-details">Broker Contact Details</a></li>
+            <li><a href="#toc-broker-details">Broker Details</a></li>
         @endif
 
         @if($hasIntroduction)
@@ -24,21 +24,25 @@
         @endif
 
         @if ($hasEntityStructures)
-            <li><a href="#toc-entity-structure">Business Structure</a></li>
+            <li><a href="#toc-entity-structure">Structure</a></li>
         @endif
 
         @if ($hasProposedFacilities)
             <li><a href="#toc-proposed-facilities">Proposed Facilities</a></li>
         @endif
 
-        @if ($hasBusinesses) 
+        @if ($hasDetails)
             <li>
-                <a href="#toc-business-details">Business Details</a>
+                <a href="#toc-entities-with-scorecards">Details</a>
                 <ul>
-                    @foreach($businessDetails as $details)
-                        @continue(! ($details->shouldDisplayBusiness()))
+                    @foreach($entities as $entity)
+                        @php
+                            $details = $businessDetails->firstWhere('id', $entity->id);
+                        @endphp
 
-                        <li><a href="#toc-business-details-{{ $details->id }}">{{ $businesses->find($details->id)?->name ?: 'Business' }}</a></li>
+                        @continue(! $details || ! $details->shouldDisplayData())
+
+                        <li><a href="#toc-entities-with-scorecards-{{ $entity->id }}">{{ $entity->display_name ?: 'Entity' }}</a></li>
                     @endforeach
                 </ul>
             </li>

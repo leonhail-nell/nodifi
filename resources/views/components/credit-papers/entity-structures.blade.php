@@ -1,7 +1,7 @@
 <section id="toc-entity-structure" class="consolidated-group">
     <div class="section-header">
         <p>Overview</p>
-        <h1>Business Structure</h1>
+        <h1>Structure</h1>
     </div>
 
     @if($primaryBorrowerRoleTree)

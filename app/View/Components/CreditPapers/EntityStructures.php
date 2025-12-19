@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\View\Components\CreditPapers;
 
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
-use App\Data\CreditPapers\BusinessStructureTreeNodeData;
 use App\Models\Application\CreditPaper;
 use App\Models\Application\Part;
 use App\View\Components\ApexTree\Node as ApexTreeData;
@@ -24,28 +23,17 @@ class EntityStructures extends Component
 
     public function render(): View|Closure|string
     {
-        $enabledParts = Part::findMany(
-            $this
-                ->creditPaper
-                ->report_data
-                ->businessStructureTree
-                ->structures
-                ?->toCollection()
-                ->filter(fn (BusinessStructureTreeNodeData $node) => $node->enabled)
-                ->pluck('id')
-                ->all() ?? []
-        );
-
-        $primaryBorrower = $enabledParts->first(fn (Part $part) => $part->isApplicant());
-        $otherStructures = $enabledParts->filter(fn (Part $part) => $part->isSpecialPurposeVehicle());
+        [$primaryBorrower, $otherStructures] = $this
+            ->primaryPartStructures($this->creditPaper)
+            ->partition->isApplicant();
 
         return view('components.credit-papers.entity-structures', [
-            'primaryBorrowerRoleTree' => $primaryBorrower
+            'primaryBorrowerRoleTree' => filled($primary = $primaryBorrower?->first())
                 ? $this
-                    ->buildApexTreeData($primaryBorrower)
+                    ->buildApexTreeData($primary)
                     ->withRootNodeColours('#7f7f7f', '#ffffff')
                 : null,
-            'otherStructuresRoleTree' => $otherStructures->map($this->buildApexTreeData(...)),
+            'otherStructuresRoleTree' => $otherStructures?->map($this->buildApexTreeData(...)),
         ]);
     }
 

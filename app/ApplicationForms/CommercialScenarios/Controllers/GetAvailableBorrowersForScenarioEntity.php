@@ -27,11 +27,7 @@ final readonly class GetAvailableBorrowersForScenarioEntity
             ->businesses()
             ->concat($application
                 ->loanOrFail()
-                ->childParts
-                ->filter->isPeople()
-                ->reject->isKeyContact()
-                ->map->child
-                ->values()
+                ->peopleRoots()
             )
             ->reject(fn (Person|Business $entity) => $entitiesAlreadyUsed->contains($entity))
             ->sortBy('name')

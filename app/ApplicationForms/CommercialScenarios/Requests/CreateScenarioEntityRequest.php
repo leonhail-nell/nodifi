@@ -80,10 +80,8 @@ class CreateScenarioEntityRequest extends FormRequest
             Application::whereKey($application)
                 ->firstOrFail()
                 ->loanOrFail()
-                ->childParts
-                ->filter->isPeople()
-                ->reject->isKeyContact()
-                ->doesntContain('child_partable_id', $this->input('personId')),
+                ->peopleRoots()
+                ->doesntContain('id', $this->input('personId')),
             ValidationException::withMessages([
                 'personId' => 'The provided person is not a root node and cannot be used for a commercial scenario entity.',
             ])

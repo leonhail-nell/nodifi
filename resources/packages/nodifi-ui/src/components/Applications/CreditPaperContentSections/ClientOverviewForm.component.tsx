@@ -35,7 +35,7 @@ export const ClientOverviewForm = () => {
       <Stack spacing={2}>
         <LayoutGrid breakPoints={{ xs: 12, sm: 4 }} spacing={2}>
           <ContainedCheckbox
-            label={'Primary borrower details'}
+            label={'Primary Borrower Details'}
             control={control}
             name={'clientOverview.showPrimaryBorrowerDetails'}
             checked={clientOverview.showPrimaryBorrowerDetails}

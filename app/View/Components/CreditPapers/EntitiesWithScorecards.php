@@ -10,7 +10,7 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class Businesses extends Component
+class EntitiesWithScorecards extends Component
 {
     use InteractsWithCreditPaperReports;
 
@@ -20,13 +20,13 @@ class Businesses extends Component
 
     public function render(): View|Closure|string
     {
-        if (! $this->shouldDisplayBusinesses($this->creditPaper)) {
+        if (! $this->shouldDisplayDetails($this->creditPaper)) {
             return '';
         }
 
-        return view('components.credit-papers.businesses', [
-            'businessDetails' => $this->creditPaper->report_data->businessDetails,
-            'businesses' => $this->creditPaper->application->businesses,
+        return view('components.credit-papers.entities-with-scorecards', [
+            'entities' => $this->entitiesWithScorecards($this->creditPaper),
+            'entityDetails' => $this->displayableDetails($this->creditPaper)->keyBy('id'),
         ]);
     }
 }

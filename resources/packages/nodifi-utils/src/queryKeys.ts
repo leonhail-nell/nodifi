@@ -63,6 +63,11 @@ export const queryKeys = {
         all: (application: string) => [...queryKeys.applications.show(application), 'forms', 'expenses'] as const,
         living: (application: string) => [...queryKeys.applications.forms.expenses.all(application), 'living'] as const,
       },
+      calculators: {
+        all: (application: string) => [...queryKeys.applications.show(application), 'forms', 'calculators'] as const,
+        availableScorecards: (application: string) =>
+          [...queryKeys.applications.show(application), 'forms', 'calculators', 'available-scorecards'] as const,
+      },
     },
     enablement: {
       all: (application: string) => [...queryKeys.applications.show(application), 'enablement'] as const,

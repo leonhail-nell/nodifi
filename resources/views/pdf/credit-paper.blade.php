@@ -44,7 +44,7 @@
     </x-credit-papers.section>
 
     <x-credit-papers.section :section="$sections->businessDetails">
-        <x-credit-papers.businesses :credit-paper="$creditPaper" />
+        <x-credit-papers.entities-with-scorecards :credit-paper="$creditPaper" />
     </x-credit-papers.section>
 
     <x-credit-papers.annexures-title :credit-paper="$creditPaper" />

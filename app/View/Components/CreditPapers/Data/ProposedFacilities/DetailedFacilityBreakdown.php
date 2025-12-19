@@ -41,7 +41,7 @@ final readonly class DetailedFacilityBreakdown
     {
         return new self(
             key: $facility->key,
-            businessName: $facility->commercialScenarioEntity?->business?->name ?: '-',
+            businessName: $facility->commercialScenarioEntity?->entity?->display_name ?: '-',
             type: $facility->type->toLabel(),
             existingLender: $facility->existing_lender ?: '-',
             existingProductType: $facility->existing_product && $facility->existing_product !== Product::Other ? $facility->existing_product->value : '-',

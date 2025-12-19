@@ -75,7 +75,7 @@ export const PersonalDetailsForm = ({ showSoleTrader = false }: PersonalDetailsF
         </LayoutGridItem>
 
         {showSoleTrader && (
-          <Stack spacing={2}>
+          <LayoutGridItem breakPoints={{ xs: 12 }} spacing={2}>
             <Typography variant={'h4'}>Sole Trader</Typography>
 
             <FormControlLabel
@@ -83,7 +83,7 @@ export const PersonalDetailsForm = ({ showSoleTrader = false }: PersonalDetailsF
               control={<CheckboxField control={control} name={'personalDetails.isSoleTrader'} />}
               sx={{ ml: 1 }}
             />
-          </Stack>
+          </LayoutGridItem>
         )}
       </LayoutGrid>
     </Stack>

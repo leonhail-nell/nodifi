@@ -16,6 +16,7 @@ import {
   useUpdateBusinessDetails,
   useValidatedParams,
 } from '@nodifi/ui';
+import { useIsMutating } from '@tanstack/react-query';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
@@ -24,11 +25,17 @@ const RoleTreeEditPersonBusinessDetails = () => {
   const { addNotification } = useNotifications();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { data: node } = useNode(application, nodeId);
+  const isUpdatingUser = useIsMutating({
+    mutationKey: ['useUpdatePerson'],
+  });
   const {
     data: businessDetails,
     isSuccess,
     isFetching,
-  } = useBusinessDetails(application, node?.entity.id, { useErrorBoundary: true });
+  } = useBusinessDetails(application, node?.entity.id, {
+    useErrorBoundary: true,
+    enabled: isUpdatingUser === 0,
+  });
   const { mutate: updateBusinessDetails } = useUpdateBusinessDetails({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved business details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save business details' }),

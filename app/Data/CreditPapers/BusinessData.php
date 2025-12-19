@@ -41,7 +41,7 @@ class BusinessData extends Data
         );
     }
 
-    public function shouldDisplayBusiness(): bool
+    public function shouldDisplayData(): bool
     {
         return $this->details
             || $this->financialScorecard

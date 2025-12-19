@@ -27,7 +27,7 @@ class TableOfContents extends Component
             'hasClientOverview' => $this->creditPaper->report_data->sections?->clientOverview->enabled ?? true,
             'hasConsolidatedGroup' => $this->shouldDisplayConsolidatedGroup($this->creditPaper),
             'hasEntityStructures' => $this->shouldDisplayEntityStructures($this->creditPaper),
-            'hasBusinesses' => $this->shouldDisplayBusinesses($this->creditPaper),
+            'hasDetails' => $this->shouldDisplayDetails($this->creditPaper),
             'hasProposedFacilities' => $this->shouldDisplayProposedFacilities($this->creditPaper),
             'hasAnnexures' => $this->shouldDisplayCalculators($this->creditPaper)
                 || $this->shouldDisplayPeople($this->creditPaper)
@@ -37,8 +37,8 @@ class TableOfContents extends Component
             'hasFormulas' => $this->shouldDisplayFormulasPage($this->creditPaper),
             // data
             'consolidatedGroupName' => $this->creditPaper->application->loan->consolidated_group_name ?? 'Consolidated Group',
-            'businessDetails' => $this->creditPaper->report_data->businessDetails,
-            'businesses' => $this->creditPaper->application->businesses,
+            'businessDetails' => $this->displayableDetails($this->creditPaper),
+            'entities' => $this->entitiesWithScorecards($this->creditPaper),
             'calculators' => $this->displayableCalculators($this->creditPaper),
         ]);
     }

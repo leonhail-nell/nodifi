@@ -12,6 +12,7 @@ export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) =
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: ['useUpdatePerson'],
     mutationFn: ({
       application,
       person,

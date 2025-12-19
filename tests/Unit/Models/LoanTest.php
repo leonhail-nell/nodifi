@@ -1059,6 +1059,44 @@ it('returns empty collection when no key contacts are attached', function () {
         ->toBeEmpty();
 });
 
+it('returns collection of people root entities which are attached', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    expect($application->loan->peopleRoots())
+        ->toHaveCount(2);
+});
+
+it('returns empty collection when no applicable root entities are attached', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    expect($application->loan->peopleRoots())
+        ->toBeEmpty();
+});
+
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
 

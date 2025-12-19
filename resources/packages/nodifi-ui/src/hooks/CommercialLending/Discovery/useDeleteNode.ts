@@ -16,6 +16,9 @@ export const useDeleteNode = () => {
       });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.details(application ?? '') });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.clientPortal(application ?? '') });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.calculators.availableScorecards(application ?? ''),
+      });
     },
   });
 };

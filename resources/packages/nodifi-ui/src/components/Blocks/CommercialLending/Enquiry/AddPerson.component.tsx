@@ -119,7 +119,7 @@ export const AddPerson = ({
           )}
 
           {showSoleTrader && !!personId && (
-            <Stack spacing={2}>
+            <LayoutGridItem breakPoints={{ xs: 12 }} spacing={2}>
               <Typography variant={'h4'}>Sole Trader</Typography>
 
               <FormControlLabel
@@ -127,7 +127,7 @@ export const AddPerson = ({
                 control={<CheckboxField control={control} name={'personalDetails.isSoleTrader'} />}
                 sx={{ ml: 1 }}
               />
-            </Stack>
+            </LayoutGridItem>
           )}
         </Stack>
       ) : (

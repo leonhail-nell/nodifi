@@ -6,12 +6,17 @@ namespace App\View\Components\CreditPapers\Concerns;
 
 use App\Calculators\Enums\CalculatorType;
 use App\Data\CreditPapers\BusinessData;
+use App\Data\CreditPapers\BusinessStructureTreeNodeData;
 use App\Data\CreditPapers\CalculatorData;
 use App\Data\CreditPapers\FeasibilityPdfData;
 use App\Data\CreditPapers\PersonData;
+use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CreditPaper;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
+use App\Nodifi\Support\PartTree\PartTree;
 use Illuminate\Support\Collection;
 
 trait InteractsWithCreditPaperReports
@@ -65,6 +70,60 @@ trait InteractsWithCreditPaperReports
             ));
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Data\CreditPapers\BusinessData>
+     */
+    protected function displayableDetails(CreditPaper $creditPaper): Collection
+    {
+        return collect($creditPaper->report_data->businessDetails->toCollection())
+            ->concat(collect($creditPaper->report_data->spvDetails)->map(BusinessData::fromArray(...)))
+            ->values();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Person|\App\Models\Application\Business>
+     */
+    protected function entitiesWithScorecards(CreditPaper $creditPaper): Collection
+    {
+        $spvPeople = $creditPaper
+            ->application
+            ->loanOrFail()
+            ->peopleRoots();
+
+        return PartTree::make($creditPaper->application)->businesses()
+            ->concat($spvPeople)
+            ->sortBy(fn (Business|Person $entity) => [
+                (($entity instanceof Business && $entity->isPrimaryBusiness()) || ($entity instanceof Person && $entity->isPrimaryApplicant())) ? 0 : 1,
+                $entity->display_name,
+            ])
+            ->values();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Part>
+     */
+    protected function primaryPartStructures(CreditPaper $creditPaper): Collection
+    {
+        $businessStructure = $creditPaper
+            ->report_data
+            ->businessStructureTree
+            ->structures
+            ?->toCollection() ?: collect();
+
+        return Part::findMany($businessStructure->concat(
+            $creditPaper
+                ->report_data
+                ->peopleStructureTree
+                ->structures
+                ?->toCollection()
+                ?: collect()
+        )
+            ->filter(fn (BusinessStructureTreeNodeData $part) => $part->enabled)
+            ->pluck('id')
+            ->all() ?: []
+        );
+    }
+
     protected function displayableScenario(CreditPaper $creditPaper): ?CommercialScenario
     {
         /** @var \App\Models\Application\CommercialScenario|null $scenario */
@@ -89,10 +148,10 @@ trait InteractsWithCreditPaperReports
             ->isNotEmpty() && $creditPaper->report_data->sections->peopleDetails?->enabled;
     }
 
-    protected function shouldDisplayBusinesses(CreditPaper $creditPaper): bool
+    protected function shouldDisplayDetails(CreditPaper $creditPaper): bool
     {
-        return collect($creditPaper->report_data->businessDetails->toCollection())
-            ->filter->shouldDisplayBusiness()
+        return $this->displayableDetails($creditPaper)
+            ->filter->shouldDisplayData()
             ->filter(fn (BusinessData $data) => filled($creditPaper->application->businesses->find($data->id)))
             ->isNotEmpty() && $creditPaper->report_data->sections->businessDetails?->enabled;
     }

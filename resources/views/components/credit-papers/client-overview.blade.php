@@ -22,8 +22,27 @@
                     <dd>{{ $primaryBorrower->current_address->fullAddress() }}</dd>
                 </div>
             @endif
+        </dl>
 
+        @if ($primaryBorrower->mobile_phone || $primaryBorrower->email)
+            <dl class="row">
+                @if ($primaryBorrower->mobile_phone)
+                    <div class="col-3 mb-3">
+                        <dt>Phone Number</dt>
+                        <dd>{{ \App\Values\AustralianPhoneNumber::make($primaryBorrower->mobile_phone)->formatted() }}</dd>
+                    </div>
+                @endif
 
+                @if ($primaryBorrower->email)
+                    <div class="col-3 mb-3">
+                        <dt>Email</dt>
+                        <dd>{{ $primaryBorrower->email }}</dd>
+                    </div>
+                @endif
+            </dl>
+        @endif
+
+        <dl class="row">
             @if ($primaryBorrower->website)
                 <div class="col-12 mb-3">
                     <dt>Website</dt>

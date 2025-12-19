@@ -612,6 +612,23 @@ class Loan extends Model
             ->values();
     }
 
+    /**
+     * Get any root people entities which are attached to this loan.
+     *
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     */
+    public function peopleRoots(): Collection
+    {
+        $this->loadMissing('childParts.child');
+
+        return $this
+            ->childParts
+            ->reject->isKeyContact()
+            ->map->child
+            ->filter(fn ($child) => $child instanceof Person)
+            ->values();
+    }
+
     protected function totalNaf(): Attribute
     {
         return Attribute::make(
