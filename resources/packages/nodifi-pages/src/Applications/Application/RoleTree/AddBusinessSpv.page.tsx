@@ -30,7 +30,7 @@ const AddBusinessSpv = () => {
   const { addNotification } = useNotifications();
   const { mutate: addSpvMutation, isPending } = useAddSpv();
   const navigate = useNavigate();
-  const existingBusinesses = useExistingBusinesses(application);
+  const existingBusinesses = useExistingBusinesses({ application, excludeRootBusinesses: true });
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: AddSPVFormDefaults,

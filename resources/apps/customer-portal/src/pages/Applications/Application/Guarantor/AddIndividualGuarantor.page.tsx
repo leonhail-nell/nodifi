@@ -32,7 +32,7 @@ const AddIndividualGuarantor = () => {
 
   const { mutate: addIndividualGuarantor, isPending } = useAddIndividualGuarantor();
   const { addNotification } = useNotifications();
-  const { data: existingPeople } = useExistingPeople(application);
+  const { data: existingPeople } = useExistingPeople({ application });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),

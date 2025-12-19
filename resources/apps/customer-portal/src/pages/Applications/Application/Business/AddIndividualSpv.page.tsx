@@ -30,7 +30,7 @@ const AddIndividualSpv = () => {
   });
   const { mutate, isPending } = useAddIndividualSpv();
   const { addNotification } = useNotifications();
-  const { data: existingPeople } = useExistingPeople(application);
+  const { data: existingPeople } = useExistingPeople({ application, excludeRootPeople: true });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),

@@ -30,7 +30,7 @@ const AddPrimaryEntity = () => {
   const { mutate: addPrimaryEntity, isLoading: addPrimaryEntityIsLoading } = useAddPrimaryBorrower();
   const { mutate: editPrimaryEntity, isLoading: editPrimaryEntityIsLoading } = useEditPrimaryEntity();
   const { addNotification } = useNotifications();
-  const existingBusinesses = useExistingBusinesses(application);
+  const existingBusinesses = useExistingBusinesses({ application });
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: AddPrimaryBorrowerFormDefaults,

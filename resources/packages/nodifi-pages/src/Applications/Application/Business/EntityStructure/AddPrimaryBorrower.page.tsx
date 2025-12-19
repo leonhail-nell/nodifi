@@ -26,7 +26,7 @@ const AddPrimaryBorrower = () => {
   const { data: primaryBorrower, isFetching, isSuccess } = useGetPrimaryBorrower(application);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
-  const existingBusinesses = useExistingBusinesses(application);
+  const existingBusinesses = useExistingBusinesses({ application });
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: AddPrimaryBorrowerFormDefaults,

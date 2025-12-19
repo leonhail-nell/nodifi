@@ -8,7 +8,9 @@ use App\ApplicationForms\RoleTree\Controllers\GetBusinessesController;
 use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -137,6 +139,51 @@ describe(GetBusinessesController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json())->toHaveCount(1);
+            });
+    });
+
+    it('allows a flag to remove any root businesses from the results', function () {
+        $this->application->businesses()->saveMany(
+            Business::factory()->trust()->createMany(2)
+        );
+
+        AddApplicationPart::make($this->application)
+            ->add(Business::factory()
+                ->withAddress()
+                ->create()
+            )
+            ->toLoan()
+            ->as(Kinds\Part::applicant())
+            ->save();
+
+        AddApplicationPart::make($this->application)
+            ->add(Business::factory()
+                ->withAddress()
+                ->create()
+            )
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        AddApplicationPart::make($this->application)
+            ->add(Business::factory()
+                ->withAddress()
+                ->create()
+            )
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.businesses', [
+                'excludeRootBusinesses' => true,
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->toHaveCount(2);
             });
     });
 });

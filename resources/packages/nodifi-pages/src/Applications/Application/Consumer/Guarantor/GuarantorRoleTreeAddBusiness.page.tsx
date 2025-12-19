@@ -24,7 +24,7 @@ const GuarantorRoleTreeAddBusiness = () => {
   const navigate = useNavigate();
   const { mutate: addGuarantorMutation, isLoading } = useAddGuarantor();
   const notifications = useNotifications();
-  const existingBusinesses = useExistingBusinesses(application);
+  const existingBusinesses = useExistingBusinesses({ application });
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: RoleTreeAddBusinessFormDefaults,

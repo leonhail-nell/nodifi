@@ -31,7 +31,7 @@ const AddBusinessGuarantor = () => {
 
   const { mutate: addGuarantorMutation, isPending } = useAddGuarantor();
   const notifications = useNotifications();
-  const existingBusinesses = useExistingBusinesses(application);
+  const existingBusinesses = useExistingBusinesses({ application });
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: RoleTreeAddBusinessFormDefaults,

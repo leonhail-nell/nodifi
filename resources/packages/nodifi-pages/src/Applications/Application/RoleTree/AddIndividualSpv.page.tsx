@@ -29,7 +29,7 @@ const AddIndividualSpv = () => {
   const navigate = useNavigate();
   const { mutate, isPending } = useAddIndividualSpv();
   const { addNotification } = useNotifications();
-  const { data: existingPeople } = useExistingPeople(application);
+  const { data: existingPeople } = useExistingPeople({ application, excludeRootPeople: true });
   const { isAccessible } = useFeatureAccess();
 
   const methods = useForm<AddPersonSchemaType>({

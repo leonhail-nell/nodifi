@@ -30,7 +30,7 @@ const RoleTreeAddPerson = () => {
   const navigate = useNavigate();
   const { mutate: addPerson, isPending } = useAddPerson();
   const notifications = useNotifications();
-  const existingPeople = useExistingPeople(application);
+  const existingPeople = useExistingPeople({ application });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),

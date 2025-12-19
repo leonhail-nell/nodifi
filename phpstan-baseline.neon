@@ -1336,12 +1336,6 @@ parameters:
 			message: '#^Access to an undefined property App\\Models\\Application\\Part\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Part\>\:\:\$child\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/ApplicationForms/RoleTree/Controllers/GetBusinessesController.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Part\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Part\>\:\:\$child\.$#'
-			identifier: property.notFound
-			count: 1
 			path: app/ApplicationForms/RoleTree/Controllers/GetPeopleController.php
 
 		-

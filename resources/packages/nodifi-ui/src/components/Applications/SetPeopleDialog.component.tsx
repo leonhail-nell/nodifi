@@ -22,7 +22,7 @@ interface SetPeopleDialogProps {
 export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogProps) => {
   const { application } = useParams();
   const [showSecondaryPerson, setShowSecondaryPerson] = useState(false);
-  const { data: peopleData, isSuccess } = useExistingPeople(application);
+  const { data: peopleData, isSuccess } = useExistingPeople({ application });
 
   const CREATE_NEW = 'new';
 

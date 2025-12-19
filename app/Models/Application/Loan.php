@@ -629,6 +629,22 @@ class Loan extends Model
             ->values();
     }
 
+    /**
+     * Get any root business entities which are attached to this loan.
+     *
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     */
+    public function businessRoots(): Collection
+    {
+        $this->loadMissing('childParts.child');
+
+        return $this
+            ->childParts
+            ->map->child
+            ->filter(fn ($child) => $child instanceof Business)
+            ->values();
+    }
+
     protected function totalNaf(): Attribute
     {
         return Attribute::make(

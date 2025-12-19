@@ -85,4 +85,33 @@ describe(GetPeopleController::class, function () {
                 expect($response->json())->toHaveCount(0);
             });
     });
+
+    it('excludes root level people when flag is set', function () {
+        // Create root-level people (children of the loan)
+        $rootPerson = Person::factory()->create();
+        AddApplicationPart::make($this->application)
+            ->add($rootPerson)
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        // Create non-root people
+        $nonRootPeople = Person::factory()->createMany(3);
+        $this->application->people()->saveMany($nonRootPeople);
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.people', [
+                'excludeRootPeople' => true,
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->toHaveCount(3);
+
+                expect($response)
+                    ->toHaveDataStructureInCollection(PersonEntityData::class);
+            });
+    });
 });

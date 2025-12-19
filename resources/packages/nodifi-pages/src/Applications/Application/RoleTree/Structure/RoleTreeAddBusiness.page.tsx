@@ -29,7 +29,7 @@ const RoleTreeAddBusiness = () => {
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const { mutate: addBusiness, isPending } = useAddBusiness();
   const notifications = useNotifications();
-  const existingBusinesses = useExistingBusinesses(application, node);
+  const existingBusinesses = useExistingBusinesses({ application, partId: node });
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: RoleTreeAddBusinessFormDefaults,

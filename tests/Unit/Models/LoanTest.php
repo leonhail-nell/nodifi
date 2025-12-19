@@ -1097,6 +1097,44 @@ it('returns empty collection when no applicable root entities are attached', fun
         ->toBeEmpty();
 });
 
+it('returns collection of businesses root entities which are attached to the loan', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    expect($application->loan->businessRoots())
+        ->toHaveCount(2);
+});
+
+it('returns empty collection when no applicable root businesses are attached', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    expect($application->loan->businessRoots())
+        ->toBeEmpty();
+});
+
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
 

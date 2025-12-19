@@ -17,6 +17,10 @@ class GetBusinessesRequest extends FormRequest
                 'nullable',
                 Rule::exists(Part::class, 'id')->where('application_id', $this->application?->id),
             ],
+            'excludeRootBusinesses' => [
+                'sometimes',
+                'boolean',
+            ],
         ];
     }
 }

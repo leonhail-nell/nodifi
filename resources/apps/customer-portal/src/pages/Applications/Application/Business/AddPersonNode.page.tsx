@@ -41,7 +41,7 @@ const AddPersonNode = () => {
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const { mutate: addPerson, isPending } = useAddPerson();
   const { addNotification } = useNotifications();
-  const existingPeople = useExistingPeople(application);
+  const existingPeople = useExistingPeople({ application });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
