@@ -9,6 +9,9 @@ export const queryKeys = {
     details: (application: string) => [...queryKeys.applications.show(application), 'details'] as const,
     forms: {
       all: (application: string) => [...queryKeys.applications.show(application), 'forms'] as const,
+      enquiry: {
+        all: (application: string) => [...queryKeys.applications.show(application), 'forms', 'enquiry'] as const,
+      },
       people: {
         all: (application: string) => [...queryKeys.applications.show(application), 'forms', 'people'] as const,
         index: (application: string) => [...queryKeys.applications.forms.people.all(application)] as const,

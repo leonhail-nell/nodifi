@@ -1,4 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AddPersonSchemaType } from '../../schemas';
 
@@ -36,7 +37,11 @@ export const useAddIndividualSpv = () => {
         data
       ),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'role-tree'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.all(application || '') });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application || '') });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.calculators.availableScorecards(application || ''),
+      });
     },
   });
 };

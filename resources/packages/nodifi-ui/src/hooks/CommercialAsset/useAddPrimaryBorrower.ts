@@ -1,4 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
+import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CommercialEntitySchemaType } from '../../schemas';
 
@@ -32,8 +33,11 @@ export const useAddPrimaryBorrower = () => {
     mutationFn: ({ application, data }: AddBusinessRequest) =>
       clientApi.post(`applications/${application}/forms/commercial-asset/primary-borrower`, data),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries(['applications', application, 'forms', 'enquiry']);
-      queryClient.invalidateQueries(['applications', application, 'forms', 'role-tree']);
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.enquiry.all(application || '') });
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.all(application || '') });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.calculators.availableScorecards(application || ''),
+      });
     },
   });
 };

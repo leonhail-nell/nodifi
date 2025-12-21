@@ -214,7 +214,7 @@ const NodeCardDetails = ({
   );
 };
 
-const NodeCardFooter = ({ children }: { children: string }) => {
+const NodeCardTitle = ({ children }: { children: string }) => {
   return (
     <Stack
       className="nodeCardFooter"
@@ -294,6 +294,8 @@ export const Node = ({
       <NodeCard primary={primary}>
         {renderTopHandle}
 
+        {partKindName && <NodeCardTitle>{partKindName}</NodeCardTitle>}
+
         <NodeCardContent
           onClick={() => {
             onClickBack?.();
@@ -335,8 +337,6 @@ export const Node = ({
             </Stack>
           )}
         </NodeCardContent>
-
-        {partKindName && <NodeCardFooter>{partKindName}</NodeCardFooter>}
 
         {renderBottomHandle}
 
