@@ -35,14 +35,6 @@ class Turn extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<EvaluatorResult, $this>
-     */
-    public function evaluatorResults()
-    {
-        return $this->hasMany(EvaluatorResult::class);
-    }
-
-    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<TraceRun, $this>
      */
     public function traceRuns()

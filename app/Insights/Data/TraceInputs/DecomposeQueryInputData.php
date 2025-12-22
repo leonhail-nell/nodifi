@@ -10,7 +10,7 @@ use App\Insights\Pipelines\KnowledgeBaseRagContext;
 class DecomposeQueryInputData extends TraceInputData
 {
     public function __construct(
-        public ?string $originalQuery,
+        public ?string $userQuery,
         /** @var \App\Insights\Pipelines\KnowledgeBaseMessage[]|null */
         public ?array $conversationHistory,
     ) {}
@@ -18,7 +18,7 @@ class DecomposeQueryInputData extends TraceInputData
     public static function fromKnowledgeBaseRagContext(KnowledgeBaseRagContext $context): self
     {
         return new self(
-            originalQuery: $context->userQuery,
+            userQuery: $context->userQuery,
             conversationHistory: $context->conversationHistory?->values()->toArray(),
         );
     }

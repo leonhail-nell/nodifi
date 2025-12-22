@@ -25,6 +25,7 @@ class EvaluatorResult extends Model
         'id' => 'string',
         'evaluation_run_id' => 'string',
         'example_id' => 'string',
+        'trace_run_id' => 'string',
         'started_at' => 'datetime:Y-m-d H:i:s.u',
         'finished_at' => 'datetime:Y-m-d H:i:s.u',
         'created_at' => 'datetime',
@@ -45,5 +46,13 @@ class EvaluatorResult extends Model
     public function example()
     {
         return $this->belongsTo(Example::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<TraceRun, $this>
+     */
+    public function traceRun()
+    {
+        return $this->belongsTo(TraceRun::class);
     }
 }

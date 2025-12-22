@@ -137,10 +137,11 @@ it('processes a dataset with single-turn examples successfully', function () {
 
     $evaluationRun = EvaluationRun::first();
     expect($evaluationRun->dataset_id)->toBe($dataset->id);
-    expect($evaluationRun->evaluators)->toContain(Evaluator::CountLenders);
+    expect($evaluationRun->evaluators)->toContain(Evaluator::CountCorrectLenders);
     expect($evaluationRun->config)->toHaveKey('knowledge_base');
     expect($evaluationRun->config)->toHaveKey('llm_model');
-    expect($evaluationRun->finished_at)->not()->toBeNull();
+    expect($evaluationRun->inference_started_at)->not()->toBeNull();
+    expect($evaluationRun->inference_finished_at)->not()->toBeNull();
 
     // Should have 4 trace runs per turn: UserQuery, QueryDecomposition, Retrieval, LlmGeneration
     expect($evaluationRun->traceRuns()->count())->toBe(4);
@@ -317,7 +318,7 @@ it('creates evaluation run with correct configuration', function () {
 
     $evaluationRun = EvaluationRun::first();
     expect($evaluationRun->dataset_id)->toBe($dataset->id);
-    expect($evaluationRun->evaluators)->toContain(Evaluator::CountLenders);
+    expect($evaluationRun->evaluators)->toContain(Evaluator::CountCorrectLenders);
     expect($evaluationRun->config)->toHaveKeys([
         'knowledge_base',
         'llm_model',
@@ -328,9 +329,9 @@ it('creates evaluation run with correct configuration', function () {
     expect($evaluationRun->config['llm_model'])->toBe(LlmModel::ClaudeSonnet4->value);
     expect($evaluationRun->config['temperature'])->toBe(0.2);
     expect($evaluationRun->config['number_of_retrieval_results'])->toBe(20);
+    expect($evaluationRun->inference_started_at)->not()->toBeNull();
+    expect($evaluationRun->inference_finished_at)->not()->toBeNull();
     expect($evaluationRun->started_at)->not()->toBeNull();
-    expect($evaluationRun->finished_at)->not()->toBeNull();
-    expect($evaluationRun->finished_at)->toBeGreaterThanOrEqual($evaluationRun->started_at);
 });
 
 it('processes multiple examples in sequence', function () {

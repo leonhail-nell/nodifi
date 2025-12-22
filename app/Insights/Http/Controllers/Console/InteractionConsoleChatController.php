@@ -106,6 +106,7 @@ final readonly class InteractionConsoleChatController
                                 scratchpadContent: $result->scratchpadContent,
                                 inputTokens: $result->inputTokens,
                                 outputTokens: $result->outputTokens,
+                                llmInput: $context->llmInput,
                             ),
                             'finished_at' => now()->format('Y-m-d H:i:s.u'),
                         ]);

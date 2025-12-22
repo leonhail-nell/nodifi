@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Evaluations;
 
+use App\Insights\Enums\EvaluationRunStatus;
 use App\Insights\Enums\Evaluator;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -27,9 +28,14 @@ class EvaluationRun extends Model
         'id' => 'string',
         'dataset_id' => 'string',
         'example_id' => 'string',
+        'status' => EvaluationRunStatus::class,
         'evaluators' => AsEnumCollection::class.':'.Evaluator::class,
         'config' => 'array',
         'started_at' => 'datetime:Y-m-d H:i:s.u',
+        'inference_started_at' => 'datetime:Y-m-d H:i:s.u',
+        'inference_finished_at' => 'datetime:Y-m-d H:i:s.u',
+        'evaluation_started_at' => 'datetime:Y-m-d H:i:s.u',
+        'evaluation_finished_at' => 'datetime:Y-m-d H:i:s.u',
         'finished_at' => 'datetime:Y-m-d H:i:s.u',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

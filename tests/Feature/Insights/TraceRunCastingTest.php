@@ -42,7 +42,7 @@ describe('trace run input / output casting', function () {
                 'inputClass' => DecomposeQueryInputData::class,
                 'outputClass' => DecomposeQueryOutputData::class,
                 'inputData' => [
-                    'originalQuery' => 'What is the interest rate?',
+                    'userQuery' => 'What is the interest rate?',
                     'conversationHistory' => null,
                 ],
                 'outputData' => [
@@ -84,6 +84,7 @@ describe('trace run input / output casting', function () {
                     'scratchpadContent' => null,
                     'inputTokens' => 150,
                     'outputTokens' => 75,
+                    'llmInput' => 'Full prompt sent to LLM',
                 ],
             ],
         ]);
@@ -95,7 +96,7 @@ describe('trace run input / output casting', function () {
             'interaction_id' => $interaction->id,
             'step_type' => TraceStepType::QueryDecomposition,
             'input_data' => new DecomposeQueryInputData(
-                originalQuery: null,
+                userQuery: null,
                 conversationHistory: null,
             ),
             'output_data' => new DecomposeQueryOutputData(
@@ -108,7 +109,7 @@ describe('trace run input / output casting', function () {
         $retrieved = TraceRun::find($traceRun->id);
 
         expect($retrieved->input_data)->toBeInstanceOf(DecomposeQueryInputData::class);
-        expect($retrieved->asDecomposeQueryInput()->originalQuery)->toBeNull();
+        expect($retrieved->asDecomposeQueryInput()->userQuery)->toBeNull();
         expect($retrieved->asDecomposeQueryInput()->conversationHistory)->toBeNull();
         expect($retrieved->asDecomposeQueryOutput()->decomposedQueries)->toBeNull();
     });

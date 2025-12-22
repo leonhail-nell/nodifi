@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands\Insights;
 
+use App\Insights\Enums\EvaluationRunStatus;
 use App\Insights\Enums\Evaluator;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
@@ -49,7 +50,8 @@ final class GenerateLlmOutput extends Command
 
         $evaluationRun = EvaluationRun::create([
             'dataset_id' => $dataset->id,
-            'evaluators' => [Evaluator::CountLenders],
+            'status' => EvaluationRunStatus::Pending,
+            'evaluators' => [Evaluator::CountCorrectLenders, Evaluator::CountIncorrectLenders],
             'config' => [
                 'knowledge_base' => KnowledgeBase::LenderFacets->value,
                 'llm_model' => LlmModel::ClaudeSonnet4->value,
@@ -57,6 +59,7 @@ final class GenerateLlmOutput extends Command
                 'number_of_retrieval_results' => 20,
             ],
             'started_at' => now()->format('Y-m-d H:i:s.u'),
+            'inference_started_at' => now()->format('Y-m-d H:i:s.u'),
         ]);
 
         $this->info("Created evaluation run: {$evaluationRun->id}");
@@ -70,7 +73,8 @@ final class GenerateLlmOutput extends Command
         }
 
         $evaluationRun->update([
-            'finished_at' => now()->format('Y-m-d H:i:s.u'),
+            'status' => EvaluationRunStatus::ReadyForEvaluation,
+            'inference_finished_at' => now()->format('Y-m-d H:i:s.u'),
         ]);
 
         $this->info("Evaluation run completed: {$evaluationRun->id}");

@@ -14,6 +14,7 @@ class ConverseWithBedrockOutputData extends TraceOutputData
         public ?string $scratchpadContent = null,
         public ?int $inputTokens = 0,
         public ?int $outputTokens = 0,
+        public ?string $llmInput = null,
     ) {}
 
     public static function fromKnowledgeBaseRagContext(KnowledgeBaseRagContext $context): self
@@ -23,6 +24,7 @@ class ConverseWithBedrockOutputData extends TraceOutputData
             scratchpadContent: $context->scratchpadContent,
             inputTokens: $context->llmInputTokens,
             outputTokens: $context->llmOutputTokens,
+            llmInput: $context->llmInput,
         );
     }
 }

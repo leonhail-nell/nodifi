@@ -22,6 +22,7 @@ class Example extends Model
     ];
 
     protected $casts = [
+        'id' => 'string',
         'config' => 'array',
     ];
 
