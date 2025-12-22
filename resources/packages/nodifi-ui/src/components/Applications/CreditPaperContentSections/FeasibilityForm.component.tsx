@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { format } from 'date-fns';
 import { Fragment, useCallback } from 'react';
-import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
+import { FieldPath, useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { DateFormat } from '../../../constants';
 import { CreditPaperContentSchemaType } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
@@ -55,10 +55,10 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
     });
   }, [setValue, optionsSelected, businesses, people]);
 
-  const handleRowClick = useCallback(
-    (parentIndex: number, toolIndex: number) => {
-      const currentValue = getValues(`feasibility.people.${parentIndex}.tools.${toolIndex}.enabled`);
-      setValue(`feasibility.people.${parentIndex}.tools.${toolIndex}.enabled`, !currentValue);
+  const handleToggleField = useCallback(
+    (fieldName: FieldPath<CreditPaperContentSchemaType>) => {
+      const currentValue = getValues(fieldName);
+      setValue(fieldName, !currentValue);
     },
     [setValue, getValues]
   );
@@ -101,7 +101,12 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                         </StyledTableRow>
                         {business.tools.length > 0 ? (
                           business.tools.map((tool, toolIndex) => (
-                            <TableRow key={tool.id}>
+                            <TableRow
+                              key={tool.id}
+                              onClick={() =>
+                                handleToggleField(`feasibility.businesses.${index}.tools.${toolIndex}.enabled`)
+                              }
+                            >
                               <TableCell>
                                 <CheckboxField
                                   control={control}
@@ -120,7 +125,10 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                             </TableCell>
                           </TableRow>
                         )}
-                        <StyledTableRow noBorderBottom={index === businesses.length - 1}>
+                        <StyledTableRow
+                          noBorderBottom={index === businesses.length - 1}
+                          onClick={() => handleToggleField(`feasibility.businesses.${index}.pageBreak`)}
+                        >
                           <TableCell colSpan={3}>
                             <CheckboxField control={control} name={`feasibility.businesses.${index}.pageBreak`} />
                             Page Break
@@ -158,7 +166,12 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                           </StyledTableRow>
                           {person.tools.length > 0 ? (
                             person.tools.map((tool, toolIndex) => (
-                              <TableRow key={tool.id} onClick={() => handleRowClick(index, toolIndex)}>
+                              <TableRow
+                                key={tool.id}
+                                onClick={() =>
+                                  handleToggleField(`feasibility.people.${index}.tools.${toolIndex}.enabled`)
+                                }
+                              >
                                 <TableCell>
                                   <CheckboxField
                                     control={control}
@@ -177,7 +190,10 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                               </TableCell>
                             </TableRow>
                           )}
-                          <StyledTableRow noBorderBottom={index === people.length - 1}>
+                          <StyledTableRow
+                            noBorderBottom={index === people.length - 1}
+                            onClick={() => handleToggleField(`feasibility.people.${index}.pageBreak`)}
+                          >
                             <TableCell colSpan={3}>
                               <CheckboxField control={control} name={`feasibility.people.${index}.pageBreak`} />
                               Page Break
