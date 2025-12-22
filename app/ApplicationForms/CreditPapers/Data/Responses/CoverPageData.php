@@ -26,7 +26,9 @@ class CoverPageData extends Data
             expanded: $creditPaper->report_data->sections?->coverPage->expanded ?? true,
             title: $creditPaper->report_data->coverPage->title ?? '',
             subtitle: $creditPaper->report_data->coverPage->subtitle ?? '',
-            documentColour: $creditPaper->report_data->coverPage->colour ?? '',
+            documentColour: blank($creditPaper->report_data->coverPage->colour)
+                ? $creditPaper->application->group->settings->theme->primaryColour ?? ''
+                : $creditPaper->report_data->coverPage->colour ?? '',
         );
     }
 }

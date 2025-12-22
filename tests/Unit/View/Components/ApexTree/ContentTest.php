@@ -55,7 +55,7 @@ describe('apextree content tests', function () {
                 phone: '0400000000',
                 email: 'email@example.com',
                 isSoleTrader: false,
-                abn: '12345678910',
+                abn: '',
                 privacyStatus: IndividualDetailsStatus::NotSent,
                 factFindStatus: IndividualDetailsStatus::NotSent,
                 brokerAcknowledgementStatus: IndividualDetailsStatus::NotSent
@@ -71,6 +71,37 @@ describe('apextree content tests', function () {
             ->entityName->toBe('John Smith')
             ->partKindName->toBe('Director')
             ->entityKind->toBe('Person')
-            ->text->toBe('email@example.com<br/>0400 000 000');
+            ->text->toBe('0400 000 000<br/>email@example.com');
+    });
+
+    it('can process a person entity with sole trader information present', function () {
+        $nodeData = new NodeData(
+            id: '0-0',
+            kind: new KindData(id: '3-5', name: 'Director'),
+            entity: new PersonEntityData(
+                id: '2-0',
+                kind: new KindData(id: '2-1', name: 'Person'),
+                parentKind: new KindData(id: '1-0', name: 'Applicant'),
+                name: 'John Smith',
+                phone: '0400000000',
+                email: 'email@example.com',
+                isSoleTrader: true,
+                abn: '12345678910',
+                privacyStatus: IndividualDetailsStatus::NotSent,
+                factFindStatus: IndividualDetailsStatus::NotSent,
+                brokerAcknowledgementStatus: IndividualDetailsStatus::NotSent
+            ),
+            children: new DataCollection(NodeData::class, []),
+            meta: new MetaData(purpose: '', consolidatedGroupName: '', isRootNode: false, financialScorecardId: '', applicationType: null)
+        );
+
+        $content = Content::fromNodeData($nodeData);
+
+        expect($content)
+            ->purpose->toBe('Entity')
+            ->entityName->toBe('John Smith')
+            ->partKindName->toBe('Director')
+            ->entityKind->toBe('Sole Trader')
+            ->text->toBe('ABN: 12 345 678 910<br/>0400 000 000<br/>email@example.com');
     });
 });

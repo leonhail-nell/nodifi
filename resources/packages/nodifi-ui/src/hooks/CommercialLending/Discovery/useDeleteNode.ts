@@ -10,6 +10,9 @@ export const useDeleteNode = () => {
     mutationFn: ({ application, node }: { application?: string; node?: string }) =>
       clientApi.delete(`applications/${application}/forms/role-tree/${node}`),
     onSuccess: (_, { application }) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.enquiry.all(application ?? ''),
+      });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.all(application ?? '') });
       queryClient.invalidateQueries({
         queryKey: queryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),

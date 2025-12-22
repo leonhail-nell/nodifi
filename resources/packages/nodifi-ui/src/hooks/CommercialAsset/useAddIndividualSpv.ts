@@ -37,6 +37,7 @@ export const useAddIndividualSpv = () => {
         data
       ),
     onSuccess: (_, { application }) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.enquiry.all(application || '') });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.all(application || '') });
       queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application || '') });
       queryClient.invalidateQueries({

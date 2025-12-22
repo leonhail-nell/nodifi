@@ -93,7 +93,7 @@ export const ContentSection = ({
       >
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} width={'100%'}>
           <Box sx={{ paddingRight: 4, flexGrow: 1, minWidth: 250, maxWidth: 250 }}>
-            <Typography variant={'label'}>{heading}</Typography>
+            <Typography variant={'body2'}>{heading}</Typography>
           </Box>
 
           <Box sx={{ px: 4, flexGrow: 1 }}>
@@ -111,7 +111,7 @@ export const ContentSection = ({
                 onExpanded(!computedEnabled);
               }}
               sx={{
-                zIndex: 666,
+                zIndex: 3,
                 pointerEvents: 'auto',
                 '&:hover': {
                   backgroundColor: 'transparent',

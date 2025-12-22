@@ -54,8 +54,10 @@ readonly class Content
             entityName: $person->name,
             partKindName: $partKindName,
             purpose: $purpose,
-            entityKind: $person->kind->name,
-            text: sprintf('%s<br/>%s', $person->email, AustralianPhoneNumber::make($person->phone ?? '')->formatted()),
+            entityKind: $person->isSoleTrader ? 'Sole Trader' : $person->kind->name,
+            text: filled($person->abn)
+                ? sprintf('ABN: %s<br/>%s<br/>%s', Abn::make($person->abn)->formatted, AustralianPhoneNumber::make($person->phone ?? '')->formatted(), $person->email)
+                : sprintf('%s<br/>%s', AustralianPhoneNumber::make($person->phone ?? '')->formatted(), $person->email),
         );
     }
 

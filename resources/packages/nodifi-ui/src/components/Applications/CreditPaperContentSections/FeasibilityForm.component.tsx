@@ -16,10 +16,11 @@ import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { DateFormat } from '../../../constants';
 import { CreditPaperContentSchemaType } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 import { ContentSection } from '../ContentSection.component';
 
 export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimaryBorrowerBusiness?: boolean }) => {
-  const { control, setValue } = useFormContext<CreditPaperContentSchemaType>();
+  const { control, setValue, getValues } = useFormContext<CreditPaperContentSchemaType>();
 
   const { fields: businesses } = useFieldArray({
     control,
@@ -54,6 +55,14 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
     });
   }, [setValue, optionsSelected, businesses, people]);
 
+  const handleRowClick = useCallback(
+    (parentIndex: number, toolIndex: number) => {
+      const currentValue = getValues(`feasibility.people.${parentIndex}.tools.${toolIndex}.enabled`);
+      setValue(`feasibility.people.${parentIndex}.tools.${toolIndex}.enabled`, !currentValue);
+    },
+    [setValue, getValues]
+  );
+
   return (
     <ContentSection
       heading={'Feasibility'}
@@ -85,11 +94,11 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                   <TableBody>
                     {businesses.map((business, index) => (
                       <Fragment key={business.id}>
-                        <TableRow>
+                        <StyledTableRow noCursor noHover>
                           <TableCell colSpan={3}>
                             <Typography variant={'body2'}>{business.name}</Typography>
                           </TableCell>
-                        </TableRow>
+                        </StyledTableRow>
                         {business.tools.length > 0 ? (
                           business.tools.map((tool, toolIndex) => (
                             <TableRow key={tool.id}>
@@ -111,12 +120,12 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                             </TableCell>
                           </TableRow>
                         )}
-                        <TableRow>
+                        <StyledTableRow noBorderBottom={index === businesses.length - 1}>
                           <TableCell colSpan={3}>
                             <CheckboxField control={control} name={`feasibility.businesses.${index}.pageBreak`} />
                             Page Break
                           </TableCell>
-                        </TableRow>
+                        </StyledTableRow>
                       </Fragment>
                     ))}
                   </TableBody>
@@ -142,14 +151,14 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                     {people.length > 0 ? (
                       people.map((person, index) => (
                         <Fragment key={person.id}>
-                          <TableRow>
+                          <StyledTableRow noCursor noHover>
                             <TableCell colSpan={3}>
                               <Typography variant={'body2'}>{person.name}</Typography>
                             </TableCell>
-                          </TableRow>
+                          </StyledTableRow>
                           {person.tools.length > 0 ? (
                             person.tools.map((tool, toolIndex) => (
-                              <TableRow key={tool.id}>
+                              <TableRow key={tool.id} onClick={() => handleRowClick(index, toolIndex)}>
                                 <TableCell>
                                   <CheckboxField
                                     control={control}
@@ -168,12 +177,12 @@ export const FeasibilityForm = ({ isPrimaryBorrowerBusiness = true }: { isPrimar
                               </TableCell>
                             </TableRow>
                           )}
-                          <TableRow>
+                          <StyledTableRow noBorderBottom={index === people.length - 1}>
                             <TableCell colSpan={3}>
                               <CheckboxField control={control} name={`feasibility.people.${index}.pageBreak`} />
                               Page Break
                             </TableCell>
-                          </TableRow>
+                          </StyledTableRow>
                         </Fragment>
                       ))
                     ) : (
