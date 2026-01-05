@@ -63,7 +63,6 @@ export const DealsEnquirySummaryContent = () => {
           </LayoutGrid>
         </Stack>
       </Stack>
-
       <Typography variant={'h4'}>Latest Note</Typography>
       <Stack direction={'row'} spacing={2}>
         <IconButton color={'grey'}>
@@ -79,7 +78,6 @@ export const DealsEnquirySummaryContent = () => {
           <Typography variant={'small'}>{data.owner.date}</Typography>
         </Stack>
       </Stack>
-
       <SummaryContactsTable data={data.tableData} />
     </Stack>
   );

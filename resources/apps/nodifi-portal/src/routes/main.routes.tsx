@@ -13,6 +13,7 @@ import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';
 import { brokerHubRoutes } from './brokerHub.routes';
+import { dealsRoutes } from './deals.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
 import { groupsRoutes } from './groups.routes';
 import { individualsRoutes } from './individuals.routes';
@@ -147,6 +148,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
               ...groupsRoutes(),
               ...individualsRoutes(),
               ...organisationsRoutes(),
+              ...dealsRoutes(),
             ],
           },
           ...nodifiCRMRedirectRoutes(),

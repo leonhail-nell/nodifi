@@ -88,4 +88,6 @@ export const Modal = {
   InsightsInteractionConsoleDrawer: 'insights-interaction-console-drawer',
   ArchiveGroupDialog: 'archive-group-dialog',
   ArchiveOrganisationDialog: 'archive-organisation-dialog',
+  AddRelatedContactDrawer: 'add-related-contact-drawer',
+  EditRelatedContactDrawer: 'edit-related-contact-drawer',
 } as const;

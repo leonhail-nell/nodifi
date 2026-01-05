@@ -372,6 +372,8 @@ export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateIndividual } from './useCreateIndividual';
 export { useCreateOrganisation } from './useCreateOrganisation';
+export { useCreateRelatedContact } from './useCreateRelatedContact';
+export { useDeleteRelatedContact } from './useDeleteRelatedContact';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
 export { useGetDuplicateOrganisations } from './useGetDuplicateOrganisations';
 export { useGetGroups } from './useGetGroups';
@@ -381,8 +383,10 @@ export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';
 export { useGetOrganisation } from './useGetOrganisation';
 export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
+export { useGetRelatedContacts } from './useGetRelatedContacts';
 export { useUpdateIndividual } from './useUpdateIndividual';
 export { useUpdateOrganisation } from './useUpdateOrganisation';
+export { useUpdateRelatedContact } from './useUpdateRelatedContact';
 
 // Property Development Funding Worksheet
 export { useCreatePropertyDevelopmentFundingWorksheetCalculator } from './PropertyDevelopmentFundingWorksheet/useCreatePropertyDevelopmentFundingWorksheetCalculator';

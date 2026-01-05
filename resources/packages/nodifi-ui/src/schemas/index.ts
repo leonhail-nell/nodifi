@@ -41,6 +41,7 @@ export * from './CreateReferralForm.schema';
 export * from './CreateReferralFormSummary.schema';
 export * from './CreateReferralWizard.schema';
 export * from './CreateReferringPartnerForm.schema';
+export * from './CreateRelatedContact.schema';
 export * from './CreateSms.schema';
 export * from './CreditInformation.schema';
 export * from './CreditPaperContent.schema';

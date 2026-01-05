@@ -1,10 +1,15 @@
+import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Stack, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { Modal } from '../../constants';
+import { useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { AddRelatedContactDrawer } from '../Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
+import { EditRelatedContactDrawer } from '../Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 
 type Person = {
   id: number;
@@ -17,7 +22,22 @@ type Person = {
 };
 
 export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
+  const [selectedContact, setSelectedContact] = useState<
+    App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData | null
+  >(null);
+  const [openAddRelatedContactDrawer] = useModal(Modal.AddRelatedContactDrawer);
+  const [openEditRelatedContactDrawer] = useModal(Modal.EditRelatedContactDrawer);
   const columnHelper = createColumnHelper<Person>();
+
+  const handleClickContact = useCallback(
+    (person: unknown) => {
+      setSelectedContact(
+        person as App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData
+      );
+      openEditRelatedContactDrawer();
+    },
+    [setSelectedContact, openEditRelatedContactDrawer]
+  );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<Person, any>[]>(
@@ -64,51 +84,56 @@ export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
         header: 'Category',
       }),
       createActionsDisplayColumn({
-        getMenuItems: (entity) => [
-          {
-            title: 'View',
-            onClick: () => {
-              console.log('View clicked:', entity);
-            },
-          },
-        ],
+        getMenuItems: (entity) =>
+          entity.category === 'Related Contacts'
+            ? [
+                {
+                  title: 'View',
+                  onClick: () => {
+                    handleClickContact(entity);
+                  },
+                },
+              ]
+            : [],
       }),
     ],
-    [columnHelper]
+    [columnHelper, handleClickContact]
   );
 
   return (
-    <NodifiTable
-      data={data ?? []}
-      columns={columns}
-      groupingConfig={{
-        columnIds: ['category'],
-        expanded: true,
-        renderGroupRow: ({ groupValue, row }) => (
-          <Stack
-            direction="row"
-            spacing={2}
-            alignItems="center"
-            justifyContent={'space-between'}
-            sx={{ width: '100%' }}
-          >
-            <Typography>{row.original.category}</Typography>
-            {row.original.category === 'Related Contacts' && (
-              <Button
-                size="small"
-                variant="text"
-                sx={{ paddingTop: 0, paddingBottom: 0 }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  console.log('Clicked:', groupValue);
-                }}
-              >
-                Add Contact
-              </Button>
-            )}
-          </Stack>
-        ),
-      }}
-    />
+    <>
+      <NodifiTable
+        data={data ?? []}
+        columns={columns}
+        groupingConfig={{
+          columnIds: ['category'],
+          expanded: true,
+          renderGroupRow: ({ row }) => (
+            <Stack
+              direction="row"
+              spacing={2}
+              alignItems="center"
+              justifyContent={'space-between'}
+              sx={{ width: '100%' }}
+            >
+              <Typography>{row.original.category}</Typography>
+              {row.original.category === 'Related Contacts' && (
+                <Button
+                  size="small"
+                  variant="text"
+                  sx={{ paddingTop: 0, paddingBottom: 0 }}
+                  onClick={() => openAddRelatedContactDrawer()}
+                  startIcon={<AddOutlinedIcon />}
+                >
+                  Contact
+                </Button>
+              )}
+            </Stack>
+          ),
+        }}
+      />
+      <EditRelatedContactDrawer contact={selectedContact} />
+      <AddRelatedContactDrawer />
+    </>
   );
 };

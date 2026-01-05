@@ -6,6 +6,7 @@ import HistoryOutlined from '@mui/icons-material/HistoryOutlined';
 import HomeOutlined from '@mui/icons-material/HomeOutlined';
 import LanOutlined from '@mui/icons-material/LanOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
+import { NodifiEnumKindsBusiness } from '@nodifi/types';
 import { ApplicationTab } from '../types';
 
 export const IndividualsTabs: ApplicationTab[] = [
@@ -83,3 +84,10 @@ export const OrganisationsTabs: ApplicationTab[] = [
     icon: HistoryOutlined,
   },
 ];
+
+export const BusinessTypes = {
+  [NodifiEnumKindsBusiness.Business]: 'Business',
+  [NodifiEnumKindsBusiness.Company]: 'Company',
+  [NodifiEnumKindsBusiness.Partnership]: 'Partnership',
+  [NodifiEnumKindsBusiness.Trust]: 'Trust',
+} as const;
