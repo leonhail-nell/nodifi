@@ -1,10 +1,12 @@
 import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
 import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
 import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
+import GroupsOutlined from '@mui/icons-material/GroupsOutlined';
 import HandshakeOutlined from '@mui/icons-material/HandshakeOutlined';
 import HistoryOutlined from '@mui/icons-material/HistoryOutlined';
 import HomeOutlined from '@mui/icons-material/HomeOutlined';
 import LanOutlined from '@mui/icons-material/LanOutlined';
+import NotesOutlined from '@mui/icons-material/NotesOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { NodifiEnumKindsBusiness } from '@nodifi/types';
 import { ApplicationTab } from '../types';
@@ -91,3 +93,16 @@ export const BusinessTypes = {
   [NodifiEnumKindsBusiness.Partnership]: 'Partnership',
   [NodifiEnumKindsBusiness.Trust]: 'Trust',
 } as const;
+
+export const GroupsTabs: ApplicationTab[] = [
+  {
+    label: 'Overview',
+    route: 'overview',
+    icon: NotesOutlined,
+  },
+  {
+    label: 'Members',
+    route: 'members',
+    icon: GroupsOutlined,
+  },
+];

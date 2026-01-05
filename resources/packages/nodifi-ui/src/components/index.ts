@@ -649,6 +649,8 @@ export { DealsSummaryContent } from './NewCRM/DealsSummaryContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
+export { GroupOverviewContent } from './NewCRM/GroupOverviewContent.component';
+export { GroupTabs } from './NewCRM/GroupTabs.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';
 export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
