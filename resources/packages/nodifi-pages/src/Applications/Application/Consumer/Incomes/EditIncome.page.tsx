@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
@@ -176,9 +177,15 @@ const EditIncome = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={back} />
-
-        <PageTitle title={title} subtitle={applicantIncomes?.name} subtitleProps={{ textTransform: 'capitalize' }} />
+        <PageTitle
+          startAdornment={<NavigationBack to={back} />}
+          title={title}
+          subtitle={
+            <Typography variant={'h3'} color={'text.secondary'} sx={{ textTransform: 'capitalize' }}>
+              {applicantIncomes?.name}
+            </Typography>
+          }
+        />
       </PageHeader>
 
       <PageContent isLoading={isFetching}>

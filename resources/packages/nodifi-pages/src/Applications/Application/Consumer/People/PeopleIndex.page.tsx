@@ -2,6 +2,7 @@ import Add from '@mui/icons-material/Add';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   EquifaxThemeProvider,
   Modal,
   PageActions,
@@ -9,6 +10,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleActionButtons,
   PeopleContent,
   useApplicants,
   useApplication,
@@ -32,18 +34,18 @@ const PeopleIndex = () => {
     [applicants, applicationData?.isCommercial]
   );
 
-  const peopleActionsMap = useMemo(
-    () =>
-      showEquifaxButton
-        ? [
-            {
-              label: 'Equifax Reports',
-              onClick: handleOpenEquifaxDrawer,
-            },
-          ]
-        : [],
-    [handleOpenEquifaxDrawer, showEquifaxButton]
-  );
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (showEquifaxButton) {
+      actions.push({
+        label: 'Equifax Reports',
+        onClick: handleOpenEquifaxDrawer,
+      });
+    }
+
+    return actions;
+  }, [handleOpenEquifaxDrawer, showEquifaxButton]);
 
   const checkApplicantExists = useCallback(
     (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
@@ -60,7 +62,7 @@ const PeopleIndex = () => {
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
         <EquifaxThemeProvider>
-          <PageTitle title={'People'} actions={peopleActionsMap} />
+          <PageTitle title={'People'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
         </EquifaxThemeProvider>
       </PageHeader>
 
@@ -120,15 +122,13 @@ const PeopleIndex = () => {
           text: 'Next',
           onClick: () => navigate(paths.applications.application.individual.income.href(application)),
         }}
-        tertiaryAction={
-          isIndividualForBusiness
-            ? undefined
-            : {
-                text: 'Back',
-                onClick: () =>
-                  navigate(paths.applications.application.individual.preferencesAndPriorities.href(application)),
-              }
-        }
+        {...(!isIndividualForBusiness && {
+          tertiaryAction: {
+            text: 'Back',
+            onClick: () =>
+              navigate(paths.applications.application.individual.preferencesAndPriorities.href(application)),
+          },
+        })}
       />
     </PageContainer>
   );

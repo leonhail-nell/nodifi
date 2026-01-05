@@ -52,8 +52,10 @@ export const QuoteWizardContent = ({
     <Stack height="100%">
       <Stack flex={1}>
         <PageHeader>
-          <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
-          <PageTitle title="Lender Comparison Wizard" />
+          <PageTitle
+            startAdornment={<NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />}
+            title="Lender Comparison Wizard"
+          />
 
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Typography variant={'h3'} sx={{ color: (theme) => theme.palette.text.secondary }}>

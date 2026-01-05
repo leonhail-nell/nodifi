@@ -2,6 +2,7 @@ import Add from '@mui/icons-material/Add';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import {
+  ActionButtons,
   AssetsAndLiabilitiesTable,
   PageActions,
   PageContainer,
@@ -9,7 +10,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useApplicationType,
   useBusinessAssetsAndLiabilities,
   useDownloadBusinessStatementOfPosition,
@@ -96,12 +97,12 @@ const AssetsAndLiabilitiesOverview = () => {
     };
   }, [isIndividualForBusiness, application, structure, nodeId, node?.id, isCommercial]);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Add',
         onClick: () => navigate(createRedirect),
-        icon: Add,
+        startIcon: Add,
         variant: 'contained',
       },
     ];
@@ -192,7 +193,7 @@ const AssetsAndLiabilitiesOverview = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <PageTitle title="Assets & Liabilities" actions={pageActions} />
+        <PageTitle title="Assets & Liabilities" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent flexGrow={1}>

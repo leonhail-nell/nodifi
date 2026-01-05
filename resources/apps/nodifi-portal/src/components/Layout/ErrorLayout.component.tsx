@@ -2,12 +2,11 @@ import { Box, Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { ActionBar, BlockNavigation, ErrorBoundary } from '@nodifi/ui';
 import { crmDataFromUser } from '@nodifi/utils';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { actionItems, navigationItems } from '../../constants';
 
 export const ErrorLayout = () => {
   const { logout, user, authenticated } = useAuth();
-  const [open, setOpen] = useState(true);
   const theme = useTheme();
   const { isCRM } = useMemo(() => crmDataFromUser(user), [user]);
 
@@ -18,7 +17,7 @@ export const ErrorLayout = () => {
           <Stack sx={{ zIndex: 5 }}>
             <BlockNavigation
               logos={theme.palette.branding?.logos}
-              items={navigationItems(user)}
+              items={navigationItems()}
               footer={
                 <Box
                   component="img"
@@ -27,13 +26,12 @@ export const ErrorLayout = () => {
                   alignSelf={'flex-start'}
                 />
               }
-              open={open}
               onLogout={() => logout()}
             />
           </Stack>
         )}
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100vh' }}>
-          {authenticated && !isCRM && <ActionBar items={actionItems} navigationControl={() => setOpen(!open)} />}
+          {authenticated && !isCRM && <ActionBar items={actionItems} />}
           <Stack sx={{ overflowY: 'auto', height: '100%' }}>
             <ErrorBoundary />
           </Stack>

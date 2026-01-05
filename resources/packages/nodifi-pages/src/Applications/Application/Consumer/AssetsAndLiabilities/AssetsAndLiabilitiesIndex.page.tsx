@@ -6,6 +6,7 @@ import { NodifiInsights, NodifiInsightsItem } from '@nodifi/insights';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { InsightsEnumsInsightType } from '@nodifi/types';
 import {
+  ActionButtons,
   AssetsAndLiabilitiesTable,
   InsightsThemeProvider,
   PageActions,
@@ -14,7 +15,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useApplicants,
   useAssetsAndLiabilities,
   useDownloadPersonStatementOfPosition,
@@ -41,7 +42,7 @@ const AssetsAndLiabilitiesIndex = () => {
 
   const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Add',
@@ -56,7 +57,7 @@ const AssetsAndLiabilitiesIndex = () => {
             paths.applications.application.individual.assetsAndLiabilities.person.create.href(application, currentTab)
           );
         },
-        icon: Add,
+        startIcon: Add,
         variant: 'contained',
       },
     ];
@@ -138,7 +139,7 @@ const AssetsAndLiabilitiesIndex = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <PageTitle title="Assets & Liabilities" actions={pageActions} />
+        <PageTitle title="Assets & Liabilities" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent spacing={3}>

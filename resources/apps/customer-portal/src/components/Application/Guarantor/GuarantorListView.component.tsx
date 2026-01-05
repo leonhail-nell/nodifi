@@ -100,9 +100,10 @@ export const GuarantorListView = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Guarantors'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Guarantors'}
+        />
       </PageHeader>
 
       <PageContent isLoading={isLoading}>

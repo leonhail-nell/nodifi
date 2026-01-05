@@ -2,6 +2,7 @@ import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import {
+  ActionButtons,
   DateFormat,
   EQUIFAX_DEFAULT_ERROR_CODE,
   EquifaxReportError,
@@ -14,7 +15,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   PdfEmbed,
   useEquifaxGetBeneficialOwnership,
 } from '@nodifi/ui';
@@ -29,13 +30,13 @@ const EquifaxCompanyBeneficialOwnershipReport = () => {
   const { data: reportData, isError, isLoading } = useEquifaxGetBeneficialOwnership(params?.id);
 
   const pageActions = useMemo(() => {
-    const actions: PageTitleProps['actions'] = [];
+    const actions: ActionButtons[] = [];
 
     if (reportData?.status === EquifaxEnumsStatus.Complete) {
       actions.push({
         label: 'Download PDF',
         variant: 'light',
-        icon: DownloadOutlined,
+        startIcon: DownloadOutlined,
         href: reportData.links?.download,
         download: `equifax-beneficial-owner-report${format(new Date(), 'yyyyMMddss')}.pdf`,
       });
@@ -50,13 +51,18 @@ const EquifaxCompanyBeneficialOwnershipReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Equifax Reports"
-          buttonProps={{
-            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
-          }}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Equifax Reports"
+              buttonProps={{
+                onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+              }}
+            />
+          }
+          title={'Company Beneficial Ownership'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
-        <PageTitle title={'Company Beneficial Ownership'} actions={pageActions} />
       </PageHeader>
 
       {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (

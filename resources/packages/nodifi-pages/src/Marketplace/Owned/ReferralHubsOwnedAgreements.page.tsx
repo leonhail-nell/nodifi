@@ -54,12 +54,16 @@ const ReferralHubsOwnedAgreements = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Back"
-          buttonProps={{ onClick: () => navigate(systemManagementPaths.systemManagement.href()) }}
-          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Back"
+              buttonProps={{ onClick: () => navigate(systemManagementPaths.systemManagement.href()) }}
+              hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+            />
+          }
+          title={`Referral Agreements`}
         />
-        <PageTitle title={`Referral Agreements`} />
       </PageHeader>
 
       <PageContent>

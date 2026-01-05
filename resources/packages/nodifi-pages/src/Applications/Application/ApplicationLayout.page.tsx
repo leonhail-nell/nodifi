@@ -1,20 +1,19 @@
-import { Alert, Stack } from '@mui/material';
+import { Stack, useMediaQuery } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import {
   ApplicationHeader,
   ApplicationTabs,
-  IndividualDetails,
   PageContainer,
   PageHeader,
   PageLoader,
-  PrimaryBorrowerRequiredPrompt,
   useApplication,
   useBusinessOrCommercialLayoutRoute,
   useFeatureAccess,
   useRoleTree,
   useValidatedParams,
 } from '@nodifi/ui';
+import { PrimaryBorrowerRequiredPrompt } from '@nodifi/ui/src/components';
 import { ReactElement, useMemo } from 'react';
 import { Outlet } from 'react-router';
 
@@ -24,6 +23,7 @@ const ApplicationLayout = (): ReactElement => {
   const { data: roleTreeData } = useRoleTree(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
   const { isAccessible } = useFeatureAccess();
+  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
 
   const isCommercialApplication = useMemo(
     () => applicationData?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial,
@@ -43,19 +43,16 @@ const ApplicationLayout = (): ReactElement => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={false} disableGutters={true} sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
       <PageHeader>
         <ApplicationHeader application={application} />
-        <IndividualDetails application={application} applicantType={applicationData?.applicantType} />
-        {!!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
-          <Alert severity={'info'}>This application is locked and can not been edited at this time.</Alert>
-        )}
       </PageHeader>
 
       <Stack
         direction="row"
         justifyContent="space-between"
         sx={{
+          ...(isLargeOrSmaller && { borderTop: 1 }),
           borderBottom: 1,
           borderColor: 'divider',
           backgroundColor: 'white',
@@ -77,7 +74,9 @@ const ApplicationLayout = (): ReactElement => {
           </Stack>
         </Stack>
       ) : (
-        <Outlet />
+        <PageContainer disableGutters={false}>
+          <Outlet />
+        </PageContainer>
       )}
     </PageContainer>
   );

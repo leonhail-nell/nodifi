@@ -17,8 +17,10 @@ const AbnLookup = (): ReactElement => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title="ABN Lookup" />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title="ABN Lookup"
+        />
       </PageHeader>
 
       <PageContent>

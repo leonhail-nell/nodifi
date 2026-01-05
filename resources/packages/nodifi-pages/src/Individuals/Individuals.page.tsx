@@ -16,7 +16,7 @@ const Individuals = () => {
       <PageHeader px={2}>
         <PageTitle
           title={'Individuals'}
-          actions={
+          endAdornment={
             <Stack direction={'row'} spacing={1}>
               <Tooltip title={'Export'} placement={'top'}>
                 <IconButton color={'success'}>

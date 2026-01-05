@@ -1,6 +1,7 @@
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   ContentLoader,
   DateFormat,
   NavigationBack,
@@ -8,7 +9,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   PdfEmbed,
   useCreditPaper,
   useExportCreditPaper,
@@ -29,8 +30,8 @@ const CreditPaperExport = (): ReactElement => {
     throwOnError: true,
   });
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
-    if (!creditPaper || creditPaperDataIsLoading) return;
+  const pageActions = useMemo((): ActionButtons[] => {
+    if (!creditPaper || creditPaperDataIsLoading) return [];
 
     return [
       {
@@ -41,7 +42,7 @@ const CreditPaperExport = (): ReactElement => {
           link.download = `credit-paper-${creditPaperId}-${format(new Date(), DateFormat.YEAR_MONTH_DAY_SECOND)}.pdf`;
           link.click();
         },
-        icon: DownloadOutlined,
+        startIcon: DownloadOutlined,
         variant: 'light',
       },
     ];
@@ -64,11 +65,19 @@ const CreditPaperExport = (): ReactElement => {
   return (
     <PageContainer sx={{ width: '100%', height: '100%' }} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.commercial.creditPapers.creditPaper.edit.href(application, creditPaperId)}
-          label="Content"
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              to={paths.applications.application.commercial.creditPapers.creditPaper.edit.href(
+                application,
+                creditPaperId
+              )}
+              label="Content"
+            />
+          }
+          title={creditPaperData?.name || 'Credit Paper'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
-        <PageTitle title={creditPaperData?.name || 'Credit Paper'} {...(pageActions && { actions: pageActions })} />
       </PageHeader>
 
       <PageContent height={'100%'} paddingBottom={0}>

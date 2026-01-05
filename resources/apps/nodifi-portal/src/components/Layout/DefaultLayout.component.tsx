@@ -1,18 +1,17 @@
 import { Box, Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { ActionBar, ApplicationBar, BlockNavigation, useRouteHandle } from '@nodifi/ui';
-import { useState } from 'react';
 import { Outlet } from 'react-router';
 import { actionItems, navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout, user } = useAuth();
-  const [open, setOpen] = useState(true);
-  const theme = useTheme();
   const { showApplicationBar, showActionBar, showNavigation } = useRouteHandle();
 
+  const theme = useTheme();
+
   return (
-    <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
+    <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100dvh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         {showNavigation && (
           <Stack sx={{ zIndex: 5 }}>
@@ -27,14 +26,13 @@ export const DefaultLayout = () => {
                   alignSelf={'flex-start'}
                 />
               }
-              open={open}
-              onLogout={() => logout()}
+              onLogout={logout}
             />
           </Stack>
         )}
 
-        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100vh' }}>
-          {showActionBar && <ActionBar items={actionItems} navigationControl={() => setOpen(!open)} />}
+        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100dvh' }}>
+          {showActionBar && <ActionBar items={actionItems} />}
 
           <Stack
             id={'outletContainer'}

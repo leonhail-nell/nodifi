@@ -1,5 +1,6 @@
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import {
+  ActionButtons,
   CashFlowContent,
   EditFinancialAnalysisSchemaType,
   FormulaDrawer,
@@ -9,7 +10,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useModal,
   useNode,
   useNotifications,
@@ -27,16 +28,18 @@ const CashFlow = () => {
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
   const notification = useNotifications();
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'View Formulas',
         onClick: openFormulas,
-        icon: HelpOutlineOutlinedIcon,
+        startIcon: HelpOutlineOutlinedIcon,
         variant: 'text',
       },
     ];
   }, [openFormulas]);
+
   const calculator = useMemo(
     () => node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId,
     [node?.meta?.financialScorecardId, roleTree?.financialScorecardId]
@@ -78,7 +81,7 @@ const CashFlow = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Cash Flow'} actions={pageActions} />
+        <PageTitle title={'Cash Flow'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

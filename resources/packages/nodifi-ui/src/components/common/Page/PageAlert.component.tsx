@@ -1,5 +1,5 @@
 import { Alert, Button, ButtonProps, Stack, Typography } from '@mui/material';
-import { ComponentProps } from 'react';
+import { ComponentProps, isValidElement, ReactNode } from 'react';
 
 type ActionProps = {
   text: string;
@@ -7,7 +7,7 @@ type ActionProps = {
 };
 
 interface PageAlertProps extends ComponentProps<typeof Alert> {
-  label: string;
+  label: string | ReactNode;
   primaryAction?: ActionProps & { buttonProps?: ButtonProps };
 }
 
@@ -15,7 +15,13 @@ export const PageAlert = ({ label, primaryAction, ...rest }: PageAlertProps) => 
   return (
     <Alert {...rest} sx={{ '& .MuiAlert-message': { flexGrow: 1 }, ...rest?.sx }}>
       <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-        <Typography variant="body2">{label}</Typography>
+        {isValidElement(label) ? (
+          label
+        ) : (
+          <Typography variant={rest.variant === 'standard' ? 'body2' : 'small'} sx={{ color: 'white' }}>
+            {label}
+          </Typography>
+        )}
         {primaryAction && (
           <Button
             variant={'text'}

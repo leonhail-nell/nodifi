@@ -3,7 +3,8 @@ import {
   ContentExplorer,
   PageContainer,
   PageContent,
-  PageContentActions,
+  PageHeader,
+  PageTitle,
   useApplicationType,
   useGetApplicationFiles,
 } from '@nodifi/ui';
@@ -17,15 +18,20 @@ const Documents = () => {
 
   return (
     <PageContainer size={'xl'}>
-      <PageContent spacing={2} paddingY={2} isLoading={isLoading}>
-        {!isCommercial && (
-          <PageContentActions>
-            <Button variant={'contained'} color={'primary'} onClick={() => navigate('../generate-documents')}>
-              Generate Document
-            </Button>
-          </PageContentActions>
-        )}
-
+      <PageHeader>
+        <PageTitle
+          variant={'flexible'}
+          title={'Documents'}
+          endAdornment={
+            !isCommercial && (
+              <Button variant={'contained'} color={'primary'} onClick={() => navigate('../generate-documents')}>
+                Generate Document
+              </Button>
+            )
+          }
+        />
+      </PageHeader>
+      <PageContent isLoading={isLoading}>
         {isSuccess && data.boxReady ? (
           <Stack>
             <ContentExplorer boxFolderId={data.boxFolder} boxToken={data.boxToken} application={application} />

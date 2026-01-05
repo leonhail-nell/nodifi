@@ -9,13 +9,17 @@ const FeasibilityAddTool = () => {
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Feasibility"
-          buttonProps={{
-            onClick: () => navigate(paths.applications.application.commercial.feasibility.href(application)),
-          }}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Feasibility"
+              buttonProps={{
+                onClick: () => navigate(paths.applications.application.commercial.feasibility.href(application)),
+              }}
+            />
+          }
+          title="Add Tool"
         />
-        <PageTitle title="Add Tool" />
       </PageHeader>
       <PageContent>
         <FeasibilityToolSelector

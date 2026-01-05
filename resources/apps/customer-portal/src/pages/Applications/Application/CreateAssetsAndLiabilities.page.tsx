@@ -118,9 +118,8 @@ const CreateAssetsAndLiabilities = () => {
   return (
     <PageContainer size={currentValue && !currentValue.children ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
         <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
           title={label ? `Add ${label}` : 'Add Asset or Liability'}
           subtitle={
             currentValue && !currentValue.children ? currentValue.value?.subtitle || currentValue.label : undefined

@@ -1,4 +1,5 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
+import { IconButton } from '@mui/material';
 import {
   ConsolidatedGroupOverview,
   Modal,
@@ -28,12 +29,11 @@ const ConsolidatedGroupOverviewIndex = () => {
       <PageHeader>
         <PageTitle
           title={consolidatedGroupName}
-          iconButton={{
-            icon: EditOutlined,
-            props: {
-              onClick: openEditConsolidatedGroupNameDialog,
-            },
-          }}
+          endAdornment={
+            <IconButton onClick={openEditConsolidatedGroupNameDialog}>
+              <EditOutlined />
+            </IconButton>
+          }
         />
       </PageHeader>
       <PageContent>

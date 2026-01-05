@@ -2,11 +2,12 @@ import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   DateFormat,
   NavigationBack,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   PdfEmbed,
   useCreditPaper,
 } from '@nodifi/ui';
@@ -18,7 +19,7 @@ const CreditPaperViewExisting = () => {
   const { application, creditPaper: creditPaperId } = useParams();
   const creditPaper = useCreditPaper(application, creditPaperId, { throwOnError: true });
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Download PDF',
@@ -28,7 +29,7 @@ const CreditPaperViewExisting = () => {
           link.download = `credit-paper-${format(new Date(), 'yyyyMMddss')}.pdf`;
           link.click();
         },
-        icon: DownloadOutlined,
+        startIcon: DownloadOutlined,
         variant: 'light',
       },
     ];
@@ -39,7 +40,7 @@ const CreditPaperViewExisting = () => {
       <PageHeader paddingLeft={3} paddingRight={3}>
         <NavigationBack label="Papers" to={paths.applications.application.commercial.creditPapers.href(application)} />
 
-        <PageTitle title={'Credit Paper'} actions={pageActions} />
+        <PageTitle title={'Credit Paper'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PdfEmbed

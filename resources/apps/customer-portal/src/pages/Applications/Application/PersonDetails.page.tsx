@@ -216,8 +216,11 @@ const PersonDetails = () => {
       />
 
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={activePersonNode?.entity.name} subtitle={activePersonNode?.kind.name} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={activePersonNode?.entity.name}
+          subtitle={activePersonNode?.kind.name}
+        />
       </PageHeader>
 
       <FormProvider {...methods}>

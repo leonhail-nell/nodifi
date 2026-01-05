@@ -1,4 +1,12 @@
-import { ApplicationDetailsContent, PageContainer, PageContent, PageLoader, useApplicationDetails } from '@nodifi/ui';
+import {
+  ApplicationDetailsContent,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+  useApplicationDetails,
+} from '@nodifi/ui';
 import { useParams } from 'react-router';
 
 const ApplicationDetails = () => {
@@ -11,7 +19,10 @@ const ApplicationDetails = () => {
 
   return (
     <PageContainer size={'xl'}>
-      <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 4, pb: 0 }}>
+      <PageHeader>
+        <PageTitle variant={'flexible'} title={'Application'} />
+      </PageHeader>
+      <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden' }}>
         <ApplicationDetailsContent applicationDetailsData={applicationDetailsData} />
       </PageContent>
     </PageContainer>

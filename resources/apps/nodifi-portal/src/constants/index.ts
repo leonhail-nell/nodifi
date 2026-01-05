@@ -6,13 +6,14 @@ import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import { NavigationItem } from '@nodifi/types';
 
 export const defaults = {
   perPage: 100,
   pageOptions: [10, 25, 50, 100],
 } as const;
 
-export const navigationItems = (user?: App.Data.UserData) => [
+export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => [
   { route: paths.applications.path, label: 'Applications', icon: FolderOutlinedIcon },
   { route: paths.afxReferrals.path, label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
   {

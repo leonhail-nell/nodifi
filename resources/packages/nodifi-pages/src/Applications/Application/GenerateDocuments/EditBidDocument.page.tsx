@@ -7,11 +7,15 @@ const EditBidDocument = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={location.state?.backNavigation.label ?? 'Application Summary'}
-          to={location.state?.backNavigation.path ?? '../loan-details'}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={location.state?.backNavigation.label ?? 'Application Summary'}
+              to={location.state?.backNavigation.path ?? '../loan-details'}
+            />
+          }
+          title={'BID Document'}
         />
-        <PageTitle title={'BID Document'} />
       </PageHeader>
 
       <PageContent>

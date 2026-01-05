@@ -1,6 +1,6 @@
 import Add from '@mui/icons-material/Add';
 import { Button } from '@mui/material';
-import { ApplicationQuotesTable, PageContainer, PageContent, PageContentActions } from '@nodifi/ui';
+import { ApplicationQuotesTable, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 import { useNavigate } from 'react-router';
 
 const Quotes = () => {
@@ -8,18 +8,24 @@ const Quotes = () => {
 
   return (
     <PageContainer size={'xl'}>
-      <PageContent spacing={2} marginY={2}>
-        <PageContentActions>
-          <Button
-            data-testid={'AddApplicationQuotes'}
-            variant="contained"
-            color="primary"
-            startIcon={<Add />}
-            onClick={() => navigate('./new')}
-          >
-            Quote
-          </Button>
-        </PageContentActions>
+      <PageHeader>
+        <PageTitle
+          variant={'flexible'}
+          title={'Quotes'}
+          endAdornment={
+            <Button
+              data-testid={'AddApplicationQuotes'}
+              variant="contained"
+              color="primary"
+              startIcon={<Add />}
+              onClick={() => navigate('./new')}
+            >
+              Quote
+            </Button>
+          }
+        />
+      </PageHeader>
+      <PageContent>
         <ApplicationQuotesTable />
       </PageContent>
     </PageContainer>

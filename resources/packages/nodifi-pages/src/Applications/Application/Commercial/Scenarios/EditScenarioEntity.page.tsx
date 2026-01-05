@@ -2,6 +2,7 @@ import Add from '@mui/icons-material/Add';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   DeleteDialog,
   EditScenarioEntity as EditScenarioEntityBlock,
   NavigationBack,
@@ -11,7 +12,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useDeleteScenarioEntity,
   useNotifications,
   useScenarioEntity,
@@ -46,7 +47,7 @@ const EditScenarioEntity = () => {
     );
   }, [application, deleteScenarioEntity, entity, navigate, notification, scenario]);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Facility',
@@ -59,7 +60,7 @@ const EditScenarioEntity = () => {
             )
           );
         },
-        icon: Add,
+        startIcon: Add,
         variant: 'light',
       },
     ];
@@ -72,15 +73,16 @@ const EditScenarioEntity = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Back'}
-          to={paths.applications.application.commercial.scenarios.scenario.href(application, scenario)}
-        />
-
         <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={'Back'}
+              to={paths.applications.application.commercial.scenarios.scenario.href(application, scenario)}
+            />
+          }
           title={'Business Lending Facilities'}
           subtitle={scenarioEntity.borrower.name ?? ''}
-          actions={pageActions}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
       </PageHeader>
 

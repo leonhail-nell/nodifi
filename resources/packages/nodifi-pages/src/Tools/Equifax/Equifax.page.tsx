@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import { CrmLoaderData } from '@nodifi/loaders';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
@@ -16,12 +17,13 @@ const Equifax = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
         <PageTitle
-          logo={{
-            src: LenderResultsLogo.equifax,
-            alt: 'Equifax',
-          }}
+          startAdornment={
+            <>
+              <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
+              <Box component="img" src={LenderResultsLogo.equifax} alt="Equifax" maxHeight={40} />
+            </>
+          }
         />
       </PageHeader>
       <EquifaxContent />

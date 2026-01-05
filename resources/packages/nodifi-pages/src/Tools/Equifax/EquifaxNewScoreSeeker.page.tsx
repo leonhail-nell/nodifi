@@ -140,8 +140,10 @@ const EquifaxNewScoreSeeker = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
-        <PageTitle title={`${loading ? '' : 'New '}Score Seeker Report`} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />}
+          title={`${loading ? '' : 'New '}Score Seeker Report`}
+        />
       </PageHeader>
       {loading ? (
         requestError ? (

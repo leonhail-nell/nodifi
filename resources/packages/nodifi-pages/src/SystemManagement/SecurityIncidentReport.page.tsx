@@ -1,6 +1,6 @@
 import { systemManagement as paths } from '@nodifi/paths/shared/systemManagement.paths';
 import { EnumsCrm } from '@nodifi/types';
-import { NavigationBack, PageContainer, PageContent, PageHeader, useCurrentUser } from '@nodifi/ui';
+import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useCurrentUser } from '@nodifi/ui';
 
 const SecurityIncidentReport = () => {
   const { data: currentUser } = useCurrentUser();
@@ -8,10 +8,14 @@ const SecurityIncidentReport = () => {
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Back'}
-          to={paths.systemManagement.href()}
-          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={'Back'}
+              to={paths.systemManagement.href()}
+              hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+            />
+          }
         />
       </PageHeader>
       <PageContent alignItems={'center'}>

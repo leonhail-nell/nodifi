@@ -3,6 +3,7 @@ import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import {
   AccordionSelectorItem,
+  ActionButtons,
   EquifaxEnableIntegrationDrawer,
   EquifaxPPSRDrawer,
   EquifaxThemeProvider,
@@ -13,6 +14,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleActionButtons,
   PurchaseParentKind,
   SecuritiesEditForm,
   SecuritiesEditFormSchemaType,
@@ -56,21 +58,20 @@ const AddSecurity = () => {
     engineNumber,
   });
 
-  const securityActionsMap = useMemo(
-    () => [
-      ...(collateralClass && showEquifaxButton
-        ? [
-            {
-              label: 'Equifax PPSR',
-              disabled: true,
-              tooltip: 'Save purchase to enable Equifax',
-              onClick: handleOpenEquifaxDrawer,
-            },
-          ]
-        : []),
-    ],
-    [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton]
-  );
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (collateralClass && showEquifaxButton) {
+      actions.push({
+        label: 'Equifax PPSR',
+        disabled: true,
+        tooltip: 'Save purchase to enable Equifax',
+        onClick: handleOpenEquifaxDrawer,
+      });
+    }
+
+    return actions;
+  }, [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton]);
 
   const handleTypeSelected = useCallback(
     (item: AccordionSelectorItem<TypeSelectorValue>) => {
@@ -126,13 +127,12 @@ const AddSecurity = () => {
   return (
     <PageContainer disableGutters={false} size={parentKindId ? 'xl' : 'sm'}>
       <PageHeader>
-        <NavigationBack label="Purchases" to={'../'} />
-
         <EquifaxThemeProvider>
           <PageTitle
+            startAdornment={<NavigationBack label="Purchases" to={'../'} />}
             title={kind?.id ? 'Asset Details' : 'Add Asset'}
             subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}
-            actions={securityActionsMap}
+            endAdornment={<PageTitleActionButtons actions={pageActions} />}
           />
         </EquifaxThemeProvider>
       </PageHeader>

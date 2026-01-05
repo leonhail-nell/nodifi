@@ -56,8 +56,10 @@ const EquifaxCompanyBeneficialOwnership = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
-        <PageTitle title={`Company Beneficial Ownership`} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />}
+          title={`Company Beneficial Ownership`}
+        />
       </PageHeader>
 
       {!isError && (

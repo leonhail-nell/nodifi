@@ -1,4 +1,12 @@
-import { LoanDetailsContent, PageContainer, PageContent, PageLoader, useGetLoanSpecificDetails } from '@nodifi/ui';
+import {
+  LoanDetailsContent,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+  useGetLoanSpecificDetails,
+} from '@nodifi/ui';
 import { useParams } from 'react-router';
 
 const LoanDetails = () => {
@@ -11,6 +19,9 @@ const LoanDetails = () => {
 
   return (
     <PageContainer size={'xl'}>
+      <PageHeader>
+        <PageTitle variant={'flexible'} title={'Loan Details'} />
+      </PageHeader>
       <PageContent>
         <LoanDetailsContent />
       </PageContent>
@@ -18,5 +29,4 @@ const LoanDetails = () => {
   );
 };
 
-export const Component = LoanDetails;
 export default LoanDetails;

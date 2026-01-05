@@ -138,8 +138,10 @@ const EquifaxNewApplyReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
-        <PageTitle title={`${loading ? '' : 'New '}Equifax Apply Report`} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />}
+          title={`${loading ? '' : 'New '}Equifax Apply Report`}
+        />
       </PageHeader>
       {loading ? (
         requestError ? (

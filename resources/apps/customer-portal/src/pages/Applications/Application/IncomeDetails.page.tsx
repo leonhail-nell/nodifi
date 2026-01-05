@@ -166,9 +166,11 @@ const IncomeDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Income & Employment History'} subtitle={incomeData?.name} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Income & Employment History'}
+          subtitle={incomeData?.name}
+        />
       </PageHeader>
 
       <PageContent isLoading={isFetching}>

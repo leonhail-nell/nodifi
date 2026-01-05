@@ -1,20 +1,27 @@
 import Add from '@mui/icons-material/Add';
 import { Button, Stack } from '@mui/material';
-import { FeasibilityTable, PageContentActions } from '@nodifi/ui';
+import { FeasibilityTable, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 import { Link } from 'react-router';
 
 const Feasibility = () => {
   return (
-    <Stack spacing={2}>
-      <PageContentActions marginTop={2}>
-        <Link to={'../commercial/feasibility/tools'}>
-          <Button variant={'contained'} startIcon={<Add />}>
-            Tool
-          </Button>
-        </Link>
-      </PageContentActions>
-
-      <FeasibilityTable />
+    <Stack>
+      <PageHeader>
+        <PageTitle
+          variant={'flexible'}
+          title="Feasibility"
+          endAdornment={
+            <Link to={'../commercial/feasibility/tools'}>
+              <Button variant={'contained'} startIcon={<Add />}>
+                Tool
+              </Button>
+            </Link>
+          }
+        />
+      </PageHeader>
+      <PageContent>
+        <FeasibilityTable />
+      </PageContent>
     </Stack>
   );
 };

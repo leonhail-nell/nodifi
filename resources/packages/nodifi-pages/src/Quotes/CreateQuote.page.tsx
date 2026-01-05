@@ -5,8 +5,10 @@ const CreateQuote = () => {
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Quotes" to={paths.quotes.href()} />
-        <PageTitle title="New Lender Comparison Wizard" />
+        <PageTitle
+          startAdornment={<NavigationBack label="Quotes" to={paths.quotes.href()} />}
+          title="New Lender Comparison Wizard"
+        />
       </PageHeader>
 
       <PageContent>

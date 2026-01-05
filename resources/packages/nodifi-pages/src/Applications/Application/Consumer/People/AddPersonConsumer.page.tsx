@@ -71,8 +71,7 @@ const AddPersonConsumer = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'People'} onClick={handleBack} />
-        <PageTitle title={'Add Person'} />
+        <PageTitle startAdornment={<NavigationBack label={'People'} onClick={handleBack} />} title={'Add Person'} />
       </PageHeader>
 
       <PageContent>

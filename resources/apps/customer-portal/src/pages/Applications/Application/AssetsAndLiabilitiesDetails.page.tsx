@@ -45,9 +45,10 @@ const AssetsAndLiabilitiesDetails = () => {
   return (
     <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Assets & Liabilities'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Assets & Liabilities'}
+        />
       </PageHeader>
 
       <PageContent>

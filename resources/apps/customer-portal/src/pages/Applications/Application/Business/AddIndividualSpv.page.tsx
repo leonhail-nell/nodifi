@@ -120,9 +120,10 @@ const AddIndividualSpv = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Add Entity'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Add Entity'}
+        />
       </PageHeader>
 
       <PageContent>

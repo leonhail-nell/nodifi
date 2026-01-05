@@ -1,12 +1,13 @@
 import { CrmLoaderData } from '@nodifi/loaders';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
+  ActionButtons,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useRouteLoaderData,
   useWeightedAverageLeaseExpiryForm,
   useWeightedAverageLeaseExpiryFormExport,
@@ -28,7 +29,7 @@ const WeightedAverageLeaseExpiry = () => {
 
   const { handleExport, isLoading } = useWeightedAverageLeaseExpiryFormExport(handleSubmit);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Export',
@@ -43,8 +44,11 @@ const WeightedAverageLeaseExpiry = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title={'Weighted Average Lease Expiry'} actions={pageActions} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title={'Weighted Average Lease Expiry'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>

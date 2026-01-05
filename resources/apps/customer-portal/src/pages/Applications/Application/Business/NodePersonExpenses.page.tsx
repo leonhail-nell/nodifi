@@ -165,9 +165,10 @@ const NodePersonExpenses = () => {
       <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
 
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Monthly Expenses'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Monthly Expenses'}
+        />
       </PageHeader>
 
       <PageContent isLoading={isLoading} spacing={2}>

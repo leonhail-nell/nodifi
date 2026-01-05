@@ -5,7 +5,9 @@ import {
   IllionInsightsDrawer,
   PageContainer,
   PageContent,
+  PageHeader,
   PageLoader,
+  PageTitle,
   ServicingMonthlyExpenses,
   ServicingMonthlyIncome,
   ServicingOverview,
@@ -23,7 +25,10 @@ const Servicing = () => {
 
   return (
     <PageContainer size={'xl'} disableGutters={true}>
-      <PageContent spacing={2} marginBlock={2}>
+      <PageHeader>
+        <PageTitle variant={'flexible'} title={'Servicing'} />
+      </PageHeader>
+      <PageContent spacing={2}>
         <BankStatementsLoader>
           <Stack>
             <IllionInsightsCard />

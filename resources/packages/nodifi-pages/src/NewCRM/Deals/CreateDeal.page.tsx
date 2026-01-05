@@ -12,8 +12,7 @@ const CreateDeal = () => {
   return (
     <PageContainer size={'md'}>
       <PageHeader>
-        <NavigationBack title={'Deals'} to={'../'} />
-        <PageTitle title={'Create Deal'} />
+        <PageTitle startAdornment={<NavigationBack title={'Deals'} to={'../'} />} title={'Create Deal'} />
       </PageHeader>
       <PageContent>
         <CreateDealForm />

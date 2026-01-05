@@ -1,8 +1,10 @@
-import { Alert, Box, Typography } from '@mui/material';
+import { Alert, Typography } from '@mui/material';
 import {
   AmortisationCalculatorRepaymentSchedule,
   PageContainer,
   PageContent,
+  PageHeader,
+  PageTitle,
   SplitButton,
   useDownloadAmortisationCalculator,
   useDownloadRepaymentSchedule,
@@ -63,7 +65,29 @@ const Amortisation = () => {
   );
 
   return (
-    <PageContainer sx={{ my: 2 }} size={'xl'}>
+    <PageContainer size={'xl'}>
+      <PageHeader>
+        <PageTitle
+          variant={'flexible'}
+          title={'Amortisation'}
+          endAdornment={
+            data?.isAmortisationSuccessful && (
+              <>
+                <SplitButton
+                  variant={'contained'}
+                  buttonText={'Export CSV'}
+                  buttonProps={{
+                    onClick: handleExportCsv,
+                    loading: splitLoader,
+                  }}
+                  actions={exportSubActions}
+                  sx={{ alignSelf: 'start' }}
+                />
+              </>
+            )
+          }
+        />
+      </PageHeader>
       <PageContent>
         {!isLoading && !data?.isAmortisationSuccessful && (
           <Alert severity="error">
@@ -74,23 +98,7 @@ const Amortisation = () => {
           </Alert>
         )}
 
-        {data?.isAmortisationSuccessful && (
-          <>
-            <Box display="flex" justifyContent="end" bgcolor={(theme) => theme.palette.grey[50]} padding={2} mb={2}>
-              <SplitButton
-                variant={'contained'}
-                buttonText={'Export CSV'}
-                buttonProps={{
-                  onClick: handleExportCsv,
-                  loading: splitLoader,
-                }}
-                actions={exportSubActions}
-                sx={{ alignSelf: 'start' }}
-              />
-            </Box>
-            <AmortisationCalculatorRepaymentSchedule results={data?.amortisationOutput ?? undefined} />
-          </>
-        )}
+        <AmortisationCalculatorRepaymentSchedule results={data?.amortisationOutput ?? undefined} />
       </PageContent>
     </PageContainer>
   );

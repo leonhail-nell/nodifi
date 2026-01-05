@@ -9,7 +9,7 @@ export const ApplicationTabs = (): ReactElement => {
   const { routeMatch: currentTab } = useRouteMatch(applicationTabItems.map((page) => page.route));
 
   return (
-    <Tabs value={currentTab ?? false}>
+    <Tabs value={currentTab ?? false} variant={'scrollable'} scrollButtons={false} sx={{ width: '100%' }}>
       {applicationTabItems.map((page) => (
         <Tab
           key={page.route}

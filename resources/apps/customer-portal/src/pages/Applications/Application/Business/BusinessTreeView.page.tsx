@@ -38,8 +38,10 @@ export const BusinessTreeView = () => {
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={'Ownership Tree'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Ownership Tree'}
+        />
       </PageHeader>
 
       <PageContent isLoading={isLoading} height={['100dvh', '100vh']}>

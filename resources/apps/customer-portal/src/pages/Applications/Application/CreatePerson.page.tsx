@@ -71,9 +71,10 @@ const CreatePerson = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Add Person'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Add Person'}
+        />
       </PageHeader>
       <PageContent>
         <Stack spacing={3}>

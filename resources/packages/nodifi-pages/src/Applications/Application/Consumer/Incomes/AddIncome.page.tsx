@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { InsightsEnumsCurrentPrevious, NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
@@ -209,9 +210,15 @@ const AddIncome = () => {
   return (
     <PageContainer size={kind ? 'xl' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack onClick={handleBack} />
-
-        <PageTitle title={title} subtitle={data?.name} subtitleProps={{ textTransform: 'capitalize' }}></PageTitle>
+        <PageTitle
+          startAdornment={<NavigationBack onClick={handleBack} />}
+          title={title}
+          subtitle={
+            <Typography variant={'h3'} color={'text.secondary'} sx={{ textTransform: 'capitalize' }}>
+              {data?.name}
+            </Typography>
+          }
+        ></PageTitle>
       </PageHeader>
 
       <PageContent>

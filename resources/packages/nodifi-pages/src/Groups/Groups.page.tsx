@@ -22,7 +22,7 @@ const Groups = () => {
       <PageHeader px={2}>
         <PageTitle
           title={'Groups'}
-          actions={
+          endAdornment={
             <Stack direction={'row'} spacing={1}>
               <Tooltip title={'Export'} placement={'top'}>
                 <StyledIconButton>

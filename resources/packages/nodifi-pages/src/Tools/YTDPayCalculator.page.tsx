@@ -17,8 +17,10 @@ const YTDPayCalculator = (): ReactElement => {
   return (
     <PageContainer size="md">
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title="Year to Date Pay Calculator" />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title="Year to Date Pay Calculator"
+        />
       </PageHeader>
 
       <PageContent>

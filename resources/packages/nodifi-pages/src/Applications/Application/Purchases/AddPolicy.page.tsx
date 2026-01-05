@@ -88,9 +88,11 @@ const AddPolicy = () => {
   return (
     <PageContainer disableGutters={false} size={type ? 'md' : 'sm'}>
       <PageHeader>
-        <NavigationBack label="Purchases" to={'../../'} />
-
-        <PageTitle title={'Add Policy'} subtitle={type?.id ? t(`kinds:${type.id}`) : ''}></PageTitle>
+        <PageTitle
+          startAdornment={<NavigationBack label="Purchases" to={'../../'} />}
+          title={'Add Policy'}
+          subtitle={type?.id ? t(`kinds:${type.id}`) : ''}
+        />
       </PageHeader>
 
       <PageContent marginY={2}>

@@ -3,11 +3,12 @@ import Add from '@mui/icons-material/Add';
 import { Stack } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
+  ActionButtons,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   ReferralOverview,
   ReferralsTable,
   useGetReferralHubs,
@@ -19,11 +20,11 @@ const DashboardPage = () => {
   const navigate = useNavigate();
   const { items: referralHubs } = useGetReferralHubs({ perPage: defaults.perPage });
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Referral',
-        icon: Add,
+        startIcon: Add,
         onClick: () => navigate(paths.newReferral.href()),
       },
     ];
@@ -32,7 +33,7 @@ const DashboardPage = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'AFX Referrals'} actions={pageActions} />
+        <PageTitle title={'AFX Referrals'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
       <PageContent>
         <Stack spacing={2}>

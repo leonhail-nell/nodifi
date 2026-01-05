@@ -11,9 +11,7 @@ const NewApplicationQuote = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to="../" />
-
-        <PageTitle title="Add Quote"></PageTitle>
+        <PageTitle startAdornment={<NavigationBack to="../" />} title="Add Quote" />
       </PageHeader>
 
       <PageContent>

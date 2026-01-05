@@ -85,8 +85,10 @@ const AddKeyContact = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Enquiry'} onClick={handleBack} />
-        <PageTitle title={'Add Key Contact'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={'Enquiry'} onClick={handleBack} />}
+          title={'Add Key Contact'}
+        />
       </PageHeader>
 
       <PageContent>

@@ -5,9 +5,7 @@ const AddQuote = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.quotes.href()} />
-
-        <PageTitle title="Add Quote"></PageTitle>
+        <PageTitle startAdornment={<NavigationBack to={paths.quotes.href()} />} title="Add Quote" />
       </PageHeader>
       <PageContent>
         <AddQuoteSelector />

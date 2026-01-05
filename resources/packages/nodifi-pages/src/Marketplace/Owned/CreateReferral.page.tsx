@@ -11,7 +11,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageTitleWithIcon,
+  PageTitle,
   createReferralSchema,
   useCreateReferral,
   useGetGroupReferrers,
@@ -83,7 +83,7 @@ const CreateReferral = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitleWithIcon title={'New Referral'} icon={ForwardToInbox} />
+        <PageTitle icon={ForwardToInbox} title={'New Referral'} />
       </PageHeader>
 
       <PageContent spacing={1}>

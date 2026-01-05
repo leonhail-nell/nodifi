@@ -121,12 +121,15 @@ const CreateScenarioEntity = () => {
   return (
     <PageContainer size="xs" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.commercial.scenarios.scenario.href(application, scenario)}
-          label="Back"
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              to={paths.applications.application.commercial.scenarios.scenario.href(application, scenario)}
+              label="Back"
+            />
+          }
+          title="Add Borrower"
         />
-
-        <PageTitle title="Add Borrower" />
       </PageHeader>
 
       <PageContent pb={0}>

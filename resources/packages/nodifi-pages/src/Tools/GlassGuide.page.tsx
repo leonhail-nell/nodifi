@@ -17,8 +17,10 @@ const GlassGuide = (): ReactElement => {
   return (
     <PageContainer size="md" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title="Glass's Guide" />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title="Glass's Guide"
+        />
       </PageHeader>
 
       <PageContent>

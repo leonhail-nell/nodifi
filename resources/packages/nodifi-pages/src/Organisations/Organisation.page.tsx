@@ -30,7 +30,7 @@ const Organisation = () => {
       <PageHeader paddingX={2}>
         <PageTitle
           title={'Organisations'}
-          actions={
+          endAdornment={
             <Stack direction={'row'} spacing={1}>
               <Tooltip title={'Export'} placement={'top'}>
                 <IconButton color={'success'}>

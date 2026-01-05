@@ -23,7 +23,7 @@ import {
 
 export const componentsOverride = (theme: Theme) => {
   return Object.assign(
-    Alert(),
+    Alert(theme),
     ToggleButton(theme),
     Typography(),
     Button(theme),

@@ -6,8 +6,10 @@ const GenerateDocument = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Documents" to={'../documents'} />
-        <PageTitle title={'Generate Document'} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Documents" to={'../documents'} />}
+          title={'Generate Document'}
+        />
       </PageHeader>
       <PageContent spacing={2}>
         <Link to={'tax-invoice-request'}>

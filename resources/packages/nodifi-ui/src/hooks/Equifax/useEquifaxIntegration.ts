@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { Modal } from '../../constants';
-import { TypeOfModal } from '../../types';
+import { TypeOfModal } from '../../providers/LayoutProvider';
 import { useCurrentUser } from '../useCurrentUser';
 import { useModal } from '../useModal';
 

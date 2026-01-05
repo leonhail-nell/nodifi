@@ -32,8 +32,15 @@ const SubmissionAcknowledgements = (): ReactElement => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Application Summary" to={paths.applications.application.loanDetails.href(application)} />
-        <PageTitle title={'Submit to Lender via API'} />
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Application Summary"
+              to={paths.applications.application.loanDetails.href(application)}
+            />
+          }
+          title={'Submit to Lender via API'}
+        />
       </PageHeader>
 
       <PageContent>

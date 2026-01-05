@@ -1,4 +1,4 @@
-import { Stack } from '@mui/material';
+import { Chip, Stack } from '@mui/material';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { MobileApplicationNotes } from '../ApplicationNotes/MobileApplicationNotes.component';
@@ -24,7 +24,7 @@ export const ReferralDetails = ({ referral, hideSubmittedTo, showMobileRecentAct
       <PageTitle
         title={'Referral Details'}
         subtitle={`#${referral.id}`}
-        statusChip={{ label: referral.stage ?? '', props: { variant: 'info' } }}
+        endAdornment={<Chip label={referral.stage ?? ''} variant={'info'} />}
       />
 
       {showMobileRecentActivity && <MobileApplicationNotes applicationId={referral.applicationGuid} />}

@@ -149,9 +149,7 @@ export const EditQuoteTemplate = ({
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'/quotes/create'} />
-
-        <PageTitle title={'Edit Template'} />
+        <PageTitle startAdornment={<NavigationBack to={'/quotes/create'} />} title={'Edit Template'} />
       </PageHeader>
 
       <Stack mb={4} flexWrap={{ xs: 'wrap', sm: 'nowrap' }}>

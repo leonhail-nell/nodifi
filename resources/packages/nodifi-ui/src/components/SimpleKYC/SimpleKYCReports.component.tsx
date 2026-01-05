@@ -26,7 +26,8 @@ import { SimpleKYCData, SimpleKYCResponseMeta } from '../../types';
 import { Motion } from '../common/Motion';
 import { PageContainer } from '../common/Page/PageContainer.component';
 import { PageHeader } from '../common/Page/PageHeader.component';
-import { PageTitle, PageTitleProps } from '../common/Page/PageTitle.component';
+import { PageTitle } from '../common/Page/PageTitle.component';
+import { ActionButtons, PageTitleActionButtons } from '../common/Page/PageTitleActionButtons.component';
 import { SearchField } from '../Forms/SearchField.component';
 import { SimpleKYCMenu } from './SimpleKYCMenu.component';
 
@@ -131,14 +132,14 @@ export const SimpleKYCReports = () => {
     return -1;
   }, [tableMeta, page, entities]);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Report',
         onClick: () => {
           navigate(`/simplekyc/new`);
         },
-        icon: Add,
+        startIcon: Add,
         variant: 'contained',
       },
     ];
@@ -173,7 +174,7 @@ export const SimpleKYCReports = () => {
     return (
       <PageContainer>
         <PageHeader>
-          <PageTitle title="Simple KYC" actions={pageActions} />
+          <PageTitle title="Simple KYC" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
         </PageHeader>
 
         <Stack spacing={2}>
@@ -197,7 +198,7 @@ export const SimpleKYCReports = () => {
   return (
     <PageContainer>
       <PageHeader>
-        <PageTitle title="Simple KYC" actions={pageActions} />
+        <PageTitle title="Simple KYC" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <Stack direction="column" spacing={1}>

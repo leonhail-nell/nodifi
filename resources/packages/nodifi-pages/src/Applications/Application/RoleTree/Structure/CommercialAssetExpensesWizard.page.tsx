@@ -228,7 +228,7 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
         <PageTitle
           title="Living Expenses"
           subtitle={stepper.current?.subtitle}
-          subaction={<Steps index={stepper.index} steps={stepCount} />}
+          endAdornment={<Steps index={stepper.index} steps={stepCount} />}
         />
       </PageHeader>
 

@@ -15,8 +15,10 @@ const DistributionSettings = () => {
   return (
     <PageContainer size={'md'}>
       <PageHeader>
-        <NavigationBack label="Back" buttonProps={{ onClick: () => navigate('./') }} />
-        <PageTitle title={'Distribution Settings'} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Back" buttonProps={{ onClick: () => navigate('./') }} />}
+          title={'Distribution Settings'}
+        />
       </PageHeader>
       <PageContent>
         <DistributionSettingsContent />

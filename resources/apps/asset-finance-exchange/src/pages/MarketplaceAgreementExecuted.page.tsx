@@ -25,18 +25,23 @@ const MarketplaceAgreementExecutedPage = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
-        <Stack
-          direction={{
-            xs: 'row',
-          }}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-          spacing={1}
-        >
-          <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
-          <AgreementStatusChip />
-        </Stack>
-        <PageTitle title={'Referral Agreement'} subtitle={data?.hub.name} />
+        <PageTitle
+          startAdornment={
+            <Stack
+              direction={{
+                xs: 'row',
+              }}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              spacing={1}
+            >
+              <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
+              <AgreementStatusChip />
+            </Stack>
+          }
+          title={'Referral Agreement'}
+          subtitle={data?.hub.name}
+        />
       </PageHeader>
 
       <PageContent>

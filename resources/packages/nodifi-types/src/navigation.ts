@@ -19,12 +19,6 @@ export interface StyledSidebarNavigationIconButtonProps {
   isLargeOrLarger?: boolean;
 }
 
-export type NavigationItem = {
-  route: string;
-  label: string;
-  icon: typeof SvgIcon;
-};
-
 export interface NavigationProps {
   logos: {
     small: { light: string; dark: string };
@@ -33,7 +27,6 @@ export interface NavigationProps {
   };
   pattern?: string;
   items: NavigationItem[];
-  open?: boolean;
   footer?: ReactNode;
   showMenuIcon?: boolean;
   backNavigationLabel?: string;
@@ -44,3 +37,9 @@ export interface NavigationProps {
     from: string;
   };
 }
+
+export type NavigationItem = {
+  route: string;
+  label: string;
+  icon: typeof SvgIcon;
+};

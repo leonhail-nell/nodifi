@@ -9,7 +9,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageTitleWithIcon,
+  PageTitle,
   ReferralHubsMarketplaceList,
   usePlatformContext,
   useRouteLoaderData,
@@ -22,11 +22,16 @@ const Marketplace = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false} sx={{ pt: isAfx ? '3vh' : '' }}>
       <PageHeader>
-        <NavigationBack to={systemManagement.systemManagement.href()} label={'Back'} hide={isMyCRM || isAfx} />
         {isMyCRM ? (
           <Box component={'img'} width={150} src={AssetFinanceExchangeLogo} loading={'lazy'} />
         ) : (
-          <PageTitleWithIcon title={'Marketplace'} icon={HubOutlined} />
+          <PageTitle
+            startAdornment={
+              <NavigationBack to={systemManagement.systemManagement.href()} label={'Back'} hide={isMyCRM || isAfx} />
+            }
+            title={'Marketplace'}
+            icon={HubOutlined}
+          />
         )}
       </PageHeader>
 

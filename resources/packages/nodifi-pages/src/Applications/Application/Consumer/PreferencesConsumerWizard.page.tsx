@@ -156,7 +156,7 @@ const PreferencesConsumerWizard = () => {
           <PageTitle
             title="Preferences and Priorities"
             subtitle={stepper.current.subtitle}
-            subaction={<Steps steps={2} index={stepper.index} />}
+            endAdornment={<Steps steps={2} index={stepper.index} />}
           />
         </PageHeader>
 

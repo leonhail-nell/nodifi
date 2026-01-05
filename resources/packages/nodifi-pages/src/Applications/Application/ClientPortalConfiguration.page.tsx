@@ -240,12 +240,15 @@ const ClientPortalConfiguration = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          to={paths.applications.application.loanDetails.href(application)}
-          label={'Application Summary'}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              to={paths.applications.application.loanDetails.href(application)}
+              label={'Application Summary'}
+            />
+          }
+          title={'Configure Client Portal Access'}
         />
-
-        <PageTitle title={'Configure Client Portal Access'} />
       </PageHeader>
 
       <PageContent spacing={4}>

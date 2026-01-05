@@ -7,6 +7,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   ScenariosTable,
   useCreateScenario,
   useNotifications,
@@ -62,7 +63,7 @@ const ScenariosIndex = (): ReactElement => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Scenarios'} actions={pageActions} />
+        <PageTitle title={'Scenarios'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

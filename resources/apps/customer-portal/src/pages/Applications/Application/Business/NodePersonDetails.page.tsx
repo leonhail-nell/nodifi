@@ -94,8 +94,10 @@ const NodePersonDetails = () => {
         onNavigate={handleUpdate}
       />
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={'Edit Person Details'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Edit Person Details'}
+        />
       </PageHeader>
 
       <PageContent isLoading={!!isFetching}>

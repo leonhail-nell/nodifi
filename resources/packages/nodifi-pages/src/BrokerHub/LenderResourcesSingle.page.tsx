@@ -54,9 +54,12 @@ const LenderResourcesSingle = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
-
-        <PageTitle title={`${lender?.name ?? ''} Resources`} />
+        <PageTitle
+          startAdornment={
+            <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
+          }
+          title={`${lender?.name ?? ''} Resources`}
+        />
       </PageHeader>
 
       {lender && (

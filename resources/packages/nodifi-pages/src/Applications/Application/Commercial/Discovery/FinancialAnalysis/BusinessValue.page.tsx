@@ -1,5 +1,6 @@
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import {
+  ActionButtons,
   BusinessValueContent,
   EditFinancialAnalysisSchemaType,
   FormulaDrawer,
@@ -9,7 +10,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useIndicativeValuation,
   useModal,
   useNode,
@@ -30,12 +31,12 @@ const BusinessValue = () => {
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
   const { mutate: updateIndicativeValuation, isPending: updateIndicativeValuationIsLoading } = useIndicativeValuation();
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'View Formulas',
         onClick: openFormulas,
-        icon: HelpOutlineOutlinedIcon,
+        startIcon: HelpOutlineOutlinedIcon,
         variant: 'text',
       },
     ];
@@ -138,7 +139,7 @@ const BusinessValue = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Business Value'} actions={pageActions} />
+        <PageTitle title={'Business Value'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

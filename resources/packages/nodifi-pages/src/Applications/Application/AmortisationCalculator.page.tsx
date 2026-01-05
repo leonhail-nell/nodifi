@@ -197,11 +197,10 @@ const AmortisationCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack onClick={() => navigate(-1)} label={'Application Summary'} />
-
         <PageTitle
+          startAdornment={<NavigationBack onClick={() => navigate(-1)} label={'Application Summary'} />}
           title={'Loan Calculator'}
-          actions={
+          endAdornment={
             <Stack direction={'row'} spacing={1}>
               <SplitButton
                 variant={'light'}

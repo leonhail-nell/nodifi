@@ -36,9 +36,12 @@ const BrokerResources = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
-
-        <PageTitle title="Broker Resources" />
+        <PageTitle
+          startAdornment={
+            <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(paths.brokerHub.href()) }} />
+          }
+          title="Broker Resources"
+        />
       </PageHeader>
 
       <PageLoader isLoading={!boxToken} />

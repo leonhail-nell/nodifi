@@ -34,20 +34,25 @@ const ReferralHubAgreementCreate = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <Stack
-          direction={{
-            xs: 'row',
-          }}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-          spacing={1}
-        >
-          <NavigationBack to={paths.marketplace.href()} />
-          {data?.agreement?.status && (
-            <AgreementStatusChip agreementStatus={data.agreement.status} hideTerminatedStatus />
-          )}
-        </Stack>
-        <PageTitle title={'Manage Referral Agreement'} subtitle={data?.hub.name} />
+        <PageTitle
+          startAdornment={
+            <Stack
+              direction={{
+                xs: 'row',
+              }}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              spacing={1}
+            >
+              <NavigationBack to={paths.marketplace.href()} />
+              {data?.agreement?.status && (
+                <AgreementStatusChip agreementStatus={data.agreement.status} hideTerminatedStatus />
+              )}
+            </Stack>
+          }
+          title={'Manage Referral Agreement'}
+          subtitle={data?.hub.name}
+        />
       </PageHeader>
       <PageContent>
         <AgreementCreate agreementData={data} />

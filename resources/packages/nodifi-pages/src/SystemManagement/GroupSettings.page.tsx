@@ -63,9 +63,10 @@ const GroupSettingsPage = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} to={paths.systemManagement.href()} />
-
-        <PageTitle title={'Group Settings'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={'Back'} to={paths.systemManagement.href()} />}
+          title={'Group Settings'}
+        />
       </PageHeader>
 
       <PageContent spacing={2} isLoading={isLoading}>

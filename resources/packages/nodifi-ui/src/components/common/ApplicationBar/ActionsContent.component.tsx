@@ -27,7 +27,6 @@ import {
   useToggleFactFindAccess,
 } from '../../../hooks';
 import { ChangeApplicationOwnerDialog } from '../../Applications/ChangeApplicationOwnerDialog.component';
-import { ChangeApplicationStatusDialog } from '../../Applications/ChangeApplicationStatusDialog.component';
 import { ChangeApplicationTypeDialog } from '../../Applications/ChangeApplicationTypeDialog.component';
 import { ConfigurePrintApplicationForBusinessApplicant } from '../../Applications/ConfigurePrintApplicationForBusinessApplicantDialog.component';
 import { DirectIntegrationsDrawer } from '../../Applications/DirectIntegrations/DirectIntegrationsDrawer.component';
@@ -61,7 +60,17 @@ const ActionButton = memo(
           alignItems={'center'}
           onClick={onClick}
           disabled={disabled}
-          sx={{ border: 'none', background: 'none', cursor: disabled ? 'not-allowed' : 'pointer', p: 0 }}
+          sx={{
+            border: 'none',
+            background: 'none',
+            cursor: disabled ? 'not-allowed' : 'pointer',
+            py: 1,
+            px: 2,
+            marginX: -2,
+            '&:hover': {
+              backgroundColor: 'grey.100',
+            },
+          }}
           {...rest}
         >
           <Icon sx={{ color: disabled ? 'grey.500' : 'text.secondary', ...iconSx }} />
@@ -100,6 +109,11 @@ export const ActionsContent = () => {
   const applicationLocked = useMemo(() => applicationData?.locked, [applicationData?.locked]);
 
   const factFindLocked = useMemo(() => applicationData?.factFindLocked, [applicationData?.factFindLocked]);
+
+  const showCoPilot = useMemo(
+    () => applicationData?.isCoPilot && !applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    [applicationData?.isCoPilot, applicationData?.applicationUserContext?.isCoPilotReferredBy]
+  );
 
   const showFactFindToggle = useMemo(() => applicationData?.showFactFind ?? false, [applicationData?.showFactFind]);
 
@@ -210,62 +224,66 @@ export const ActionsContent = () => {
     <Stack spacing={2.5}>
       <Typography variant={'h6'}>Actions</Typography>
 
-      <Stack spacing={1.5}>
-        {showFactFindToggle && (
-          <Stack
-            component={'button'}
-            direction={'row'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            disabled={isFactAccessPending}
-            spacing={1}
-            onClick={handleFactFindToggleLocked}
-            sx={{ border: 'none', background: 'none', cursor: isFactAccessPending ? 'not-allowed' : 'pointer' }}
-          >
-            <Typography variant={'small'} sx={{ width: '100%', color: 'text.primary', textAlign: 'left' }}>
-              <strong>Client Application</strong>
-            </Typography>
-            <Stack direction={'row'} alignItems={'center'} spacing={1}>
-              {factFindLocked ? (
-                <LockOutlined fontSize={'small'} sx={{ color: 'text.secondary' }} />
-              ) : (
-                <LockOpenIcon fontSize={'small'} sx={{ color: 'text.secondary' }} />
-              )}
-              <Typography variant={'small'} sx={{ color: 'text.secondary' }}>
-                {t('toggleButton', { ns: 'enablementCoPilot', context: String(factFindLocked) })}
+      {(showFactFindToggle || showCoPilot) && (
+        <Stack spacing={1.5}>
+          {showFactFindToggle && (
+            <Stack
+              component={'button'}
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              disabled={isFactAccessPending}
+              spacing={1}
+              onClick={handleFactFindToggleLocked}
+              sx={{ border: 'none', background: 'none', cursor: isFactAccessPending ? 'not-allowed' : 'pointer' }}
+            >
+              <Typography variant={'small'} sx={{ width: '100%', color: 'text.primary', textAlign: 'left' }}>
+                <strong>Client Application</strong>
               </Typography>
+              <Stack direction={'row'} alignItems={'center'} spacing={1}>
+                {factFindLocked ? (
+                  <LockOutlined fontSize={'small'} sx={{ color: 'text.secondary' }} />
+                ) : (
+                  <LockOpenIcon fontSize={'small'} sx={{ color: 'text.secondary' }} />
+                )}
+                <Typography variant={'small'} sx={{ color: 'text.secondary' }}>
+                  {t('toggleButton', { ns: 'enablementCoPilot', context: String(factFindLocked) })}
+                </Typography>
+              </Stack>
             </Stack>
-          </Stack>
-        )}
+          )}
 
-        <Stack
-          component={'button'}
-          direction={'row'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          disabled={isCoPilotAccessPending}
-          spacing={1}
-          onClick={handleCoPilotToggleLocked}
-          sx={{ border: 'none', background: 'none', cursor: isCoPilotAccessPending ? 'not-allowed' : 'pointer' }}
-        >
-          <CoPilotIcon />
-          <Typography variant={'small'} sx={{ width: '100%', color: 'text.primary', textAlign: 'left' }}>
-            <strong>Co-Pilot</strong>
-          </Typography>
-          <Stack direction={'row'} alignItems={'center'} spacing={1}>
-            {applicationLocked ? (
-              <LockOutlined fontSize={'small'} sx={{ color: 'text.secondary' }} />
-            ) : (
-              <LockOpenIcon fontSize={'small'} sx={{ color: 'text.secondary' }} />
-            )}
-            <Typography variant={'small'} sx={{ color: 'text.secondary' }}>
-              {t('toggleButton', { ns: 'enablementCoPilot', context: String(applicationLocked) })}
-            </Typography>
-          </Stack>
+          {showCoPilot && (
+            <Stack
+              component={'button'}
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              disabled={isCoPilotAccessPending}
+              spacing={1}
+              onClick={handleCoPilotToggleLocked}
+              sx={{ border: 'none', background: 'none', cursor: isCoPilotAccessPending ? 'not-allowed' : 'pointer' }}
+            >
+              <CoPilotIcon />
+              <Typography variant={'small'} sx={{ width: '100%', color: 'text.primary', textAlign: 'left' }}>
+                <strong>Co-Pilot</strong>
+              </Typography>
+              <Stack direction={'row'} alignItems={'center'} spacing={1}>
+                {applicationLocked ? (
+                  <LockOutlined fontSize={'small'} sx={{ color: 'text.secondary' }} />
+                ) : (
+                  <LockOpenIcon fontSize={'small'} sx={{ color: 'text.secondary' }} />
+                )}
+                <Typography variant={'small'} sx={{ color: 'text.secondary' }}>
+                  {t('toggleButton', { ns: 'enablementCoPilot', context: String(applicationLocked) })}
+                </Typography>
+              </Stack>
+            </Stack>
+          )}
         </Stack>
-      </Stack>
+      )}
 
-      <Stack spacing={1.5}>
+      <Stack>
         {isCommercial ? (
           <>
             <ActionButton
@@ -398,7 +416,6 @@ export const ActionsContent = () => {
         isCoPilot={!!applicationData?.isCoPilot}
         open={isChangeApplicationTypeOpen}
       />
-      <ChangeApplicationStatusDialog />
       <ChangeApplicationOwnerDialog application={application} ownerId={applicationData?.ownerId} />
       <SendBankStatementRequestDrawer />
       <DirectIntegrationsDrawer />

@@ -108,8 +108,10 @@ const AddPersonNode = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={pageTitle} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={pageTitle}
+        />
       </PageHeader>
 
       <PageContent>

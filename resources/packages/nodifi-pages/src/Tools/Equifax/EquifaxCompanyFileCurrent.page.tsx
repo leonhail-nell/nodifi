@@ -56,8 +56,10 @@ const EquifaxCompanyFileCurrent = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
-        <PageTitle title={`Company File Current`} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />}
+          title={`Company File Current`}
+        />
       </PageHeader>
 
       {isError ? (

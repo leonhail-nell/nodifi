@@ -106,6 +106,10 @@ export const SummaryContent = () => {
     [applicantsData]
   );
 
+  if (!applicantsData) {
+    return null;
+  }
+
   return (
     <Stack spacing={1}>
       <Typography variant={'h6'}>Summary</Typography>

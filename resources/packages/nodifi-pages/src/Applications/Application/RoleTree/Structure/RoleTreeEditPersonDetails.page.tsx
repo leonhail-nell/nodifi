@@ -4,6 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
+  ActionButtons,
   DeleteDialog,
   EditPersonDetails,
   EditPersonDetailsSchemaType,
@@ -19,6 +20,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   RoleTreeEditPersonFormDefaults,
   UnsavedChangesDialog,
   editPersonDetailsSchema,
@@ -155,18 +157,18 @@ const RoleTreeEditPersonDetails = () => {
     );
   };
 
-  const peopleActionsMap = useMemo(
-    () =>
-      showEquifaxButton
-        ? [
-            {
-              label: 'Equifax Reports',
-              onClick: handleOpenEquifaxDrawer,
-            },
-          ]
-        : [],
-    [handleOpenEquifaxDrawer, showEquifaxButton]
-  );
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (showEquifaxButton) {
+      actions.push({
+        label: 'Equifax Reports',
+        onClick: handleOpenEquifaxDrawer,
+      });
+    }
+
+    return actions;
+  }, [handleOpenEquifaxDrawer, showEquifaxButton]);
 
   const getIdInformation = useCallback(
     (data: EditPersonDetailsSchemaType): EditPersonDetailsSchemaType['idInformation'] => {
@@ -268,7 +270,7 @@ const RoleTreeEditPersonDetails = () => {
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <EquifaxThemeProvider>
-          <PageTitle title={'Details'} actions={peopleActionsMap} />
+          <PageTitle title={'Details'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
         </EquifaxThemeProvider>
       </PageHeader>
 

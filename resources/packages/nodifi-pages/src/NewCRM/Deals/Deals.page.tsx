@@ -10,7 +10,7 @@ const Deals = () => {
       <PageHeader paddingX={2}>
         <PageTitle
           title={'Deals'}
-          actions={
+          endAdornment={
             <Stack direction={'row'} spacing={1}>
               <Tooltip title={'Export'} placement={'top'}>
                 <IconButton color={'success'}>

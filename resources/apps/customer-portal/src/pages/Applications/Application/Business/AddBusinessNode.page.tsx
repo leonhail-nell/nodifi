@@ -109,8 +109,10 @@ const AddBusinessNode = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={pageTitle} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={pageTitle}
+        />
       </PageHeader>
 
       <PageContent>

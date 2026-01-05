@@ -84,8 +84,10 @@ const RoleTreeSelectEntity = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Entity Structure'} to={backRoutePath} />
-        <PageTitle title={isIndividualForBusiness ? 'Add Guarantor' : 'Add Entity'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={'Entity Structure'} to={backRoutePath} />}
+          title={isIndividualForBusiness ? 'Add Guarantor' : 'Add Entity'}
+        />
       </PageHeader>
 
       <PageContent paddingY={2}>

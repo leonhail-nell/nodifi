@@ -3,12 +3,13 @@ import Settings from '@mui/icons-material/Settings';
 import { CrmLoaderData } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
+  ActionButtons,
   CommercialLendingTable,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useFeatureAccess,
   useRouteLoaderData,
 } from '@nodifi/ui';
@@ -18,12 +19,12 @@ const CommercialLendingIndex = () => {
   const { isCRM, isMyCRM } = useRouteLoaderData<CrmLoaderData>(paths.commercialLendingCreditPaper.path);
   const { isAccessible } = useFeatureAccess();
 
-  const pageActions: PageTitleProps['actions'] = useMemo(() => {
+  const pageActions = useMemo((): ActionButtons[] => {
     if (isMyCRM && isAccessible('canViewGroups')) {
       return [
         {
           label: 'Branding Settings',
-          icon: Settings,
+          startIcon: Settings,
           onClick: () => (window.location.href = '/settings/group'),
         },
       ];
@@ -33,17 +34,19 @@ const CommercialLendingIndex = () => {
       return [
         {
           label: 'Credit Paper',
-          icon: Add,
+          startIcon: Add,
           onClick: () => (window.location.href = '/credit-paper/create'),
         },
       ];
     }
+
+    return [];
   }, [isCRM, isMyCRM, isAccessible]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="Credit Papers" actions={pageActions} />
+        <PageTitle title="Credit Papers" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

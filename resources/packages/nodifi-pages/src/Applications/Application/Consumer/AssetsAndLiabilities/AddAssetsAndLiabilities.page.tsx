@@ -176,9 +176,11 @@ const AddAssetsAndLiabilities = () => {
   return (
     <PageContainer size={showSelector ? 'xs' : 'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack onClick={handleBack} label="Assets & Liabilities" />
-
-        <PageTitle title={pageTitle} subtitle={subTitle} />
+        <PageTitle
+          startAdornment={<NavigationBack onClick={handleBack} label="Assets & Liabilities" />}
+          title={pageTitle}
+          subtitle={subTitle}
+        />
       </PageHeader>
 
       <PageContent pb={0}>

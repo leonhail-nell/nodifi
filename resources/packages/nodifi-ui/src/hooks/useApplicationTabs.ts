@@ -19,9 +19,7 @@ export const useApplicationTabs = (): ApplicationTab[] => {
   const { application } = useParams();
   const { isAccessible } = useFeatureAccess();
   const { data: applicationData, isPending } = useApplication(application);
-
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
-
   const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(application, {
     enabled: isCommercial,
   });

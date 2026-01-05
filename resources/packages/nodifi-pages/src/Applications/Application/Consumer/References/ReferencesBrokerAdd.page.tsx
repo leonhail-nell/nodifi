@@ -110,9 +110,7 @@ const ReferencesBrokerAdd = () => {
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="References" onClick={handleBack} />
-
-        <PageTitle title={pageTitle} />
+        <PageTitle startAdornment={<NavigationBack label="References" onClick={handleBack} />} title={pageTitle} />
       </PageHeader>
 
       <PageContent>

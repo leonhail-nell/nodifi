@@ -1,5 +1,6 @@
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import {
+  ActionButtons,
   EditFinancialAnalysisSchemaType,
   FormulaDrawer,
   FundingAndDebtServicingContent,
@@ -9,7 +10,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useModal,
   useNode,
   useNotifications,
@@ -26,23 +27,25 @@ const FundingAndDebtServicing = () => {
   const [openFormulas] = useModal(Modal.FormulaDrawer);
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
+  const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const notification = useNotifications();
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'View Formulas',
         onClick: openFormulas,
-        icon: HelpOutlineOutlinedIcon,
+        startIcon: HelpOutlineOutlinedIcon,
         variant: 'text',
       },
     ];
   }, [openFormulas]);
+
   const calculator = useMemo(
     () => node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId,
     [node?.meta?.financialScorecardId, roleTree?.financialScorecardId]
   );
 
-  const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { handleSubmit, control } = useFormContext<EditFinancialAnalysisSchemaType>();
 
   const handleSave = useCallback(() => {
@@ -78,7 +81,10 @@ const FundingAndDebtServicing = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Funding and Debt Servicing'} actions={pageActions} />
+        <PageTitle
+          title={'Funding and Debt Servicing'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
 
       <PageContent>

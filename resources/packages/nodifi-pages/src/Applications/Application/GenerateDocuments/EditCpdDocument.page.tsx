@@ -7,11 +7,15 @@ const EditCpdDocument = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={location.state?.backNavigation.label ?? 'Application Summary'}
-          to={location.state?.backNavigation.path ?? '../loan-details'}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={location.state?.backNavigation.label ?? 'Application Summary'}
+              to={location.state?.backNavigation.path ?? '../loan-details'}
+            />
+          }
+          title={'CPD Document'}
         />
-        <PageTitle title={'CPD Document'} />
       </PageHeader>
 
       <PageContent spacing={3}>

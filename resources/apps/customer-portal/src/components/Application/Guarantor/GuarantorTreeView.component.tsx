@@ -40,8 +40,10 @@ export const GuarantorTreeView = () => {
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={'Guarantors'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Guarantors'}
+        />
       </PageHeader>
 
       <PageContent isLoading={isLoading} height={['100dvh', '100vh']}>

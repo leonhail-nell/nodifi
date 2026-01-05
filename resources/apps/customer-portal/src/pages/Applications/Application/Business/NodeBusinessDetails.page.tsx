@@ -90,8 +90,10 @@ const NodeBusinessDetails = () => {
       <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
 
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={'Edit Business Details'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Edit Business Details'}
+        />
       </PageHeader>
 
       <PageContent>

@@ -18,13 +18,17 @@ const EquifaxScoreSeekerReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Equifax Reports"
-          buttonProps={{
-            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
-          }}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Equifax Reports"
+              buttonProps={{
+                onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+              }}
+            />
+          }
+          title={'Score Seeker Report'}
         />
-        <PageTitle title={'Score Seeker Report'} />
       </PageHeader>
       {!isFetching && <EquifaxScoreSeekerReportContent reportData={reportData} isError={isError} />}
     </PageContainer>

@@ -98,9 +98,11 @@ const EditPolicy = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack label="Purchases" to={'../../'} />
-
-        <PageTitle title="Policy Details" subtitle={t(`kinds:${policyData?.type?.name}`)}></PageTitle>
+        <PageTitle
+          startAdornment={<NavigationBack label="Purchases" to={'../../'} />}
+          title="Policy Details"
+          subtitle={t(`kinds:${policyData?.type?.name}`)}
+        />
       </PageHeader>
 
       <PageContent>

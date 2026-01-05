@@ -1,6 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   FeasibilityTable,
   PageActions,
   PageContainer,
@@ -8,7 +9,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useRoleTree,
 } from '@nodifi/ui';
 import { updateDocumentTitle } from '@nodifi/utils';
@@ -22,11 +23,11 @@ const FeasibilityIndex = (): ReactElement => {
 
   updateDocumentTitle('Credit Paper - Feasibility');
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Tool',
-        icon: Add,
+        startIcon: Add,
         onClick: () => navigate(paths.applications.application.commercial.feasibility.tools.href(application)),
       },
     ];
@@ -43,7 +44,7 @@ const FeasibilityIndex = (): ReactElement => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Feasibility'} actions={pageActions} />
+        <PageTitle title={'Feasibility'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

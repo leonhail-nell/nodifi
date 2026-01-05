@@ -70,8 +70,10 @@ const EquifaxNewPPSRReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />
-        <PageTitle title={`PPSR Search`} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Equifax Reports" to={paths.tools.equifax.href()} />}
+          title={`PPSR Search`}
+        />
       </PageHeader>
 
       {!isPending && requestError && (

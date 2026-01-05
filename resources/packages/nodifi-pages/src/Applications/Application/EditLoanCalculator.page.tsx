@@ -320,11 +320,12 @@ const EditLoanCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Quotes" to={paths.applications.application.quotes.href(applicationId)} />
-
         <PageTitle
+          startAdornment={
+            <NavigationBack label="Quotes" to={paths.applications.application.quotes.href(applicationId)} />
+          }
           title="Loan Calculator"
-          actions={
+          endAdornment={
             <Stack direction="row" spacing={1}>
               <SplitButton
                 variant={'light'}

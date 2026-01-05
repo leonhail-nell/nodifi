@@ -1,19 +1,23 @@
 import AddIcon from '@mui/icons-material/Add';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Avatar, Button, IconButton, Menu, MenuItem, Stack, Typography } from '@mui/material';
+import { Avatar, Button, IconButton, Menu, MenuItem, Stack, Typography, useMediaQuery } from '@mui/material';
 import { NavigationItem } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useCurrentUser } from '../../hooks';
+import { useLayoutProvider } from '../../providers';
 
 interface ActionBarProps {
   items: NavigationItem[];
-  navigationControl?: () => void;
 }
 
-export const ActionBar = ({ items, navigationControl }: ActionBarProps) => {
+export const ActionBar = ({ items }: ActionBarProps) => {
   const { data: currentUser } = useCurrentUser();
+  const {
+    navigationControl: { isNavigationOpen, handleOpenNavigation },
+  } = useLayoutProvider();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
   const open = Boolean(anchorEl);
   const navigate = useNavigate();
 
@@ -55,28 +59,29 @@ export const ActionBar = ({ items, navigationControl }: ActionBarProps) => {
         alignItems: 'center',
       })}
     >
-      {navigationControl && (
-        <IconButton onClick={() => navigationControl()}>
-          <MenuIcon fontSize={'medium'} color={'primary'} />
-        </IconButton>
-      )}
+      <IconButton onClick={() => handleOpenNavigation(!isNavigationOpen)}>
+        <MenuIcon fontSize={'medium'} color={'primary'} />
+      </IconButton>
 
       <Stack direction={'row'} spacing={2} sx={{ flexGrow: 1, justifyContent: 'flex-end' }}>
-        <Button variant={'contained'} onClick={handleOpenMenu}>
-          <AddIcon fontSize={'medium'} sx={{ color: '#ffffff', mr: 1 }} />
-          <Typography color="#ffffff">New</Typography>
-        </Button>
-
-        <Menu id={'action-bar-menu'} anchorEl={anchorEl} open={open} onClose={handleClose}>
-          {items.map((item) => (
-            <MenuItem key={item.label} onClick={() => handleClickMenuItem(item.route)}>
-              <Stack direction={'row'} spacing={1} alignItems={'center'}>
-                <item.icon fontSize={'small'} />
-                <Typography variant={'body1'}>{item.label}</Typography>
-              </Stack>
-            </MenuItem>
-          ))}
-        </Menu>
+        {!isMobile && (
+          <>
+            <Button variant={'contained'} onClick={handleOpenMenu}>
+              <AddIcon fontSize={'medium'} sx={{ color: '#ffffff', mr: 1 }} />
+              <Typography color="#ffffff">New</Typography>
+            </Button>
+            <Menu id={'action-bar-menu'} anchorEl={anchorEl} open={open} onClose={handleClose}>
+              {items.map((item) => (
+                <MenuItem key={item.label} onClick={() => handleClickMenuItem(item.route)}>
+                  <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                    <item.icon fontSize={'small'} />
+                    <Typography variant={'body1'}>{item.label}</Typography>
+                  </Stack>
+                </MenuItem>
+              ))}
+            </Menu>
+          </>
+        )}
 
         <Avatar
           variant={'rounded'}

@@ -7,7 +7,7 @@ interface MotionProps extends FramerMotionProps {
   value?: string | number;
   direction?: MotionDirection;
   ease?: TypeOfEasingValue;
-  animate: boolean;
+  animate?: boolean;
 }
 
 export const Motion = ({ children, value, direction, ease, type, animate, ...rest }: MotionProps) => {

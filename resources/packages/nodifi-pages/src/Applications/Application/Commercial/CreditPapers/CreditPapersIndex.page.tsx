@@ -1,6 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   CreditPapersTable,
   PageActions,
   PageContainer,
@@ -8,6 +9,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   useCreateCreditPaper,
   useNotifications,
   useRoleTree,
@@ -25,7 +27,7 @@ const CreditPapersIndex = (): ReactElement => {
 
   updateDocumentTitle('Credit Paper - Credit Papers');
 
-  const pageActions = useMemo(() => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Credit Paper',
@@ -50,7 +52,7 @@ const CreditPapersIndex = (): ReactElement => {
             }
           );
         },
-        icon: Add,
+        startIcon: Add,
       },
     ];
   }, [application, createCreditPaper, navigate, notification]);
@@ -66,7 +68,7 @@ const CreditPapersIndex = (): ReactElement => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Credit Papers'} actions={pageActions} />
+        <PageTitle title={'Credit Papers'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

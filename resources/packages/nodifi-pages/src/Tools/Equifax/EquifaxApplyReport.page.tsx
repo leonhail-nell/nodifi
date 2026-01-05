@@ -1,13 +1,14 @@
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
+  ActionButtons,
   EquifaxApplyReportContent,
   EquifaxTabs,
   NavigationBack,
   PageContainer,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useEquifaxGetApplyReport,
 } from '@nodifi/ui';
 import { format } from 'date-fns';
@@ -19,30 +20,37 @@ const EquifaxApplyReport = () => {
   const navigate = useNavigate();
   const { data: reportData, isError, isFetching } = useEquifaxGetApplyReport(params?.id);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
-    return reportData?.links?.pdf
-      ? [
-          {
-            label: 'Download PDF',
-            href: reportData?.links?.pdf,
-            download: `equifax-apply-report${format(new Date(), 'yyyyMMddss')}.pdf`,
-            icon: DownloadOutlined,
-            variant: 'contained',
-          },
-        ]
-      : [];
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (reportData?.links?.pdf) {
+      actions.push({
+        label: 'Download PDF',
+        href: reportData?.links?.pdf,
+        download: `equifax-apply-report${format(new Date(), 'yyyyMMddss')}.pdf`,
+        startIcon: DownloadOutlined,
+        variant: 'contained',
+      });
+    }
+
+    return actions;
   }, [reportData]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Equifax Reports"
-          buttonProps={{
-            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
-          }}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Equifax Reports"
+              buttonProps={{
+                onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+              }}
+            />
+          }
+          title={'Equifax Apply Report'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
-        <PageTitle title={'Equifax Apply Report'} actions={pageActions} />
       </PageHeader>
       {!isFetching && !!reportData && <EquifaxApplyReportContent reportData={reportData} isError={isError} />}
     </PageContainer>

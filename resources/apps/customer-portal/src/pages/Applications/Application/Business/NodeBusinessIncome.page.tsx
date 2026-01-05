@@ -119,8 +119,11 @@ const NodeBusinessIncome = () => {
       <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
 
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={'Business Income'} subtitle={business?.legalEntityName} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Business Income'}
+          subtitle={business?.legalEntityName}
+        />
       </PageHeader>
 
       <PageContent isLoading={isLoading}>

@@ -243,8 +243,11 @@ const EditIncome = () => {
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={title} subtitle={applicantIncomes?.name} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={title}
+          subtitle={applicantIncomes?.name}
+        />
       </PageHeader>
 
       <PageContent isLoading={isFetching}>

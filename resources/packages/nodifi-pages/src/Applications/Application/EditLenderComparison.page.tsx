@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
-import { Stack } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
   EnablementEnumsComplianceDocumentType,
@@ -323,23 +322,21 @@ const EditLenderComparison = () => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={false} disableGutters={false} sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
       <PageContent>
         <FormProvider {...methods}>
-          <Stack spacing={2}>
-            <QuoteResults
-              isApplicationQuote
-              quote={formState || quote}
-              results={statelessQuote?.results || quote.results}
-              isLoading={isLoadingQuote || isLoadingStatelessQuote}
-              isForBusiness={quote.type === EnumsApplicationsProductType.ChattelMortgageSSA}
-              error={error}
-              onChange={handleChange}
-              onClickResult={handleClickRowResult}
-              generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
-              onClickBack={() => navigate(paths.applications.application.quotes.href(applicationId))}
-            />
-          </Stack>
+          <QuoteResults
+            isApplicationQuote
+            quote={formState || quote}
+            results={statelessQuote?.results || quote.results}
+            isLoading={isLoadingQuote || isLoadingStatelessQuote}
+            isForBusiness={quote.type === EnumsApplicationsProductType.ChattelMortgageSSA}
+            error={error}
+            onChange={handleChange}
+            onClickResult={handleClickRowResult}
+            generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
+            onClickBack={() => navigate(paths.applications.application.quotes.href(applicationId))}
+          />
         </FormProvider>
       </PageContent>
       <PageActions

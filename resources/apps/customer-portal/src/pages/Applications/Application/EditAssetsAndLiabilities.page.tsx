@@ -70,9 +70,11 @@ const EditAssetsAndLiabilities = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={isAsset ? 'Edit Asset' : 'Edit Liability'} subtitle={subtitleMap(kind)} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={isAsset ? 'Edit Asset' : 'Edit Liability'}
+          subtitle={subtitleMap(kind)}
+        />
       </PageHeader>
 
       <PageContent>

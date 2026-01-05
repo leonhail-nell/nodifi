@@ -21,7 +21,8 @@ import { useLenderResources, useModal } from '../../../hooks';
 import { QuoteFormSchemaType } from '../../../schemas';
 import { NavigationBack } from '../../common/Navigation/NavigationBack.component';
 import { PageHeader } from '../../common/Page/PageHeader.component';
-import { PageTitle, PageTitleProps } from '../../common/Page/PageTitle.component';
+import { PageTitle } from '../../common/Page/PageTitle.component';
+import { ActionButtons, PageTitleActionButtons } from '../../common/Page/PageTitleActionButtons.component';
 import { ChattelMortgageQuoteResultsSummary } from './ChattelMortgageQuoteResultsSummary.component';
 import { ConsumerLoanQuoteResultsSummary } from './ConsumerLoanQuoteResultsSummary.component';
 import { BasicTermsAndFeesDrawer } from './Drawers/BasicTermsAndFeesDrawer.component';
@@ -128,23 +129,23 @@ export const QuoteResults = ({
     [parsedLenders, openLenderKnowledge, setSelectedLenderKnowledge]
   );
 
-  const quoteResultActions = useMemo((): PageTitleProps['actions'] => {
+  const quoteResultActions = useMemo((): ActionButtons[] => {
     return [
       {
-        icon: DescriptionOutlined,
+        startIcon: DescriptionOutlined,
         label: 'PDF',
         variant: 'light',
         disabled: results.length === 0,
         onClick: openGenerateQuotePdf,
       },
       {
-        icon: MenuBookOutlined,
+        startIcon: MenuBookOutlined,
         label: 'Knowledge',
         variant: 'light',
         onClick: openLenderKnowledgeComparison,
       },
       {
-        icon: EditOutlined,
+        startIcon: EditOutlined,
         label: 'Edit',
         variant: 'contained',
         onClick: openEditQuoteSetupDrawer,
@@ -216,11 +217,13 @@ export const QuoteResults = ({
       <LenderKnowledgeComparisonDrawer quoteResults={results} parsedLenders={parsedLenders} />
 
       <PageHeader>
-        <NavigationBack onClick={() => (onClickBack ? onClickBack() : navigate('../'))} label={'Quotes'} />
         <PageTitle
+          startAdornment={
+            <NavigationBack onClick={() => (onClickBack ? onClickBack() : navigate('../'))} label={'Quotes'} />
+          }
           title="Lender Comparison"
           subtitle={quote?.type ? t(quote?.type, { ns: 'applicationProductTypes' }) : ''}
-          actions={quoteResultActions}
+          endAdornment={<PageTitleActionButtons actions={quoteResultActions} />}
         />
       </PageHeader>
 
@@ -253,7 +256,9 @@ export const QuoteResults = ({
         {quote?.type === EnumsApplicationsProductType.ConsumerLoan && (
           <ConsumerLoanQuoteResultsSummary quote={quote} control={control} isLoading={isLoading} />
         )}
+      </Stack>
 
+      <Stack sx={{ mt: 1, overflow: 'hidden', width: '100%' }}>
         <QuoteResultsTable
           results={results}
           loading={isLoading}

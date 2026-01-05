@@ -1,5 +1,6 @@
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import {
+  ActionButtons,
   EditFinancialAnalysisSchemaType,
   FormulaDrawer,
   Modal,
@@ -8,7 +9,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   ProfitabilityContent,
   useModal,
   useNode,
@@ -23,22 +24,24 @@ import { useOutletContext, useParams } from 'react-router';
 const Profitability = () => {
   const { addNotification } = useNotifications();
   const { application, node: nodeId } = useParams();
-  const [openFormulas] = useModal(Modal.FormulaDrawer);
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
-  const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { handleSubmit, control } = useFormContext<EditFinancialAnalysisSchemaType>();
   const { mutate: updateFinancialAnalysis, isPending: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const [openFormulas] = useModal(Modal.FormulaDrawer);
+  const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
+
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'View Formulas',
         onClick: openFormulas,
-        icon: HelpOutlineOutlinedIcon,
+        startIcon: HelpOutlineOutlinedIcon,
         variant: 'text',
       },
     ];
   }, [openFormulas]);
+
   const calculator = useMemo(
     () => node?.meta?.financialScorecardId ?? roleTree?.financialScorecardId,
     [node?.meta?.financialScorecardId, roleTree?.financialScorecardId]
@@ -77,7 +80,7 @@ const Profitability = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Profitability'} actions={pageActions} />
+        <PageTitle title={'Profitability'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

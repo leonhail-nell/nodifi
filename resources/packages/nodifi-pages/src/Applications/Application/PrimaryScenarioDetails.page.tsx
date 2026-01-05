@@ -1,6 +1,8 @@
 import {
   PageContainer,
   PageContent,
+  PageHeader,
+  PageTitle,
   ReadOnlyBorrowingEntities,
   ReadOnlyDebtServicingRatios,
   ReadOnlySecuritiesTable,
@@ -33,6 +35,9 @@ const PrimaryScenarioDetails = () => {
 
   return (
     <PageContainer size={'xl'}>
+      <PageHeader>
+        <PageTitle variant={'flexible'} title={'Primary Scenario'} />
+      </PageHeader>
       <PageContent spacing={2} marginY={2} isLoading={primaryScenarioIsLoading}>
         <ReadOnlyBorrowingEntities
           borrowingEntities={scenario?.entities}

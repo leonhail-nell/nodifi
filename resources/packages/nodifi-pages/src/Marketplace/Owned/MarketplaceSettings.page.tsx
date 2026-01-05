@@ -89,12 +89,16 @@ const MarketplaceSettings = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Back"
-          buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
-          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Back"
+              buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
+              hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+            />
+          }
+          title={'Marketplace Settings'}
         />
-        <PageTitle title={'Marketplace Settings'} />
       </PageHeader>
 
       <PageContent>

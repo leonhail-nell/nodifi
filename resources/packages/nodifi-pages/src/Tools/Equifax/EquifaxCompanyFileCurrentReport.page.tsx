@@ -2,6 +2,7 @@ import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import {
+  ActionButtons,
   DateFormat,
   EQUIFAX_DEFAULT_ERROR_CODE,
   EquifaxReportError,
@@ -14,7 +15,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   PdfEmbed,
   useEquifaxGetBeneficialOwnership,
 } from '@nodifi/ui';
@@ -28,22 +29,21 @@ const EquifaxCompanyFileCurrentReport = () => {
   const navigate = useNavigate();
   const { data: reportData, isError, isLoading } = useEquifaxGetBeneficialOwnership(params?.id);
 
-  const pageActions = useMemo(
-    () => [
-      ...(reportData?.status === EquifaxEnumsStatus.Complete
-        ? [
-            {
-              label: 'Download PDF',
-              variant: 'light',
-              icon: DownloadOutlined,
-              href: reportData.links?.download,
-              download: `equifax-beneficial-owner-report${format(new Date(), 'yyyyMMddss')}.pdf`,
-            },
-          ]
-        : []),
-    ],
-    [reportData]
-  );
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (reportData?.status === EquifaxEnumsStatus.Complete) {
+      actions.push({
+        label: 'Download PDF',
+        variant: 'light',
+        startIcon: DownloadOutlined,
+        href: reportData.links?.download,
+        download: `equifax-beneficial-owner-report${format(new Date(), 'yyyyMMddss')}.pdf`,
+      });
+    }
+
+    return actions;
+  }, [reportData]);
 
   if (isLoading) {
     return <PageLoader isLoading />;
@@ -52,13 +52,18 @@ const EquifaxCompanyFileCurrentReport = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Equifax Reports"
-          buttonProps={{
-            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
-          }}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Equifax Reports"
+              buttonProps={{
+                onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+              }}
+            />
+          }
+          title={'Company File Current'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
-        <PageTitle title={'Company File Current'} actions={pageActions as PageTitleProps['actions']} />
       </PageHeader>
 
       {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (

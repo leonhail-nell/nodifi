@@ -1,8 +1,11 @@
-import { PageContainer, PageContent, SecuritiesIndexContent } from '@nodifi/ui';
+import { PageContainer, PageContent, PageHeader, PageTitle, SecuritiesIndexContent } from '@nodifi/ui';
 
 const SecuritiesIndex = () => {
   return (
-    <PageContainer sx={{ my: 2 }} size={'xl'}>
+    <PageContainer size={'xl'}>
+      <PageHeader>
+        <PageTitle variant={'flexible'} title={'Purchases'} />
+      </PageHeader>
       <PageContent>
         <SecuritiesIndexContent />
       </PageContent>

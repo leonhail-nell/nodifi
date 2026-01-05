@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, MenuItem, Select, ToggleButton, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 import { Modal } from '../../constants';
 import { useChangeApplicationType, useGetApplicationType, useModal } from '../../hooks';
@@ -48,7 +49,7 @@ export const ChangeApplicationTypeDialog = ({
       type: EnumsApplicationsApplicationFormType.Business,
       isForBusinessUse: false,
     },
-    mode: 'onChange',
+    mode: 'onBlur',
     ...(isSuccess && data
       ? {
           values: {
@@ -61,7 +62,6 @@ export const ChangeApplicationTypeDialog = ({
 
   const {
     handleSubmit,
-    watch,
     formState: { errors, isDirty },
     control,
     setValue,
@@ -70,8 +70,10 @@ export const ChangeApplicationTypeDialog = ({
   const [, close, isOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openSetPeopleDialog] = useModal(Modal.SetPeopleDialog);
 
-  const typeValue = watch('type');
-  const isForBusinessUseValue = watch('isForBusinessUse');
+  const [type, isForBusinessUseValue] = useWatch({
+    control,
+    name: ['type', 'isForBusinessUse'],
+  });
 
   const handleApplicationTypeChange = useCallback(
     (value: string | null) => {
@@ -85,19 +87,19 @@ export const ChangeApplicationTypeDialog = ({
   );
 
   const showWarning = useMemo(() => {
-    const isSameApplicationType = data?.applicationFormType === typeValue;
+    const isSameApplicationType = data?.applicationFormType === type;
     const isChangingBetweenBusinessAndCommercial =
       (data?.applicationFormType === EnumsApplicationsApplicationFormType.Business &&
-        typeValue === EnumsApplicationsApplicationFormType.Commercial) ||
+        type === EnumsApplicationsApplicationFormType.Commercial) ||
       (data?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial &&
-        typeValue === EnumsApplicationsApplicationFormType.Business);
+        type === EnumsApplicationsApplicationFormType.Business);
 
     if (isSameApplicationType || isChangingBetweenBusinessAndCommercial) {
       return false;
     }
 
     return true;
-  }, [data?.applicationFormType, typeValue]);
+  }, [data?.applicationFormType, type]);
 
   const handleSubmitApplicationType = useCallback(
     (people?: SetPeopleSchemaType) => {
@@ -117,11 +119,11 @@ export const ChangeApplicationTypeDialog = ({
                 close();
 
                 if (type === EnumsApplicationsApplicationFormType.Commercial) {
-                  navigate(`./entities`);
+                  navigate(paths.applications.application.entities.href(application));
                   return;
                 }
 
-                navigate('./loan-details');
+                navigate(paths.applications.application.loanDetails.href(application));
               },
             }
           );
@@ -133,12 +135,12 @@ export const ChangeApplicationTypeDialog = ({
   );
 
   const handleUpdateApplicationType = useCallback(() => {
-    if (typeValue === EnumsApplicationsApplicationFormType.Individual) {
+    if (type === EnumsApplicationsApplicationFormType.Individual) {
       openSetPeopleDialog();
     } else {
       handleSubmitApplicationType();
     }
-  }, [typeValue, handleSubmitApplicationType, openSetPeopleDialog]);
+  }, [type, handleSubmitApplicationType, openSetPeopleDialog]);
 
   const applicationTypeOptions =
     isMyCRMContext || isCoPilot
@@ -202,7 +204,7 @@ export const ChangeApplicationTypeDialog = ({
           />
         )}
       />
-      {typeValue === EnumsApplicationsApplicationFormType.Individual && (
+      {type === EnumsApplicationsApplicationFormType.Individual && (
         <FieldWrapper
           fieldId="forBusiness"
           label="Is this for at least 50% business use?"
@@ -225,9 +227,8 @@ export const ChangeApplicationTypeDialog = ({
       {showWarning && (
         <Alert severity="warning">
           <Typography variant="body2">
-            Warning. Changing to {t(`applicationFormType.${typeValue}`, { ns: 'changeApplicationTypeDialog' })} will
-            remove the roles from the individuals on the application. These can be re-added by selecting an existing
-            person.
+            Warning. Changing to {t(`applicationFormType.${type}`, { ns: 'changeApplicationTypeDialog' })} will remove
+            the roles from the individuals on the application. These can be re-added by selecting an existing person.
           </Typography>
         </Alert>
       )}

@@ -4,7 +4,8 @@ import {
   CreditPapersTable,
   PageContainer,
   PageContent,
-  PageContentActions,
+  PageHeader,
+  PageTitle,
   useApplication,
   useCreateCreditPaper,
   useNotifications,
@@ -40,13 +41,18 @@ const CreditPapers = () => {
 
   return (
     <PageContainer size={'xl'}>
-      <PageContent spacing={2} marginY={2}>
-        <PageContentActions>
-          <Button variant="contained" color="primary" startIcon={<Add />} onClick={handleCreateCreditPaper}>
-            Credit Paper
-          </Button>
-        </PageContentActions>
-
+      <PageHeader>
+        <PageTitle
+          variant={'flexible'}
+          title={'Credit Papers'}
+          endAdornment={
+            <Button variant="contained" color="primary" startIcon={<Add />} onClick={handleCreateCreditPaper}>
+              Credit Paper
+            </Button>
+          }
+        />
+      </PageHeader>
+      <PageContent>
         <CreditPapersTable />
       </PageContent>
     </PageContainer>

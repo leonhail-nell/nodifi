@@ -21,7 +21,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
   return (
     <Stack spacing={2} padding={2}>
       <Typography variant={'h4'}>Personal Details</Typography>
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+      <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
         <KeyValue keyText={'Mobile Number'} valueText={formatPhoneWithPattern(personalDetails.mobileNumber)} />
         <KeyValue keyText={'Other Phone'} valueText={formatPhoneWithPattern(personalDetails.otherPhone)} />
         <KeyValue keyText={'Email'} valueText={personalDetails.email} />
@@ -36,7 +36,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
       </LayoutGrid>
 
       <Typography variant={'h4'}>Citizenship Information</Typography>
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+      <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
         <KeyValue keyText={'Primary Citizenship'} valueText={citizenshipInformation.primaryCountryOfCitizenship} />
         <KeyValue keyText={'Secondary Citizenship'} valueText={citizenshipInformation.secondaryCountryOfCitizenship} />
         <KeyValue keyText={'Visa Number'} valueText={citizenshipInformation.visaType} />
@@ -55,7 +55,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
       {driversLicence && (
         <Stack spacing={1}>
           <Typography variant={'h6'}>Drivers Licence</Typography>
-          <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <KeyValue keyText={'Licence Number'} valueText={driversLicence.licenceNumber} />
             <KeyValue
               keyText={'Expiry'}
@@ -70,7 +70,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
       {medicare && (
         <Stack spacing={1}>
           <Typography variant={'h6'}>Medicare</Typography>
-          <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <KeyValue keyText={'Medicare Number'} valueText={medicare.number} />
             <KeyValue keyText={'Position on Card'} valueText={medicare.cardPosition} />
             <KeyValue keyText={'Expiry'} valueText={medicare.expiryDate && format(medicare.expiryDate, 'dd/MM/yyyy')} />
@@ -82,7 +82,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
       {passport && (
         <Stack spacing={1}>
           <Typography variant={'h6'}>Passport</Typography>
-          <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <KeyValue keyText={'Passport Number'} valueText={passport.number} />
             <KeyValue keyText={'Country of Issue'} valueText={passport.countryOfIssue} />
             <KeyValue
@@ -100,7 +100,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
       {proofOfAge && (
         <Stack spacing={1}>
           <Typography variant={'h6'}>Proof of Age Card</Typography>
-          <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <KeyValue keyText={'Card Number'} valueText={proofOfAge.number} />
             <KeyValue keyText={'Issuing State'} valueText={proofOfAge.state} />
           </LayoutGrid>
@@ -108,7 +108,7 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
       )}
 
       <Typography variant={'h4'}>Credit Information</Typography>
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+      <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
         <KeyValue
           keyText={'Equifax - Comprehensive Credit Score'}
           valueText={creditInformation.comprehensiveCreditScore}

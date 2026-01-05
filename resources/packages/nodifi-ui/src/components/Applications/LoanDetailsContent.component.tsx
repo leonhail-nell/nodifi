@@ -22,7 +22,7 @@ export const LoanDetailsContent = () => {
   const [openLoanPayoutDrawer] = useModal(Modal.EditLoanPayoutDrawer);
 
   return (
-    <Stack paddingY={2} spacing={2}>
+    <Stack spacing={2}>
       <Stack spacing={2} direction={'row'}>
         <Button
           variant={'light'}

@@ -53,8 +53,12 @@ const SubmitViaApiResult = (): ReactElement => {
   return (
     <PageContainer disableGutters={false} size={'xl'}>
       <PageHeader>
-        <NavigationBack label="Application Summary" buttonProps={{ onClick: gotoApplicationSummary }} />
-        <PageTitle title={'Submit to Lender via API'} />
+        <PageTitle
+          startAdornment={
+            <NavigationBack label="Application Summary" buttonProps={{ onClick: gotoApplicationSummary }} />
+          }
+          title={'Submit to Lender via API'}
+        />
       </PageHeader>
       <PageContent height={'100%'}>
         <SubmitViaApiResultContent lenderSubmission={lenderSubmission} />

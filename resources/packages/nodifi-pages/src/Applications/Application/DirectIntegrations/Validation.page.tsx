@@ -11,6 +11,7 @@ import {
   TypeOfEnablementApplicationValidationEnumsLocation,
 } from '@nodifi/types';
 import {
+  ActionButtons,
   DirectIntegrationsApplicationDataSection,
   DirectIntegrationsComplianceSection,
   DirectIntegrationsValidationMessage,
@@ -21,6 +22,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   SendPrivacyPolicyAndCreditGuideDialog,
   useApplication,
   useApplicationType,
@@ -107,42 +109,42 @@ const Validation = () => {
     [navigate, handleClose, application]
   );
 
-  const validationHeaderMenuActions: ValidationHeaderMenuAction[] = useMemo(() => {
-    if (isCommercial) {
-      return [
-        {
-          label: 'Privacy',
-          onClick: handlePrivacyAndCreditGuide,
-          icon: <PrivacyTipOutlinedIcon />,
-        },
-      ];
-    }
+  const menuActions: ValidationHeaderMenuAction[] = useMemo(() => {
+    const actions: ValidationHeaderMenuAction[] = [];
 
-    return [
-      {
+    if (isCommercial) {
+      actions.push({
+        label: 'Privacy',
+        onClick: handlePrivacyAndCreditGuide,
+        icon: <PrivacyTipOutlinedIcon />,
+      });
+
+      return actions;
+    } else {
+      actions.push({
         label: applicationData?.isCommercial ? 'Privacy' : 'Privacy and CG&Q',
         onClick: handlePrivacyAndCreditGuide,
         icon: <PrivacyTipOutlinedIcon />,
-      },
-      ...(applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd
-        ? [
-            {
-              label: 'CPD Document',
-              onClick: handleGenerateCpdd,
-              icon: <DescriptionOutlined />,
-            },
-          ]
-        : []),
-      ...(applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid
-        ? [
-            {
-              label: 'BID Document',
-              onClick: handleSendBid,
-              icon: <DescriptionOutlined />,
-            },
-          ]
-        : []),
-    ];
+      });
+
+      if (applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd) {
+        actions.push({
+          label: 'CPD Document',
+          onClick: handleGenerateCpdd,
+          icon: <DescriptionOutlined />,
+        });
+      }
+
+      if (applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid) {
+        actions.push({
+          label: 'BID Document',
+          onClick: handleSendBid,
+          icon: <DescriptionOutlined />,
+        });
+      }
+
+      return actions;
+    }
   }, [
     isCommercial,
     applicationData?.complianceDocumentType,
@@ -157,35 +159,52 @@ const Validation = () => {
     refetchCurrentData();
   }, [refetchValidation, refetchCurrentData]);
 
-  const applicationPaths = useMemo<Record<TypeOfEnablementApplicationValidationEnumsLocation, string> | null>(() => {
-    return {
-      [EnablementApplicationValidationEnumsLocation.Purchases]:
-        paths.applications.application.purchases.href(application),
-      [EnablementApplicationValidationEnumsLocation.PreferencesAndPriorities]:
-        paths.applications.application.individual.preferencesAndPriorities.href(application),
-      [EnablementApplicationValidationEnumsLocation.People]:
-        paths.applications.application.individual.people.href(application),
-      [EnablementApplicationValidationEnumsLocation.Income]:
-        paths.applications.application.individual.income.href(application),
-      [EnablementApplicationValidationEnumsLocation.AssetsAndLiabilities]:
-        paths.applications.application.individual.assetsAndLiabilities.href(application),
-      [EnablementApplicationValidationEnumsLocation.Expenses]:
-        paths.applications.application.individual.expenses.href(application),
-      [EnablementApplicationValidationEnumsLocation.References]:
-        paths.applications.application.individual.references.href(application),
-      [EnablementApplicationValidationEnumsLocation.LoanDetails]:
-        paths.applications.application.loanDetails.href(application),
-      [EnablementApplicationValidationEnumsLocation.Other]:
-        paths.applications.application.loanDetails.href(application),
-    };
-  }, [application]);
-
   const handleEdit = useCallback(
     (location: TypeOfEnablementApplicationValidationEnumsLocation) => {
+      const applicationPaths = {
+        [EnablementApplicationValidationEnumsLocation.Purchases]:
+          paths.applications.application.purchases.href(application),
+        [EnablementApplicationValidationEnumsLocation.PreferencesAndPriorities]:
+          paths.applications.application.individual.preferencesAndPriorities.href(application),
+        [EnablementApplicationValidationEnumsLocation.People]:
+          paths.applications.application.individual.people.href(application),
+        [EnablementApplicationValidationEnumsLocation.Income]:
+          paths.applications.application.individual.income.href(application),
+        [EnablementApplicationValidationEnumsLocation.AssetsAndLiabilities]:
+          paths.applications.application.individual.assetsAndLiabilities.href(application),
+        [EnablementApplicationValidationEnumsLocation.Expenses]:
+          paths.applications.application.individual.expenses.href(application),
+        [EnablementApplicationValidationEnumsLocation.References]:
+          paths.applications.application.individual.references.href(application),
+        [EnablementApplicationValidationEnumsLocation.LoanDetails]:
+          paths.applications.application.loanDetails.href(application),
+        [EnablementApplicationValidationEnumsLocation.Other]:
+          paths.applications.application.loanDetails.href(application),
+      };
+
       if (!applicationPaths) return;
+
       return navigate(applicationPaths[location]);
     },
-    [navigate, applicationPaths]
+    [navigate, application]
+  );
+
+  const pageActions = useMemo(
+    (): ActionButtons[] => [
+      {
+        label: 'Re-Check Data',
+        onClick: handleReCheckData,
+        startIcon: LoopIcon,
+        loading: isFetchingValidationData,
+        variant: 'light',
+      },
+      {
+        label: 'Actions',
+        endIcon: ArrowDropDown,
+        onClick: handleOpenMenu,
+      },
+    ],
+    [handleReCheckData, isFetchingValidationData, handleOpenMenu]
   );
 
   if (isLoadingValidationData) {
@@ -195,23 +214,7 @@ const Validation = () => {
   return (
     <PageContainer>
       <PageHeader mt={0}>
-        <PageTitle
-          title={'Validation'}
-          actions={[
-            {
-              label: 'Re-Check Data',
-              onClick: handleReCheckData,
-              icon: LoopIcon,
-              loading: isFetchingValidationData,
-              variant: 'light',
-            },
-            {
-              label: 'Actions',
-              endIcon: ArrowDropDown,
-              onClick: handleOpenMenu,
-            },
-          ]}
-        />
+        <PageTitle title={'Validation'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
         <Menu
           anchorEl={anchorEl}
           open={Boolean(anchorEl)}
@@ -224,7 +227,7 @@ const Validation = () => {
             },
           }}
         >
-          {validationHeaderMenuActions.map((action, index) => (
+          {menuActions.map((action, index) => (
             <Stack component={'li'} key={index}>
               <MenuItem onClick={action.onClick} disabled={action.disabled} divider={action.divider} component={`span`}>
                 <ListItemIcon sx={{ color: 'text.secondary' }}>{action.icon}</ListItemIcon>

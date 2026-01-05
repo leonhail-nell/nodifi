@@ -91,9 +91,15 @@ const CreateAndUpdatePrimaryIndividual = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Enquiry'} to={paths.applications.application.commercial.enquiry.href(application)} />
-
-        <PageTitle title={isExistingIndividual ? 'Edit Primary Individual' : 'Add Primary Individual'} />
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={'Enquiry'}
+              to={paths.applications.application.commercial.enquiry.href(application)}
+            />
+          }
+          title={isExistingIndividual ? 'Edit Primary Individual' : 'Add Primary Individual'}
+        />
       </PageHeader>
 
       <PageContent>

@@ -44,8 +44,10 @@ const NodeIndex = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={nodeData?.entity.name} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={nodeData?.entity.name}
+        />
       </PageHeader>
 
       <PageContent>

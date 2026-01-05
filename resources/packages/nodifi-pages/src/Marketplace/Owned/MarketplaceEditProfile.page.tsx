@@ -87,12 +87,16 @@ const MarketplaceEditProfile = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Back"
-          buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
-          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Back"
+              buttonProps={{ onClick: () => navigate(paths.systemManagement.href()) }}
+              hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+            />
+          }
+          title={'Marketplace Profile'}
         />
-        <PageTitle title={'Marketplace Profile'} />
       </PageHeader>
 
       <PageContent spacing={3}>

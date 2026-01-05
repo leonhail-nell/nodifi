@@ -1,17 +1,76 @@
-import { ReactElement, createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { useMediaQuery } from '@mui/material';
 import {
-  CloseModalFn,
-  LayoutProviderContext,
-  LayoutProviderProps,
-  Modals,
-  OpenModalFn,
-  RegisterModalFn,
-} from '../types';
+  ReactElement,
+  ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from 'react';
+import { Modal } from '../constants';
+
+type KeyOfModal = keyof typeof Modal;
+export type TypeOfModal = (typeof Modal)[KeyOfModal];
+type Modals = {
+  [key in TypeOfModal]: IModal;
+};
+type OpenModalFn = (id: TypeOfModal) => void;
+type CloseModalFn = (id: TypeOfModal) => void;
+type RegisterModalFn = (id: TypeOfModal) => void;
+
+interface LayoutProviderContext {
+  navigationControl: {
+    isNavigationOpen: boolean;
+    handleOpenNavigation: (open: boolean) => void;
+  };
+  applicationBarControl: {
+    isApplicationBarOpen: boolean;
+    handleOpenApplicationBar: (open: boolean) => void;
+  };
+  modals?: Modals;
+  openModal: OpenModalFn;
+  handleClose: CloseModalFn;
+  registerModal: RegisterModalFn;
+}
+interface LayoutProviderProps {
+  children: ReactNode;
+}
+interface IModal {
+  id: string;
+  open: boolean;
+}
 
 const LayoutContext = createContext<LayoutProviderContext | null>(null);
 
 export const LayoutProvider = ({ children }: LayoutProviderProps): ReactElement => {
+  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false);
+  const [isApplicationBarOpen, setIsApplicationBarOpen] = useState(false);
   const [modals, setModals] = useState<Modals>();
+
+  const handleOpenNavigation = useCallback(
+    (open: boolean) => {
+      if (isLargeOrSmaller) {
+        setIsApplicationBarOpen(false);
+      }
+
+      setIsNavigationOpen(open);
+    },
+    [isLargeOrSmaller]
+  );
+
+  const handleOpenApplicationBar = useCallback(
+    (open: boolean) => {
+      if (isLargeOrSmaller) {
+        setIsNavigationOpen(false);
+      }
+
+      setIsApplicationBarOpen(open);
+    },
+    [isLargeOrSmaller]
+  );
 
   const handleClose = useCallback<CloseModalFn>(
     (id) => {
@@ -64,14 +123,38 @@ export const LayoutProvider = ({ children }: LayoutProviderProps): ReactElement 
     [setModals]
   );
 
+  useLayoutEffect(() => {
+    if (isLargeOrSmaller) {
+      setIsNavigationOpen(false);
+      setIsApplicationBarOpen(false);
+    }
+  }, [isLargeOrSmaller]);
+
   const contextValue = useMemo(
     () => ({
       modals,
       openModal,
       handleClose,
       registerModal,
+      navigationControl: {
+        isNavigationOpen,
+        handleOpenNavigation,
+      },
+      applicationBarControl: {
+        isApplicationBarOpen,
+        handleOpenApplicationBar,
+      },
     }),
-    [modals, openModal, handleClose, registerModal]
+    [
+      modals,
+      isNavigationOpen,
+      isApplicationBarOpen,
+      handleOpenNavigation,
+      handleOpenApplicationBar,
+      openModal,
+      handleClose,
+      registerModal,
+    ]
   );
 
   return <LayoutContext.Provider value={contextValue}>{children}</LayoutContext.Provider>;

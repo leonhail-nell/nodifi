@@ -4,6 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
+  ActionButtons,
   CommercialEntityForm,
   CommercialEntitySchemaType,
   DeleteDialog,
@@ -17,6 +18,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   RoleTreeEditBusinessFormDefaults,
   UnsavedChangesDialog,
   commercialEntityFormSchema,
@@ -117,18 +119,18 @@ const RoleTreeEditBusinessDetails = () => {
     )();
   }, [isDirty, handleSubmit, updateBusiness, application, node?.entity.id]);
 
-  const businessActionsMap = useMemo(
-    () =>
-      showEquifaxButton
-        ? [
-            {
-              label: 'Equifax Reports',
-              onClick: handleOpenEquifaxDrawer,
-            },
-          ]
-        : [],
-    [handleOpenEquifaxDrawer, showEquifaxButton]
-  );
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (showEquifaxButton) {
+      actions.push({
+        label: 'Equifax Reports',
+        onClick: handleOpenEquifaxDrawer,
+      });
+    }
+
+    return actions;
+  }, [handleOpenEquifaxDrawer, showEquifaxButton]);
 
   const handleDelete = useCallback(() => {
     deleteNode(
@@ -147,7 +149,7 @@ const RoleTreeEditBusinessDetails = () => {
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <EquifaxThemeProvider>
-          <PageTitle title={'Edit Business Details'} actions={businessActionsMap} />
+          <PageTitle title={'Edit Business Details'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
         </EquifaxThemeProvider>
       </PageHeader>
 

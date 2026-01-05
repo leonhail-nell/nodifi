@@ -16,8 +16,10 @@ const ServiceabilityCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title="Servicing Calculator" />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title="Servicing Calculator"
+        />
       </PageHeader>
 
       <PageContent>

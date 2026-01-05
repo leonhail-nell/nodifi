@@ -1,66 +1,45 @@
-import {
-  Box,
-  BoxProps,
-  Button,
-  ButtonProps,
-  Chip,
-  ChipProps,
-  IconButton,
-  IconButtonProps,
-  Stack,
-  Tooltip,
-  Typography,
-  TypographyProps,
-  useTheme,
-} from '@mui/material';
-import SvgIcon from '@mui/material/SvgIcon';
-import { ElementType, MouseEvent, ReactElement, ReactNode, isValidElement } from 'react';
+import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
+import { Button, Stack, StackProps, SvgIcon, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { isValidElement, ReactElement, ReactNode, useMemo } from 'react';
+import { useRouteHandle } from '../../../hooks';
+import { useLayoutProvider } from '../../../providers';
+import { PageVariants } from '../../../types';
 import { PageTitleMeta } from './PageTitleMeta.component';
+import { PageWrapper } from './PageWrapper.component';
 
-export interface PageTitleProps {
+export interface PageTitleProps extends StackProps {
   title?: string;
   description?: string;
-  logo?: Pick<BoxProps<ElementType<HTMLImageElement>>, 'sx' | 'src' | 'alt'>;
   subtitle?: string | ReactNode;
-  subtitleProps?: Pick<TypographyProps, 'textTransform'>;
-  actions?:
-    | ReactElement
-    | {
-        label: string;
-        icon?: typeof SvgIcon;
-        endIcon?: typeof SvgIcon;
-        variant?: ButtonProps['variant'];
-        onClick?: (e: MouseEvent<HTMLElement>) => void;
-        component?: ButtonProps['component'];
-        disabled?: ButtonProps['disabled'];
-        href?: string;
-        download?: string;
-        loading?: ButtonProps['loading'];
-        tooltip?: string | null;
-      }[];
-  subaction?: ReactNode;
-  iconButton?: {
-    icon: typeof SvgIcon;
-    props?: IconButtonProps;
-  };
-  statusChip?: {
-    label: string;
-    props?: ChipProps;
-  };
+  variant?: PageVariants;
+  control?: () => void;
+  icon?: typeof SvgIcon;
+  startAdornment?: string | ReactNode;
+  endAdornment?: string | ReactNode;
 }
 
 export const PageTitle = ({
   title,
   description,
-  logo,
   subtitle,
-  subtitleProps,
-  actions,
-  subaction,
-  iconButton,
-  statusChip,
+  variant = 'standard',
+  icon,
+  startAdornment,
+  endAdornment,
+  ...rest
 }: PageTitleProps): ReactElement => {
+  const { showApplicationBar } = useRouteHandle();
+  const {
+    applicationBarControl: { isApplicationBarOpen, handleOpenApplicationBar },
+  } = useLayoutProvider();
+
+  const Icon = icon;
+
   const theme = useTheme();
+  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+
+  const titleFontSize = useMemo(() => (variant !== 'compact' ? 'h2' : 'h5'), [variant]);
+  const subtitleFontSize = useMemo(() => (variant !== 'compact' ? 'h3' : 'h6'), [variant]);
 
   return (
     <>
@@ -71,109 +50,57 @@ export const PageTitle = ({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         {theme?.palette.sidebar.main && <meta name="theme-color" content={theme.palette.sidebar.main} />}
       </PageTitleMeta>
-      <Stack>
-        <Stack>
-          <Stack
-            direction={{
-              md: 'row',
-              xs: 'column',
-            }}
-            justifyContent="space-between"
-            alignItems="start"
-            useFlexGap
-          >
-            {title && <Typography variant="h2">{title}</Typography>}
-            {logo && !title && <Box component={'img'} src={logo.src} alt={logo.alt} sx={logo.sx} maxHeight={'40px'} />}
-            {iconButton && (
-              <IconButton {...iconButton.props}>
-                <iconButton.icon />
-              </IconButton>
-            )}
-            {statusChip && <Chip label={statusChip.label} {...statusChip.props} />}
-            {actions && (
-              <Stack
-                direction={{
-                  xs: 'column',
-                  sm: 'row',
-                }}
-                spacing={1}
-                alignItems={{
-                  xs: 'start',
-                  sm: 'center',
-                }}
-                mt={{
-                  xs: 2,
-                  md: 0,
-                }}
-                gap={1}
-              >
-                {isValidElement(actions) && actions}
-                {Array.isArray(actions) &&
-                  actions.map((action) => (
-                    <Tooltip title={action?.tooltip} key={action.label} arrow placement={'bottom'}>
-                      <Box>
-                        <Button
-                          href={action?.href}
-                          disabled={action.disabled}
-                          data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
-                          component={action?.component ?? 'button'}
-                          variant={action?.variant ?? 'contained'}
-                          color="primary"
-                          download={action?.download}
-                          onClick={action.onClick}
-                          loading={action?.loading}
-                          startIcon={action.icon && <action.icon fontSize="small" />}
-                          endIcon={action.endIcon && <action.endIcon fontSize="small" />}
-                        >
-                          <Typography variant="button">{action.label}</Typography>
-                        </Button>
-                      </Box>
-                    </Tooltip>
-                  ))}
-              </Stack>
-            )}
-          </Stack>
-        </Stack>
 
-        {!logo && (
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            justifyContent="space-between"
-            alignItems={{ xs: 'left', sm: 'center' }}
-            useFlexGap
-          >
-            <Stack>
-              {!!subtitle &&
-                (isValidElement(subtitle) ? (
-                  <Stack>{subtitle}</Stack>
-                ) : (
-                  <Typography
-                    {...subtitleProps}
-                    variant="h3"
-                    alignSelf={'start'}
-                    sx={{ color: (theme) => theme.palette.text.secondary }}
-                  >
-                    {subtitle}
-                  </Typography>
-                ))}
-            </Stack>
-            {subaction && (
-              <Stack
-                mt={{
-                  xs: 2,
-                  md: 0,
-                }}
-                direction="row"
-                spacing={1}
-                alignItems="center"
-                useFlexGap
-              >
-                {subaction}
-              </Stack>
+      <PageWrapper variant={variant} {...rest}>
+        {startAdornment && isValidElement(startAdornment) && (
+          <Stack sx={{ width: '100%', marginBottom: 2 }}>{startAdornment}</Stack>
+        )}
+
+        {Icon && (
+          <Stack sx={{ marginRight: 2 }}>
+            <Icon fontSize={'large'} color={'primary'} />
+          </Stack>
+        )}
+
+        {(title || subtitle) && (
+          <Stack flexGrow={1}>
+            {title && <Typography variant={titleFontSize}>{title}</Typography>}
+            {subtitle && isValidElement(subtitle) && (
+              <Typography variant={subtitleFontSize} color={'text.secondary'} sx={{ lineHeight: 1 }}>
+                {subtitle}
+              </Typography>
             )}
           </Stack>
         )}
-      </Stack>
+
+        {endAdornment && isValidElement(endAdornment) && <Stack>{endAdornment}</Stack>}
+
+        {showApplicationBar && isLargeOrSmaller && variant !== 'flexible' && (
+          <Button
+            variant="contained"
+            sx={(theme) => ({
+              width: 34,
+              height: 34,
+              backgroundColor: theme.palette.primary.lighter,
+              color: theme.palette.primary.main,
+              boxShadow: 'none',
+              minWidth: 0,
+              borderRadius: 0.8,
+              marginLeft: {
+                xs: 0,
+                sm: 1,
+              },
+              marginTop: {
+                xs: 1,
+                sm: 'auto',
+              },
+            })}
+            onClick={() => handleOpenApplicationBar(!isApplicationBarOpen)}
+          >
+            <ViewSidebarOutlined />
+          </Button>
+        )}
+      </PageWrapper>
     </>
   );
 };

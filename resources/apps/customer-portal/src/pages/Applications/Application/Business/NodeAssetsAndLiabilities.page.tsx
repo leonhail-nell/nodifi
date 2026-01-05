@@ -123,9 +123,10 @@ const NodeAssetsAndLiabilities = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Assets & Liabilities'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Assets & Liabilities'}
+        />
       </PageHeader>
 
       <PageContent flexGrow={1} isLoading={pageLoading}>

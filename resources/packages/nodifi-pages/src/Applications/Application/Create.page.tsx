@@ -5,8 +5,7 @@ const CreateApplication = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.applications.href()} />
-        <PageTitle title={'New Application'} />
+        <PageTitle startAdornment={<NavigationBack to={paths.applications.href()} />} title={'New Application'} />
       </PageHeader>
 
       <PageContent>

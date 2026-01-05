@@ -10,6 +10,11 @@ export { AbnLookupDrawerTable } from './AbnLookup/AbnLookupDrawerTable.component
 export { AbnLookupFilters } from './AbnLookup/AbnLookupFilters.component';
 export type { FilterType } from './AbnLookup/AbnLookupFilters.component';
 export { AbnLookupTable } from './AbnLookup/AbnLookupTable.component';
+export { ContactHeader } from './Applications/ContactHeader.component';
+export { UserDetails } from './Applications/UserDetails.component';
+export { UserRolesList } from './Applications/UserRolesList.component';
+export { PageTitleActionButtons } from './common/Page/PageTitleActionButtons.component';
+export type { ActionButtons } from './common/Page/PageTitleActionButtons.component';
 export { PageTitleMeta } from './common/Page/PageTitleMeta.component';
 export { RoleTreeListNode } from './common/RoleTreeListNode.component';
 export { RoleTreeListView } from './common/RoleTreeListView.component';
@@ -40,6 +45,7 @@ export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/Am
 
 // Applications components
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
+export { ApplicationDetails } from './Applications/ApplicationDetails.component';
 export { ApplicationDetailsContent } from './Applications/ApplicationDetailsContent.component';
 export { ApplicationFilters } from './Applications/ApplicationFilters.component';
 export { ApplicationHeader } from './Applications/ApplicationHeader.component';
@@ -48,7 +54,6 @@ export { ApplicationQuotesTable } from './Applications/ApplicationQuotesTable.co
 export { ApplicationsList } from './Applications/ApplicationsList.component';
 export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.component';
 export { ApplicationTabs } from './Applications/ApplicationTabs.component';
-export { ApplicationType } from './Applications/ApplicationType.component';
 export { AssetsAndLiabilitiesReadOnly } from './Applications/AssetsAndLiabilitiesReadOnly.component';
 export { BankStatementDataDrawer } from './Applications/BankStatementDataDrawer/BankStatementDataDrawer.component';
 export { BankStatementsContent } from './Applications/BankStatementsContent.component';
@@ -741,6 +746,7 @@ export { EditQuoteSetupDrawer } from './Quotes/QuoteResults/Drawers/EditQuoteSet
 export { GenerateQuotePdfDrawer } from './Quotes/QuoteResults/Drawers/GenerateQuotePdf.component';
 export type { GenerateQuotePdfDrawerProps } from './Quotes/QuoteResults/Drawers/GenerateQuotePdf.component';
 export { LenderKnowledgeComparisonDrawer } from './Quotes/QuoteResults/Drawers/LenderKnowledgeComparisonDrawer.component';
+export { LenderKnowledgeDrawer } from './Quotes/QuoteResults/Drawers/LenderKnowledgeDrawer.component';
 
 // ReferencesTypeSelector components
 export { ReferencesTypeSelector } from './ReferencesTypeSelector/ReferencesTypeSelector.component';
@@ -888,8 +894,6 @@ export { ExpensesWizardContent } from './ConsumerAsset/Expenses/ExpensesWizardCo
 export { PeopleContent } from './ConsumerAsset/People/PeopleContent.component';
 
 // common > Navigation
-export { DesktopNavigation as BlockDesktopNavigation } from './common/Navigation/Block/DesktopNavigation.component';
-export { MobileNavigation as BlockMobileNavigation } from './common/Navigation/Block/MobileNavigation.component';
 export { Navigation as BlockNavigation } from './common/Navigation/Block/Navigation.component';
 export { DesktopNavigation as FloatDesktopNavigation } from './common/Navigation/Floating/DesktopNavigation.component';
 export { MobileNavigation as FloatMobileNavigation } from './common/Navigation/Floating/MobileNavigation.component';
@@ -932,6 +936,7 @@ export { PageLoader } from './common/Page/PageLoader';
 export { PageTitle } from './common/Page/PageTitle.component';
 export type { PageTitleProps } from './common/Page/PageTitle.component';
 export { PageTitleWithIcon } from './common/Page/PageTitleWithIcon.component';
+export { PageWrapper } from './common/Page/PageWrapper.component';
 
 // common > PrioritySelector components
 export { ClientPreferencesAndPriorities } from './common/ClientPreferencesAndPriorities.component';

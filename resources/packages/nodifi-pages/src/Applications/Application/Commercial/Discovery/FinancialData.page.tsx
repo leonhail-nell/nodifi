@@ -1,6 +1,7 @@
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   FinancialScorecardForm,
   FormulaDrawer,
   Modal,
@@ -9,7 +10,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useFinancialScorecardForm,
   useModal,
 } from '@nodifi/ui';
@@ -28,12 +29,12 @@ const FinancialData = () => {
   const aggregationMethod = getValues('aggregationMethod');
   const [openFormulas] = useModal(Modal.FormulaDrawer);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'View Formulas',
         onClick: openFormulas,
-        icon: HelpOutlineOutlinedIcon,
+        startIcon: HelpOutlineOutlinedIcon,
         variant: 'text',
       },
     ];
@@ -42,7 +43,7 @@ const FinancialData = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="Financial Scorecard" actions={pageActions} />
+        <PageTitle title="Financial Scorecard" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent>

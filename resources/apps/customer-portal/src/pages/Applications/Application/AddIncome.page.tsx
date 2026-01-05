@@ -151,9 +151,11 @@ const AddIncome = () => {
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Add Income'} subtitle={applicantIncomes?.name} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Add Income'}
+          subtitle={applicantIncomes?.name}
+        />
       </PageHeader>
 
       <PageContent>

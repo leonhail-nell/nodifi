@@ -96,9 +96,11 @@ const EditAssetsAndLiabilities = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack buttonProps={{ onClick: () => navigate(to) }} label="Assets & Liabilities" />
-
-        <PageTitle title={'Edit Record'} subtitle={subtitleMap(kind)} />
+        <PageTitle
+          startAdornment={<NavigationBack buttonProps={{ onClick: () => navigate(to) }} label="Assets & Liabilities" />}
+          title={'Edit Record'}
+          subtitle={subtitleMap(kind)}
+        />
       </PageHeader>
 
       <PageContent pb={0} isLoading={isAssetFetching || isLiabilityFetching || isAssetWithLiabilityFetching}>

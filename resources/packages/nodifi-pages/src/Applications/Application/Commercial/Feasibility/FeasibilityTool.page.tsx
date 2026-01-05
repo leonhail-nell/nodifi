@@ -3,6 +3,7 @@ import { Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { CalculatorsEnumsCalculatorType, KeyOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 import {
+  ActionButtons,
   BASCalculatorForm,
   DeleteDialog,
   NavigationBack,
@@ -12,7 +13,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   PropertyDevelopmentFundingWorksheetForm,
   StatementOfPositionForm,
   useBusinessActivityStatementForm,
@@ -190,7 +191,7 @@ const FeasibilityTool = () => {
 
   const { handleExport, exportDisabled, isLoading } = ExportTools[toPascalCase(toolType || '') as AvailableToolsType];
 
-  const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Export',
@@ -235,8 +236,11 @@ const FeasibilityTool = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Feasibility'} to={backRedirect} />
-        <PageTitle title={title} actions={pageTitleActions} />
+        <PageTitle
+          startAdornment={<NavigationBack label={'Feasibility'} to={backRedirect} />}
+          title={title}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
 
       <PageContent>

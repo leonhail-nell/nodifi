@@ -49,8 +49,10 @@ const SelectSpvEntityType = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <PageTitle title={'Add Entity'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Add Entity'}
+        />
       </PageHeader>
 
       <PageContent paddingY={2}>

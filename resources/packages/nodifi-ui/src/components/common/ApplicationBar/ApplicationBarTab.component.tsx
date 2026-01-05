@@ -19,6 +19,7 @@ export const ApplicationBarTab = ({ id, name, icon, currentTab, onClick }: Appli
       alignItems={'center'}
       width={'100%'}
       mb={1.5}
+      sx={{ cursor: 'pointer', textDecoration: 'none' }}
       onClick={onClick}
     >
       <Box
@@ -30,6 +31,9 @@ export const ApplicationBarTab = ({ id, name, icon, currentTab, onClick }: Appli
           borderRadius: '4px',
           p: 0.5,
           lineHeight: 1,
+          '&:hover': {
+            backgroundColor: theme.palette.primary.lighter,
+          },
         })}
       >
         <Icon />

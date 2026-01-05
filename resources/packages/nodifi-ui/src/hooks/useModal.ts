@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo } from 'react';
-import { useLayoutProvider } from '../providers/LayoutProvider';
-import { TypeOfModal } from '../types';
+import { TypeOfModal, useLayoutProvider } from '../providers/LayoutProvider';
 
 export type UseModalReturn = [() => void, () => void, boolean];
 

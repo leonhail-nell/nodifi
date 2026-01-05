@@ -190,3 +190,5 @@ export type AddAssetsAndLiabilitiesComponentMapperFormProps = Pick<
   ComponentMapperProps,
   'applicants' | 'assignedTo' | 'assignedToKind' | 'backButtonProps' | 'onSuccess'
 >;
+
+export type PageVariants = 'standard' | 'compact' | 'flexible';

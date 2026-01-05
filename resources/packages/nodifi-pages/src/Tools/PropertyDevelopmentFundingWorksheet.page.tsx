@@ -1,12 +1,13 @@
 import { CrmLoaderData } from '@nodifi/loaders';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
+  ActionButtons,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   PropertyDevelopmentFundingWorksheetForm,
   usePropertyDevelopmentFundingWorksheetForm,
   usePropertyDevelopmentFundingWorksheetFormExport,
@@ -31,7 +32,7 @@ const PropertyDevelopmentFundingWorksheet = () => {
 
   const { handleExport, isLoading } = usePropertyDevelopmentFundingWorksheetFormExport(handleSubmit);
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Export',
@@ -46,8 +47,11 @@ const PropertyDevelopmentFundingWorksheet = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title={'Property Development Funding Worksheet'} actions={pageActions} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title={'Property Development Funding Worksheet'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>

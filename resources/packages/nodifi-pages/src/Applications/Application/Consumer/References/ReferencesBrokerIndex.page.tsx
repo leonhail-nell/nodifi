@@ -1,6 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
+  ActionButtons,
   DeleteDialog,
   Modal,
   PageActions,
@@ -8,6 +9,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleActionButtons,
   ReferencesTable,
   useApplicationType,
   useDeleteReference,
@@ -45,11 +47,11 @@ const ReferencesBrokerIndex = () => {
     };
   }, [isBusiness, application]);
 
-  const pageActions = useMemo(() => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Reference',
-        icon: Add,
+        startIcon: Add,
         onClick: () => navigate(create),
       },
     ];
@@ -92,7 +94,7 @@ const ReferencesBrokerIndex = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="References" actions={pageActions} />
+        <PageTitle title="References" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
       </PageHeader>
 
       <PageContent isLoading={isReferencesLoading}>

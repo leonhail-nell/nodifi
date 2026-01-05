@@ -8,7 +8,7 @@ const Notes = () => {
       <PageHeader>
         <PageTitle
           title={'Notes'}
-          actions={
+          endAdornment={
             <Button variant={'light'} color={'primary'} startIcon={<Add fontSize={'small'} />}>
               Note
             </Button>

@@ -9,6 +9,7 @@ import {
   TypeOfEnumsCommercialLendingFacilityType,
 } from '@nodifi/types';
 import {
+  ActionButtons,
   DeleteDialog,
   FacilityForm,
   FacilitySetupDrawer,
@@ -21,7 +22,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   SaveScenarioFacilitySchemaType,
   saveScenarioFacilitySchema,
   useCommercialLenders,
@@ -245,13 +246,13 @@ const SaveScenarioFacility = () => {
     [methods]
   );
 
-  const pageActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return type
       ? [
           {
             label: 'Setup',
             onClick: openFacilitySetup,
-            icon: Settings,
+            startIcon: Settings,
             variant: 'light',
           },
         ]
@@ -288,12 +289,11 @@ const SaveScenarioFacility = () => {
   return (
     <PageContainer size={type ? 'xl' : 'xs'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={backRoute} label="Back" />
-
         <PageTitle
+          startAdornment={<NavigationBack to={backRoute} label="Back" />}
           title={type ? t(type, { ns: 'commercialScenarioFacilityTypes' }) : 'Add Facility'}
           subtitle={scenarioEntity?.borrower.name}
-          actions={pageActions}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
       </PageHeader>
 

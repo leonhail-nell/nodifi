@@ -119,8 +119,10 @@ const BrokerageAndOriginationFeeInvoice = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Documents'} to={'..'} />
-        <PageTitle title={'Brokerage and Origination Fee Invoice'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={'Documents'} to={'..'} />}
+          title={'Brokerage and Origination Fee Invoice'}
+        />
         <Typography>
           Complete the fields below to generate a tax invoice document which can be used for brokerage or origination
           fees.

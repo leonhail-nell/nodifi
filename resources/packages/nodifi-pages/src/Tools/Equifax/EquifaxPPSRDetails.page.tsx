@@ -18,13 +18,17 @@ const EquifaxPPSRDetails = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Equifax Reports"
-          buttonProps={{
-            onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
-          }}
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label="Equifax Reports"
+              buttonProps={{
+                onClick: () => navigate(paths.tools.equifax.href(), { state: { tab: EquifaxTabs.ReportHistory } }),
+              }}
+            />
+          }
+          title={'PPSR Search'}
         />
-        <PageTitle title={'PPSR Search'} />
       </PageHeader>
       {!isFetching && <EquifaxPPSRDetailsContent reportData={reportData} isError={isError} />}
     </PageContainer>

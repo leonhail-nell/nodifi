@@ -16,8 +16,8 @@ const IntegrationSettingsPage = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} to={paths.systemManagement.href()} />
         <PageTitle
+          startAdornment={<NavigationBack label={'Back'} to={paths.systemManagement.href()} />}
           title={
             currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM
               ? 'Lender Integration Settings'

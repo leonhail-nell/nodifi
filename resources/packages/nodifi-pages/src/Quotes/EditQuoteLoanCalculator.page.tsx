@@ -173,11 +173,10 @@ const EditQuoteLoanCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={paths.quotes.href()} label={'Quotes'} />
-
         <PageTitle
+          startAdornment={<NavigationBack to={paths.quotes.href()} label={'Quotes'} />}
           title={'Loan Calculator'}
-          actions={
+          endAdornment={
             <Stack direction="row" spacing={1}>
               <LoadingButton
                 data-testid={'exportCsv'}

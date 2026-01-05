@@ -130,8 +130,7 @@ const ReferencesBrokerEdit = () => {
 
       <PageContainer size="sm" disableGutters={false}>
         <PageHeader>
-          <NavigationBack label="References" to={back} />
-          <PageTitle title={pageTitle} />
+          <PageTitle startAdornment={<NavigationBack label="References" to={back} />} title={pageTitle} />
         </PageHeader>
 
         <PageContent>

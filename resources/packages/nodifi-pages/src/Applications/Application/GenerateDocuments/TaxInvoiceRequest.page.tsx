@@ -8,8 +8,7 @@ const TaxInvoiceRequest = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Documents" to={'../'} />
-        <PageTitle title={'Tax Invoice Request'} />
+        <PageTitle startAdornment={<NavigationBack label="Documents" to={'../'} />} title={'Tax Invoice Request'} />
         <Typography>Configure the tax invoice request then copy the content into an email to the dealer.</Typography>
       </PageHeader>
       <PageContent>

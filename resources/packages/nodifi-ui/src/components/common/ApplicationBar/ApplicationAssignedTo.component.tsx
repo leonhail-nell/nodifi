@@ -1,4 +1,4 @@
-import { Avatar, Box, Menu, Stack, TextField, Typography } from '@mui/material';
+import { Avatar, Menu, Stack, TextField, Typography } from '@mui/material';
 import { getUserInitials } from '@nodifi/utils';
 import { memo, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -15,10 +15,19 @@ const AssigneeAvatar = memo(
     firstName?: string | null;
     lastName?: string | null;
     fullName?: string;
+    hover?: boolean;
     onClick?: (e: MouseEvent<HTMLElement>) => void;
   }) => {
     return (
-      <Box component={Stack} direction={'row'} alignItems="center" spacing={1} onClick={onClick}>
+      <Stack
+        direction={'row'}
+        alignItems="center"
+        spacing={1}
+        onClick={onClick}
+        sx={{
+          cursor: 'pointer',
+        }}
+      >
         <Avatar
           variant={'circular'}
           sx={(theme) => ({
@@ -35,7 +44,7 @@ const AssigneeAvatar = memo(
           </Typography>
         </Avatar>
         <Typography variant={'body1'}>{fullName}</Typography>
-      </Box>
+      </Stack>
     );
   }
 );
@@ -99,13 +108,13 @@ const AssigneeMenu = memo(
           paper: {
             sx: {
               minWidth: 270,
-              marginTop: 1.5,
+              marginTop: 0.5,
               marginLeft: -1,
             },
           },
         }}
       >
-        <Stack spacing={1} p={1}>
+        <Stack spacing={1} px={1.5} py={1}>
           <TextField
             size="small"
             placeholder="Search assignees..."
@@ -136,7 +145,6 @@ const AssigneeMenu = memo(
   }
 );
 
-// TODO: This component needs to open up and list potential users to assign to (with search)
 export const ApplicationAssignedTo = (): ReactElement => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
@@ -187,13 +195,23 @@ export const ApplicationAssignedTo = (): ReactElement => {
       direction={'row'}
       spacing={1}
       alignItems={'center'}
-      sx={{ border: '1px solid', borderColor: 'grey.100', borderRadius: 1, p: 1, width: '100%' }}
+      sx={{
+        border: '1px solid',
+        borderColor: 'grey.100',
+        borderRadius: 1,
+        p: 1,
+        width: '100%',
+        cursor: 'pointer',
+        '&:hover': {
+          borderColor: 'grey.300',
+        },
+      }}
+      onClick={handleOpenMenu}
     >
       <AssigneeAvatar
         firstName={applicationData?.ownerFirstName}
         lastName={applicationData?.ownerLastName}
         fullName={applicationData?.ownerName}
-        onClick={handleOpenMenu}
       />
 
       <AssigneeMenu

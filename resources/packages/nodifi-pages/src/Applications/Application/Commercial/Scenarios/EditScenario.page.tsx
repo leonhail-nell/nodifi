@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
-import { Button } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import {
+  ActionButtons,
   DeleteDialog,
   EditScenarioForm,
   EditScenarioSchemaType,
@@ -17,6 +17,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   SetPrimaryScenarioDialog,
   UpdatePrimaryScenarioDialog,
   editScenarioSchema,
@@ -89,30 +90,23 @@ const EditScenario = () => {
       debtServicingMethod: null,
       debtServicingScorecards: [],
     },
-    ...(scenario
-      ? {
-          values: {
-            id: scenario.id,
-            name: scenario.name,
-            description: scenario.description,
-            securityComments: scenario.securityComments,
-            proposedCreditConditions: scenario.proposedCreditConditions,
-            proposedPricing: scenario.proposedPricing,
-            recommendations: scenario.recommendations,
-            debtServicingMethod: scenario.hasConsolidatedGroup
-              ? scenario.debtServicingMethod
-              : EnumsCommercialLendingDebtServicingMethod.SelectBusinesses,
-            debtServicingScorecards: scenario.debtServicingScorecards.map(
-              (scorecard: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData) => scorecard.scorecardId
-            ),
-            isPrimary: scenario.isPrimary,
-          },
-        }
-      : null),
-    mode: 'onChange',
+    ...(scenario && {
+      values: {
+        ...scenario,
+        debtServicingMethod: scenario.hasConsolidatedGroup
+          ? scenario.debtServicingMethod
+          : EnumsCommercialLendingDebtServicingMethod.SelectBusinesses,
+        debtServicingScorecards: scenario.debtServicingScorecards.map(
+          (scorecard: App.Calculators.FinancialScorecards.Data.Responses.ScorecardData) => scorecard.scorecardId
+        ),
+      },
+    }),
+    mode: 'onBlur',
     resolver: zodResolver(editScenarioSchema),
   });
   const { control, register, watch, handleSubmit, getValues } = methods;
+
+  const scenarioName = watch('name');
 
   const isPrimary = useMemo(() => scenario?.isPrimary, [scenario]);
 
@@ -284,6 +278,20 @@ const EditScenario = () => {
     [handleSubmit, setFormState]
   );
 
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (isPrimaryScenarioAccessible) {
+      actions.push({
+        label: isPrimary ? 'Update Primary Scenario' : 'Set As Primary Scenario',
+        onClick: handleUpdatePrimaryScenario,
+        startIcon: PlaylistAddCheckCircleOutlined,
+      });
+    }
+
+    return actions;
+  }, [handleUpdatePrimaryScenario, isPrimary, isPrimaryScenarioAccessible]);
+
   useEffect(() => {
     const formWatch = watch(() => {
       debouncedHandleSubmit();
@@ -294,8 +302,6 @@ const EditScenario = () => {
     return () => formWatch.unsubscribe();
   }, [watch, debouncedHandleSubmit]);
 
-  const scenarioName = watch('name');
-
   if (scenarioIsLoading) {
     return <PageLoader isLoading />;
   }
@@ -303,28 +309,17 @@ const EditScenario = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label={'Scenarios'}
-          buttonProps={{
-            onClick: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
-          }}
-        />
-
         <PageTitle
-          title={'Edit Scenario'}
-          actions={
-            isPrimaryScenarioAccessible ? (
-              <Button
-                variant={'contained'}
-                color={'primary'}
-                startIcon={<PlaylistAddCheckCircleOutlined />}
-                loading={updateScenarioLoading}
-                onClick={handleUpdatePrimaryScenario}
-              >
-                {isPrimary ? 'Update Primary Scenario' : 'Set As Primary Scenario'}
-              </Button>
-            ) : undefined
+          startAdornment={
+            <NavigationBack
+              label={'Scenarios'}
+              buttonProps={{
+                onClick: () => navigate(paths.applications.application.commercial.scenarios.href(application)),
+              }}
+            />
           }
+          title={'Edit Scenario'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
         />
       </PageHeader>
 

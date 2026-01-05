@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import { t } from '@nodifi/i18n';
 import {
+  ActionButtons,
   DeleteDialog,
   EquifaxEnableIntegrationDrawer,
   EquifaxPPSRDrawer,
@@ -14,6 +15,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleActionButtons,
   SecuritiesEditForm,
   SecuritiesEditFormSchemaType,
   SecurityFormDefaults,
@@ -65,21 +67,20 @@ const EditSecurity = () => {
     engineNumber,
   });
 
-  const securityActionsMap = useMemo(
-    () => [
-      ...(collateralClass && showEquifaxButton
-        ? [
-            {
-              label: 'Equifax PPSR',
-              disabled: !security,
-              tooltip: !security ? 'Save purchase to enable Equifax' : '',
-              onClick: handleOpenEquifaxDrawer,
-            },
-          ]
-        : []),
-    ],
-    [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton, security]
-  );
+  const pageActions = useMemo(() => {
+    const actions: ActionButtons[] = [];
+
+    if (collateralClass && showEquifaxButton) {
+      actions.push({
+        label: 'Equifax PPSR',
+        disabled: !security,
+        tooltip: !security ? 'Save purchase to enable Equifax' : '',
+        onClick: handleOpenEquifaxDrawer,
+      });
+    }
+
+    return actions;
+  }, [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton, security]);
 
   const handleDelete = useCallback(() => {
     if (!application || !security) return;
@@ -131,10 +132,13 @@ const EditSecurity = () => {
   return (
     <PageContainer disableGutters={false} size={'xl'}>
       <PageHeader>
-        <NavigationBack label="Purchases" to={'../'} />
-
         <EquifaxThemeProvider>
-          <PageTitle title="Asset Details" subtitle={t(`kinds:${securityData?.kindId}`)} actions={securityActionsMap} />
+          <PageTitle
+            startAdornment={<NavigationBack label="Purchases" to={'../'} />}
+            title="Asset Details"
+            subtitle={t(`kinds:${securityData?.kindId}`)}
+            endAdornment={<PageTitleActionButtons actions={pageActions} />}
+          />
         </EquifaxThemeProvider>
       </PageHeader>
 

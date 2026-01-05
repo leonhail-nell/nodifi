@@ -21,18 +21,23 @@
  *   <Children />
  * </PageContainer>
  */
-import { Container, ContainerProps, useMediaQuery } from '@mui/material';
+import { Container, ContainerProps } from '@mui/material';
 
 interface PageContainerProps extends Omit<ContainerProps, 'maxWidth'> {
   size?: ContainerProps['maxWidth'];
 }
 
 export const PageContainer = ({ size = 'xl', disableGutters = true, children, sx, ...rest }: PageContainerProps) => {
-  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
-
   return (
     <Container
-      sx={{ display: 'flex', flexDirection: 'column', height: '100%', marginY: isMobile ? 4 : 0, ...sx }}
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        marginY: 0,
+        paddingX: !disableGutters ? '16px !important' : '0',
+        ...sx,
+      }}
       maxWidth={size}
       disableGutters={disableGutters}
       {...rest}

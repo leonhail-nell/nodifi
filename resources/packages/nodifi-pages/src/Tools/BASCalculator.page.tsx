@@ -1,13 +1,14 @@
 import { CrmLoaderData } from '@nodifi/loaders';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
+  ActionButtons,
   BASCalculatorForm,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  PageTitleActionButtons,
   useBASCalculatorExport,
   useBusinessActivityStatementForm,
   useRouteLoaderData,
@@ -35,7 +36,7 @@ const BASCalculator = () => {
     [getValues, calculatorExport]
   );
 
-  const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
+  const pageActions = useMemo((): ActionButtons[] => {
     return [
       {
         label: 'Export',
@@ -50,8 +51,11 @@ const BASCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
-        <PageTitle title="BAS Profit Calculator" actions={pageTitleActions} />
+        <PageTitle
+          startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
+          title="BAS Profit Calculator"
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>

@@ -103,9 +103,10 @@ const AddIndividualGuarantor = () => {
   return (
     <PageContainer disableGutters={false} size={'md'}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Add Individual Guarantor'} />
+        <PageTitle
+          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          title={'Add Individual Guarantor'}
+        />
       </PageHeader>
 
       <PageContent>

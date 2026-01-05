@@ -7,7 +7,7 @@ interface PageHeaderProps extends ComponentProps<typeof Stack> {
 
 export const PageHeader = ({ children, ...rest }: PageHeaderProps) => {
   return (
-    <Stack mt={4} mb={2} spacing={2} {...rest}>
+    <Stack spacing={2} {...rest}>
       {children}
     </Stack>
   );

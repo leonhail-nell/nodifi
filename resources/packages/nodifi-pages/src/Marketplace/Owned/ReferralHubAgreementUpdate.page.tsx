@@ -102,17 +102,22 @@ const ReferralHubAgreementUpdate = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <Stack
-          direction={{
-            xs: 'row',
-          }}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-          spacing={1}
-        >
-          <NavigationBack buttonProps={{ onClick: () => navigate(paths.marketplace.owned.agreement.href(id)) }} />
-        </Stack>
-        <PageTitle title={'Manage Referral Agreement Fee Structure'} subtitle={data?.hub.name} />
+        <PageTitle
+          startAdornment={
+            <Stack
+              direction={{
+                xs: 'row',
+              }}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              spacing={1}
+            >
+              <NavigationBack buttonProps={{ onClick: () => navigate(paths.marketplace.owned.agreement.href(id)) }} />
+            </Stack>
+          }
+          title={'Manage Referral Agreement Fee Structure'}
+          subtitle={data?.hub.name}
+        />
       </PageHeader>
 
       <PageContent>

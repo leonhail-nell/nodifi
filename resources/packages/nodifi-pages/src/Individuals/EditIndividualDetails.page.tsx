@@ -107,8 +107,7 @@ const EditIndividualDetails = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack title={'Back'} to={'../'} />
-        <PageTitle title={'Edit Details'} />
+        <PageTitle startAdornment={<NavigationBack title={'Back'} to={'../'} />} title={'Edit Details'} />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
