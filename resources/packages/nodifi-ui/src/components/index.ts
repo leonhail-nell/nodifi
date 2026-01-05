@@ -863,6 +863,14 @@ export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
 
 export { CoPilotIcon } from './common/Icons/CoPilotIcon.component';
 
+// common > New CRM
+
+export { ApplicationsTable } from './common/ApplicationsTable.component';
+export { InsightsSection } from './common/InsightsSection.component';
+export { KeyContactsTable } from './common/KeyContactsTable.component';
+export { LoansTable } from './common/LoansTable.component';
+export { RelatedApplicationsTable } from './common/RelatedApplicationsTable.component';
+
 // ConsumerAsset > Income components
 export { AddIncomeContent } from './ConsumerAsset/Income/AddIncomeContent.component';
 export { EditIncomeContent } from './ConsumerAsset/Income/EditIncomeContent.component';

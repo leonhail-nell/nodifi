@@ -1,6 +1,6 @@
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import { convertModule } from '@nodifi/utils';
-import { RouteObject } from 'react-router';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 
 export const organisationsRoutes = (): RouteObject[] => [
   {
@@ -18,6 +18,15 @@ export const organisationsRoutes = (): RouteObject[] => [
       {
         path: paths.organisations.organisation.path,
         children: [
+          {
+            index: true,
+            loader: async ({ params: { organisation } }: LoaderFunctionArgs) =>
+              redirect(paths.organisations.organisation.home.href(organisation)),
+          },
+          {
+            path: paths.organisations.organisation.home.path,
+            lazy: async () => await import('@nodifi/pages/Organisations/OrganisationHome.page').then(convertModule()),
+          },
           {
             path: paths.organisations.organisation.introducer.path,
             lazy: async () =>

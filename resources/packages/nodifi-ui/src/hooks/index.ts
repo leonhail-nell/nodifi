@@ -383,6 +383,7 @@ export { useGetIndividualHome } from './useGetIndividualHome';
 export { useGetIndividuals } from './useGetIndividuals';
 export { useGetOrganisation } from './useGetOrganisation';
 export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
+export { useGetOrganisationHome } from './useGetOrganisationHome';
 export { useGetRelatedContacts } from './useGetRelatedContacts';
 export { useUpdateIndividual } from './useUpdateIndividual';
 export { useUpdateOrganisation } from './useUpdateOrganisation';

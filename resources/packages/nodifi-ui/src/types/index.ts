@@ -18,6 +18,7 @@ export * from './integrationSettings';
 export * from './kinds';
 export * from './loans';
 export * from './logos';
+export * from './newCrm';
 export * from './providers';
 export * from './quotes';
 export * from './references';
