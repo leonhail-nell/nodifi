@@ -26,12 +26,14 @@ import { EquifaxReportCard } from './EquifaxReportCard.component';
 
 interface EquifaxReportPersonDrawerProps extends BaseEquifaxReportDrawer {
   personData: EquifaxApplyPersonData;
+  onOpen?: () => void;
 }
 
 export const EquifaxPersonReportDrawer = ({
   application,
   availableProducts,
   personData,
+  onOpen,
 }: EquifaxReportPersonDrawerProps) => {
   const [defaultProduct] = useState<App.Equifax.Data.ProductData | null>(
     (availableProducts.length === 1 && availableProducts.at(0)) || null
@@ -127,7 +129,11 @@ export const EquifaxPersonReportDrawer = ({
       'currentStreetType',
       'currentState',
     ]);
-  }, [personData, trigger, productType]);
+
+    if (isOpen) {
+      onOpen?.();
+    }
+  }, [personData, trigger, productType, isOpen, onOpen]);
 
   const handleProductSelection = useCallback((product: App.Equifax.Data.ProductData) => {
     setProductType(product);

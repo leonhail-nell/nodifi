@@ -424,6 +424,7 @@ export const PeopleContent = () => {
           application={applicationId}
           availableProducts={person?.availableReports ?? []}
           personData={applyReportData}
+          onOpen={handleUpdate}
         />
       )}
       <EquifaxEnableIntegrationDrawer />
