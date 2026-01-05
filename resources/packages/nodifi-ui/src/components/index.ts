@@ -864,7 +864,6 @@ export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
 export { CoPilotIcon } from './common/Icons/CoPilotIcon.component';
 
 // common > New CRM
-
 export { ApplicationsTable } from './common/ApplicationsTable.component';
 export { InsightsSection } from './common/InsightsSection.component';
 export { KeyContactsTable } from './common/KeyContactsTable.component';

@@ -38,8 +38,19 @@ export const individualsRoutes = (): RouteObject[] => [
           },
           {
             path: paths.individuals.individual.introducer.path,
-            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Introducer.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Introducer.page').then(convertModule()),
+              },
+              {
+                path: paths.individuals.individual.introducer.edit.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/NewCRM/Individual/EditIntroducerDetails.page').then(convertModule()),
+              },
+            ],
           },
+
           {
             path: paths.individuals.individual.relationships.path,
             lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Relationships.page').then(convertModule()),
