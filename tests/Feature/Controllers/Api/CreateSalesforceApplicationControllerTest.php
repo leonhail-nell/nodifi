@@ -95,6 +95,8 @@ describe(CreateSalesforceApplicationController::class, function () {
     ]);
 
     it('can create an individual application', function () {
+        test()->travelTo('2025-02-13');
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -1413,6 +1415,8 @@ describe(CreateSalesforceApplicationController::class, function () {
     });
 
     it('can set the status and stage on an application', function () {
+        test()->travelTo('2025-02-13');
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [

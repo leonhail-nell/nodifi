@@ -43,6 +43,8 @@ describe(Metro::class, function () {
         string $propertyOwner,
         float $expected,
     ) {
+        test()->travelTo('2025-05-05');
+
         $metro = new Metro(Input::fromArray([
             'vehicle_year' => $vehicleYear,
             'vendor_type' => $vendorType,

@@ -115,6 +115,8 @@ describe(Plenti::class, function () {
         ?int $vehicleYear,
         int $expected,
     ) {
+        test()->travelTo('2025-05-05');
+
         $plenti = new Plenti(Input::fromArray([
             'vehicle_year' => $vehicleYear,
         ]));

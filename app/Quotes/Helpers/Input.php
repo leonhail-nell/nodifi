@@ -20,7 +20,7 @@ class Input
 
     public static function getVehicleAge($input)
     {
-        return date('Y') - (int) $input['vehicle_year'];
+        return (int) Date::now()->format('Y') - (int) $input['vehicle_year'];
     }
 
     public static function getClientAge($input)

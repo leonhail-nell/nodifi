@@ -38,12 +38,17 @@ class Lead extends Model implements FamResource
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lead_id';
 
+    public static $excludeFromSchemaAttributes = [
+        'contact_attempts',
+    ];
+
     /** @var list<string> */
     protected $fillable = [
         'nodifi_crm_reference',
         'application_type',
         'loan_type',
         'best_time_to_contact',
+        'contact_attempts',
         'purpose',
         'source',
         'form',
@@ -106,6 +111,7 @@ class Lead extends Model implements FamResource
         'id' => 'string',
         'application_id' => 'string',
         'best_time_to_contact' => Leads\BestTimeToContact::class,
+        'contact_attempts' => 'integer',
         'purpose' => Leads\Purpose::class,
         'source' => Leads\Source::class,
         'form_version' => 'integer',

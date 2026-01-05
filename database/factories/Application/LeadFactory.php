@@ -25,6 +25,7 @@ class LeadFactory extends Factory
             'application_type' => 'Consumer - Individual',
             'loan_type' => 'Asset Finance',
             'best_time_to_contact' => BestTimeToContact::Lunchtime,
+            'contact_attempts' => 0,
             'purpose' => Purpose::MotorVehicle,
             'source' => Source::ReferralAssetFinanceExchange,
             'form' => (string) Form::startQuote(),
@@ -219,7 +220,13 @@ class LeadFactory extends Factory
     public function null()
     {
         return $this->afterMaking(function (Lead $lead) {
-            foreach (array_keys($lead->getAttributes()) as $attribute) {
+            $fields = collect(array_keys($lead->getAttributes()))
+                ->reject(fn ($attribute) => in_array($attribute, [
+                    'contact_attempts',
+                ]))
+                ->values();
+
+            foreach ($fields as $attribute) {
                 $lead->setAttribute($attribute, null);
             }
         });

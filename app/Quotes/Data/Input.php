@@ -219,7 +219,7 @@ class Input extends Data implements ArrayAccess
             return 0;
         }
 
-        return (int) date('Y') - $this->vehicleYear;
+        return (int) Date::now()->format('Y') - $this->vehicleYear;
     }
 
     public function offsetExists(mixed $offset): bool

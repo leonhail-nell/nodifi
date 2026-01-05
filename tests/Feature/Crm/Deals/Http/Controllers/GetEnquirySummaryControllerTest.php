@@ -46,6 +46,7 @@ it('returns an enquiry summary', function () {
             'source' => Leads\Source::PaidGoogle,
             'purpose' => Leads\Purpose::MotorVehicle,
             'best_time_to_contact' => Leads\BestTimeToContact::Lunchtime,
+            'contact_attempts' => 2,
         ])
         ->create();
 
@@ -166,7 +167,7 @@ it('returns an enquiry summary', function () {
             ->where('loanType', ProductType::Unsecured->value)
             ->where('originalLeadSource', Leads\Source::PaidGoogle->value)
             ->where('bestTimeToContact', Leads\BestTimeToContact::Lunchtime->value)
-            ->where('numberOfAttempts', 0)
+            ->where('numberOfAttempts', 2)
             ->where('createdDate', '2025-12-18')
             ->where('closedDate', null)
             ->where('lastUpdatedDate', '2025-12-18')

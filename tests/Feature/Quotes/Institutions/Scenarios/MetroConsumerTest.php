@@ -12,6 +12,10 @@ uses(
     HasPayloads::class,
 )->group('Quotes', 'Quotes-Scenarios', 'Quotes-Scenarios-Consumer');
 
+beforeEach(function () {
+    test()->travelTo('2025-05-05');
+});
+
 describe('Metro Consumer consumer scenarios', function () {
     it('returns correct data for scenario 1', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_1'))['lenders'])

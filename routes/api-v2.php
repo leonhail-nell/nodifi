@@ -745,6 +745,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('{application:guid}')->group(function () {
             Route::get('enquiry-summary', Deals\GetEnquirySummaryController::class)->name('enquiry-summary');
 
+            Route::prefix('contact-attempts')->name('contact-attempts.')->group(function () {
+                Route::post('increment', Deals\IncrementContactAttemptsController::class)->name('increment');
+                Route::post('decrement', Deals\DecrementContactAttemptsController::class)->name('decrement');
+            });
+
             Route::prefix('related-contacts')->name('related-contacts.')->group(function () {
                 Route::get('search/individuals', Deals\SearchIndividualsController::class)->name('search.individuals')
                     ->middleware(AuthorizeCrmEntity::class.':'.Individual::class);

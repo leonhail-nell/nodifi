@@ -47,8 +47,7 @@ final class EnquirySummaryData extends Data
             loanType: ProductType::fromApplication($application),
             originalLeadSource: $lead?->source,
             bestTimeToContact: $lead?->best_time_to_contact,
-            // TODO: Update this with real attempts once completed
-            numberOfAttempts: 0,
+            numberOfAttempts: $lead?->contact_attempts ?: 0,
             createdDate: $lead?->created_at,
             closedDate: $application->closed_date,
             lastUpdatedDate: max($application->updated_at, $application->loanOrFail()->updated_at, $lead?->updated_at),
