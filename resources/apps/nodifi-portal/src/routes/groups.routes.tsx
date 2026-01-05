@@ -11,6 +11,10 @@ export const groupsRoutes = (): RouteObject[] => [
         index: true,
         lazy: async () => await import('@nodifi/pages/Groups/Groups.page').then(convertModule()),
       },
+      {
+        path: paths.groups.createGroup.path,
+        lazy: async () => await import('@nodifi/pages/Groups/CreateGroup.page').then(convertModule()),
+      },
     ],
   },
 ];

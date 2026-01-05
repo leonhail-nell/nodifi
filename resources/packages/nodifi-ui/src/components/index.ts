@@ -629,6 +629,7 @@ export { IntegrationTable } from './IntegrationSettings/IntegrationTable.compone
 // New CRM components
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
+export { CreateGroupForm } from './Groups/CreateGroupForm.component';
 export { GroupsList } from './Groups/GroupsList.component';
 export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';

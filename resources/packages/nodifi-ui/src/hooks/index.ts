@@ -370,6 +370,7 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
 export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
 export { useArchiveIndividual } from './useArchiveIndividual';
+export { useCreateGroup } from './useCreateGroup';
 export { useCreateIndividual } from './useCreateIndividual';
 export { useCreateOrganisation } from './useCreateOrganisation';
 export { useCreateRelatedContact } from './useCreateRelatedContact';
