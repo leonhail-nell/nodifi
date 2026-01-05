@@ -115,7 +115,7 @@ const CreateCreditPaper = () => {
               text: 'Create Application',
               onClick: handleCreate,
               buttonProps: {
-                loading: createCreditPaper.isLoading,
+                loading: createCreditPaper.isPending,
               },
             }}
           />

@@ -7,7 +7,7 @@ import { Navigate, useParams } from 'react-router';
 
 const ViewReferralPage = (): ReactElement => {
   const { referralId: id } = useParams();
-  const { data: referral, isLoading } = useGetReferral(id, { useErrorBoundary: true });
+  const { data: referral, isLoading } = useGetReferral(id, { throwOnError: true });
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('lg'));
 
   if (isLoading || !referral) {

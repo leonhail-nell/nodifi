@@ -53,7 +53,7 @@ const PreferencesConsumerWizard = () => {
     isLoading: isPreferencesLoading,
   } = usePreferencesAndPriorities(application);
   const { data: applicationData, isSuccess: isApplicationSuccess } = useApplication(application || '');
-  const { mutate: editPreferences, isLoading: editPreferencesIsLoading } = useEditPreferencesAndPriorities({
+  const { mutate: editPreferences, isPending: editPreferencesIsLoading } = useEditPreferencesAndPriorities({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved preferences and priorities' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save preferences and priorities' }),
   });

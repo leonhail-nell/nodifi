@@ -43,7 +43,7 @@ const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?: boolea
     enabled: queryEnabled,
   });
 
-  const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpensesForPerson({
+  const { mutate: editMonthlyLivingExpenses, isPending: isMutationLoading } = useEditMonthlyLivingExpensesForPerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
   });

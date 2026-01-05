@@ -27,7 +27,7 @@ import { useParams } from 'react-router';
 const BrokerageAndOriginationFeeInvoice = () => {
   const { data: currentUser, isSuccess } = useCurrentUser();
   const { application } = useParams();
-  const { mutate: downloadBrokerage, isLoading: downloadBrokerageIsLoading } =
+  const { mutate: downloadBrokerage, isPending: downloadBrokerageIsLoading } =
     useDownloadBrokerageAndOriginationFeeInvoice();
   const { addNotification } = useNotifications();
 

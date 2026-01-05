@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { Paginator } from '../../types';
 
 interface useGetQuotesInfiniteParams {
@@ -10,14 +10,15 @@ interface useGetQuotesInfiniteParams {
 export const useGetQuotesInfinite = ({ filter, rowsPerPage = 10 }: useGetQuotesInfiniteParams) => {
   return useInfiniteQuery<Paginator<App.Quotes.Data.StandaloneQuoteIndexData>>({
     queryKey: ['quotes-infinite', filter, rowsPerPage],
-    queryFn: async ({ pageParam = 0 }) => {
+    queryFn: async ({ pageParam }) => {
       return await clientApi.get('standalone-quotes', {
         filter,
         page: pageParam,
         per_page: rowsPerPage,
       });
     },
-    keepPreviousData: true,
+    initialPageParam: 0,
+    placeholderData: keepPreviousData,
     getNextPageParam: (lastPage) => {
       if (!lastPage.meta) return undefined;
 

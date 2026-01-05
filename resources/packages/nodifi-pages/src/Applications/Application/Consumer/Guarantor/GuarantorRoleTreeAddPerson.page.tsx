@@ -23,7 +23,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 const GuarantorRoleTreeAddPerson = () => {
   const { application } = useParams();
   const navigate = useNavigate();
-  const { mutate: addIndividualGuarantor, isLoading } = useAddIndividualGuarantor();
+  const { mutate: addIndividualGuarantor, isPending } = useAddIndividualGuarantor();
   const { addNotification } = useNotifications();
   const { data: existingPeople } = useExistingPeople({ application });
 
@@ -116,7 +116,7 @@ const GuarantorRoleTreeAddPerson = () => {
           text: 'Add',
           onClick: handleAdd,
           buttonProps: {
-            loading: isLoading,
+            loading: isPending,
           },
         }}
         secondaryAction={{

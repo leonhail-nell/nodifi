@@ -15,7 +15,7 @@ import { useParams } from 'react-router';
 
 const Servicing = () => {
   const { application } = useParams();
-  const { isFetching } = useGetServicingDetails(application, { useErrorBoundary: true });
+  const { isFetching } = useGetServicingDetails(application, { throwOnError: true });
 
   if (isFetching) {
     return <PageLoader isLoading />;

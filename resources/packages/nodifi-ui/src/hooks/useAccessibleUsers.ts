@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 export const useAccessibleUsers = ({
   filter,
@@ -21,6 +21,6 @@ export const useAccessibleUsers = ({
         canOwnApplications: canOwnApplications ? 1 : 0,
       }),
     enabled: enabled,
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

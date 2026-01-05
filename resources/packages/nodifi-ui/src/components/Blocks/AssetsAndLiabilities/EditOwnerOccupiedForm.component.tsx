@@ -32,13 +32,13 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { useErrorBoundary: true });
+  const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { throwOnError: true });
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.OwnerOccupied);
-  const { mutate: updateOwnerOccupiedProperty, isLoading: updateOwnerOccupiedPropertyIsLoading } =
+  const { mutate: updateOwnerOccupiedProperty, isPending: updateOwnerOccupiedPropertyIsLoading } =
     useUpdateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
+  const { mutate: deleteAsset, isPending: deleteAssetIsLoading } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema),

@@ -33,7 +33,7 @@ const RoleTreeEditPersonBusinessDetails = () => {
     isSuccess,
     isFetching,
   } = useBusinessDetails(application, node?.entity.id, {
-    useErrorBoundary: true,
+    throwOnError: true,
     enabled: isUpdatingUser === 0,
   });
   const { mutate: updateBusinessDetails } = useUpdateBusinessDetails({

@@ -80,9 +80,9 @@ const AddIncome = () => {
   }, [application, structure, node, isCommercial, isBusiness, isGuarantorRoutes, isIndividualForBusiness]);
 
   const { isCommercial: isCommercialLending } = useApplicationType();
-  const { data } = useApplicant(application, person, { useErrorBoundary: true });
-  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
-  const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
+  const { data } = useApplicant(application, person, { throwOnError: true });
+  const { data: applicantIncomes } = useIncomes(application, person, { throwOnError: true });
+  const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const location = useLocation();

@@ -1,9 +1,20 @@
-import { UseInfiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query';
+import { InfiniteData, UseInfiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { Paginator } from '../types';
 
-export function usePaginatedInfiniteScroll<TData = unknown>(options: UseInfiniteQueryOptions<Paginator<TData>>) {
-  const infiniteQuery = useInfiniteQuery<Paginator<TData>>({
+export function usePaginatedInfiniteScroll<TData = unknown>(
+  options: Omit<
+    UseInfiniteQueryOptions<Paginator<TData>, Error, InfiniteData<Paginator<TData>>, readonly unknown[], unknown>,
+    'getNextPageParam' | 'getPreviousPageParam'
+  >
+) {
+  const infiniteQuery = useInfiniteQuery<
+    Paginator<TData>,
+    Error,
+    InfiniteData<Paginator<TData>>,
+    readonly unknown[],
+    unknown
+  >({
     getNextPageParam: (lastPage) =>
       lastPage && lastPage.meta?.current_page !== lastPage.meta?.last_page
         ? (lastPage.meta?.current_page ?? 0) + 1
@@ -16,7 +27,7 @@ export function usePaginatedInfiniteScroll<TData = unknown>(options: UseInfinite
   }, [infiniteQuery.data]);
 
   const items = useMemo(() => {
-    return infiniteQuery.data?.pages.map((group) => group?.data ?? [])?.flat() ?? [];
+    return infiniteQuery.data?.pages.map((group: Paginator<TData>) => group?.data ?? [])?.flat() ?? [];
   }, [infiniteQuery.data]);
 
   return {

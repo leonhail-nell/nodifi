@@ -16,7 +16,7 @@ import { UnsavedChangesDialog } from '../../FinancialScorecard/UnsavedChangesDia
 export const EditEnquiryForm = () => {
   const { application } = useValidatedParams(['application']);
   const { addNotification } = useNotifications();
-  const { data: enquiry, isSuccess: isEnquirySuccess, isLoading: isEnquiryLoading } = useEnquiry(application);
+  const { data: enquiry, isSuccess: isEnquirySuccess, isPending: isEnquiryLoading } = useEnquiry(application);
   const { mutate: updateEnquiry } = useUpdateEnquiry();
 
   const methods = useForm<EnquiryFormSchemaType, EnquiryFormSchemaType>({

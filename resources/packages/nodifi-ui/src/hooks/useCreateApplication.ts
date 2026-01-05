@@ -8,6 +8,6 @@ export const useCreateApplication = () => {
   return useMutation({
     mutationFn: ({ ...data }: CreateApplicationSchemaType) =>
       clientApi.post<App.Data.Applications.ApplicationData, CreateApplicationSchemaType>(`applications`, data),
-    onSuccess: () => queryClient.invalidateQueries(['applications']),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['applications'] }),
   });
 };

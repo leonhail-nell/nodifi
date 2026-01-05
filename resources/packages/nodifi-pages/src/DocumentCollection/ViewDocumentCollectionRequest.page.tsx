@@ -29,7 +29,7 @@ import { useForm, useWatch } from 'react-hook-form';
 const ViewDocumentCollectionRequest = () => {
   const { hashId } = useValidatedParams('hashId');
   const { data, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   const { mutateAsync: uploadDocument, progress } = useUploadDocumentCollectionDocument();

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useCreditPaperGroupUsers = (
   application?: string,
   creditPaper?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'credit-papers', creditPaper, 'group-users'],

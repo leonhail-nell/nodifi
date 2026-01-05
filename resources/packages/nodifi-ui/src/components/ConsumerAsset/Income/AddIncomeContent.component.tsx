@@ -26,7 +26,7 @@ export const AddIncomeContent = ({
 }: AddIncomeContentProps) => {
   const { application } = useParams();
   const [expanded, setExpanded] = useState(true);
-  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
+  const { data: applicants } = useApplicants(application, { throwOnError: true });
   const { isCustomerPortal } = usePlatformContext();
 
   const kind = useWatch({ control, name: 'kind' });

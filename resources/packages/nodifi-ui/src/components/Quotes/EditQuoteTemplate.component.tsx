@@ -238,7 +238,7 @@ export const EditQuoteTemplate = ({
           >
             {!isNewTemplate && (
               <Button
-                loading={deleteQuote.isLoading}
+                loading={deleteQuote.isPending}
                 color={'error'}
                 startIcon={<DeleteOutline />}
                 variant={'text'}
@@ -250,7 +250,7 @@ export const EditQuoteTemplate = ({
             )}
 
             <Button
-              loading={createQuote.isLoading || editQuote.isLoading}
+              loading={createQuote.isPending || editQuote.isPending}
               variant={'contained'}
               onClick={handleSave}
               sx={{ flowDirection: 'row-reverse' }}

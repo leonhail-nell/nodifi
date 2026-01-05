@@ -5,7 +5,7 @@ import { ContentExplorer } from '../ContentExplorer.component';
 
 export const IndividualDocuments = () => {
   const { individual } = useParams();
-  const { data, isSuccess } = useGetIndividualDocuments(individual, { useErrorBoundary: true });
+  const { data, isSuccess } = useGetIndividualDocuments(individual, { throwOnError: true });
 
   return (
     <Stack>

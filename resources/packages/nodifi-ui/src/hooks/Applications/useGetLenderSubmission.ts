@@ -6,7 +6,7 @@ export const useGetLenderSubmission = (
   application?: string,
   id?: string,
   enabled: boolean = true,
-  options?: { useErrorBoundary?: boolean }
+  options?: { throwOnError?: boolean }
 ) => {
   return useQuery<LenderSubmissionDataWithResponseType>({
     queryKey: ['applications', application, 'enablement', 'lender-submissions', id],

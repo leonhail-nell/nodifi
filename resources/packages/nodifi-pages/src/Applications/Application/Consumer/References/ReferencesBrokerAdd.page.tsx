@@ -28,7 +28,7 @@ const ReferencesBrokerAdd = () => {
   const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();
   const { application } = useParams();
   const { isBusiness } = useApplicationType();
-  const { mutate: addReference, isLoading: addReferenceIsLoading } = useAddReference();
+  const { mutate: addReference, isPending: addReferenceIsLoading } = useAddReference();
   const { addNotification } = useNotifications();
 
   const navigate = useNavigate();

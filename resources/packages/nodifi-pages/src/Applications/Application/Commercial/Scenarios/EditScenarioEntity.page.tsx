@@ -25,7 +25,7 @@ const EditScenarioEntity = () => {
   const notification = useNotifications();
   const navigate = useNavigate();
   const { data: scenarioEntity, isSuccess } = useScenarioEntity(application, scenario, entity, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const deleteScenarioEntity = useDeleteScenarioEntity();
 

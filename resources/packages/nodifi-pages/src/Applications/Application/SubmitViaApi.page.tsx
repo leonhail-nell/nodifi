@@ -21,7 +21,7 @@ const SubmitViaApi = (): ReactElement => {
   const { data: currentUser, isLoading: isLoadingCurrentUser } = useCurrentUser();
   const { data: applicationData, isLoading: isLoadingApplication } = useApplication(application);
   const { data: lenderFlow, isLoading: isLoadingLenderFlow } = useGetLenderFlow(application);
-  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { throwOnError: true });
   const { mutate: submitToLender } = useSubmitToLender();
   const navigate = useNavigate();
 

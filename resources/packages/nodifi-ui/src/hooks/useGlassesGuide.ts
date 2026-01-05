@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 export const useGlassesGuideYears = () => {
   return useQuery<string[]>({
@@ -78,7 +78,7 @@ export const useGlassesGuideVehicleSpec = (nvic?: string | null) => {
       });
     },
     enabled: !!nvic,
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };
 

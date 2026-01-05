@@ -13,10 +13,10 @@ import { Outlet } from 'react-router';
 export const DirectIntegrationsLayout = () => {
   const { application } = useValidatedParams('application');
 
-  const { isSuccess: isApplicationSuccess } = useApplication(application, { useErrorBoundary: true });
+  const { isSuccess: isApplicationSuccess } = useApplication(application, { throwOnError: true });
 
   const { isSuccess: isCurrentIntegrationSuccess } = useGetCurrentDirectIntegration(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   if (!isApplicationSuccess || !isCurrentIntegrationSuccess) {

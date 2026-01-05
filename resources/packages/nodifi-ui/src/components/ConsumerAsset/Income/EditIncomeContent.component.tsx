@@ -22,7 +22,7 @@ export const EditIncomeContent = ({
   showDuplicatePrimaryWarning = false,
 }: EditIncomeContentProps) => {
   const { application } = useParams();
-  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
+  const { data: applicants } = useApplicants(application, { throwOnError: true });
   const [expanded, setExpanded] = useState(true);
   const { isCustomerPortal } = usePlatformContext();
 

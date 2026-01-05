@@ -32,7 +32,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { data, isSuccess } = useInvestmentProperty(application, asset, { useErrorBoundary: true });
+  const { data, isSuccess } = useInvestmentProperty(application, asset, { throwOnError: true });
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.InvestmentProperty);
   const { mutate: updateInvestmentProperty, isPending: updateInvestmentPropertyIsPending } =
     useUpdateInvestmentProperty();

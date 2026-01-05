@@ -18,8 +18,8 @@ import { PercentageField } from '../Forms/PercentageField.component';
 export const EditBidSecondaryLenderDrawer = () => {
   const { application } = useParams();
   const { data: lenders } = useLenders({ includeOther: false });
-  const { data: secondaryLender, isSuccess } = useGetBidSecondaryLender(application, { useErrorBoundary: true });
-  const { mutate: updateSecondaryLender, isLoading: updatingSecondaryLender } = useUpdateBidSecondaryLender();
+  const { data: secondaryLender, isSuccess } = useGetBidSecondaryLender(application, { throwOnError: true });
+  const { mutate: updateSecondaryLender, isPending: updatingSecondaryLender } = useUpdateBidSecondaryLender();
   const { addNotification } = useNotifications();
 
   const {

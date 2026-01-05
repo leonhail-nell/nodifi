@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useGetLenderSubmissionNotes = (
   application?: string,
   enabled: boolean = true,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery<App.Enablement.Data.Responses.LenderSubmissionNotesData>({
     queryKey: ['lender-submission-notes'],

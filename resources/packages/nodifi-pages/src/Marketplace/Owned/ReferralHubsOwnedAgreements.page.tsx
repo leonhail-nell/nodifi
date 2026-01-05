@@ -40,7 +40,7 @@ const ReferralHubsOwnedAgreements = () => {
     perPage,
     hasNextPage,
     hasPreviousPage,
-  } = useGetOwnedReferralHubAgreements(page, rowsPerPage, debouncedSearchTermState, { useErrorBoundary: true });
+  } = useGetOwnedReferralHubAgreements(page, rowsPerPage, debouncedSearchTermState, { throwOnError: true });
 
   const navigate = useNavigate();
 

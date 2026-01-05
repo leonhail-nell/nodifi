@@ -31,9 +31,9 @@ const pushNewOptimisticSms = (
   const latestSms = previousSmsList.messages.data[0];
   const hasExistingSmsData = latestSms?.to === newSms.recipientName || latestSms?.to === newSms.mobileNumber;
 
-  return queryClient.setQueryData(
+  queryClient.setQueryData<App.SMS.Data.Responses.SmsListData>(
     ['applications', application, 'sms', rowsPerPage, 1],
-    (oldData?: App.SMS.Data.Responses.SmsListData) => {
+    (oldData) => {
       return {
         ...(oldData ?? previousSmsList),
         messages: {
@@ -45,6 +45,8 @@ const pushNewOptimisticSms = (
       };
     }
   );
+
+  return previousSmsList;
 };
 
 const updatePendingSms = (
@@ -60,9 +62,9 @@ const updatePendingSms = (
 
   const latestSms = previousSmsList.messages.data.shift();
 
-  return queryClient.setQueryData(
+  queryClient.setQueryData<App.SMS.Data.Responses.SmsListData>(
     ['applications', application, 'sms', rowsPerPage, 1],
-    (oldData?: App.SMS.Data.Responses.SmsListData) => {
+    (oldData) => {
       latestSms?.messages.shift();
 
       return {
@@ -74,6 +76,8 @@ const updatePendingSms = (
       };
     }
   );
+
+  return previousSmsList;
 };
 
 const createSmsData = (

@@ -12,6 +12,7 @@ export type TypeOfLayoutContext = (typeof LayoutContext)[KeyOfLayoutContext];
 export const LoadingStatus = {
   Idle: 'idle',
   Loading: 'loading',
+  Pending: 'pending',
   Success: 'success',
   Error: 'error',
 } as const;

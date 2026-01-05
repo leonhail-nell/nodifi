@@ -9,7 +9,7 @@ export const useStatementOfPositionFormExport = (
     StatementOfPositionCalculatorFormSchemaType
   >
 ) => {
-  const { mutate: calculatorExport, isLoading } = useStatementOfPositionExport();
+  const { mutate: calculatorExport, isPending } = useStatementOfPositionExport();
 
   const handleExport = useCallback(() => {
     handleSubmit((values: StatementOfPositionCalculatorFormSchemaType) => {
@@ -17,5 +17,5 @@ export const useStatementOfPositionFormExport = (
     })();
   }, [handleSubmit, calculatorExport]);
 
-  return { handleExport, isLoading };
+  return { handleExport, isLoading: isPending };
 };

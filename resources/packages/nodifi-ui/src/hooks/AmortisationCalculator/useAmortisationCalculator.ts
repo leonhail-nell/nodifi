@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 export const useAmortisationCalculator = (data?: AmortisationCalculatorFormSchemaType) => {
@@ -8,6 +8,6 @@ export const useAmortisationCalculator = (data?: AmortisationCalculatorFormSchem
     queryFn: () =>
       clientApi.post<App.Calculators.StructuredPayments.Data.Output>(`calculators/structured-payments`, data),
     enabled: !!data,
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

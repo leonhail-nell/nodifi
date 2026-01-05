@@ -11,7 +11,7 @@ export const SubmitCoPilotDialog = ({ application }: { application?: string }) =
   const { addNotification } = useNotifications();
   const {
     mutate: submitCoPilotApplication,
-    isLoading: isSubmittingCoPilotApplication,
+    isPending: isSubmittingCoPilotApplication,
     error: validationErrors,
     reset: resetValidationErrors,
   } = useSubmitCoPilotApplication();

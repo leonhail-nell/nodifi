@@ -18,7 +18,7 @@ import { FormProvider, useWatch } from 'react-hook-form';
 const BASCalculator = () => {
   const { methods, getValues } = useBusinessActivityStatementForm();
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
-  const { mutate: calculatorExport, isLoading } = useBASCalculatorExport();
+  const { mutate: calculatorExport, isPending } = useBASCalculatorExport();
 
   const name = useWatch({
     control: methods.control,
@@ -42,10 +42,10 @@ const BASCalculator = () => {
         onClick: handleExport,
         variant: 'light',
         disabled: name === '',
-        loading: isLoading,
+        loading: isPending,
       },
     ];
-  }, [name, handleExport, isLoading]);
+  }, [name, handleExport, isPending]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

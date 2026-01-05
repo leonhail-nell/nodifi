@@ -1,15 +1,15 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 export const usePaginatedSmsList = (
   application?: string,
   rowsPerPage: number = 40,
   page: number = 1,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   const query = useQuery<App.SMS.Data.Responses.SmsListData>({
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     queryKey: ['applications', application, 'sms', rowsPerPage, page],
     queryFn: () => {
       const params = new URLSearchParams();
@@ -19,7 +19,8 @@ export const usePaginatedSmsList = (
       return clientApi.get(`applications/${application}/sms?${params.toString()}`);
     },
     enabled: !!application,
-    refetchInterval: (data?: App.SMS.Data.Responses.SmsListData) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (data?.hasMessageSending) {
         return 5000;
       }

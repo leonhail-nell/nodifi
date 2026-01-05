@@ -8,7 +8,7 @@ import { Link, Outlet, useParams } from 'react-router';
 
 const EntityStructureRoleTreeLayout = () => {
   const { application } = useParams();
-  const { data, isLoading } = useRoleTree(application, { useErrorBoundary: true });
+  const { data, isLoading } = useRoleTree(application, { throwOnError: true });
   const { isRoute } = useEntityStructureLayoutRoute();
   const [currentTab, setCurrentTab] = useState<string | false>(false);
 

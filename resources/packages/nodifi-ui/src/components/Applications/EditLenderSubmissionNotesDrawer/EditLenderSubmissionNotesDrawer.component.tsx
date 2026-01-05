@@ -15,8 +15,8 @@ export const EditLenderSubmissionNotesDrawer = () => {
   const { application } = useParams();
 
   const [, close, isOpen] = useModal(Modal.EditLenderSubmissionNotesDrawer);
-  const { data, isSuccess } = useGetLenderSubmissionNotes(application, isOpen, { useErrorBoundary: true });
-  const { mutate: updateLoanDetails, isLoading: updatingNotes } = useUpdateLenderSubmissionNotes();
+  const { data, isSuccess } = useGetLenderSubmissionNotes(application, isOpen, { throwOnError: true });
+  const { mutate: updateLoanDetails, isPending: updatingNotes } = useUpdateLenderSubmissionNotes();
   const { addNotification } = useNotifications();
 
   const {

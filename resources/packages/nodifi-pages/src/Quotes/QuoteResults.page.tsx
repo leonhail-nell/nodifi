@@ -34,16 +34,16 @@ import { useNavigate, useParams } from 'react-router';
 const QuoteResultsPage = () => {
   const { id } = useParams();
   const { addNotification } = useNotifications();
-  const { mutate: deleteQuote, isLoading: deleteQuoteIsLoading } = useDeleteQuote();
+  const { mutate: deleteQuote, isPending: deleteQuoteIsLoading } = useDeleteQuote();
   const [saved, setSaved] = useState(true);
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
   const { data, isSuccess, isLoading } = useGetQuote(id, {
     enabled: saved,
   });
   const { data: runQuote, isFetching: runQuoteisFetching, error: runQuoteError } = useRunQuote(formState);
-  const { mutate: saveQuote, isLoading: saveQuoteLoading } = useEditQuote();
+  const { mutate: saveQuote, isPending: saveQuoteLoading } = useEditQuote();
   const navigate = useNavigate();
-  const { mutate: generateQuotePdf, isLoading: isGeneratingPdf } = useGenerateQuotePdf();
+  const { mutate: generateQuotePdf, isPending: isGeneratingPdf } = useGenerateQuotePdf();
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
 
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({

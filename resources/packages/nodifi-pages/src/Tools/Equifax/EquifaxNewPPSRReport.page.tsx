@@ -26,7 +26,7 @@ const EquifaxNewPPSRReport = () => {
   const navigate = useNavigate();
   const params = useParams();
   const { data: reportData } = useEquifaxGetPPSRDetails(params?.id);
-  const { mutate: equifaxPPSRSearch, isLoading } = useEquifaxRunPPSRSearch();
+  const { mutate: equifaxPPSRSearch, isPending } = useEquifaxRunPPSRSearch();
 
   const methods = useForm<EquifaxPPSRSearchSchemaType>({
     resolver: zodResolver(EquifaxPPSRSearchSchema),
@@ -74,7 +74,7 @@ const EquifaxNewPPSRReport = () => {
         <PageTitle title={`PPSR Search`} />
       </PageHeader>
 
-      {!isLoading && requestError && (
+      {!isPending && requestError && (
         <EquifaxReportError
           title={requestError.statusText}
           message={requestError?.data?.message.toString() ?? ''}
@@ -87,9 +87,9 @@ const EquifaxNewPPSRReport = () => {
         />
       )}
 
-      {isLoading && !requestError && <EquifaxReportRunning title={`Running PPSR Search.`} />}
+      {isPending && !requestError && <EquifaxReportRunning title={`Running PPSR Search.`} />}
 
-      {!isLoading && !requestError && (
+      {!isPending && !requestError && (
         <>
           <PageContent spacing={4}>
             <FormProvider {...methods}>

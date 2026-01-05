@@ -123,7 +123,7 @@ export const useIncome = (
   application?: string,
   person?: string,
   income?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'incomes', 'people', person, 'incomes', income],

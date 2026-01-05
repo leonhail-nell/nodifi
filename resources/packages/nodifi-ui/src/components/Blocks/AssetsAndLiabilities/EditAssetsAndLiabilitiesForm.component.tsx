@@ -36,12 +36,12 @@ export const EditAssetsAndLiabilitiesForm = ({
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
+  const { data, isSuccess } = useAssetWithLiability(application, asset, { throwOnError: true });
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, kind);
-  const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAssetWithLiability();
+  const { mutate: updateAsset, isPending: updateAssetIsLoading } = useUpdateAssetWithLiability();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
+  const { mutate: deleteAsset, isPending: deleteAssetIsLoading } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),

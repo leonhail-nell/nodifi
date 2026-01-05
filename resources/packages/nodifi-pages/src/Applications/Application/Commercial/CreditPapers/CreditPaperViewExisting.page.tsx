@@ -16,7 +16,7 @@ import { useParams } from 'react-router';
 
 const CreditPaperViewExisting = () => {
   const { application, creditPaper: creditPaperId } = useParams();
-  const creditPaper = useCreditPaper(application, creditPaperId, { useErrorBoundary: true });
+  const creditPaper = useCreditPaper(application, creditPaperId, { throwOnError: true });
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [

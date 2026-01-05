@@ -5,7 +5,7 @@ import { ContentExplorer } from '../ContentExplorer.component';
 
 export const OrganisationDocuments = () => {
   const { organisation } = useParams();
-  const { data, isSuccess } = useGetOrganisationDocuments(organisation, { useErrorBoundary: true });
+  const { data, isSuccess } = useGetOrganisationDocuments(organisation, { throwOnError: true });
 
   return (
     <Stack>

@@ -8,7 +8,7 @@ interface BankStatementsLoaderProps {
 
 export const BankStatementsLoader = ({ children }: BankStatementsLoaderProps) => {
   const { application } = useParams();
-  const { data, isSuccess } = useApplication(application, { useErrorBoundary: true });
+  const { data, isSuccess } = useApplication(application, { throwOnError: true });
 
   return isSuccess &&
     data?.applicationUserContext?.isBankStatementsAvailable &&

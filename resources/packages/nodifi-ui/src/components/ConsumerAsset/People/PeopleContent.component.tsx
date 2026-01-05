@@ -98,7 +98,7 @@ export const PeopleContent = () => {
     data: person,
     isLoading: personIsLoading,
     isSuccess: personIsSuccess,
-  } = usePerson(applicationId, personId, { useErrorBoundary: true });
+  } = usePerson(applicationId, personId, { throwOnError: true });
   const { data: personOccupancyHistory } = usePersonAddresses(applicationId, personId);
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved people details' }),

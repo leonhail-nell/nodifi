@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { BusinessActivityStatementFormSchemaType } from '../schemas';
 
 export const useBASCalculator = (formData?: { input?: BusinessActivityStatementFormSchemaType }) => {
@@ -9,6 +9,6 @@ export const useBASCalculator = (formData?: { input?: BusinessActivityStatementF
       return clientApi.post('calculators/business-activity-statement', formData?.input);
     },
     enabled: !!formData?.input?.fiscalQuarters,
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

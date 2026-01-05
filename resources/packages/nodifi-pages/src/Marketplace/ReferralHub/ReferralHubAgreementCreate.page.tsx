@@ -21,7 +21,7 @@ import { useParams } from 'react-router';
 const ReferralHubAgreementCreate = () => {
   const { id } = useParams();
   const { addNotification } = useNotifications();
-  const { data, isLoading } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
+  const { data, isLoading } = useGetReferralHubAgreement(id, { throwOnError: true });
 
   const sendAgreementApproval = useSendAgreementApproval();
 

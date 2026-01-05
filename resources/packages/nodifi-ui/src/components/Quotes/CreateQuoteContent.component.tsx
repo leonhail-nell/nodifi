@@ -20,7 +20,7 @@ export const CreateQuoteContent = () => {
   const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
 
-  const templates = useMemo(() => quotes.data?.pages.at(0)?.data ?? [], [quotes.data]);
+  const templates = useMemo(() => quotes.items ?? [], [quotes.items]);
 
   const handleClickOpen = useCallback(
     (id: string) => {

@@ -18,7 +18,7 @@ export const BrokerContactDetailsForm = ({
 }) => {
   const { application, creditPaper } = useParams();
   const { data: creditPaperGroupUsers } = useCreditPaperGroupUsers(application, creditPaper, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();
 

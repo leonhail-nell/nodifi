@@ -7,7 +7,7 @@ import { useCallback } from 'react';
 
 const ForgotPasswordPage = () => {
   const { forgotPassword } = useAuth();
-  const { mutate, isError, isSuccess, isLoading } = useMutation({
+  const { mutate, isError, isSuccess, isPending } = useMutation({
     mutationFn: ({ email }: { email: string }) => forgotPassword(email),
   });
 
@@ -30,7 +30,7 @@ const ForgotPasswordPage = () => {
         brandLogo={nodifiLogos.large.dark}
         error={isError}
         showSent={isSuccess}
-        isLoading={isLoading}
+        isLoading={isPending}
       />
     </>
   );

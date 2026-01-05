@@ -23,7 +23,7 @@ export const DirectIntegrationsComplianceSection = () => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: validationData } = useGetDirectIntegrationsValidation(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { addNotification } = useNotifications();
   const { refetch: refetchCurrentData } = useGetCurrentDirectIntegration(application);

@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
 
 /**
@@ -33,7 +33,7 @@ export const usePropertyDevelopmentFundingWorksheet = (data?: {
         },
       });
     },
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     enabled: mapWithIndexAndFilterInvalidRows(data?.input?.properties).length > 0,
   });
 };

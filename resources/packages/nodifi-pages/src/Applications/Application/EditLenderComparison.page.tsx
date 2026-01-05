@@ -46,19 +46,19 @@ const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const {
     data: quote,
     isSuccess,
     isLoading: isLoadingQuote,
   } = useGetQuote(applicationQuote?.lenderComparison?.id, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
-  const { mutateAsync: editQuote, isLoading: isEditQuoteLoading } = useEditQuote();
-  const { mutate: generateQuotePdf, isLoading: isGeneratingPdf } = useGenerateQuotePdf();
-  const { mutate: deleteApplicationQuote, isLoading: isDeletingApplicationQuote } = useDeleteApplicationQuote();
+  const { mutateAsync: editQuote, isPending: isEditQuoteLoading } = useEditQuote();
+  const { mutate: generateQuotePdf, isPending: isGeneratingPdf } = useGenerateQuotePdf();
+  const { mutate: deleteApplicationQuote, isPending: isDeletingApplicationQuote } = useDeleteApplicationQuote();
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
   const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
   const { addNotification } = useNotifications();

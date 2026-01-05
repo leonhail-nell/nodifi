@@ -42,7 +42,7 @@ type AvailableToolsType = Exclude<
 const FeasibilityTool = () => {
   const { application, toolType, calculator } = useParams();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const { isFetching } = useGetCalculator(application, calculator, { useErrorBoundary: true });
+  const { isFetching } = useGetCalculator(application, calculator, { throwOnError: true });
 
   const notification = useNotifications();
   const { mutate: deleteCalculator } = useDeleteCalculator();

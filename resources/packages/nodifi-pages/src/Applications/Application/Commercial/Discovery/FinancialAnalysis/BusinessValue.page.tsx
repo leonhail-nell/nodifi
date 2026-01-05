@@ -29,8 +29,7 @@ const BusinessValue = () => {
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
-  const { mutate: updateIndicativeValuation, isPending } = useIndicativeValuation();
-
+  const { mutate: updateIndicativeValuation, isPending: updateIndicativeValuationIsLoading } = useIndicativeValuation();
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
@@ -143,7 +142,11 @@ const BusinessValue = () => {
       </PageHeader>
 
       <PageContent>
-        <BusinessValueContent control={control} calculator={calculator} isLoading={isPending} />
+        <BusinessValueContent
+          control={control}
+          calculator={calculator}
+          isLoading={updateIndicativeValuationIsLoading}
+        />
       </PageContent>
 
       <FormulaDrawer />

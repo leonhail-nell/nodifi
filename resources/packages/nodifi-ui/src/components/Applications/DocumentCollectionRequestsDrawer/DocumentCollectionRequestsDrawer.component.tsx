@@ -26,11 +26,11 @@ export const DocumentCollectionRequestsDrawer = () => {
   const [, close, isOpen] = useModal(Modal.DocumentCollectionRequestsDrawer);
   const { data: recipientData } = useGetDocumentCollectionRequests(application, isOpen);
   const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
     enabled: isOpen,
   });
   const { data: individualsData, isSuccess: isSuccessIndividualsData } = usePeople(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
     enabled: isOpen,
   });
   const {

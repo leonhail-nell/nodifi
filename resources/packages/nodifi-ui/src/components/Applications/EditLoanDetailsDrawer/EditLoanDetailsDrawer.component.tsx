@@ -76,12 +76,8 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     isLoading: isApplicationLoading,
   } = useApplication(application);
   const { data: lenders } = useLenders({ includeOther: true });
-  const {
-    data: loanDetails,
-    isSuccess,
-    isLoading,
-  } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
-  const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails();
+  const { data: loanDetails, isSuccess, isLoading } = useGetLoanSpecificDetails(application, { throwOnError: true });
+  const { mutate: updateLoanDetails, isPending: updatingLoanDetails } = useUpdateLoanSpecificDetails();
   const { addNotification } = useNotifications();
 
   const { control, handleSubmit, register, reset, watch, setValue, getValues, resetField } =

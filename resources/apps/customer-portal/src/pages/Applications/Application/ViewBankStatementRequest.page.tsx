@@ -25,7 +25,7 @@ const ViewBankStatementRequest = () => {
   });
 
   const { data: clientExperienceDetails, isSuccess } = useBankStatementClientExperienceDetails(hash, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   if (!isSuccess || !hash || !application) {

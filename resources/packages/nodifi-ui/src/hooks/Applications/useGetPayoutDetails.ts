@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useGetPayoutDetails = (
   application?: string,
   enabled: boolean = true,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery<App.Enablement.Data.Responses.PayoutData>({
     queryKey: ['applications', application, 'enablement', 'payout-details'],

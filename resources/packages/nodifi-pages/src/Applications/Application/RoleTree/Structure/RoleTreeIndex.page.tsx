@@ -7,7 +7,7 @@ const RoleTreeIndex = () => {
   const { application, structure } = useValidatedParams(['application', 'structure']);
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
-  const { data } = useNode(application, structure, { useErrorBoundary: true });
+  const { data } = useNode(application, structure, { throwOnError: true });
 
   useEffect(() => {
     setCurrentTab(structure);

@@ -14,7 +14,7 @@ export const useUpdateBidDetails = () => {
     mutationFn: ({ application, data }: UseUpdateBidDetailsRequest) =>
       clientApi.patch(`applications/${application}/enablement/bid`, data),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries(['applications', application]);
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

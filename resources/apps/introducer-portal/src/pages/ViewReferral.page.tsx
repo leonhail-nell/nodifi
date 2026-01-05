@@ -4,7 +4,7 @@ import { useParams } from 'react-router';
 
 const ViewReferral = () => {
   const { referralId } = useParams();
-  const { data: referral, isSuccess } = useGetReferral(referralId, { useErrorBoundary: true });
+  const { data: referral, isSuccess } = useGetReferral(referralId, { throwOnError: true });
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   if (!isSuccess) {

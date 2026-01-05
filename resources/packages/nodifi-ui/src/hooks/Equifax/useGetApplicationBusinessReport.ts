@@ -6,7 +6,8 @@ export const useGetApplicationBusinessReport = (application?: string, reportId?:
   return useQuery<App.Equifax.Data.DTO.BusinessReportData>({
     queryKey: ['equifax', application, 'reports', reportId, 'business'],
     queryFn: () => clientApi.get(`equifax/${application}/reports/business/${reportId}`),
-    refetchInterval: (data?: App.Equifax.Data.DTO.BusinessReportData) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (data?.status === EquifaxEnumsStatus.Pending || data?.status === EquifaxEnumsStatus.Running) {
         return 10000;
       }

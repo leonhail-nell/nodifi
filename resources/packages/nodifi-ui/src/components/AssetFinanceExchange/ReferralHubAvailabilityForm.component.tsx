@@ -8,7 +8,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const ReferralHubAvailabilityForm = () => {
-  const { data: referralHub } = useGetOwnedReferralHub({ useErrorBoundary: true });
+  const { data: referralHub } = useGetOwnedReferralHub({ throwOnError: true });
 
   const {
     control,

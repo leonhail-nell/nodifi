@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const usePrimaryIndividual = (
   application: string,
   primaryIndividual?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'enquiry', 'individual', primaryIndividual],

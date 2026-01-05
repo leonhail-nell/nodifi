@@ -58,7 +58,7 @@ export const ApplicationHeaderMenu = ({
   const { bugReportUrl } = useBugReport();
   const { data: applicationData } = useApplication(application);
   const { isCommercial } = useApplicationType();
-  const { mutateAsync: printIndividualApplication, isLoading: isPrintingIndividualPdf } =
+  const { mutateAsync: printIndividualApplication, isPending: isPrintingIndividualPdf } =
     usePrintIndividualApplication(application);
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openFactFind] = useModal(Modal.SendFactFindDialog);

@@ -4,7 +4,7 @@ export const usePaginatedPeopleCalculator = (
   page: number = 1,
   rows: number = 15,
   application?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return usePaginated<App.ApplicationForms.Feasibility.Data.PersonCalculatorData>(
     `applications/${application}/forms/feasibility/people`,

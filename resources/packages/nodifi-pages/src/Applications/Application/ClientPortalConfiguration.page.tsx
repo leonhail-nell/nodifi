@@ -64,10 +64,10 @@ const ClientPortalConfiguration = () => {
   const { data: configurationData } = useClientPortalConfiguration(application, recipient?.id);
 
   const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { data: individualsData, isSuccess: isSuccessIndividualsData } = usePeople(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   const methods = useForm<ClientPortalConfigurationSchemaType>({

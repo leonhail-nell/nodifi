@@ -39,7 +39,7 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
     reset,
   } = methods;
 
-  const { mutate: sendFactFind, isLoading: isSendingFactFind } = useSendFactFind();
+  const { mutate: sendFactFind, isPending: isSendingFactFind } = useSendFactFind();
 
   const handleFormReset = useCallback(() => {
     if (hasWarning) {

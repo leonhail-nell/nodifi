@@ -45,21 +45,21 @@ export const SendBankStatementRequestDrawer = () => {
   const { application } = useParams();
   const { isBusiness } = useApplicationType();
   const [, close, isOpen] = useModal(Modal.SendBankStatementRequestDrawer);
-  const { data: businesses } = useBusinesses(application, { useErrorBoundary: true, enabled: !!application && isOpen });
+  const { data: businesses } = useBusinesses(application, { throwOnError: true, enabled: !!application && isOpen });
   const { data: recipientData } = useGetBankStatement(application, !!application && isOpen);
   const {
     mutate: sendBankStatement,
-    isLoading: isLoadingSendBankStatement,
+    isPending: isLoadingSendBankStatement,
     error: sendBankStatementError,
   } = useSendBankStatement();
   const {
     mutate: revokeBankStatement,
-    isLoading: isLoadingRevokeBankStatement,
+    isPending: isLoadingRevokeBankStatement,
     error: revokeBankStatementError,
   } = useRevokeBankStatement();
   const {
     mutate: updateBankStatement,
-    isLoading: isLoadingUpdateBankStatement,
+    isPending: isLoadingUpdateBankStatement,
     error: updateBankStatementError,
   } = useUpdateBankStatement();
   const [copiedValue, setCopiedValue] = useState<string>();

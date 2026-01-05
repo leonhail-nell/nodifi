@@ -9,7 +9,7 @@ const TwoFactorAuthenticationPage = () => {
   const { twoFactorChallenge } = useAuth();
   const theme = useTheme();
   const navigate = useNavigate();
-  const { mutateAsync, isError, isLoading } = useMutation({
+  const { mutateAsync, isError, isPending } = useMutation({
     mutationFn: (codes: { code?: string; recoveryCode?: string }) => twoFactorChallenge(codes),
   });
 
@@ -31,7 +31,7 @@ const TwoFactorAuthenticationPage = () => {
         recoveryCodePath={paths.twoFactorRecovery.href()}
         error={isError}
         brandLogo={theme.palette.branding.logos.large.dark}
-        isLoading={isLoading}
+        isLoading={isPending}
       />
     </>
   );

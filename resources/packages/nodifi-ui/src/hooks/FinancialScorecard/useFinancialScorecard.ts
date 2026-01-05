@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { FinancialScorecardFormSchemaType } from '../../schemas';
 
 const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {
@@ -52,6 +52,6 @@ export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSche
       clientApi.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
     enabled:
       !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear && data.input.periods.length > 0,
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

@@ -17,7 +17,7 @@ const transformResponse = (
   };
 };
 
-export const useAsset = (application?: string, asset?: string, options?: { useErrorBoundary: boolean }) => {
+export const useAsset = (application?: string, asset?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'assets-liabilities', 'assets', asset],
     queryFn: () =>

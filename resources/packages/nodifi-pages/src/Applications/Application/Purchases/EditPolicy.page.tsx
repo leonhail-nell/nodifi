@@ -33,8 +33,8 @@ const EditPolicy = () => {
     isFetching: isPolicyFetching,
     isSuccess: isPolicySuccess,
   } = useGetPolicy(application, policy);
-  const { mutate: updatePolicy, isLoading: isUpdatingPolicy } = useUpdatePolicy();
-  const { mutate: deletePolicy, isLoading: isDeletingPolicy } = useDeletePolicy();
+  const { mutate: updatePolicy, isPending: isUpdatingPolicy } = useUpdatePolicy();
+  const { mutate: deletePolicy, isPending: isDeletingPolicy } = useDeletePolicy();
   const { addNotification } = useNotifications();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const navigate = useNavigate();

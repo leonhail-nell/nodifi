@@ -38,8 +38,8 @@ const EditSecurity = () => {
     isFetching: isSecurityFetching,
     isSuccess: isSecuritySuccess,
   } = useGetSecurity(application, security);
-  const { mutate: updateSecurity, isLoading: isUpdatingSecurity } = useUpdateSecurity();
-  const { mutate: deleteSecurity, isLoading: isDeletingSecurity } = useDeleteSecurity();
+  const { mutate: updateSecurity, isPending: isUpdatingSecurity } = useUpdateSecurity();
+  const { mutate: deleteSecurity, isPending: isDeletingSecurity } = useDeleteSecurity();
   const { addNotification } = useNotifications();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPPSRDrawer);

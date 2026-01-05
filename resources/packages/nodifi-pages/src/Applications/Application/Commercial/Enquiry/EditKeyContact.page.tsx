@@ -31,7 +31,7 @@ const EditKeyContact = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { data: keyContact, isLoading } = useKeyContact(application, id, { useErrorBoundary: true });
+  const { data: keyContact, isLoading } = useKeyContact(application, id, { throwOnError: true });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
@@ -53,7 +53,7 @@ const EditKeyContact = () => {
 
   const fullName = keyContact?.fullName ?? watch('personalDetails.firstName');
 
-  const { mutate: editKeyContact, isLoading: editKeyContactIsLoading } = useEditKeyContact();
+  const { mutate: editKeyContact, isPending: editKeyContactIsLoading } = useEditKeyContact();
   const deleteKeyContact = useDeleteKeyContact();
 
   const handleBack = useCallback(

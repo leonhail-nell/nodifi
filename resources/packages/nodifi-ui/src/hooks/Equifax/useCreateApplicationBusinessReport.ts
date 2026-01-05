@@ -23,7 +23,7 @@ export const useCreateApplicationBusinessReport = () => {
       );
     },
     onSuccess: (response, request) => {
-      queryClient.invalidateQueries(['equifax', request.application, 'reports']);
+      queryClient.invalidateQueries({ queryKey: ['equifax', request.application, 'reports'] });
     },
   });
 };

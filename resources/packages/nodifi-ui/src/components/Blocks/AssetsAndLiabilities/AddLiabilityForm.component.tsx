@@ -25,7 +25,7 @@ export const AddLiabilityForm = ({
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { mutate: addLiability, isLoading: addLiabilityIsLoading } = useCreateLiability();
+  const { mutate: addLiability, isPending: addLiabilityIsLoading } = useCreateLiability();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesLiabilityFormSchemaType>({

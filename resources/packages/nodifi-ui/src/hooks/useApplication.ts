@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
-export const useApplication = (application?: string, options?: { useErrorBoundary: boolean }) => {
+export const useApplication = (application?: string, options?: { throwOnError: boolean }) => {
   return useQuery<
     App.Data.Applications.ApplicationData & {
       loan: App.Data.Applications.LoanData | null;

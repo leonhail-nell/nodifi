@@ -30,8 +30,8 @@ const EditQuoteLoanCalculator = () => {
   const { id } = useParams();
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
-  const { mutate: createLoanCalculator, isLoading: storeAmortisationCalculatorIsLoading } = useCreateLoanCalculator();
-  const { mutate: saveLoanCalculator, isLoading: updateAmortisationCalculatorIsLoading } = useSaveLoanCalculator();
+  const { mutate: createLoanCalculator, isPending: storeAmortisationCalculatorIsLoading } = useCreateLoanCalculator();
+  const { mutate: saveLoanCalculator, isPending: updateAmortisationCalculatorIsLoading } = useSaveLoanCalculator();
   const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
@@ -41,7 +41,7 @@ const EditQuoteLoanCalculator = () => {
     isFetching: storedCalculatorIsFetching,
   } = useGetLoanCalculator(id);
   const { addNotification } = useNotifications();
-  const { mutate: downloadCsv, isLoading: downloadCalculatorIsLoading } = useDownloadLoanCalculatorCsv();
+  const { mutate: downloadCsv, isPending: downloadCalculatorIsLoading } = useDownloadLoanCalculatorCsv();
   const navigate = useNavigate();
 
   const methods = useForm<AmortisationCalculatorFormSchemaType>({

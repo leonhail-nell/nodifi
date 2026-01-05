@@ -23,7 +23,7 @@ const CreateScenarioEntity = () => {
     isLoading: isLoadingBusinesses,
     isSuccess: isSuccessBusinesses,
   } = useAvailableBorrowers(application, scenario, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { mutate: createScenarioEntity, isPending: isCreatingScenarioEntity } = useCreateScenarioEntity();
   const navigate = useNavigate();

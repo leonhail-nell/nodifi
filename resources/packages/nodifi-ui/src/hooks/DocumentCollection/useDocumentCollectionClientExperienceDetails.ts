@@ -1,10 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useDocumentCollectionClientExperienceDetails = (
-  hashId?: string,
-  options?: { useErrorBoundary: boolean }
-) => {
+export const useDocumentCollectionClientExperienceDetails = (hashId?: string, options?: { throwOnError: boolean }) => {
   return useQuery<App.DocumentCollection.Data.Responses.ClientExperienceDetailsData>({
     queryKey: ['document-collection', hashId, 'details'],
     queryFn: () => {

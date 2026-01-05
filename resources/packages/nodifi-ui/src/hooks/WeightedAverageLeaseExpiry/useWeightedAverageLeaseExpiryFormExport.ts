@@ -9,7 +9,7 @@ export const useWeightedAverageLeaseExpiryFormExport = (
     WeightedAverageLeaseExpiryCalculatorFormSchemaType
   >
 ) => {
-  const { mutate: calculatorExport, isLoading } = useWeightedAverageLeaseExpiryExport();
+  const { mutate: calculatorExport, isPending } = useWeightedAverageLeaseExpiryExport();
 
   const handleExport = useCallback(
     () =>
@@ -19,5 +19,5 @@ export const useWeightedAverageLeaseExpiryFormExport = (
     [handleSubmit, calculatorExport]
   );
 
-  return { handleExport, isLoading };
+  return { handleExport, isLoading: isPending };
 };

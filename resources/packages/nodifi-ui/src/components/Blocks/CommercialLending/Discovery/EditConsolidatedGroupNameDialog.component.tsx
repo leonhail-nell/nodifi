@@ -32,7 +32,7 @@ export const EditConsolidatedGroupNameDialog = ({
     },
     resolver: zodResolver(editConsolidatedGroupNameSchema),
   });
-  const { mutate: updateRoleTree, isLoading: updateRoleTreeIsLoading } = useUpdateRoleTree();
+  const { mutate: updateRoleTree, isPending: updateRoleTreeIsLoading } = useUpdateRoleTree();
   const { application } = useParams();
   const notifications = useNotifications();
 

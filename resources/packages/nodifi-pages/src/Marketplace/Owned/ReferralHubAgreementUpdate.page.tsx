@@ -30,8 +30,8 @@ const ReferralHubAgreementUpdate = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { data, isSuccess, isFetching } = useGetOwnedReferralHubAgreement(id, { useErrorBoundary: true });
-  const { mutate: updateReferralHubAgreement, isLoading: isUpdating } = useUpdateOwnedReferralHubAgreement();
+  const { data, isSuccess, isFetching } = useGetOwnedReferralHubAgreement(id, { throwOnError: true });
+  const { mutate: updateReferralHubAgreement, isPending: isUpdating } = useUpdateOwnedReferralHubAgreement();
   const [setOpen, setClose, isOpen] = useModal(Modal.ReferralHubAgreementUpdateDialog);
 
   const methods = useForm<ReferralHubAgreementUpdateSchemaType>({

@@ -26,7 +26,7 @@ const CreateReferral = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { mutate: createReferral, isPending } = useCreateReferral();
-  const { data: groupList, isFetching } = useGetReferralPartners({ useErrorBoundary: true });
+  const { data: groupList, isFetching } = useGetReferralPartners({ throwOnError: true });
 
   const methods = useForm<CreateReferralSchemaType>({
     defaultValues: {

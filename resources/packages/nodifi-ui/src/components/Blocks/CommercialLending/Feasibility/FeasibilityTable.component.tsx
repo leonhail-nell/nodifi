@@ -57,7 +57,7 @@ export const FeasibilityTable = () => {
     perPage: businessPerPage,
     hasNextPage: businessHasNextPage,
     hasPreviousPage: businessHasPreviousPage,
-  } = usePaginatedBusinessesCalculator(businessPage, businessRowsPerPage, application, { useErrorBoundary: true });
+  } = usePaginatedBusinessesCalculator(businessPage, businessRowsPerPage, application, { throwOnError: true });
 
   const [peoplePage, setPeoplePage] = useState(1);
   const [peopleRowsPerPage, setPeopleRowsPerPage] = useState(25);
@@ -67,7 +67,7 @@ export const FeasibilityTable = () => {
     perPage: peoplePerPage,
     hasNextPage: peopleHasNextPage,
     hasPreviousPage: peopleHasPreviousPage,
-  } = usePaginatedPeopleCalculator(peoplePage, peopleRowsPerPage, application, { useErrorBoundary: true });
+  } = usePaginatedPeopleCalculator(peoplePage, peopleRowsPerPage, application, { throwOnError: true });
 
   const [tabValue, setTabValue] = useState(FeasibilityTabs.businesses);
   const [anchorEl, setAnchorEl] = useState<HTMLElement>();

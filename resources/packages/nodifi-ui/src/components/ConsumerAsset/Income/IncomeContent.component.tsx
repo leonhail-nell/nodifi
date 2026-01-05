@@ -13,7 +13,7 @@ import { PageLoader } from '../../common/Page/PageLoader';
 export const IncomeContent = () => {
   const navigate = useNavigate();
   const { application, person } = useParams();
-  const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
+  const { data: incomeData, isFetching } = useIncomes(application, person, { throwOnError: true });
   const { isAccessible } = useFeatureAccess();
 
   const showPrevious =

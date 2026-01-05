@@ -22,7 +22,7 @@ const transformResponse = (
   };
 };
 
-export const useLiability = (application?: string, liability?: string, options?: { useErrorBoundary: boolean }) => {
+export const useLiability = (application?: string, liability?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'assets-liabilities', 'liabilities', liability],
     queryFn: () =>

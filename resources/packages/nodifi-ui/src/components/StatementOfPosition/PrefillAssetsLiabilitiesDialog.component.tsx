@@ -17,7 +17,7 @@ export const PrefillAssetsLiabilitiesDialog = ({ selectedParty }: PrefillAssetsL
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.MergeEntityAssetsLiabilitiesDialog);
   const { setValue, handleSubmit } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
-  const { mutate: mergeAssetsLiabilities, isLoading } = useStatementOfPositionPrefillPersonAssetsLiabilities();
+  const { mutate: mergeAssetsLiabilities, isPending } = useStatementOfPositionPrefillPersonAssetsLiabilities();
   const { addNotification } = useNotifications();
 
   const handleMergeAssetsLiabilities = useCallback(() => {
@@ -67,7 +67,7 @@ export const PrefillAssetsLiabilitiesDialog = ({ selectedParty }: PrefillAssetsL
         onClick: handleMergeAssetsLiabilities,
         buttonProps: {
           color: 'primary',
-          loading: isLoading,
+          loading: isPending,
           variant: 'text',
         },
       }}

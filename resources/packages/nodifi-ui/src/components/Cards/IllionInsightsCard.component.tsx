@@ -10,9 +10,9 @@ export const IllionInsightsCard = () => {
   const { application } = useParams();
   const [open] = useModal(Modal.IllionInsightsDrawer);
   const { isCommercial } = useApplicationType();
-  const { data: insightsData, isLoading, isSuccess } = useGetBankStatementInsights(application, !!application);
+  const { data: insightsData, isPending, isSuccess } = useGetBankStatementInsights(application, !!application);
 
-  if (isCommercial || isLoading || (isSuccess && insightsData.length === 0)) return;
+  if (isCommercial || isPending || (isSuccess && insightsData.length === 0)) return;
 
   return (
     <IllionThemeProvider>

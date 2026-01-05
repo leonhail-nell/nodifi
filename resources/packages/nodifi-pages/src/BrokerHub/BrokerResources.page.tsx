@@ -21,7 +21,7 @@ const BrokerResources = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (status === LoadingStatus.Loading) return;
+    if (status === LoadingStatus.Pending) return;
 
     if (data) {
       setBoxToken(data.boxToken);

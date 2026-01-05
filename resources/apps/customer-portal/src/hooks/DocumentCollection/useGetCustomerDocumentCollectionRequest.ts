@@ -1,10 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetCustomerDocumentCollectionRequest = (
-  application?: string,
-  options?: { useErrorBoundary: boolean }
-) => {
+export const useGetCustomerDocumentCollectionRequest = (application?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'customer', 'document-collection'],
     queryFn: () =>

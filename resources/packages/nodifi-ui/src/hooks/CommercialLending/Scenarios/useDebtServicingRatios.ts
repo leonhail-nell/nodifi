@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { EditScenarioSchemaType } from '../../../schemas';
 
 interface DebtServicingRatiosParams {
@@ -26,7 +26,7 @@ export const useDebtServicingRatios = (data?: DebtServicingRatiosParams) => {
           data?.data
         );
       },
-      keepPreviousData: true,
+      placeholderData: keepPreviousData,
       enabled: !!data?.application && !!data?.scenario,
     }
   );

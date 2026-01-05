@@ -14,7 +14,7 @@ import { useParams } from 'react-router';
 
 const Amortisation = () => {
   const { application } = useParams();
-  const { data, isLoading } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data, isLoading } = useGetLoanSpecificDetails(application, { throwOnError: true });
   const { mutate: downloadCsv } = useDownloadAmortisationCalculator();
   const { mutate: downloadPdf } = useDownloadRepaymentSchedule();
   const { addNotification } = useNotifications();

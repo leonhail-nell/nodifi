@@ -10,7 +10,7 @@ export const useEquifaxEnable = () => {
       return clientApi.patch<App.Data.FeatureStatusData, null>(`equifax/group/enable`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries(['users', 'current-user']);
+      queryClient.invalidateQueries({ queryKey: ['users', 'current-user'] });
     },
   });
 };

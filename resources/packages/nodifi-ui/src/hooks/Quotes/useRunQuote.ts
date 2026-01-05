@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { QuoteFormSchemaType } from '../../schemas';
 import { transformQuoteForMutation, transformRunQuoteResponse } from '../../utils';
 import { CreateQuoteRequest } from './useCreateQuote';
@@ -20,6 +20,6 @@ export const useRunQuote = (params?: QuoteFormSchemaType) => {
       ),
     enabled: !!data,
     select: (data) => transformRunQuoteResponse(data),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

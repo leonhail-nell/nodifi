@@ -61,11 +61,11 @@ export const ApplicationQuotesTable = () => {
   const navigate = useNavigate();
   const { application } = useParams();
   const { data: applicationQuotes, isSuccess } = useApplicationQuotes(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   const [applicationQuote, setApplicationQuote] = useState('');
-  const { mutate: deleteApplicationQuote, isLoading: isDeletingApplicationQuote } = useDeleteApplicationQuote();
+  const { mutate: deleteApplicationQuote, isPending: isDeletingApplicationQuote } = useDeleteApplicationQuote();
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
   const { addNotification } = useNotifications();
 

@@ -19,7 +19,7 @@ export const DocumentCollectionRequestsExistingRequests = ({
   const { addNotification } = useNotifications();
   const [revokeAccessId, setRevokeAccessId] = useState<number>();
 
-  const { mutate: revokeDocumentCollectionRequests, isLoading: isLoadingRevokeDocumentCollectionRequests } =
+  const { mutate: revokeDocumentCollectionRequests, isPending: isLoadingRevokeDocumentCollectionRequests } =
     useRevokeDocumentCollectionRequests();
 
   const handleCopy = useCallback((text: string) => {

@@ -22,7 +22,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 const GuarantorRoleTreeAddBusiness = () => {
   const { application } = useParams();
   const navigate = useNavigate();
-  const { mutate: addGuarantorMutation, isLoading } = useAddGuarantor();
+  const { mutate: addGuarantorMutation, isPending } = useAddGuarantor();
   const notifications = useNotifications();
   const existingBusinesses = useExistingBusinesses({ application });
 
@@ -116,7 +116,7 @@ const GuarantorRoleTreeAddBusiness = () => {
           text: 'Add',
           onClick: handleAdd,
           buttonProps: {
-            loading: isLoading,
+            loading: isPending,
           },
         }}
         secondaryAction={{

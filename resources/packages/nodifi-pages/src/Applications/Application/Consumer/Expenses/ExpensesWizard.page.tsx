@@ -30,7 +30,7 @@ const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
   const [queryEnabled, setQueryEnabled] = useState(true);
   const { data, isSuccess } = useMonthlyLivingExpenses(application, { enabled: queryEnabled });
 
-  const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpenses({
+  const { mutate: editMonthlyLivingExpenses, isPending: isMutationLoading } = useEditMonthlyLivingExpenses({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
   });

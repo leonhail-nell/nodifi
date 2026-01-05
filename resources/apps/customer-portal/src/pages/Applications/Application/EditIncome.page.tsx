@@ -32,13 +32,9 @@ import { useNavigate, useParams } from 'react-router';
 const EditIncome = () => {
   const { application, structure, node, person, income } = useParams();
   const { isBusiness, isIndividualForBusiness } = useApplicationType();
-  const { data } = useApplicant(application, person, { useErrorBoundary: true });
-  const {
-    data: incomeData,
-    isSuccess,
-    isFetching,
-  } = useIncome(application, person, income, { useErrorBoundary: true });
-  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
+  const { data } = useApplicant(application, person, { throwOnError: true });
+  const { data: incomeData, isSuccess, isFetching } = useIncome(application, person, income, { throwOnError: true });
+  const { data: applicantIncomes } = useIncomes(application, person, { throwOnError: true });
   const { mutate: updateIncome, isPending: updateIncomeIsLoading } = useUpdateIncome();
   const { mutate: deleteIncome } = useDeleteIncome();
   const { addNotification } = useNotifications();

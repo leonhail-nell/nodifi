@@ -32,7 +32,7 @@ export const AddAssetsAndLiabilitiesForm = ({
   const location = useLocation();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { mutate: createAssetWithLiability, isLoading: createAssetWithLiabilityIsLoading } =
+  const { mutate: createAssetWithLiability, isPending: createAssetWithLiabilityIsLoading } =
     useCreateAssetWithLiability();
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, kind);
   const { addNotification } = useNotifications();

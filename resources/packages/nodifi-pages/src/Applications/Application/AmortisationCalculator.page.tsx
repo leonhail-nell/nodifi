@@ -34,12 +34,12 @@ const AmortisationCalculator = () => {
   const { application } = useParams();
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
-  const { mutate: storeAmortisationCalculator, isLoading: storeAmortisationCalculatorIsLoading } =
+  const { mutate: storeAmortisationCalculator, isPending: storeAmortisationCalculatorIsLoading } =
     useStoreAmortisationCalculator();
   const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
   const { mutate: downloadCsv } = useDownloadAmortisationCalculator();
   const { mutate: downloadPdf } = useDownloadRepaymentSchedule();
-  const { mutate: updateLoanDetails, isLoading: updateLoanDetailsIsLoading } = useUpdateLoanDetails();
+  const { mutate: updateLoanDetails, isPending: updateLoanDetailsIsLoading } = useUpdateLoanDetails();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
     data: storedCalculator,

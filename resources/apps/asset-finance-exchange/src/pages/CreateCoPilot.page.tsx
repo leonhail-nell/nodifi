@@ -24,7 +24,7 @@ import { useNavigate } from 'react-router';
 const CreateCoPilotPage = () => {
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
-  const { mutate: createCoPilot, isLoading } = useCreateCoPilotApplication();
+  const { mutate: createCoPilot, isPending } = useCreateCoPilotApplication();
   const { data: referralHubsData, isLoading: isLoadingReferralHubs } = useGetReferralHubs({
     perPage: 6,
     hasAgreement: true,
@@ -87,7 +87,7 @@ const CreateCoPilotPage = () => {
         <Typography color={'text.secondary'}>Setup a new co-pilot application for business use only.</Typography>
       </PageHeader>
       <PageContent spacing={1}>
-        <CreateCoPilotForm control={control} onCreate={handleCreateCoPilot} isLoading={isLoading} register={register} />
+        <CreateCoPilotForm control={control} onCreate={handleCreateCoPilot} isLoading={isPending} register={register} />
       </PageContent>
     </PageContainer>
   );

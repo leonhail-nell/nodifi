@@ -50,7 +50,7 @@ const EditScenario = () => {
   const [openSetPrimaryScenarioDialog, closeSetPrimaryScenarioDialog] = useModal(Modal.SetPrimaryScenarioDialog);
   const [openUpdatePrimaryScenarioDialog] = useModal(Modal.UpdatePrimaryScenarioDialog);
   const { data: scenario, isLoading: scenarioIsLoading } = useScenario(application, scenarioId, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { data: availableBorrowingEntities } = useAvailableBorrowers(application, scenarioId);
   const { data: availableScorecards } = useAvailableScorecards(application);

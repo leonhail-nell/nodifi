@@ -14,7 +14,7 @@ export const useUpdateBidSecondaryLender = () => {
     mutationFn: ({ application, data }: UseUpdateBidSecondaryLenderRequest) =>
       clientApi.patch(`applications/${application}/enablement/bid/secondary-lender`, data),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries(['applications', application]);
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

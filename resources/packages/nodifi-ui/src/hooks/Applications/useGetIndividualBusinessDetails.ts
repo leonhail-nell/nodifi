@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useGetIndividualBusinessDetails = (
   application?: string,
   business?: string,
-  options?: { useErrorBoundary: boolean },
+  options?: { throwOnError: boolean },
   enabled?: boolean
 ) => {
   return useQuery<App.Enablement.Data.Responses.IndividualBusinessData>({

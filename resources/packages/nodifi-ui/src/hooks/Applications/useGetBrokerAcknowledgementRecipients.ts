@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 export const useGetBrokerAcknowledgementRecipients = (
   application?: string,
-  options?: { enabled?: boolean; useErrorBoundary?: boolean }
+  options?: { enabled?: boolean; throwOnError?: boolean }
 ) => {
   return useQuery<App.Enablement.Data.Responses.ContactInformationData[]>({
     queryKey: ['applications', application, 'enablement', 'broker-acknowledgement-recipients'],

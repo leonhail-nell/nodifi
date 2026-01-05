@@ -32,7 +32,7 @@ import { useNavigate, useParams } from 'react-router';
 
 const AddSecurity = () => {
   const { application } = useParams();
-  const { mutate: addSecurity, isLoading: isAddingSecurity } = useAddSecurity();
+  const { mutate: addSecurity, isPending: isAddingSecurity } = useAddSecurity();
   const { addNotification } = useNotifications();
   const [kind, setKind] = useState<App.Data.KindData>();
   const [parentKindId, setParentKindId] = useState<PurchaseParentKind>();

@@ -28,9 +28,9 @@ const CreditPaperContent = (): ReactElement => {
   const { data: themeData, isLoading: themeDataLoading } = useGetTheme(true);
   const { data: roleTreeData, isLoading: roleTreeDataLoading } = useRoleTree(application);
   const { data: creditPaperData, isLoading: creditPaperIsLoading } = useCreditPaper(application, creditPaper, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
-  const { mutate: updateCreditPaper, isLoading: isUpdatingCreditPaper } = useUpdateCreditPaper();
+  const { mutate: updateCreditPaper, isPending: isUpdatingCreditPaper } = useUpdateCreditPaper();
   const { addNotification } = useNotifications();
 
   const methods = useForm<CreditPaperContentSchemaType>({

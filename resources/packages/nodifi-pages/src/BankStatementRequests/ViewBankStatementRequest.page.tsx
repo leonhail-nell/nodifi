@@ -13,7 +13,7 @@ const ViewBankStatementRequest = () => {
   const { hashId } = useParams();
 
   const { data: clientExperienceDetails, isSuccess } = useBankStatementClientExperienceDetails(hashId, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   if (!isSuccess || !hashId) {

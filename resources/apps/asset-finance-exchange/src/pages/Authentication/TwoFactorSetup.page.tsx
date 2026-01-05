@@ -11,7 +11,7 @@ const TwoFactorSetupPage = () => {
     queryKey: ['2faQrCode'],
     queryFn: () => twoFactorGenerateQrCode(),
   });
-  const { mutate, isError, isLoading, isSuccess } = useMutation({
+  const { mutate, isError, isPending, isSuccess } = useMutation({
     mutationFn: (code: string) => twoFactorVerifyCode(code),
   });
 
@@ -25,7 +25,7 @@ const TwoFactorSetupPage = () => {
           qrCode={data?.qrCode}
           qrSecret={data?.qrSecret}
           recoveryCodes={data?.recoveryCodes}
-          isLoading={isLoading}
+          isLoading={isPending}
           error={isError}
           showRecoveryCodesStep={isSuccess}
         />

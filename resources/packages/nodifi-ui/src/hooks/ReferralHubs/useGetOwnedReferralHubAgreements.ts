@@ -4,7 +4,7 @@ export const useGetOwnedReferralHubAgreements = (
   page: number = 1,
   rows: number = 10,
   searchTerm: string = '',
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return usePaginated<App.ReferralHubs.Data.ReferralHubAgreementData>(
     `referral-hubs/owned/agreements?filter=${searchTerm}`,

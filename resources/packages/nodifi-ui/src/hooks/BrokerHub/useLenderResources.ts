@@ -6,7 +6,7 @@ import {
   TypeOfNodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 interface LenderResourcesQuery {
   type?: 'knowledge' | 'lender_hub';
@@ -33,6 +33,6 @@ export const useLenderResources = ({
         classification: classification,
         industry: industry,
       }),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

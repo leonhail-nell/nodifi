@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const usePrimaryScenario = (
   application?: string,
   options?: {
-    useErrorBoundary?: boolean;
+    throwOnError?: boolean;
     enabled?: boolean;
   }
 ) => {

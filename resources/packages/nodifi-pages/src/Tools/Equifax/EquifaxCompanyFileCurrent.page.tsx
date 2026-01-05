@@ -22,7 +22,7 @@ import { useNavigate, useParams } from 'react-router';
 const EquifaxCompanyFileCurrent = () => {
   const navigate = useNavigate();
   const params = useParams();
-  const { mutate, isLoading, error, isError } = useEquifaxRunCompanyFileCurrent();
+  const { mutate, isPending, error, isError } = useEquifaxRunCompanyFileCurrent();
   const { data: reportData } = useEquifaxGetBeneficialOwnership(params?.id);
 
   const methods = useForm<EquifaxCompanyFileCurrentFormSchemaType>({
@@ -49,7 +49,7 @@ const EquifaxCompanyFileCurrent = () => {
     [navigate, mutate]
   );
 
-  if (isLoading) {
+  if (isPending) {
     return <PageLoader isLoading={true} />;
   }
 

@@ -24,7 +24,7 @@ const GroupSettingsPage = () => {
 
   const { data: lenders } = useLenders();
   const { data: currentUser, isLoading } = useCurrentUser();
-  const { mutate: updateTopSixLenders, isLoading: updatingTopSixIsLoading } = useUpdateTopSixLenders();
+  const { mutate: updateTopSixLenders, isPending: updatingTopSixIsLoading } = useUpdateTopSixLenders();
 
   const { control: topSixControl, handleSubmit: handleTopSixSubmit } = useForm<TopSixLenderSchemaType>({
     resolver: zodResolver(topSixLenderSchema),

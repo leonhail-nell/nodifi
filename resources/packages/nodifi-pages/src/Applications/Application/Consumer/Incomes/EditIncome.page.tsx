@@ -33,11 +33,11 @@ const EditIncome = () => {
   const { application, structure, node, person, income: incomeId } = useParams();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
   const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
-  const { data } = useApplicant(application, person, { useErrorBoundary: true });
+  const { data } = useApplicant(application, person, { throwOnError: true });
   const { isCommercial: isCommercialLending } = useApplicationType();
-  const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { useErrorBoundary: true });
-  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
-  const { mutate: updateIncome, isLoading: updateIncomeIsLoading } = useUpdateIncome();
+  const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { throwOnError: true });
+  const { data: applicantIncomes } = useIncomes(application, person, { throwOnError: true });
+  const { mutate: updateIncome, isPending: updateIncomeIsLoading } = useUpdateIncome();
   const { mutate: deleteIncome } = useDeleteIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();

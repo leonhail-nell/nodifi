@@ -14,7 +14,7 @@ import { UnorderedList, UnorderedListItem } from '../common/UnorderedList.compon
 export const NewApplicationQuoteSelector = () => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
-  const { mutate: createApplicationQuote, isLoading } = useCreateApplicationQuote();
+  const { mutate: createApplicationQuote, isPending } = useCreateApplicationQuote();
   const { addNotification } = useNotifications();
 
   const navigate = useNavigate();
@@ -58,7 +58,7 @@ export const NewApplicationQuoteSelector = () => {
         title={'Loan Calculator'}
         description={
           <>
-            <PageLoader isLoading={isLoading} />
+            <PageLoader isLoading={isPending} />
             <Typography>Enter specific loan details for a lender. Supports the following types of product:</Typography>
             <UnorderedList>
               <UnorderedListItem>Chattel Mortgage / SSA</UnorderedListItem>
@@ -83,7 +83,7 @@ export const NewApplicationQuoteSelector = () => {
             title={'Lender Comparison'}
             description={
               <>
-                <PageLoader isLoading={isLoading} />
+                <PageLoader isLoading={isPending} />
                 <Typography>
                   Quickly compare offerings from multiple lenders. Supports the following types of product:
                 </Typography>

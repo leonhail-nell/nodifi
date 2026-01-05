@@ -35,7 +35,7 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
   const {
     data: suggestedTarget,
     isSuccess: isSuggestedTargetSuccess,
-    isPreviousData: isSuggestedTargetPreviousData,
+    isPlaceholderData: isSuggestedTargetPlaceholderData,
   } = useSuggestedTarget(invoiceType, selectedLender, application);
 
   const invoiceToHelperText = useMemo(
@@ -47,8 +47,8 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
   );
 
   const shouldSetInvoiceTo = useMemo(
-    () => invoiceType && selectedLender && !isSuggestedTargetPreviousData && !invoiceTo,
-    [invoiceTo, invoiceType, isSuggestedTargetPreviousData, selectedLender]
+    () => invoiceType && selectedLender && !isSuggestedTargetPlaceholderData && !invoiceTo,
+    [invoiceTo, invoiceType, isSuggestedTargetPlaceholderData, selectedLender]
   );
 
   const handleInvoiceTypeChange = useCallback(

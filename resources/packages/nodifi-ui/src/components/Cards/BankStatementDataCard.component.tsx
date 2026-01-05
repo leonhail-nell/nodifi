@@ -13,7 +13,7 @@ export const BankStatementDataCard = ({ monthlyLivingExpenses }: { monthlyLiving
   const [openBankStatementDataDrawer] = useModal(Modal.BankStatementDataDrawer);
   const [openSendBankStatementRequestDrawer] = useModal(Modal.SendBankStatementRequestDrawer);
   const { addNotification } = useNotifications();
-  const { mutate: autoApplyBankStatement, isLoading: isLoadingAutoApplyBankStatement } = useAutoApplyBankStatement();
+  const { mutate: autoApplyBankStatement, isPending: isLoadingAutoApplyBankStatement } = useAutoApplyBankStatement();
   const { data, isSuccess } = useGetMappedLivingExpenses(application);
 
   const handleAutoApply = useCallback(() => {

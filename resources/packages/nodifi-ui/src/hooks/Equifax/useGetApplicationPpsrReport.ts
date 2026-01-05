@@ -6,7 +6,8 @@ export const useGetApplicationPpsrReport = (application?: string, reportId?: str
   return useQuery<App.Equifax.Data.Responses.PpsrEquifaxReportData>({
     queryKey: ['equifax', application, 'reports', reportId, 'ppsr'],
     queryFn: () => clientApi.get(`equifax/${application}/reports/ppsr/${reportId}`),
-    refetchInterval: (data?: App.Equifax.Data.Responses.PpsrEquifaxReportData) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (data?.status === EquifaxEnumsStatus.Pending || data?.status === EquifaxEnumsStatus.Running) {
         return 10000;
       }

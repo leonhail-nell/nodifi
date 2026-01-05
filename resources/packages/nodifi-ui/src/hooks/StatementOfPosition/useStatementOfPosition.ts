@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { StatementOfPositionFormSchemaType } from '../../schemas';
 
 export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
@@ -8,6 +8,6 @@ export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSc
     queryFn: () => {
       return clientApi.post('calculators/statement-of-position', data?.input);
     },
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

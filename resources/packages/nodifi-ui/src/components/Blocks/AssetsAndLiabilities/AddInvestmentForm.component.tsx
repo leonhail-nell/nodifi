@@ -31,7 +31,7 @@ export const AddInvestmentForm = ({
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { mutate: createInvestmentProperty, isLoading: createInvestmentPropertyIsLoading } =
+  const { mutate: createInvestmentProperty, isPending: createInvestmentPropertyIsLoading } =
     useCreateInvestmentProperty();
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.InvestmentProperty);
   const { addNotification } = useNotifications();

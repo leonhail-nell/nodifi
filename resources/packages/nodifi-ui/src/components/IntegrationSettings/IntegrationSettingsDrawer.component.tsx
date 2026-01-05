@@ -23,9 +23,9 @@ export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettings
   const [openDeleteDialog, closeDeleteDialog, isDeleteDialogOpen] = useModal(Modal.IntegrationSettingsDeleteDialog);
 
   const { addNotification } = useNotifications();
-  const { data: integration, isLoading, isSuccess } = useGetIntegration(connectorType);
-  const { mutate: deleteIntegration, isLoading: isDeletingIntegration } = useDeleteIntegration();
-  const { mutate: saveIntegration, isLoading: isSavingIntegration } = useSaveIntegration();
+  const { data: integration, isPending, isSuccess } = useGetIntegration(connectorType);
+  const { mutate: deleteIntegration, isPending: isDeletingIntegration } = useDeleteIntegration();
+  const { mutate: saveIntegration, isPending: isSavingIntegration } = useSaveIntegration();
 
   const methods = useForm<IntegrationSettingSchemaType>({
     resolver: zodResolver(integrationSettingSchema),
@@ -141,7 +141,7 @@ export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettings
       }
       size={BaseDrawerSizes.lg}
     >
-      {isLoading && <PageLoader isLoading={true} />}
+      {isPending && <PageLoader isLoading={true} />}
 
       <FormProvider {...methods}>{integration && <IntegrationSettings integration={integration} />}</FormProvider>
 

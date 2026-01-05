@@ -23,10 +23,10 @@ const CreditPaperExport = (): ReactElement => {
   const [url, setUrl] = useState<string>();
   const isMutating = useIsMutating();
   const { data: creditPaperData, isLoading: creditPaperDataIsLoading } = useCreditPaper(application, creditPaperId, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { data: creditPaper, isFetching: creditPaperIsFetching } = useExportCreditPaper(application, creditPaperId, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {

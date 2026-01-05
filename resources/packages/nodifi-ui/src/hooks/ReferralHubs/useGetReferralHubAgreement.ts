@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetReferralHubAgreement = (id?: string, options?: { useErrorBoundary: boolean }) => {
+export const useGetReferralHubAgreement = (id?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['referral-hubs', id, 'agreement'],
     queryFn: (): Promise<App.ReferralHubs.Data.ReferralHubAgreementMetaData> =>

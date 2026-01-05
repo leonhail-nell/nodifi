@@ -50,13 +50,13 @@ const EditLoanCalculator = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [lender, setLender] = useState<TypeOfEnumsLenderSlug | null>(null);
   const [preferenceType, setPreferenceType] = useState<ApplicationQuotePreferenceType>('primary');
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
-  const { mutate: storeAmortisationCalculator, isLoading: storeAmortisationCalculatorIsLoading } =
+  const { mutate: storeAmortisationCalculator, isPending: storeAmortisationCalculatorIsLoading } =
     useStoreAmortisationCalculator();
   const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
   const { mutate: downloadCsv } = useDownloadAmortisationCalculator();

@@ -46,7 +46,7 @@ export const useScenarioFacility = (
   scenario?: string,
   entity?: string,
   facility?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery({
     queryKey: [

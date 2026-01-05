@@ -83,7 +83,7 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
   const { data: printBusinessData, isLoading } = usePrintBusinessApplicationConfig(application, {
     enabled: isOpen,
   });
-  const { mutateAsync: printApplication, isLoading: isPrintingApplication } = usePrintBusinessApplication(application);
+  const { mutateAsync: printApplication, isPending: isPrintingApplication } = usePrintBusinessApplication(application);
 
   const { control, watch, setValue, handleSubmit } = useForm<ConfigurePrintApplicationForBusinessSchemaType>({
     resolver: zodResolver(configurePrintApplicationForBusinessSchema),

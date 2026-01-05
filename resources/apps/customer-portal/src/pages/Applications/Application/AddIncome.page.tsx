@@ -31,7 +31,7 @@ const AddIncome = () => {
   const { application, person } = useValidatedParams(['application', 'person']);
   const { structure, node } = useParams();
   const { isBusiness, isIndividualForBusiness } = useApplicationType();
-  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
+  const { data: applicantIncomes } = useIncomes(application, person, { throwOnError: true });
   const { mutate: createIncome, isPending: createIncomeIsLoading } = useCreateIncome();
   const location = useLocation();
 

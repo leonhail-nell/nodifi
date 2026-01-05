@@ -25,7 +25,7 @@ import { useNavigate, useParams } from 'react-router';
 
 const AddPolicy = () => {
   const { application } = useParams();
-  const { mutate: addPolicy, isLoading: isAddingPolicy } = useAddPolicy();
+  const { mutate: addPolicy, isPending: isAddingPolicy } = useAddPolicy();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [type, setType] = useState<App.Data.KindData>();

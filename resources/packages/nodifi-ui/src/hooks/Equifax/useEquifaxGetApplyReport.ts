@@ -15,7 +15,8 @@ export const useEquifaxGetApplyReport = (id?: string) => {
     queryKey: ['equifax', id, 'apply-report'],
     queryFn: () => clientApi.get(`equifax/${id}`),
     enabled: !!id,
-    refetchInterval: (data?: App.Equifax.Data.EquifaxReportData) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (data && (data.status === EquifaxEnumsStatus.Complete || data.status === EquifaxEnumsStatus.Failed)) {
         return false;
       } else {

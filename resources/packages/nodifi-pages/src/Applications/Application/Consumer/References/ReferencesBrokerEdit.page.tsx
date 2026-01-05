@@ -34,7 +34,7 @@ const ReferencesBrokerEdit = () => {
   const navigate = useNavigate();
   const { mutate: deleteReference } = useDeleteReference();
   const { addNotification } = useNotifications();
-  const { mutate: updateReference, isLoading: updateReferenceIsLoading } = useUpdateReference();
+  const { mutate: updateReference, isPending: updateReferenceIsLoading } = useUpdateReference();
 
   const methods = useForm<ReferenceEditorSchemaType>({
     resolver: zodResolver(referenceEditorFormSchema),

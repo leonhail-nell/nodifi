@@ -23,22 +23,18 @@ import { useNavigate, useParams } from 'react-router';
 const NodeDetails = () => {
   const { isCommercial } = useApplicationType();
   const { application, structure, node: nodeId } = useParams();
-  const {
-    data: node,
-    isFetching: isNodeFetching,
-    isSuccess,
-  } = useNode(application, nodeId, { useErrorBoundary: true });
+  const { data: node, isFetching: isNodeFetching, isSuccess } = useNode(application, nodeId, { throwOnError: true });
 
   const { data: individualPersonData, isFetching: personDetailsLoading } = useGetIndividualPersonDetails(
     application,
     node?.entity.id,
-    { useErrorBoundary: true },
+    { throwOnError: true },
     node?.entity.kind.id === NodifiEnumKindsPerson.Individual
   );
   const { data: individualBusinessData, isFetching: businessDetailsLoading } = useGetIndividualBusinessDetails(
     application,
     node?.entity.id,
-    { useErrorBoundary: true },
+    { throwOnError: true },
     node?.entity.kind.id !== NodifiEnumKindsPerson.Individual
   );
   const navigate = useNavigate();

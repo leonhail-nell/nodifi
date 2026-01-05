@@ -82,7 +82,7 @@ export const SecuritiesIndexContent = () => {
     isError: isPurchasesError,
   } = useGetSecurities(application);
   const { data: applicationData } = useApplication(application);
-  const { data: loanData } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data: loanData } = useGetLoanSpecificDetails(application, { throwOnError: true });
   const navigate = useNavigate();
 
   const showPolicies = useMemo(() => {

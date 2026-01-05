@@ -6,7 +6,7 @@ import { BusinessActivityStatementCalculatorFormSchemaType } from '../useBusines
 export const useBusinessActivityStatementFormExport = (
   getValues: UseFormGetValues<BusinessActivityStatementCalculatorFormSchemaType>
 ) => {
-  const { mutate: calculatorExport, isLoading } = useBASCalculatorExport();
+  const { mutate: calculatorExport, isPending } = useBASCalculatorExport();
 
   const handleExport = useCallback(
     () =>
@@ -18,5 +18,5 @@ export const useBusinessActivityStatementFormExport = (
     [getValues, calculatorExport]
   );
 
-  return { handleExport, isLoading };
+  return { handleExport, isLoading: isPending };
 };

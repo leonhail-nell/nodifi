@@ -24,7 +24,7 @@ export const EditSpvDialog = ({ title, purpose, actions, spvId, onClose, onDelet
       purpose,
     },
   });
-  const { mutate: updateSpv, isLoading: updateSpvIsLoading } = useUpdateSpv();
+  const { mutate: updateSpv, isPending: updateSpvIsLoading } = useUpdateSpv();
   const { application, structure } = useParams();
   const notifications = useNotifications();
   const revalidator = useRevalidator();

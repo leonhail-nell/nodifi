@@ -48,8 +48,8 @@ export const useSummarisedFinancialsForm = () => {
   const { application } = useParams();
   const { data: roleTree } = useRoleTree(application);
   const { data, isSuccess } = useGetFinancialScorecardCalculator(application, roleTree?.financialScorecardId);
-  const { mutate: createCalculatorMutation, isLoading: createLoading } = useCreateFinancialScorecardCalculator();
-  const { mutate: editCalculatorMutation, isLoading: updateLoading } = useEditFinancialScorecardCalculator();
+  const { mutate: createCalculatorMutation, isPending: createLoading } = useCreateFinancialScorecardCalculator();
+  const { mutate: editCalculatorMutation, isPending: updateLoading } = useEditFinancialScorecardCalculator();
 
   const navigate = useNavigate();
 

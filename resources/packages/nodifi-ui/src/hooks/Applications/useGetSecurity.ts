@@ -58,7 +58,7 @@ const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData)
   };
 };
 
-export const useGetSecurity = (application?: string, security?: string, options?: { useErrorBoundary: boolean }) => {
+export const useGetSecurity = (application?: string, security?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'enablement', 'securities', security],
     queryFn: () =>

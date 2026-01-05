@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { removeNonNumeric } from '@nodifi/utils';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { PeriodFormSchemaType } from '../../schemas';
 
 const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
@@ -30,6 +30,6 @@ export const useAnnualiseFinancialScorecard = (data?: PeriodFormSchemaType, isOp
         ...transformAnnualisedData(data?.annualised?.dataType === 'Annualised' ? data?.annualised : data),
       }),
     enabled: !!isOpen && !!data?.dataType && data?.operatingRevenue !== '0',
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

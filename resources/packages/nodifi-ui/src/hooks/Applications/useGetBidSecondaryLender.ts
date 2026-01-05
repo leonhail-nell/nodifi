@@ -23,7 +23,7 @@ const transformResponse = (
   };
 };
 
-export const useGetBidSecondaryLender = (application?: string, options?: { useErrorBoundary: boolean }) => {
+export const useGetBidSecondaryLender = (application?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'enablement', 'secondary-lender'],
     queryFn: () =>

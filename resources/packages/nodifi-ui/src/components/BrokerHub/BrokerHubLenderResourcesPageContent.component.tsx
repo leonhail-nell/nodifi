@@ -32,7 +32,7 @@ export const BrokerHubLenderResourcesPageContent = () => {
   );
 
   useEffect(() => {
-    if (status === LoadingStatus.Loading) return;
+    if (status === LoadingStatus.Pending) return;
 
     setLenders(data?.data || []);
   }, [status, data]);

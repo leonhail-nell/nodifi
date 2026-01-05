@@ -23,7 +23,7 @@ const IncomeDetails = () => {
   const { application, person } = useValidatedParams(['application', 'person']);
   const { structure, node: nodeId } = useParams();
   const { isBusiness, isIndividualForBusiness } = useApplicationType();
-  const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
+  const { data: incomeData, isFetching } = useIncomes(application, person, { throwOnError: true });
   const { data: applicants } = useApplicants(application);
 
   const navigateBack = useCallback(() => {

@@ -44,7 +44,7 @@ const ViewDocumentCollectionRequest = () => {
   });
 
   const { data: documentCollectionRequest, isSuccess } = useGetCustomerDocumentCollectionRequest(application, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   const { mutateAsync: uploadDocument, progress } = useUploadCustomerDocumentCollectionDocument();

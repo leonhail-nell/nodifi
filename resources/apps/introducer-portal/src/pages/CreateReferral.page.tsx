@@ -24,7 +24,7 @@ const formSchema = z.object({
 });
 
 const CreateReferral = () => {
-  const { mutate: createReferral, isLoading } = useCreateReferral();
+  const { mutate: createReferral, isPending } = useCreateReferral();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const methods = useForm<{ createReferralForm: CreateReferralFormSchemaType }>({
@@ -80,7 +80,7 @@ const CreateReferral = () => {
           text: 'Submit Referral',
           onClick: handleSubmitForm,
           buttonProps: {
-            loading: isLoading,
+            loading: isPending,
             startIcon: <Send />,
           },
         }}

@@ -8,7 +8,7 @@ import { useCallback } from 'react';
 const ForgotPasswordPage = () => {
   const { forgotPassword } = useAuth();
   const theme = useTheme();
-  const { mutate, isError, isSuccess, isLoading } = useMutation({
+  const { mutate, isError, isSuccess, isPending } = useMutation({
     mutationFn: ({ email }: { email: string }) => forgotPassword(email),
   });
 
@@ -31,7 +31,7 @@ const ForgotPasswordPage = () => {
         brandLogo={theme.palette.branding.logos.large.dark}
         error={isError}
         showSent={isSuccess}
-        isLoading={isLoading}
+        isLoading={isPending}
       />
     </>
   );

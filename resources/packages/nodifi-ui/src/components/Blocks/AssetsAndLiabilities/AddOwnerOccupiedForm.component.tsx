@@ -31,7 +31,7 @@ export const AddOwnerOccupiedForm = ({
   const { application } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { isCustomerPortal } = usePlatformContext();
-  const { mutate: createOwnerOccupiedProperty, isLoading: createOwnerOccupiedPropertyIsLoading } =
+  const { mutate: createOwnerOccupiedProperty, isPending: createOwnerOccupiedPropertyIsLoading } =
     useCreateOwnerOccupiedProperty();
   const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.OwnerOccupied);
   const { addNotification } = useNotifications();

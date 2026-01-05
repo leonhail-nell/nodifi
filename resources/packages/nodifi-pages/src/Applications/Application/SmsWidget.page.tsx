@@ -24,7 +24,7 @@ const SmsWidget = () => {
   const [rowsPerPage, setRowsPerPage] = useState(50);
   const [currentTemplateName, setCurrentTemplateName] = useState('');
   const { addNotification } = useNotifications();
-  const { data: sms, hasNextPage } = usePaginatedSmsList(application, rowsPerPage, 1, { useErrorBoundary: true });
+  const { data: sms, hasNextPage } = usePaginatedSmsList(application, rowsPerPage, 1, { throwOnError: true });
   const { data: recipients } = useGetAvailableRecipients(application);
   const { mutate: sendSms, isPending: isSendSmsLoading } = useSendSms(rowsPerPage, application);
 

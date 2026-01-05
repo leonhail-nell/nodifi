@@ -38,8 +38,8 @@ import { useNavigate } from 'react-router';
 const QuoteWizardPage = () => {
   const { addNotification } = useNotifications();
   const [isForBusiness, setIsForBusiness] = useState<boolean>(false);
-  const { mutate: generateQuotePdf, isLoading: generateQuotePdfIsLoading } = useGenerateQuotePdf();
-  const { mutate: createQuote, isLoading: createQuoteIsLoading } = useCreateQuote();
+  const { mutate: generateQuotePdf, isPending: generateQuotePdfIsLoading } = useGenerateQuotePdf();
+  const { mutate: createQuote, isPending: createQuoteIsLoading } = useCreateQuote();
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>(undefined);
   const runQuote = useRunQuote(formState);
   const navigate = useNavigate();

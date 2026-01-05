@@ -22,7 +22,7 @@ export const CopyExistingAddressDrawer = ({ personId, hasCurrentAddress = false 
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.PeopleCopyExistingAddress);
   const addresses = useCopyableAddresses(application, personId);
-  const { mutate: copyExistingAddress, isLoading: copyExistingAddressIsLoading } = useCopyExistingAddress();
+  const { mutate: copyExistingAddress, isPending: copyExistingAddressIsLoading } = useCopyExistingAddress();
   const { addNotification } = useNotifications();
   const methods = useForm<CopyExistingAddressDrawerSchemaType>({
     resolver: zodResolver(copyExistingAddressDrawerSchema),

@@ -19,7 +19,7 @@ import { Logo } from '../common/Logo.component';
 
 export const PrimaryLenderDetails = () => {
   const { application } = useParams();
-  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { throwOnError: true });
 
   const showOtherLenderName = useMemo(
     () =>

@@ -16,7 +16,7 @@ import { useFormContext } from 'react-hook-form';
 import { useOutletContext, useParams } from 'react-router';
 
 const IndustryAnalysis = () => {
-  const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
+  const { mutate: updateFinancialAnalysis, isPending: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);

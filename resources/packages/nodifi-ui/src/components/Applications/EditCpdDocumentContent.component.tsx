@@ -30,7 +30,7 @@ export const EditCpdDocumentContent = () => {
   const { addNotification } = useNotifications();
   const { bugReportUrl } = useBugReport();
   const { data: cpddDetails, isSuccess, isLoading } = useGetCpddDetails(application);
-  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { throwOnError: true });
   const { data: applicationData } = useApplication(application);
   const {
     mutate: downloadPdf,

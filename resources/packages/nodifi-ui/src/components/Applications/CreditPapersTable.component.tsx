@@ -48,7 +48,7 @@ export const CreditPapersTable = () => {
     hasNextPage,
     hasPreviousPage,
     isSuccess,
-  } = useCreditPapers(page, rowsPerPage, application, { useErrorBoundary: true });
+  } = useCreditPapers(page, rowsPerPage, application, { throwOnError: true });
 
   const basePath = useMemo(() => {
     return includesApplicationPath ? '.' : `../${applicationData?.applicationFormType}/credit-papers`;

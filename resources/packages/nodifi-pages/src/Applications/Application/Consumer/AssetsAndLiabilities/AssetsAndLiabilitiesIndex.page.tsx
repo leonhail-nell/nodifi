@@ -31,11 +31,11 @@ const AssetsAndLiabilitiesIndex = () => {
     data: assetsAndLiabilities,
     isFetching,
     isSuccess,
-  } = useAssetsAndLiabilities(application, { useErrorBoundary: true });
+  } = useAssetsAndLiabilities(application, { throwOnError: true });
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { mutate: downloadPersonPdf } = useDownloadPersonStatementOfPosition();
-  const { data: applicants, isSuccess: isSuccessApplicants } = useApplicants(application, { useErrorBoundary: true });
+  const { data: applicants, isSuccess: isSuccessApplicants } = useApplicants(application, { throwOnError: true });
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
   const { isAccessible } = useFeatureAccess();
 

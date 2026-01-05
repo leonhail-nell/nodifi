@@ -30,7 +30,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   onSave?: (onSuccess: () => void) => void;
 }) => {
   const { application, quote } = useParams();
-  const { mutate: saveLoanDetails, isLoading, isSuccess, isError, reset } = useSaveLoanDetails();
+  const { mutate: saveLoanDetails, isPending, isSuccess, isError, reset } = useSaveLoanDetails();
   const [, close, isOpen] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
   const { addNotification } = useNotifications();
   const [openUnableToSetLenderDialog] = useModal(Modal.UnableToSetLenderDialog);
@@ -153,7 +153,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
                   variant={'contained'}
                   color={'primary'}
                   onClick={handleSave}
-                  loading={isLoading}
+                  loading={isPending}
                   disabled={invalidLenderComparison}
                 >
                   Update Loan

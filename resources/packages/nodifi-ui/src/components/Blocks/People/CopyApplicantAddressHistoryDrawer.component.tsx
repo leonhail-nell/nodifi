@@ -12,7 +12,7 @@ interface CopyApplicantAddressHistoryDrawerProps {
 }
 
 export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAddressHistoryDrawerProps) => {
-  const { mutate: copyAddressHistory, isLoading: copyAddressHistoryIsLoading } = useCopyAddressHistory();
+  const { mutate: copyAddressHistory, isPending: copyAddressHistoryIsLoading } = useCopyAddressHistory();
   const { addNotification } = useNotifications();
   const { application } = useParams();
   const people = useCopyableAddressHistories(application, personId);

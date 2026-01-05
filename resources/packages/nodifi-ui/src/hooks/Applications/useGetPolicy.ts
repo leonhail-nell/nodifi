@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetPolicy = (application?: string, policy?: string, options?: { useErrorBoundary: boolean }) => {
+export const useGetPolicy = (application?: string, policy?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'enablement', 'securities', policy],
     queryFn: () =>

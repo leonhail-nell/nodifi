@@ -46,7 +46,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
   const {
     mutate: sendPrivacyAndCreditGuide,
     reset: resetSendPrivacyAndCreditGuide,
-    isLoading: isSendingPrivacyAndCreditGuide,
+    isPending: isSendingPrivacyAndCreditGuide,
     isError: sendPrivacyAndCreditGuideError,
   } = useSendPrivacyAndCreditGuide();
 

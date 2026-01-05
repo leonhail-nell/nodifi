@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useCreditPaper = (application?: string, creditPaper?: string, options?: { useErrorBoundary: boolean }) => {
+export const useCreditPaper = (application?: string, creditPaper?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'credit-papers', creditPaper],
     queryFn: (): Promise<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData> =>

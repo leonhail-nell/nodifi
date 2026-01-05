@@ -49,7 +49,7 @@ export const EditAccommodationExpensesDrawer = ({
       paymentFrequency: expense?.frequency ?? null,
     },
   });
-  const { mutate: editAccommodationExpenses, isLoading: editAccommodationExpensesIsLoading } =
+  const { mutate: editAccommodationExpenses, isPending: editAccommodationExpensesIsLoading } =
     useEditAccommodationExpenses();
 
   const { mutate: deleteAccommodationExpenses } = useDeleteAccommodationExpenses();

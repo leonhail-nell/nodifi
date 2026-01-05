@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useAvailableSecuritiesOwners = (
   application?: string,
   scenario?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'commercial-scenarios', 'available-securities-owners'],

@@ -19,7 +19,7 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
   const {
     mutate: generateBrokerAcknowledgement,
     reset: resetGenerateBrokerAcknowledgement,
-    isLoading: isGeneratingBrokerAcknowledgement,
+    isPending: isGeneratingBrokerAcknowledgement,
     isError: generateBrokerAcknowledgementError,
   } = useGenerateBrokerAcknowledgement();
 

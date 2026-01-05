@@ -14,7 +14,7 @@ import { useNavigate, useParams } from 'react-router';
 
 const MarketplaceAgreementExecutedPage = () => {
   const { id } = useParams();
-  const { data, isFetching } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
+  const { data, isFetching } = useGetReferralHubAgreement(id, { throwOnError: true });
 
   const navigate = useNavigate();
 

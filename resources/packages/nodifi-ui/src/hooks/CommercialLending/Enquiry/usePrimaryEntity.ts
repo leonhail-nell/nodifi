@@ -2,11 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { transformBusinessDataResponse } from '@nodifi/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const usePrimaryEntity = (
-  application?: string,
-  primaryEntity?: string,
-  options?: { useErrorBoundary: boolean }
-) => {
+export const usePrimaryEntity = (application?: string, primaryEntity?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'enquiry', 'business', primaryEntity],
     queryFn: (): Promise<App.ApplicationForms.Data.Responses.BusinessData> =>

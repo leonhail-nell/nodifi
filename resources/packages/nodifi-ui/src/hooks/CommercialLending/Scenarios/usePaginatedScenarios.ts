@@ -4,7 +4,7 @@ export const usePaginatedScenarios = (
   page: number,
   rows: number,
   application?: string,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) => {
   return usePaginated<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioRowData>(
     `applications/${application}/forms/commercial-scenarios`,

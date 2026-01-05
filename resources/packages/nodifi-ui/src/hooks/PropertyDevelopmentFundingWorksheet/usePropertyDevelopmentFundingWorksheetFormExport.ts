@@ -10,7 +10,7 @@ export const usePropertyDevelopmentFundingWorksheetFormExport = (
     PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType
   >
 ) => {
-  const { mutate: calculatorExport, isLoading } = usePropertyDevelopmentFundingWorksheetExport();
+  const { mutate: calculatorExport, isPending } = usePropertyDevelopmentFundingWorksheetExport();
 
   const handleExport = useCallback(
     () =>
@@ -25,5 +25,5 @@ export const usePropertyDevelopmentFundingWorksheetFormExport = (
     [handleSubmit, calculatorExport]
   );
 
-  return { handleExport, isLoading };
+  return { handleExport, isLoading: isPending };
 };

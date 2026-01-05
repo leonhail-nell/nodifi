@@ -20,7 +20,7 @@ const IncomeIndex = () => {
   const { person, application, structure, node } = useParams();
   const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
-  const { data: applicants, isLoading } = useApplicants(application, { useErrorBoundary: true });
+  const { data: applicants, isLoading } = useApplicants(application, { throwOnError: true });
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
 
   const { back, next } = useMemo(() => {

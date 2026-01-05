@@ -11,7 +11,7 @@ type SubmissionAcknowledgementsErrorResponseType = {
   };
 };
 
-export const useGetSubmissionAcknowledgements = (application?: string, options?: { useErrorBoundary: boolean }) => {
+export const useGetSubmissionAcknowledgements = (application?: string, options?: { throwOnError: boolean }) => {
   return useQuery<
     App.Enablement.Data.Responses.SubmissionAcknowledgementsData,
     SubmissionAcknowledgementsErrorResponseType

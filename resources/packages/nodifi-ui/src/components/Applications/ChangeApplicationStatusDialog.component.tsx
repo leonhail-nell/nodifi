@@ -102,8 +102,8 @@ export const ChangeApplicationStatusDialog = () => {
         buttonProps: {
           variant: 'contained',
           color: 'primary',
-          loading: changeApplicationStatus.isLoading,
-          disabled: changeApplicationStatus.isLoading,
+          loading: changeApplicationStatus.isPending,
+          disabled: changeApplicationStatus.isPending,
         },
       }}
       secondaryAction={{

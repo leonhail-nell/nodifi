@@ -17,7 +17,7 @@ export const Resources = ({ boxFolderId }: ResourcesProps) => {
   const [boxToken, setBoxToken] = useState<string | null>(null);
 
   useEffect(() => {
-    if (status === LoadingStatus.Loading) return;
+    if (status === LoadingStatus.Pending) return;
 
     if (data) {
       setBoxToken(data.boxToken);

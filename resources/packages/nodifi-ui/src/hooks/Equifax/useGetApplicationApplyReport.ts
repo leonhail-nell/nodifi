@@ -6,7 +6,8 @@ export const useGetApplicationApplyReport = (application?: string, reportId?: st
   return useQuery<App.Equifax.Data.Responses.ApplyEquifaxReportData>({
     queryKey: ['equifax', application, 'reports', reportId, 'apply'],
     queryFn: () => clientApi.get(`equifax/${application}/reports/apply/${reportId}`),
-    refetchInterval: (data?: App.Equifax.Data.Responses.ApplyEquifaxReportData) => {
+    refetchInterval: (query) => {
+      const data = query.state.data;
       if (data?.status === EquifaxEnumsStatus.Pending || data?.status === EquifaxEnumsStatus.Running) {
         return 10000;
       }

@@ -18,7 +18,7 @@ import { useFeatureAccess } from './useFeatureAccess';
 export const useApplicationTabs = (): ApplicationTab[] => {
   const { application } = useParams();
   const { isAccessible } = useFeatureAccess();
-  const { data: applicationData, isLoading } = useApplication(application);
+  const { data: applicationData, isPending } = useApplication(application);
 
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
 
@@ -39,7 +39,7 @@ export const useApplicationTabs = (): ApplicationTab[] => {
     [applicationData, isAccessible]
   );
 
-  if (isLoading) {
+  if (isPending) {
     return [];
   }
 

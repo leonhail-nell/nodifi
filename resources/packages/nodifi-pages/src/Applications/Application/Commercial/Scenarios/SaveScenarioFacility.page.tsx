@@ -49,9 +49,9 @@ const SaveScenarioFacility = () => {
   } = useParams();
 
   const { data: lenders, isLoading: isLoadingLenders } = useCommercialLenders();
-  const { data: scenario } = useScenario(applicationId, scenarioId, { useErrorBoundary: true });
+  const { data: scenario } = useScenario(applicationId, scenarioId, { throwOnError: true });
   const { data: scenarioEntity } = useScenarioEntity(applicationId, scenarioId, scenarioEntityId, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { data: scenarioFacility } = useScenarioFacility(
     applicationId,
@@ -59,13 +59,13 @@ const SaveScenarioFacility = () => {
     scenarioEntityId,
     scenarioFacilityId,
     {
-      useErrorBoundary: true,
+      throwOnError: true,
     }
   );
 
-  const { mutate: createFacility, isLoading: isCreating } = useCreateScenarioFacility();
-  const { mutate: updateFacility, isLoading: isUpdating } = useUpdateScenarioFacility();
-  const { mutate: deleteFacility, isLoading: isDeleting } = useDeleteScenarioFacility();
+  const { mutate: createFacility, isPending: isCreating } = useCreateScenarioFacility();
+  const { mutate: updateFacility, isPending: isUpdating } = useUpdateScenarioFacility();
+  const { mutate: deleteFacility, isPending: isDeleting } = useDeleteScenarioFacility();
 
   const [open, close, isOpen] = useModal(Modal.CommercialScenarioFacilityDeleteDialog);
   const [openFacilitySetup] = useModal(Modal.FacilitySetupDrawer);

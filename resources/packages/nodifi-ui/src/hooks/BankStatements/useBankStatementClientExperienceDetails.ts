@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useBankStatementClientExperienceDetails = (hashId?: string, options?: { useErrorBoundary: boolean }) => {
+export const useBankStatementClientExperienceDetails = (hashId?: string, options?: { throwOnError: boolean }) => {
   return useQuery<App.BankStatements.Data.Responses.ClientExperienceData>({
     queryKey: ['bank-statements', hashId, 'details'],
     queryFn: () => clientApi.get(`bank-statements/${hashId}/details`),

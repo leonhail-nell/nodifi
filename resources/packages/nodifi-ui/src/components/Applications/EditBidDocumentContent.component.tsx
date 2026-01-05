@@ -25,9 +25,9 @@ export const EditBidDocumentContent = () => {
   const { application } = useParams();
   const { bugReportUrl } = useBugReport();
   const { data: bidDetails, isLoading: isGetBidDetailsLoading, isSuccess } = useGetBidDetails(application);
-  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
-  const { mutate: updateBidDetails, isLoading: isUpdateBidDetailsLoading } = useUpdateBidDetails();
-  const { mutate: sendBid, isLoading: isSendBidLoading, isError: isSendBidError, error: sendBidError } = useSendBid();
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { throwOnError: true });
+  const { mutate: updateBidDetails, isPending: isUpdateBidDetailsLoading } = useUpdateBidDetails();
+  const { mutate: sendBid, isPending: isSendBidLoading, isError: isSendBidError, error: sendBidError } = useSendBid();
   const { addNotification } = useNotifications();
   const [dialogContent, setDialogContent] = useState(UnsavedChangesDialogContent);
 

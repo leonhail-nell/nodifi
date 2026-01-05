@@ -28,8 +28,8 @@ import { useNavigate } from 'react-router';
 
 const MarketplaceSettings = () => {
   const { addNotification } = useNotifications();
-  const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
-  const { mutate: updateReferralSettings, isLoading: isUpdating } = useUpdateReferralSettings();
+  const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ throwOnError: true });
+  const { mutate: updateReferralSettings, isPending: isUpdating } = useUpdateReferralSettings();
   const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
 

@@ -26,9 +26,9 @@ const AddPrimaryEntity = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
   const isExisting = !!id;
-  const { data: primaryEntity } = usePrimaryEntity(application, id, { useErrorBoundary: true });
-  const { mutate: addPrimaryEntity, isLoading: addPrimaryEntityIsLoading } = useAddPrimaryBorrower();
-  const { mutate: editPrimaryEntity, isLoading: editPrimaryEntityIsLoading } = useEditPrimaryEntity();
+  const { data: primaryEntity } = usePrimaryEntity(application, id, { throwOnError: true });
+  const { mutate: addPrimaryEntity, isPending: addPrimaryEntityIsLoading } = useAddPrimaryBorrower();
+  const { mutate: editPrimaryEntity, isPending: editPrimaryEntityIsLoading } = useEditPrimaryEntity();
   const { addNotification } = useNotifications();
   const existingBusinesses = useExistingBusinesses({ application });
 

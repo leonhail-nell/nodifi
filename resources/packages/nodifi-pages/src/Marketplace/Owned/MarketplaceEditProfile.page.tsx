@@ -26,8 +26,8 @@ import { useNavigate } from 'react-router';
 
 const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();
-  const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
-  const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
+  const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ throwOnError: true });
+  const { mutate: updateReferralHub, isPending: isUpdating } = useUpdateOwnedReferralHub();
   const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
 

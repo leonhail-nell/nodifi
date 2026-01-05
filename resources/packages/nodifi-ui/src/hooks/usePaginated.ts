@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { QueryKey, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, QueryKey, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { Paginator } from '../types';
 
@@ -8,10 +8,10 @@ export function usePaginated<TData>(
   queryKey: QueryKey,
   page: number = 1,
   rows: number = 10,
-  options?: { useErrorBoundary: boolean }
+  options?: { throwOnError: boolean }
 ) {
   const query = useQuery<Paginator<TData>>({
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     queryKey,
     queryFn: () => {
       const params = new URLSearchParams();

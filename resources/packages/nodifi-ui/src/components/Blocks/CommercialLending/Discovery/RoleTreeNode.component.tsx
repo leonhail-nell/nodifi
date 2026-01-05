@@ -51,7 +51,7 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
             }
           );
         }}
-        isLoading={deleteNode.isLoading}
+        isLoading={deleteNode.isPending}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
         open={open}

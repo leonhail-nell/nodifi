@@ -31,7 +31,7 @@ export const SubmissionStatus = ({ submissionId, lenderName }: SubmissionStatusP
   const [enabled, setEnabled] = useState(true);
 
   const { data: lenderSubmissionData } = useGetLenderSubmission(application, submissionId, enabled, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
 
   const submissionErrors = useMemo(() => {

@@ -8,7 +8,7 @@ import { RequirementsTable } from './RequirementsTable.component';
 
 export const FundingPositionTables = () => {
   const { application } = useParams();
-  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { throwOnError: true });
 
   return (
     <Stack spacing={2}>

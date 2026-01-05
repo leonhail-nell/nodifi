@@ -4,7 +4,7 @@ import {
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
 } from '@nodifi/types';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 export const useSuggestedTarget = (
   invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null,
@@ -36,6 +36,6 @@ export const useSuggestedTarget = (
 
       return data.target;
     },
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 };

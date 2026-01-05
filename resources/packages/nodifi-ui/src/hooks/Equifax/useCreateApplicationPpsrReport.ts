@@ -22,7 +22,7 @@ export const useCreateApplicationPpsrReport = () => {
       );
     },
     onSuccess: (_, request) => {
-      queryClient.invalidateQueries(['equifax', request.application, 'reports']);
+      queryClient.invalidateQueries({ queryKey: ['equifax', request.application, 'reports'] });
     },
     onError: (error: EquifaxEnableIntegrationErrorType) => error,
   });

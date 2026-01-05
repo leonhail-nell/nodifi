@@ -32,7 +32,7 @@ export const ScenariosTable = () => {
     perPage,
     hasNextPage,
     hasPreviousPage,
-  } = usePaginatedScenarios(page, rowsPerPage, application, { useErrorBoundary: true });
+  } = usePaginatedScenarios(page, rowsPerPage, application, { throwOnError: true });
   const deleteScenario = useDeleteScenario();
   const duplicateScenario = useDuplicateScenario();
   const [open, setOpen] = useState(false);

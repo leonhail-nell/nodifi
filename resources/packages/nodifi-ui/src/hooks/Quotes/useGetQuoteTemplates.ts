@@ -11,6 +11,7 @@ interface UseGetQuotesParams {
 export const useGetQuoteTemplates = ({ filter, user, template, rowsPerPage }: UseGetQuotesParams) => {
   return usePaginatedInfiniteScroll<App.Data.Quotes.QuoteSettingData>({
     queryKey: ['quotes-templates', filter, user, template, rowsPerPage],
-    queryFn: ({ pageParam = 1 }) => clientApi.get('quotes', { page: pageParam, filter, user, template, rowsPerPage }),
+    queryFn: ({ pageParam }) => clientApi.get('quotes', { page: pageParam, filter, user, template, rowsPerPage }),
+    initialPageParam: 1,
   });
 };

@@ -8,7 +8,7 @@ const Entities = () => {
   const { application, structure } = useParams();
 
   const [setSelected] = useOutletContext<[Dispatch<SetStateAction<string>>]>();
-  const { data } = useNode(application, structure, { useErrorBoundary: true });
+  const { data } = useNode(application, structure, { throwOnError: true });
   const { data: currentUser } = useCurrentUser();
 
   const showBrokerAcknowledgement = useMemo(

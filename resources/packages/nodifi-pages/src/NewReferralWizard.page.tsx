@@ -37,7 +37,7 @@ import { useNavigate } from 'react-router';
 
 const NewReferralWizard = () => {
   const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
-  const { mutate: createReferral, isLoading } = useCreateReferral();
+  const { mutate: createReferral, isPending } = useCreateReferral();
   const { addNotification } = useNotifications();
   const {
     data: referralHubsData,
@@ -218,7 +218,7 @@ const NewReferralWizard = () => {
           onClick: handleNextStep,
           buttonProps: {
             disabled: disableSubmitButton,
-            loading: isLoading,
+            loading: isPending,
             endIcon: stepper.isFirst && <ChevronRight />,
             startIcon: stepper.isLast && <Send />,
           },

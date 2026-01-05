@@ -41,7 +41,7 @@ export const App = () => {
       <Datadog />
 
       <QueryClientProvider client={queryClient}>
-        <ReactQueryDevtools position={'bottom-right'} />
+        <ReactQueryDevtools buttonPosition={'bottom-right'} />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
             <BrandThemeProvider resolveFromPortal>

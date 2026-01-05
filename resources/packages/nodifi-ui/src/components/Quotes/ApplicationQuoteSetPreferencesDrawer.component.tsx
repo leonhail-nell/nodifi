@@ -67,19 +67,19 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   const [saved, setSaved] = useState(false);
   const {
     mutate: saveBidPreference,
-    isLoading: isSavingBidPreference,
+    isPending: isSavingBidPreference,
     isSuccess: saveBidPreferenceSuccess,
     isError: saveBidPreferenceError,
   } = useSaveBidPreference();
   const {
     mutate: saveBidSecondaryPreference,
-    isLoading: isSavingBidSecondaryPreference,
+    isPending: isSavingBidSecondaryPreference,
     isSuccess: saveBidSecondaryPreferenceSuccess,
     isError: saveBidSecondaryPreferenceError,
   } = useSaveBidSecondaryPreference();
   const {
     mutate: saveCpddPreference,
-    isLoading: isSavingCpddPreference,
+    isPending: isSavingCpddPreference,
     isSuccess: saveCpddSuccess,
     isError: saveCpddPreferenceError,
   } = useSaveCpddPreference();

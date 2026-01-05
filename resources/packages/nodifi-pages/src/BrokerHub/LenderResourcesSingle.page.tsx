@@ -30,7 +30,7 @@ const LenderResourcesSingle = () => {
   }, []);
 
   useEffect(() => {
-    if (status === LoadingStatus.Loading) return;
+    if (status === LoadingStatus.Pending) return;
 
     const lenderData: LenderResource | undefined = data?.data.find((item) => {
       return item.name === params.lender;

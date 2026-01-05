@@ -26,8 +26,8 @@ import { useNavigate, useParams } from 'react-router';
 const ReferralHubAgreementDetails = () => {
   const { id } = useParams();
   const { addNotification } = useNotifications();
-  const { data, isFetching } = useGetOwnedReferralHubAgreement(id, { useErrorBoundary: true });
-  const { mutate: terminateAgreement, isLoading: terminating } = useTerminateAgreement();
+  const { data, isFetching } = useGetOwnedReferralHubAgreement(id, { throwOnError: true });
+  const { mutate: terminateAgreement, isPending: terminating } = useTerminateAgreement();
 
   const navigate = useNavigate();
 

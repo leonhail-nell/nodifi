@@ -19,8 +19,9 @@ import {
 } from '@mui/material';
 import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@nodifi/types';
 import { isKeywordPresent } from '@nodifi/utils';
+import { useQueryClient } from '@tanstack/react-query';
 import { compareDesc, format, parseISO } from 'date-fns';
-import { MouseEvent, useCallback, useMemo, useState } from 'react';
+import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
   DateFormat,
@@ -44,9 +45,10 @@ export const EquifaxReportIndex = () => {
   });
 
   const { isSuccess: canUseSummary } = useEquifaxSummary();
-  const { data, isFetched } = useEquifaxReports(reportHistoryQuery);
+  const { data, isFetched, isSuccess: equifaxReportsIsSuccess } = useEquifaxReports(reportHistoryQuery);
   const navigate = useNavigate();
   const [open] = useModal(Modal.EquifaxReportFilterPopover);
+  const queryClient = useQueryClient();
 
   const [anchorEl, setAnchorEl] = useState<HTMLElement>();
   const [searchTerm, setSearchTerm] = useState('');
@@ -120,6 +122,16 @@ export const EquifaxReportIndex = () => {
       return !!value;
     }).length;
   }, [filters]);
+
+  useEffect(() => {
+    if (equifaxReportsIsSuccess) {
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'score-seeker-report'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'ppsr-details'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'apply-report'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'beneficial-owner'] });
+      queryClient.invalidateQueries({ queryKey: ['applications', undefined, 'insights'] });
+    }
+  }, [queryClient, equifaxReportsIsSuccess]);
 
   return (
     <Stack spacing={2}>

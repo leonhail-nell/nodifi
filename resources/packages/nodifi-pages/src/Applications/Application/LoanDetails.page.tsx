@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 
 const LoanDetails = () => {
   const { application } = useParams();
-  const { isLoading } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { isLoading } = useGetLoanSpecificDetails(application, { throwOnError: true });
 
   if (isLoading) {
     return <PageLoader isLoading />;

@@ -20,7 +20,7 @@ export const ApplicationNavigationProvider = () => {
   const { pathname } = useLocation();
   const { application: applicationGuid, node: nodeId, structure: structureId } = useParams();
   const { data: application, isSuccess: applicationIsSuccess } = useApplication(applicationGuid, {
-    useErrorBoundary: true,
+    throwOnError: true,
   });
   const { data: node } = useNode(applicationGuid, nodeId);
   const { data: structure } = useNode(applicationGuid, structureId);

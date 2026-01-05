@@ -100,7 +100,7 @@ const transformResponse = (
   };
 };
 
-export const usePerson = (application?: string, person?: string, options?: { useErrorBoundary: boolean }) => {
+export const usePerson = (application?: string, person?: string, options?: { throwOnError: boolean }) => {
   if (!application || !person) {
     throw new Error('Application and person are required');
   }

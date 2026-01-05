@@ -25,11 +25,7 @@ const transformResponse = (
   };
 };
 
-export const useOwnerOccupiedProperty = (
-  application?: string,
-  asset?: string,
-  options?: { useErrorBoundary: boolean }
-) => {
+export const useOwnerOccupiedProperty = (application?: string, asset?: string, options?: { throwOnError: boolean }) => {
   return useQuery({
     queryKey: ['applications', application, 'forms', 'assets-liabilities', 'owner-occupied-properties', asset],
     queryFn: () =>

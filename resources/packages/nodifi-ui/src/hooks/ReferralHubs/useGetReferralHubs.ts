@@ -13,7 +13,7 @@ interface UseGetReferralHubsProps {
 export const useGetReferralHubs = ({ loanType, hasAgreement, perPage, loanTypes, name }: UseGetReferralHubsProps) => {
   return usePaginatedInfiniteScroll<App.ReferralHubs.Data.ReferralHubData>({
     queryKey: ['referral-hubs', perPage, loanType, hasAgreement, loanTypes, name],
-    queryFn: ({ pageParam = 1 }) =>
+    queryFn: ({ pageParam }) =>
       clientApi.get('referral-hubs', {
         page: pageParam,
         per_page: perPage,
@@ -22,5 +22,6 @@ export const useGetReferralHubs = ({ loanType, hasAgreement, perPage, loanTypes,
         loan_types: loanTypes,
         name: name,
       }),
+    initialPageParam: 1,
   });
 };

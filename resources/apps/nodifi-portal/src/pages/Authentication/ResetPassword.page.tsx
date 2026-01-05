@@ -12,7 +12,7 @@ const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
 
-  const { mutate, isError, isLoading, failureReason } = useMutation({
+  const { mutate, isError, isPending, failureReason } = useMutation({
     mutationFn: ({
       email,
       password,
@@ -67,7 +67,7 @@ const ResetPasswordPage = () => {
         failureReason={failureReason}
         onPasswordReset={handlePasswordReset}
         error={isError}
-        isLoading={isLoading}
+        isLoading={isPending}
       />
     </>
   );

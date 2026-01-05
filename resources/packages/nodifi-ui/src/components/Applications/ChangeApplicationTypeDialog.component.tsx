@@ -29,7 +29,7 @@ export const ChangeApplicationTypeDialog = ({
   const navigate = useNavigate();
   const { data, isSuccess } = useGetApplicationType(application, open);
   const { addNotification } = useNotifications();
-  const { mutate: changeApplicationType, isLoading } = useChangeApplicationType({
+  const { mutate: changeApplicationType, isPending } = useChangeApplicationType({
     onSuccess: () =>
       addNotification({
         title: `Changes have been saved.`,
@@ -156,7 +156,7 @@ export const ChangeApplicationTypeDialog = ({
         buttonProps: {
           variant: 'contained',
           color: 'primary',
-          loading: isLoading,
+          loading: isPending,
           disabled: !isDirty,
         },
       }}
