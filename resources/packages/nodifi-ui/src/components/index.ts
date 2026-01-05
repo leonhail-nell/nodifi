@@ -652,6 +652,7 @@ export { DistributionSettingsContent } from './NewCRM/DistributionSettingsConten
 export { GroupOverviewContent } from './NewCRM/GroupOverviewContent.component';
 export { GroupTabs } from './NewCRM/GroupTabs.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
+export { IndividualNotesList } from './NewCRM/IndividualNotesList.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';
 export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
