@@ -527,3 +527,5 @@ export const EditAddressDrawer = forwardRef<AddressFormMethods, EditAddressDrawe
     );
   }
 );
+
+EditAddressDrawer.displayName = 'EditAddressDrawer';

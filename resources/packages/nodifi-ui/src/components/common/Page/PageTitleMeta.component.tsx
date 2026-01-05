@@ -11,8 +11,12 @@ interface MetaProps {
   [key: string]: string;
 }
 
+interface TitleProps {
+  children?: ReactNode;
+}
+
 export const PageTitleMeta = ({ children, showAppName = true }: PageTitleMetaProps) => {
-  const isReactElement = (child: ReactNode): child is ReactElement => {
+  const isReactElement = (child: ReactNode): child is ReactElement<TitleProps | MetaProps> => {
     return child !== null && typeof child === 'object' && 'type' in child;
   };
 

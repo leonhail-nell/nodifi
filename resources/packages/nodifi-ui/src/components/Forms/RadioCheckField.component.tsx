@@ -42,3 +42,5 @@ export const RadioCheckField = forwardRef<HTMLDivElement, Omit<FormControlLabelP
     );
   }
 );
+
+RadioCheckField.displayName = 'RadioCheckField';

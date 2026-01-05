@@ -44,3 +44,5 @@ export const ColorInputButton = forwardRef<HTMLInputElement, ColorInputButtonPro
     );
   }
 );
+
+ColorInputButton.displayName = 'ColorInputButton';

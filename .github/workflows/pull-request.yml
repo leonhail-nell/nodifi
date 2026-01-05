@@ -292,7 +292,7 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --linker=hoisted
+      - run: bun install
       - run: bun run typecheck
   vitest:
     runs-on: ubuntu-latest
@@ -328,7 +328,7 @@ jobs:
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
       - run: |
-          bun install --linker=hoisted
+          bun install
           bun run generate
       # https://github.com/laravel/vite-plugin/issues/164
       - name: Run Vitest
@@ -353,7 +353,7 @@ jobs:
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --linker=hoisted
+      - run: bun install
       - run: bun run lint
   docker-lint:
     runs-on: ubuntu-latest

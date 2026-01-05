@@ -14,7 +14,7 @@ type AiChatMessagesProps = {
   messages: UIMessage<App.Insights.Data.Responses.InteractionMessageMetadataData>[];
   status: string;
   editingMessageId?: string;
-  editPaneRef: RefObject<HTMLDivElement>;
+  editPaneRef: RefObject<HTMLDivElement | null>;
   isPending: boolean;
   onClickFeedback: (messageId: string, rating: TypeOfInsightsEnumsFeedbackRating) => void;
   onCloseEditPane: () => void;

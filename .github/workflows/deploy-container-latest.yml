@@ -114,7 +114,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
-          bun install --linker=hoisted
+          bun install
           bun run generate
           bun run build
         env:

@@ -40,3 +40,5 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(({ text, .
     </label>
   );
 });
+
+FileInput.displayName = 'FileInput';

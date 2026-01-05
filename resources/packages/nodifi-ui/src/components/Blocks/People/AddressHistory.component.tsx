@@ -197,3 +197,5 @@ export const AddressHistory = forwardRef<AddressFormMethods, AddressHistoryProps
     );
   }
 );
+
+AddressHistory.displayName = 'AddressHistory';

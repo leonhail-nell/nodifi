@@ -5,7 +5,7 @@ import { EasingValue, Motion } from '@nodifi/ui';
 import { useLayoutEffect, useRef, useState } from 'react';
 
 type MessageFeedbackFormProps = {
-  editPaneRef?: React.RefObject<HTMLDivElement>;
+  editPaneRef?: React.RefObject<HTMLDivElement | null>;
   onClose: () => void;
   onSubmit: (comment: string) => void;
   isSubmitting?: boolean;

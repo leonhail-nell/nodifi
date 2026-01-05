@@ -16,7 +16,7 @@ interface DocumentCollectionFinishProps {
   onReselectFiles: () => void;
   progress: number;
   state: TypeOfDocumentCollectionFinishStates;
-  scrollRef: RefObject<HTMLDivElement>;
+  scrollRef: RefObject<HTMLDivElement | null>;
 }
 
 export const DocumentCollectionFinish = ({

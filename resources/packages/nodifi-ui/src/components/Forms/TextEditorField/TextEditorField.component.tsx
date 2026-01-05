@@ -1,6 +1,6 @@
 import { BoxProps } from '@mui/material';
 import { Content } from '@tiptap/react';
-import { forwardRef, Ref } from 'react';
+import { forwardRef } from 'react';
 import { TextEditorFieldContent } from './TextEditorFieldContent.component';
 import { TextEditorFieldProvider } from './TextEditorFieldProvider.component';
 
@@ -9,7 +9,6 @@ export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   error?: boolean;
   onBlur?: () => void;
   onChange?: (value: string) => void;
-  ref?: Ref<HTMLDivElement>;
   value?: Content;
 }
 
@@ -22,3 +21,5 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
     );
   }
 );
+
+TextEditorField.displayName = 'TextEditorField';

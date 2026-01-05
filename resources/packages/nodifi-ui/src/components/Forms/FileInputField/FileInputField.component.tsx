@@ -98,3 +98,5 @@ export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldPr
     );
   }
 );
+
+FileInputField.displayName = 'FileInputField';

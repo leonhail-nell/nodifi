@@ -57,3 +57,5 @@ export const ColorInputField = forwardRef<HTMLDivElement | null, ColorInputField
     );
   }
 );
+
+ColorInputField.displayName = 'ColorInputField';
