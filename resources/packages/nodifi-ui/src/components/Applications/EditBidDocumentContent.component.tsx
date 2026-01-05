@@ -49,6 +49,9 @@ export const EditBidDocumentContent = () => {
       hasChangingCircumstances: undefined,
       changingCircumstancesDetails: undefined,
     },
+    resetOptions: {
+      keepDirtyValues: true,
+    },
     ...(isSuccess && {
       values: bidDetails,
     }),
