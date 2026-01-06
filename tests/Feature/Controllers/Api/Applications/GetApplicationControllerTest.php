@@ -12,10 +12,12 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use App\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
@@ -299,5 +301,24 @@ it('returns a summation of all financed and upfront fees', function () {
         ->tap(fn (TestResponse $response) => expect($response->json('loan'))
             ->totalFinancedFees->value->toBe('3000.00')
             ->totalUpfrontFees->value->toBe('10.00')
+        );
+});
+
+it('allows standalone CRM users to update the application owner', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned($actor = User::factory()->newcrm()->admin()->create())
+        ->create([
+            'group_id' => $actor->defaultGroup->id,
+        ]);
+
+    actingAs($actor)
+        ->getJson(route('api.v2.applications.show', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->dump()
+        ->tap(fn (TestResponse $response) => expect($response->json())
+            ->applicationUserContext->canUpdateApplicationOwner->toBeTrue()
         );
 });

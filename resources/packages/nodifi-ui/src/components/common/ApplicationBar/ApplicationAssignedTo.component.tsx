@@ -10,6 +10,7 @@ const AssigneeAvatar = memo(
     firstName,
     lastName,
     fullName,
+    hover = true,
     onClick,
   }: {
     firstName?: string | null;
@@ -24,9 +25,13 @@ const AssigneeAvatar = memo(
         alignItems="center"
         spacing={1}
         onClick={onClick}
-        sx={{
-          cursor: 'pointer',
-        }}
+        sx={
+          hover
+            ? {
+                cursor: 'pointer',
+              }
+            : {}
+        }
       >
         <Avatar
           variant={'circular'}
@@ -153,10 +158,20 @@ export const ApplicationAssignedTo = (): ReactElement => {
   const { addNotification } = useNotifications();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
-  const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
-    e.stopPropagation();
-    setAnchorEl(e.currentTarget);
-  }, []);
+  const canUpdateOwner = useMemo(
+    () => !!applicationData?.applicationUserContext?.canUpdateApplicationOwner,
+    [applicationData]
+  );
+
+  const handleOpenMenu = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      e.stopPropagation();
+      if (canUpdateOwner) {
+        setAnchorEl(e.currentTarget);
+      }
+    },
+    [canUpdateOwner]
+  );
 
   const handleClose = useCallback((e: MouseEvent<HTMLElement>) => {
     e.stopPropagation();
@@ -201,10 +216,12 @@ export const ApplicationAssignedTo = (): ReactElement => {
         borderRadius: 1,
         p: 1,
         width: '100%',
-        cursor: 'pointer',
-        '&:hover': {
-          borderColor: 'grey.300',
-        },
+        '&:hover': canUpdateOwner
+          ? {
+              cursor: 'pointer',
+              borderColor: 'grey.300',
+            }
+          : {},
       }}
       onClick={handleOpenMenu}
     >
@@ -212,6 +229,7 @@ export const ApplicationAssignedTo = (): ReactElement => {
         firstName={applicationData?.ownerFirstName}
         lastName={applicationData?.ownerLastName}
         fullName={applicationData?.ownerName}
+        hover={canUpdateOwner}
       />
 
       <AssigneeMenu

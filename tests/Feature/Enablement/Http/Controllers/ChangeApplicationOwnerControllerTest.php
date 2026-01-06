@@ -65,6 +65,32 @@ describe(ChangeApplicationOwnerController::class, function () {
             ->toBe($newOwner->id);
     });
 
+    it('successfully changes application owner for an accessible b2b user using the standalone CRM', function () {
+        $newOwner = $this->resolveActor('user');
+
+        $this->application->group->forceFill([
+            'crm' => Crm::NewCRM,
+        ])->save();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.change-application-owner', $this->application),
+            data: [
+                'assignTo' => $newOwner->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) use ($newOwner) {
+                expect($response)
+                    ->toHaveDataStructure(ApplicationData::class)
+                    ->and($response->json())
+                    ->ownerName->toBe($newOwner->name);
+            });
+
+        expect($this->application->refresh()->owner_user_id)
+            ->toBe($newOwner->id);
+    });
+
     it('validates assignTo user has correct permission set to assign to other', function () {
         $newOwner = $this->resolveActor('user');
 

@@ -44,7 +44,7 @@ class ApplicationUserContext extends Data
             areApplicationInsightsAvailable: $user->features()->active(ApplicationInsights::class),
             commercialSoleTraderSupported: $user->features()->active(CommercialSoleTrader::class)
                 && $application->application_form_type === ApplicationFormType::Commercial,
-            canUpdateApplicationOwner: is_null($application->group?->crm)
+            canUpdateApplicationOwner: (is_null($application->group?->crm) || $application->group->can_access_new_crm)
                 && User::query()
                     ->active()
                     ->accessible($user)

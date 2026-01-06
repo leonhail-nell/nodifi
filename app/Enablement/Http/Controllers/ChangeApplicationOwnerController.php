@@ -23,7 +23,7 @@ final readonly class ChangeApplicationOwnerController
             ->authorize('update', $application);
 
         throw_unless(
-            is_null($application->group?->crm),
+            is_null($application->group?->crm) || $application->group->can_access_new_crm,
             new RuntimeException('Cannot change ownership on an application linked to a crm.'),
         );
 
