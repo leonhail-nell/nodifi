@@ -1,4 +1,4 @@
-import { createContext, FC, useContext, useEffect, useMemo } from "react";
+import { createContext, FC, useContext, useLayoutEffect, useMemo } from "react";
 import { registerAuthInstance } from "../core/init";
 import { useAuthClient } from "../hooks/useAuthClient";
 import { AuthContextType, AuthProviderProps } from "../types/auth.types";
@@ -66,7 +66,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
     ],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     registerAuthInstance(authContextValue);
   }, [authContextValue]);
 
