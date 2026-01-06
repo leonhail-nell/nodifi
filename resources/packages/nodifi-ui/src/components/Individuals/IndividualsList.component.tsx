@@ -5,10 +5,11 @@ import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { createActionsDisplayColumn, NodifiTable } from '..';
 import { DateFormat, Modal } from '../../constants';
 import { useModal } from '../../hooks';
 import { TableActions } from '../NewCRM/TableActions.component';
+import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
 
 export const IndividualsList = ({

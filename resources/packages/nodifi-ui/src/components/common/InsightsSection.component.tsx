@@ -1,7 +1,8 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { LayoutGrid, LayoutGridItem } from '..';
 import { NewCrmInsightItem } from '../../types';
+import { LayoutGrid } from './LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from './LayoutGrid/LayoutGridItem';
 
 export const InsightsSection = ({ insights }: { insights: NewCrmInsightItem[] }) => {
   const getBreakpoints = useCallback((count: number) => {

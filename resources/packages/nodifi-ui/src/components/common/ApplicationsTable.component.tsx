@@ -2,9 +2,10 @@ import { Stack, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { createActionsDisplayColumn, NodifiTable } from '..';
 import { DateFormat } from '../../constants';
 import { LenderLogo } from './LenderLogo.component';
+import { NodifiTable } from './NodifiTable/NodifiTable.component';
+import { createActionsDisplayColumn } from './NodifiTable/helpers/createActionsDisplayColumn';
 
 export const ApplicationsTable = ({
   applications = [],
