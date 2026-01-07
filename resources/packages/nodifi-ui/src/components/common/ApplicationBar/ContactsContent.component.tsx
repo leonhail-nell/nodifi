@@ -92,7 +92,7 @@ const Applicant = memo(({ applicant }: { applicant: App.Enablement.Data.Individu
   );
 });
 
-export const SummaryContent = () => {
+export const ContactsContent = () => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: applicantsData } = useIndividualDetails(
@@ -112,7 +112,7 @@ export const SummaryContent = () => {
 
   return (
     <Stack spacing={1}>
-      <Typography variant={'h6'}>Summary</Typography>
+      <Typography variant={'h6'}>Contacts</Typography>
 
       <Stack spacing={1}>
         {applicantsData?.map((applicant, index) => (

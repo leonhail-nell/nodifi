@@ -1,9 +1,9 @@
 import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
+import ContactsOutlined from '@mui/icons-material/ContactsOutlined';
 import EventNoteOutlined from '@mui/icons-material/EventNoteOutlined';
 import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
 import PersonAddAltOutlined from '@mui/icons-material/PersonAddAltOutlined';
 import SmsOutlined from '@mui/icons-material/SmsOutlined';
-import SummarizedOutlined from '@mui/icons-material/SummarizeOutlined';
 import TaskOutlined from '@mui/icons-material/TaskOutlined';
 import { Box, Button, Stack, useMediaQuery } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
@@ -18,18 +18,18 @@ import { ActionsContent } from './ActionsContent.component';
 import { ApplicationAssignedTo } from './ApplicationAssignedTo.component';
 import { ApplicationBarTab } from './ApplicationBarTab.component';
 import { ApplicationStageAndStatus } from './ApplicationStageAndStatus.component';
+import { ContactsContent } from './ContactsContent.component';
 import { IntroducerContent } from './IntroducerContent.component';
 import { MarketingContent } from './MarketingContent.component';
 import { ScratchContent } from './ScratchContent.component';
 import { SMSContent } from './SMSContent.component';
-import { SummaryContent } from './SummaryContent.component';
 import { ToDoContent } from './ToDoContent.component';
 
 const applicationBarTabs = {
-  summary: {
-    id: 'summary',
-    name: 'Summary',
-    icon: SummarizedOutlined,
+  contacts: {
+    id: 'contacts',
+    name: 'Contacts',
+    icon: ContactsOutlined,
   },
   actions: {
     id: 'actions',
@@ -70,7 +70,7 @@ export const ApplicationBar = () => {
   } = useLayoutProvider();
   const { context } = useRouteHandle();
   const { data: applicationData } = useApplication(application);
-  const [currentTab, setCurrentTab] = useState<string>(applicationBarTabs.summary.id);
+  const [currentTab, setCurrentTab] = useState<string>('');
   const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const navigate = useNavigate();
 
@@ -78,18 +78,21 @@ export const ApplicationBar = () => {
 
   const applicationBarTabsByContext = useMemo(
     () => ({
-      [paths.applications.path]: [applicationBarTabs.summary, applicationBarTabs.actions],
+      [paths.applications.path]: [
+        ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
+        applicationBarTabs.actions,
+      ],
       [paths.individuals.path]: [applicationBarTabs.actions],
       [paths.organisations.path]: [applicationBarTabs.actions, applicationBarTabs.scratch],
       [paths.groups.path]: [applicationBarTabs.scratch],
     }),
-    []
+    [applicationData?.applicationFormType]
   );
 
   const applicationBarContent = useMemo(() => {
     switch (currentTab) {
-      case applicationBarTabs.summary.id:
-        return <SummaryContent />;
+      case applicationBarTabs.contacts.id:
+        return <ContactsContent />;
       case applicationBarTabs.actions.id:
         return <ActionsContent />;
       case applicationBarTabs.introducer.id:
@@ -124,7 +127,11 @@ export const ApplicationBar = () => {
     if (isLargeOrLarger) {
       handleOpenApplicationBar(true);
     }
-  }, [isLargeOrLarger, handleOpenApplicationBar]);
+
+    if (context) {
+      setCurrentTab(applicationBarTabsByContext[context]?.[0]?.id || '');
+    }
+  }, [isLargeOrLarger, applicationBarTabsByContext, context, setCurrentTab, handleOpenApplicationBar]);
 
   if (!context || !applicationBarTabsByContext[context]) {
     return null;
