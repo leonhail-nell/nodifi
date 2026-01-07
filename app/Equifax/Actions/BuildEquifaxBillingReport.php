@@ -22,6 +22,16 @@ class BuildEquifaxBillingReport
             ->where('status', Status::Complete)
             ->whereBetween('created_at', [$start, $end])
             ->orderByDesc('created_at')
+            ->with('user')
+            ->select([
+                'id',
+                'user_id',
+                'description',
+                'equifax_id',
+                'report_type',
+                'price',
+                'created_at',
+            ])
             ->get();
 
         return $this->arrayToCsv(collect($equifaxReports)->map(function ($equifaxReport) {
