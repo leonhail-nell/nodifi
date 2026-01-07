@@ -6,23 +6,20 @@ import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useModal } from '../../hooks';
+import { useGetGroups, useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { TableActions } from '../NewCRM/TableActions.component';
 import { ArchiveGroupDialog } from './ArchiveGroupDialog.component';
 
-export const GroupsList = ({
-  groups = [],
-  isLoading,
-}: {
-  groups: App.Crm.Collections.Data.Responses.CollectionRowData[];
-  isLoading: boolean;
-}) => {
+export const GroupsList = () => {
   const navigate = useNavigate();
   const [selectedGroup, setSelectedGroup] = useState<App.Crm.Collections.Data.Responses.CollectionRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveGroupDialog);
+  const { data: groups, isFetching } = useGetGroups({
+    showArchived: 0,
+  });
 
   const handleClickGroup = useCallback(
     (group: App.Crm.Collections.Data.Responses.CollectionRowData) => navigate(`/groups/${group.id}`),
@@ -130,9 +127,9 @@ export const GroupsList = ({
             'data-testid': 'groups-list-table',
           },
         }}
-        data={groups}
+        data={groups?.data || []}
         columns={columns}
-        isLoading={isLoading}
+        isLoading={isFetching}
         rowConfig={{
           onClickRow: (row: App.Crm.Collections.Data.Responses.CollectionRowData) => handleClickGroup(row),
         }}
@@ -154,11 +151,14 @@ export const GroupsList = ({
           onClick: () => false,
         }}
         itemsSelected={1}
-        selectAllAction={{
-          text: `Select all ${groups.length} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: true },
-          onClick: () => false,
-        }}
+        {...(groups &&
+          groups?.data.length > 0 && {
+            selectAllAction: {
+              text: `Select all ${groups.data.length} items`,
+              buttonProps: { variant: 'text', color: 'primary', disabled: true },
+              onClick: () => false,
+            },
+          })}
       />
       <ArchiveGroupDialog group={selectedGroup} />
     </>

@@ -2,7 +2,7 @@ import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import IosShareOutlined from '@mui/icons-material/IosShareOutlined';
 import ViewColumnOutlined from '@mui/icons-material/ViewColumnOutlined';
 import { IconButton, Stack, styled, Tooltip } from '@mui/material';
-import { GroupsList, PageContainer, PageContent, PageHeader, PageTitle, useGetGroups } from '@nodifi/ui';
+import { GroupsList, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const StyledIconButton = styled(IconButton)(({ theme }) => ({
   borderRadius: 4,
@@ -13,10 +13,6 @@ const StyledIconButton = styled(IconButton)(({ theme }) => ({
 }));
 
 const Groups = () => {
-  const { data, isFetching } = useGetGroups({
-    showArchived: 0,
-  });
-
   return (
     <PageContainer>
       <PageHeader px={2}>
@@ -44,7 +40,7 @@ const Groups = () => {
         />
       </PageHeader>
       <PageContent>
-        <GroupsList groups={data?.data ?? []} isLoading={isFetching} />
+        <GroupsList />
       </PageContent>
     </PageContainer>
   );

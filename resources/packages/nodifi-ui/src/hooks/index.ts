@@ -369,14 +369,17 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 // New CRM
 export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
 export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
+export { useAddGroupMember } from './useAddGroupMember';
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateGroup } from './useCreateGroup';
 export { useCreateIndividual } from './useCreateIndividual';
 export { useCreateOrganisation } from './useCreateOrganisation';
 export { useCreateRelatedContact } from './useCreateRelatedContact';
+export { useDeleteGroupMember } from './useDeleteGroupMember';
 export { useDeleteRelatedContact } from './useDeleteRelatedContact';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
 export { useGetDuplicateOrganisations } from './useGetDuplicateOrganisations';
+export { useGetGroupMembers } from './useGetGroupMembers';
 export { useGetGroups } from './useGetGroups';
 export { useGetIndividual } from './useGetIndividual';
 export { useGetIndividualDocuments } from './useGetIndividualDocuments';
@@ -386,6 +389,7 @@ export { useGetOrganisation } from './useGetOrganisation';
 export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
 export { useGetOrganisationHome } from './useGetOrganisationHome';
 export { useGetRelatedContacts } from './useGetRelatedContacts';
+export { useSearchIndividual } from './useSearchIndividual';
 export { useUpdateIndividual } from './useUpdateIndividual';
 export { useUpdateOrganisation } from './useUpdateOrganisation';
 export { useUpdateRelatedContact } from './useUpdateRelatedContact';

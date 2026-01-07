@@ -90,4 +90,5 @@ export const Modal = {
   ArchiveOrganisationDialog: 'archive-organisation-dialog',
   AddRelatedContactDrawer: 'add-related-contact-drawer',
   EditRelatedContactDrawer: 'edit-related-contact-drawer',
+  AddMemberDrawer: 'add-member-drawer',
 } as const;
