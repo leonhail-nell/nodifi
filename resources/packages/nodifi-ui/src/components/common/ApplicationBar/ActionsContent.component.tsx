@@ -397,6 +397,10 @@ export const ActionsContent = () => {
                 label={'Submit Co-Pilot Application'}
                 icon={DescriptionOutlined}
                 onClick={handleSubmitCoPilotApplication}
+                disabled={
+                  !applicationData?.loan?.financeForBusiness ||
+                  !!applicationData?.applicationUserContext?.isEditApplicationDisabled
+                }
               />
             )}
 
