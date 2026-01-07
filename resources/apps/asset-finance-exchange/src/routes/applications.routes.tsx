@@ -12,6 +12,7 @@ import { entitiesLoader } from './loaders/entitiesLoader';
 
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
+    handle: { context: paths.applications.path, showApplicationBar: true },
     path: `v2/applications/:application`,
     children: [
       {
@@ -19,6 +20,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         loader: async ({ params: { application } }) => await applicationLoader({ queryClient, application }),
       },
       {
+        handle: { showApplicationBar: false },
         element: <ApplicationNavigationProvider />,
         children: [
           ...commercialRoutes({ queryClient }),

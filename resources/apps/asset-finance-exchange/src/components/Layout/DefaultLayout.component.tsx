@@ -1,11 +1,13 @@
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { FloatingNavigation } from '@nodifi/ui';
+import { ApplicationBar, FloatingNavigation, useRouteHandle } from '@nodifi/ui';
 import { Outlet } from 'react-router';
 import { navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout } = useAuth();
+  const { showApplicationBar } = useRouteHandle();
+
   const theme = useTheme();
 
   return (
@@ -24,8 +26,12 @@ export const DefaultLayout = () => {
           />
         </Stack>
 
-        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
-          <Outlet />
+        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100dvh' }}>
+          <Stack direction={'row'} sx={{ overflowY: 'auto', height: '100%', '> *': { width: '100%' } }}>
+            <Outlet />
+
+            {showApplicationBar && <ApplicationBar />}
+          </Stack>
         </Stack>
       </Stack>
     </Stack>

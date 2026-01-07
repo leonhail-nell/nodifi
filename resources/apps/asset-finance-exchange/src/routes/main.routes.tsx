@@ -4,7 +4,7 @@ import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
 import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
-import { crmLoader } from '@nodifi/loaders';
+import { crmLoader, CrmLoaderData } from '@nodifi/loaders';
 import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import {
   ApplicationErrorBoundary,
@@ -56,6 +56,12 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
         children: [...authenticationRoutes()],
       },
       {
+        loader: async () => await crmLoader({ queryClient }),
+        handle: ({ isCRM }: CrmLoaderData) => ({
+          showActionBar: !isCRM,
+          showApplicationBar: false,
+          showNavigation: !isCRM,
+        }),
         element: (
           <ProtectedRoute
             onLoading={<PageLoader isLoading />}
