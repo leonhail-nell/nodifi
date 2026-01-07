@@ -37,7 +37,7 @@ const AssetFinanceKnowledgeContent = () => {
   }
 
   return (
-    <PageContainer size={false} disableGutters sx={{ paddingX: 3, paddingY: 2 }}>
+    <PageContainer size={false} disableGutters={false}>
       <Stack direction={'row'} sx={{ height: '100%' }}>
         <Stack
           visibility={isFullscreen && isAccessible('nodifiInsights') ? 'hidden' : 'visible'}
@@ -46,21 +46,22 @@ const AssetFinanceKnowledgeContent = () => {
             width: isFullscreen && isAccessible('nodifiInsights') ? '0%' : '100%',
           }}
         >
-          <PageHeader mt={2}>
+          <PageHeader>
             <Stack direction={'row'} justifyContent={'space-between'}>
-              <Stack spacing={1}>
-                <NavigationBack label="Broker Hub" onClick={() => handleNavigateBack()} />
-
-                <PageTitle title="LMG Asset Finance Knowledge" />
-              </Stack>
+              <PageTitle
+                startAdornment={<NavigationBack label="Broker Hub" onClick={handleNavigateBack} />}
+                title="LMG Asset Finance Knowledge"
+              />
 
               {isMinimised && isAccessible('nodifiInsights') && (
-                <InsightsThemeProvider>
-                  <KnowledgeBaseChatFeatureButton
-                    onClick={handleOpen}
-                    hasExistingConversation={hasExistingConversation}
-                  />
-                </InsightsThemeProvider>
+                <Stack sx={{ mt: 3 }}>
+                  <InsightsThemeProvider>
+                    <KnowledgeBaseChatFeatureButton
+                      onClick={handleOpen}
+                      hasExistingConversation={hasExistingConversation}
+                    />
+                  </InsightsThemeProvider>
+                </Stack>
               )}
             </Stack>
           </PageHeader>

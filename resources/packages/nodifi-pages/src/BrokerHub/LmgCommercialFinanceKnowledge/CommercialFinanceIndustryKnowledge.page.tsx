@@ -1,3 +1,4 @@
+import { Stack } from '@mui/material';
 import { brokerHub as paths } from '@nodifi/paths/shared/brokerHub.paths';
 import {
   BrokerHubCommercialFinanceIndustryPageContent,
@@ -27,14 +28,18 @@ const CommercialFinanceIndustryKnowledge = () => {
 
   return (
     <PageContainer size={industry ? 'xl' : 'sm'} disableGutters={false}>
-      <PageHeader>
-        {industryParam && <NavigationBack label="Broker Hub" onClick={() => handleNavigateBack()} />}
-        <PageTitle title="LMG Commercial Finance Knowledge" />
-      </PageHeader>
+      <Stack sx={{ height: '100%' }}>
+        <PageHeader>
+          <PageTitle
+            startAdornment={industryParam && <NavigationBack label="Broker Hub" onClick={() => handleNavigateBack()} />}
+            title="LMG Commercial Finance Knowledge"
+          />
+        </PageHeader>
 
-      <PageContent>
-        <BrokerHubCommercialFinanceIndustryPageContent industryParam={industryParam} />
-      </PageContent>
+        <PageContent>
+          <BrokerHubCommercialFinanceIndustryPageContent industryParam={industryParam} />
+        </PageContent>
+      </Stack>
     </PageContainer>
   );
 };

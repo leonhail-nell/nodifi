@@ -94,6 +94,7 @@ export const PageTitle = ({
                 xs: 1,
                 sm: 'auto',
               },
+              marginBottom: 'auto',
             })}
             onClick={() => handleOpenApplicationBar(!isApplicationBarOpen)}
           >

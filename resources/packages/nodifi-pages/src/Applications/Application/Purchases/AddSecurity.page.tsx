@@ -6,7 +6,6 @@ import {
   ActionButtons,
   EquifaxEnableIntegrationDrawer,
   EquifaxPPSRDrawer,
-  EquifaxThemeProvider,
   Modal,
   NavigationBack,
   PageActions,
@@ -127,14 +126,12 @@ const AddSecurity = () => {
   return (
     <PageContainer disableGutters={false} size={parentKindId ? 'xl' : 'sm'}>
       <PageHeader>
-        <EquifaxThemeProvider>
-          <PageTitle
-            startAdornment={<NavigationBack label="Purchases" to={'../'} />}
-            title={kind?.id ? 'Asset Details' : 'Add Asset'}
-            subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}
-            endAdornment={<PageTitleActionButtons actions={pageActions} />}
-          />
-        </EquifaxThemeProvider>
+        <PageTitle
+          startAdornment={<NavigationBack label="Purchases" to={'../'} />}
+          title={kind?.id ? 'Asset Details' : 'Add Asset'}
+          subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
 
       <PageContent>
