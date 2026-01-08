@@ -73,7 +73,7 @@ Route::domain(config('app.external_api_domain'))->middleware([
     'client',
     'throttle:tenant',
     DefaultHeaders::class,
-])->name('external-api:')->group(__DIR__.'/external-api.php');
+])->name('external-api:')->prefix('api')->group(__DIR__.'/external-api.php');
 
 Route::prefix('api')->group(function () {
     Route::middleware([

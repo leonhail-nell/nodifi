@@ -40,6 +40,7 @@ use Illuminate\Support\Str;
  * @property-read string $full_address
  * @property \App\Data\Groups\GroupSettingsData $settings
  * @property \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $lendersForPrivacy
+ * @property string|null $external_identifier
  * @property-read string $crm_label
  * @property-read string $can_access_new_crm
  */
@@ -201,7 +202,17 @@ class Group extends Model implements LodataReadonly
      */
     public function destinationGroup(): BelongsTo
     {
-        return $this->belongsTo(Group::class);
+        return $this->belongsTo(Group::class, 'destination_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
+     */
+    public function partners(): HasMany
+    {
+        return $this->hasMany(Group::class, 'destination_group_id')->where([
+            'platform' => Platform::IntroducerPortal,
+        ]);
     }
 
     /**
@@ -239,6 +250,16 @@ class Group extends Model implements LodataReadonly
     public function platformDomains(): HasMany
     {
         return $this->hasMany(PlatformDomain::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\PlatformDomain, $this>
+     */
+    public function partnerPortalDomain(): HasOne
+    {
+        return $this->hasOne(PlatformDomain::class, 'group_id', 'destination_group_id')
+            ->where('platform_id', Platform::IntroducerPortal->id())
+            ->latestOfMany();
     }
 
     /**
@@ -523,6 +544,22 @@ class Group extends Model implements LodataReadonly
     {
         return Attribute::get(
             fn () => $this->crm?->toLabel() ?: 'Nodifi'
+        );
+    }
+
+    protected function externalIdentifier(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $value) => match ($this->crm ?: $this->destinationGroup?->crm) {
+                Crm::MyCRM => ['mycrm_id' => $value],
+                Crm::NodifiCRM => ['nodificrm_id' => $value],
+                default => [],
+            },
+            get: fn () => match ($this->crm ?: $this->destinationGroup?->crm) {
+                Crm::MyCRM => $this->mycrm_id,
+                Crm::NodifiCRM => $this->nodificrm_id,
+                default => null,
+            },
         );
     }
 }

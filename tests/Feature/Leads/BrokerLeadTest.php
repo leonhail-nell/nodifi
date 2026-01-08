@@ -22,7 +22,7 @@ use function Pest\Laravel\assertDatabaseHas;
 uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
-);
+)->group('ExternalApi');
 
 it('cant create a lead using a PAT without a scope', function () {
     $user = User::factory()->b2b()->withDefaultGroup()->active()->create();
@@ -285,7 +285,7 @@ it('requires that user is active', function () {
             RequestHeader::NodifiUserId->value => $user->id,
         ])
         ->assertForbidden()
-        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'User inaccessible.'));
+        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'Group or user inaccessible.'));
 
     assertDatabaseEmpty('applications');
     assertDatabaseEmpty('leads');
@@ -324,7 +324,7 @@ it('requires that user is in the specified group', function () {
             RequestHeader::NodifiUserId->value => $user->id,
         ])
         ->assertForbidden()
-        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'User inaccessible.'));
+        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'Group or user inaccessible.'));
 
     assertDatabaseEmpty('applications');
     assertDatabaseEmpty('leads');
@@ -364,7 +364,7 @@ it('requires that client credentials have access to group and user', function ()
             RequestHeader::NodifiUserId->value => $user->id,
         ])
         ->assertForbidden()
-        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'User inaccessible.'));
+        ->assertJson(fn (AssertableJson $json) => $json->where('message', 'Group or user inaccessible.'));
 
     assertDatabaseEmpty('applications');
     assertDatabaseEmpty('leads');

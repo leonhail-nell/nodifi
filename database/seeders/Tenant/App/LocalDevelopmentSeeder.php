@@ -77,7 +77,7 @@ class LocalDevelopmentSeeder extends Seeder
         );
 
         // Introducer Portal (This portal refers to the Standalone Nodifi group).
-        $this->createIntroducerPortalDomain($nodifiStandaloneGroup);
+        $this->createPartnerPortalDomain($nodifiStandaloneGroup);
         $introducerGroup = $this->createIntroducerGroup($nodifiStandaloneGroup);
         $this->createIntroducerManager($introducerGroup);
         $this->createIntroducerUser($introducerGroup);
@@ -599,10 +599,10 @@ class LocalDevelopmentSeeder extends Seeder
     }
 
     /**
-     * Creates a record that tells our platform to host an introducer portal
+     * Creates a record that tells our platform to host an partner portal
      * on the specified domain.
      */
-    private function createIntroducerPortalDomain(Group $group): PlatformDomain
+    private function createPartnerPortalDomain(Group $group): PlatformDomain
     {
         return PlatformDomain::updateOrCreate(['domain' => 'pilot.introducer.test'], [
             'platform_id' => Platform::IntroducerPortal->id(),

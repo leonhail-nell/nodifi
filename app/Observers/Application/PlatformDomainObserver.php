@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 class PlatformDomainObserver
 {
     public function __construct(
-        #[Config('app.introducer_portal_domains')] protected array $introducerPortalDomains,
+        #[Config('app.introducer_portal_domains')] protected array $partnerPortalDomains,
         #[Config('app.customer_portal_domains')] protected array $customerPortalDomains,
     ) {}
 
@@ -45,7 +45,7 @@ class PlatformDomainObserver
     private function identifyDomainRoot(PlatformDomain $model): ?string
     {
         return match (true) {
-            $model->platform->isIntroducer() => trim(Arr::first($this->introducerPortalDomains)),
+            $model->platform->isIntroducer() => trim(Arr::first($this->partnerPortalDomains)),
             $model->platform->isCustomerPortal() => trim(Arr::first($this->customerPortalDomains)),
             default => null,
         };

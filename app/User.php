@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App;
 
 use App\Auth\Concerns\TwoFactorAuthenticatable;
+use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Events\User\Saved;
 use App\Exceptions\UserException;
@@ -33,6 +34,7 @@ use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -52,6 +54,7 @@ use Laravel\Pennant\Concerns\HasFeatures;
 use RuntimeException;
 
 /**
+ * @property string|null $external_identifier
  * @property-read string|null $name
  * @property string|null $password
  */
@@ -685,5 +688,28 @@ class User extends Authenticatable implements LodataReadonly
         return filled($this->defaultGroup)
             ? $this->defaultGroup
             : throw UserException::hasNoDefaultGroup($this);
+    }
+
+    protected function name(): Attribute
+    {
+        return Attribute::set(
+            fn ($value) => filled($value) ? $value : "{$this->first_name} {$this->last_name}",
+        );
+    }
+
+    protected function externalIdentifier(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $value) => match ($this->defaultGroup?->crm) {
+                Crm::MyCRM => ['mycrm_id' => $value],
+                Crm::NodifiCRM => ['nodificrm_id' => $value],
+                default => [],
+            },
+            get: fn () => match ($this->defaultGroup?->crm) {
+                Crm::MyCRM => $this->mycrm_id,
+                Crm::NodifiCRM => $this->nodificrm_id,
+                default => null,
+            },
+        );
     }
 }

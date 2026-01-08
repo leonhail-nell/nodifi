@@ -75,7 +75,6 @@ describe(ShowApplicationController::class, function () {
             RequestHeader::NodifiUserId->value => $application->owner_user_id,
         ])
             ->assertOk()
-            ->tap(fn ($r) => dump($r->json()))
             ->assertJson(fn (AssertableJson $json) => $json->where('data.id', $application->id)->etc());
     });
 

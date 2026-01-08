@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums;
 use App\Models\Application\Platform;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -13,5 +14,12 @@ class PlatformDomainFactory extends Factory
             'platform_id' => Platform::factory(),
             'domain' => $this->faker->safeEmailDomain(),
         ];
+    }
+
+    public function introducer()
+    {
+        return $this->state([
+            'platform_id' => Enums\Platform::IntroducerPortal->id(),
+        ]);
     }
 }

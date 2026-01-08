@@ -378,7 +378,7 @@ APP_TENANT_ID=1  # Set to your app tenant ID
 4. Verify proper domain routing and authentication
 
 ### Other backend considerations
-1. To ensure consistent style, ensure that `composer fix-style` is run when you make changes
+1. To ensure consistent style, ensure that `composer fix-style` is run when you make changes. There is no need to run `composer check-style` first.
 2. To avoid introducing type violations, ensure that `composer stan` is run to identify any gaps and resolve them
 
 ## Security Considerations

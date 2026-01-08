@@ -6,6 +6,7 @@ namespace App\ExternalApi\Http\Requests;
 
 use App\Enums\RequestHeader;
 use App\ExternalApi\Http\Concerns\HasTokenClient;
+use App\Models\Application\Group;
 use App\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Access\Response;
@@ -18,6 +19,11 @@ abstract class ClientTokenRequest extends FormRequest
 {
     use HasTokenClient;
 
+    public function group(): Group
+    {
+        return once(fn () => Group::findOrFail($this->header(RequestHeader::NodifiGroupId->value)));
+    }
+
     protected function checkAuthorization(): Response
     {
         // If we have a user on the guard, we should scrub the headers and return.
@@ -29,21 +35,16 @@ abstract class ClientTokenRequest extends FormRequest
             return Response::allow();
         }
 
-        // If we've got this far, we're using client credentials, so the group
-        // and user headers must exist in order to to authorise the request.
-        if (blank($this->headers->get(RequestHeader::NodifiGroupId->value)) ||
-            blank($this->headers->get(RequestHeader::NodifiUserId->value))
-        ) {
+        // If we've got this far, we're using client credentials, so the relevant
+        // user/group headers must exist in order to to authorise the request.
+        if ($this->missingRequiredHeaders()) {
             return Gate::denyWithStatus(403, 'Missing request headers.');
         }
 
         // If the group and user headers have been sent, we need to ensure that
         // those entities are accessible to the request client - not the user.
-        if ($this->headers->get(RequestHeader::NodifiGroupId->value) &&
-            $this->headers->get(RequestHeader::NodifiUserId->value) &&
-            $this->checkUserAccessibleToClient() === false
-        ) {
-            return Gate::denyWithStatus(403, 'User inaccessible.');
+        if ($this->checkClientAccessibility() === false) {
+            return Gate::denyWithStatus(403, 'Group or user inaccessible.');
         }
 
         return Response::allow();
@@ -65,9 +66,26 @@ abstract class ClientTokenRequest extends FormRequest
         return parent::passesAuthorization();
     }
 
+    protected function requiredHeaders(): array
+    {
+        return [
+            RequestHeader::NodifiGroupId->value,
+            RequestHeader::NodifiUserId->value,
+        ];
+    }
+
+    protected function requiresUser(): bool
+    {
+        return true;
+    }
+
     protected function resolveClientUser(): bool
     {
         if ($this->guard()->hasUser()) {
+            return true;
+        }
+
+        if (! $this->requiresUser()) {
             return true;
         }
 
@@ -85,13 +103,27 @@ abstract class ClientTokenRequest extends FormRequest
         return true;
     }
 
-    private function checkUserAccessibleToClient(): bool
+    private function checkClientAccessibility(): bool
     {
         return $this->client()->groups()
             ->where('groups.id', '=', $this->header(RequestHeader::NodifiGroupId->value))
-            ->whereHas('users', fn (Builder $query) => $query->active()->where([
-                ['users.id', '=', $this->header(RequestHeader::NodifiUserId->value)],
-            ]))
+            ->when(
+                $this->requiresUser(),
+                fn (Builder $query) => $query->whereHas('users', fn (Builder $query) => $query->active()->where([
+                    ['users.id', '=', $this->header(RequestHeader::NodifiUserId->value)],
+                ]))
+            )
             ->exists();
+    }
+
+    private function missingRequiredHeaders(): bool
+    {
+        $requiredHeaders = collect($this->requiredHeaders())->map(strtolower(...));
+
+        return collect($this->headers->all())
+            ->keys()
+            ->intersect($requiredHeaders)
+            ->filter(fn (string $header) => filled($this->header($header)))
+            ->count() !== $requiredHeaders->count();
     }
 }
