@@ -4,7 +4,7 @@ import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsProduct, EquifaxEnum
 import { queryKeys } from '@nodifi/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { DateFormat, EquifaxTabs, Modal } from '../../constants';
 import {
@@ -42,6 +42,7 @@ export const EquifaxPersonReportDrawer = ({
   const [reportId, setReportId] = useState<string>();
   const [productType, setProductType] = useState<App.Equifax.Data.ProductData | null>(defaultProduct);
   const [, close, isOpen] = useModal(Modal.EquifaxPersonReportDrawer);
+  const isOpenPrevRef = useRef(isOpen);
 
   const reportType = useMemo(() => {
     switch (productType?.title) {
@@ -119,22 +120,6 @@ export const EquifaxPersonReportDrawer = ({
 
   const { trigger, register, control, handleSubmit, reset } = methods;
 
-  useEffect(() => {
-    trigger([
-      'firstName',
-      'lastName',
-      'gender',
-      'dateOfBirth',
-      'currentStreetName',
-      'currentStreetType',
-      'currentState',
-    ]);
-
-    if (isOpen) {
-      onOpen?.();
-    }
-  }, [personData, trigger, productType, isOpen, onOpen]);
-
   const handleProductSelection = useCallback((product: App.Equifax.Data.ProductData) => {
     setProductType(product);
   }, []);
@@ -177,6 +162,27 @@ export const EquifaxPersonReportDrawer = ({
     () => (reportData && reportData.length > 0 ? `Previous Reports (${reportData.length})` : 'Previous Reports'),
     [reportData]
   );
+
+  useEffect(() => {
+    trigger([
+      'firstName',
+      'lastName',
+      'gender',
+      'dateOfBirth',
+      'currentStreetName',
+      'currentStreetType',
+      'currentState',
+    ]);
+  }, [personData, trigger, productType, isOpen, onOpen]);
+
+  // When the drawer is opened we call the onOpen callback we only want to do this when the drawer transitions from closed to open
+  useEffect(() => {
+    if (!isOpenPrevRef.current && isOpen) {
+      onOpen?.();
+    }
+
+    isOpenPrevRef.current = isOpen;
+  }, [isOpen, onOpen]);
 
   useEffect(() => {
     if (isSuccess) {
