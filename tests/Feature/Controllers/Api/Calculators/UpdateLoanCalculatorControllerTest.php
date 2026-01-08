@@ -103,6 +103,8 @@ describe(UpdateLoanCalculatorController::class, function () {
             ->for($user)
             ->create(['application_id' => null]);
 
+        $this->input['structuredPayments'] = null;
+
         patchJson(
             uri: route('api.v2.loan-calculators.update', [
                 'calculator' => $calculator->id,
@@ -137,6 +139,8 @@ describe(UpdateLoanCalculatorController::class, function () {
         ])
             ->for($this->resolveActor('user'))
             ->create(['application_id' => null]);
+
+        $this->input['structuredPayments'] = null;
 
         patchJson(
             uri: route('api.v2.loan-calculators.update', [
@@ -184,5 +188,46 @@ describe(UpdateLoanCalculatorController::class, function () {
             ]),
             data: $this->input
         )->assertForbidden();
+    });
+
+    it('updates loan calculator structured payment', function () {
+        Passport::actingAs($this->resolveActor('group_app_manager'));
+
+        $calculator = Calculator::factory([
+            'input' => null,
+            'type' => CalculatorType::AmortisationCalculator,
+        ])
+            ->for($this->resolveActor('user'))
+            ->create(['application_id' => null]);
+
+        $this->input['structuredPayments'] = [
+            [
+                'period' => '1',
+                'date' => '2024-09-06',
+                'paymentAmount' => '45000.00',
+                'plusRegularPayment' => true,
+            ],
+        ];
+
+        patchJson(
+            uri: route('api.v2.loan-calculators.update', [
+                'calculator' => $calculator->id,
+            ]),
+            data: $this->input
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                $schedule = Models\AmortisationSchedule::where('calculator_id', $response->json('id'))->get();
+
+                expect($schedule->first())
+                    ->payment_date->toDateString()->toBe('2024-09-06')
+                    ->period->toBe(1)
+                    ->principal->toBe(44853.11)
+                    ->interest->toBe(418.54)
+                    ->remaining_principal->toBe(20_146.89)
+                    ->running_balance->toBe(26_027.35)
+                    ->amount->toBe(45_271.65)
+                    ->additional_payment_amount->toBe(45000.0)
+                    ->additional_payment_includes_regular->toBeTrue();
+            });
     });
 });

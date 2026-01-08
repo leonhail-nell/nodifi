@@ -211,6 +211,10 @@ class CalculateStructuredPaymentsRequest extends FormRequest
                 'nullable',
                 Rule::exists(Lender::class, 'slug'),
             ],
+            'structuredPayments' => [
+                'nullable',
+                'array',
+            ],
         ];
     }
 
