@@ -14,7 +14,6 @@ import {
   UnsavedChangesDialog,
   useApplicationType,
   useBusiness,
-  useNavigation,
   useNode,
   useNotifications,
   useUpdateBusiness,
@@ -29,19 +28,6 @@ const NodeBusinessDetails = () => {
   const { isIndividualForBusiness } = useApplicationType();
   const navigate = useNavigate();
   const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
-  const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () =>
-      navigate(
-        isIndividualForBusiness
-          ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
-              application,
-              structure,
-              nodeId
-            )
-          : paths.applications.application.business.entities.structure.node.details.href(application, structure, nodeId)
-      ),
-    navigateLabel: isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview',
-  });
   const { addNotification } = useNotifications();
   const { data: node } = useNode(application, nodeId);
   const { mutate: updateBusiness, isPending } = useUpdateBusiness();
@@ -72,7 +58,23 @@ const NodeBusinessDetails = () => {
             data,
           },
           {
-            onSuccess: onBackNavigation,
+            onSuccess: isIndividualForBusiness
+              ? () =>
+                  navigate(
+                    paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                      application,
+                      structure,
+                      nodeId
+                    )
+                  )
+              : () =>
+                  navigate(
+                    paths.applications.application.business.entities.structure.node.details.href(
+                      application,
+                      structure,
+                      nodeId
+                    )
+                  ),
             onError: () =>
               addNotification({
                 description: 'Failed to update business node',
@@ -91,7 +93,24 @@ const NodeBusinessDetails = () => {
 
       <PageHeader>
         <PageTitle
-          startAdornment={<NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />}
+          startAdornment={
+            <NavigationBack
+              label={isIndividualForBusiness ? 'Guarantor Overview' : 'Entity Overview'}
+              to={
+                isIndividualForBusiness
+                  ? paths.applications.application.individual.guarantor.roleTree.structure.node.details.href(
+                      application,
+                      structure,
+                      nodeId
+                    )
+                  : paths.applications.application.business.entities.structure.node.details.href(
+                      application,
+                      structure,
+                      nodeId
+                    )
+              }
+            />
+          }
           title={'Edit Business Details'}
         />
       </PageHeader>
@@ -127,7 +146,19 @@ const NodeBusinessDetails = () => {
           text: 'Cancel',
           onClick: () => {
             ignoreValidationBlockRef.current = true;
-            onBackNavigation?.();
+            navigate(
+              isIndividualForBusiness
+                ? paths.applications.application.individual.guarantor.roleTree.structure.node.income.business.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
+                : paths.applications.application.business.entities.structure.node.income.business.href(
+                    application,
+                    structure,
+                    nodeId
+                  )
+            );
           },
         }}
       />

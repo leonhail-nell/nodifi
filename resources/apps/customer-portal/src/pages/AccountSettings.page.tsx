@@ -2,15 +2,15 @@ import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import { Divider, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
-import { AccountDetails, AccountSecurity, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
+import { AccountDetails, AccountSecurity, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const AccountSettings = () => {
   const { user } = useAuth();
 
   return (
-    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: { xs: 0, sm: 4 } }}>
-      <PageHeader marginBottom={4}>
-        <PageTitleWithIcon title={'My Account'} icon={AccountCircleOutlined}></PageTitleWithIcon>
+    <PageContainer disableGutters={false} size={'lg'}>
+      <PageHeader>
+        <PageTitle title={'My Account'} icon={AccountCircleOutlined} />
       </PageHeader>
 
       <PageContent>

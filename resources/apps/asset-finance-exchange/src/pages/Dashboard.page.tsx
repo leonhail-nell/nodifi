@@ -4,7 +4,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageTitleWithIcon,
+  PageTitle,
   ReferralOverview,
   ReferralsTable,
   useGetReferralHubs,
@@ -16,7 +16,7 @@ const DashboardPage = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
-        <PageTitleWithIcon title={'Dashboard'} icon={DashboardOutlined} />
+        <PageTitle title={'Dashboard'} icon={DashboardOutlined} />
       </PageHeader>
       <PageContent>
         <Stack spacing={2}>

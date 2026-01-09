@@ -3,7 +3,7 @@ import { useFinishCustomerDocumentCollection } from '@/hooks/DocumentCollection/
 import { useGetCustomerDocumentCollectionRequest } from '@/hooks/DocumentCollection/useGetCustomerDocumentCollectionRequest';
 import { useUploadCustomerDocumentCollectionDocument } from '@/hooks/DocumentCollection/useUploadCustomerDocumentCollectionDocument';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Typography, useMediaQuery } from '@mui/material';
+import { useMediaQuery } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
   DOCUMENT_UPLOAD_MAX_FILE_SIZE,
@@ -19,7 +19,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  useNavigation,
+  PageTitle,
   useSequentialDocumentCollectionFileUpload,
   useStepper,
   useValidatedParams,
@@ -27,21 +27,11 @@ import {
 import { FileRequestData } from '@nodifi/ui/src/hooks/DocumentCollection/useSequentialDocumentCollectionFileUpload';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
 const ViewDocumentCollectionRequest = () => {
-  const navigate = useNavigate();
   const { application } = useValidatedParams('application');
   const { structure } = useParams();
-  const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () =>
-      navigate(
-        structure
-          ? paths.applications.application.business.href(application)
-          : paths.applications.application.individual.href(application)
-      ),
-    navigateLabel: 'Application',
-  });
 
   const { data: documentCollectionRequest, isSuccess } = useGetCustomerDocumentCollectionRequest(application, {
     throwOnError: true,
@@ -196,8 +186,19 @@ const ViewDocumentCollectionRequest = () => {
   return (
     <PageContainer size={stepper.current.containerSize} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-        <Typography variant={'h2'}>Document Collection</Typography>
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={'Application'}
+              to={
+                structure
+                  ? paths.applications.application.business.href(application)
+                  : paths.applications.application.individual.href(application)
+              }
+            />
+          }
+          title={'Document Collection'}
+        />
       </PageHeader>
 
       <PageContent isLoading={!isSuccess}>

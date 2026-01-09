@@ -17,7 +17,6 @@ import {
   PageTitle,
   RoleTreeListView,
   useDeleteNode,
-  useNavigation,
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -27,10 +26,6 @@ import { useNavigate } from 'react-router';
 export const BusinessApplicationDefaultView = () => {
   const navigate = useNavigate();
   const { application, structure } = useValidatedParams(['application', 'structure']);
-  const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.href()),
-    navigateLabel: 'Applications',
-  });
   const { addNotification } = useNotifications();
   const { mutate: deleteNode } = useDeleteNode();
   const { data: applicationData } = useCustomerBusinessApplication(application);
@@ -110,32 +105,28 @@ export const BusinessApplicationDefaultView = () => {
 
   return (
     <PageContainer disableGutters={false} size={'md'}>
-      <PageHeader marginBottom={4}>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
+      <PageHeader>
+        <PageTitle
+          startAdornment={<NavigationBack label={'Applications'} to={paths.applications.href()} />}
+          title={'Application'}
+          subtitle={formattedCreatedDate}
+          endAdornment={
+            <Stack direction={'row'} spacing={3} alignItems={'center'}>
+              <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
+                # {applicationData.id}
+              </Typography>
 
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          justifyContent={'space-between'}
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
-          spacing={1}
-        >
-          <PageTitle title={'Application'} subtitle={formattedCreatedDate} />
-
-          <Stack direction={'row'} spacing={3} alignItems={'center'}>
-            <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
-              # {applicationData.id}
-            </Typography>
-
-            <Chip
-              label={t(`clientPortal.application.status`, applicationData.status)}
-              variant={'light'}
-              color={'info'}
-            />
-          </Stack>
-        </Stack>
+              <Chip
+                label={t(`clientPortal.application.status`, applicationData.status)}
+                variant={'light'}
+                color={'info'}
+              />
+            </Stack>
+          }
+        />
       </PageHeader>
 
-      <PageContent spacing={2}>
+      <PageContent spacing={2} mt={2}>
         {applicationData.factFindLocked && (
           <Alert severity={'info'} icon={<InfoOutlined fontSize={'small'} />}>
             <Stack>

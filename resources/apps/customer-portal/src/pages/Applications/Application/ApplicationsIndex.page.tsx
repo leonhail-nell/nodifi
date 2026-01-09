@@ -3,7 +3,7 @@ import { useCustomerApplications } from '@/hooks/useCustomerApplications';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
-import { LayoutGrid, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
+import { LayoutGrid, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 import { Link } from 'react-router';
 
 const ApplicationsIndex = () => {
@@ -14,9 +14,9 @@ const ApplicationsIndex = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size={'md'}>
+    <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
-        <PageTitleWithIcon title={'My Applications'} icon={SummarizeOutlined} />
+        <PageTitle title={'My Applications'} icon={SummarizeOutlined} />
       </PageHeader>
 
       <PageContent isLoading={isLoading}>

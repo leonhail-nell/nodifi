@@ -19,7 +19,6 @@ import {
   PageLoader,
   PageTitle,
   StyledCard,
-  useNavigation,
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -29,10 +28,6 @@ import { Link, useNavigate } from 'react-router';
 const IndividualApplicationHome = () => {
   const navigate = useNavigate();
   const { application } = useValidatedParams('application');
-  const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.href()),
-    navigateLabel: 'Applications',
-  });
   const { data: applicationData } = useCustomerIndividualApplication(application);
   const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
   const { addNotification } = useNotifications();
@@ -75,29 +70,25 @@ const IndividualApplicationHome = () => {
 
   return (
     <PageContainer disableGutters={false} size={'sm'}>
-      <PageHeader marginBottom={4}>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
+      <PageHeader>
+        <PageTitle
+          startAdornment={<NavigationBack label={'Applications'} to={paths.applications.href()} />}
+          title={'Application'}
+          subtitle={formattedCreatedDate}
+          endAdornment={
+            <Stack direction={'row'} spacing={3} alignItems={'center'}>
+              <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
+                # {applicationData.id}
+              </Typography>
 
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          justifyContent={'space-between'}
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
-          spacing={1}
-        >
-          <PageTitle title={'Application'} subtitle={formattedCreatedDate} />
-
-          <Stack direction={'row'} spacing={3} alignItems={'center'}>
-            <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
-              # {applicationData.id}
-            </Typography>
-
-            <Chip
-              label={t(`clientPortal.application.status`, applicationData.status)}
-              color={'info'}
-              variant={'light'}
-            />
-          </Stack>
-        </Stack>
+              <Chip
+                label={t(`clientPortal.application.status`, applicationData.status)}
+                color={'info'}
+                variant={'light'}
+              />
+            </Stack>
+          }
+        />
       </PageHeader>
 
       <PageContent spacing={2}>

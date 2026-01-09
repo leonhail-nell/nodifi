@@ -9,14 +9,25 @@ export const DefaultLayout = () => {
   const theme = useTheme();
 
   return (
-    <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100dvh', width: '100%' }}>
+    <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
           <FloatingNavigation logos={theme.palette.branding?.logos} items={navigationItems} onLogout={logout} />
         </Stack>
 
-        <Stack sx={{ height: '100dvh', width: '100%', paddingLeft: { xs: 0, sm: 4 } }}>
-          <Outlet />
+        <Stack
+          sx={{
+            flexGrow: 1,
+            zIndex: 4,
+            overflow: 'hidden',
+            height: '100dvh',
+            mt: 4,
+            mb: 4,
+          }}
+        >
+          <Stack direction={'row'} sx={{ overflowY: 'auto', height: '100%', '> *': { width: '100%' } }}>
+            <Outlet />
+          </Stack>
         </Stack>
       </Stack>
 

@@ -14,7 +14,6 @@ import {
   UnsavedChangesDialog,
   useEditMonthlyLivingExpenses,
   useMonthlyLivingExpenses,
-  useNavigation,
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -26,11 +25,6 @@ const Expenses = () => {
   const ignoreValidationBlockRef = useRef(false);
   const navigate = useNavigate();
   const { application } = useValidatedParams('application');
-  const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () => navigate(paths.applications.application.individual.href(application)),
-    navigateLabel: 'Application',
-  });
-
   const { addNotification } = useNotifications();
   const { data, isSuccess, isLoading: isMonthlyLivingExpensesLoading } = useMonthlyLivingExpenses(application);
   const { mutate: editMonthlyLivingExpenses } = useEditMonthlyLivingExpenses({
@@ -118,9 +112,12 @@ const Expenses = () => {
       <UnsavedChangesDialog shouldBlock={() => !isValid && !ignoreValidationBlockRef.current} onNavigate={handleSave} />
 
       <PageHeader spacing={2}>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
-
-        <PageTitle title={'Monthly Expenses'} />
+        <PageTitle
+          startAdornment={
+            <NavigationBack label={'Application'} to={paths.applications.application.individual.href(application)} />
+          }
+          title={'Monthly Expenses'}
+        />
       </PageHeader>
 
       <PageContent isLoading={isMonthlyLivingExpensesLoading} spacing={2}>

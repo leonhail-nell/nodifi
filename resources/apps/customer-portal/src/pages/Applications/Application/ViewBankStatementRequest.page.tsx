@@ -6,23 +6,13 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageTitle,
   useBankStatementClientExperienceDetails,
-  useNavigation,
 } from '@nodifi/ui';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
 const ViewBankStatementRequest = () => {
-  const navigate = useNavigate();
   const { application, structure, hash } = useParams();
-  const { onBackNavigation, backNavigationLabel } = useNavigation({
-    onNavigate: () =>
-      navigate(
-        structure
-          ? paths.applications.application.business.href(application || '')
-          : paths.applications.application.individual.href(application || '')
-      ),
-    navigateLabel: 'Application',
-  });
 
   const { data: clientExperienceDetails, isSuccess } = useBankStatementClientExperienceDetails(hash, {
     throwOnError: true,
@@ -36,8 +26,20 @@ const ViewBankStatementRequest = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={backNavigationLabel} onClick={onBackNavigation} />
         <Typography variant={'h2'}>{'Bank Statement Request'}</Typography>
+        <PageTitle
+          startAdornment={
+            <NavigationBack
+              label={'Applications'}
+              to={
+                structure
+                  ? paths.applications.application.business.href(application || '')
+                  : paths.applications.application.individual.href(application || '')
+              }
+            />
+          }
+          title={'Bank Statement Request'}
+        />
       </PageHeader>
 
       <PageContent>
