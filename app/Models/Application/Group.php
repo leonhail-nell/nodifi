@@ -257,9 +257,9 @@ class Group extends Model implements LodataReadonly
      */
     public function partnerPortalDomain(): HasOne
     {
-        return $this->hasOne(PlatformDomain::class, 'group_id', 'destination_group_id')
-            ->where('platform_id', Platform::IntroducerPortal->id())
-            ->latestOfMany();
+        return $this
+            ->hasOne(PlatformDomain::class, 'group_id', 'destination_group_id')
+            ->where('platform_id', Platform::IntroducerPortal->id());
     }
 
     /**

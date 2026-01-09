@@ -25,6 +25,10 @@ class GroupObserver
 
     public function saved(Group $group): void
     {
+        if (! is_null($group->destination_group_id)) {
+            return;
+        }
+
         $group->platformDomains()->create([
             'platform_id' => Platform::CustomerPortal->id(),
         ]);

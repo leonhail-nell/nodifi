@@ -14,6 +14,7 @@ use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
@@ -108,7 +109,7 @@ describe(CreatePartnerController::class, function () {
             'domain' => 'some-test.introducer.test',
         ]);
 
-        postJson(route('external-api:partners.store'), [
+        $response = postJson(route('external-api:partners.store'), [
             'externalId' => 'test-external-id',
             'name' => 'Test Partner',
         ], [
@@ -132,6 +133,10 @@ describe(CreatePartnerController::class, function () {
             'nodificrm_id' => 'test-external-id',
             'mycrm_id' => null,
         ]);
+
+        assertDatabaseMissing('platform_domains', [
+            'group_id' => $response->json('data.id'),
+        ]);
     });
 
     it('creates partner for authorised client with mycrm destination', function () {
@@ -147,7 +152,7 @@ describe(CreatePartnerController::class, function () {
             'domain' => 'some-test.introducer.test',
         ]);
 
-        postJson(route('external-api:partners.store'), [
+        $response = postJson(route('external-api:partners.store'), [
             'externalId' => 'test-external-id',
             'name' => 'Test Partner',
         ], [
@@ -170,6 +175,10 @@ describe(CreatePartnerController::class, function () {
             'active' => true,
             'nodificrm_id' => null,
             'mycrm_id' => 'test-external-id',
+        ]);
+
+        assertDatabaseMissing('platform_domains', [
+            'group_id' => $response->json('data.id'),
         ]);
     });
 
