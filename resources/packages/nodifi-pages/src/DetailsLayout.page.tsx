@@ -1,7 +1,8 @@
 import { Stack, useMediaQuery } from '@mui/material';
-import { applications } from '@nodifi/paths/shared/applications.paths';
+import { applications, applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
+import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import {
   DetailsPageTitle,
   DetailsTab,
@@ -10,17 +11,27 @@ import {
   organisationsTabs,
   PageContainer,
   PageHeader,
+  PrimaryBorrowerRequiredPrompt,
+  useApplication,
   useApplicationTabs,
+  useBusinessOrCommercialLayoutRoute,
+  useFeatureAccess,
+  useRoleTree,
   useRouteHandle,
 } from '@nodifi/ui';
 import { ReactElement, useMemo } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router-dom';
 
 const DetailsLayout = (): ReactElement => {
-  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
-  const applicationTabs = useApplicationTabs();
+  const { application } = useParams();
+  const { data: applicationData } = useApplication(application);
+  const { data: roleTreeData } = useRoleTree(application);
 
   const { context } = useRouteHandle();
+  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  const applicationTabs = useApplicationTabs();
+  const { isRoute } = useBusinessOrCommercialLayoutRoute();
+  const { isAccessible } = useFeatureAccess();
 
   const tabs: { [key: string]: DetailsTab[] } = useMemo(
     () => ({
@@ -29,6 +40,19 @@ const DetailsLayout = (): ReactElement => {
       [organisations.organisations.path]: organisationsTabs,
     }),
     [applicationTabs]
+  );
+
+  const isCommercialApplication = useMemo(
+    () => applicationData?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial,
+    [applicationData?.applicationFormType]
+  );
+
+  const addPrimaryEntityPath = useMemo(
+    () =>
+      isCommercialApplication
+        ? paths.applications.application.commercial.enquiry.primaryEntity.create.href(application || '')
+        : paths.applications.application.business.entityStructure.addPrimaryBorrower.href(application),
+    [isCommercialApplication, application]
   );
 
   return (
@@ -52,9 +76,23 @@ const DetailsLayout = (): ReactElement => {
         </Stack>
       )}
 
-      <PageContainer disableGutters={false}>
-        <Outlet />
-      </PageContainer>
+      {isRoute && roleTreeData?.structures.length === 0 ? (
+        <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
+          <Stack alignContent={'center'} justifyContent={'center'} width={350}>
+            <PrimaryBorrowerRequiredPrompt
+              primaryButtonLink={addPrimaryEntityPath}
+              showSecondaryButton={isCommercialApplication && isAccessible('commercialSoleTrader')}
+              secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
+                application || ''
+              )}
+            />
+          </Stack>
+        </Stack>
+      ) : (
+        <PageContainer disableGutters={false}>
+          <Outlet />
+        </PageContainer>
+      )}
     </PageContainer>
   );
 };

@@ -48,8 +48,6 @@ export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.comp
 export { ApplicationDetails } from './Applications/ApplicationDetails.component';
 export { ApplicationDetailsContent } from './Applications/ApplicationDetailsContent.component';
 export { ApplicationFilters } from './Applications/ApplicationFilters.component';
-export { ApplicationHeader } from './Applications/ApplicationHeader.component';
-export { ApplicationHeaderMenu } from './Applications/ApplicationHeaderMenu.component';
 export { ApplicationQuotesTable } from './Applications/ApplicationQuotesTable.component';
 export { ApplicationsList } from './Applications/ApplicationsList.component';
 export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.component';

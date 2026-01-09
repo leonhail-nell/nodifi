@@ -29,8 +29,7 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
         ],
       },
       {
-        lazy: async () =>
-          await import('@nodifi/pages/Applications/Application/ApplicationLayout.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/DetailsLayout.page').then(convertModule()),
         children: [
           {
             path: paths.applications.application.loanDetails.path,
