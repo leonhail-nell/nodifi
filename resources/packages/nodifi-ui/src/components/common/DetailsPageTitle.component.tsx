@@ -1,4 +1,4 @@
-import { Chip, Stack, styled } from '@mui/material';
+import { Chip, Stack, styled, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications } from '@nodifi/paths/shared/applications.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
@@ -40,6 +40,7 @@ export const DetailsPageTitle = () => {
       description?: string | null;
       roles?: string[];
       showCoPilot?: boolean;
+      showLocked?: boolean;
     };
   } = useMemo(() => {
     return {
@@ -55,6 +56,10 @@ export const DetailsPageTitle = () => {
             ? t(`${applicationData?.applicationType}.description`, { ns: 'enablementApplicationType' })
             : null,
         showCoPilot: applicationData?.isCoPilot && !applicationData?.applicationUserContext?.isCoPilotReferredBy,
+        showLocked:
+          applicationData?.isCoPilot &&
+          applicationData?.applicationUserContext?.isCoPilotReferredBy &&
+          applicationData.applicationUserContext.isEditApplicationDisabled,
       },
       [individuals.individuals.path]: {
         title: individualData?.fullname || '',
@@ -102,6 +107,18 @@ export const DetailsPageTitle = () => {
             color="nodifi-blue"
             icon={<CoPilotIcon variant={'light'} sx={{ mt: 0.3 }} />}
             label="Co-Pilot Activated"
+            sx={{ width: '100%' }}
+          />
+        </PageWrapper>
+      )}
+
+      {detailsPageTitleData[context].showLocked && (
+        <PageWrapper variant="compact">
+          <PageAlert
+            severity="info"
+            label={
+              <Typography variant="body2">This application is locked and cannot be edited at this time.</Typography>
+            }
             sx={{ width: '100%' }}
           />
         </PageWrapper>

@@ -12,7 +12,12 @@ import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined';
 import { Divider, Stack, StackProps, SvgIcon, SxProps, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
+import {
+  EnablementEnumsComplianceDocumentType,
+  EnumsApplicationsApplicationFormType,
+  EnumsCrm,
+  NodifiEnumApplicantType,
+} from '@nodifi/types';
 import { memo, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Modal } from '../../../constants';
@@ -26,6 +31,7 @@ import {
   useToggleApplicationLocked,
   useToggleFactFindAccess,
 } from '../../../hooks';
+import { usePlatformContext } from '../../../providers';
 import { ChangeApplicationOwnerDialog } from '../../Applications/ChangeApplicationOwnerDialog.component';
 import { ChangeApplicationTypeDialog } from '../../Applications/ChangeApplicationTypeDialog.component';
 import { ConfigurePrintApplicationForBusinessApplicant } from '../../Applications/ConfigurePrintApplicationForBusinessApplicantDialog.component';
@@ -86,6 +92,7 @@ export const ActionsContent = () => {
   const { bugReportUrl } = useBugReport();
   const { isCommercial } = useApplicationType();
   const { currentUser } = useFeatureAccess();
+  const { isAfx } = usePlatformContext();
 
   const { data: applicationData } = useApplication(application);
   const { mutateAsync: printIndividualApplication, isPending: isPrintingIndividualPdf } =
@@ -154,9 +161,34 @@ export const ActionsContent = () => {
 
   const showSubmitCoPilotApplication = useMemo(
     () =>
-      !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
-      !!currentUser?.user.defaultGroup?.canSubmitCoPilot,
-    [applicationData?.applicationUserContext?.isCoPilotReferredBy, currentUser?.user.defaultGroup?.canSubmitCoPilot]
+      (isAfx &&
+        applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
+        applicationData?.applicationUserContext?.isCoPilotReferredBy) ||
+      (!isAfx &&
+        !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
+        !!currentUser?.user.defaultGroup?.canSubmitCoPilot),
+    [
+      isAfx,
+      applicationData?.applicationFormType,
+      applicationData?.applicationUserContext?.isCoPilotReferredBy,
+      currentUser?.user.defaultGroup?.canSubmitCoPilot,
+    ]
+  );
+
+  const disableSubmitCoPilotApplication = useMemo(
+    () =>
+      (isAfx &&
+        (!currentUser?.user?.defaultGroup?.canSubmitCoPilot ||
+          applicationData?.applicationUserContext?.isEditApplicationDisabled)) ||
+      (!isAfx &&
+        (!applicationData?.loan?.financeForBusiness ||
+          applicationData?.applicationUserContext?.isEditApplicationDisabled)),
+    [
+      applicationData?.loan?.financeForBusiness,
+      applicationData?.applicationUserContext?.isEditApplicationDisabled,
+      isAfx,
+      currentUser?.user.defaultGroup?.canSubmitCoPilot,
+    ]
   );
 
   const handleSubmitCoPilotApplication = useCallback(() => {
@@ -389,7 +421,10 @@ export const ActionsContent = () => {
               label={'Change Application Type'}
               icon={SwapHorizOutlined}
               onClick={handleChangeApplicationType}
-              disabled={applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled}
+              disabled={
+                applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled ||
+                applicationData?.applicationUserContext?.isEditApplicationDisabled
+              }
             />
 
             {showSubmitCoPilotApplication && (
@@ -397,10 +432,7 @@ export const ActionsContent = () => {
                 label={'Submit Co-Pilot Application'}
                 icon={DescriptionOutlined}
                 onClick={handleSubmitCoPilotApplication}
-                disabled={
-                  !applicationData?.loan?.financeForBusiness ||
-                  !!applicationData?.applicationUserContext?.isEditApplicationDisabled
-                }
+                disabled={disableSubmitCoPilotApplication}
               />
             )}
 

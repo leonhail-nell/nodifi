@@ -1,9 +1,9 @@
 import { Avatar, Menu, Stack, TextField, Typography } from '@mui/material';
 import { getUserInitials } from '@nodifi/utils';
-import { memo, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
+import { memo, MouseEvent, ReactNode, useCallback, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useApplication, useChangeApplicationOwner, useGetAvailableOwners } from '../../../hooks';
-import { useNotifications } from '../../../providers';
+import { useNotifications, usePlatformContext } from '../../../providers';
 
 const AssigneeAvatar = memo(
   ({
@@ -150,8 +150,9 @@ const AssigneeMenu = memo(
   }
 );
 
-export const ApplicationAssignedTo = (): ReactElement => {
+export const ApplicationAssignedTo = (): ReactNode => {
   const { application } = useParams();
+  const { isAfx } = usePlatformContext();
   const { data: applicationData } = useApplication(application);
   const { data: assignees } = useGetAvailableOwners({ application });
   const { mutate: changeApplicationOwner } = useChangeApplicationOwner();
@@ -204,6 +205,10 @@ export const ApplicationAssignedTo = (): ReactElement => {
     },
     [application, changeApplicationOwner, addNotification]
   );
+
+  if (isAfx) {
+    return undefined;
+  }
 
   return (
     <Stack

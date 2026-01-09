@@ -1,4 +1,4 @@
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { ComponentProps, ReactElement, useMemo } from 'react';
 import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '../../hooks';
 import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
@@ -26,6 +26,18 @@ export const ApplicationHeader = ({ application }: ApplicationHeaderProps): Reac
     [applicationData?.isCoPilot, applicationData?.applicationUserContext?.isCoPilotReferredBy]
   );
 
+  const showLocked = useMemo(
+    () =>
+      applicationData?.isCoPilot &&
+      applicationData?.applicationUserContext?.isCoPilotReferredBy &&
+      applicationData.applicationUserContext.isEditApplicationDisabled,
+    [
+      applicationData?.isCoPilot,
+      applicationData?.applicationUserContext?.isCoPilotReferredBy,
+      applicationData?.applicationUserContext?.isEditApplicationDisabled,
+    ]
+  );
+
   return (
     <Stack>
       <PageTitle title={title} subtitle={<ApplicationDetails />} variant={'compact'} />
@@ -37,6 +49,18 @@ export const ApplicationHeader = ({ application }: ApplicationHeaderProps): Reac
             color="nodifi-blue"
             icon={<CoPilotIcon variant={'light'} sx={{ mt: 0.3 }} />}
             label="Co-Pilot Activated"
+            sx={{ width: '100%' }}
+          />
+        </PageWrapper>
+      )}
+
+      {showLocked && (
+        <PageWrapper variant="compact">
+          <PageAlert
+            severity="info"
+            label={
+              <Typography variant="body2">This application is locked and cannot be edited at this time.</Typography>
+            }
             sx={{ width: '100%' }}
           />
         </PageWrapper>

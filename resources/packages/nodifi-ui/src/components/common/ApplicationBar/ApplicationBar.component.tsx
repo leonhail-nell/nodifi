@@ -221,6 +221,7 @@ export const ApplicationBar = () => {
                         navigate(paths.applications.application[applicationContext].href(applicationData?.guid || ''))
                       }
                       sx={{ color: (theme) => theme.palette.primary.main, width: '100%' }}
+                      disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
                     >
                       Edit Application
                     </Button>
