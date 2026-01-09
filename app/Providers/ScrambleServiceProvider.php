@@ -46,14 +46,12 @@ class ScrambleServiceProvider extends ServiceProvider
             Platform::Afx => [
                 'api/client/referrals',
             ],
-            Platform::Nodifi => [
-                'api/partners',
-            ],
             default => [
                 'api/v2/client/leads',
                 'api/client/lixi/applications',
                 'api/client/documents/credit-guide',
                 'api/client/documents/privacy-disclosure',
+                'api/partners',
                 'oauth/token',
             ]
         };
