@@ -31,7 +31,7 @@ export const ErrorLayout = () => {
           </Stack>
         )}
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100vh' }}>
-          {authenticated && !isCRM && <ActionBar items={actionItems} />}
+          {authenticated && !isCRM && <ActionBar items={actionItems(user)} />}
           <Stack sx={{ overflowY: 'auto', height: '100%' }}>
             <ErrorBoundary />
           </Stack>

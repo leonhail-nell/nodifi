@@ -42,6 +42,7 @@ export * from './sms';
 export * from './spv';
 export * from './staff';
 export * from './statementOfPosition';
+export * from './tabs';
 export * from './textEditorField';
 export * from './tools';
 export * from './YTDPayCalculator';

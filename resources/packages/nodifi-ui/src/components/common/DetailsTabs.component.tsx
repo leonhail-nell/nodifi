@@ -1,14 +1,15 @@
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
-import { IndividualsTabs } from '../../constants';
+import { ReactElement } from 'react';
+import { Link } from 'react-router';
 import { useRouteMatch } from '../../hooks/useRouteMatch';
+import { DetailsTab } from '../../types';
 
-export const NewCrmTabs = () => {
-  const { routeMatch: currentTab } = useRouteMatch(IndividualsTabs.map((page) => page.route));
+export const DetailsTabs = ({ items }: { items: DetailsTab[] }): ReactElement => {
+  const { routeMatch: currentTab } = useRouteMatch(items.map((page) => page.route));
 
   return (
-    <Tabs value={currentTab ?? false}>
-      {IndividualsTabs.map((page) => (
+    <Tabs value={currentTab ?? false} variant={'scrollable'} scrollButtons={false} sx={{ width: '100%' }}>
+      {items.map((page) => (
         <Tab
           key={page.route}
           value={page.route}
@@ -21,7 +22,7 @@ export const NewCrmTabs = () => {
             </Stack>
           }
           component={Link}
-          to={`../${page.route}`}
+          to={page.route}
         />
       ))}
     </Tabs>

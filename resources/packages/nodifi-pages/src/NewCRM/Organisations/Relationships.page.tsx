@@ -1,10 +1,10 @@
-import { NewCrmHeading, PageContainer, PageContent, PageHeader, RelationshipsContent } from '@nodifi/ui';
+import { PageContainer, PageContent, PageHeader, PageTitle, RelationshipsContent } from '@nodifi/ui';
 
 const Relationships = () => {
   return (
-    <PageContainer disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageHeader>
-        <NewCrmHeading />
+        <PageTitle variant={'flexible'} title={'Relationships'} />
       </PageHeader>
       <PageContent spacing={2}>
         <RelationshipsContent />

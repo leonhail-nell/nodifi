@@ -3,22 +3,23 @@ import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import {
   ApplicationHeader,
-  ApplicationTabs,
   PageContainer,
   PageHeader,
   PageLoader,
   useApplication,
+  useApplicationTabs,
   useBusinessOrCommercialLayoutRoute,
   useFeatureAccess,
   useRoleTree,
   useValidatedParams,
 } from '@nodifi/ui';
-import { PrimaryBorrowerRequiredPrompt } from '@nodifi/ui/src/components';
+import { DetailsTabs, PrimaryBorrowerRequiredPrompt } from '@nodifi/ui/src/components';
 import { ReactElement, useMemo } from 'react';
 import { Outlet } from 'react-router';
 
 const ApplicationLayout = (): ReactElement => {
   const { application } = useValidatedParams(['application']);
+  const applicationTabs = useApplicationTabs();
   const { data: applicationData, isLoading } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
@@ -58,7 +59,7 @@ const ApplicationLayout = (): ReactElement => {
           backgroundColor: 'white',
         }}
       >
-        <ApplicationTabs />
+        <DetailsTabs items={applicationTabs} />
       </Stack>
 
       {isRoute && roleTreeData?.structures.length === 0 ? (

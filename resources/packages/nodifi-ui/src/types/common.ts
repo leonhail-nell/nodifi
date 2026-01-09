@@ -102,7 +102,7 @@ export type ApplicationFormNavigationButtonProps = {
   to: string;
 };
 
-export interface ApplicationTab {
+export interface DetailsTab {
   label: string;
   route: string;
   icon: typeof SvgIcon;

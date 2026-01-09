@@ -1,14 +1,3 @@
-import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
-import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
-import CalendarMonth from '@mui/icons-material/CalendarMonth';
-import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
-import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
-import LanOutlined from '@mui/icons-material/LanOutlined';
-import Notes from '@mui/icons-material/Notes';
-import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
-import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
-import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
-import Wallet from '@mui/icons-material/Wallet';
 import { ChipProps } from '@mui/material/Chip';
 import {
   EnablementEnumsIndividualDetailsStatus,
@@ -20,7 +9,6 @@ import {
   TypeOfEnablementEnumsIndividualDetailsStatus,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@nodifi/types';
-import { ApplicationTab } from '../types';
 
 export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';
 
@@ -119,111 +107,3 @@ export const PaymentTermOptions = [
     value: NodifiEnumValuesPaymentTerm.InArrears,
   },
 ] as const;
-
-export const IndividualTabs: ApplicationTab[] = [
-  {
-    label: 'Loan Details',
-    route: 'loan-details',
-    icon: Notes,
-  },
-  {
-    label: 'Purchases',
-    route: 'purchases',
-    icon: Wallet,
-  },
-  {
-    label: 'Servicing',
-    route: 'servicing',
-    icon: CalculateOutlined,
-  },
-  {
-    label: 'Application',
-    route: 'application',
-    icon: DescriptionOutlined,
-  },
-  {
-    label: 'Documents',
-    route: 'documents',
-    icon: FolderOpenOutlined,
-  },
-  {
-    label: 'Quotes',
-    route: 'quotes',
-    icon: RequestQuoteOutlined,
-  },
-];
-
-export const BusinessTabs: ApplicationTab[] = [
-  {
-    label: 'Loan Details',
-    route: 'loan-details',
-    icon: Notes,
-  },
-  {
-    label: 'Entities',
-    route: 'entities',
-    icon: LanOutlined,
-  },
-  {
-    label: 'Purchases',
-    route: 'purchases',
-    icon: Wallet,
-  },
-  {
-    label: 'Documents',
-    route: 'documents',
-    icon: FolderOpenOutlined,
-  },
-  {
-    label: 'Quotes',
-    route: 'quotes',
-    icon: RequestQuoteOutlined,
-  },
-];
-
-export const CommercialTabs: ApplicationTab[] = [
-  {
-    label: 'Entities',
-    route: 'entities',
-    icon: LanOutlined,
-  },
-  {
-    label: 'Feasibility',
-    route: 'feasibility',
-    icon: BalanceOutlined,
-  },
-  {
-    label: 'Credit Papers',
-    route: 'credit-papers',
-    icon: DescriptionOutlined,
-  },
-  {
-    label: 'Documents',
-    route: 'documents',
-    icon: FolderOpenOutlined,
-  },
-];
-
-export const PrimaryScenarioDetailsTabs: ApplicationTab[] = [
-  {
-    label: 'Scenario',
-    route: 'primary-scenario-details',
-    icon: PlaylistAddCheckCircleOutlined,
-  },
-];
-
-export const AmortisationTabs: ApplicationTab[] = [
-  {
-    label: 'Amortisation',
-    route: 'amortisation',
-    icon: CalendarMonth,
-  },
-];
-
-export const ApiSubmissionsTabs: ApplicationTab[] = [
-  {
-    route: 'api-submissions',
-    label: 'API Submissions',
-    icon: SendOutlinedIcon,
-  },
-];

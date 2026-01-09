@@ -1,23 +1,12 @@
-import { Stack } from '@mui/material';
-import {
-  NewCrmHeading,
-  OrganisationDocuments,
-  OrganisationTabs,
-  PageContainer,
-  PageContent,
-  PageHeader,
-} from '@nodifi/ui';
+import { OrganisationDocuments, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const Documents = () => {
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NewCrmHeading />
+        <PageTitle variant={'flexible'} title={'Documents'} />
       </PageHeader>
       <PageContent spacing={2}>
-        <Stack direction="row" justifyContent="space-between" sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <OrganisationTabs />
-        </Stack>
         <OrganisationDocuments />
       </PageContent>
     </PageContainer>

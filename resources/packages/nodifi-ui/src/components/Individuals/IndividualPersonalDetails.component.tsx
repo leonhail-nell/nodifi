@@ -10,11 +10,15 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 export const IndividualPersonalDetails = ({
   address,
   dateOfBirth,
-}: Pick<App.Crm.Individuals.Data.Responses.HomeData, 'address' | 'dateOfBirth'>) => {
+}: {
+  address?: string | null;
+  dateOfBirth?: string | null;
+}) => {
   const formattedDateOfBirth = useMemo(() => {
     if (!dateOfBirth) return null;
     return `${format(parseISO(dateOfBirth), 'do MMMM yyyy')} (${differenceInYears(new Date(), parseISO(dateOfBirth))}y)`;
   }, [dateOfBirth]);
+
   return (
     <Stack spacing={2}>
       <Typography variant={'h4'}>Personal Details</Typography>

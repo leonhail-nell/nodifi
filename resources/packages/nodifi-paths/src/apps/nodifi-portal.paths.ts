@@ -2,6 +2,7 @@ import { accountPaths } from '../shared/account.paths';
 import { applications } from '../shared/applications.paths';
 import { authPaths } from '../shared/auth.paths';
 import { brokerHub } from '../shared/brokerHub.paths';
+import { deals } from '../shared/deals.paths';
 import { groups } from '../shared/groups.paths';
 import { individuals } from '../shared/individuals.paths';
 import { marketplace } from '../shared/marketplace.paths';
@@ -106,6 +107,7 @@ export const nodifiPortalPaths = createPaths({
   ...brokerHub,
   ...systemManagement,
   ...tools,
+  ...deals,
 } as const);
 
 export type NodifiPortalPaths = typeof nodifiPortalPaths;

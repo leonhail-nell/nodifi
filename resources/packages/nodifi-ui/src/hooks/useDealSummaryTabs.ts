@@ -12,14 +12,14 @@ import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import WalletOutlined from '@mui/icons-material/WalletOutlined';
 import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { ApplicationTab } from '../types';
+import { DetailsTab } from '../types';
 
 interface DealSummaryTabs {
-  mainTabs: ApplicationTab[];
-  subTabs: ApplicationTab[];
+  mainTabs: DetailsTab[];
+  subTabs: DetailsTab[];
 }
 
-const DealsSummaryTabsForNewDeal: ApplicationTab[] = [
+const DealsSummaryTabsForNewDeal: DetailsTab[] = [
   {
     label: 'Enquiry Summary',
     route: 'enquiry-summary',
@@ -57,7 +57,7 @@ const DealsSummaryTabsForNewDeal: ApplicationTab[] = [
   },
 ];
 
-const DealsSummaryTabs: ApplicationTab[] = [
+const DealsSummaryTabs: DetailsTab[] = [
   {
     label: 'Summary',
     route: 'summary',

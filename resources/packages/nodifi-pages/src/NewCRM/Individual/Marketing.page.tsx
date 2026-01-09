@@ -1,16 +1,13 @@
-import { Stack, Typography } from '@mui/material';
-import { IndividualMarketingList, NewCrmHeading, NewCrmTabs, PageContainer, PageContent, PageHeader } from '@nodifi/ui';
+import { Typography } from '@mui/material';
+import { IndividualMarketingList, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const Marketing = () => {
   return (
-    <PageContainer disableGutters={false}>
+    <PageContainer size={'xl'}>
       <PageHeader>
-        <NewCrmHeading />
+        <PageTitle variant={'flexible'} title={'Marketing'} />
       </PageHeader>
       <PageContent spacing={2}>
-        <Stack direction="row" justifyContent="space-between" sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <NewCrmTabs />
-        </Stack>
         <Typography variant={'h2'}>Attribution Records</Typography>
         <IndividualMarketingList />
       </PageContent>

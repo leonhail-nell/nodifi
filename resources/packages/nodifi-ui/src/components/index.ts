@@ -53,7 +53,6 @@ export { ApplicationHeaderMenu } from './Applications/ApplicationHeaderMenu.comp
 export { ApplicationQuotesTable } from './Applications/ApplicationQuotesTable.component';
 export { ApplicationsList } from './Applications/ApplicationsList.component';
 export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.component';
-export { ApplicationTabs } from './Applications/ApplicationTabs.component';
 export { AssetsAndLiabilitiesReadOnly } from './Applications/AssetsAndLiabilitiesReadOnly.component';
 export { BankStatementDataDrawer } from './Applications/BankStatementDataDrawer/BankStatementDataDrawer.component';
 export { BankStatementsContent } from './Applications/BankStatementsContent.component';
@@ -118,6 +117,7 @@ export { SubmissionAcknowledgementContent } from './Applications/SubmissionAckno
 export { SubmitCoPilotDialog } from './Applications/SubmitCoPilotDialog.component';
 export { SubmitViaApiResultContent } from './Applications/SubmitViaApiResultContent.component';
 export { VendorDetailsInformation } from './Applications/VendorDetailsInformation.component';
+export { DetailsTabs } from './common/DetailsTabs.component';
 
 // Applications > AdditionalInformation components
 export { AdditionalInformationKeyValue } from './Applications/AdditionalInformation/AdditionalInformationKeyValue.component';
@@ -632,6 +632,7 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { DetailsPageTitle } from './common/DetailsPageTitle.component';
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';
@@ -641,6 +642,7 @@ export { GroupsList } from './Groups/GroupsList.component';
 export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsForm.component';
+export { HomeContent } from './Individuals/HomeContent.component';
 export { IndividualApplicationsTable } from './Individuals/IndividualApplicationsTable.component';
 export { IndividualDocuments } from './Individuals/IndividualDocuments.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
@@ -662,14 +664,11 @@ export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerConten
 export { IndividualMarketingList } from './NewCRM/IndividualMarketingList.component';
 export { IndividualNotesList } from './NewCRM/IndividualNotesList.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';
-export { NewCrmHeading } from './NewCRM/NewCrmHeading.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
-export { NewCrmTabs } from './NewCRM/NewCrmTabs.component';
 export { NotesList } from './NewCRM/NotesList.component';
 export { OrganisationNotesList } from './NewCRM/OrganisationNotesList.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
-export { OrganisationTabs } from './NewCRM/Organisations/OrganisationTabs.component';
 export { RelationshipsContent } from './NewCRM/Organisations/RelationshipsContent.component';
 export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';

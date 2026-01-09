@@ -11,13 +11,12 @@ import {
   KeyValue,
   LayoutGrid,
   LoansTable,
-  NewCrmHeading,
   NewCrmInsightItem,
-  OrganisationTabs,
   PageContainer,
   PageContent,
   PageHeader,
   PageLoader,
+  PageTitle,
   RelatedApplicationsTable,
   useGetOrganisationHome,
   useValidatedParams,
@@ -25,7 +24,7 @@ import {
 import { marked } from 'marked';
 import { useMemo, useState } from 'react';
 
-const OrganisationHome = () => {
+const Home = () => {
   const { organisation } = useValidatedParams('organisation');
   const { data: organisationData, isFetching } = useGetOrganisationHome(organisation);
   const [expanded, setExpanded] = useState(false);
@@ -43,17 +42,16 @@ const OrganisationHome = () => {
     [organisationData]
   );
 
-  if (!organisationData || isFetching) {
+  if (isFetching) {
     return <PageLoader isLoading />;
   }
 
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NewCrmHeading />
+        <PageTitle variant={'flexible'} title={'Home'} />
       </PageHeader>
       <PageContent spacing={2}>
-        <OrganisationTabs />
         <Stack spacing={3}>
           <InsightsSection insights={getInsightsData} />
           <Typography variant={'h4'}>Business Details</Typography>
@@ -67,7 +65,7 @@ const OrganisationHome = () => {
                 height={'32px'}
                 iconSize="small"
               />
-              <KeyValue keyText={'Address'} valueText={organisationData.address} />
+              <KeyValue keyText={'Address'} valueText={organisationData?.address} />
             </Stack>
             <Stack spacing={1} direction={'row'} alignItems={'center'}>
               <IconTile
@@ -78,7 +76,7 @@ const OrganisationHome = () => {
                 height={'32px'}
                 iconSize="small"
               />
-              <KeyValue keyText={'Phone'} valueText={organisationData.phone} />
+              <KeyValue keyText={'Phone'} valueText={organisationData?.phone} />
             </Stack>
             <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
               <Stack spacing={1} direction={'row'} alignItems={'center'}>
@@ -99,11 +97,11 @@ const OrganisationHome = () => {
               Other Business Information
             </Typography>
             <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 2 }}>
-              <KeyValue keyText={'ABN Registered Date'} valueText={organisationData.abnRegistrationDate} />
-              <KeyValue keyText={'GST Registered Date'} valueText={organisationData.gstRegistrationDate} />
+              <KeyValue keyText={'ABN Registered Date'} valueText={organisationData?.abnRegistrationDate} />
+              <KeyValue keyText={'GST Registered Date'} valueText={organisationData?.gstRegistrationDate} />
             </LayoutGrid>
           </Stack>
-          {organisationData.businessBackground && (
+          {organisationData?.businessBackground && (
             <Stack spacing={1}>
               <Typography variant="body2" color="textSecondary">
                 Business Background
@@ -116,7 +114,7 @@ const OrganisationHome = () => {
               >
                 <Collapse in={expanded} collapsedSize={`${5 * 1.4}em`} timeout="auto" sx={{ overflow: 'hidden' }}>
                   <Box
-                    dangerouslySetInnerHTML={{ __html: marked.parse(organisationData.businessBackground) }}
+                    dangerouslySetInnerHTML={{ __html: marked.parse(organisationData?.businessBackground) }}
                     sx={{
                       'p, div': { margin: 0 },
                     }}
@@ -136,12 +134,14 @@ const OrganisationHome = () => {
               </Button>
             </Stack>
           )}
-          {organisationData.keyContacts.length > 0 && <KeyContactsTable contacts={organisationData.keyContacts} />}
-          {organisationData.applications.length > 0 && (
+          {organisationData && organisationData?.keyContacts.length > 0 && (
+            <KeyContactsTable contacts={organisationData.keyContacts} />
+          )}
+          {organisationData && organisationData.applications.length > 0 && (
             <ApplicationsTable applications={organisationData.applications} />
           )}
-          {organisationData.loans.length > 0 && <LoansTable loans={organisationData.loans} />}
-          {organisationData.relatedApplications.length > 0 && (
+          {organisationData && organisationData.loans.length > 0 && <LoansTable loans={organisationData.loans} />}
+          {organisationData && organisationData.relatedApplications.length > 0 && (
             <RelatedApplicationsTable applications={organisationData.relatedApplications} />
           )}
         </Stack>
@@ -150,4 +150,4 @@ const OrganisationHome = () => {
   );
 };
 
-export default OrganisationHome;
+export default Home;

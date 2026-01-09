@@ -9,13 +9,13 @@ import {
   IndividualTabs,
   PrimaryScenarioDetailsTabs,
 } from '../constants';
-import { ApplicationTab } from '../types';
+import { DetailsTab } from '../types';
 import { usePrimaryScenario } from './CommercialLending/Scenarios/usePrimaryScenario';
 import { useApplication } from './useApplication';
 import { useApplicationType } from './useApplicationType';
 import { useFeatureAccess } from './useFeatureAccess';
 
-export const useApplicationTabs = (): ApplicationTab[] => {
+export const useApplicationTabs = (): DetailsTab[] => {
   const { application } = useParams();
   const { isAccessible } = useFeatureAccess();
   const { data: applicationData, isPending } = useApplication(application);

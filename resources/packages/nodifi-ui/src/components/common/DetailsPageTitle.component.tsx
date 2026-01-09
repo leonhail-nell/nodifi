@@ -1,0 +1,111 @@
+import { Chip, Stack, styled } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { applications } from '@nodifi/paths/shared/applications.paths';
+import { individuals } from '@nodifi/paths/shared/individuals.paths';
+import { organisations } from '@nodifi/paths/shared/organisations.paths';
+import { useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import {
+  useApplication,
+  useBusinessOrCommercialLayoutRoute,
+  useGetIndividual,
+  useGetOrganisation,
+  useRoleTree,
+  useRouteHandle,
+} from '../../hooks';
+import { DetailsPageSubtitle } from './DetailsPageSubtitle.component';
+import { CoPilotIcon } from './Icons/CoPilotIcon.component';
+import { PageAlert } from './Page/PageAlert.component';
+import { PageTitle } from './Page/PageTitle.component';
+import { PageWrapper } from './Page/PageWrapper.component';
+
+const StyledChip = styled(Chip)(() => ({
+  borderRadius: 4,
+}));
+
+export const DetailsPageTitle = () => {
+  const { application, individual, organisation } = useParams();
+  const { isRoute } = useBusinessOrCommercialLayoutRoute();
+  const { context } = useRouteHandle();
+
+  const { data: applicationData } = useApplication(application);
+  const { data: individualData } = useGetIndividual(individual);
+  const { data: organisationData } = useGetOrganisation(organisation);
+  const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
+
+  const detailsPageTitleData: {
+    [key: string]: {
+      title: string;
+      subtitle?: string | null;
+      description?: string | null;
+      roles?: string[];
+      showCoPilot?: boolean;
+    };
+  } = useMemo(() => {
+    return {
+      [applications.applications.path]: {
+        title:
+          (roleTreeData?.consolidatedGroupName ? roleTreeData?.consolidatedGroupName : applicationData?.name) || '',
+        subtitle: applicationData?.applicationType
+          ? t(`${applicationData?.applicationType}.type`, { ns: 'enablementApplicationType' })
+          : null,
+        description: applicationData?.isCoPilot
+          ? t('headerDescription', { ns: 'enablementCoPilot' })
+          : applicationData?.applicationType
+            ? t(`${applicationData?.applicationType}.description`, { ns: 'enablementApplicationType' })
+            : null,
+        showCoPilot: applicationData?.isCoPilot && !applicationData?.applicationUserContext?.isCoPilotReferredBy,
+      },
+      [individuals.individuals.path]: {
+        title: individualData?.fullname || '',
+        subtitle: `${individualData?.email} ${individualData?.phone && '• ' + individualData.phone} ${(individualData?.postalAddress && '• ' + individualData.postalAddress) || ''}`,
+        roles: individualData?.roles || [],
+      },
+      [organisations.organisations.path]: {
+        title: organisationData?.displayName || '',
+        subtitle: `${organisationData?.legalEntityName} • ${organisationData?.abn} • ${organisationData?.acn || ''}`,
+      },
+    };
+  }, [applicationData, roleTreeData, individualData, organisationData]);
+
+  if (!context) {
+    return null;
+  }
+
+  return (
+    <Stack>
+      <PageTitle
+        title={detailsPageTitleData[context].title}
+        subtitle={
+          <DetailsPageSubtitle
+            title={detailsPageTitleData[context].subtitle}
+            description={detailsPageTitleData[context].description}
+          />
+        }
+        variant={'compact'}
+        endAdornment={
+          detailsPageTitleData[context].roles &&
+          detailsPageTitleData[context].roles.length > 0 && (
+            <Stack direction={'row'} spacing={1}>
+              {detailsPageTitleData[context].roles.map((role: string) => (
+                <StyledChip label={role} variant="info" size="small" key={role} />
+              ))}
+            </Stack>
+          )
+        }
+      />
+
+      {detailsPageTitleData[context].showCoPilot && (
+        <PageWrapper variant="compact">
+          <PageAlert
+            variant="compact"
+            color="nodifi-blue"
+            icon={<CoPilotIcon variant={'light'} sx={{ mt: 0.3 }} />}
+            label="Co-Pilot Activated"
+            sx={{ width: '100%' }}
+          />
+        </PageWrapper>
+      )}
+    </Stack>
+  );
+};

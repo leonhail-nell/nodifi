@@ -4,10 +4,10 @@ import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { ReactElement, useMemo } from 'react';
 import { Link } from 'react-router';
 import { useRouteMatch } from '../../hooks/useRouteMatch';
-import { ApplicationTab } from '../../types';
+import { DetailsTab } from '../../types';
 
 export const CreditPaperTabs = (): ReactElement => {
-  const creditPaperTabItems: ApplicationTab[] = useMemo(() => {
+  const creditPaperTabItems: DetailsTab[] = useMemo(() => {
     return [
       {
         label: 'Content',

@@ -19,7 +19,7 @@ class HomeData extends Data
         public Money $totalCommission,
         public int $activeLoans,
         public string $address,
-        public string $phone,
+        public ?string $phone,
         public ?CarbonInterface $abnRegistrationDate,
         public ?CarbonInterface $gstRegistrationDate,
         public string $businessBackground,

@@ -34,7 +34,7 @@ class OrganisationData extends Data
         public ?CarbonInterface $abnRegistrationDate,
         public ?CarbonInterface $gstRegistrationDate,
         public string $website,
-        public string $phoneNumber,
+        public ?string $phoneNumber,
         public string $introducerPrimaryEmail,
         public string $introducerSecondaryEmail,
         public string $introducerBankAccountNumber,

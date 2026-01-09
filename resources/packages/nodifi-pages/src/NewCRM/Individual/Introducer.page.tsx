@@ -12,12 +12,11 @@ import {
   LayoutGrid,
   LayoutGridItem,
   LoansTable,
-  NewCrmHeading,
-  NewCrmTabs,
   PageAlert,
   PageContainer,
   PageContent,
   PageHeader,
+  PageTitle,
   useValidatedParams,
 } from '@nodifi/ui';
 import { useNavigate } from 'react-router';
@@ -57,12 +56,9 @@ const Introducer = () => {
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NewCrmHeading />
+        <PageTitle variant={'flexible'} title={'Introducer'} />
       </PageHeader>
       <PageContent spacing={2}>
-        <Stack direction="row" justifyContent="space-between" sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <NewCrmTabs />
-        </Stack>
         <Stack spacing={1}>
           <PageAlert severity="error" label={'Introducer is no longer active'} />
         </Stack>

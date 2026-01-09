@@ -4,7 +4,7 @@ export const individuals = {
     href: () => '/individuals' as const,
     create: {
       path: 'create',
-      href: () => '/individual/create' as const,
+      href: () => '/individuals/create' as const,
     },
     individual: {
       path: ':individual',

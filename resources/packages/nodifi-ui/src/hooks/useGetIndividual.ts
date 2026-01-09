@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetIndividual = (individual: string) => {
+export const useGetIndividual = (individual?: string) => {
   return useQuery<App.Crm.Individuals.Data.Responses.IndividualData>({
     queryKey: ['individuals', individual],
     queryFn: () => clientApi.get(`individuals/${individual}`),

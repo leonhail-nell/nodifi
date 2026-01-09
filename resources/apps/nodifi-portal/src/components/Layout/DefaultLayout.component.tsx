@@ -32,7 +32,7 @@ export const DefaultLayout = () => {
         )}
 
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100dvh' }}>
-          {showActionBar && <ActionBar items={actionItems} />}
+          {showActionBar && <ActionBar items={actionItems(user)} />}
 
           <Stack
             id={'outletContainer'}
