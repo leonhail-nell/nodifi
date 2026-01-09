@@ -55,6 +55,7 @@ class PassportServiceProvider extends ServiceProvider
             Scope::WebhookSubscription->value => 'Manage webhooks',
 
             Enums\ApplicationScopes::Read->value => 'Show application records.',
+            Enums\PartnerScopes::Create->value => 'Create partner records.',
         ]);
     }
 }

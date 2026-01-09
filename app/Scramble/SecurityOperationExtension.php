@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Scramble;
 
 use App\Enums\ClientApi\Scope;
+use App\ExternalApi\Enums\PartnerScopes;
 use Dedoc\Scramble\Extensions\OperationExtension;
 use Dedoc\Scramble\Support\Generator\Operation;
 use Dedoc\Scramble\Support\Generator\SecurityRequirement;
@@ -21,6 +22,7 @@ class SecurityOperationExtension extends OperationExtension
             'client/documents/credit-guide' => collect(['oauth2' => [Scope::CreateCreditGuideAndQuote->value]]),
             'client/documents/privacy-disclosure' => collect(['oauth2' => [Scope::CreatePrivacyDisclosure->value]]),
             'client/leads' => collect(['http' => [], 'oauth2' => [Scope::SubmitLeads->value]]),
+            'api/partners' => collect(['oauth2' => [PartnerScopes::Create->value]]),
         ])->first(
             fn ($value, $path) => Str::of($operation->path)->contains($path)
         )?->tap(fn ($security) => [

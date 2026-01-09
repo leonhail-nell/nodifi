@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Enums\ClientApi\Scope;
 use App\Enums\Platform;
+use App\ExternalApi\Enums\PartnerScopes;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
@@ -70,7 +71,10 @@ class ScrambleServiceProvider extends ServiceProvider
                                 ->tokenUrl(route('passport.token'))
                                 ->refreshUrl(route('passport.token.refresh'));
 
-                            foreach (Scope::cases() as $scope) {
+                            foreach ([
+                                ...Scope::cases(),
+                                ...PartnerScopes::cases(),
+                            ] as $scope) {
                                 $flow->addScope($scope->value, $scope->name);
                             }
                         })
