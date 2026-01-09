@@ -1,4 +1,5 @@
 import AccountBalanceOutlined from '@mui/icons-material/AccountBalanceOutlined';
+import ApiOutlined from '@mui/icons-material/ApiOutlined';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
@@ -28,6 +29,7 @@ import {
   useFeatureAccess,
   useModal,
   usePrintIndividualApplication,
+  useSubmitApiStatus,
   useToggleApplicationLocked,
   useToggleFactFindAccess,
 } from '../../../hooks';
@@ -91,7 +93,7 @@ export const ActionsContent = () => {
   const { application } = useParams();
   const { bugReportUrl } = useBugReport();
   const { isCommercial } = useApplicationType();
-  const { currentUser } = useFeatureAccess();
+  const { isAccessible, currentUser } = useFeatureAccess();
   const { isAfx } = usePlatformContext();
 
   const { data: applicationData } = useApplication(application);
@@ -99,6 +101,14 @@ export const ActionsContent = () => {
     usePrintIndividualApplication(application);
   const { mutate: toggleFactFindAccess, isPending: isFactAccessPending } = useToggleFactFindAccess();
   const { mutate: toggleCoPilotAccess, isPending: isCoPilotAccessPending } = useToggleApplicationLocked();
+  const {
+    isFetching: isSubmitApiStatusFetching,
+    error: submitApiStatusError,
+    isError: isSubmitApiStatusError,
+  } = useSubmitApiStatus(
+    application,
+    currentUser?.user.features.newSubmitViaApi && !applicationData?.applicationUserContext?.isCoPilotReferredBy
+  );
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
@@ -158,6 +168,20 @@ export const ActionsContent = () => {
     () => applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid,
     [applicationData?.complianceDocumentType]
   );
+
+  const showSubmitViaApi = useMemo(() => {
+    return (
+      isAccessible('canSelectIntegrations') &&
+      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
+      !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
+      isAccessible('newSubmitViaApi') &&
+      !isAccessible('directIntegrations')
+    );
+  }, [
+    applicationData?.applicationFormType,
+    applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    isAccessible,
+  ]);
 
   const showSubmitCoPilotApplication = useMemo(
     () =>
@@ -251,6 +275,10 @@ export const ActionsContent = () => {
   const handleSendBid = useCallback(() => {
     navigate(paths.applications.application.bid.href(application || ''));
   }, [navigate, application]);
+
+  const handleSubmitViaApi = useCallback(async () => {
+    navigate(`/v2/applications/${applicationData?.guid}/submission-acknowledgements`);
+  }, [navigate, applicationData?.guid]);
 
   return (
     <Stack spacing={2.5}>
@@ -407,6 +435,16 @@ export const ActionsContent = () => {
 
             {showSendBIDDocument && (
               <ActionButton label={'Send BID Document'} icon={DescriptionOutlined} onClick={handleSendBid} />
+            )}
+
+            {showSubmitViaApi && (
+              <ActionButton
+                label={'Submit via API'}
+                icon={ApiOutlined}
+                onClick={handleSubmitViaApi}
+                disabled={isSubmitApiStatusFetching || isSubmitApiStatusError}
+                tooltip={submitApiStatusError?.response?.data?.message}
+              />
             )}
 
             <ActionButton
