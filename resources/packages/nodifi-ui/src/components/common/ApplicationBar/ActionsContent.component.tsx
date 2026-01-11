@@ -29,7 +29,6 @@ import {
   useFeatureAccess,
   useModal,
   usePrintIndividualApplication,
-  useSubmitApiStatus,
   useToggleApplicationLocked,
   useToggleFactFindAccess,
 } from '../../../hooks';
@@ -94,21 +93,13 @@ export const ActionsContent = () => {
   const { bugReportUrl } = useBugReport();
   const { isCommercial } = useApplicationType();
   const { isAccessible, currentUser } = useFeatureAccess();
-  const { isAfx } = usePlatformContext();
+  const { isAfx, isNodifi } = usePlatformContext();
 
   const { data: applicationData } = useApplication(application);
   const { mutateAsync: printIndividualApplication, isPending: isPrintingIndividualPdf } =
     usePrintIndividualApplication(application);
   const { mutate: toggleFactFindAccess, isPending: isFactAccessPending } = useToggleFactFindAccess();
   const { mutate: toggleCoPilotAccess, isPending: isCoPilotAccessPending } = useToggleApplicationLocked();
-  const {
-    isFetching: isSubmitApiStatusFetching,
-    error: submitApiStatusError,
-    isError: isSubmitApiStatusError,
-  } = useSubmitApiStatus(
-    application,
-    currentUser?.user.features.newSubmitViaApi && !applicationData?.applicationUserContext?.isCoPilotReferredBy
-  );
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
@@ -120,6 +111,7 @@ export const ActionsContent = () => {
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
     Modal.ConfigurePrintApplicationForBusinessApplicantDialog
   );
+  const [openDirectIntegrationDrawer] = useModal(Modal.DirectIntegrationsDrawer);
 
   const navigate = useNavigate();
 
@@ -169,19 +161,10 @@ export const ActionsContent = () => {
     [applicationData?.complianceDocumentType]
   );
 
-  const showSubmitViaApi = useMemo(() => {
-    return (
-      isAccessible('canSelectIntegrations') &&
-      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
-      !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
-      isAccessible('newSubmitViaApi') &&
-      !isAccessible('directIntegrations')
-    );
-  }, [
-    applicationData?.applicationFormType,
-    applicationData?.applicationUserContext?.isCoPilotReferredBy,
-    isAccessible,
-  ]);
+  const showDirectIntegrations = useMemo(
+    () => isAccessible('directIntegrations') && isNodifi,
+    [isAccessible, isNodifi]
+  );
 
   const showSubmitCoPilotApplication = useMemo(
     () =>
@@ -276,9 +259,13 @@ export const ActionsContent = () => {
     navigate(paths.applications.application.bid.href(application || ''));
   }, [navigate, application]);
 
-  const handleSubmitViaApi = useCallback(async () => {
-    navigate(`/v2/applications/${applicationData?.guid}/submission-acknowledgements`);
-  }, [navigate, applicationData?.guid]);
+  const handleDirectSubmit = useCallback(async () => {
+    if (applicationData?.isDirectSubmissionSupported) {
+      navigate(`/v2/applications/${applicationData?.guid}/direct-integrations/validation`);
+    } else {
+      openDirectIntegrationDrawer();
+    }
+  }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported, applicationData?.guid, navigate]);
 
   return (
     <Stack spacing={2.5}>
@@ -437,13 +424,13 @@ export const ActionsContent = () => {
               <ActionButton label={'Send BID Document'} icon={DescriptionOutlined} onClick={handleSendBid} />
             )}
 
-            {showSubmitViaApi && (
+            {showDirectIntegrations && (
               <ActionButton
                 label={'Submit via API'}
                 icon={ApiOutlined}
-                onClick={handleSubmitViaApi}
-                disabled={isSubmitApiStatusFetching || isSubmitApiStatusError}
-                tooltip={submitApiStatusError?.response?.data?.message}
+                onClick={handleDirectSubmit}
+                disabled={applicationData?.closed}
+                tooltip={applicationData?.closed ? 'Application status is Closed' : ''}
               />
             )}
 
