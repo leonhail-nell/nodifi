@@ -203,7 +203,7 @@ export const organisationsTabs: DetailsTab[] = [
   },
 ];
 
-export const GroupsTabs: DetailsTab[] = [
+export const groupsTabs: DetailsTab[] = [
   {
     label: 'Overview',
     route: 'overview',

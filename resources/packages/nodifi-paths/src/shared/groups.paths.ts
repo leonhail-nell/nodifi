@@ -7,11 +7,11 @@ export const groups = {
       href: (group: string) => `/groups/${group}` as const,
       overview: {
         path: 'overview',
-        href: (group: string) => `/groups/${group}/overview` as const,
+        href: (group?: string) => `/groups/${group}/overview` as const,
       },
       members: {
         path: 'members',
-        href: (group: string) => `/groups/${group}/members` as const,
+        href: (group?: string) => `/groups/${group}/members` as const,
       },
     },
     createGroup: {

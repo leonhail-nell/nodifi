@@ -4,20 +4,24 @@ import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from '../../constants';
-import { useDeleteGroupMember, useGetGroupMembers, useModal, useValidatedParams } from '../../hooks';
+import { useDeleteGroupMember, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { DeleteDialog } from '../common/DeleteDialog.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
-export const GroupMembersList = () => {
-  const { group } = useValidatedParams(['group']);
+interface GroupMembersListProps {
+  members: App.Crm.Collections.Data.Responses.CollectionMemberRowData[];
+  isFetching: boolean;
+  group?: string;
+}
+
+export const GroupMembersList = ({ members, isFetching, group }: GroupMembersListProps) => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { mutate: deleteMember, isPending: isDeletingMember } = useDeleteGroupMember();
   const [openDeleteDialog, close, isOpen] = useModal(Modal.DeleteDialog);
   const [member, setMember] = useState('');
-  const { data: groupMembers, isFetching } = useGetGroupMembers({ group });
 
   const handleClickMember = useCallback(
     (member: App.Crm.Collections.Data.Responses.CollectionMemberRowData) => {
@@ -92,7 +96,7 @@ export const GroupMembersList = () => {
             'data-testid': 'group-members-list-table',
           },
         }}
-        data={groupMembers || []}
+        data={members}
         columns={columns}
         isLoading={isFetching}
         rowConfig={{

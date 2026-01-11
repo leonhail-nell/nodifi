@@ -6,20 +6,23 @@ import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useGetGroups, useModal } from '../../hooks';
+import { useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { TableActions } from '../NewCRM/TableActions.component';
 import { ArchiveGroupDialog } from './ArchiveGroupDialog.component';
 
-export const GroupsList = () => {
+export const GroupsList = ({
+  groups,
+  isFetching,
+}: {
+  groups: App.Crm.Collections.Data.Responses.CollectionRowData[];
+  isFetching: boolean;
+}) => {
   const navigate = useNavigate();
   const [selectedGroup, setSelectedGroup] = useState<App.Crm.Collections.Data.Responses.CollectionRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveGroupDialog);
-  const { data: groups, isFetching } = useGetGroups({
-    showArchived: 0,
-  });
 
   const handleClickGroup = useCallback(
     (group: App.Crm.Collections.Data.Responses.CollectionRowData) => navigate(`/groups/${group.id}`),
@@ -127,7 +130,7 @@ export const GroupsList = () => {
             'data-testid': 'groups-list-table',
           },
         }}
-        data={groups?.data || []}
+        data={groups}
         columns={columns}
         isLoading={isFetching}
         rowConfig={{
@@ -152,9 +155,9 @@ export const GroupsList = () => {
         }}
         itemsSelected={1}
         {...(groups &&
-          groups?.data.length > 0 && {
+          groups?.length > 0 && {
             selectAllAction: {
-              text: `Select all ${groups.data.length} items`,
+              text: `Select all ${groups.length} items`,
               buttonProps: { variant: 'text', color: 'primary', disabled: true },
               onClick: () => false,
             },

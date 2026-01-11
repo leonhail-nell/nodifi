@@ -1,5 +1,5 @@
 import { Button, Stack, Typography } from '@mui/material';
-import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { t } from '@nodifi/i18n';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
@@ -8,40 +8,15 @@ import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
-export const GroupApplicationsTable = () => {
-  const applications = [
-    {
-      id: '1',
-      description: 'Business Loan for Equipment',
-      assignedTo: 'John Doe',
-      status: NodifiEnumValuesApplicationStatus.New,
-      productType: EnumsApplicationsProductType.ChattelMortgageSSA,
-      lender: 'plenti',
-      lastUpdated: '2023-10-01',
-    },
-    {
-      id: '2',
-      description: 'Commercial Property Loan',
-      assignedTo: 'Jane Smith',
-      status: NodifiEnumValuesApplicationStatus.New,
-      productType: EnumsApplicationsProductType.ConsumerLoan,
-      lender: 'Aussie',
-      lastUpdated: '2023-09-15',
-    },
-    {
-      id: '3',
-      description: 'Working Capital Loan',
-      assignedTo: 'Mike Johnson',
-      status: NodifiEnumValuesApplicationStatus.New,
-      productType: EnumsApplicationsProductType.ChattelMortgageSSA,
-      lender: 'Prospa',
-      lastUpdated: '2023-08-20',
-    },
-  ];
-  const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.ApplicationRowData>();
+export const GroupApplicationsTable = ({
+  applications,
+}: {
+  applications: App.Crm.Collections.Data.Responses.ApplicationRowData[];
+}) => {
+  const columnHelper = createColumnHelper<App.Crm.Collections.Data.Responses.ApplicationRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.ApplicationRowData, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Collections.Data.Responses.ApplicationRowData, any>[]>(
     () => [
       columnHelper.accessor('description', {
         header: 'Purchase',
@@ -54,6 +29,7 @@ export const GroupApplicationsTable = () => {
       columnHelper.accessor('productType', {
         header: 'Product',
         size: 200,
+        cell: (context) => <Typography noWrap>{t(context.getValue(), { ns: 'applicationProductTypes' })}</Typography>,
       }),
       columnHelper.accessor('status', {
         header: 'Status & Stage',
@@ -112,7 +88,7 @@ export const GroupApplicationsTable = () => {
       <NodifiTable
         slotProps={{
           tableProps: {
-            'data-testid': 'applications-table',
+            'data-testid': 'group-applications-table',
           },
         }}
         data={applications}

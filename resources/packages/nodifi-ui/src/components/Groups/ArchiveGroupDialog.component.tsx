@@ -1,19 +1,43 @@
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Modal } from '../../constants';
-import { useModal } from '../../hooks';
+import { useArchiveGroup, useModal } from '../../hooks';
+import { useNotifications } from '../../providers';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 export const ArchiveGroupDialog = ({ group }: { group?: App.Crm.Collections.Data.Responses.CollectionRowData }) => {
   const [, close, isOpen] = useModal(Modal.ArchiveGroupDialog);
+  const { addNotification } = useNotifications();
+  const { mutate: archivedGroup, isPending } = useArchiveGroup();
 
   const handleClickArchive = useCallback(() => {
     if (!group) {
       console.error('No group provided');
       return;
     }
-    // TODO: implement archive group mutation
-  }, [group]);
+    archivedGroup(
+      {
+        group: group.id,
+        isArchived: group.isArchived,
+      },
+      {
+        onSuccess: () => {
+          addNotification({
+            title: `${group.name} ${group.isArchived ? 'un-archived' : 'archived'} successfully.`,
+            severity: 'success',
+          });
+          close();
+        },
+        onError: () => {
+          addNotification({
+            title: `Failed to ${group.isArchived ? 'un-archived' : 'archived'} ${group.name}.`,
+            severity: 'error',
+          });
+          close();
+        },
+      }
+    );
+  }, [group, archivedGroup, close, addNotification]);
 
   return (
     <BaseDialog
@@ -25,6 +49,7 @@ export const ArchiveGroupDialog = ({ group }: { group?: App.Crm.Collections.Data
         onClick: handleClickArchive,
         buttonProps: {
           variant: 'text',
+          loading: isPending,
         },
       }}
       secondaryAction={{

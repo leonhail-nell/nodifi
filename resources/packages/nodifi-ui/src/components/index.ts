@@ -636,6 +636,7 @@ export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelat
 export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';
 export { CreateGroupForm } from './Groups/CreateGroupForm.component';
 export { GroupMembersList } from './Groups/GroupMembersList.component';
+export { GroupOverviewContent } from './Groups/GroupOverviewContent.component';
 export { GroupsList } from './Groups/GroupsList.component';
 export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
@@ -656,8 +657,6 @@ export { DealsSummaryContent } from './NewCRM/DealsSummaryContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
-export { GroupOverviewContent } from './NewCRM/GroupOverviewContent.component';
-export { GroupTabs } from './NewCRM/GroupTabs.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { IndividualMarketingList } from './NewCRM/IndividualMarketingList.component';
 export { IndividualNotesList } from './NewCRM/IndividualNotesList.component';

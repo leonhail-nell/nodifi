@@ -1,45 +1,16 @@
 import { Button, Stack, Typography } from '@mui/material';
-import { EnumsApplicationsProductType } from '@nodifi/types';
+import { t } from '@nodifi/i18n';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
-export const GroupLoansTable = () => {
-  const data = [
-    {
-      id: '1',
-      description: 'Business Loan for Equipment',
-      assignedTo: 'John Doe',
-      productType: EnumsApplicationsProductType.ChattelMortgageSSA,
-      lender: 'plenti',
-      startDate: '2022-01-15',
-      maturityDate: '2025-01-15',
-    },
-    {
-      id: '1',
-      description: 'Business Loan for Equipment',
-      assignedTo: 'John Doe',
-      productType: EnumsApplicationsProductType.ChattelMortgageSSA,
-      lender: 'plenti',
-      startDate: '2022-01-15',
-      maturityDate: '2025-01-15',
-    },
-    {
-      id: '1',
-      description: 'Business Loan for Equipment',
-      assignedTo: 'John Doe',
-      productType: EnumsApplicationsProductType.ChattelMortgageSSA,
-      lender: 'plenti',
-      startDate: '2022-01-15',
-      maturityDate: '2025-01-15',
-    },
-  ];
-  const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.LoanRowData>();
+export const GroupLoansTable = ({ loans }: { loans: App.Crm.Collections.Data.Responses.LoanRowData[] }) => {
+  const columnHelper = createColumnHelper<App.Crm.Collections.Data.Responses.LoanRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.LoanRowData, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Collections.Data.Responses.LoanRowData, any>[]>(
     () => [
       columnHelper.accessor('description', {
         header: 'Purchase',
@@ -52,6 +23,7 @@ export const GroupLoansTable = () => {
       columnHelper.accessor('productType', {
         header: 'Product',
         size: 200,
+        cell: (context) => <Typography noWrap>{t(context.getValue(), { ns: 'applicationProductTypes' })}</Typography>,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
@@ -89,16 +61,16 @@ export const GroupLoansTable = () => {
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Loans</Typography>
         <Button variant={'text'} color={'info'}>
-          View all {`(${data.length})`}
+          View all {`(${loans.length})`}
         </Button>
       </Stack>
       <NodifiTable
         slotProps={{
           tableProps: {
-            'data-testid': 'loans-table',
+            'data-testid': 'group-loans-table',
           },
         }}
-        data={data}
+        data={loans}
         columns={columns}
         rowConfig={{ onClickRow: () => {} }}
       />

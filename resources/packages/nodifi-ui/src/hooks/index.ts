@@ -370,6 +370,7 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
 export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
 export { useAddGroupMember } from './useAddGroupMember';
+export { useArchiveGroup } from './useArchiveGroup';
 export { useArchiveIndividual } from './useArchiveIndividual';
 export { useCreateGroup } from './useCreateGroup';
 export { useCreateIndividual } from './useCreateIndividual';
@@ -379,6 +380,7 @@ export { useDeleteGroupMember } from './useDeleteGroupMember';
 export { useDeleteRelatedContact } from './useDeleteRelatedContact';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
 export { useGetDuplicateOrganisations } from './useGetDuplicateOrganisations';
+export { useGetGroup } from './useGetGroup';
 export { useGetGroupMembers } from './useGetGroupMembers';
 export { useGetGroups } from './useGetGroups';
 export { useGetIndividual } from './useGetIndividual';

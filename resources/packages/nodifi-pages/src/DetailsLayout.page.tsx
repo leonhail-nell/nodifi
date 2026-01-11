@@ -1,5 +1,6 @@
 import { Stack, useMediaQuery } from '@mui/material';
 import { applications, applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
@@ -7,6 +8,7 @@ import {
   DetailsPageTitle,
   DetailsTab,
   DetailsTabs,
+  groupsTabs,
   individualsTabs,
   organisationsTabs,
   PageContainer,
@@ -38,6 +40,7 @@ const DetailsLayout = (): ReactElement => {
       [applications.applications.path]: applicationTabs,
       [individuals.individuals.path]: individualsTabs,
       [organisations.organisations.path]: organisationsTabs,
+      [groups.groups.path]: groupsTabs,
     }),
     [applicationTabs]
   );

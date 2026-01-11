@@ -1,6 +1,7 @@
 import { Chip, Stack, styled, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications } from '@nodifi/paths/shared/applications.paths';
+import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { useMemo } from 'react';
@@ -8,6 +9,7 @@ import { useParams } from 'react-router-dom';
 import {
   useApplication,
   useBusinessOrCommercialLayoutRoute,
+  useGetGroup,
   useGetIndividual,
   useGetOrganisation,
   useRoleTree,
@@ -24,13 +26,14 @@ const StyledChip = styled(Chip)(() => ({
 }));
 
 export const DetailsPageTitle = () => {
-  const { application, individual, organisation } = useParams();
+  const { application, individual, organisation, group } = useParams();
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
   const { context } = useRouteHandle();
 
   const { data: applicationData } = useApplication(application);
   const { data: individualData } = useGetIndividual(individual);
   const { data: organisationData } = useGetOrganisation(organisation);
+  const { data: groupData } = useGetGroup(group);
   const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
 
   const detailsPageTitleData: {
@@ -70,8 +73,12 @@ export const DetailsPageTitle = () => {
         title: organisationData?.displayName || '',
         subtitle: `${organisationData?.legalEntityName} • ${organisationData?.abn} • ${organisationData?.acn || ''}`,
       },
+      [groups.groups.path]: {
+        title: groupData?.name || '',
+        subtitle: 'Group',
+      },
     };
-  }, [applicationData, roleTreeData, individualData, organisationData]);
+  }, [applicationData, roleTreeData, individualData, organisationData, groupData]);
 
   if (!context) {
     return null;
