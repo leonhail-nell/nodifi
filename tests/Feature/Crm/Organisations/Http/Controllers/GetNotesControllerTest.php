@@ -293,8 +293,8 @@ it('includes complete note data structure', function () {
                 'content' => 'Test content for the note',
                 'createdBy' => $note->createdBy->name,
                 'updatedBy' => $note->updatedBy?->name ?: '',
-                'createdAt' => '2025-11-11',
-                'updatedAt' => '2025-11-11',
+                'createdAt' => '2025-11-11 00:00:00+00:00',
+                'updatedAt' => '2025-11-11 00:00:00+00:00',
             ])
         );
 });

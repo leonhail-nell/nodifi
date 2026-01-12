@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Organisations\Http\Requests;
+namespace App\Crm\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 

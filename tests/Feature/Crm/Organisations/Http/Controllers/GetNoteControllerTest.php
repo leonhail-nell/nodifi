@@ -177,7 +177,7 @@ it('returns timestamps for note', function () {
         ->tap(fn ($response) => expect($response->json())
             ->createdAt->not->toBeNull()
             ->updatedAt->not->toBeNull()
-            ->createdAt->toBe('2025-11-11')
-            ->updatedAt->toBe('2025-11-11')
+            ->createdAt->toBe('2025-11-11 00:00:00+00:00')
+            ->updatedAt->toBe('2025-11-11 00:00:00+00:00')
         );
 });

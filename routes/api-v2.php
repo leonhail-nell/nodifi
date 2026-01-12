@@ -57,15 +57,7 @@ use App\Crm\Collections\Http\Controllers as Collections;
 use App\Crm\Deals\Http\Controllers as Deals;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
-use App\Crm\Individuals\Http\Controllers\ArchiveIndividualController;
-use App\Crm\Individuals\Http\Controllers\CreateIndividualController;
-use App\Crm\Individuals\Http\Controllers\GetDocumentsController;
-use App\Crm\Individuals\Http\Controllers\GetDuplicatesController;
-use App\Crm\Individuals\Http\Controllers\GetHomeController;
-use App\Crm\Individuals\Http\Controllers\GetIndividualController;
-use App\Crm\Individuals\Http\Controllers\GetIndividualsController;
-use App\Crm\Individuals\Http\Controllers\UnarchiveIndividualController;
-use App\Crm\Individuals\Http\Controllers\UpdateIndividualController;
+use App\Crm\Individuals\Http\Controllers as Individuals;
 use App\Crm\Organisations\Http\Controllers as Organisations;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\DocumentCollection\Http\Controllers\CustomerPortal as CustomerPortalDocumentCollection;
@@ -687,18 +679,24 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::middleware(RequireCrmAccess::class)->prefix('individuals')->name('individuals.')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Individual::class)->group(function () {
-            Route::get('/', GetIndividualsController::class)->name('index');
-            Route::get('duplicates', GetDuplicatesController::class)->name('duplicates');
+            Route::get('/', Individuals\GetIndividualsController::class)->name('index');
+            Route::get('duplicates', Individuals\GetDuplicatesController::class)->name('duplicates');
 
-            Route::post('/', CreateIndividualController::class)->name('store');
+            Route::post('/', Individuals\CreateIndividualController::class)->name('store');
 
             Route::prefix('{individual}')->group(function () {
-                Route::get('/', GetIndividualController::class)->name('show');
-                Route::patch('/', UpdateIndividualController::class)->name('update');
-                Route::get('home', GetHomeController::class)->name('home');
-                Route::post('archive', ArchiveIndividualController::class)->name('archive');
-                Route::post('unarchive', UnarchiveIndividualController::class)->name('unarchive');
-                Route::get('documents', GetDocumentsController::class)->name('documents');
+                Route::get('/', Individuals\GetIndividualController::class)->name('show');
+                Route::patch('/', Individuals\UpdateIndividualController::class)->name('update');
+                Route::get('home', Individuals\GetHomeController::class)->name('home');
+                Route::post('archive', Individuals\ArchiveIndividualController::class)->name('archive');
+                Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
+                Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
+
+                Route::get('notes', Individuals\GetNotesController::class)->name('notes.index');
+                Route::post('notes', Individuals\CreateNoteController::class)->name('notes.store');
+                Route::get('notes/{note:id}', Individuals\GetNoteController::class)->name('notes.show');
+                Route::patch('notes/{note:id}', Individuals\UpdateNoteController::class)->name('notes.update');
+                Route::delete('notes/{note:id}', Individuals\DeleteNoteController::class)->name('notes.destroy');
             });
         });
     });

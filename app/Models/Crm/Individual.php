@@ -10,6 +10,7 @@ use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Crm;
@@ -163,6 +164,14 @@ class Individual extends Model
             ->map(fn (Person $person) => $person->application)
             ->filter()
             ->values();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Note, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class);
     }
 
     public function notWonApplicationsAsApplicant(): Collection

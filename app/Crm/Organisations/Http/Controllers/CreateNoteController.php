@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Organisations\Http\Requests\SaveNoteRequest;
+use App\Crm\Http\Requests\SaveNoteRequest;
 use App\Models\Application\Note;
 use App\Models\Crm\Organisation;
 
