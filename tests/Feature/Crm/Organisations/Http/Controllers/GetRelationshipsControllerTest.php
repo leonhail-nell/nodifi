@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use App\Models\Application\Group;
+use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -12,17 +15,16 @@ use function Pest\Laravel\actingAs;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    $brokerGroup = Group::factory()
+    $this->brokerGroup = Group::factory()
         ->newcrm()
         ->create();
 
     $this->broker = $this->resolveActor('user');
-
-    $this->broker->groups()->attach($brokerGroup);
-    $this->broker->defaultGroup()->associate($brokerGroup);
+    $this->broker->groups()->attach($this->brokerGroup);
+    $this->broker->defaultGroup()->associate($this->brokerGroup);
 
     $this->organisation = Organisation::factory()
-        ->ownedByBrokerGroup($brokerGroup)
+        ->ownedByBrokerGroup($this->brokerGroup)
         ->create();
 });
 
@@ -109,18 +111,18 @@ it('can get organisation relationships', function () {
     // Test Ultimo Accounting's primary contact (Tony Ultimo)
     expect($response->json('relatedEntities.2.children.0'))
         ->entityType->toBe('Individual')
-        ->titlePrefix->toBe('Primary Contact')
+        ->titlePrefix->toBe('')
         ->title->toBe('Tony Ultimo')
-        ->titleSuffix->toBe('Key Contact')
+        ->titleSuffix->toBe('Primary Contact')
         ->subtitles->toContain('0400 000 000', 'tony.ultimo@email.test');
 
     // Test Professional Contacts
     // Ultimo Law as solicitor
     expect($response->json('professionalContacts.0'))
         ->entityType->toBe('Organisation')
-        ->titlePrefix->toBe('Solicitor for')
+        ->titlePrefix->toBe('')
         ->title->toBe('Ultimo Law Pty Ltd')
-        ->titleSuffix->toBe('')
+        ->titleSuffix->toBe('Solicitor')
         ->subtitles->toContain('Company', 'ABN 12 345 678 907', 'ACN 345 678 903')
         ->children->toBeArray()
         ->children->toHaveCount(2);
@@ -128,14 +130,14 @@ it('can get organisation relationships', function () {
     // Test Ultimo Law contacts
     expect($response->json('professionalContacts.0.children.0'))
         ->entityType->toBe('Individual')
-        ->titlePrefix->toBe('Primary Contact')
+        ->titlePrefix->toBe('')
         ->title->toBe('Kelly Ultimo')
-        ->titleSuffix->toBe('Key Contact')
+        ->titleSuffix->toBe('Primary Contact')
         ->subtitles->toContain('0400 000 000', 'kelly.ultimo@email.test');
 
     expect($response->json('professionalContacts.0.children.1'))
         ->entityType->toBe('Individual')
-        ->titlePrefix->toBe('Solicitor')
+        ->titlePrefix->toBe('')
         ->title->toBe('Olivia Johnson')
         ->titleSuffix->toBe('Solicitor')
         ->subtitles->toContain('0400 000 000', 'olivia.johnson@email.test');
@@ -143,9 +145,9 @@ it('can get organisation relationships', function () {
     // Ultimo Accounting as accountant
     expect($response->json('professionalContacts.1'))
         ->entityType->toBe('Organisation')
-        ->titlePrefix->toBe('Accountant for')
+        ->titlePrefix->toBe('')
         ->title->toBe('Ultimo Accounting Pty Ltd')
-        ->titleSuffix->toBe('')
+        ->titleSuffix->toBe('Accountant')
         ->subtitles->toContain('Company', 'ABN 12 345 678 906', 'ACN 345 678 902')
         ->children->toBeArray()
         ->children->toHaveCount(2);
@@ -153,15 +155,107 @@ it('can get organisation relationships', function () {
     // Test Ultimo Accounting contacts
     expect($response->json('professionalContacts.1.children.0'))
         ->entityType->toBe('Individual')
-        ->titlePrefix->toBe('Primary Contact')
+        ->titlePrefix->toBe('')
         ->title->toBe('Tony Ultimo')
-        ->titleSuffix->toBe('Key Contact')
+        ->titleSuffix->toBe('Primary Contact')
         ->subtitles->toContain('0400 000 000', 'tony.ultimo@email.test');
 
     expect($response->json('professionalContacts.1.children.1'))
         ->entityType->toBe('Individual')
-        ->titlePrefix->toBe('Accountant')
+        ->titlePrefix->toBe('')
         ->title->toBe('Liam Smith')
         ->titleSuffix->toBe('Accountant')
         ->subtitles->toContain('0400 000 000', 'liam.smith@email.test');
+});
+
+it('returns key individuals and primary contacts as children for professional contacts', function () {
+    $accountant = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $primaryContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $keyContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $keyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $notAKeyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    // Add the accountant to the organisation with a key individual.
+    AddCrmPart::make($this->brokerGroup)
+        ->add($accountant)
+        ->to($this->organisation)
+        ->as(Kinds\Part::accountant())
+        ->withKeyIndividuals($keyIndividual)
+        ->save();
+
+    // The key individual must also be in the part graph.
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyIndividual)
+        ->to($accountant)
+        ->as(Kinds\Part::accountant())
+        ->save();
+
+    AddCrmPart::make($this->brokerGroup)
+        ->add($notAKeyIndividual)
+        ->to($accountant)
+        ->as(Kinds\Part::accountant())
+        ->save();
+
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyContact)
+        ->to($accountant)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    AddCrmPart::make($this->brokerGroup)
+        ->add($primaryContact)
+        ->to($accountant)
+        ->as(Kinds\Part::keyContact())
+        ->withPriority(1)
+        ->save();
+
+    // $keyIndividual and $primaryContact should be returned as a child of $accountant.
+    $response = actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.organisations.relationships', [
+                'organisation' => $this->organisation->id,
+            ]),
+        )
+        ->assertOk();
+
+    expect($response->json('professionalContacts.0.children'))
+        ->toHaveCount(2);
+
+    expect($response->json('professionalContacts.0.children.0'))
+        ->nodeId->toBe($primaryContact->id);
+
+    expect($response->json('professionalContacts.0.children.1'))
+        ->nodeId->toBe($keyIndividual->id);
+
+    // $keyIndividual and $notAKeyIndividual should be returned as a professional contact of $accountant.
+    $response = actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.organisations.relationships', [
+                'organisation' => $accountant->id,
+            ]),
+        )
+        ->assertOk();
+
+    expect($response->json('professionalContacts'))
+        ->toHaveCount(2);
+
+    expect($response->json('professionalContacts.0'))
+        ->nodeId->toBe($keyIndividual->id);
+
+    expect($response->json('professionalContacts.1'))
+        ->nodeId->toBe($notAKeyIndividual->id);
 });

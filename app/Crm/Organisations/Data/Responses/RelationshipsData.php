@@ -40,7 +40,6 @@ class RelationshipsData extends Data
             professionalContacts: $organisation
                 ->childParts
                 ->filter(fn ($part) => in_array($part->kind_id, PartGroup::professionalContacts()))
-                ->filter(fn ($part) => $part->child instanceof Organisation)
                 ->map(fn ($part) => TreeData::fromProfessionalContact($part))
                 ->values()
                 ->all(),

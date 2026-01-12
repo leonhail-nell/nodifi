@@ -20,6 +20,9 @@ class AddCrmPart
 
     private ?int $priority = null;
 
+    /** @var string[] */
+    private ?array $keyIndividuals = null;
+
     public function __construct(private Group $group) {}
 
     public static function make(Group $group)
@@ -51,6 +54,13 @@ class AddCrmPart
     public function withPriority(int $priority): self
     {
         $this->priority = $priority;
+
+        return $this;
+    }
+
+    public function withKeyIndividuals(Individual ...$individuals): self
+    {
+        $this->keyIndividuals = array_column($individuals, 'id');
 
         return $this;
     }
@@ -95,6 +105,7 @@ class AddCrmPart
         $part = Part::forceCreate([
             'kind_id' => $this->part->value,
             'priority' => $this->priority,
+            'metadata->keyIndividuals' => $this->keyIndividuals ?: [],
         ]);
 
         $part

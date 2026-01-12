@@ -372,12 +372,14 @@ class OrganisationFactory extends Factory
                     ->add($ultimoLaw)
                     ->to($wineBrothers)
                     ->as(Kinds\Part::solicitor())
+                    ->withKeyIndividuals($oliviaJohnson)
                     ->save();
 
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
                     ->add($ultimoAccounting)
                     ->to($wineBrothers)
                     ->as(Kinds\Part::accountant())
+                    ->withKeyIndividuals($liamSmith)
                     ->save();
             });
     }

@@ -34,6 +34,7 @@ class Part extends Model implements FamResource
         'priority',
         'metadata->purpose',
         'metadata->consolidatedGroupName',
+        'metadata->keyIndividuals',
     ];
 
     /**

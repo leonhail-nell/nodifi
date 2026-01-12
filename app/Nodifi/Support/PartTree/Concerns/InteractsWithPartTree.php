@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 
 trait InteractsWithPartTree
 {
-    private function ownerFingerprint(Model $entity): string
+    private static function ownerFingerprint(Model $entity): string
     {
         return (string) match (true) {
             $entity instanceof Application => Application::class.$entity->id,
@@ -35,7 +35,7 @@ trait InteractsWithPartTree
     /**
      * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Part>
      */
-    private function parentPartsForModel(?Model $entity): Collection
+    private static function parentPartsForModel(?Model $entity): Collection
     {
         return match (true) {
             $entity instanceof Person,
@@ -53,7 +53,7 @@ trait InteractsWithPartTree
     /**
      * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Part>
      */
-    private function childPartsForModel(?Model $entity): Collection
+    private static function childPartsForModel(?Model $entity): Collection
     {
         return match (true) {
             $entity instanceof Loan,

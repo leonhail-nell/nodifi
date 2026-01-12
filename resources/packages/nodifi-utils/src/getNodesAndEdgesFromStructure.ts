@@ -20,7 +20,7 @@ type NodeData = {
   privacyStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   factFindStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   brokerAcknowledgementStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
-  meta?: App.Data.PartMetaData;
+  meta?: Pick<App.Data.PartMetaData, 'purpose' | 'consolidatedGroupName'>;
 };
 
 const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {

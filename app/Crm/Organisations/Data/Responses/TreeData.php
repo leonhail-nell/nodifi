@@ -10,6 +10,7 @@ use App\Models\Application\Part;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
 use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
 use App\Nodifi\Support\PartTree\PartGroup;
 use App\Nodifi\Support\PartTree\PartTree;
@@ -21,6 +22,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class TreeData extends Data
 {
+    use InteractsWithPartTree;
+
     public function __construct(
         public string $edgeId,
         public string $nodeId,
@@ -111,7 +114,7 @@ class TreeData extends Data
         $entity = $part->child;
 
         throw_unless(
-            $entity instanceof Organisation,
+            $entity instanceof Organisation || $entity instanceof Individual,
             new InvalidArgumentException(sprintf('Part `%s` must have a valid child.', $part->id)),
         );
 
@@ -119,18 +122,18 @@ class TreeData extends Data
             edgeId: $part->id,
             nodeId: $entity->id,
             entityType: EntityType::fromModel($entity),
-            titlePrefix: sprintf('%s for', Kinds\Part::from($part->kind_id ?: '')->label),
+            titlePrefix: '',
             title: $entity->display_name,
-            titleSuffix: '',
+            titleSuffix: Kinds\Part::from($part->kind_id ?: '')->label,
             subtitles: self::subtitles($entity),
-            children: $entity
-                ->childParts
-                ->filter(fn ($part) => $part->hasKind(
+            children: self::childPartsForModel($entity)
+                ->filter(fn ($child) => $child->hasKind(
                     ...PartGroup::primaryContacts(),
                     ...PartGroup::professionalContacts(),
                 ))
-                ->filter(fn ($part) => $part->child instanceof Individual)
-                ->map(fn ($part) => TreeData::fromPart($part))
+                ->filter(fn ($child) => $child->child instanceof Individual)
+                ->filter(fn ($child) => $child->priority === 1 || in_array($child->child?->id, $part->metadata->keyIndividuals))
+                ->map(fn ($child) => TreeData::fromPart($child))
                 ->values()
                 ->all(),
         );
@@ -149,14 +152,12 @@ class TreeData extends Data
             edgeId: $part->id,
             nodeId: $entity->id,
             entityType: EntityType::fromModel($entity),
-            titlePrefix: match (true) {
-                $part->isKeyContact() && $part->priority === 1 => 'Primary Contact',
-                $part->hasKind(Kinds\Part::accountant()),
-                $part->hasKind(Kinds\Part::solicitor()) => Kinds\Part::from($part->kind_id ?: '')->label,
-                default => '',
-            },
+            titlePrefix: '',
             title: $entity->display_name,
-            titleSuffix: Kinds\Part::from($part->kind_id ?: '')->label,
+            titleSuffix: match (true) {
+                $part->isKeyContact() && $part->priority === 1 => 'Primary Contact',
+                default => Kinds\Part::from($part->kind_id ?: '')->label,
+            },
             subtitles: self::subtitles($entity),
         );
     }

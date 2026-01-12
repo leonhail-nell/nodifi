@@ -133,8 +133,7 @@ final readonly class PartTree
      */
     public function mapAndReduce(callable $mapFn, callable $reduceFn): Collection
     {
-        return $this
-            ->childPartsForModel($this->root)
+        return self::childPartsForModel($this->root)
             ->filter(fn ($part) => blank($this->traversablePartKinds) || $part->hasKind(...$this->traversablePartKinds))
             ->map(fn ($rootPart) => $this->traverse(
                 part: $rootPart,
@@ -294,7 +293,7 @@ final readonly class PartTree
 
         // Detect if we have moved to another application or group's part tree.
         throw_if(
-            filled($part->child) && $this->ownerFingerprint($part->child) !== $this->ownerFingerprint($this->root),
+            filled($part->child) && self::ownerFingerprint($part->child) !== self::ownerFingerprint($this->root),
             PartTreeException::traversalBetweenUnrelatedTrees($part),
         );
 
@@ -321,8 +320,7 @@ final readonly class PartTree
         $visited[$this->root::class.$this->root->id] = true;
 
         // Process the children.
-        $traveller = $this
-            ->childPartsForModel($part->child)
+        $traveller = self::childPartsForModel($part->child)
             ->filter(fn ($part) => blank($this->traversablePartKinds) || in_array($part->kind_id, $this->traversablePartKinds))
             ->reduce(
                 fn ($acc, $child) => $reduceFn(
