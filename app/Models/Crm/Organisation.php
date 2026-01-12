@@ -14,6 +14,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Application\Kind;
+use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -126,6 +127,14 @@ class Organisation extends Model
     public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Note, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class);
     }
 
     public function isClient(): bool

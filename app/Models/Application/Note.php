@@ -20,9 +20,12 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
+use Mews\Purifier\Facades\Purifier;
 
 /**
- * @property-read \App\Models\Application\Application $application
+ * @property-read \App\Models\Application\Application|null $application
+ * @property string|null $html_content
  * @property-read \App\User $createdBy
  */
 #[ObservedBy(NoteObserver::class)]
@@ -65,18 +68,28 @@ class Note extends Model implements FamResource
 
     public function content(): Attribute
     {
-        // Strips html + emojis and surrogate pairs out due to field not supported with the utf8mb3 character set
-        return Attribute::set(fn ($value): ?string => is_string($value)
-            ? preg_replace(
-                '/[\x{10000}-\x{10FFFF}]/u',
-                '',
-                str_replace(
-                    ['<br>', '<br/>'],
-                    "\n",
-                    strip_tags($value, ['<br>', '<br/>'])
-                )
-            )
-            : $value
+        return Attribute::make(
+            get: fn ($value): ?string => is_null($value) ? null : Str::of($value)
+                ->stripHtml()
+                ->stripUnicode()
+                ->replace("\n ", "\n")
+                ->replace(" \n", "\n")
+                ->toString(),
+            set: fn ($value): ?string => is_null($value) ? null : Str::of($value)
+                ->stripHtml()
+                ->stripUnicode()
+                ->toString(),
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     */
+    public function htmlContent(): Attribute
+    {
+        return Attribute::get(fn () => is_null($this->getRawOriginal('content'))
+            ? null
+            : Str::squish(Purifier::clean($this->getRawOriginal('content'))),
         );
     }
 
@@ -88,8 +101,23 @@ class Note extends Model implements FamResource
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
+    public function updatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function scopePublic(Builder $query): void
     {
         $query->where('public', true);
+    }
+
+    public function setHtmlContentAttribute(string $value)
+    {
+        $this->setRawAttributes([
+            'content' => Str::squish(Purifier::clean($value)),
+        ]);
     }
 }

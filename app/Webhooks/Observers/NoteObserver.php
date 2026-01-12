@@ -24,7 +24,7 @@ final class NoteObserver extends ConditionalWebhookObserver
 
     public function created(Note $note): void
     {
-        WebhookSubscription::where('group_id', $note->application->referredBy?->defaultGroup?->id)
+        WebhookSubscription::where('group_id', $note->application?->referredBy?->defaultGroup?->id)
             // Explicitly exclude MyCRM entries
             ->whereNotNull('group_id')
             ->active()
@@ -47,7 +47,7 @@ final class NoteObserver extends ConditionalWebhookObserver
     {
         return
             $model->public &&
-            $model->application->isReferral() &&
+            $model->application?->isReferral() &&
             $model->application->referredBy?->defaultGroup;
     }
 }

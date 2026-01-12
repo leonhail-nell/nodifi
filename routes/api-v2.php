@@ -722,6 +722,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('{organisation}/entity-structure/add-relationship', Organisations\AddEntityStructureRelationshipController::class)->name('entity-structure.add-relationship');
             Route::get('{organisation}/relationships', Organisations\GetRelationshipsController::class)->name('relationships');
             Route::get('{organisation}/documents', Organisations\GetDocumentsController::class)->name('documents');
+
+            Route::get('{organisation}/notes', Organisations\GetNotesController::class)->name('notes.index');
+            Route::post('{organisation}/notes', Organisations\CreateNoteController::class)->name('notes.store');
+            Route::get('{organisation}/notes/{note:id}', Organisations\GetNoteController::class)->name('notes.show');
+            Route::patch('{organisation}/notes/{note:id}', Organisations\UpdateNoteController::class)->name('notes.update');
+            Route::delete('{organisation}/notes/{note:id}', Organisations\DeleteNoteController::class)->name('notes.destroy');
         });
     });
 

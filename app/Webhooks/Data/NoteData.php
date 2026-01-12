@@ -21,9 +21,9 @@ final class NoteData extends WebhookData
             createdAt: Date::now(),
             data: [
                 'id' => $note->id,
-                'referral_id' => $note->application->guid,
+                'referral_id' => $note->application?->guid,
                 'url' => route('client.referrals.notes.show', [
-                    'referral' => $note->application->guid,
+                    'referral' => $note->application?->guid,
                     'brokerNote' => $note->id,
                 ]),
             ]

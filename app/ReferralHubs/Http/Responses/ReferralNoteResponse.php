@@ -31,7 +31,7 @@ final class ReferralNoteResponse extends JsonResource
              *
              * @example 21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98
              */
-            'application_id' => $this->application->guid,
+            'application_id' => $this->application?->guid,
 
             /**
              * The name of the user that created the note
