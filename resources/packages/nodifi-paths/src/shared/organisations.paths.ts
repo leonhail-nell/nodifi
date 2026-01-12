@@ -6,6 +6,10 @@ export const organisations = {
       path: 'create',
       href: () => '/organisations/create' as const,
     },
+    duplicates: {
+      path: 'duplicates',
+      href: () => '/organisations/duplicates' as const,
+    },
     organisation: {
       path: ':organisation',
       href: (organisation: string) => `/organisations/${organisation}` as const,
