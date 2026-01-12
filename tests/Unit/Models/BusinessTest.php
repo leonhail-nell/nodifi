@@ -403,6 +403,14 @@ it('can play multiple roles on the part tree', function () {
         ->toEqualCanonicalizing([Kinds\Part::applicant(), Kinds\Part::specialPurposeVehicle()]);
 });
 
+it('identifies an orphaned business', function () {
+    $orphanedBusiness = Business::factory()->create();
+    $attachedBusiness = Business::factory()->primaryCompanyBusiness()->create();
+
+    expect($orphanedBusiness->isOrphan())->toBeTrue();
+    expect($attachedBusiness->isOrphan())->toBeFalse();
+});
+
 dataset('abnProvider', function () {
     yield 'No spaces' => ['89105230019'];
 

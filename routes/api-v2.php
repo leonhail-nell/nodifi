@@ -524,6 +524,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         Route::post('/individual', RoleTree\AddIndividualGuarantorToRoleTreeController::class)->name('individual.store');
                     });
 
+                    Route::prefix('orphans')->name('orphans.')->group(function () {
+                        Route::get('/', RoleTree\GetOrphansController::class)->name('index');
+                        Route::delete('/{id}', RoleTree\DeleteOrphanController::class)->name('destroy');
+                    });
+
                     Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
                     Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
                     Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');

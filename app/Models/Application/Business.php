@@ -398,6 +398,11 @@ class Business extends Model implements CanHaveInsights, FamResource
         $query->whereHas('parentParts');
     }
 
+    public function isOrphan(): bool
+    {
+        return $this->parentParts->isEmpty();
+    }
+
     public function isApplicant(): bool
     {
         return $this->parentParts->contains('kind_id', Kinds\Part::applicant());
