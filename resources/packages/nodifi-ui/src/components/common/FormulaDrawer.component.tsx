@@ -42,7 +42,6 @@ export const FormulaDrawer = () => {
       }}
       disableContentPadding
       size={BaseDrawerSizes.lg}
-      PaperProps={{ sx: { p: 0 } }}
     >
       <Stack>
         <Stack direction="row" spacing={1} sx={{ px: 3, pb: 2 }}>
