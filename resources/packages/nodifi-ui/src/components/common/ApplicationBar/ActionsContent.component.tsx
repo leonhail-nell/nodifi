@@ -139,6 +139,7 @@ export const ActionsContent = () => {
         'document-request',
         'client-portal-access',
         'generate-cpd-document',
+        'send-bid-document',
         'submit-via-api',
         'print-application',
         'change-application-type',
