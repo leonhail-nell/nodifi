@@ -24,6 +24,9 @@ export const useRemovePerson = () => {
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
       });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.forms.roleTree.orphans(application),
+      });
     },
   });
 };

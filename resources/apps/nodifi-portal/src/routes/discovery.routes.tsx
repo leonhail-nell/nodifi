@@ -432,6 +432,13 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
         lazy: async () =>
           await import('@nodifi/pages/Applications/Application/Commercial/NoPrimaryEntity.page').then(convertModule()),
       },
+      {
+        path: paths.applications.application.commercial.discovery.orphans.path,
+        lazy: async () =>
+          await import('@nodifi/pages/Applications/Application/Consumer/People/OrphanEntitiesIndex.page').then(
+            convertModule()
+          ),
+      },
     ],
   },
 ];

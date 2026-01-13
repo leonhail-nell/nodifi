@@ -285,6 +285,13 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
                 convertModule()
               ),
           },
+          {
+            path: paths.applications.application.business.entityStructure.orphans.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/Consumer/People/OrphanEntitiesIndex.page').then(
+                convertModule()
+              ),
+          },
         ],
       },
       {

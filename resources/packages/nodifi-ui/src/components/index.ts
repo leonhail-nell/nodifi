@@ -383,6 +383,9 @@ export { OtherBenefitsRow } from './Blocks/Income/OtherBenefitsRow.component';
 export { RentalIncomeRow } from './Blocks/Income/RentalIncomeRow.component';
 export { SelfEmployedRow } from './Blocks/Income/SelfEmployedRow.component';
 
+// Blocks > OrphanEntities components
+export { OrphanEntitiesTable } from './Blocks/OrphanEntities/OrphanEntitiesTable.component';
+
 // Blocks > People components
 export { AddressHistory } from './Blocks/People/AddressHistory.component';
 export { CitizenshipInformation } from './Blocks/People/CitizenshipInformation.component';
@@ -864,6 +867,7 @@ export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
 
 // common > Nodifi Table
+export { createActionDisplayColumn } from './common/NodifiTable/helpers/createActionDisplayColumn';
 export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createActionsDisplayColumn';
 export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
 export { NodifiTable } from './common/NodifiTable/NodifiTable.component';

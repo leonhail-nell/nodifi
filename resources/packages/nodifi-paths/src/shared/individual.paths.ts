@@ -20,6 +20,10 @@ export const individual = {
         path: 'create',
         href: (application?: string) => `/v2/applications/${application}/individual/people/create` as const,
       },
+      orphans: {
+        path: 'orphans',
+        href: (application?: string) => `/v2/applications/${application}/individual/people/orphans` as const,
+      },
     },
     income: {
       path: 'income',

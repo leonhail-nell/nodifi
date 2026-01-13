@@ -51,6 +51,13 @@ export const individualRoutes = ({ queryClient }: { queryClient: QueryClient }):
                 convertModule()
               ),
           },
+          {
+            path: paths.applications.application.individual.people.orphans.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/Consumer/People/OrphanEntitiesIndex.page').then(
+                convertModule()
+              ),
+          },
         ],
       },
       {

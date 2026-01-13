@@ -155,6 +155,10 @@ export const business = {
         href: (application?: string) =>
           `/v2/applications/${application}/business/entity-structure/add-primary-borrower`,
       },
+      orphans: {
+        path: 'orphans',
+        href: (application?: string) => `/v2/applications/${application}/business/entity-structure/orphans`,
+      },
     },
     references: {
       path: 'references',

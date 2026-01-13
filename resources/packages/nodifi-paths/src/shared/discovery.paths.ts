@@ -243,5 +243,9 @@ export const discovery = {
       path: 'no-primary-entity',
       href: (application?: string) => `/v2/applications/${application}/commercial/discovery/no-primary-entity` as const,
     },
+    orphans: {
+      path: 'orphans',
+      href: (application?: string) => `/v2/applications/${application}/commercial/discovery/orphans` as const,
+    },
   },
 } as const;

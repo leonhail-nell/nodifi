@@ -1,6 +1,7 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import Shuffle from '@mui/icons-material/Shuffle';
-import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { getNodeTitle } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
@@ -8,7 +9,7 @@ import { useNavigate, useParams } from 'react-router';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
 import { Modal } from '../../../constants';
-import { useDeleteNode, useModal } from '../../../hooks';
+import { useApplicationType, useDeleteNode, useModal, useOrphanEntities } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EditSpvDialog } from '../../Blocks/CommercialLending/Discovery/EditSpvDialog.component';
 import { RoleTree as RoleTreeBlock } from '../../Blocks/CommercialLending/Discovery/RoleTree.component';
@@ -27,6 +28,8 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data, isCustomerAccessDis
   const notifications = useNotifications();
   const deleteNode = useDeleteNode();
   const navigate = useNavigate();
+  const { data: orphans } = useOrphanEntities(application);
+  const { isCommercial } = useApplicationType();
   const [open] = useModal(Modal.ExistingEntitiesDrawer);
   const [openGuarantorUpdateDialog, closeGuarantorUpdateDialog, isGuarantorDialogOpen] = useModal(
     Modal.GuarantorUpdateDialog
@@ -101,27 +104,51 @@ export const RoleTreeFlow = ({ allowDeleteNode = true, data, isCustomerAccessDis
 
       <EntitySearchDrawer onSuccess={() => navigate('../../')} />
 
-      <Stack direction={'row'} spacing={1} justifyContent={'center'} alignItems={'center'} mt={5}>
-        <Typography variant="h6" onClick={handleEditPurpose} sx={{ cursor: isEditablePurpose ? 'pointer' : 'inherit' }}>
-          {title}
-        </Typography>
-        {isEditablePurpose && (
-          <IconButton
-            data-testid={'editSPVPurposeIcon'}
-            color={'info'}
+      <Stack direction={'row'} alignItems={'center'} mt={5} px={2}>
+        <Box flex={1} />
+        <Stack direction={'row'} spacing={1} justifyContent={'center'} alignItems={'center'}>
+          <Typography
+            variant="h6"
             onClick={handleEditPurpose}
-            disabled={isCustomerAccessDisabled}
+            sx={{ cursor: isEditablePurpose ? 'pointer' : 'inherit' }}
           >
-            <EditOutlined fontSize={'small'} />
-          </IconButton>
-        )}
-        {data?.kind.id === NodifiEnumKindsPart.Applicant && (
-          <Tooltip title={'Change Primary Entity'} placement={'top'}>
-            <IconButton color={'primary'} onClick={() => open()} disabled={isCustomerAccessDisabled}>
-              <Shuffle fontSize={'small'} />
+            {title}
+          </Typography>
+          {isEditablePurpose && (
+            <IconButton
+              data-testid={'editSPVPurposeIcon'}
+              color={'info'}
+              onClick={handleEditPurpose}
+              disabled={isCustomerAccessDisabled}
+            >
+              <EditOutlined fontSize={'small'} />
             </IconButton>
-          </Tooltip>
-        )}
+          )}
+          {data?.kind.id === NodifiEnumKindsPart.Applicant && (
+            <Tooltip title={'Change Primary Entity'} placement={'top'}>
+              <IconButton color={'primary'} onClick={() => open()} disabled={isCustomerAccessDisabled}>
+                <Shuffle fontSize={'small'} />
+              </IconButton>
+            </Tooltip>
+          )}
+        </Stack>
+        <Box flex={1} display={'flex'} justifyContent={'flex-end'}>
+          {orphans && orphans.length > 0 && (
+            <Button
+              variant={'light'}
+              color={'info'}
+              onClick={() =>
+                navigate(
+                  isCommercial
+                    ? paths.applications.application.commercial.discovery.orphans.href(application)
+                    : paths.applications.application.business.entityStructure.orphans.href(application)
+                )
+              }
+            >
+              {orphans.length} Unused Entities
+            </Button>
+          )}
+        </Box>
       </Stack>
 
       <Box

@@ -22,6 +22,7 @@ import {
 import { ReactNode, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useWindowSize } from '../../../hooks';
 import { calculateTableSizing } from './helpers/calculateTableSizing';
+import { ACTION_COLUMN_ID } from './helpers/createActionDisplayColumn';
 import { ACTIONS_COLUMN_ID } from './helpers/createActionsDisplayColumn';
 import { SELECTION_COLUMN_ID } from './helpers/createSelectionColumn';
 
@@ -213,7 +214,7 @@ export const NodifiTable = <TData,>({
   });
 
   const isSelectOrActionColumn = useCallback((id?: string) => {
-    if (id === SELECTION_COLUMN_ID || id === ACTIONS_COLUMN_ID) {
+    if (id === SELECTION_COLUMN_ID || id === ACTIONS_COLUMN_ID || id === ACTION_COLUMN_ID) {
       return true;
     }
     return false;
@@ -258,7 +259,8 @@ export const NodifiTable = <TData,>({
                   colSpan={header.colSpan}
                   noPadding={
                     header.column.columnDef.id === SELECTION_COLUMN_ID ||
-                    header.column.columnDef.id === ACTIONS_COLUMN_ID
+                    header.column.columnDef.id === ACTIONS_COLUMN_ID ||
+                    header.column.columnDef.id === ACTION_COLUMN_ID
                   }
                   hasTextOverflow={header.column.columnDef.meta?.textOverflow}
                   cellWidth={header.column.getSize()}
@@ -311,7 +313,8 @@ export const NodifiTable = <TData,>({
                       }
                       noPadding={
                         cell.column.columnDef.id === SELECTION_COLUMN_ID ||
-                        cell.column.columnDef.id === ACTIONS_COLUMN_ID
+                        cell.column.columnDef.id === ACTIONS_COLUMN_ID ||
+                        cell.column.columnDef.id === ACTION_COLUMN_ID
                       }
                       hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
                       hasClickHandler={!!rowConfig?.onClickRow}

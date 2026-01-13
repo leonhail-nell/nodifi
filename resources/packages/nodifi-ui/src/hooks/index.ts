@@ -313,6 +313,10 @@ export { useReference } from './ConsumerAsset/References/useReference';
 export { useReferences } from './ConsumerAsset/References/useReferences';
 export { useUpdateReference } from './ConsumerAsset/References/useUpdateReference';
 
+// Consumer Asset - RoleTree
+export { useDeleteOrphanEntity } from './ConsumerAsset/RoleTree/useDeleteOrphanEntity';
+export { useOrphanEntities } from './ConsumerAsset/RoleTree/useOrphanEntities';
+
 // Document Collection
 export { useCreateDocumentCollectionRequests } from './DocumentCollection/useCreateDocumentCollectionRequests';
 export { useDocumentCollectionClientExperienceDetails } from './DocumentCollection/useDocumentCollectionClientExperienceDetails';
