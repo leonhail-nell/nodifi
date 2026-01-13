@@ -285,6 +285,7 @@ class Individual extends Model
                     return $query->where(fn ($query) => $query
                         ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.$normalizedFilter.'%')
                         ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.$normalizedFilter.'%')
+                        ->orWhereRaw('CONCAT(LOWER(first_name), " ", LOWER(last_name)) LIKE ?', '%'.$normalizedFilter.'%')
                         ->orWhereLike('phone', '%'.$normalizedFilter.'%')
                         ->orWhereRaw('LOWER(email) LIKE ?', '%'.$normalizedFilter.'%')
                         ->orWhereRaw('LOWER(introducer_primary_email) LIKE ?', '%'.$normalizedFilter.'%')

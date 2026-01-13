@@ -31,4 +31,15 @@ enum EntityType: string
             ])),
         };
     }
+
+    /**
+     * @return class-string<\App\Models\Crm\Organisation|\App\Models\Crm\Individual>
+     */
+    public function toClass(): string
+    {
+        return match ($this) {
+            self::Organisation => Organisation::class,
+            self::Individual => Individual::class,
+        };
+    }
 }
