@@ -777,6 +777,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::delete('{relatedContact}', Deals\RemoveRelatedContactController::class)->name('destroy')
                     ->can('delete', 'relatedContact');
             });
+
+            Route::get('notes', Deals\GetNotesController::class)->name('notes.index');
+            Route::post('notes', Deals\CreateNoteController::class)->name('notes.store');
+            Route::get('notes/{brokerNote:id}', Deals\GetNoteController::class)->name('notes.show');
+            Route::patch('notes/{brokerNote:id}', Deals\UpdateNoteController::class)->name('notes.update');
+            Route::delete('notes/{brokerNote:id}', Deals\DeleteNoteController::class)->name('notes.destroy');
         });
     });
 

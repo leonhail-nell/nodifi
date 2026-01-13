@@ -27,9 +27,24 @@ describe(GetReferralNoteController::class, function () {
         ]);
 
         getJson(route('client.referrals.notes.show', [
-            'referral' => Application::factory()->create()->guid,
+            'referral' => $application->guid,
             'brokerNote' => $note->id,
         ]))->assertUnauthorized();
+    });
+
+    it('scopes to prevent access to incorrect referral', function () {
+        $application = Application::factory()->create();
+
+        $note = $application->brokerNotes()->create([
+            'created_by_id' => $this->resolveActor('user')->id,
+            'content' => 'Another really important note',
+            'public' => true,
+        ]);
+
+        getJson(route('client.referrals.notes.show', [
+            'referral' => Application::factory()->create()->guid,
+            'brokerNote' => $note->id,
+        ]))->assertNotFound();
     });
 
     it('rejects an authenticated user client token without the correct scope', function () {
@@ -86,7 +101,7 @@ describe(GetReferralNoteController::class, function () {
             ]), headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,
                 RequestHeader::NodifiUserId->value => $user->id,
-            ])->assertForbidden();
+            ])->assertNotFound();
     });
 
     it('allows an authenticated user with the correct scope to view an individual note', function () {

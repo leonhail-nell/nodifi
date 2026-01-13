@@ -53,7 +53,6 @@ use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\DefaultHeaders;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Models\Application\Application;
-use App\Models\Application\Note;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
 use App\ReferralHubs\Http\Controllers\CreateReferralNoteController;
 use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
@@ -120,10 +119,6 @@ Route::prefix('api')->group(function () {
 
                 Route::bind('referral', function ($referral): Application {
                     return Application::where('guid', $referral)->firstOrFail();
-                });
-
-                Route::bind('brokerNote', function (string $note): Note {
-                    return Note::findOrFail($note);
                 });
 
                 Route::prefix('{referral:guid}')->group(function () {
