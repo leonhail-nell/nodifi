@@ -91,4 +91,5 @@ export const Modal = {
   AddRelatedContactDrawer: 'add-related-contact-drawer',
   EditRelatedContactDrawer: 'edit-related-contact-drawer',
   AddMemberDrawer: 'add-member-drawer',
+  CreateOrEditOrganisationNoteDrawer: 'create-or-edit-organisation-note-drawer',
 } as const;

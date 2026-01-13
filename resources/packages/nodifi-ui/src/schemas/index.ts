@@ -36,6 +36,7 @@ export * from './CreateCoPilotApplication.schema';
 export * from './CreateCreditPaper.schema';
 export * from './CreateGroup.schema';
 export * from './CreateIndividual.schema';
+export * from './CreateOrEditNote.schema';
 export * from './CreateOrganization.schema';
 export * from './CreateReferral.schema';
 export * from './CreateReferralForm.schema';

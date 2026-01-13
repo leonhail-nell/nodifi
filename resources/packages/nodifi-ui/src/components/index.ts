@@ -630,6 +630,7 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { CreateOrEditNoteDrawer } from './common/CreateOrEditNoteDrawer.component';
 export { DetailsPageTitle } from './common/DetailsPageTitle.component';
 export { NotesTable } from './common/NotesTable.component';
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
