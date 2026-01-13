@@ -214,24 +214,35 @@ export const ApplicationsList = ({
     [filters.statuses?.value]
   );
 
-  const handleChipClick = useCallback((status: TypeOfEnumsApplicationsListStatus) => {
-    setFilters((prevFilters) => {
-      setPage(1);
+  const filteredStatuses = useCallback((statuses: string[] = []): string[] => {
+    if (statuses.includes(EnumsApplicationsListStatus.New)) {
+      return [...statuses, EnumsApplicationsListStatus.Draft];
+    }
 
-      const newStatuses = prevFilters.statuses?.value?.includes(status)
-        ? [...(prevFilters.statuses?.value || [])].filter((s) => s !== status)
-        : [...(prevFilters.statuses?.value || []), status];
-
-      return {
-        ...prevFilters,
-        statuses: {
-          ...prevFilters.statuses,
-          value: newStatuses,
-          active: newStatuses.length > 0,
-        },
-      };
-    });
+    return statuses.filter((status) => status !== EnumsApplicationsListStatus.Draft);
   }, []);
+
+  const handleChipClick = useCallback(
+    (status: TypeOfEnumsApplicationsListStatus) => {
+      setFilters((prevFilters) => {
+        setPage(1);
+
+        const newStatuses = prevFilters.statuses?.value?.includes(status)
+          ? [...(prevFilters.statuses?.value || [])].filter((s) => s !== status)
+          : [...(prevFilters.statuses?.value || []), status];
+
+        return {
+          ...prevFilters,
+          statuses: {
+            ...prevFilters.statuses,
+            value: filteredStatuses(newStatuses),
+            active: newStatuses.length > 0,
+          },
+        };
+      });
+    },
+    [filteredStatuses]
+  );
 
   const handleOwnerToggle = useCallback(() => {
     setFilters((prevFilters) => {
@@ -267,9 +278,13 @@ export const ApplicationsList = ({
       setFilters((prevFilter) => ({
         ...prevFilter,
         ...data,
+        statuses: {
+          ...data.statuses,
+          value: filteredStatuses(data.statuses?.value || []),
+        },
       }));
     },
-    [setFilters]
+    [setFilters, filteredStatuses]
   );
 
   const handleRequestSort = (_event: React.MouseEvent<unknown>, property: SortableFields) => {
@@ -282,6 +297,11 @@ export const ApplicationsList = ({
   const hasOwner = useMemo(
     () => filters.ownerUserFilter?.value?.includes(currentUser?.user?.id ?? '') || false,
     [currentUser?.user?.id, filters.ownerUserFilter?.value]
+  );
+
+  const applicationStatusChipOptions = useMemo(
+    () => Object.values(EnumsApplicationsListStatus).filter((status) => status !== EnumsApplicationsListStatus.Draft),
+    []
   );
 
   const isDesktop = useMediaQuery((theme) => theme.breakpoints.up('md'));
@@ -352,7 +372,7 @@ export const ApplicationsList = ({
       >
         {statusChips && (
           <Stack direction={'row'} spacing={1} sx={{ width: '100%', flexWrap: 'wrap' }}>
-            {Object.values(EnumsApplicationsListStatus).map((status: TypeOfEnumsApplicationsListStatus) => (
+            {applicationStatusChipOptions.map((status: TypeOfEnumsApplicationsListStatus) => (
               <Chip
                 key={`${status}-chip`}
                 component={'div'}

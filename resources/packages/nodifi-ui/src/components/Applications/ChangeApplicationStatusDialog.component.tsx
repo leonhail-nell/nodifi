@@ -6,7 +6,7 @@ import {
   TypeOfNodifiEnumValuesApplicationStage,
   TypeOfNodifiEnumValuesApplicationStatus,
 } from '@nodifi/types';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { DateFormat, EnablementApplicationStatusStageOptions, Modal } from '../../constants';
@@ -90,6 +90,16 @@ export const ChangeApplicationStatusDialog = () => {
     )();
   }, [handleSubmit, application, addNotification, changeApplicationStatus, close]);
 
+  const filteredValues = useMemo(() => {
+    if (data?.status !== NodifiEnumValuesApplicationStatus.Draft) {
+      return Object.values(NodifiEnumValuesApplicationStatus).filter(
+        (status) => status !== NodifiEnumValuesApplicationStatus.Draft
+      );
+    }
+
+    return Object.values(NodifiEnumValuesApplicationStatus);
+  }, [data?.status]);
+
   return (
     <BaseDialog
       title={'Change Application Status'}
@@ -142,7 +152,7 @@ export const ChangeApplicationStatusDialog = () => {
                     );
                   }}
                 >
-                  {Object.values(NodifiEnumValuesApplicationStatus).map((status) => (
+                  {filteredValues.map((status) => (
                     <MenuItem
                       key={status}
                       value={status}

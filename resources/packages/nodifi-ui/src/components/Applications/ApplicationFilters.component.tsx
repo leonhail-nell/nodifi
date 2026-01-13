@@ -1,5 +1,6 @@
 import { Autocomplete, InputAdornment, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { t } from '@nodifi/i18n';
 import { EnumsApplicationsListProduct, EnumsApplicationsListStatus } from '@nodifi/types';
 import { removeNonNumeric } from '@nodifi/utils';
 import { format } from 'date-fns';
@@ -137,15 +138,19 @@ export const ApplicationFilters = ({
           <Autocomplete
             id={id}
             slotProps={{ chip: { size: 'small' } }}
-            value={Object.entries(EnumsApplicationsListStatus).filter(([, value]) =>
-              filter.statuses.value.includes(value)
+            value={Object.entries(EnumsApplicationsListStatus).filter(
+              ([, value]) => filter.statuses.value.includes(value) && value !== EnumsApplicationsListStatus.Draft
             )}
             onChange={(_, val) =>
-              handleChangeFilters(ApplicationFilterFields.statuses, val?.map(([, value]) => value) || [])
+              handleChangeFilters(ApplicationFilterFields.statuses, val.map(([, value]) => value) ?? [])
             }
             isOptionEqualToValue={(option, value) => option[1] === value[1]}
-            options={Object.entries(EnumsApplicationsListStatus) ?? []}
-            getOptionLabel={(option) => option[0]}
+            options={
+              Object.entries(EnumsApplicationsListStatus).filter(
+                ([, value]) => value !== EnumsApplicationsListStatus.Draft
+              ) ?? []
+            }
+            getOptionLabel={(option) => t(`status.${option[1]}`, { ns: 'applications' })}
             renderInput={(params) => <TextField {...params} />}
             multiple
             selectOnFocus

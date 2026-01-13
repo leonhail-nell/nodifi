@@ -470,6 +470,7 @@ export default {
   applications: {
     status: {
       [EnumsApplicationsListStatus.Draft]: "Draft",
+      [EnumsApplicationsListStatus.New]: "New",
       [EnumsApplicationsListStatus.Submitted]: "Submitted",
       [EnumsApplicationsListStatus.Approved]: "Approved",
       [EnumsApplicationsListStatus.Review]: "Review",

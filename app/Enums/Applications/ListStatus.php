@@ -13,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum ListStatus: string
 {
+    case New = 'new';
+    
     case Draft = 'draft';
 
     case Review = 'review';
@@ -30,6 +32,7 @@ enum ListStatus: string
     public function toApplicationStatus(): ApplicationStatus
     {
         return match ($this) {
+            self::New => ApplicationStatus::new(),
             self::Draft => ApplicationStatus::draft(),
             self::Review => ApplicationStatus::review(),
             self::Submitted => ApplicationStatus::submitted(),
