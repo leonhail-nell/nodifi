@@ -631,6 +631,7 @@ export { IntegrationTable } from './IntegrationSettings/IntegrationTable.compone
 
 // New CRM components
 export { DetailsPageTitle } from './common/DetailsPageTitle.component';
+export { NotesTable } from './common/NotesTable.component';
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';
@@ -659,11 +660,8 @@ export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { IndividualMarketingList } from './NewCRM/IndividualMarketingList.component';
-export { IndividualNotesList } from './NewCRM/IndividualNotesList.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
-export { NotesList } from './NewCRM/NotesList.component';
-export { OrganisationNotesList } from './NewCRM/OrganisationNotesList.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { RelationshipsContent } from './NewCRM/Organisations/RelationshipsContent.component';

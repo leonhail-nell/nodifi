@@ -7,7 +7,7 @@ export const addressFieldFormSchema = z.object({
     .string()
     .max(40, { error: t('string.max', { ns: 'fields', field: 'Street Number', max: '40' }) })
     .optional(),
-  streetName: z.string(),
+  streetName: z.string().nullable(),
   streetType: z.string().max(50, { error: t('string.max', { ns: 'fields', field: 'Street Type', max: '50' }) }),
   suburb: z
     .string()

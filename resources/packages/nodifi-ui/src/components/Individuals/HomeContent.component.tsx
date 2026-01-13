@@ -52,7 +52,7 @@ export const HomeContent = () => {
           <PageAlert severity="warning" label={'This user is currently archived, to un-archive edit their details.'} />
         )}
         {!!birthdayMessage && <PageAlert severity="info" icon={<CakeOutlined />} label={birthdayMessage} />}
-        {!!duplicatesData && duplicatesData.length > 0 && (
+        {!!duplicatesData && duplicatesData.length > 1 && (
           <PageAlert
             severity="info"
             icon={<RecentActorsOutlined />}

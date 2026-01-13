@@ -163,6 +163,7 @@ type NodifiTableProps<TData> = {
   isLoading?: boolean;
   isFetchingNextPage?: boolean;
   isError?: boolean;
+  onScrollEnd?: (element: HTMLTableRowElement | null) => void;
   slotProps?: {
     tableProps?: Omit<TableProps, 'stickyHeader'> & {
       ['data-testid']?: string;
@@ -180,6 +181,7 @@ export const NodifiTable = <TData,>({
   isLoading = false,
   isError = false,
   showFooter = false,
+  onScrollEnd,
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const [rowSelection, setRowSelection] = useState({});
@@ -338,6 +340,12 @@ export const NodifiTable = <TData,>({
               <TableCell colSpan={columns.length} sx={{ textAlign: 'center', border: 'none' }}>
                 <CircularProgress size={35} />
               </TableCell>
+            </TableRow>
+          )}
+
+          {onScrollEnd && !isLoading && data.length > 0 && (
+            <TableRow ref={onScrollEnd} sx={{ height: 1 }}>
+              <TableCell colSpan={columns.length} sx={{ border: 'none', padding: 0, height: 1 }} />
             </TableRow>
           )}
 

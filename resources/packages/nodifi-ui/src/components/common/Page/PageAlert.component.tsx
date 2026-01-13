@@ -18,7 +18,7 @@ export const PageAlert = ({ label, primaryAction, ...rest }: PageAlertProps) => 
         {isValidElement(label) ? (
           label
         ) : (
-          <Typography variant={rest.variant === 'standard' ? 'body2' : 'small'} sx={{ color: 'white' }}>
+          <Typography variant={rest.variant === 'standard' ? 'body2' : 'small'} sx={{ color: 'inherit' }}>
             {label}
           </Typography>
         )}

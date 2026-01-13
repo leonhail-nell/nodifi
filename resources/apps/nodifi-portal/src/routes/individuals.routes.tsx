@@ -62,7 +62,7 @@ export const individualsRoutes = (): RouteObject[] => [
           },
           {
             path: paths.individuals.individual.notes.path,
-            lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Notes.page').then(convertModule()),
+            lazy: async () => await import('@nodifi/pages/Individuals/Notes.page').then(convertModule()),
           },
           {
             path: paths.individuals.individual.marketing.path,
