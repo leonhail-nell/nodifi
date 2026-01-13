@@ -11,7 +11,7 @@ import { individualRoutes } from './individual.routes';
 
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
-    handle: { context: paths.applications.path, showApplicationBar: true },
+    handle: { context: paths.applications.path, showApplicationBar: true, showTabs: true },
     path: `v2/applications/:application`,
     children: [
       {

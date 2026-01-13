@@ -17,15 +17,14 @@ import {
   useModal,
   useNotifications,
   useUpdateOrganisation,
-  useValidatedParams,
 } from '@nodifi/ui';
 import { getServerError } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const EditOrganisationDetails = () => {
-  const { id: organisation } = useValidatedParams('id');
+  const { organisation } = useParams();
   const { data: organisationData, isSuccess: isSuccessGetOrganisation } = useGetOrganisation(organisation);
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
@@ -94,8 +93,7 @@ const EditOrganisationDetails = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack title={'Back'} to={'../'} />
-        <PageTitle title={'Edit Details'} />
+        <PageTitle startAdornment={<NavigationBack title={'Back'} to={'../'} />} title={'Edit Details'} />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>

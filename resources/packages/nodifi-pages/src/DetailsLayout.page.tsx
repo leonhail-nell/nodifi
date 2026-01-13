@@ -29,7 +29,7 @@ const DetailsLayout = (): ReactElement => {
   const { data: applicationData } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
 
-  const { context } = useRouteHandle();
+  const { context, showTabs } = useRouteHandle();
   const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
   const applicationTabs = useApplicationTabs();
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
@@ -64,7 +64,7 @@ const DetailsLayout = (): ReactElement => {
         <DetailsPageTitle />
       </PageHeader>
 
-      {context && (
+      {context && showTabs && (
         <Stack
           direction="row"
           justifyContent="space-between"

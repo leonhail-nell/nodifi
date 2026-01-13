@@ -15,7 +15,7 @@ export const organisations = {
       href: (organisation: string) => `/organisations/${organisation}` as const,
       edit: {
         path: 'edit',
-        href: () => '/edit' as const,
+        href: (organisation: string) => `/organisations/${organisation}/edit` as const,
       },
       home: {
         path: 'home',

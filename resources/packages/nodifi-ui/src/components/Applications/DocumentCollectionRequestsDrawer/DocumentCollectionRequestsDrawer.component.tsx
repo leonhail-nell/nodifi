@@ -3,6 +3,7 @@ import { Alert, AlertTitle, Divider, Stack, Typography } from '@mui/material';
 import { EnumsApplicationsRoleType } from '@nodifi/types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import {
   useBusinesses,
@@ -11,7 +12,6 @@ import {
   useModal,
   usePeople,
   useUpdateDocumentCollectionRequests,
-  useValidatedParams,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { documentCollectionRequestsFormSchema, DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
@@ -22,7 +22,7 @@ import { DocumentCollectionRequestsExistingRequests } from './DocumentCollection
 import { DocumentCollectionRequestsRecipientField } from './DocumentCollectionRequestsRecipientField.component';
 
 export const DocumentCollectionRequestsDrawer = () => {
-  const { application } = useValidatedParams('application');
+  const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.DocumentCollectionRequestsDrawer);
   const { data: recipientData } = useGetDocumentCollectionRequests(application, isOpen);
   const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
@@ -191,6 +191,14 @@ export const DocumentCollectionRequestsDrawer = () => {
           severity: 'error',
         });
       }
+
+      if (!application) {
+        return addNotification({
+          title: 'Failed to update document request. Application not found.',
+          severity: 'error',
+        });
+      }
+
       handleSubmit(
         (data) => {
           updateDocumentCollectionRequests(

@@ -17,6 +17,7 @@ export const individualsRoutes = (): RouteObject[] => [
       },
       {
         lazy: async () => await import('@nodifi/pages/DetailsLayout.page').then(convertModule()),
+        handle: { showApplicationBar: true, showTabs: true },
         path: paths.individuals.individual.path,
         children: [
           {
@@ -25,6 +26,7 @@ export const individualsRoutes = (): RouteObject[] => [
               redirect(paths.individuals.individual.home.href(individual)),
           },
           {
+            handle: { showTabs: false },
             path: paths.individuals.individual.edit.path,
             lazy: async () =>
               await import('@nodifi/pages/Individuals/EditIndividualDetails.page').then(convertModule()),
@@ -51,7 +53,6 @@ export const individualsRoutes = (): RouteObject[] => [
               },
             ],
           },
-
           {
             path: paths.individuals.individual.relationships.path,
             lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Relationships.page').then(convertModule()),

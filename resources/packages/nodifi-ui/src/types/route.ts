@@ -22,10 +22,17 @@ export interface RouteHandle {
   showNavigation?: boolean;
 
   /**
+   * Controls DetailsLayout tabs visibility
+   * @default true - Tabs shown by default
+   */
+  showTabs?: boolean;
+
+  /**
    * Additional context for the route, useful for breadcrumbs or other UI elements
    */
   context?:
     | typeof paths.applications.path
+    | typeof paths.deals.path
     | typeof paths.individuals.path
     | typeof paths.organisations.path
     | typeof paths.groups.path;

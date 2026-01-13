@@ -6,9 +6,14 @@ import PersonAddAltOutlined from '@mui/icons-material/PersonAddAltOutlined';
 import SmsOutlined from '@mui/icons-material/SmsOutlined';
 import TaskOutlined from '@mui/icons-material/TaskOutlined';
 import { Box, Button, Stack, useMediaQuery } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import { applications } from '@nodifi/paths/shared/applications.paths';
+import { groups } from '@nodifi/paths/shared/groups.paths';
+import { individuals } from '@nodifi/paths/shared/individuals.paths';
+import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
-import { useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { EasingValue } from '../../../constants';
 import { useApplication, useRouteHandle } from '../../../hooks';
@@ -64,7 +69,7 @@ const applicationBarTabs = {
 } as const;
 
 export const ApplicationBar = () => {
-  const { application } = useParams();
+  const { application, individual, organisation, group } = useParams();
   const {
     applicationBarControl: { isApplicationBarOpen, handleOpenApplicationBar },
   } = useLayoutProvider();
@@ -82,9 +87,18 @@ export const ApplicationBar = () => {
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
       ],
-      [paths.individuals.path]: [applicationBarTabs.actions],
+      [paths.individuals.path]: [
+        applicationBarTabs.actions,
+        applicationBarTabs.marketing,
+        applicationBarTabs.scratch,
+        applicationBarTabs.sms,
+      ],
       [paths.organisations.path]: [applicationBarTabs.actions, applicationBarTabs.scratch],
       [paths.groups.path]: [applicationBarTabs.scratch],
+      [paths.deals.path]: [
+        ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
+        applicationBarTabs.actions,
+      ],
     }),
     [applicationData?.applicationFormType]
   );
@@ -114,6 +128,32 @@ export const ApplicationBar = () => {
     () => applicationData?.applicationFormType || 'individual',
     [applicationData]
   );
+
+  const handleDisableEditContext = useMemo(() => {
+    switch (context) {
+      case groups.groups.path:
+      case organisations.organisations.path:
+      case individuals.individuals.path:
+        return false;
+      case applications.applications.path:
+      default:
+        return applicationData?.applicationUserContext?.isEditApplicationDisabled;
+    }
+  }, [applicationData, context]);
+
+  const handleEditContext = useCallback(() => {
+    switch (context) {
+      case groups.groups.path:
+        return navigate(paths.groups.group.edit.href(group || ''));
+      case organisations.organisations.path:
+        return navigate(paths.organisations.organisation.edit.href(organisation || ''));
+      case individuals.individuals.path:
+        return navigate(paths.individuals.individual.edit.href(individual || ''));
+      case applications.applications.path:
+      default:
+        return navigate(paths.applications.application[applicationContext].href(application || ''));
+    }
+  }, [applicationContext, context, navigate, application, individual, organisation, group]);
 
   useBlocker(({ currentLocation, nextLocation }) => {
     if (!isLargeOrLarger && currentLocation.pathname !== nextLocation.pathname) {
@@ -213,17 +253,17 @@ export const ApplicationBar = () => {
                   mb={2}
                 >
                   <ApplicationAssignedTo />
-                  <ApplicationStageAndStatus />
+
+                  {context === applications.applications.path && <ApplicationStageAndStatus />}
+
                   <Box>
                     <Button
                       variant={'light'}
-                      onClick={() =>
-                        navigate(paths.applications.application[applicationContext].href(applicationData?.guid || ''))
-                      }
+                      onClick={handleEditContext}
                       sx={{ color: (theme) => theme.palette.primary.main, width: '100%' }}
-                      disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+                      disabled={handleDisableEditContext}
                     >
-                      Edit Application
+                      Edit {t(`${context}.singular`, { ns: 'context' })}
                     </Button>
                   </Box>
                 </Stack>

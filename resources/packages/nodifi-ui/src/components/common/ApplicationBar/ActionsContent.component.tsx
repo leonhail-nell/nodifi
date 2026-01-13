@@ -1,8 +1,11 @@
 import AccountBalanceOutlined from '@mui/icons-material/AccountBalanceOutlined';
+import AddOutlined from '@mui/icons-material/AddOutlined';
 import ApiOutlined from '@mui/icons-material/ApiOutlined';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
+import LinkOutlined from '@mui/icons-material/LinkOutlined';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import LockOutlined from '@mui/icons-material/LockOutlined';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
@@ -12,7 +15,9 @@ import SwapHorizOutlined from '@mui/icons-material/SwapHorizOutlined';
 import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined';
 import { Divider, Stack, StackProps, SvgIcon, SxProps, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
+import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
+import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import {
   EnablementEnumsComplianceDocumentType,
   EnumsApplicationsApplicationFormType,
@@ -29,6 +34,7 @@ import {
   useFeatureAccess,
   useModal,
   usePrintIndividualApplication,
+  useRouteHandle,
   useToggleApplicationLocked,
   useToggleFactFindAccess,
 } from '../../../hooks';
@@ -50,13 +56,16 @@ interface ActionButtonProps extends StackProps {
   icon: typeof SvgIcon;
   onClick: () => void;
   disabled?: boolean;
+  show?: boolean;
   tooltip?: string;
   labelSx?: SxProps;
   iconSx?: SxProps;
 }
 
 const ActionButton = memo(
-  ({ label, icon, onClick, disabled, tooltip, iconSx, labelSx, ...rest }: ActionButtonProps) => {
+  ({ label, icon, onClick, disabled, show = true, tooltip, iconSx, labelSx, ...rest }: ActionButtonProps) => {
+    if (!show) return null;
+
     const Icon = icon;
 
     return (
@@ -94,6 +103,7 @@ export const ActionsContent = () => {
   const { isCommercial } = useApplicationType();
   const { isAccessible, currentUser } = useFeatureAccess();
   const { isAfx, isNodifi } = usePlatformContext();
+  const { context } = useRouteHandle();
 
   const { data: applicationData } = useApplication(application);
   const { mutateAsync: printIndividualApplication, isPending: isPrintingIndividualPdf } =
@@ -119,6 +129,26 @@ export const ActionsContent = () => {
 
   const factFindLocked = useMemo(() => applicationData?.factFindLocked, [applicationData?.factFindLocked]);
 
+  const actionsByContext: {
+    [key: string]: string[];
+  } = useMemo(() => {
+    return {
+      [applicationsPaths.applications.path]: [
+        'send-privacy',
+        'bank-statements',
+        'document-request',
+        'client-portal-access',
+        'generate-cpd-document',
+        'submit-via-api',
+        'print-application',
+        'change-application-type',
+        'bugs-and-feedback',
+      ],
+      [individualsPaths.individuals.path]: ['new-application', 'new-referral', 'link-to-introducer'],
+      [organisationsPaths.organisations.path]: ['new-application', 'new-referral'],
+    };
+  }, []);
+
   const showCoPilot = useMemo(
     () => applicationData?.isCoPilot && !applicationData?.applicationUserContext?.isCoPilotReferredBy,
     [applicationData?.isCoPilot, applicationData?.applicationUserContext?.isCoPilotReferredBy]
@@ -127,38 +157,38 @@ export const ActionsContent = () => {
   const showFactFindToggle = useMemo(() => applicationData?.showFactFind ?? false, [applicationData?.showFactFind]);
 
   const showBankStatements = useMemo(
-    () => applicationData?.applicationUserContext?.isBankStatementsAvailable,
-    [applicationData?.applicationUserContext?.isBankStatementsAvailable]
+    () => !isCommercial && applicationData?.applicationUserContext?.isBankStatementsAvailable,
+    [isCommercial, applicationData?.applicationUserContext?.isBankStatementsAvailable]
   );
 
   const showFactFind = useMemo(
-    () => !currentUser?.user.features.clientPortal,
-    [currentUser?.user.features.clientPortal]
+    () => !isCommercial && !currentUser?.user.features.clientPortal,
+    [isCommercial, currentUser?.user.features.clientPortal]
   );
 
   const showDocumentCollection = useMemo(
-    () => applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
-    [applicationData?.applicationUserContext?.isDocumentCollectionAvailable]
+    () => !isCommercial && applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
+    [isCommercial, applicationData?.applicationUserContext?.isDocumentCollectionAvailable]
   );
 
   const showClientPortalAccess = useMemo(
-    () => currentUser?.user.features.clientPortal,
-    [currentUser?.user.features.clientPortal]
+    () => !isCommercial && currentUser?.user.features.clientPortal,
+    [isCommercial, currentUser?.user.features.clientPortal]
   );
 
   const showBrokerAcknowledgement = useMemo(
-    () => currentUser?.user?.defaultGroup?.showBrokerAcknowledgement && applicationData?.isCommercial,
-    [currentUser?.user?.defaultGroup?.showBrokerAcknowledgement, applicationData?.isCommercial]
+    () => isCommercial && currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
+    [isCommercial, currentUser?.user?.defaultGroup?.showBrokerAcknowledgement]
   );
 
   const showGenerateCPDDocument = useMemo(
-    () => applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd,
-    [applicationData?.complianceDocumentType]
+    () => !isCommercial && applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd,
+    [isCommercial, applicationData?.complianceDocumentType]
   );
 
   const showSendBIDDocument = useMemo(
-    () => applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid,
-    [applicationData?.complianceDocumentType]
+    () => !isCommercial && applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid,
+    [isCommercial, applicationData?.complianceDocumentType]
   );
 
   const showDirectIntegrations = useMemo(
@@ -170,11 +200,14 @@ export const ActionsContent = () => {
     () =>
       (isAfx &&
         applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
-        applicationData?.applicationUserContext?.isCoPilotReferredBy) ||
+        applicationData?.applicationUserContext?.isCoPilotReferredBy &&
+        !isCommercial) ||
       (!isAfx &&
         !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
-        !!currentUser?.user.defaultGroup?.canSubmitCoPilot),
+        !!currentUser?.user.defaultGroup?.canSubmitCoPilot &&
+        !isCommercial),
     [
+      isCommercial,
       isAfx,
       applicationData?.applicationFormType,
       applicationData?.applicationUserContext?.isCoPilotReferredBy,
@@ -232,7 +265,7 @@ export const ActionsContent = () => {
   }, [openFactFind]);
 
   const handleClientPortalAccess = useCallback(() => {
-    navigate(paths.applications.application.clientPortalConfiguration.href(application || ''));
+    navigate(applicationsPaths.applications.application.clientPortalConfiguration.href(application || ''));
   }, [navigate, application]);
 
   const handleSendPrivacyAndCreditGuide = useCallback(() => {
@@ -252,11 +285,11 @@ export const ActionsContent = () => {
   }, [openClientDocumentRequest]);
 
   const handleGenerateCpdd = useCallback(() => {
-    navigate(paths.applications.application.cpdd.href(application || ''));
+    navigate(applicationsPaths.applications.application.cpdd.href(application || ''));
   }, [navigate, application]);
 
   const handleSendBid = useCallback(() => {
-    navigate(paths.applications.application.bid.href(application || ''));
+    navigate(applicationsPaths.applications.application.bid.href(application || ''));
   }, [navigate, application]);
 
   const handleDirectSubmit = useCallback(async () => {
@@ -266,6 +299,28 @@ export const ActionsContent = () => {
       openDirectIntegrationDrawer();
     }
   }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported, applicationData?.guid, navigate]);
+
+  const handleCreateNewApplication = useCallback(() => {
+    // TODO: do this when working on the new create application page
+    console.log('handleCreateNewApplication');
+  }, []);
+
+  const handleCreateNewReferral = useCallback(() => {
+    // TODO: do this when working on the new create application page
+    console.log('handleCreateNewReferral');
+  }, []);
+
+  const handleLinkToIntroducer = useCallback(() => {
+    // TODO: there is a separate ticket for this NDPT-24910
+    console.log('handleLinkToIntroducer');
+  }, []);
+
+  const contextNeedsAction = useCallback(
+    (action: string) => {
+      return context ? actionsByContext[context]?.includes(action) : false;
+    },
+    [context, actionsByContext]
+  );
 
   return (
     <Stack spacing={2.5}>
@@ -331,145 +386,135 @@ export const ActionsContent = () => {
       )}
 
       <Stack>
-        {isCommercial ? (
-          <>
-            <ActionButton
-              label={applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}
-              icon={PrivacyTipOutlined}
-              disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
-              onClick={handleSendPrivacyAndCreditGuide}
-            />
+        <ActionButton
+          label={'New Application'}
+          icon={AddOutlined}
+          onClick={handleCreateNewApplication}
+          show={contextNeedsAction('new-application')}
+        />
 
-            {showBrokerAcknowledgement && (
-              <ActionButton
-                label={'Send Broker Acknowledgement'}
-                icon={DescriptionOutlined}
-                onClick={handleGenerateBrokerAcknowledgement}
-              />
-            )}
+        <ActionButton
+          label={'New Referral'}
+          icon={ForwardToInboxOutlined}
+          onClick={handleCreateNewReferral}
+          show={contextNeedsAction('new-referral')}
+        />
 
-            <Divider />
+        <ActionButton
+          label={'Link to Introducer'}
+          icon={LinkOutlined}
+          onClick={handleLinkToIntroducer}
+          show={contextNeedsAction('link-to-introducer')}
+        />
 
-            <ActionButton
-              label={'Change Application Type'}
-              icon={SwapHorizOutlined}
-              onClick={handleChangeApplicationType}
-              disabled={applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled}
-            />
+        <ActionButton
+          label={isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}
+          icon={PrivacyTipOutlined}
+          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+          onClick={handleSendPrivacyAndCreditGuide}
+          show={contextNeedsAction('send-privacy')}
+        />
 
-            <ActionButton
-              label={'Bugs and Feedback'}
-              labelSx={{ color: 'info.main' }}
-              icon={BugReportOutlined}
-              iconSx={{ color: 'info.main' }}
-              onClick={handleRedirectBugReport}
-            />
-          </>
-        ) : (
-          <>
-            <ActionButton
-              label={applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}
-              icon={PrivacyTipOutlined}
-              disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
-              onClick={handleSendPrivacyAndCreditGuide}
-            />
+        <ActionButton
+          label={'Bank Statements'}
+          icon={AccountBalanceOutlined}
+          disabled={applicationData?.applicationUserContext?.isBankStatementsDisabled}
+          onClick={handleSendBankStatementRequest}
+          show={contextNeedsAction('bank-statements') && showBankStatements}
+        />
 
-            {showBankStatements && (
-              <ActionButton
-                label={'Bank Statements'}
-                icon={AccountBalanceOutlined}
-                disabled={applicationData?.applicationUserContext?.isBankStatementsDisabled}
-                onClick={handleSendBankStatementRequest}
-              />
-            )}
+        <ActionButton
+          label={'Fact Find'}
+          icon={QuizOutlined}
+          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+          onClick={handleSendFactFind}
+          show={contextNeedsAction('fact-find') && showFactFind}
+        />
 
-            {showFactFind && (
-              <ActionButton
-                label={'Fact Find'}
-                icon={QuizOutlined}
-                disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
-                onClick={handleSendFactFind}
-              />
-            )}
+        <ActionButton
+          label={'Document Request'}
+          icon={UploadFileOutlined}
+          disabled={applicationData?.applicationUserContext?.isDocumentCollectionDisabled}
+          onClick={handleClientDocumentRequest}
+          {...(applicationData?.applicationUserContext?.isDocumentCollectionDisabled
+            ? { tooltip: 'Application status is Closed' }
+            : {})}
+          show={contextNeedsAction('document-request') && showDocumentCollection}
+        />
 
-            {showDocumentCollection && (
-              <ActionButton
-                label={'Document Request'}
-                icon={UploadFileOutlined}
-                disabled={applicationData?.applicationUserContext?.isDocumentCollectionDisabled}
-                onClick={handleClientDocumentRequest}
-                {...(applicationData?.applicationUserContext?.isDocumentCollectionDisabled
-                  ? { tooltip: 'Application status is Closed' }
-                  : {})}
-              />
-            )}
+        <ActionButton
+          label={'Client Portal Access'}
+          icon={QuizOutlined}
+          onClick={handleClientPortalAccess}
+          show={contextNeedsAction('client-portal-access') && showClientPortalAccess}
+        />
 
-            {showClientPortalAccess && (
-              <ActionButton label={'Client Portal Access'} icon={QuizOutlined} onClick={handleClientPortalAccess} />
-            )}
+        <ActionButton
+          label={'Send Broker Acknowledgement'}
+          icon={DescriptionOutlined}
+          onClick={handleGenerateBrokerAcknowledgement}
+          show={contextNeedsAction('send-broker-acknowledgement') && showBrokerAcknowledgement}
+        />
 
-            {showBrokerAcknowledgement && (
-              <ActionButton
-                label={'Send Broker Acknowledgement'}
-                icon={DescriptionOutlined}
-                onClick={handleGenerateBrokerAcknowledgement}
-              />
-            )}
+        <ActionButton
+          label={'Generate CPD Document'}
+          icon={DescriptionOutlined}
+          onClick={handleGenerateCpdd}
+          show={contextNeedsAction('generate-cpd-document') && showGenerateCPDDocument}
+        />
 
-            {showGenerateCPDDocument && (
-              <ActionButton label={'Generate CPD Document'} icon={DescriptionOutlined} onClick={handleGenerateCpdd} />
-            )}
+        <ActionButton
+          label={'Send BID Document'}
+          icon={DescriptionOutlined}
+          onClick={handleSendBid}
+          show={contextNeedsAction('send-bid-document') && showSendBIDDocument}
+        />
 
-            {showSendBIDDocument && (
-              <ActionButton label={'Send BID Document'} icon={DescriptionOutlined} onClick={handleSendBid} />
-            )}
+        <ActionButton
+          label={'Submit via API'}
+          icon={ApiOutlined}
+          onClick={handleDirectSubmit}
+          disabled={applicationData?.closed}
+          tooltip={applicationData?.closed ? 'Application status is Closed' : ''}
+          show={contextNeedsAction('submit-via-api') && showDirectIntegrations}
+        />
 
-            {showDirectIntegrations && (
-              <ActionButton
-                label={'Submit via API'}
-                icon={ApiOutlined}
-                onClick={handleDirectSubmit}
-                disabled={applicationData?.closed}
-                tooltip={applicationData?.closed ? 'Application status is Closed' : ''}
-              />
-            )}
+        <ActionButton
+          label={'Print Application'}
+          icon={isPrintingIndividualPdf ? DownloadOutlined : PrintOutlined}
+          onClick={handleNewPrintApplication}
+          show={contextNeedsAction('print-application') && !isCommercial}
+        />
 
-            <ActionButton
-              label={'Print Application'}
-              icon={isPrintingIndividualPdf ? DownloadOutlined : PrintOutlined}
-              onClick={handleNewPrintApplication}
-            />
+        {context === applicationsPaths.applications.path && <Divider />}
 
-            <Divider />
+        <ActionButton
+          label={'Change Application Type'}
+          icon={SwapHorizOutlined}
+          onClick={handleChangeApplicationType}
+          disabled={
+            applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled ||
+            applicationData?.applicationUserContext?.isEditApplicationDisabled
+          }
+          show={contextNeedsAction('change-application-type')}
+        />
 
-            <ActionButton
-              label={'Change Application Type'}
-              icon={SwapHorizOutlined}
-              onClick={handleChangeApplicationType}
-              disabled={
-                applicationData?.applicationUserContext?.isChangeApplicationTypeDisabled ||
-                applicationData?.applicationUserContext?.isEditApplicationDisabled
-              }
-            />
+        <ActionButton
+          label={'Submit Co-Pilot Application'}
+          icon={DescriptionOutlined}
+          onClick={handleSubmitCoPilotApplication}
+          disabled={disableSubmitCoPilotApplication}
+          show={contextNeedsAction('submit-copilot-application') && showSubmitCoPilotApplication}
+        />
 
-            {showSubmitCoPilotApplication && (
-              <ActionButton
-                label={'Submit Co-Pilot Application'}
-                icon={DescriptionOutlined}
-                onClick={handleSubmitCoPilotApplication}
-                disabled={disableSubmitCoPilotApplication}
-              />
-            )}
-
-            <ActionButton
-              label={'Bugs and Feedback'}
-              labelSx={{ color: 'info.main' }}
-              icon={BugReportOutlined}
-              iconSx={{ color: 'info.main' }}
-              onClick={handleRedirectBugReport}
-            />
-          </>
-        )}
+        <ActionButton
+          label={'Bugs and Feedback'}
+          labelSx={{ color: 'info.main' }}
+          icon={BugReportOutlined}
+          iconSx={{ color: 'info.main' }}
+          onClick={handleRedirectBugReport}
+          show={contextNeedsAction('bugs-and-feedback')}
+        />
       </Stack>
 
       <ChangeApplicationTypeDialog

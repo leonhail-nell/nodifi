@@ -646,4 +646,26 @@ export default {
         "Commercial Asset",
     },
   },
+  context: {
+    ["applications"]: {
+      singular: "Application",
+      plural: "Applications",
+    },
+    ["deals"]: {
+      singular: "Deal",
+      plural: "Deals",
+    },
+    ["individuals"]: {
+      singular: "Individual",
+      plural: "Individuals",
+    },
+    ["organisations"]: {
+      singular: "Organisation",
+      plural: "Organisations",
+    },
+    ["groups"]: {
+      singular: "Group",
+      plural: "Groups",
+    },
+  },
 } as const;
