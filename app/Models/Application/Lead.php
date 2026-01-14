@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property-read string $lead_name
  */
-#[ObservedBy(LeadObserver::class)]
+#[ObservedBy([LeadObserver::class])]
 class Lead extends Model implements FamResource
 {
     use CastsEnums;

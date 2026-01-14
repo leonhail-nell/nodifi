@@ -22,6 +22,7 @@ class Webhook extends JsonResource
              * @example 387015028766502912
              */
             'id' => $this->id,
+
             /**
              * The owning user id of the webhook
              *
@@ -29,7 +30,8 @@ class Webhook extends JsonResource
              *
              * @example 387015025037766656
              */
-            'owner_user_id' => $this->user_id,
+            'userId' => $this->user_id,
+
             /**
              * The owning group id webhook created
              *
@@ -37,7 +39,8 @@ class Webhook extends JsonResource
              *
              * @example 387015027390771200
              */
-            'group_id' => $this->group_id,
+            'groupId' => $this->group_id,
+
             /**
              * The events this webhook is subscribed to
              *
@@ -46,6 +49,7 @@ class Webhook extends JsonResource
              * @example ["applications.updated"]
              */
             'events' => $this->events,
+
             /**
              * The url this webhook will send calls to
              *

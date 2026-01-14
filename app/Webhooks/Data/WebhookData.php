@@ -22,6 +22,6 @@ abstract class WebhookData extends Data
         public WebhookEventType $type,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public CarbonInterface $createdAt,
-        public array $data,
+        public $data,
     ) {}
 }

@@ -6,7 +6,9 @@ namespace App\Webhooks\Enums;
 
 enum WebhookEvent: string
 {
-    case ReferralUpdated = 'referrals.updated';
+    case ReferralUpdated = 'referral.updated';
 
-    case NoteCreated = 'notes.created';
+    case NoteCreated = 'note.created';
+
+    case LeadCreated = 'lead.created';
 }

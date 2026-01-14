@@ -16,9 +16,6 @@ use Illuminate\Http;
 #[Group('Leads')]
 class CreateLeadController extends Controller
 {
-    /**
-     * Create a Lead.
-     */
     #[
         HeaderParameter(
             name: RequestHeader::NodifiGroupId->value,
@@ -35,6 +32,9 @@ class CreateLeadController extends Controller
             example: 1032149333775630336
         )
     ]
+    /**
+     * Create a Lead
+     */
     public function __invoke(CreateLeadRequest $request, CreateLead $createLead): CreateLeadResponse
     {
         abort_if(! $lead = $createLead($request->dto()), Http\Response::HTTP_UNPROCESSABLE_ENTITY);

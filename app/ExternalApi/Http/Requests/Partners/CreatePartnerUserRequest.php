@@ -27,6 +27,7 @@ class CreatePartnerUserRequest extends ClientTokenRequest
         return [
             /**
              * Unique external identifier for the user within the partner organisation.
+             *
              * @example "USER-001"
              */
             'externalId' => [
@@ -37,6 +38,7 @@ class CreatePartnerUserRequest extends ClientTokenRequest
 
             /**
              * The user's first name.
+             *
              * @example "John"
              */
             'firstName' => [
@@ -47,6 +49,7 @@ class CreatePartnerUserRequest extends ClientTokenRequest
 
             /**
              * The user's last name.
+             *
              * @example "Smith"
              */
             'lastName' => [
@@ -57,6 +60,7 @@ class CreatePartnerUserRequest extends ClientTokenRequest
 
             /**
              * The user's email address.
+             *
              * @example "john.smith@example.com"
              */
             'email' => [
@@ -66,6 +70,7 @@ class CreatePartnerUserRequest extends ClientTokenRequest
 
             /**
              * The user's mobile phone number.
+             *
              * @example "+61412345678"
              */
             'mobile' => [

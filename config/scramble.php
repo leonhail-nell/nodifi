@@ -82,11 +82,11 @@ return [
     'middleware' => [
         \App\Http\Middleware\ResolvePlatformContext::class,
         'web',
+        \App\Http\Middleware\AddWebhooksToOpenApiResponse::class,
     ],
 
     'extensions' => [
         SecurityOperationExtension::class,
         LaravelPassportOperationExtension::class,
-        \App\Scramble\CallbackExtension::class,
     ],
 ];

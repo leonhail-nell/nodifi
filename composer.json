@@ -47,7 +47,7 @@
     "brick/money": "^0.10.0",
     "brick/phonenumber": "^0.5.0",
     "cloudcreativity/laravel-json-api": "dev-1.x-php84",
-    "dedoc/scramble": "^0.12.8",
+    "dedoc/scramble": "^0.13",
     "dompdf/dompdf": "^2.0.8",
     "flat3/lodata": "5.33.7",
     "flynsarmy/csv-seeder": "^2.0",

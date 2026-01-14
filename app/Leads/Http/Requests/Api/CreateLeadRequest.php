@@ -104,7 +104,7 @@ class CreateLeadRequest extends ClientTokenRequest
              * @example 51 824 753 556
              */
             'business_abn' => [
-                'abn',
+                new Abn(),
             ],
             /**
              * Postcode of the client

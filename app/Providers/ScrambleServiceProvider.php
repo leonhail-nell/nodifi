@@ -7,6 +7,9 @@ namespace App\Providers;
 use App\Enums\ClientApi\Scope;
 use App\Enums\Platform;
 use App\ExternalApi\Enums\PartnerScopes;
+use App\Webhooks\Services\WebhookDiscoveryService;
+use App\Webhooks\Services\WebhookOpenApiFormatter;
+use App\Webhooks\Services\WebhookSchemaExtractor;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
@@ -18,6 +21,12 @@ class ScrambleServiceProvider extends ServiceProvider
 {
     public function register()
     {
+        $this->app->singleton(WebhookSchemaExtractor::class);
+        $this->app->singleton(WebhookDiscoveryService::class);
+        $this->app->singleton(WebhookOpenApiFormatter::class, function ($app) {
+            return new WebhookOpenApiFormatter($app->make(WebhookSchemaExtractor::class));
+        });
+
         config()->set('scramble.ui.title', match ($this->platform()) {
             Platform::Afx => 'Asset Finance Exchange',
             default => 'Nodifi'
@@ -48,12 +57,12 @@ class ScrambleServiceProvider extends ServiceProvider
                 'api/client/referrals',
             ],
             default => [
+                'api/partners',
                 'api/v2/client/leads',
                 'api/client/lixi/applications',
                 'api/client/documents/credit-guide',
                 'api/client/documents/privacy-disclosure',
                 'api/partners',
-                'oauth/token',
             ]
         };
 
@@ -82,7 +91,12 @@ class ScrambleServiceProvider extends ServiceProvider
                 $document->secure(
                     SecurityScheme::http('bearer')
                 );
-            })->afterOpenApiGenerated(function ($data) {});
+            })->afterOpenApiGenerated(function ($openApi) {
+                // Add webhooks to the OpenAPI document by modifying the toArray output
+                // Since Scramble's OpenApi class doesn't have a webhooks property,
+                // we need to use middleware to add it to the JSON response
+                // This hook is kept for potential future use when Scramble adds webhook support
+            });
     }
 
     private function platform(): Platform

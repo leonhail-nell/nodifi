@@ -10,7 +10,7 @@ use Laravel\Passport\Guards\TokenGuard;
 
 trait HasTokenClient
 {
-    protected function client(): Client
+    public function client(): Client
     {
         /** @var \App\Models\Passport\Client */
         $client = $this->guard()->client();

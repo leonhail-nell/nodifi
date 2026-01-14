@@ -12,7 +12,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class CreateLeadResponse extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         return [
             /**
@@ -39,7 +39,7 @@ class CreateLeadResponse extends JsonResource
              */
             'external_id' => $this->external_id ?: null,
             /**
-             * The id pf the Lead in NodifiCRM
+             * The id of the Lead in the CRM
              *
              * @var string
              *

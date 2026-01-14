@@ -15,4 +15,6 @@ enum WebhookResource: string
     case Individual = 'individual';
 
     case Organisation = 'organisation';
+
+    case Lead = 'lead';
 }

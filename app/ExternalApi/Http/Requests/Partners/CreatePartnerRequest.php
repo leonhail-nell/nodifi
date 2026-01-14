@@ -17,6 +17,7 @@ class CreatePartnerRequest extends ClientTokenRequest
             /**
              * Unique external identifier for the partner organisation.
              * Used to reference the partner in external systems.
+             *
              * @example "PARTNER-001"
              */
             'externalId' => [
@@ -26,6 +27,7 @@ class CreatePartnerRequest extends ClientTokenRequest
 
             /**
              * The display name of the partner organisation.
+             *
              * @example "Acme Finance Brokers"
              */
             'name' => [
