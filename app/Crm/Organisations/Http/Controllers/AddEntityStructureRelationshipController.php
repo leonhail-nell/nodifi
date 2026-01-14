@@ -21,20 +21,20 @@ class AddEntityStructureRelationshipController
         Organisation $organisation,
         AddEntityStructureRelationshipRequest $request,
     ) {
-        $part = PartTree::make($organisation)
-            ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Stop)
-            ->withTraversalOfParts(PartGroup::entityStructure())
-            ->parts()
-            ->first->hasKey($request->input('partId'));
+        $parent = $organisation->hasKey($request->input('parentId'))
+            ? $organisation
+            : PartTree::make($organisation)
+                ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Stop)
+                ->withTraversalOfParts(PartGroup::entityStructure())
+                ->entities()
+                ->first->hasKey($request->input('parentId'));
 
         throw_if(
-            condition: is_null($part),
+            condition: is_null($parent),
             exception: ValidationException::withMessages([
-                'partId' => 'This relationship does not belong to the organisation entity structure.',
+                'parentId' => 'This relationship does not belong to the organisation entity structure.',
             ]),
         );
-
-        $parent = $part->child;
 
         $child = $request->filled('organisationId')
             ? Organisation::findOrFail($request->string('organisationId'))

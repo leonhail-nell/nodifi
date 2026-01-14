@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Requests;
 
-use App\Models\Application\Part;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\PartTree\PartGroup;
 use App\Rules\AcceptedEnum;
@@ -32,10 +31,9 @@ class AddEntityStructureRelationshipRequest extends FormRequest
                 Rule::exists('individuals', 'id')
                     ->where('owning_broker_group_id', $this->organisation->owning_broker_group_id),
             ],
-            'partId' => [
+            'parentId' => [
                 'required',
                 'string',
-                Rule::exists(Part::class, 'id'),
             ],
             'kind' => [
                 'required',

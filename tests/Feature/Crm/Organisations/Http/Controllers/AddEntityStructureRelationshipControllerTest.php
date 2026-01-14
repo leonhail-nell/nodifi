@@ -41,7 +41,7 @@ beforeEach(function () {
         ->save();
 });
 
-it('validates partId parameter is required', function () {
+it('validates parentId parameter is required', function () {
     $childOrganisation = Organisation::factory()
         ->ownedByBrokerGroup($this->broker->defaultGroup)
         ->create();
@@ -58,11 +58,11 @@ it('validates partId parameter is required', function () {
         )
         ->assertUnprocessable()
         ->assertJsonValidationErrors([
-            'partId',
+            'parentId',
         ]);
 });
 
-it('validates partId must exist', function () {
+it('validates parentId must exist', function () {
     $childOrganisation = Organisation::factory()
         ->ownedByBrokerGroup($this->broker->defaultGroup)
         ->create();
@@ -73,14 +73,14 @@ it('validates partId must exist', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => 'nonexistent-part-id',
+                'parentId' => 'nonexistent-part-id',
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
         )
         ->assertUnprocessable()
         ->assertJsonValidationErrors([
-            'partId',
+            'parentId',
         ]);
 });
 
@@ -95,7 +95,7 @@ it('validates kind parameter is required', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
             ]
         )
@@ -116,7 +116,7 @@ it('validates kind parameter must be valid Part enum', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => 'invalid-kind',
             ]
@@ -138,7 +138,7 @@ it('validates kind must be valid entity structure kind', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::keyContact()->value, // Not an entity structure kind
             ]
@@ -156,7 +156,7 @@ it('validates either organisationId or individualId must be provided', function 
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
         )
@@ -182,7 +182,7 @@ it('validates that both organisationId and individualId cannot be provided', fun
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'individualId' => $individual->id,
                 'kind' => Kinds\Part::trustee()->value,
@@ -202,7 +202,7 @@ it('validates organisationId must exist', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => 'nonexistent-org-id',
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -220,7 +220,7 @@ it('validates individualId must exist', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'individualId' => 'nonexistent-individual-id',
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -231,7 +231,7 @@ it('validates individualId must exist', function () {
         ]);
 });
 
-it('validates part must belong to organisation entity structure', function () {
+it('validates parent must belong to organisation entity structure', function () {
     // Create a part that belongs to a different organisation
     $otherOrganisation = Organisation::factory()
         ->ownedByBrokerGroup($this->broker->defaultGroup)
@@ -257,14 +257,14 @@ it('validates part must belong to organisation entity structure', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $otherPart->id,
+                'parentId' => $otherPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
         )
         ->assertUnprocessable()
         ->assertJsonValidationErrors([
-            'partId' => 'This relationship does not belong to the organisation entity structure.',
+            'parentId' => 'This relationship does not belong to the organisation entity structure.',
         ]);
 });
 
@@ -279,7 +279,7 @@ it('successfully creates relationship with organisation as child of existing par
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -289,6 +289,34 @@ it('successfully creates relationship with organisation as child of existing par
     // Verify the relationship was created with the director as parent
     $newPart = Part::where('parent_partable_type', $this->director->getMorphClass())
         ->where('parent_partable_id', $this->director->id)
+        ->where('child_partable_type', $childOrganisation->getMorphClass())
+        ->where('child_partable_id', $childOrganisation->id)
+        ->where('kind_id', Kinds\Part::trustee()->value)
+        ->first();
+
+    expect($newPart)->not->toBeNull();
+});
+
+it('successfully creates relationship with root organisation', function () {
+    $childOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->broker->defaultGroup)
+        ->create();
+
+    actingAs($this->broker)
+        ->postJson(
+            uri: route('api.v2.organisations.entity-structure.add-relationship', [
+                'organisation' => $this->organisation->id,
+            ]),
+            data: [
+                'parentId' => $this->organisation->id,
+                'organisationId' => $childOrganisation->id,
+                'kind' => Kinds\Part::trustee()->value,
+            ]
+        )
+        ->assertNoContent();
+
+    $newPart = Part::where('parent_partable_type', $this->organisation->getMorphClass())
+        ->where('parent_partable_id', $this->organisation->id)
         ->where('child_partable_type', $childOrganisation->getMorphClass())
         ->where('child_partable_id', $childOrganisation->id)
         ->where('kind_id', Kinds\Part::trustee()->value)
@@ -308,7 +336,7 @@ it('successfully creates relationship with individual as child of existing part'
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'individualId' => $individual->id,
                 'kind' => Kinds\Part::beneficialOwner()->value,
             ]
@@ -345,7 +373,7 @@ it('returns validation error when relationship already exists', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -368,7 +396,7 @@ it('allows same child with different part kinds under same parent', function () 
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -382,7 +410,7 @@ it('allows same child with different part kinds under same parent', function () 
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $childOrganisation->id,
                 'kind' => Kinds\Part::partner()->value,
             ]
@@ -412,7 +440,7 @@ it('returns an error if the organisation is not in the same group', function () 
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'organisationId' => $child->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -434,7 +462,7 @@ it('returns an error if the individual is not in the same group', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $this->directorPart->id,
+                'parentId' => $this->directorPart->child->id,
                 'individualId' => $child->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
@@ -450,7 +478,9 @@ it('returns an error if the part is not in the same group', function () {
         ->ownedByBrokerGroup($this->broker->defaultGroup)
         ->create();
 
-    $part = Part::factory()->create();
+    $parent = Individual::factory()
+        ->ownedByBrokerGroup()
+        ->create();
 
     actingAs($this->broker)
         ->postJson(
@@ -458,13 +488,13 @@ it('returns an error if the part is not in the same group', function () {
                 'organisation' => $this->organisation->id,
             ]),
             data: [
-                'partId' => $part->id,
+                'parentId' => $parent->id,
                 'individualId' => $child->id,
                 'kind' => Kinds\Part::trustee()->value,
             ]
         )
         ->assertUnprocessable()
         ->assertJsonValidationErrors([
-            'partId',
+            'parentId',
         ]);
 });
