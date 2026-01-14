@@ -36,7 +36,7 @@ final readonly class CoPilot implements Arrayable
     public static function fromApplicationAndIntroducer(Application $application, ?string $introducerAccountId, ?string $introducerContactId): self
     {
         return new self(
-            name: $application->name,
+            name: $application->name ?: 'Unknown',
             applicationId: $application->id,
             introducerAccount: $introducerAccountId,
             introducerContact: $introducerContactId,
