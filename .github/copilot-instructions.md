@@ -2,47 +2,48 @@
 
 ## Architecture Overview
 
-This is a **multi-tenant Laravel 11** financial services platform with **domain-based tenancy** using `stancl/tenancy`. Each tenant gets its own database prefixed with `tenant_` and isolated encryption keys. The system serves multiple frontend applications through **Inertia.js with React** and **Turbo monorepo** structure.
+This is a **Laravel 11** financial services platform serving as a finance broker platform connecting brokers, customers, and 20+ lending institutions. The system serves multiple frontend applications React** and **Turbo monorepo** structure.
 
 ### Core Components
 
-- **Backend**: Laravel 11 with JSON API, Passport OAuth, Nova admin, multi-tenancy
+- **Backend**: Laravel 11 with JSON API, Passport OAuth, Nova admin
 - **Frontend**: Bun/Turbo monorepo with React apps in `resources/apps/*`
-- **Databases**: Central + per-tenant MySQL databases
+- **Databases**: Multiple MySQL databases (central, quotes, knowledge) 
 - **Key Platforms**: Asset Finance Exchange (AFX), Introducer Portal, Customer Portal, Nodifi Portal
 
-## Multi-Tenancy Patterns
+## Database Architecture
 
-### Tenant Structure
+### Connection Types
 
-```php
-// Each tenant has isolated database and encryption
-$tenant = Tenant::create(['name' => 'client-name']);
-$tenant->createDomain(['domain' => 'client.nodifi.local']);
-```
+| Connection | Purpose |
+|------------|---------|
+| **default** | Main application data (users, applications, lenders) |
+| **quotes** | Rate tables and algorithms |
+| **knowledge** | AI knowledge base |
 
-### Critical Commands
+### Database Commands
 
-````bash
-# Tenant database operations
-php artisan tenants:migrate
-php artisan tenants:seed --class=PlatformSeeder  # Seeder class is a fully qualified class name
-
-# Central database operations
+```bash
+# Run database migrations
 php artisan migrate
 
+# Seed database
+php artisan db:seed
+```
+
 ### Testing Commands
+
 ```bash
 # Backend Testing
 composer test                             # Run all PHPUnit tests
 composer test tests/Feature/UserTest.php  # Run specific test file
 composer ptest                            # Parallel tests (faster, excludes Central group)
-php artisan test:reset-parallel           # Clean up parallel test tenant databases
+php artisan test:reset-parallel           # Clean up parallel test databases
 
 # Frontend Testing
 bun run test:vitest                       # Run Vitest test suite
 bun run test:vitest --watch               # Watch mode for frontend tests
-````
+```
 
 ### Code Quality & Development Tools
 
@@ -52,7 +53,7 @@ composer check-style                      # Check code style with Laravel Pint
 composer fix-style                        # Auto-fix code style issues
 composer stan                             # Run PHPStan static analysis
 composer stan-baseline                    # Update PHPStan baseline (after fixing issues)
-composer helpers                          # Generate IDE helpers for tenant models and relationships
+composer helpers                          # Generate IDE helpers for models and relationships
 
 # Type Generation & Frontend
 bun run generate                          # Generate TypeScript definitions from Laravel

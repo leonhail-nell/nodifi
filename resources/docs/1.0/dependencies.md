@@ -1,9 +1,13 @@
 # Dependencies
 ##### Getting Started / Dependencies
 
-## Links
+> **DEPRECATED**: This documentation is outdated and refers to Laravel 6.x with stancl/tenancy 2.x.
+> The current project uses **Laravel 11** and does **NOT** use stancl/tenancy.
+> Please refer to `CLAUDE.md` or `.github/copilot-instructions.md` for current architecture.
 
-Below are links for the primary dependencies for this project. 
+## Links (Historical Reference Only)
+
+Below are links for the historical dependencies for this project. 
 
 ### Server
 [Digital Pacific](/{{route}}/{{version}}/server/digital-pacific)

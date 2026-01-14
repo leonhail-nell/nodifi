@@ -1,3 +1,7 @@
+> **DEPRECATED**: This documentation is outdated and refers to Laravel 6.x with stancl/tenancy 2.x.
+> The current project uses **Laravel 11** and does **NOT** use stancl/tenancy or tenant commands.
+> Please refer to `CLAUDE.md` for current console commands.
+
 * [Tenancy Package Commands](#tenancy-package-commands)
 * [Tenancy Additional Commands](#tenancy-additional-commands)
     * [Deleting Tenants](#tenancy-additional-commands-deleting-tenants)
@@ -10,7 +14,7 @@
     * [Rename a column](#other-commands-rename-column)
     * [Make a Tenancy Test](#other-commands-make-test)
 
-# Console Commands
+# Console Commands (Historical)
 
 <a name="tenancy-package-commands"></a>
 ## Tenancy Package Commands

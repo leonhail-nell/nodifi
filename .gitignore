@@ -7,10 +7,15 @@
 .DS_Store
 openapi.json
 box_private_key.pem
-.claude
+# Claude Code - share rules, keep personal files private
+.claude/*
+!.claude/rules/
+.claude/settings.local.json
+CLAUDE.local.md
 
 resources/apps/*/tsconfig.tsbuildinfo
 resources/apps/*/node_modules
+resources/apps/*/.claude
 
 resources/packages/*/node_modules
 resources/packages/nodifi-types/src/generated.d.ts

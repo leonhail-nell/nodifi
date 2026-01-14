@@ -1,5 +1,9 @@
 # Deployments
 
+> **DEPRECATED**: This documentation is outdated and refers to Laravel 6.x with stancl/tenancy 2.x.
+> The current project uses **Laravel 11** and does **NOT** use stancl/tenancy or tenant databases.
+> Please refer to `CLAUDE.md` for current deployment and architecture information.
+
 - [Digital Pacific](#deploy-digital-pacific)
 - [Amazon Web Services (AWS)](#deploy-aws)
     - [Directory structure](#deploy-aws-directory-structure)

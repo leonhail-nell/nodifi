@@ -1,5 +1,9 @@
 # Tests
 
+> **DEPRECATED**: This documentation is outdated and refers to Laravel 6.x with stancl/tenancy 2.x.
+> The current project uses **Laravel 11** with **Pest PHP** and does **NOT** use stancl/tenancy.
+> Please refer to `CLAUDE.md` for current testing commands: `composer test`, `composer ptest`
+
 ### Running tests
 
 Tests may be run using the `composer test` script. Additional arguments, for example, to run an individual test class may be passed directly i.e. `composer test tests/Unit/GlobalHelpersTest.php`
