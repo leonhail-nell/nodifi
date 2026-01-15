@@ -73,6 +73,7 @@ export { usePrintBusinessApplication } from './Applications/usePrintBusinessAppl
 export { usePrintBusinessApplicationConfig } from './Applications/usePrintBusinessApplicationConfig';
 export { usePrintIndividualApplication } from './Applications/usePrintIndividualApplication';
 export { useReadOnlyRoleTree } from './Applications/useReadOnlyRoleTree';
+export { useResendBid } from './Applications/useResendBid';
 export { useSendBid } from './Applications/useSendBid';
 export { useSendFactFind } from './Applications/useSendFactFind';
 export { useSendPrivacyAndCreditGuide } from './Applications/useSendPrivacyAndCreditGuide';

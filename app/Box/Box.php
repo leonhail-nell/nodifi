@@ -11,6 +11,7 @@ use App\Box\Requests\CreateFolder;
 use App\Box\Requests\CreateSignRequest;
 use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
+use App\Box\Requests\ResendSignRequest;
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
 use App\Documents\Exceptions\DocumentGenerationFailed;
@@ -166,6 +167,18 @@ class Box
             fn (Throwable $e) => Log::error('Unable to create sign request for files `{fileIds}` to `{email}', [
                 'fileIds' => implode(',', $fileIds),
                 'email' => $email,
+                'exception' => $e->getMessage(),
+            ])
+        );
+    }
+
+    public function resendSignRequest(string $signRequestId): ?array
+    {
+        return rescue(
+            fn () => ResendSignRequest::make($signRequestId)->send()->json(),
+            null,
+            fn (Throwable $e) => Log::error('Unable to resend sign request for `{signRequestId}`', [
+                'signRequestId' => $signRequestId,
                 'exception' => $e->getMessage(),
             ])
         );

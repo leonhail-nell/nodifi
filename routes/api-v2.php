@@ -590,6 +590,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('/secondary-lender', Enablement\Bid\GetSecondaryLenderController::class)->name('secondary-lender.index');
                     Route::patch('/secondary-lender', Enablement\Bid\UpdateSecondaryLenderController::class)->name('secondary-lender.update');
                     Route::post('/send', Enablement\Bid\SendBidController::class)->name('send');
+                    Route::post('/resend', Enablement\Bid\ResendBidController::class)->name('resend');
                 });
 
                 Route::prefix('business-entities')->name('business-entities.')->group(function () {
