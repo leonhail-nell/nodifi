@@ -1,38 +1,37 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
-import SearchOutlined from '@mui/icons-material/SearchOutlined';
-import { Autocomplete, Box, Stack, TextField, Tooltip, Typography } from '@mui/material';
+import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useModal } from '../../hooks';
+import { useGetCrmOrganisations, useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../NewCRM/TableActions.component';
 import { ArchiveOrganisationDialog } from './ArchiveOrganisationDialog.component';
 
-interface OrganisationListProps {
-  searchable: boolean;
-  organisations?: App.Crm.Organisations.Data.Responses.OrganisationRowData[];
-  isFetching?: boolean;
-  onSearch?: (searchTerm: string) => void;
-}
-
-export const OrganisationList = ({
-  searchable = false,
-  organisations = [],
-  isFetching,
-  onSearch,
-}: OrganisationListProps) => {
+export const OrganisationsContent = ({ searchable = false }: { searchable: boolean }) => {
   const navigate = useNavigate();
-  const [searchValue, setSearchValue] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
+
   const [selectedOrganisation, setSelectedOrganisation] =
     useState<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveOrganisationDialog);
+  const { data, isFetching } = useGetCrmOrganisations({ filter: searchTerm });
+
+  const handleSearch = useCallback(
+    (searchTerm?: string) => {
+      if (searchTerm) {
+        setSearchTerm(searchTerm);
+      }
+    },
+    [setSearchTerm]
+  );
 
   const handleClickArchive = useCallback(
     (organisation: App.Crm.Organisations.Data.Responses.OrganisationRowData) => {
@@ -110,38 +109,16 @@ export const OrganisationList = ({
     [columnHelper, handleClickArchive, navigate]
   );
 
-  if (organisations.length > 0) {
+  if (data && data?.data.length > 0) {
     columns.unshift(createSelectionColumn());
   }
 
   return (
     <>
-      {searchable && (
-        <Stack direction={'row'} spacing={2} mb={2} paddingX={2}>
-          <Box width={300}>
-            <Autocomplete
-              value={'Recently Viewed'}
-              isOptionEqualToValue={(option, value) => value === option}
-              options={['Recently Viewed', 'All Applications', 'My Applications']}
-              renderInput={(params) => <TextField {...params} placeholder="Select" />}
-            />
-          </Box>
-          <TextField
-            fullWidth
-            placeholder={'Search this list'}
-            value={searchValue}
-            onChange={(e) => {
-              setSearchValue(e.target.value);
-              onSearch?.(e.target.value);
-            }}
-            onKeyDown={(e) => e.key === 'Enter' && onSearch?.(searchValue)}
-            slotProps={{ input: { startAdornment: <SearchOutlined sx={{ color: 'text.secondary' }} /> } }}
-          />
-        </Stack>
-      )}
+      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={setSearchTerm} onSearch={handleSearch} />}
 
       <NodifiTable
-        data={organisations ?? []}
+        data={data?.data ?? []}
         columns={columns}
         isLoading={isFetching}
         rowConfig={{

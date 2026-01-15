@@ -98,6 +98,7 @@ export const ApplicationBar = () => {
       [paths.deals.path]: [
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
+        applicationBarTabs.introducer,
       ],
     }),
     [applicationData?.applicationFormType]

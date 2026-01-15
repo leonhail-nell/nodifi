@@ -2,31 +2,11 @@ import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import IosShareOutlined from '@mui/icons-material/IosShareOutlined';
 import ViewColumnOutlined from '@mui/icons-material/ViewColumnOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
-import {
-  OrganisationList,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-  useGetCrmOrganisations,
-} from '@nodifi/ui';
-import { useCallback, useState } from 'react';
+import { OrganisationsContent, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
-const Organisation = () => {
-  const [searchValue, setSearchValue] = useState('');
-  const { data, isFetching } = useGetCrmOrganisations({ filter: searchValue });
-
-  const handleSearch = useCallback(
-    (searchTerm?: string) => {
-      if (searchTerm) {
-        setSearchValue(searchTerm);
-      }
-    },
-    [setSearchValue]
-  );
-
+const Organisations = () => {
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={false}>
       <PageHeader paddingX={2}>
         <PageTitle
           title={'Organisations'}
@@ -52,10 +32,10 @@ const Organisation = () => {
         />
       </PageHeader>
       <PageContent>
-        <OrganisationList organisations={data?.data} searchable isFetching={isFetching} onSearch={handleSearch} />
+        <OrganisationsContent searchable />
       </PageContent>
     </PageContainer>
   );
 };
 
-export default Organisation;
+export default Organisations;

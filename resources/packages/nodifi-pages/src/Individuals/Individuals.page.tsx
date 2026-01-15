@@ -12,7 +12,7 @@ const Individuals = () => {
   });
 
   return (
-    <PageContainer>
+    <PageContainer size={false}>
       <PageHeader px={2}>
         <PageTitle
           title={'Individuals'}

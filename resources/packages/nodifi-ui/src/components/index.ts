@@ -659,7 +659,7 @@ export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRela
 export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
-export { DealsList } from './NewCRM/DealsList.component';
+export { DealsContent } from './NewCRM/DealsContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
@@ -680,7 +680,7 @@ export { EntityStructure } from './Organisations/EntityStructure/EntityStructure
 export { EntityStructureList } from './Organisations/EntityStructure/EntityStructureList.component';
 export { EntityStructureListNode } from './Organisations/EntityStructure/EntityStructureListNode.component';
 export { OrganisationDocuments } from './Organisations/OrganisationDocuments.component';
-export { OrganisationList } from './Organisations/OrganisationList.component';
+export { OrganisationsContent } from './Organisations/OrganisationsContent.component';
 
 // IntegrationSettings > LenderSettingsDescription components
 export { CapitalSettingsDescription } from './IntegrationSettings/LenderSettingsDescription/CapitalSettingsDescription.component';
@@ -876,6 +876,7 @@ export { createActionDisplayColumn } from './common/NodifiTable/helpers/createAc
 export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createActionsDisplayColumn';
 export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
 export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
+export { NodifiTableSearch } from './common/NodifiTable/NodifiTableSearch.component';
 
 // common > icons components
 

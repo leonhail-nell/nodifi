@@ -2,11 +2,11 @@ import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import IosShareOutlined from '@mui/icons-material/IosShareOutlined';
 import ViewColumnOutlined from '@mui/icons-material/ViewColumnOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
-import { DealsList, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { DealsContent, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const Deals = () => {
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={false}>
       <PageHeader paddingX={2}>
         <PageTitle
           title={'Deals'}
@@ -32,7 +32,7 @@ const Deals = () => {
         />
       </PageHeader>
       <PageContent>
-        <DealsList searchable />
+        <DealsContent searchable />
       </PageContent>
     </PageContainer>
   );
