@@ -17,14 +17,15 @@ import {
   useModal,
   useNotifications,
   useUpdateOrganisation,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { getServerError } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const EditOrganisationDetails = () => {
-  const { organisation } = useParams();
+  const { organisation } = useValidatedParams('organisation');
   const { data: organisationData, isSuccess: isSuccessGetOrganisation } = useGetOrganisation(organisation);
   const navigate = useNavigate();
   const { addNotification } = useNotifications();

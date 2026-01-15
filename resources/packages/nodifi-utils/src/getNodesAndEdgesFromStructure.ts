@@ -23,7 +23,7 @@ type NodeData = {
   meta?: Pick<App.Data.PartMetaData, 'purpose' | 'consolidatedGroupName'>;
 };
 
-const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {
+const getLayouteElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {
   const dagreGraph = new dagre.graphlib.Graph();
 
   dagreGraph.setDefaultEdgeLabel(() => ({}));
@@ -66,7 +66,7 @@ export function getNodesAndEdgesFromStructure(
   nodes: Node<NodeData>[];
   edges: Edge[];
 } {
-  return getLayoutedElements({
+  return getLayouteElements({
     nodes: getRoleTreeNodes(structure, type, showBrokerAcknowledgement),
     edges: createNodeEdges(structure),
   });

@@ -671,9 +671,13 @@ export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/Organis
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { RelationshipsContent } from './NewCRM/Organisations/RelationshipsContent.component';
 export { TableActions } from './NewCRM/TableActions.component';
+export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
 export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';
 export { DuplicateOrganisationList } from './Organisations/DuplicateOrganisationList.component';
 export { EditOrganisationDetailsForm } from './Organisations/EditOrganisationDetailsForm.component';
+export { EntityStructure } from './Organisations/EntityStructure/EntityStructure.component';
+export { EntityStructureList } from './Organisations/EntityStructure/EntityStructureList.component';
+export { EntityStructureListNode } from './Organisations/EntityStructure/EntityStructureListNode.component';
 export { OrganisationDocuments } from './Organisations/OrganisationDocuments.component';
 export { OrganisationList } from './Organisations/OrganisationList.component';
 

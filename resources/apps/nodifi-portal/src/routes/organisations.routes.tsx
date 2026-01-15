@@ -1,4 +1,5 @@
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
+import { RoleTreeViewModeProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 
@@ -55,6 +56,17 @@ export const organisationsRoutes = (): RouteObject[] => [
           {
             path: paths.organisations.organisation.notes.path,
             lazy: async () => await import('@nodifi/pages/Organisations/Notes.page').then(convertModule()),
+          },
+          {
+            path: paths.organisations.organisation.entityStructure.path,
+            element: <RoleTreeViewModeProvider />,
+            children: [
+              {
+                index: true,
+                lazy: async () =>
+                  await import('@nodifi/pages/Organisations/EntityStructureIndex.page').then(convertModule()),
+              },
+            ],
           },
         ],
       },

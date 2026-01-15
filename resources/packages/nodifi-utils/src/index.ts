@@ -41,6 +41,7 @@ export { getFinancialYearEnd } from './getFinancialYearEnd';
 export { getFinancialYearStart } from './getFinancialYearStart';
 export { getFlatFees } from './getFlatFees';
 export { getKindById } from './getKindById';
+export { getNodesAndEdgesFromEntityStructure } from './getNodesAndEdgesFromEntityStructure';
 export {
   NODE_HEIGHT,
   NODE_WIDTH,

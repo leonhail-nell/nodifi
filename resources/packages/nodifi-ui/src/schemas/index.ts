@@ -86,6 +86,7 @@ export * from './FacilitySetup.schema';
 export * from './FinancialScorecard.schema';
 export * from './FixedPayment.schema';
 export * from './ForgotPassword.schema';
+export * from './GetApplicableEntity.schema';
 export * from './GroupSettingsTheme.schema';
 export * from './GroupSettingWidgetEdit.schema';
 export * from './IdInformation.schema';
