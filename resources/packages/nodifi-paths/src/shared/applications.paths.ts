@@ -56,6 +56,21 @@ export const applications = {
       documents: {
         path: 'documents',
         href: (application: string) => `/v2/applications/${application}/documents` as const,
+        generate: {
+          path: 'generate',
+          href: (application: string) => `/v2/applications/${application}/documents/generate` as const,
+
+          taxInvoiceRequest: {
+            path: 'tax-invoice-request',
+            href: (application: string) =>
+              `/v2/applications/${application}/documents/generate/tax-invoice-request` as const,
+          },
+          brokerageOriginationFeeInvoice: {
+            path: 'brokerage-origination-fee-invoice',
+            href: (application: string) =>
+              `/v2/applications/${application}/documents/generate/brokerage-origination-fee-invoice` as const,
+          },
+        },
       },
       amortisation: {
         path: 'amortisation',
@@ -138,21 +153,6 @@ export const applications = {
       bid: {
         path: 'bid',
         href: (application: string) => `/v2/applications/${application}/bid` as const,
-      },
-      generateDocuments: {
-        path: 'generate-documents',
-        href: (application: string) => `/v2/applications/${application}/generate-documents` as const,
-
-        taxInvoiceRequest: {
-          path: 'tax-invoice-request',
-          href: (application: string) =>
-            `/v2/applications/${application}/generate-documents/tax-invoice-request` as const,
-        },
-        brokerageOriginationFeeInvoice: {
-          path: 'brokerage-origination-fee-invoice',
-          href: (application: string) =>
-            `/v2/applications/${application}/generate-documents/brokerage-origination-fee-invoice` as const,
-        },
       },
       purchases: {
         path: 'purchases',

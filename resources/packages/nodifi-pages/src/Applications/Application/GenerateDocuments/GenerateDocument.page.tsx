@@ -1,18 +1,30 @@
 import BusinessCenterOutlined from '@mui/icons-material/BusinessCenterOutlined';
-import { NavigationBack, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { applications } from '@nodifi/paths/shared/applications.paths';
+import {
+  NavigationBack,
+  NavigationCard,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { Link } from 'react-router';
 
 const GenerateDocument = () => {
+  const { application } = useValidatedParams(['application']);
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
         <PageTitle
-          startAdornment={<NavigationBack label="Documents" to={'../documents'} />}
+          startAdornment={
+            <NavigationBack label="Documents" to={applications.applications.application.documents.href(application)} />
+          }
           title={'Generate Document'}
         />
       </PageHeader>
       <PageContent spacing={2}>
-        <Link to={'tax-invoice-request'}>
+        <Link to={applications.applications.application.documents.generate.taxInvoiceRequest.href(application)}>
           <NavigationCard
             icon={BusinessCenterOutlined}
             type="vertical"
@@ -21,7 +33,9 @@ const GenerateDocument = () => {
             sx={{ height: '100%' }}
           />
         </Link>
-        <Link to={'brokerage-origination-fee-invoice'}>
+        <Link
+          to={applications.applications.application.documents.generate.brokerageOriginationFeeInvoice.href(application)}
+        >
           <NavigationCard
             icon={BusinessCenterOutlined}
             type="vertical"

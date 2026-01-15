@@ -83,8 +83,39 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           },
           {
             path: paths.applications.application.documents.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/Documents.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Documents.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.documents.generate.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/GenerateDocuments/GenerateDocument.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.documents.generate.taxInvoiceRequest.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/GenerateDocuments/TaxInvoiceRequest.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.documents.generate.brokerageOriginationFeeInvoice.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page').then(
+                        convertModule()
+                      ),
+                  },
+                ],
+              },
+            ],
           },
           {
             path: paths.applications.application.quotes.path,
@@ -151,12 +182,87 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
             lazy: async () =>
               await import('@nodifi/pages/Applications/Application/PrimaryScenarioDetails.page').then(convertModule()),
           },
+          {
+            path: paths.applications.application.quotes.path,
+            element: <BrokerHubProvider />,
+            children: [
+              {
+                path: paths.applications.application.quotes.new.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/NewApplicationQuote.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.quotes.quote.path,
+                children: [
+                  {
+                    index: true,
+                    loader: async ({ params: { application, quote } }: LoaderFunctionArgs) =>
+                      await applicationQuoteLoader({ queryClient, application, quote }),
+                  },
+                  {
+                    path: paths.applications.application.quotes.quote.lenderComparison.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/EditLenderComparison.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.quotes.quote.loanCalculator.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/EditLoanCalculator.page').then(
+                        convertModule()
+                      ),
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: paths.applications.application.purchases.path,
+            children: [
+              {
+                path: paths.applications.application.purchases.create.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Purchases/AddSecurity.page').then(
+                    convertModule()
+                  ),
+              },
+              {
+                path: paths.applications.application.purchases.security.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Purchases/EditSecurity.page').then(
+                    convertModule()
+                  ),
+              },
+              {
+                path: paths.applications.application.purchases.policy.path,
+                children: [
+                  {
+                    path: paths.applications.application.purchases.policy.create.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/Purchases/AddPolicy.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.purchases.policy.policy.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/Purchases/EditPolicy.page').then(
+                        convertModule()
+                      ),
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: paths.applications.application.clientPortalConfiguration.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/ClientPortalConfiguration.page').then(
+                convertModule()
+              ),
+          },
         ],
-      },
-      {
-        path: paths.applications.application.clientPortalConfiguration.path,
-        lazy: async () =>
-          await import('@nodifi/pages/Applications/Application/ClientPortalConfiguration.page').then(convertModule()),
       },
       {
         path: paths.applications.application.loanCalculator.path,
@@ -176,97 +282,6 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           await import('@nodifi/pages/Applications/Application/GenerateDocuments/EditBidDocument.page').then(
             convertModule()
           ),
-      },
-      {
-        path: paths.applications.application.generateDocuments.path,
-        children: [
-          {
-            index: true,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/GenerateDocuments/GenerateDocument.page').then(
-                convertModule()
-              ),
-          },
-          {
-            path: paths.applications.application.generateDocuments.taxInvoiceRequest.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/GenerateDocuments/TaxInvoiceRequest.page').then(
-                convertModule()
-              ),
-          },
-          {
-            path: paths.applications.application.generateDocuments.brokerageOriginationFeeInvoice.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page').then(
-                convertModule()
-              ),
-          },
-        ],
-      },
-      {
-        path: paths.applications.application.purchases.path,
-        children: [
-          {
-            path: paths.applications.application.purchases.create.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/Purchases/AddSecurity.page').then(convertModule()),
-          },
-          {
-            path: paths.applications.application.purchases.security.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/Purchases/EditSecurity.page').then(convertModule()),
-          },
-          {
-            path: paths.applications.application.purchases.policy.path,
-            children: [
-              {
-                path: paths.applications.application.purchases.policy.create.path,
-                lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/Purchases/AddPolicy.page').then(convertModule()),
-              },
-              {
-                path: paths.applications.application.purchases.policy.policy.path,
-                lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/Purchases/EditPolicy.page').then(
-                    convertModule()
-                  ),
-              },
-            ],
-          },
-        ],
-      },
-      {
-        path: paths.applications.application.quotes.path,
-        element: <BrokerHubProvider />,
-        children: [
-          {
-            path: paths.applications.application.quotes.new.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/NewApplicationQuote.page').then(convertModule()),
-          },
-          {
-            path: paths.applications.application.quotes.quote.path,
-            children: [
-              {
-                index: true,
-                loader: async ({ params: { application, quote } }: LoaderFunctionArgs) =>
-                  await applicationQuoteLoader({ queryClient, application, quote }),
-              },
-              {
-                path: paths.applications.application.quotes.quote.lenderComparison.path,
-                lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/EditLenderComparison.page').then(
-                    convertModule()
-                  ),
-              },
-              {
-                path: paths.applications.application.quotes.quote.loanCalculator.path,
-                lazy: async () =>
-                  await import('@nodifi/pages/Applications/Application/EditLoanCalculator.page').then(convertModule()),
-              },
-            ],
-          },
-        ],
       },
       {
         path: paths.applications.application.submitToLender.path,

@@ -53,8 +53,39 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           },
           {
             path: paths.applications.application.documents.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/Documents.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Documents.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.application.documents.generate.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/GenerateDocuments/GenerateDocument.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.documents.generate.taxInvoiceRequest.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/GenerateDocuments/TaxInvoiceRequest.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.documents.generate.brokerageOriginationFeeInvoice.path,
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page').then(
+                        convertModule()
+                      ),
+                  },
+                ],
+              },
+            ],
           },
           {
             path: paths.applications.application.quotes.path,
@@ -146,32 +177,6 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           await import('@nodifi/pages/Applications/Application/GenerateDocuments/EditBidDocument.page').then(
             convertModule()
           ),
-      },
-      {
-        path: paths.applications.application.generateDocuments.path,
-        children: [
-          {
-            index: true,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/GenerateDocuments/GenerateDocument.page').then(
-                convertModule()
-              ),
-          },
-          {
-            path: paths.applications.application.generateDocuments.taxInvoiceRequest.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/GenerateDocuments/TaxInvoiceRequest.page').then(
-                convertModule()
-              ),
-          },
-          {
-            path: paths.applications.application.generateDocuments.brokerageOriginationFeeInvoice.path,
-            lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/GenerateDocuments/BrokerageAndOriginationFeeInvoice.page').then(
-                convertModule()
-              ),
-          },
-        ],
       },
       {
         path: paths.applications.application.purchases.path,

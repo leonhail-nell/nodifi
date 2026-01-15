@@ -1,4 +1,5 @@
 import { Button, Stack, Typography } from '@mui/material';
+import { applications } from '@nodifi/paths/shared/applications.paths';
 import {
   ContentExplorer,
   PageContainer,
@@ -24,7 +25,13 @@ const Documents = () => {
           title={'Documents'}
           endAdornment={
             !isCommercial && (
-              <Button variant={'contained'} color={'primary'} onClick={() => navigate('../generate-documents')}>
+              <Button
+                variant={'contained'}
+                color={'primary'}
+                onClick={() =>
+                  navigate(applications.applications.application.documents.generate.href(application || ''))
+                }
+              >
                 Generate Document
               </Button>
             )
