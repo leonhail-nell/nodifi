@@ -16,12 +16,22 @@ export const bankStatementRequestRowSchema = z.object({
   updateRevokeStatus: z.boolean().optional(),
 });
 
-export const clientPortalConfigurationSchema = z.object({
-  factFindEnabled: z.array(z.string()),
-  documentCollectionEnabled: z.array(z.string()),
-  subjects: z.array(subjectsDocumentRequestFormSchema),
-  bankStatementRequests: z.array(bankStatementRequestRowSchema),
-});
+export const clientPortalConfigurationSchema = z
+  .object({
+    factFindEnabled: z.array(z.string()),
+    documentCollectionEnabled: z.array(z.string()),
+    subjects: z.array(subjectsDocumentRequestFormSchema),
+    bankStatementRequests: z.array(bankStatementRequestRowSchema),
+  })
+  .superRefine((val, ctx) => {
+    if (val.documentCollectionEnabled[0] === 'enabled' && !val.subjects.flatMap((o) => o.requestedDocuments).length) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'A document must be selected when documents collection is enabled.',
+        path: ['documentCollectionEnabled.0'],
+      });
+    }
+  });
 
 export type ClientPortalConfigurationSchemaType = z.infer<typeof clientPortalConfigurationSchema>;
 export type BankStatementRequestRowSchemaType = z.infer<typeof bankStatementRequestRowSchema>;

@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import Link from '@mui/icons-material/Link';
 import MailOutline from '@mui/icons-material/MailOutline';
@@ -22,6 +23,7 @@ import {
   BankStatementRequestForm,
   CheckButton,
   CheckButtonField,
+  clientPortalConfigurationSchema,
   ClientPortalConfigurationSchemaType,
   FieldWrapper,
   LayoutGrid,
@@ -71,6 +73,7 @@ const ClientPortalConfiguration = () => {
   });
 
   const methods = useForm<ClientPortalConfigurationSchemaType>({
+    resolver: zodResolver(clientPortalConfigurationSchema),
     mode: 'onBlur',
     defaultValues: {
       factFindEnabled: [],
@@ -110,7 +113,7 @@ const ClientPortalConfiguration = () => {
     control,
     handleSubmit,
     reset,
-    formState: { isDirty },
+    formState: { isDirty, errors },
   } = methods;
 
   const filterOptions = useMemo(
@@ -133,32 +136,35 @@ const ClientPortalConfiguration = () => {
       return console.error('Recipient is required to send an invite.', application, recipient);
     }
 
-    handleSubmit((data) => {
-      mutate(
-        {
-          application,
-          person: recipient.id,
-          factFindEnabled: data.factFindEnabled.includes('enabled'),
-          documentCollectionEnabled: data.documentCollectionEnabled.includes('enabled'),
-          individuals: data.subjects.filter(
-            (subject) => subject.type === EnumsApplicationsRoleType.Person && subject.requestedDocuments.length > 0
-          ),
-          entities: data.subjects.filter(
-            (subject) => subject.type === EnumsApplicationsRoleType.Business && subject.requestedDocuments.length > 0
-          ),
-          bankStatementRequests: data.bankStatementRequests,
-        },
-        {
-          onSuccess: () => {
-            addNotification({
-              severity: 'success',
-              title: 'Client portal invite sent successfully.',
-            });
-            navigate(paths.applications.application.loanDetails.href(application));
+    handleSubmit(
+      (data) => {
+        mutate(
+          {
+            application,
+            person: recipient.id,
+            factFindEnabled: data.factFindEnabled.includes('enabled'),
+            documentCollectionEnabled: data.documentCollectionEnabled.includes('enabled'),
+            individuals: data.subjects.filter(
+              (subject) => subject.type === EnumsApplicationsRoleType.Person && subject.requestedDocuments.length > 0
+            ),
+            entities: data.subjects.filter(
+              (subject) => subject.type === EnumsApplicationsRoleType.Business && subject.requestedDocuments.length > 0
+            ),
+            bankStatementRequests: data.bankStatementRequests,
           },
-        }
-      );
-    })();
+          {
+            onSuccess: () => {
+              addNotification({
+                severity: 'success',
+                title: 'Client portal invite sent successfully.',
+              });
+              navigate(paths.applications.application.loanDetails.href(application));
+            },
+          }
+        );
+      },
+      (errors) => console.error(errors)
+    )();
   }, [addNotification, application, handleSubmit, mutate, navigate, recipient]);
 
   const handleUpdateConfiguration = useCallback(() => {
@@ -316,9 +322,16 @@ const ClientPortalConfiguration = () => {
 
               <LayoutGridItem breakPoints={{ xs: 9 }}>
                 <Stack spacing={2}>
-                  <CheckButtonField control={control} name={'documentCollectionEnabled'}>
-                    <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
-                  </CheckButtonField>
+                  <FieldWrapper
+                    fieldId="documentCollectionEnabled"
+                    error={!!errors.documentCollectionEnabled?.[0]}
+                    errorMessage={errors.documentCollectionEnabled?.[0]?.message}
+                    renderField={() => (
+                      <CheckButtonField control={control} name={'documentCollectionEnabled'}>
+                        <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
+                      </CheckButtonField>
+                    )}
+                  />
 
                   <FormProvider {...methods}>
                     {enableDocumentCollection.includes('enabled') && (
