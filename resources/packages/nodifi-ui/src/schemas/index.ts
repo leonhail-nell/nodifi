@@ -59,6 +59,7 @@ export * from './EditBidSecondaryLenderDrawerForm.schema';
 export * from './EditBusinessIncomeForm.schema';
 export * from './EditConsolidatedGroupName.schema';
 export * from './EditCpdDocument.schema';
+export * from './EditEnquiryDetails.schema';
 export * from './EditFinancialAnalysis.schema';
 export * from './EditIncomeForm.schema';
 export * from './EditIndividual.schema';

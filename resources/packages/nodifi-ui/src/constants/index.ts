@@ -21,6 +21,7 @@ export * from './financialScorecard';
 export * from './groupLogo';
 export * from './income';
 export * from './integrationSettings';
+export * from './leads';
 export * from './lenders';
 export * from './loans';
 export * from './masterscaleRange';

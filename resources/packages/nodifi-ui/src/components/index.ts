@@ -663,6 +663,7 @@ export { DealsList } from './NewCRM/DealsList.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
+export { EditEnquirySummaryDrawer } from './NewCRM/EditEnquirySummaryDrawer.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { IndividualMarketingList } from './NewCRM/IndividualMarketingList.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';

@@ -1,11 +1,22 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Button, Stack, Typography } from '@mui/material';
-import { EnquirySummaryContent, PageContainer, PageContent, PageHeader, useGetDealEnquirySummary } from '@nodifi/ui';
+import {
+  EditEnquirySummaryDrawer,
+  EnquirySummaryContent,
+  Modal,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  useEnquirySummary,
+  useModal,
+} from '@nodifi/ui';
 import { useParams } from 'react-router-dom';
 
 const EnquirySummary = () => {
   const { application } = useParams();
-  const { data } = useGetDealEnquirySummary({ guid: application });
+  const { data } = useEnquirySummary({ application });
+
+  const [openEnquiryDrawer] = useModal(Modal.EditEnquirySummaryDrawer);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -13,7 +24,13 @@ const EnquirySummary = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} width={'100%'}>
           <Typography variant={'h4'}>Enquiry Summary</Typography>
 
-          <Button variant={'text'} color={'primary'} size="small" startIcon={<EditOutlined fontSize={'small'} />}>
+          <Button
+            variant={'text'}
+            color={'primary'}
+            size="small"
+            onClick={openEnquiryDrawer}
+            startIcon={<EditOutlined fontSize={'small'} />}
+          >
             Edit
           </Button>
         </Stack>
@@ -22,6 +39,8 @@ const EnquirySummary = () => {
       <PageContent spacing={2}>
         <EnquirySummaryContent summary={data} />
       </PageContent>
+
+      <EditEnquirySummaryDrawer />
     </PageContainer>
   );
 };

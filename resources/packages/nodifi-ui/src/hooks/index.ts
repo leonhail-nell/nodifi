@@ -531,7 +531,6 @@ export { useEmbed } from './useEmbed';
 export { useEquifaxProducts } from './useEquifaxProducts';
 export { useFeatureAccess } from './useFeatureAccess';
 export { useFormulas } from './useFormulas';
-export { useGetDealEnquirySummary } from './useGetDealEnquirySummary';
 export { useGetTheme } from './useGetTheme';
 export {
   useGlassesGuideAutoDetails,
@@ -566,3 +565,7 @@ export { useUserConnectors } from './useUserConnectors';
 export { useValidatedParams } from './useValidatedParams';
 export { useWindowSize } from './useWindowSize';
 export { useYTDPayCalculator } from './useYTDPayCalculator';
+
+// Deals / CRM
+export { useEnquirySummary } from './useEnquirySummary';
+export { useUpdateEnquirySummary } from './useUpdateEnquirySummary';
