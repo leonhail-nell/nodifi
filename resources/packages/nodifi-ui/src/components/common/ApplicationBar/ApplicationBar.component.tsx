@@ -99,6 +99,7 @@ export const ApplicationBar = () => {
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
         applicationBarTabs.introducer,
+        applicationBarTabs.marketing,
       ],
     }),
     [applicationData?.applicationFormType]
