@@ -3,7 +3,7 @@ import { TypeOfCrmDealsEnumDealRole } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type useUpdateRelatedContactRequest = {
-  deal: string;
+  application: string;
   relatedContact: string;
   data: {
     dealRoles: TypeOfCrmDealsEnumDealRole[];
@@ -14,10 +14,10 @@ export const useUpdateRelatedContact = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ deal, relatedContact, data }: useUpdateRelatedContactRequest) =>
-      clientApi.patch(`deals/${deal}/related-contacts/${relatedContact}`, data),
-    onSuccess: (_, { deal, relatedContact }) => {
-      queryClient.invalidateQueries({ queryKey: ['deals', deal, 'related-contacts', relatedContact] });
+    mutationFn: ({ application, relatedContact, data }: useUpdateRelatedContactRequest) =>
+      clientApi.patch(`deals/${application}/related-contacts/${relatedContact}`, data),
+    onSuccess: (_, { application, relatedContact }) => {
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', relatedContact] });
     },
   });
 };

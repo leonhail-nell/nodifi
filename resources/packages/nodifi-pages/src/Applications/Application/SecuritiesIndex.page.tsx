@@ -2,7 +2,7 @@ import { PageContainer, PageContent, PageHeader, PageTitle, SecuritiesIndexConte
 
 const SecuritiesIndex = () => {
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Purchases'} />
       </PageHeader>

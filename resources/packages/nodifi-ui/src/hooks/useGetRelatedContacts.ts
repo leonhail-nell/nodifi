@@ -9,14 +9,14 @@ const ContactTypeRouteMap = {
 } as const;
 
 interface UseGetRelatedContactsProps {
-  deal: string;
+  application: string;
   type: TypeOfCrmDealsEnumRelatedContactType;
   searchTerm?: string;
   enabled?: boolean;
 }
 
 export const useGetRelatedContacts = ({
-  deal,
+  application,
   type = CrmDealsEnumRelatedContactType.Individual,
   searchTerm,
   enabled = true,
@@ -24,9 +24,11 @@ export const useGetRelatedContacts = ({
   return useQuery<
     Paginator<App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData>
   >({
-    queryKey: ['deals', deal, 'related-contacts', 'search', ContactTypeRouteMap[type], searchTerm],
+    queryKey: ['deals', application, 'related-contacts', 'search', ContactTypeRouteMap[type], searchTerm],
     queryFn: () =>
-      clientApi.get(`deals/${deal}/related-contacts/search/${ContactTypeRouteMap[type]}`, { search: searchTerm }),
-    enabled: !!deal && enabled,
+      clientApi.get(`deals/${application}/related-contacts/search/${ContactTypeRouteMap[type]}`, {
+        search: searchTerm,
+      }),
+    enabled: !!application && enabled,
   });
 };

@@ -4,13 +4,13 @@ import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import { IconButton, Stack, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
-import { KeyValue } from '../common/KeyValue.component';
-import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
-import { LenderLogo } from '../common/LenderLogo.component';
-import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import dealsData from './DealsSummaryMockData.json';
-import { KeyDates } from './KeyDates.component';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LenderLogo } from '../../common/LenderLogo.component';
+import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
+import { KeyDates } from '../../NewCRM/KeyDates.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
+import dealsData from './SummaryMockData.json';
 
 type purchaseDataType = {
   description: string;
@@ -19,7 +19,7 @@ type purchaseDataType = {
   amountRequired: string;
 };
 
-export const DealsSummaryContent = () => {
+export const SummaryContent = () => {
   const { data } = dealsData;
   const purchaseData = [
     {
@@ -87,7 +87,6 @@ export const DealsSummaryContent = () => {
 
   return (
     <Stack spacing={2}>
-      <Typography variant={'h4'}>Deals Summary</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
@@ -130,7 +129,7 @@ export const DealsSummaryContent = () => {
       <NodifiTable data={purchaseData} columns={columns} showFooter />
 
       <Typography variant={'h4'}>Contacts</Typography>
-      <SummaryContactsTable data={data.tableData} />
+      <SummaryContactsTable involvedParties={[]} relatedContacts={[]} />
 
       <KeyDates data={data.keyDates} />
     </Stack>

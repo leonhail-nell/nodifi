@@ -5,19 +5,18 @@ import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
 import { marked } from 'marked';
-import { KeyValue } from '../common/KeyValue.component';
-import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
-import { LenderLogo } from '../common/LenderLogo.component';
-import dealsData from './DealsOpportunitySummaryMockData.json';
-import { KeyDates } from './KeyDates.component';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LenderLogo } from '../../common/LenderLogo.component';
+import { KeyDates } from '../../NewCRM/KeyDates.component';
+import dealsData from './OpportunitySummaryMockData.json';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 
-export const DealsOpportunitySummaryContent = () => {
+export const OpportunitySummaryContent = () => {
   const { data } = dealsData;
 
   return (
     <Stack spacing={2}>
-      <Typography variant={'h4'}>Opportunity Summary</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
@@ -77,7 +76,7 @@ export const DealsOpportunitySummaryContent = () => {
         </Stack>
       </Stack>
 
-      <SummaryContactsTable data={data.tableData} />
+      <SummaryContactsTable involvedParties={[]} relatedContacts={[]} />
 
       <Stack direction={'row'} alignContent={'center'} justifyContent={'space-between'}>
         <Typography variant={'h4'}>Conditions</Typography>

@@ -11,3 +11,4 @@ export { individualAssetsAndLiabilitiesLoader } from './individualAssetsAndLiabi
 export { individualIncomeLoader } from './individualIncomeLoader';
 export { individualPeopleLoader } from './individualPeopleLoader';
 export { roleTreeEditDetailsLoader } from './roleTreeEditDetailsLoader';
+export { summaryLoader } from './summaryLoader';

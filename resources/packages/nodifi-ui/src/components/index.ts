@@ -633,6 +633,10 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { EnquirySummaryContent } from './Applications/Summary/EnquirySummaryContent.component';
+export { OpportunitySummaryContent } from './Applications/Summary/OpportunitySummaryContent.component';
+export { SummaryContactsTable } from './Applications/Summary/SummaryContactsTable.component';
+export { SummaryContent } from './Applications/Summary/SummaryContent.component';
 export { CreateOrEditNoteDrawer } from './common/CreateOrEditNoteDrawer.component';
 export { DetailsPageTitle } from './common/DetailsPageTitle.component';
 export { NotesTable } from './common/NotesTable.component';
@@ -655,10 +659,7 @@ export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRela
 export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
-export { DealsEnquirySummaryContent } from './NewCRM/DealsEnquirySummaryContent.component';
 export { DealsList } from './NewCRM/DealsList.component';
-export { DealsOpportunitySummaryContent } from './NewCRM/DealsOpportunitySummaryContent.component';
-export { DealsSummaryContent } from './NewCRM/DealsSummaryContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
@@ -669,7 +670,6 @@ export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { RelationshipsContent } from './NewCRM/Organisations/RelationshipsContent.component';
-export { SummaryContactsTable } from './NewCRM/SummaryContactsTable.component';
 export { TableActions } from './NewCRM/TableActions.component';
 export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';
 export { DuplicateOrganisationList } from './Organisations/DuplicateOrganisationList.component';

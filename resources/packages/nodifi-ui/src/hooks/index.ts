@@ -526,6 +526,7 @@ export { useEmbed } from './useEmbed';
 export { useEquifaxProducts } from './useEquifaxProducts';
 export { useFeatureAccess } from './useFeatureAccess';
 export { useFormulas } from './useFormulas';
+export { useGetDealEnquirySummary } from './useGetDealEnquirySummary';
 export { useGetTheme } from './useGetTheme';
 export {
   useGlassesGuideAutoDetails,
@@ -549,6 +550,7 @@ export { usePaginated } from './usePaginated';
 export { usePaginatedApplicationNotes } from './usePaginatedApplicationNotes';
 export { usePaginatedInfiniteScroll } from './usePaginatedInfiniteScroll';
 export { usePostMessages } from './usePostMessages';
+export { usePrevious } from './usePrevious';
 export { useResetTwoFactor } from './useResetTwoFactor';
 export { useRouteMatch } from './useRouteMatch';
 export { useRouter } from './useRouter';

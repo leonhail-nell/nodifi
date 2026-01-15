@@ -26,7 +26,6 @@ export const LoanDetailsContent = () => {
       <Stack spacing={2} direction={'row'}>
         <Button
           variant={'light'}
-          color={'info'}
           startIcon={<Edit />}
           onClick={open}
           disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
@@ -35,7 +34,6 @@ export const LoanDetailsContent = () => {
         </Button>
         <Button
           variant={'light'}
-          color={'info'}
           startIcon={<StickyNote2OutlinedIcon />}
           onClick={openLenderSubmissionNotesDrawer}
           disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
@@ -45,7 +43,6 @@ export const LoanDetailsContent = () => {
         {applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon && (
           <Button
             variant={'light'}
-            color={'info'}
             startIcon={<RequestQuoteIcon />}
             onClick={openLoanPayoutDrawer}
             disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}

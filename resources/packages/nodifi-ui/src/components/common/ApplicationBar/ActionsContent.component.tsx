@@ -144,6 +144,7 @@ export const ActionsContent = () => {
         'fact-find',
         'print-application',
         'change-application-type',
+        'send-broker-acknowledgement',
         'bugs-and-feedback',
         'submit-copilot-application',
       ],

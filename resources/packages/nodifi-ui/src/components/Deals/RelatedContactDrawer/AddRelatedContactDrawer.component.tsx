@@ -14,7 +14,7 @@ import { RelatedContactDetails } from './RelatedContactDetails.component';
 import { RelatedContactList } from './RelatedContactList.component';
 
 export const AddRelatedContactDrawer = () => {
-  const { deal } = useValidatedParams('deal');
+  const { application } = useValidatedParams('application');
   const [, close, isOpen] = useModal(Modal.AddRelatedContactDrawer);
   const [searchTerm, setSearchTerm] = useState('');
   const [contactType, setContactType] = useState<TypeOfCrmDealsEnumRelatedContactType>(
@@ -29,13 +29,14 @@ export const AddRelatedContactDrawer = () => {
   const { addNotification } = useNotifications();
 
   const { data: relatedContactsData, isLoading: isLoadingRelatedContacts } = useGetRelatedContacts({
-    deal,
+    application,
     type: contactType,
     enabled: isOpen,
     ...(!!searchTerm && { searchTerm }),
   });
 
-  const { mutate: createRelatedContact, isPending: isPendingCreateRelatedContact } = useCreateRelatedContact(deal);
+  const { mutate: createRelatedContact, isPending: isPendingCreateRelatedContact } =
+    useCreateRelatedContact(application);
 
   const handleClickContact = useCallback(
     (contact: App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData | null) => {

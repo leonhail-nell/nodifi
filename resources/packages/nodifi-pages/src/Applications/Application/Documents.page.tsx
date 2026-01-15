@@ -17,7 +17,7 @@ const Documents = () => {
   const { isCommercial } = useApplicationType();
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle
           variant={'flexible'}

@@ -2,7 +2,7 @@ import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type UseDeleteRelatedContactRequest = {
-  deal: string;
+  application: string;
   relatedContact: string;
 };
 
@@ -11,10 +11,10 @@ export const useDeleteRelatedContact = () => {
 
   return useMutation({
     mutationKey: ['useDeleteRelatedContact'],
-    mutationFn: ({ deal, relatedContact }: UseDeleteRelatedContactRequest) =>
-      clientApi.delete(`deals/${deal}/related-contacts/${relatedContact}`),
-    onSuccess: (_, { deal, relatedContact }) => {
-      queryClient.invalidateQueries({ queryKey: ['deals', deal, 'related-contacts', relatedContact] });
+    mutationFn: ({ application, relatedContact }: UseDeleteRelatedContactRequest) =>
+      clientApi.delete(`deals/${application}/related-contacts/${relatedContact}`),
+    onSuccess: (_, { application, relatedContact }) => {
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', relatedContact] });
     },
   });
 };

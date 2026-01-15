@@ -24,7 +24,7 @@ const Servicing = () => {
   }
 
   return (
-    <PageContainer size={'xl'} disableGutters={true}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Servicing'} />
       </PageHeader>

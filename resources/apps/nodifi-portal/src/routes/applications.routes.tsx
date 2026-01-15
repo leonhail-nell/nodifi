@@ -1,4 +1,4 @@
-import { applicationLoader, applicationQuoteLoader, entitiesLoader } from '@nodifi/loaders';
+import { applicationLoader, applicationQuoteLoader, entitiesLoader, summaryLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
@@ -30,6 +30,37 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
       {
         lazy: async () => await import('@nodifi/pages/DetailsLayout.page').then(convertModule()),
         children: [
+          {
+            path: paths.applications.application.summary.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Applications/Application/Summary/SummaryLayout.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                loader: async ({ params: { application } }: LoaderFunctionArgs) =>
+                  await summaryLoader({ queryClient, application }),
+              },
+              {
+                path: paths.applications.application.summary.enquiry.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Summary/EnquirySummary.page').then(
+                    convertModule()
+                  ),
+              },
+              {
+                path: paths.applications.application.summary.opportunity.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Summary/OpportunitySummary.page').then(
+                    convertModule()
+                  ),
+              },
+              {
+                path: paths.applications.application.summary.deal.path,
+                lazy: async () =>
+                  await import('@nodifi/pages/Applications/Application/Summary/DealSummary.page').then(convertModule()),
+              },
+            ],
+          },
           {
             path: paths.applications.application.loanDetails.path,
             lazy: async () =>

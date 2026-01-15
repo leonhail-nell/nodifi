@@ -18,7 +18,7 @@ const ApplicationDetails = () => {
   }
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Application'} />
       </PageHeader>

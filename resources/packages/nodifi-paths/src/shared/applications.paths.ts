@@ -36,6 +36,23 @@ export const applications = {
         path: 'application',
         href: (application: string) => `/v2/applications/${application}/application` as const,
       },
+      summary: {
+        path: 'summary',
+        href: (application: string) => `/v2/applications/${application}/summary` as const,
+
+        enquiry: {
+          path: 'enquiry',
+          href: (application: string) => `/v2/applications/${application}/summary/enquiry` as const,
+        },
+        opportunity: {
+          path: 'opportunity',
+          href: (application: string) => `/v2/applications/${application}/summary/opportunity` as const,
+        },
+        deal: {
+          path: 'deal',
+          href: (application: string) => `/v2/applications/${application}/summary/deal` as const,
+        },
+      },
       documents: {
         path: 'documents',
         href: (application: string) => `/v2/applications/${application}/documents` as const,

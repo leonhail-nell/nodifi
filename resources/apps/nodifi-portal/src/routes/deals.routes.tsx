@@ -11,15 +11,6 @@ export const dealsRoutes = (): RouteObject[] => [
         index: true,
         lazy: async () => await import('@nodifi/pages/NewCRM/Deals/Deals.page').then(convertModule()),
       },
-      {
-        path: paths.deals.deal.path,
-        children: [
-          {
-            path: paths.deals.deal.enquirySummary.path,
-            lazy: async () => await import('@nodifi/pages/NewCRM/Deals/DealsEnquirySummary.page').then(convertModule()),
-          },
-        ],
-      },
     ],
   },
 ];

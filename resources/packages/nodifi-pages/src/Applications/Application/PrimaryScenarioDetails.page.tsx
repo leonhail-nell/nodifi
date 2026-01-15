@@ -34,7 +34,7 @@ const PrimaryScenarioDetails = () => {
   }
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Primary Scenario'} />
       </PageHeader>

@@ -13,7 +13,7 @@ interface EditRelatedContactDrawerProps {
 }
 
 export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerProps) => {
-  const { deal } = useValidatedParams('deal');
+  const { application } = useValidatedParams('application');
   const [, close, isOpen] = useModal(Modal.EditRelatedContactDrawer);
 
   const [selectedDealRoles, setSelectedDealRoles] = useState<TypeOfCrmDealsEnumDealRole[]>([]);
@@ -37,7 +37,7 @@ export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerPr
     if (!contact) return;
     updateRelatedContact(
       {
-        deal,
+        application,
         relatedContact: contact.id,
         data: {
           dealRoles: selectedDealRoles,
@@ -58,13 +58,13 @@ export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerPr
     );
     close();
     setSelectedDealRoles([]);
-  }, [close, selectedDealRoles, updateRelatedContact, addNotification, contact, deal]);
+  }, [close, selectedDealRoles, updateRelatedContact, addNotification, contact, application]);
 
   const handleDelete = useCallback(() => {
     if (!contact) return;
     deleteRelatedContact(
       {
-        deal,
+        application,
         relatedContact: contact.id,
       },
       {
@@ -75,7 +75,7 @@ export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerPr
         onError: () => addNotification({ title: 'Failed to delete contact', severity: 'error' }),
       }
     );
-  }, [handleClose, deleteRelatedContact, addNotification, deal, contact]);
+  }, [handleClose, deleteRelatedContact, addNotification, application, contact]);
 
   return (
     <BaseDrawer

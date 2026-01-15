@@ -92,9 +92,7 @@ const DetailsLayout = (): ReactElement => {
           </Stack>
         </Stack>
       ) : (
-        <PageContainer disableGutters={false}>
-          <Outlet />
-        </PageContainer>
+        <Outlet />
       )}
     </PageContainer>
   );

@@ -65,7 +65,7 @@ const Amortisation = () => {
   );
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle
           variant={'flexible'}

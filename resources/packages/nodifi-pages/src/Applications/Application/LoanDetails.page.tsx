@@ -18,7 +18,7 @@ const LoanDetails = () => {
   }
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Loan Details'} />
       </PageHeader>

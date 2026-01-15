@@ -2,32 +2,48 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Stack, Typography } from '@mui/material';
+import { NodifiEnumApplicantType, NodifiEnumKindsPart } from '@nodifi/types';
+import { getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
-import { Modal } from '../../constants';
-import { useModal } from '../../hooks';
-import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
-import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { AddRelatedContactDrawer } from '../Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
-import { EditRelatedContactDrawer } from '../Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
+import { createActionsDisplayColumn } from '../../common/NodifiTable/helpers/createActionsDisplayColumn';
+import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
+import { AddRelatedContactDrawer } from '../../Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
+import { EditRelatedContactDrawer } from '../../Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 
-type Person = {
-  id: number;
-  name: string;
-  role: string;
-  category: string;
-  phone: string;
-  email: string;
-  isBusiness?: boolean;
-};
+type SummaryContactsTableData = (
+  | App.Crm.Deals.Data.Responses.InvolvedPartyRowData
+  | App.Crm.Deals.Data.Responses.RelatedContactRowData
+) & { category: 'involvedParties' | 'relatedContacts' };
 
-export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
+interface SummaryContactsTableProps {
+  involvedParties: App.Crm.Deals.Data.Responses.InvolvedPartyRowData[];
+  relatedContacts: App.Crm.Deals.Data.Responses.RelatedContactRowData[];
+}
+
+export const SummaryContactsTable = ({ involvedParties, relatedContacts }: SummaryContactsTableProps) => {
   const [selectedContact, setSelectedContact] = useState<
     App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData | null
   >(null);
   const [openAddRelatedContactDrawer] = useModal(Modal.AddRelatedContactDrawer);
   const [openEditRelatedContactDrawer] = useModal(Modal.EditRelatedContactDrawer);
-  const columnHelper = createColumnHelper<Person>();
+  const columnHelper = createColumnHelper<SummaryContactsTableData>();
+
+  const categoriesData = useMemo(
+    () => [
+      ...(involvedParties.map((party) => ({
+        ...party,
+        category: 'involvedParties' as const,
+      })) ?? []),
+      ...(relatedContacts.map((contact) => ({
+        ...contact,
+        category: 'relatedContacts' as const,
+      })) ?? []),
+    ],
+    [involvedParties, relatedContacts]
+  );
 
   const handleClickContact = useCallback(
     (person: unknown) => {
@@ -40,31 +56,35 @@ export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
   );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<Person, any>[]>(
+  const columns = useMemo<ColumnDef<SummaryContactsTableData, any>[]>(
     () => [
       columnHelper.accessor('name', {
         header: 'Name',
-        cell: ({ row }) => (
-          <Stack direction={'row'} spacing={1} alignContent={'center'}>
-            {row.original?.isBusiness ? (
-              <BusinessOutlined fontSize={'small'} />
-            ) : (
-              <PersonOutlineOutlined fontSize={'small'} />
-            )}
-            <Typography noWrap>{row.original?.name}</Typography>
-          </Stack>
-        ),
+        cell: ({ row }) => {
+          const isBusiness = 'partyType' in row.original && row.original.partyType === NodifiEnumApplicantType.Business;
+          return (
+            <Stack direction={'row'} spacing={1} alignContent={'center'}>
+              {isBusiness ? <BusinessOutlined fontSize={'small'} /> : <PersonOutlineOutlined fontSize={'small'} />}
+              <Typography noWrap>{row.original?.name}</Typography>
+            </Stack>
+          );
+        },
         meta: {
           isGrow: true,
         },
       }),
-      columnHelper.accessor('role', {
-        id: 'Role',
-        header: 'Role',
-        size: 200,
+      columnHelper.accessor('roles', {
+        id: 'Roles',
+        header: 'Roles',
+        size: 400,
         meta: {
           textOverflow: true,
         },
+        cell: (context) => (
+          <Stack direction={'row'} alignItems={'center'} spacing={1}>
+            {context.getValue().map((value: string) => getKindById(NodifiEnumKindsPart, value).name)}
+          </Stack>
+        ),
       }),
       columnHelper.accessor('phone', {
         header: 'Phone',
@@ -85,7 +105,7 @@ export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
       }),
       createActionsDisplayColumn({
         getMenuItems: (entity) =>
-          entity.category === 'Related Contacts'
+          entity.category === 'relatedContacts'
             ? [
                 {
                   title: 'View',
@@ -103,7 +123,7 @@ export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
   return (
     <>
       <NodifiTable
-        data={data ?? []}
+        data={categoriesData ?? []}
         columns={columns}
         groupingConfig={{
           columnIds: ['category'],
@@ -117,7 +137,7 @@ export const SummaryContactsTable = ({ data }: { data: Person[] }) => {
               sx={{ width: '100%' }}
             >
               <Typography>{row.original.category}</Typography>
-              {row.original.category === 'Related Contacts' && (
+              {row.original.category === 'relatedContacts' && (
                 <Button
                   size="small"
                   variant="text"
