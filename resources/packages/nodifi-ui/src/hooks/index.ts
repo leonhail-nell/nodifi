@@ -409,6 +409,7 @@ export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
 export { useGetOrganisationHome } from './useGetOrganisationHome';
 export { useGetOrganisationNotes } from './useGetOrganisationNotes';
 export { useGetRelatedContacts } from './useGetRelatedContacts';
+export { useGetScratchpad } from './useGetScratchpad';
 export { useRemoveRelationship } from './useRemoveRelationship';
 export { useSearchIndividual } from './useSearchIndividual';
 export { useUpdateDealNote } from './useUpdateDealNote';

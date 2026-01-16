@@ -1,4 +1,6 @@
 import Link from '@tiptap/extension-link';
+import TaskItem from '@tiptap/extension-task-item';
+import TaskList from '@tiptap/extension-task-list';
 import TextAlign from '@tiptap/extension-text-align';
 import Underline from '@tiptap/extension-underline';
 import { Editor, EditorEvents, useEditor } from '@tiptap/react';
@@ -9,6 +11,7 @@ import { TextEditorFieldProps } from './TextEditorField.component';
 
 interface TextEditorFieldContextInterface {
   editor: Editor | null;
+  isScratchPad?: boolean;
 }
 
 interface TextEditorFieldProviderProps extends TextEditorFieldProps {
@@ -23,6 +26,7 @@ export const TextEditorFieldProvider = ({
   onBlur,
   editable,
   value,
+  isScratchPad,
 }: TextEditorFieldProviderProps) => {
   const TextEditorExtensions = [
     StarterKit.configure(),
@@ -32,6 +36,10 @@ export const TextEditorFieldProvider = ({
     }),
     Link,
     LinkMenuHandler,
+    TaskList,
+    TaskItem.configure({
+      nested: true,
+    }),
   ];
 
   const handleContentChange = useCallback(
@@ -63,7 +71,7 @@ export const TextEditorFieldProvider = ({
     editor.commands.setTextSelection({ from, to });
   }, [editor, value]);
 
-  return <TextEditorFieldContext.Provider value={{ editor }}>{children}</TextEditorFieldContext.Provider>;
+  return <TextEditorFieldContext.Provider value={{ editor, isScratchPad }}>{children}</TextEditorFieldContext.Provider>;
 };
 
 export const useTextEditorFieldContext = () => {

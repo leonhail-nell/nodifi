@@ -118,13 +118,13 @@ export const ApplicationBar = () => {
       case applicationBarTabs.todo.id:
         return <ToDoContent />;
       case applicationBarTabs.scratch.id:
-        return <ScratchContent />;
+        return <ScratchContent showSaveButton={context !== groups.groups.path} />;
       case applicationBarTabs.sms.id:
         return <SMSContent />;
       default:
         return null;
     }
-  }, [currentTab]);
+  }, [context, currentTab]);
 
   const applicationContext: TypeOfEnumsApplicationsApplicationFormType = useMemo(
     () => applicationData?.applicationFormType || 'individual',

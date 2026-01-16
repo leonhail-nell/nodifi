@@ -57,6 +57,16 @@ export const Button = (theme: Theme) => {
             },
           },
         },
+        {
+          props: { variant: 'light', color: 'success' },
+          style: {
+            backgroundColor: theme.palette.success.lighter,
+            color: theme.palette.success.main,
+            '&:hover': {
+              backgroundColor: theme.palette.success.light,
+            },
+          },
+        },
       ],
       styleOverrides: {
         root: {

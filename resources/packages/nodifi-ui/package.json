@@ -33,6 +33,8 @@
     "@tanstack/react-table": "^8.21.3",
     "@tiptap/extension-heading": "^2.11.2",
     "@tiptap/extension-link": "^2.11.2",
+    "@tiptap/extension-task-item": "^2.11.2",
+    "@tiptap/extension-task-list": "^2.11.2",
     "@tiptap/extension-text-align": "^2.11.2",
     "@tiptap/extension-underline": "^2.11.2",
     "@tiptap/pm": "^2.11.2",

@@ -10,12 +10,22 @@ export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   onBlur?: () => void;
   onChange?: (value: string) => void;
   value?: Content;
+  isScratchPad?: boolean;
 }
 
 export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorFieldProps>(
-  ({ editable = true, value = '', onChange, onBlur, error, ...rest }: TextEditorFieldProps, ref) => {
+  (
+    { editable = true, value = '', onChange, onBlur, error, isScratchPad = false, ...rest }: TextEditorFieldProps,
+    ref
+  ) => {
     return (
-      <TextEditorFieldProvider onChange={onChange} onBlur={onBlur} editable={editable} value={value}>
+      <TextEditorFieldProvider
+        onChange={onChange}
+        onBlur={onBlur}
+        editable={editable}
+        value={value}
+        isScratchPad={isScratchPad}
+      >
         <TextEditorFieldContent error={error} innerRef={ref} {...rest} />
       </TextEditorFieldProvider>
     );
