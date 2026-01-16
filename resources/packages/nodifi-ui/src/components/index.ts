@@ -633,6 +633,7 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { EditEnquirySummaryDrawer } from './Applications/Summary/EditEnquirySummaryDrawer.component';
 export { EnquirySummaryContent } from './Applications/Summary/EnquirySummaryContent.component';
 export { OpportunitySummaryContent } from './Applications/Summary/OpportunitySummaryContent.component';
 export { SummaryContactsTable } from './Applications/Summary/SummaryContactsTable.component';
@@ -663,7 +664,6 @@ export { DealsContent } from './NewCRM/DealsContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
-export { EditEnquirySummaryDrawer } from './NewCRM/EditEnquirySummaryDrawer.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { IndividualMarketingList } from './NewCRM/IndividualMarketingList.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';

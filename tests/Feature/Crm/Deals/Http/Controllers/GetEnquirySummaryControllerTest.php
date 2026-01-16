@@ -14,6 +14,7 @@ use App\Models\Crm\Organisation;
 use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -47,6 +48,7 @@ it('returns an enquiry summary', function () {
             'purpose' => Leads\Purpose::MotorVehicle,
             'best_time_to_contact' => Leads\BestTimeToContact::Lunchtime,
             'contact_attempts' => 2,
+            'loan_type' => LoanType::unsecured()->value,
         ])
         ->create();
 
