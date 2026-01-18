@@ -4,11 +4,12 @@ import { Paginator } from '../types';
 
 interface useGetGroupsProps {
   showArchived?: number;
+  filter?: string;
 }
 
-export const useGetGroups = ({ showArchived }: useGetGroupsProps) => {
+export const useGetGroups = ({ showArchived = 1, filter }: useGetGroupsProps) => {
   return useQuery<Paginator<App.Crm.Collections.Data.Responses.CollectionRowData>>({
-    queryKey: ['groups', showArchived],
-    queryFn: () => clientApi.get('groups', { showArchived }),
+    queryKey: ['groups', showArchived, filter],
+    queryFn: () => clientApi.get('groups', { showArchived, filter }),
   });
 };

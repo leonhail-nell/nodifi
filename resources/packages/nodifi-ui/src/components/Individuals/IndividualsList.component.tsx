@@ -1,6 +1,6 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
-import { Autocomplete, Box, Checkbox, Stack, TextField, Tooltip, Typography } from '@mui/material';
+import { Autocomplete, Box, Stack, TextField, Tooltip, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
@@ -10,6 +10,7 @@ import { useModal } from '../../hooks';
 import { TableActions } from '../NewCRM/TableActions.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
+import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
 
 export const IndividualsList = ({
@@ -20,8 +21,17 @@ export const IndividualsList = ({
   isLoading: boolean;
 }) => {
   const navigate = useNavigate();
+  const [selectAll, setSelectAll] = useState(false);
+  const [selectedIndividuals, setSelectedIndividuals] = useState<
+    App.Crm.Individuals.Data.Responses.IndividualRowData[]
+  >([]);
   const [selectedIndividual, setSelectedIndividual] = useState<App.Crm.Individuals.Data.Responses.IndividualRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveIndividualDialog);
+
+  const isAllItemsSelected = useMemo(
+    () => selectedIndividuals.length === individuals.length && individuals.length > 0,
+    [selectedIndividuals, individuals]
+  );
 
   const handleClickIndividual = useCallback(
     (individual: App.Crm.Individuals.Data.Responses.IndividualRowData) => navigate(`/individuals/${individual.id}`),
@@ -41,11 +51,7 @@ export const IndividualsList = ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.IndividualRowData, any>[]>(
     () => [
-      columnHelper.accessor('id', {
-        header: () => <Checkbox color="primary" sx={(theme) => ({ padding: theme.spacing(0) })} disabled />,
-        size: 40,
-        cell: () => <Checkbox color="primary" sx={(theme) => ({ padding: theme.spacing(0) })} disabled />,
-      }),
+      createSelectionColumn(),
       columnHelper.accessor('name', {
         header: 'Name',
         minSize: 250,
@@ -140,6 +146,8 @@ export const IndividualsList = ({
         }}
         data={individuals}
         columns={columns}
+        onChangeSelectedRows={setSelectedIndividuals}
+        isSelectAll={selectAll}
         isLoading={isLoading}
         rowConfig={{
           onClickRow: (row: App.Crm.Individuals.Data.Responses.IndividualRowData) => handleClickIndividual(row),
@@ -156,16 +164,11 @@ export const IndividualsList = ({
           onClick: () => true,
           buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
         }}
-        tertiaryAction={{
-          text: 'Bulk Edit',
-          buttonProps: { variant: 'text', color: 'inherit', disabled: true },
-          onClick: () => false,
-        }}
-        itemsSelected={1}
+        itemsSelected={selectedIndividuals.length}
         selectAllAction={{
-          text: `Select all ${individuals.length} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: true },
-          onClick: () => false,
+          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${individuals.length} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: individuals.length === 0 },
+          onClick: () => setSelectAll(!selectAll),
         }}
       />
       <ArchiveIndividualDialog individual={selectedIndividual} />

@@ -25,11 +25,21 @@ export const DuplicateOrganisationList = ({
 }: DuplicateOrganisationListProps) => {
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState('');
+  const [selectAll, setSelectAll] = useState(false);
+  const [selectedOrganisations, setSelectedOrganisations] = useState<
+    App.Crm.Organisations.Data.Responses.DuplicateData[]
+  >([]);
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.DuplicateData>();
+
+  const isAllItemsSelected = useMemo(
+    () => selectedOrganisations.length === organisations.length && organisations.length > 0,
+    [selectedOrganisations, organisations]
+  );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Organisations.Data.Responses.DuplicateData, any>[]>(
     () => [
+      createSelectionColumn(),
       columnHelper.accessor('name', {
         header: 'Name',
         size: 200,
@@ -57,10 +67,6 @@ export const DuplicateOrganisationList = ({
     ],
     [columnHelper, navigate]
   );
-
-  if (organisations.length > 0) {
-    columns.unshift(createSelectionColumn());
-  }
 
   return (
     <>
@@ -92,6 +98,8 @@ export const DuplicateOrganisationList = ({
         data={organisations ?? []}
         columns={columns}
         isLoading={isFetching}
+        onChangeSelectedRows={setSelectedOrganisations}
+        isSelectAll={selectAll}
         rowConfig={{
           onClickRow: (row: App.Crm.Organisations.Data.Responses.DuplicateData) =>
             navigate(paths.organisations.organisation.href(row.id)),
@@ -109,16 +117,11 @@ export const DuplicateOrganisationList = ({
           onClick: () => true,
           buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
         }}
-        tertiaryAction={{
-          text: 'Bulk Edit',
-          buttonProps: { variant: 'text', color: 'inherit', disabled: true },
-          onClick: () => false,
-        }}
         itemsSelected={50}
         selectAllAction={{
-          text: 'Select all 123,456 items',
-          buttonProps: { variant: 'text', color: 'primary', disabled: true },
-          onClick: () => false,
+          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${organisations.length} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: organisations.length === 0 },
+          onClick: () => setSelectAll(!selectAll),
         }}
       />
     </>

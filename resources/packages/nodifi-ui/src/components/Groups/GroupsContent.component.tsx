@@ -1,28 +1,42 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
-import SearchOutlined from '@mui/icons-material/SearchOutlined';
-import { Autocomplete, Box, Stack, TextField, Tooltip, Typography } from '@mui/material';
+import { Stack, Tooltip, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useModal } from '../../hooks';
+import { useGetGroups, useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../NewCRM/TableActions.component';
 import { ArchiveGroupDialog } from './ArchiveGroupDialog.component';
 
-export const GroupsList = ({
-  groups,
-  isFetching,
-}: {
-  groups: App.Crm.Collections.Data.Responses.CollectionRowData[];
-  isFetching: boolean;
-}) => {
+export const GroupsContent = ({ searchable = false }: { searchable: boolean }) => {
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectAll, setSelectAll] = useState(false);
+  const [selectedGroups, setSelectedGroups] = useState<App.Crm.Collections.Data.Responses.CollectionRowData[]>([]);
   const [selectedGroup, setSelectedGroup] = useState<App.Crm.Collections.Data.Responses.CollectionRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveGroupDialog);
+  const { data: groups, isFetching } = useGetGroups({
+    filter: searchTerm,
+  });
+
+  const handleSearch = useCallback(
+    (searchTerm?: string) => {
+      if (searchTerm) {
+        setSearchTerm(searchTerm);
+      }
+    },
+    [setSearchTerm]
+  );
+
+  const isAllItemsSelected = useMemo(
+    () => selectedGroups.length === groups?.data.length && groups?.data.length > 0,
+    [selectedGroups, groups]
+  );
 
   const handleClickGroup = useCallback(
     (group: App.Crm.Collections.Data.Responses.CollectionRowData) => navigate(`/groups/${group.id}`),
@@ -107,31 +121,18 @@ export const GroupsList = ({
 
   return (
     <>
-      <Stack direction={'row'} spacing={2} mb={2} px={2}>
-        <Box width={300}>
-          <Autocomplete
-            value={'All Groups'}
-            isOptionEqualToValue={(option, value) => value === option}
-            options={['All Groups', 'All Introducers', 'Upcoming Birthdays']}
-            renderInput={(params) => <TextField {...params} placeholder="Select" />}
-          />
-        </Box>
-        <TextField
-          fullWidth
-          placeholder="Search this list"
-          onChange={() => true}
-          onKeyDown={(e) => e.key === 'Enter' && true}
-          slotProps={{ input: { startAdornment: <SearchOutlined sx={{ color: 'text.secondary' }} /> } }}
-        />
-      </Stack>
+      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={setSearchTerm} onSearch={handleSearch} />}
+
       <NodifiTable
         slotProps={{
           tableProps: {
             'data-testid': 'groups-list-table',
           },
         }}
-        data={groups}
+        data={groups?.data ?? []}
         columns={columns}
+        onChangeSelectedRows={setSelectedGroups}
+        isSelectAll={selectAll}
         isLoading={isFetching}
         rowConfig={{
           onClickRow: (row: App.Crm.Collections.Data.Responses.CollectionRowData) => handleClickGroup(row),
@@ -148,20 +149,12 @@ export const GroupsList = ({
           onClick: () => true,
           buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
         }}
-        tertiaryAction={{
-          text: 'Bulk Edit',
-          buttonProps: { variant: 'text', color: 'inherit', disabled: true },
-          onClick: () => false,
+        itemsSelected={selectedGroups.length}
+        selectAllAction={{
+          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${groups?.data.length} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: groups?.data.length === 0 },
+          onClick: () => setSelectAll(!selectAll),
         }}
-        itemsSelected={1}
-        {...(groups &&
-          groups?.length > 0 && {
-            selectAllAction: {
-              text: `Select all ${groups.length} items`,
-              buttonProps: { variant: 'text', color: 'primary', disabled: true },
-              onClick: () => false,
-            },
-          })}
       />
       <ArchiveGroupDialog group={selectedGroup} />
     </>

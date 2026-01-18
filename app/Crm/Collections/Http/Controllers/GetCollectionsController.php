@@ -40,7 +40,7 @@ final readonly class GetCollectionsController
                 ->when(
                     $request->has('filter'),
                     fn (Builder $query) => $query->where(fn (Builder $query) => $query
-                        ->orWhereRaw('LOWER(name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                        ->orWhereRaw('LOWER(name) LIKE ?', ['%'.strtolower($request->input('filter') ?: '').'%'])
                     )
                 )
                 ->paginate(

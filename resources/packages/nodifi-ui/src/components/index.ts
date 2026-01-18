@@ -647,7 +647,7 @@ export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';
 export { CreateGroupForm } from './Groups/CreateGroupForm.component';
 export { GroupMembersList } from './Groups/GroupMembersList.component';
 export { GroupOverviewContent } from './Groups/GroupOverviewContent.component';
-export { GroupsList } from './Groups/GroupsList.component';
+export { GroupsContent } from './Groups/GroupsContent.component';
 export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsForm.component';

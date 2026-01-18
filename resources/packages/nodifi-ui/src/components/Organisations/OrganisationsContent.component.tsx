@@ -17,7 +17,10 @@ import { ArchiveOrganisationDialog } from './ArchiveOrganisationDialog.component
 export const OrganisationsContent = ({ searchable = false }: { searchable: boolean }) => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-
+  const [selectAll, setSelectAll] = useState(false);
+  const [selectedOrganisations, setSelectedOrganisations] = useState<
+    App.Crm.Organisations.Data.Responses.OrganisationRowData[]
+  >([]);
   const [selectedOrganisation, setSelectedOrganisation] =
     useState<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
@@ -33,6 +36,11 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
     [setSearchTerm]
   );
 
+  const isAllItemsSelected = useMemo(
+    () => selectedOrganisations.length === data?.data.length && data?.data.length > 0,
+    [selectedOrganisations, data]
+  );
+
   const handleClickArchive = useCallback(
     (organisation: App.Crm.Organisations.Data.Responses.OrganisationRowData) => {
       setSelectedOrganisation(organisation);
@@ -44,6 +52,7 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Organisations.Data.Responses.OrganisationRowData, any>[]>(
     () => [
+      createSelectionColumn(),
       columnHelper.accessor('name', {
         header: 'Name',
         size: 200,
@@ -109,10 +118,6 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
     [columnHelper, handleClickArchive, navigate]
   );
 
-  if (data && data?.data.length > 0) {
-    columns.unshift(createSelectionColumn());
-  }
-
   return (
     <>
       {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={setSearchTerm} onSearch={handleSearch} />}
@@ -121,6 +126,8 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
         data={data?.data ?? []}
         columns={columns}
         isLoading={isFetching}
+        isSelectAll={selectAll}
+        onChangeSelectedRows={setSelectedOrganisations}
         rowConfig={{
           onClickRow: (row: App.Crm.Organisations.Data.Responses.OrganisationRowData) =>
             navigate(paths.organisations.organisation.href(row.id)),
@@ -138,16 +145,11 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
           onClick: () => true,
           buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
         }}
-        tertiaryAction={{
-          text: 'Bulk Edit',
-          buttonProps: { variant: 'text', color: 'inherit', disabled: true },
-          onClick: () => false,
-        }}
-        itemsSelected={50}
+        itemsSelected={selectedOrganisations.length}
         selectAllAction={{
-          text: 'Select all 123,456 items',
-          buttonProps: { variant: 'text', color: 'primary', disabled: true },
-          onClick: () => false,
+          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${data?.data.length} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: data?.data.length === 0 },
+          onClick: () => setSelectAll(!selectAll),
         }}
       />
 

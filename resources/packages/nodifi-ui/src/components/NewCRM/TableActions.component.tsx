@@ -19,7 +19,6 @@ type ActionProps = {
 interface TableActionsProps extends AppBarProps {
   primaryAction?: ActionProps & { buttonProps?: ButtonProps };
   secondaryAction?: ActionProps & { buttonProps?: ButtonProps };
-  tertiaryAction?: ActionProps & { buttonProps?: ButtonProps };
   itemsSelected?: number;
   selectAllAction?: ActionProps & { buttonProps?: ButtonProps };
 }
@@ -27,7 +26,6 @@ interface TableActionsProps extends AppBarProps {
 export const TableActions = ({
   primaryAction,
   secondaryAction,
-  tertiaryAction,
   itemsSelected,
   selectAllAction,
   ...rest
@@ -49,40 +47,26 @@ export const TableActions = ({
       <Divider sx={{ display: { xs: 'none', sm: 'block' } }} />
       <Toolbar disableGutters sx={{ paddingX: 2, paddingY: 1, gap: 1, justifyContent: 'flex-end' }}>
         <Stack spacing={1} direction={'row'} alignItems={'center'} marginRight={'auto'}>
-          {tertiaryAction && (
-            <Button
-              key={'stepper-tertiary-action'}
-              variant={'light'}
-              {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
-              onClick={tertiaryAction.onClick}
-              {...tertiaryAction.buttonProps}
-              sx={{ marginRight: 'auto' }}
-              data-testid="tertiaryAction"
-            >
-              {tertiaryAction?.text}
-            </Button>
-          )}
-          {itemsSelected && (
-            <Stack spacing={2} direction={'row'} alignItems={'center'}>
-              <Stack direction={'row'} spacing={1} alignItems={'center'}>
-                <Typography color={'textSecondary'}>{itemsSelected}</Typography>
-                <Typography color={'grey.500'}>items selected</Typography>
-              </Stack>
-              {selectAllAction && (
-                <Button
-                  key={'stepper-tertiary-action'}
-                  variant={'light'}
-                  {...(selectAllAction.icon && { startIcon: <selectAllAction.icon /> })}
-                  onClick={selectAllAction.onClick}
-                  {...selectAllAction.buttonProps}
-                  sx={{ marginRight: 'auto' }}
-                  data-testid="selectAllAction"
-                >
-                  {selectAllAction?.text}
-                </Button>
-              )}
+          <Stack spacing={2} direction={'row'} alignItems={'center'}>
+            <Typography variant={'body2'}>Bulk Edit</Typography>
+            <Stack direction={'row'} spacing={1} alignItems={'center'}>
+              <Typography color={'textSecondary'}>{itemsSelected}</Typography>
+              <Typography color={'grey.500'}>items selected</Typography>
             </Stack>
-          )}
+            {selectAllAction && (
+              <Button
+                key={'stepper-tertiary-action'}
+                variant={'light'}
+                {...(selectAllAction.icon && { startIcon: <selectAllAction.icon /> })}
+                onClick={selectAllAction.onClick}
+                {...selectAllAction.buttonProps}
+                sx={{ marginRight: 'auto' }}
+                data-testid="selectAllAction"
+              >
+                {selectAllAction?.text}
+              </Button>
+            )}
+          </Stack>
         </Stack>
 
         {secondaryAction && (

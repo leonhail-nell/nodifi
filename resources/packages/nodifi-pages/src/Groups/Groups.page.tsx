@@ -2,13 +2,9 @@ import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import IosShareOutlined from '@mui/icons-material/IosShareOutlined';
 import ViewColumnOutlined from '@mui/icons-material/ViewColumnOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
-import { GroupsList, PageContainer, PageContent, PageHeader, PageTitle, useGetGroups } from '@nodifi/ui';
+import { GroupsContent, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const Groups = () => {
-  const { data: groups, isFetching } = useGetGroups({
-    showArchived: 1,
-  });
-
   return (
     <PageContainer>
       <PageHeader px={2}>
@@ -36,7 +32,7 @@ const Groups = () => {
         />
       </PageHeader>
       <PageContent>
-        <GroupsList groups={groups?.data ?? []} isFetching={isFetching} />
+        <GroupsContent searchable />
       </PageContent>
     </PageContainer>
   );

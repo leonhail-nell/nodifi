@@ -16,6 +16,8 @@ import { TableActions } from './TableActions.component';
 
 export const DealsContent = ({ searchable = false }: { searchable: boolean }) => {
   const navigate = useNavigate();
+  const [selectAll, setSelectAll] = useState(false);
+  const [selectedApplications, setSelectedApplications] = useState<App.Data.Applications.ApplicationRowData[]>([]);
   const columnHelper = createColumnHelper<App.Data.Applications.ApplicationRowData>();
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -137,6 +139,8 @@ export const DealsContent = ({ searchable = false }: { searchable: boolean }) =>
         data={data?.data || []}
         columns={columns}
         isLoading={isFetching}
+        isSelectAll={selectAll}
+        onChangeSelectedRows={setSelectedApplications}
         rowConfig={{
           onClickRow: (row: App.Data.Applications.ApplicationRowData) =>
             navigate(paths.applications.application.href(row.guid)),
@@ -147,23 +151,18 @@ export const DealsContent = ({ searchable = false }: { searchable: boolean }) =>
         primaryAction={{
           text: 'Edit',
           onClick: () => true,
-          buttonProps: { variant: 'light', color: 'primary' },
+          buttonProps: { variant: 'light', color: 'primary', disabled: true },
         }}
         secondaryAction={{
           text: 'Archive',
           onClick: () => true,
-          buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined /> },
+          buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
         }}
-        tertiaryAction={{
-          text: 'Bulk Edit',
-          buttonProps: { variant: 'text', color: 'inherit' },
-          onClick: () => false,
-        }}
-        itemsSelected={50}
+        itemsSelected={selectedApplications.length}
         selectAllAction={{
-          text: `Select all ${total} items`,
-          buttonProps: { variant: 'text', color: 'primary' },
-          onClick: () => false,
+          text: `${total === selectedApplications.length ? 'Unselect' : 'Select'} all ${total} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
+          onClick: () => setSelectAll(!selectAll),
         }}
       />
     </>

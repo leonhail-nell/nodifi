@@ -19,7 +19,7 @@ import {
   Row,
   useReactTable,
 } from '@tanstack/react-table';
-import { ReactNode, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useWindowSize } from '../../../hooks';
 import { calculateTableSizing } from './helpers/calculateTableSizing';
 import { ACTION_COLUMN_ID } from './helpers/createActionDisplayColumn';
@@ -157,10 +157,12 @@ type NodifiTableProps<TData> = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<TData, any>[];
   showFooter?: boolean;
+  isSelectAll?: boolean;
   rowConfig?: {
     onClickRow?: (row: TData) => void;
   };
   groupingConfig?: GroupingConfig<TData>;
+  onChangeSelectedRows?: (data: TData[]) => void;
   isLoading?: boolean;
   isFetchingNextPage?: boolean;
   isError?: boolean;
@@ -178,6 +180,8 @@ export const NodifiTable = <TData,>({
   columns,
   rowConfig,
   groupingConfig,
+  onChangeSelectedRows,
+  isSelectAll = false,
   isFetchingNextPage = false,
   isLoading = false,
   isError = false,
@@ -221,6 +225,16 @@ export const NodifiTable = <TData,>({
   }, []);
 
   const headers = useMemo(() => table.getFlatHeaders(), [table]);
+
+  useEffect(() => {
+    if (rowSelection) {
+      onChangeSelectedRows?.(table.getSelectedRowModel().flatRows.map((row) => row.original));
+    }
+  }, [table, rowSelection, onChangeSelectedRows]);
+
+  useEffect(() => {
+    table.toggleAllRowsSelected(isSelectAll);
+  }, [isSelectAll, table]);
 
   useLayoutEffect(() => {
     if (tableContainerRef.current) {
