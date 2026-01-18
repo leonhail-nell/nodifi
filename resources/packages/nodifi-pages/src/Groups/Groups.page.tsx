@@ -6,7 +6,7 @@ import { GroupsContent, PageContainer, PageContent, PageHeader, PageTitle } from
 
 const Groups = () => {
   return (
-    <PageContainer>
+    <PageContainer size={false}>
       <PageHeader px={2}>
         <PageTitle
           title={'Groups'}

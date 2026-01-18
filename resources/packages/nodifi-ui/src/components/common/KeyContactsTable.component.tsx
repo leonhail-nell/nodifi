@@ -9,11 +9,23 @@ import { useMemo } from 'react';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
+interface KeyContactsTableProps {
+  contacts: App.Crm.Organisations.Data.Responses.KeyContactRowData[];
+  isLoading?: boolean;
+  onAddContact?: () => void;
+  onViewContact?: (contactId: string) => void;
+  onSetPrimaryContact?: (contactId: string) => void;
+  onRemoveContact?: (contactId: string) => void;
+}
+
 export const KeyContactsTable = ({
   contacts = [],
-}: {
-  contacts: App.Crm.Organisations.Data.Responses.KeyContactRowData[];
-}) => {
+  isLoading,
+  onAddContact,
+  onViewContact,
+  onSetPrimaryContact,
+  onRemoveContact,
+}: KeyContactsTableProps) => {
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.KeyContactRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -41,33 +53,33 @@ export const KeyContactsTable = ({
         size: 150,
       }),
       createActionsDisplayColumn({
-        getMenuItems: () => [
+        getMenuItems: (contact) => [
           {
             title: 'View Contact',
-            onClick: () => {},
+            onClick: () => onViewContact?.(contact.id),
             icon: OpenInNewOutlinedIcon,
           },
           {
             title: 'Set as Primary Contact',
-            onClick: () => {},
+            onClick: () => onSetPrimaryContact?.(contact.id),
             icon: StarOutlinedIcon,
           },
           {
             title: 'Remove',
-            onClick: () => {},
+            onClick: () => onRemoveContact?.(contact.id),
             icon: RemoveCircleOutlineOutlinedIcon,
           },
         ],
       }),
     ],
-    [columnHelper]
+    [columnHelper, onViewContact, onSetPrimaryContact, onRemoveContact]
   );
 
   return (
     <Stack spacing={1}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Key Contacts</Typography>
-        <Button variant={'text'} color={'info'} startIcon={<Add />}>
+        <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={onAddContact}>
           Contact
         </Button>
       </Stack>
@@ -77,9 +89,10 @@ export const KeyContactsTable = ({
             'data-testid': 'key-contacts-table',
           },
         }}
+        isLoading={isLoading}
         data={contacts}
         columns={columns}
-        rowConfig={{ onClickRow: () => {} }}
+        rowConfig={{ onClickRow: (row) => onViewContact?.(row.id) }}
       />
     </Stack>
   );

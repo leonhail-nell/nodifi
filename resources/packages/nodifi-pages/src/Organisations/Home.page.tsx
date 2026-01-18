@@ -4,13 +4,16 @@ import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import { Box, Button, Collapse, Stack, Typography } from '@mui/material';
 import {
+  AddKeyContactDrawer,
   ApplicationsTable,
+  DeleteDialog,
   IconTile,
   InsightsSection,
   KeyContactsTable,
   KeyValue,
   LayoutGrid,
   LoansTable,
+  Modal,
   NewCrmInsightItem,
   PageContainer,
   PageContent,
@@ -18,16 +21,26 @@ import {
   PageLoader,
   PageTitle,
   RelatedApplicationsTable,
+  useDeleteOrganisationKeyContact,
   useGetOrganisationHome,
+  useMakePrimaryKeyContact,
+  useModal,
+  useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
 import { marked } from 'marked';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 const Home = () => {
   const { organisation } = useValidatedParams('organisation');
+  const { addNotification } = useNotifications();
   const { data: organisationData, isFetching } = useGetOrganisationHome(organisation);
+  const { mutate: deleteKeyContact, isPending: isDeleteKeyContactPending } = useDeleteOrganisationKeyContact();
+  const { mutate: makePrimaryKeyContact, isPending: isMakePrimaryKeyContactPending } = useMakePrimaryKeyContact();
+  const [openAddKeyCContact] = useModal(Modal.AddKeyContactDrawer);
+  const [openDeleteDialog, closeDeleteDialog, isOpenDeleteDialog] = useModal(Modal.DeleteDialog);
   const [expanded, setExpanded] = useState(false);
+  const [selectedContact, setSelectedContact] = useState('');
 
   const getInsightsData: NewCrmInsightItem[] = useMemo(
     () =>
@@ -40,6 +53,55 @@ const Home = () => {
           ]
         : [],
     [organisationData]
+  );
+
+  const handleRemoveContact = useCallback(() => {
+    if (!organisation || !selectedContact) return;
+
+    deleteKeyContact(
+      { organisation, data: { individualId: selectedContact } },
+      {
+        onSuccess: () => {
+          closeDeleteDialog();
+          addNotification({
+            title: 'Contact Deleted Successfully',
+            severity: 'success',
+          });
+        },
+        onError: () => {
+          closeDeleteDialog();
+          addNotification({
+            title: 'Failed to delete a contact',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  }, [organisation, selectedContact, addNotification, deleteKeyContact, closeDeleteDialog]);
+
+  const handleSetPrimaryContact = useCallback(
+    (contactId: string) => {
+      if (!organisation) return;
+
+      makePrimaryKeyContact(
+        { organisation, data: { individualId: contactId } },
+        {
+          onSuccess: () => {
+            addNotification({
+              title: 'Primary Contact Set Successfully',
+              severity: 'success',
+            });
+          },
+          onError: () => {
+            addNotification({
+              title: 'Failed to set primary contact',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    },
+    [addNotification, makePrimaryKeyContact, organisation]
   );
 
   if (isFetching) {
@@ -135,7 +197,17 @@ const Home = () => {
             </Stack>
           )}
           {organisationData && organisationData?.keyContacts.length > 0 && (
-            <KeyContactsTable contacts={organisationData.keyContacts} />
+            <KeyContactsTable
+              contacts={organisationData.keyContacts}
+              isLoading={isMakePrimaryKeyContactPending}
+              onAddContact={openAddKeyCContact}
+              onViewContact={(id) => window.open(`/individuals/${id}`, '_blank')}
+              onRemoveContact={(contact) => {
+                setSelectedContact(contact);
+                openDeleteDialog();
+              }}
+              onSetPrimaryContact={handleSetPrimaryContact}
+            />
           )}
           {organisationData && organisationData.applications.length > 0 && (
             <ApplicationsTable applications={organisationData.applications} />
@@ -144,6 +216,16 @@ const Home = () => {
           {organisationData && organisationData.relatedApplications.length > 0 && (
             <RelatedApplicationsTable applications={organisationData.relatedApplications} />
           )}
+          <DeleteDialog
+            onDelete={handleRemoveContact}
+            onClose={closeDeleteDialog}
+            onCancel={closeDeleteDialog}
+            isLoading={isDeleteKeyContactPending}
+            open={isOpenDeleteDialog}
+            title={'Delete Contact?'}
+            description={`Are you sure you want to delete the contact`}
+          />
+          <AddKeyContactDrawer />
         </Stack>
       </PageContent>
     </PageContainer>
