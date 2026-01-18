@@ -181,8 +181,10 @@ export const ActionsContent = () => {
   );
 
   const showBrokerAcknowledgement = useMemo(
-    () => isCommercial && currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
-    [isCommercial, currentUser?.user?.defaultGroup?.showBrokerAcknowledgement]
+    () =>
+      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Individual &&
+      currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
+    [applicationData?.applicationFormType, currentUser?.user?.defaultGroup?.showBrokerAcknowledgement]
   );
 
   const showGenerateCPDDocument = useMemo(
