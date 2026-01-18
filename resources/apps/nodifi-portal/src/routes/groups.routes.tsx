@@ -17,6 +17,7 @@ export const groupsRoutes = (): RouteObject[] => [
       },
       {
         lazy: async () => await import('@nodifi/pages/DetailsLayout.page').then(convertModule()),
+        handle: { showTabs: true },
         path: paths.groups.group.path,
         children: [
           {
