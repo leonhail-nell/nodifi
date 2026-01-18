@@ -27,28 +27,6 @@ export const NotesTable = ({
 }: NotesTableProps) => {
   const columnHelper = createColumnHelper<App.Crm.Data.Responses.NoteData>();
 
-  const htmlToPlainText = useCallback((html: string): string => {
-    // Create a temporary div to parse HTML
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = html;
-
-    // Replace <br> tags with newline text nodes
-    tempDiv.querySelectorAll('br').forEach((br) => {
-      br.replaceWith(document.createTextNode('\n'));
-    });
-
-    // Replace block-level elements with their content plus newlines
-    tempDiv.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, li, blockquote').forEach((element) => {
-      const textContent = element.textContent || '';
-      element.replaceWith(document.createTextNode(textContent + '\n'));
-    });
-
-    // Get the final text content
-    const plainText = tempDiv.textContent || '';
-
-    return plainText.trim();
-  }, []);
-
   const fetchNextPageCallback = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage && fetchNextPage) {
       fetchNextPage();
@@ -79,14 +57,10 @@ export const NotesTable = ({
                 sx={{
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
-                  display: '-webkit-box',
-                  WebkitLineClamp: 1,
-                  WebkitBoxOrient: 'vertical',
-                  whiteSpace: 'pre-line',
-                  '& *': { margin: 0 },
+                  whiteSpace: 'nowrap',
                 }}
               >
-                {htmlToPlainText(row.original.content)}
+                {row.original.contentSummary}
               </Typography>
             </Stack>
           </Stack>
@@ -119,7 +93,7 @@ export const NotesTable = ({
         },
       }),
     ],
-    [columnHelper, htmlToPlainText]
+    [columnHelper]
   );
 
   return (

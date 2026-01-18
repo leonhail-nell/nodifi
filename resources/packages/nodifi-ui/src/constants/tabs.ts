@@ -1,13 +1,11 @@
 import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
 import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
 import CalendarMonth from '@mui/icons-material/CalendarMonth';
-import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
 import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
 import GroupsOutlined from '@mui/icons-material/GroupsOutlined';
 import HandshakeOutlined from '@mui/icons-material/HandshakeOutlined';
-import HistoryOutlined from '@mui/icons-material/HistoryOutlined';
 import HomeOutlined from '@mui/icons-material/HomeOutlined';
 import LanOutlined from '@mui/icons-material/LanOutlined';
 import Notes from '@mui/icons-material/Notes';
@@ -153,16 +151,6 @@ export const individualsTabs: DetailsTab[] = [
     route: 'notes',
     icon: StickyNote2Outlined,
   },
-  {
-    label: 'Marketing',
-    route: 'marketing',
-    icon: CampaignOutlined,
-  },
-  {
-    label: 'Audit',
-    route: 'audit',
-    icon: HistoryOutlined,
-  },
 ];
 
 export const organisationsTabs: DetailsTab[] = [
@@ -195,11 +183,6 @@ export const organisationsTabs: DetailsTab[] = [
     label: 'Notes',
     route: 'notes',
     icon: StickyNote2Outlined,
-  },
-  {
-    label: 'Audit',
-    route: 'audit',
-    icon: HistoryOutlined,
   },
 ];
 

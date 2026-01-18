@@ -118,7 +118,7 @@ export const CreateOrEditNoteDrawer = ({
           },
         },
       })}
-      size={BaseDrawerSizes.lg}
+      size={{ xs: '100%', md: BaseDrawerSizes.lg }}
     >
       <Stack spacing={1} height={'100%'}>
         <FieldWrapper

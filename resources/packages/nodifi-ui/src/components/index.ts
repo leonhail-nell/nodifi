@@ -665,7 +665,6 @@ export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
-export { IndividualMarketingList } from './NewCRM/IndividualMarketingList.component';
 export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
