@@ -6,14 +6,12 @@ use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Http\Controllers\UpdateClientPortalConfigurationController;
 use App\DocumentCollection\Enums\DocumentType;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
 use App\User;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -23,8 +21,6 @@ uses(TenantedTestCase::class);
 
 describe(UpdateClientPortalConfigurationController::class, function () {
     beforeEach(function () {
-        Feature::define(ClientPortal::class, true);
-
         $this->application = Application::factory()->consumerIndividualNbs()->create([
             'owner_user_id' => ($this->actor = $this->resolveActor('user'))->id,
         ]);

@@ -11,7 +11,6 @@ use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -24,7 +23,6 @@ use App\Nodifi\Support\SumOfExpenses;
 use App\User;
 use Carbon\CarbonInterface;
 use DateTimeImmutable;
-use Laravel\Pennant\Feature;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -102,8 +100,7 @@ class ApplicationData extends Data
             $application->isCommercial(),
             $application->isCoPilot(),
             $application->fact_find_locked,
-            Feature::active(ClientPortal::class) &&
-               $application->users()->wherePivot('fact_find_enabled', true)->exists(),
+            $application->users()->wherePivot('fact_find_enabled', true)->exists(),
             $application->target,
             $application->getSalesforceReferralTypeAttribute(),
             $application->getActiveAssisterSubmission()?->external_reference ?: '',

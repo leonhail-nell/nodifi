@@ -6,14 +6,12 @@ use App\ClientPortal\Data\Responses\ClientPortalPeopleData;
 use App\ClientPortal\Http\Controllers\GetClientPortalPeopleController;
 use App\ClientPortal\Notifications\ClientPortalWelcomeNotification;
 use App\Enums\Platform;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\PlatformDomain;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\User;
 use Laravel\Passport\Passport;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -43,19 +41,7 @@ describe(GetClientPortalPeopleController::class, function () {
         ]))->assertForbidden();
     });
 
-    it('prevents access when ClientPortal feature is inactive', function () {
-        Feature::define(ClientPortal::class, false);
-
-        Passport::actingAs($this->actor);
-
-        getJson(route('api.v2.applications.enablement.client-portal.people', [
-            'application' => $this->application->guid,
-        ]))->assertForbidden();
-    });
-
     it('returns empty collection when no people on application', function () {
-        Feature::define(ClientPortal::class, true);
-
         $emptyApplication = Application::factory()->withLoan()->create([
             'owner_user_id' => $this->actor->id,
         ]);
@@ -70,8 +56,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('returns people on application with correct data structure', function () {
-        Feature::define(ClientPortal::class, true);
-
         Passport::actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.people', [
@@ -84,8 +68,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('returns people sorted by name', function () {
-        Feature::define(ClientPortal::class, true);
-
         Passport::actingAs($this->actor);
 
         $response = getJson(route('api.v2.applications.enablement.client-portal.people', [
@@ -98,8 +80,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('correctly indicates when client portal access has been sent', function () {
-        Feature::define(ClientPortal::class, true);
-
         PlatformDomain::factory()->create([
             'group_id' => $this->actor->default_group_id,
             'platform_id' => Platform::CustomerPortal->id(),
@@ -124,8 +104,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('correctly indicates fact find enabled status', function () {
-        Feature::define(ClientPortal::class, true);
-
         $user = User::factory()->active()->create([
             'email' => $this->application->people()->first()->email,
         ]);
@@ -146,8 +124,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('handles people with empty emails and names correctly', function () {
-        Feature::define(ClientPortal::class, true);
-
         Passport::actingAs($this->actor);
 
         $this->application->people()->skip(1)->first()->update([
@@ -163,8 +139,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('does not show orphaned people on the application if not already invited', function () {
-        Feature::define(ClientPortal::class, true);
-
         $otherPerson = $this->application->people()->forceCreate([
             'first_name' => 'Other',
             'last_name' => 'Person',
@@ -182,8 +156,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('shows an orphaned person on the application if already invited', function () {
-        Feature::define(ClientPortal::class, true);
-
         $otherPerson = $this->application->people()->forceCreate([
             'first_name' => 'Other',
             'last_name' => 'Person',
@@ -209,8 +181,6 @@ describe(GetClientPortalPeopleController::class, function () {
     });
 
     it('does not return duplicate users if already invited and have a role on the application', function () {
-        Feature::define(ClientPortal::class, true);
-
         $otherPerson = $this->application->people()->forceCreate([
             'first_name' => 'Other',
             'last_name' => 'Person',

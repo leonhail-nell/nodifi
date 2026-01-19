@@ -87,7 +87,6 @@ use App\Equifax\Controllers\SubmitApplicationBusinessReportController;
 use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
-use App\Features\ClientPortal as ClientPortalFeature;
 use App\Features\CommercialSoleTrader;
 use App\Features\InternalUser;
 use App\Features\NodifiInsights;
@@ -539,7 +538,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::post('{person:id}/generate', Enablement\GenerateBrokerAcknowledgementController::class)->name('generate');
                 });
 
-                Route::middleware(EnsureFeaturesAreActive::using(ClientPortalFeature::class))->prefix('client-portal')->name('client-portal.')->group(function () {
+                Route::prefix('client-portal')->name('client-portal.')->group(function () {
                     Route::patch('toggle-fact-find-access', Enablement\ToggleFactFindAccessController::class)->name('toggle-fact-find-access');
                     Route::get('people', ClientPortal\GetClientPortalPeopleController::class)->name('people');
                     Route::get('configuration/{person:id}', ClientPortal\GetClientPortalConfigurationController::class)->name('configuration');

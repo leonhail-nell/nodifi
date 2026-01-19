@@ -7,15 +7,12 @@ use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Http\Controllers\SendClientPortalInviteController;
 use App\ClientPortal\Notifications\ClientPortalWelcomeNotification;
 use App\DocumentCollection\Enums\DocumentType;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
 use App\User;
 use Illuminate\Support\Facades\Notification;
-
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -58,21 +55,7 @@ describe(SendClientPortalInviteController::class, function () {
         ])->assertForbidden();
     });
 
-    it('prevents access when ClientPortal feature is inactive', function () {
-        Feature::define(ClientPortal::class, false);
-
-        actingAs($this->actor);
-
-        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
-            'application' => $this->application->guid,
-        ]), [
-            'personId' => $this->person->id,
-        ])->assertForbidden();
-    });
-
     it('validates the request input', function () {
-        Feature::define(ClientPortal::class, true);
-
         actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
@@ -87,8 +70,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('fails when person does not have an email address', function () {
-        Feature::define(ClientPortal::class, true);
-
         // Create a person without an email address
         $personWithoutEmail = $this->application->people()->forceCreate([
             'kind_id' => '1',
@@ -111,7 +92,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('successfully invites an existing user to the application', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         $existingUser = User::factory()->customer()->active()->create([
@@ -140,7 +120,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('successfully creates a new user and invites them to the application', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         actingAs($this->actor);
@@ -173,7 +152,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('does not create duplicate user and allows inviting existing user multiple times', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         $existingUser = User::factory()->customer()->active()->create([
@@ -208,7 +186,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('attaches user to application without duplicating when already attached', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         $existingUser = User::factory()->customer()->active()->create([
@@ -237,7 +214,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('attaches user to application and updates pivot value correctly', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         $existingUser = User::factory()->customer()->active()->create([
@@ -261,8 +237,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('allows invitations to be sent frequently', function () {
-        Feature::define(ClientPortal::class, true);
-
         $client = User::factory()->active()->customer()->create([
             'email' => $this->person->email,
         ]);
@@ -291,7 +265,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('sends notification with correct broker information', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         $this->actor->update([
@@ -322,7 +295,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('will create a new bank statement requests if within the request payload', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
         actingAs($this->actor);
 
@@ -366,7 +338,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('supports creating a document collection request in client portal page if not already existing when sending the invite', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
         actingAs($this->actor);
 
@@ -410,7 +381,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('supports updating a document collection request from the client portal page if already existing with the correct flag when sending the invite', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
         actingAs($this->actor);
 
@@ -466,7 +436,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('supports disabling client portal access on an existing document collection request, excluding subject changes if present in payload when sending the invite', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
         actingAs($this->actor);
 
@@ -527,7 +496,6 @@ describe(SendClientPortalInviteController::class, function () {
     });
 
     it('will not create a new document collection request if no active one exists and the flag is set to false when sending the invite', function () {
-        Feature::define(ClientPortal::class, true);
         Notification::fake();
         actingAs($this->actor);
 

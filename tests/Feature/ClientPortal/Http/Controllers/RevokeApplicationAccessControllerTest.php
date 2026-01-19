@@ -3,11 +3,9 @@
 declare(strict_types=1);
 
 use App\ClientPortal\Http\Controllers\RevokeApplicationAccessController;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\User;
 use Laravel\Passport\Passport;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -16,8 +14,6 @@ uses(TenantedTestCase::class);
 
 describe(RevokeApplicationAccessController::class, function () {
     beforeEach(function () {
-        Feature::define(ClientPortal::class, true);
-
         $this->application = Application::factory()->consumerIndividualNbs()->create([
             'owner_user_id' => ($this->actor = $this->resolveActor('user'))->id,
         ]);
@@ -49,18 +45,6 @@ describe(RevokeApplicationAccessController::class, function () {
         $unauthorizedUser = User::factory()->active()->create();
 
         Passport::actingAs($unauthorizedUser);
-
-        postJson(route('api.v2.applications.enablement.client-portal.revoke', [
-            'application' => $this->application->guid,
-        ]), [
-            'person' => $this->person->id,
-        ])->assertForbidden();
-    });
-
-    it('prevents access when ClientPortal feature is inactive', function () {
-        Feature::define(ClientPortal::class, false);
-
-        Passport::actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.client-portal.revoke', [
             'application' => $this->application->guid,

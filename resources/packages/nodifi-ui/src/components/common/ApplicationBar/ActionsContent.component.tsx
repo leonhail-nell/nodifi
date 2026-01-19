@@ -46,7 +46,6 @@ import { DirectIntegrationsDrawer } from '../../Applications/DirectIntegrations/
 import { DocumentCollectionRequestsDrawer } from '../../Applications/DocumentCollectionRequestsDrawer/DocumentCollectionRequestsDrawer.component';
 import { GenerateBrokerAcknowledgementDialog } from '../../Applications/GenerateBrokerAcknowledgementDialog.component';
 import { SendBankStatementRequestDrawer } from '../../Applications/SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
-import { SendFactFindDialog } from '../../Applications/SendFactFindDialog.component';
 import { SendPrivacyPolicyAndCreditGuideDialog } from '../../Applications/SendPrivacyPolicyAndCreditGuideDialog.component';
 import { SubmitCoPilotDialog } from '../../Applications/SubmitCoPilotDialog.component';
 import { CoPilotIcon } from '../Icons/CoPilotIcon.component';
@@ -112,7 +111,6 @@ export const ActionsContent = () => {
   const { mutate: toggleCoPilotAccess, isPending: isCoPilotAccessPending } = useToggleApplicationLocked();
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
-  const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [openBrokerAcknowledgement] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
   const [openBankStatementRequest] = useModal(Modal.SendBankStatementRequestDrawer);
@@ -141,7 +139,6 @@ export const ActionsContent = () => {
         'generate-cpd-document',
         'send-bid-document',
         'submit-via-api',
-        'fact-find',
         'print-application',
         'change-application-type',
         'send-broker-acknowledgement',
@@ -165,19 +162,9 @@ export const ActionsContent = () => {
     [isCommercial, applicationData?.applicationUserContext?.isBankStatementsAvailable]
   );
 
-  const showFactFind = useMemo(
-    () => !isCommercial && !currentUser?.user.features.clientPortal,
-    [isCommercial, currentUser?.user.features.clientPortal]
-  );
-
   const showDocumentCollection = useMemo(
     () => !isCommercial && applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
     [isCommercial, applicationData?.applicationUserContext?.isDocumentCollectionAvailable]
-  );
-
-  const showClientPortalAccess = useMemo(
-    () => !isCommercial && currentUser?.user.features.clientPortal,
-    [isCommercial, currentUser?.user.features.clientPortal]
   );
 
   const showBrokerAcknowledgement = useMemo(
@@ -265,10 +252,6 @@ export const ActionsContent = () => {
   const handleRedirectBugReport = useCallback(() => {
     window.open(bugReportUrl, '_blank', 'noreferrer');
   }, [bugReportUrl]);
-
-  const handleSendFactFind = useCallback(() => {
-    openFactFind();
-  }, [openFactFind]);
 
   const handleClientPortalAccess = useCallback(() => {
     navigate(applicationsPaths.applications.application.clientPortalConfiguration.href(application || ''));
@@ -430,14 +413,6 @@ export const ActionsContent = () => {
         />
 
         <ActionButton
-          label={'Fact Find'}
-          icon={QuizOutlined}
-          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
-          onClick={handleSendFactFind}
-          show={contextNeedsAction('fact-find') && showFactFind}
-        />
-
-        <ActionButton
           label={'Document Request'}
           icon={UploadFileOutlined}
           disabled={applicationData?.applicationUserContext?.isDocumentCollectionDisabled}
@@ -452,7 +427,7 @@ export const ActionsContent = () => {
           label={'Client Portal Access'}
           icon={QuizOutlined}
           onClick={handleClientPortalAccess}
-          show={contextNeedsAction('client-portal-access') && showClientPortalAccess}
+          show={contextNeedsAction('client-portal-access') && !isCommercial}
         />
 
         <ActionButton
@@ -532,7 +507,6 @@ export const ActionsContent = () => {
       <SendBankStatementRequestDrawer />
       <DirectIntegrationsDrawer />
       <DocumentCollectionRequestsDrawer />
-      <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
       <GenerateBrokerAcknowledgementDialog application={application} />
       <SubmitCoPilotDialog application={application} />

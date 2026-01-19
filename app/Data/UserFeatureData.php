@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Features\ApplicationInsights;
-use App\Features\ClientPortal;
 use App\Features\CommercialSoleTrader;
 use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
@@ -31,7 +30,6 @@ class UserFeatureData
         public bool $canCreateReferral,
         public bool $primaryScenarios,
         public bool $nodifiInsights,
-        public bool $clientPortal,
         public bool $directIntegrations,
         public bool $applicationInsights,
         public bool $commercialSoleTrader,
@@ -53,7 +51,6 @@ class UserFeatureData
             canCreateReferral: $user->canCreateDirectReferral(),
             primaryScenarios: $user->features()->active(PrimaryScenarios::class),
             nodifiInsights: $user->features()->active(NodifiInsights::class),
-            clientPortal: $user->features()->active(ClientPortal::class),
             directIntegrations: $user->features()->active(DirectIntegrations::class),
             applicationInsights: $user->features()->active(ApplicationInsights::class),
             commercialSoleTrader: $user->features()->active(CommercialSoleTrader::class),

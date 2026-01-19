@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 use App\Data\Applications\ApplicationData;
 use App\Enums\LenderSlug;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\AppLoanType;
 use App\User;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -79,8 +77,6 @@ it('excludes previous income from the total monthly income', function () {
 });
 
 it('shows fact find as false when no users are attached to application', function () {
-    Feature::define(ClientPortal::class, true);
-
     $application = Application::factory()
         ->consumerJoint()
         ->create();
@@ -91,7 +87,6 @@ it('shows fact find as false when no users are attached to application', functio
 });
 
 it('shows fact find as true when user is attached with fact find enabled', function () {
-    Feature::define(ClientPortal::class, true);
     $application = Application::factory()
         ->consumerJoint()
         ->create();
@@ -109,7 +104,6 @@ it('shows fact find as true when user is attached with fact find enabled', funct
 });
 
 it('shows fact find as false when user is attached with fact find disabled', function () {
-    Feature::define(ClientPortal::class, true);
     $application = Application::factory()
         ->consumerJoint()
         ->create();

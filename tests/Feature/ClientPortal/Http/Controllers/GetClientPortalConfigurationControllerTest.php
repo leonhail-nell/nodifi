@@ -7,7 +7,6 @@ use App\BankStatements\Enums\StatementPeriod;
 use App\ClientPortal\Data\Responses\ClientPortalConfigurationData;
 use App\ClientPortal\Http\Controllers\GetClientPortalConfigurationController;
 use App\DocumentCollection\Enums\DocumentType as EnumsDocumentType;
-use App\Features\ClientPortal;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\DocumentCollectionDocument;
@@ -15,7 +14,6 @@ use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
 use App\User;
 use Illuminate\Testing\TestResponse;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -50,20 +48,7 @@ describe(GetClientPortalConfigurationController::class, function () {
         ]))->assertForbidden();
     });
 
-    it('prevents access when ClientPortal feature is inactive', function () {
-        Feature::define(ClientPortal::class, false);
-
-        actingAs($this->actor);
-
-        getJson(route('api.v2.applications.enablement.client-portal.configuration', [
-            'application' => $this->application->guid,
-            'person' => $this->person->id,
-        ]))->assertForbidden();
-    });
-
     it('returns 404 when person does not exist', function () {
-        Feature::define(ClientPortal::class, true);
-
         actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
@@ -73,8 +58,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns 404 when application does not exist', function () {
-        Feature::define(ClientPortal::class, true);
-
         actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
@@ -84,8 +67,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns configuration with correct data structure', function () {
-        Feature::define(ClientPortal::class, true);
-
         DocumentCollectionRequest::factory()
             ->withApplication($this->application)
             ->withRecipient($this->person)
@@ -104,8 +85,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns fact find enabled as true when person has fact find enabled', function () {
-        Feature::define(ClientPortal::class, true);
-
         $user = User::factory()->customer()->active()->create([
             'email' => $this->person->email,
             'default_group_id' => $this->actor->defaultGroup->id,
@@ -127,8 +106,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('works with different people from the same application', function () {
-        Feature::define(ClientPortal::class, true);
-
         $secondPerson = $this->application->peopleOnPartTree()->skip(1)->first();
 
         $secondUser = User::factory()->customer()->active()->create([
@@ -160,7 +137,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns the selectable subjects for a new bank statement request', function () {
-        Feature::define(ClientPortal::class, true);
         actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.client-portal.configuration', [
@@ -176,7 +152,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns any pending or complete existing bank statement requests if they exist on the person', function () {
-        Feature::define(ClientPortal::class, true);
         actingAs($this->actor);
 
         BankStatementRequest::sendToIndividualOnApplication($this->person, $this->application)
@@ -210,8 +185,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('prevents access to person from different application', function () {
-        Feature::define(ClientPortal::class, true);
-
         $otherApplication = Application::factory()->consumerJoint()->create([
             'owner_user_id' => $this->actor->id,
         ]);
@@ -226,8 +199,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns any existing document request if they exist on the person', function () {
-        Feature::define(ClientPortal::class, true);
-
         DocumentCollectionRequest::factory()
             ->withApplication($this->application)
             ->withRecipient($this->person)
@@ -257,8 +228,6 @@ describe(GetClientPortalConfigurationController::class, function () {
     });
 
     it('returns whether the existing document request on the person is accessible in client portal', function () {
-        Feature::define(ClientPortal::class, true);
-
         DocumentCollectionRequest::factory()
             ->withApplication($this->application)
             ->withRecipient($this->person)

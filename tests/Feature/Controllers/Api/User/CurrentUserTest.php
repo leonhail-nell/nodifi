@@ -31,7 +31,6 @@ it('returns the user', function () {
                 'canCreateReferral' => false,
                 'primaryScenarios' => false,
                 'nodifiInsights' => false,
-                'clientPortal' => false,
                 'directIntegrations' => false,
                 'applicationInsights' => false,
                 'commercialSoleTrader' => false,
