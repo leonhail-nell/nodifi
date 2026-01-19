@@ -6,7 +6,7 @@ namespace App\Providers;
 
 use App\Enums\ClientApi\Scope;
 use App\Enums\Platform;
-use App\ExternalApi\Enums\PartnerScopes;
+use App\ExternalApi\Enums\ExternalApiScopes;
 use App\Webhooks\Services\WebhookDiscoveryService;
 use App\Webhooks\Services\WebhookOpenApiFormatter;
 use App\Webhooks\Services\WebhookSchemaExtractor;
@@ -57,12 +57,13 @@ class ScrambleServiceProvider extends ServiceProvider
                 'api/client/referrals',
             ],
             default => [
-                'api/partners',
-                'api/v2/client/leads',
-                'api/client/lixi/applications',
+                // Keep these sorted alphabetically
                 'api/client/documents/credit-guide',
                 'api/client/documents/privacy-disclosure',
+                'api/client/lixi/applications',
+                'api/individuals',
                 'api/partners',
+                'api/v2/client/leads',
             ]
         };
 
@@ -82,9 +83,9 @@ class ScrambleServiceProvider extends ServiceProvider
 
                             foreach ([
                                 ...Scope::cases(),
-                                ...PartnerScopes::cases(),
+                                ...ExternalApiScopes::cases(),
                             ] as $scope) {
-                                $flow->addScope($scope->value, $scope->name);
+                                $flow->addScope($scope->value, $scope->description());
                             }
                         })
                 );

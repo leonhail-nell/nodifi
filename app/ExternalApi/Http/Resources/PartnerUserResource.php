@@ -28,11 +28,9 @@ class PartnerUserResource extends JsonResource
             'id' => $this->id,
 
             /**
-             * The ID of the partner organisation this user belongs to.
-             *
-             * @example 12345
+             * The partner organisation this user belongs to.
              */
-            'partnerId' => $this->default_group_id,
+            'partner' => BrokerGroupResource::make($this->whenLoaded('defaultGroup')),
 
             /**
              * The external identifier used to reference this user in external systems.

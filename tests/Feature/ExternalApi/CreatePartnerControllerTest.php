@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Enums\RequestHeader;
-use App\ExternalApi\Enums\PartnerScopes;
+use App\ExternalApi\Enums\ExternalApiScopes;
 use App\ExternalApi\Http\Controllers\CreatePartnerController;
 use App\Models\Application\Group;
 use App\Models\Application\PlatformDomain;
@@ -56,7 +56,7 @@ describe(CreatePartnerController::class, function () {
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         postJson(route('external-api:partners.store'), [
@@ -67,7 +67,7 @@ describe(CreatePartnerController::class, function () {
 
     it('validates required fields', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -81,7 +81,7 @@ describe(CreatePartnerController::class, function () {
 
     it('validates name max length', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -98,7 +98,7 @@ describe(CreatePartnerController::class, function () {
 
     it('creates partner for authorised client with nodificrm destination', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -122,6 +122,10 @@ describe(CreatePartnerController::class, function () {
                     ->where('name', 'Test Partner')
                     ->where('domain', 'some-test.introducer.test')
                     ->has('id')
+                    ->has('brokerGroup', fn (AssertableJson $json) => $json
+                        ->where('id', $destinationGroup->id)
+                        ->where('name', $destinationGroup->name)
+                    )
                 )
             );
 
@@ -141,7 +145,7 @@ describe(CreatePartnerController::class, function () {
 
     it('creates partner for authorised client with mycrm destination', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -165,6 +169,10 @@ describe(CreatePartnerController::class, function () {
                     ->where('name', 'Test Partner')
                     ->where('domain', 'some-test.introducer.test')
                     ->has('id')
+                    ->has('brokerGroup', fn (AssertableJson $json) => $json
+                        ->where('id', $destinationGroup->id)
+                        ->where('name', $destinationGroup->name)
+                    )
                 )
             );
 
@@ -184,7 +192,7 @@ describe(CreatePartnerController::class, function () {
 
     it('only allows client-linked destination groups', function () {
         Passport::actingAsClient(client: test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = Group::factory()->canOwnApplications()->create();
@@ -199,7 +207,7 @@ describe(CreatePartnerController::class, function () {
 
     it('disallows duplicate partner for a broker group', function (Crm $crm) {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -232,7 +240,7 @@ describe(CreatePartnerController::class, function () {
 
     it('allows duplicate partner for a different broker group', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(

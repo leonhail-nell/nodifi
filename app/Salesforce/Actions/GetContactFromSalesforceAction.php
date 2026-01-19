@@ -40,6 +40,8 @@ final class GetContactFromSalesforceAction extends SalesforceAction
     {
         return [
             'Owner.NodifiUserId__c',
+            'Owner.BrokerGroupId__c',
+            'OwnerBrokerGroup__c',
             'MyCRMID__c',
             'Email',
             'MobilePhone',

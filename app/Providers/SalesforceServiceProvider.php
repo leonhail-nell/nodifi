@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Console\Commands\SyncApplicationsToNodifiCRM;
+use App\ExternalApi\Individuals\Fetchers\NodifiCRMIndividualFetcher;
 use App\NodifiCRM\Data\TROGenerator;
 use App\NodifiCRM\Jobs\DeactivateUser;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
@@ -56,6 +57,7 @@ class SalesforceServiceProvider extends ServiceProvider
                 SyncPrivateIntroducer::class,
                 SyncReferredByApplication::class,
                 DeactivateUser::class,
+                NodifiCRMIndividualFetcher::class,
             ],
 
             'psp' => [

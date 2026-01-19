@@ -37,7 +37,7 @@ final class CreatePartnerUserAction
                 Crm::NodifiCRM => ['nodificrm_id' => $externalId],
                 default => [],
             }),
-        ]);
+        ])->load('defaultGroup');
     }
 
     protected function ensureValidContext(Group $partner, string $externalId): void

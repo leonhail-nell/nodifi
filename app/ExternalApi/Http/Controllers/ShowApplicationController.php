@@ -15,6 +15,8 @@ class ShowApplicationController extends Controller
         Application $application,
     ) {
         return ApplicationResource::make($application->load([
+            'owner',
+            'group',
             'loan.actualLender',
             'calculation',
             'purchases',

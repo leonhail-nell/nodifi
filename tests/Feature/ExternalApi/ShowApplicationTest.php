@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\RequestHeader;
-use App\ExternalApi\Enums\ApplicationScopes;
+use App\ExternalApi\Enums\ExternalApiScopes;
 use App\ExternalApi\Http\Controllers\ShowApplicationController;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -47,7 +47,7 @@ describe(ShowApplicationController::class, function () {
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
-            ApplicationScopes::Read->value,
+            ExternalApiScopes::ApplicationsRead->value,
         ]);
 
         /** @var \App\Models\Application\Group */
@@ -82,7 +82,7 @@ describe(ShowApplicationController::class, function () {
         $client = test()->createClient();
 
         Passport::actingAsClient($client, [
-            ApplicationScopes::Read->value,
+            ExternalApiScopes::ApplicationsRead->value,
         ]);
 
         $group = Group::factory()

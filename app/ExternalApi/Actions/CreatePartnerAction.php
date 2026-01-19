@@ -29,7 +29,7 @@ final class CreatePartnerAction
                 Crm::NodifiCRM => ['nodificrm_id' => $externalId],
                 default => [],
             }),
-        ])->load('partnerPortalDomain');
+        ])->load(['partnerPortalDomain', 'destinationGroup']);
     }
 
     protected function ensureValidContext(Group $group, string $externalId): void

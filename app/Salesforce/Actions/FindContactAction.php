@@ -35,6 +35,7 @@ class FindContactAction extends SalesforceAction
         return [
             'Id',
             'Owner.NodifiUserId__c',
+            'Owner.BrokerGroupId__c',
             'MyCRMID__c',
             'Email',
             'Phone',

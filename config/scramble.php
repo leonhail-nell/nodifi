@@ -1,5 +1,6 @@
 <?php
 
+use App\Scramble\ExternalApiErrorResponseExtension;
 use App\Scramble\LaravelPassportOperationExtension;
 use App\Scramble\SecurityOperationExtension;
 
@@ -88,5 +89,6 @@ return [
     'extensions' => [
         SecurityOperationExtension::class,
         LaravelPassportOperationExtension::class,
+        ExternalApiErrorResponseExtension::class,
     ],
 ];

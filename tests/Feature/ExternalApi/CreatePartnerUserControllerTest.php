@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Platform;
 use App\Enums\RequestHeader;
-use App\ExternalApi\Enums\PartnerScopes;
+use App\ExternalApi\Enums\ExternalApiScopes;
 use App\ExternalApi\Http\Controllers\CreatePartnerUserController;
 use App\Models\Application\Group;
 use App\User;
@@ -57,7 +57,7 @@ describe(CreatePartnerUserController::class, function () {
 
     it('requires group header', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         postJson(route('external-api:partners.users.store', ['partner' => Group::factory()->create()->id]), [
@@ -70,7 +70,7 @@ describe(CreatePartnerUserController::class, function () {
 
     it('validates required fields', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -88,7 +88,7 @@ describe(CreatePartnerUserController::class, function () {
 
     it('creates partner user', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -112,7 +112,10 @@ describe(CreatePartnerUserController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('data', fn (AssertableJson $json) => $json
-                    ->where('partnerId', $partner->id)
+                    ->has('partner', fn (AssertableJson $json) => $json
+                        ->where('id', $partner->id)
+                        ->where('name', $partner->name)
+                    )
                     ->where('externalId', 'test-external-id')
                     ->where('firstName', 'John')
                     ->where('lastName', 'Doe')
@@ -137,7 +140,7 @@ describe(CreatePartnerUserController::class, function () {
 
     it('only allows client-linked destination groups', function () {
         Passport::actingAsClient(client: test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = Group::factory()->canOwnApplications()->create();
@@ -155,7 +158,7 @@ describe(CreatePartnerUserController::class, function () {
 
     it('disallows duplicate partner user for a partner', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(
@@ -188,7 +191,7 @@ describe(CreatePartnerUserController::class, function () {
 
     it('allows duplicate partner user for a different partner', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
-            PartnerScopes::Create->value,
+            ExternalApiScopes::PartnersCreate->value,
         ]);
 
         $destinationGroup = $client->groups()->save(

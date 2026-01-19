@@ -2,19 +2,31 @@
 
 declare(strict_types=1);
 
-use App\ExternalApi\Enums as Scopes;
+use App\ExternalApi\Enums\ExternalApiScopes;
 use App\ExternalApi\Http\Controllers;
 
 Route::get('/applications/{application:guid}', Controllers\ShowApplicationController::class)->middleware([
-    'client:'.Scopes\ApplicationScopes::Read->value,
+    'client:'.ExternalApiScopes::ApplicationsRead->value,
 ])->name('applications.show');
+
+Route::prefix('/individuals')->name('individuals.')->group(function () {
+    Route::get('/{individual}', Controllers\ShowIndividualController::class)->middleware([
+        'client:'.ExternalApiScopes::IndividualsRead->value,
+    ])->name('show');
+});
 
 Route::prefix('/partners')->name('partners.')->group(function () {
     Route::post('/', Controllers\CreatePartnerController::class)->middleware([
-        'client:'.Scopes\PartnerScopes::Create->value,
+        'client:'.ExternalApiScopes::PartnersCreate->value,
     ])->name('store');
 
     Route::post('/{partner}/users', Controllers\CreatePartnerUserController::class)->middleware([
-        'client:'.Scopes\PartnerScopes::Create->value,
+        'client:'.ExternalApiScopes::PartnersCreate->value,
     ])->name('users.store');
+});
+
+Route::prefix('/individuals')->name('individuals.')->group(function () {
+    Route::post('/', Controllers\CreateIndividualController::class)->middleware([
+        'client:'.ExternalApiScopes::IndividualsCreate->value,
+    ])->name('store');
 });

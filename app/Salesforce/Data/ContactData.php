@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Salesforce\Data;
 
 use Carbon\CarbonInterface;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 
 final readonly class ContactData
@@ -14,6 +15,8 @@ final readonly class ContactData
      */
     public function __construct(
         public string $id,
+        public ?int $brokerGroupId,
+        public ?string $brokerGroupName,
         public ?int $ownerId,
         public ?int $mycrmId,
         public ?string $email,
@@ -32,6 +35,8 @@ final readonly class ContactData
     {
         return new self(
             id: $parameters['Id'] ?? '',
+            brokerGroupId: ($brokerGroupId = $parameters['Owner']['BrokerGroupId__c'] ?? null) ? (int) $brokerGroupId : null,
+            brokerGroupName: $parameters['OwnerBrokerGroup__c'] ?? null,
             ownerId: ($ownerId = $parameters['Owner']['NodifiUserId__c'] ?? null) ? (int) $ownerId : null,
             mycrmId: ($mycrmId = $parameters['MyCRMID__c'] ?? null) ? (int) $mycrmId : null,
             email: $parameters['Email'] ?? null,
@@ -45,5 +50,14 @@ final readonly class ContactData
             campaigns: array_map(CampaignData::fromArray(...), $parameters['CampaignMembers']['records'] ?? []),
             optedOutOfEmail: (bool) ($parameters['HasOptedOutOfEmail'] ?? false),
         );
+    }
+
+    public function displayName(): string
+    {
+        return Arr::join(array_filter([
+            $this->firstName,
+            $this->middleName,
+            $this->lastName,
+        ]), ' ');
     }
 }

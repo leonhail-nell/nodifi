@@ -19,7 +19,7 @@ class UpdateContactAction extends SalesforceAction
         // Fetch the updated record to return complete data
         $result = $this->executeQueryRaw(
             sprintf(
-                "SELECT Id, Owner.NodifiUserId__c, MyCRMID__c, Email, Phone, MobilePhone, FirstName, MiddleName, LastName, Birthdate, Title, HasOptedOutOfEmail, (SELECT Campaign.Name from Contact.CampaignMembers) FROM Contact WHERE Id = '%s'",
+                "SELECT Id, Owner.NodifiUserId__c, Owner.BrokerGroupId__c, MyCRMID__c, Email, Phone, MobilePhone, FirstName, MiddleName, LastName, Birthdate, Title, HasOptedOutOfEmail, (SELECT Campaign.Name from Contact.CampaignMembers) FROM Contact WHERE Id = '%s'",
                 addslashes($id)
             )
         );

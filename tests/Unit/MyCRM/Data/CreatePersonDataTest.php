@@ -43,6 +43,8 @@ describe(CreatePersonData::class, function () {
     it('maps a salesforce contact onto a mycrm person', function () {
         $contact = new ContactData(
             id: '0039200000lVvn4AAC',
+            brokerGroupId: null,
+            brokerGroupName: null,
             ownerId: null,
             mycrmId: null,
             email: 'salesforce.contact@salesforce.test',

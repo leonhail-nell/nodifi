@@ -28,11 +28,8 @@ class ApplicationResource extends JsonResource
         return [
             'id' => $this->id,
             'guid' => $this->guid,
-            'ownerId' => $this->owner?->id,
-            'ownerUsername' => $this->owner?->username,
-            'ownerFirstName' => $this->owner?->first_name,
-            'ownerLastName' => $this->owner?->last_name,
-            'ownerName' => $this->owner?->name,
+            'owner' => OwnerResource::make($this->whenLoaded('owner')),
+            'brokerGroup' => BrokerGroupResource::make($this->whenLoaded('group')),
             'name' => $this->applicationName() ?: "Application #{$this->id}",
             'lixiId' => $this->lixiId() ?: null,
             'externalReference' => $this->source_external_reference,

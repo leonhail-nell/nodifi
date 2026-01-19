@@ -47,6 +47,11 @@ class PartnerResource extends JsonResource
              * @example "portal.acmefinance.com"
              */
             'domain' => $this->partnerPortalDomain?->domain,
+
+            /**
+             * The broker group that this partner belongs to.
+             */
+            'brokerGroup' => BrokerGroupResource::make($this->whenLoaded('destinationGroup')),
         ];
     }
 }

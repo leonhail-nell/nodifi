@@ -14,6 +14,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | **Testing** | Pest PHP, Vitest, Testing Library |
 | **Infrastructure** | Laravel Horizon, Laravel Nova 5, Docker, Kubernetes |
 
+## Language and Locale Standards
+
+**CRITICAL**: This project uses **Australian English** spelling throughout the codebase.
+
+- Use "authorised" not "authorized"
+- Use "unauthorised" not "unauthorized"
+- Use "organisation" not "organization"
+- Use "colour" not "color"
+- Use "behaviour" not "behavior"
+- Use "centre" not "center"
+
+This applies to:
+
+- Code (class names, method names, variables)
+- Comments and documentation
+- Error messages and user-facing text
+- Test descriptions
+
 ## Development Commands
 
 ### Backend Commands

@@ -6,6 +6,7 @@
 .idea/
 .DS_Store
 openapi.json
+api.json
 box_private_key.pem
 # Claude Code - share rules, keep personal files private
 .claude/*

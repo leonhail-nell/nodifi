@@ -27,6 +27,8 @@ describe(GetContactFromSalesforceAction::class, function () {
         expect($contact)
             ->toBeInstanceOf(ContactData::class)
             ->id->toBe('0039200000lVvn4AAC')
+            ->brokerGroupId->toBe(1059)
+            ->ownerId->toBe(890498)
             ->mycrmId->toBeNull()
             ->firstName->toBe('Michael')
             ->middleName->toBeNull()

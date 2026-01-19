@@ -21,4 +21,18 @@ enum Scope: string
     case SubmitReferral = 'referral.submit';
 
     case WebhookSubscription = 'webhooks';
+
+    public function description(): string
+    {
+        return match ($this) {
+            self::LoanOptionsIntegration => 'Loan Options integration',
+            self::Lixi => 'Submit LIXI applications',
+            self::CreateCreditGuideAndQuote => 'Create credit guide and quote documents',
+            self::CreatePrivacyDisclosure => 'Create privacy disclosure documents',
+            self::ReadTeamMembers => 'Read team members',
+            self::SubmitLeads => 'Submit leads',
+            self::SubmitReferral => 'Submit referrals',
+            self::WebhookSubscription => 'Manage webhook subscriptions',
+        };
+    }
 }
