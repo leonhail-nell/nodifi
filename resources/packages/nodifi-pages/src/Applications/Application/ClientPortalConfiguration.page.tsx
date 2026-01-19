@@ -20,6 +20,7 @@ import {
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsApplicationsRoleType } from '@nodifi/types';
 import {
+  BankStatementPeriodValues,
   BankStatementRequestForm,
   CheckButton,
   CheckButtonField,
@@ -104,7 +105,10 @@ const ClientPortalConfiguration = () => {
                   ?.requestedDocuments || [],
             })),
           ],
-          bankStatementRequests: configurationData?.existingRequests ?? [],
+          bankStatementRequests: (configurationData?.existingRequests ?? []).map((request) => ({
+            ...request,
+            statementPeriod: BankStatementPeriodValues[request.statementPeriod],
+          })),
         },
       }),
   });

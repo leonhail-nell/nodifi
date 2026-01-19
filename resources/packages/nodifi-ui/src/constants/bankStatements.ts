@@ -23,6 +23,12 @@ export const BankStatementPeriodOptions: { label: string; value: TypeOfBankState
   { label: '365 Days', value: BankStatementsEnumsStatementPeriod.ThreeHundredAndSixtyFiveDays },
 ] as const;
 
+export const BankStatementPeriodValues: Record<90 | 180 | 365, TypeOfBankStatementsEnumsStatementPeriod> = {
+  90: BankStatementsEnumsStatementPeriod.NinetyDays,
+  180: BankStatementsEnumsStatementPeriod.OneHundredAndEightyDays,
+  365: BankStatementsEnumsStatementPeriod.ThreeHundredAndSixtyFiveDays,
+} as const;
+
 export const defaultBankStatementRowRequest: BankStatementRequestRowSchemaType = {
   id: '',
   statementPeriod: BankStatementsEnumsStatementPeriod.NinetyDays,
