@@ -99,7 +99,7 @@ const ActionButton = memo(
 export const ActionsContent = () => {
   const { application } = useParams();
   const { bugReportUrl } = useBugReport();
-  const { isCommercial } = useApplicationType();
+  const { isCommercial, isBusiness } = useApplicationType();
   const { isAccessible, currentUser } = useFeatureAccess();
   const { isAfx, isNodifi } = usePlatformContext();
   const { context } = useRouteHandle();
@@ -395,7 +395,7 @@ export const ActionsContent = () => {
         />
 
         <ActionButton
-          label={isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}
+          label={isCommercial || isBusiness ? 'Send Privacy' : 'Send Privacy and CG&Q'}
           icon={PrivacyTipOutlined}
           disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
           onClick={handleSendPrivacyAndCreditGuide}
