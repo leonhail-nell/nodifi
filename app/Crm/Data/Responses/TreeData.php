@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Organisations\Data\Responses;
+namespace App\Crm\Data\Responses;
 
 use App\Crm\Concerns\GeneratesSubtitles;
 use App\Crm\Enum\EntityType;

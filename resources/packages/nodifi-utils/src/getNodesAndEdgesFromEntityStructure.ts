@@ -52,7 +52,7 @@ const getLayouteElements = ({ nodes, edges }: { nodes: Node<EntityStructureNodeD
 };
 
 export function getNodesAndEdgesFromEntityStructure(
-  structure: App.Crm.Organisations.Data.Responses.TreeData,
+  structure: App.Crm.Data.Responses.TreeData,
   type: string
 ): {
   nodes: Node<EntityStructureNodeData>[];
@@ -64,10 +64,7 @@ export function getNodesAndEdgesFromEntityStructure(
   });
 }
 
-function getRoleTreeNodes(
-  structure: App.Crm.Organisations.Data.Responses.TreeData,
-  type: string
-): Node<EntityStructureNodeData>[] {
+function getRoleTreeNodes(structure: App.Crm.Data.Responses.TreeData, type: string): Node<EntityStructureNodeData>[] {
   let nodes: Node<EntityStructureNodeData>[] = [
     {
       id: structure.nodeId,
@@ -95,7 +92,7 @@ function getRoleTreeNodes(
   return nodes;
 }
 
-function createNodeEdges(structure: App.Crm.Organisations.Data.Responses.TreeData): Edge[] {
+function createNodeEdges(structure: App.Crm.Data.Responses.TreeData): Edge[] {
   let edges: Edge[] = [];
 
   if (structure.children) {

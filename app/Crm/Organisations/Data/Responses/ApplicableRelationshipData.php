@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Data\Responses;
 
 use App\Crm\Concerns\GeneratesSubtitles;
+use App\Crm\Data\Responses\TreeData;
 use App\Crm\Enum\EntityType;
 use App\Data\Data;
 use App\Models\Crm\Individual;
@@ -25,9 +26,9 @@ class ApplicableRelationshipData extends Data
         /** @var string[] */
         public array $roles,
         public EntityType $entityType,
-        /** @var \App\Crm\Organisations\Data\Responses\TreeData[] */
+        /** @var \App\Crm\Data\Responses\TreeData[] */
         public array $applicableIndividuals = [],
-        /** @var \App\Crm\Organisations\Data\Responses\TreeData[] */
+        /** @var \App\Crm\Data\Responses\TreeData[] */
         public array $applicableOrganisations = [],
     ) {}
 

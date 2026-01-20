@@ -693,6 +693,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('archive', Individuals\ArchiveIndividualController::class)->name('archive');
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
+                Route::get('relationships', Individuals\GetRelationshipsController::class)->name('relationships');
 
                 Route::get('notes', Individuals\GetNotesController::class)->name('notes.index');
                 Route::post('notes', Individuals\CreateNoteController::class)->name('notes.store');

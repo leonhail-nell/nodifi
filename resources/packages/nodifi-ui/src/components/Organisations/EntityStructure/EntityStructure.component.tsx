@@ -9,7 +9,7 @@ import { EntityStructureTreeNode } from './EntityStructureTreeNode.component';
 type EntityStructureNodeTypes = 'defaultNode' | 'readOnlyNode';
 
 interface EntityStructureProps {
-  data?: App.Crm.Organisations.Data.Responses.TreeData;
+  data?: App.Crm.Data.Responses.TreeData;
   type?: EntityStructureNodeTypes;
 }
 

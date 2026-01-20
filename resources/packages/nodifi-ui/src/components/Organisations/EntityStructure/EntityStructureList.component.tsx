@@ -6,10 +6,10 @@ import { useRoleTreeViewModeContext } from '../../../providers';
 import { EntityStructureListNode } from './EntityStructureListNode.component';
 
 interface EntityStructureListProps {
-  data: App.Crm.Organisations.Data.Responses.TreeData;
+  data: App.Crm.Data.Responses.TreeData;
   isReadOnly?: boolean;
-  handleNodeClick?: (node: App.Crm.Organisations.Data.Responses.TreeData) => void;
-  handleNodeDelete?: (node: App.Crm.Organisations.Data.Responses.TreeData) => void;
+  handleNodeClick?: (node: App.Crm.Data.Responses.TreeData) => void;
+  handleNodeDelete?: (node: App.Crm.Data.Responses.TreeData) => void;
 }
 
 export const EntityStructureList = ({
@@ -21,7 +21,7 @@ export const EntityStructureList = ({
   const { setViewMode } = useRoleTreeViewModeContext();
 
   const renderTreeNodes = useCallback(
-    (nodes: App.Crm.Organisations.Data.Responses.TreeData[], depth = 0): React.ReactElement[] => {
+    (nodes: App.Crm.Data.Responses.TreeData[], depth = 0): React.ReactElement[] => {
       return nodes.map((node, index) => (
         <EntityStructureListNode
           key={node.nodeId}

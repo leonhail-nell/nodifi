@@ -27,6 +27,7 @@ abstract class PartGroup
             Kinds\Part::beneficialOwner(),
             Kinds\Part::partner(),
             Kinds\Part::trustee(),
+            Kinds\Part::director(),
         ];
     }
 

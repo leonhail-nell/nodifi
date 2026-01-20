@@ -11,11 +11,11 @@ import { AddEntityDrawer } from '../AddEntityDrawer.component';
 import { EntityStructureNodeControl } from './EntityStructureNodeControl.component';
 
 interface EntityStructureListNodeProps {
-  node: App.Crm.Organisations.Data.Responses.TreeData;
+  node: App.Crm.Data.Responses.TreeData;
   depth: number;
   hasSiblings: boolean;
   isReadOnly: boolean;
-  renderChildren: (children: App.Crm.Organisations.Data.Responses.TreeData[]) => ReactNode;
+  renderChildren: (children: App.Crm.Data.Responses.TreeData[]) => ReactNode;
   handleNodeClick: () => void;
   handleOnDeleteNode: () => void;
 }

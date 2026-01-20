@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Organisations\Data\Responses\RelationshipsData;
+use App\Crm\Data\Responses\RelationshipsData;
 use App\Models\Crm\Organisation;
 
 class GetRelationshipsController

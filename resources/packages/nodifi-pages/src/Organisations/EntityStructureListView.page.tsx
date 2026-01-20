@@ -39,7 +39,7 @@ const EntityStructureListView = () => {
   const removeRelationship = useRemoveRelationship();
 
   const handleNodeClick = useCallback(
-    (node: App.Crm.Organisations.Data.Responses.TreeData) =>
+    (node: App.Crm.Data.Responses.TreeData) =>
       node.entityType === CrmEnumEntityType.Individual
         ? navigate(individualsPaths.individuals.individual.home.href(node.nodeId))
         : navigate(organisationsPaths.organisations.organisation.home.href(node.nodeId)),
@@ -47,7 +47,7 @@ const EntityStructureListView = () => {
   );
 
   const handleNodeDelete = useCallback(
-    (node: App.Crm.Organisations.Data.Responses.TreeData) => {
+    (node: App.Crm.Data.Responses.TreeData) => {
       if (!node.edgeId) return;
 
       removeRelationship.mutate(
