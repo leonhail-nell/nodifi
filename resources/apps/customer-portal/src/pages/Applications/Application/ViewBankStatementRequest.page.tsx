@@ -1,5 +1,4 @@
 import { NavigationBack } from '@/components/common/NavigationBack.component';
-import { Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
   BankStatementsStepper,
@@ -26,7 +25,6 @@ const ViewBankStatementRequest = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <Typography variant={'h2'}>{'Bank Statement Request'}</Typography>
         <PageTitle
           startAdornment={
             <NavigationBack

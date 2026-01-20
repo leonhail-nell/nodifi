@@ -22,7 +22,7 @@ const ViewBankStatementRequest = () => {
 
   return (
     <PageContainer size={'sm'} disableGutters={false} sx={{ flexGrow: 1 }}>
-      <PageHeader>
+      <PageHeader sx={{ mt: 3 }}>
         <PageTitleMeta showAppName={false}>
           <title>{`Bank Statements Request | ${clientExperienceDetails.groupName}`}</title>
         </PageTitleMeta>
