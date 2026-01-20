@@ -49,7 +49,7 @@ const ReferralHubAgreementExecuted = () => {
         <AgreementExecuted
           logoPath={data?.hub?.logoPath ?? ''}
           hubName={data?.hub.name}
-          onViewAgreement={() => navigate(paths.marketplace.owned.agreement.href(id))}
+          onViewAgreement={() => navigate(paths.marketplace.owned.agreement.href(data?.agreement?.id))}
         />
       </PageContent>
     </PageContainer>
