@@ -100,6 +100,7 @@ use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationTemplateController;
 use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
 use App\Http\Controllers\Api\Application\DuplicateApplicationController;
+use App\Http\Controllers\Api\Application\GetApplicationAttributionController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\GetAvailableOwnersController;
@@ -252,6 +253,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('{application:guid}/available-owners', GetAvailableOwnersController::class)->name('available-owners');
             Route::post('{application:guid}/duplicate', DuplicateApplicationController::class)->name('duplicate');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
+            Route::get('{application:guid}/attribution', GetApplicationAttributionController::class)->name('attribution');
 
             Route::prefix('{application:guid}/customer')->name('customer.')->group(function () {
                 Route::get('business', GetCustomerBusinessApplicationController::class)->name('business-application');

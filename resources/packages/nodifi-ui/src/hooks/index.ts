@@ -28,6 +28,7 @@ export { useUpdateLoanDetails } from './AmortisationCalculator/useUpdateLoanDeta
 // Applications
 export { useAddPolicy } from './Applications/useAddPolicy';
 export { useAddSecurity } from './Applications/useAddSecurity';
+export { useApplicationAttribution } from './Applications/useApplicationAttribution';
 export { useApplicationDetails } from './Applications/useApplicationDetails';
 export { useApplicationQuote } from './Applications/useApplicationQuote';
 export { useApplicationQuotes } from './Applications/useApplicationQuotes';

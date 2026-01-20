@@ -660,6 +660,7 @@ export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRela
 export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
+export { DealDataContent } from './NewCRM/DealDataContent.component';
 export { DealsContent } from './NewCRM/DealsContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
