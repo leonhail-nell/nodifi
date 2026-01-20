@@ -42,6 +42,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
@@ -1735,11 +1736,11 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Note, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Note, $this>
      */
-    public function brokerNotes(): HasMany
+    public function brokerNotes(): MorphMany
     {
-        return $this->hasMany(Note::class);
+        return $this->morphMany(Note::class, 'noteable');
     }
 
     public function actualPartnerSplit(): Attribute

@@ -15,13 +15,13 @@ class GetNotesController
         Organisation $organisation,
         GetNotesRequest $request,
     ) {
-        return NoteData::collection(Note::query()
-            ->where('organisation_id', $organisation->id)
-            ->orderByDesc('updated_at')
-            ->paginate(
-                perPage: $request->rowsPerPage(),
-                page: $request->page(),
-            )
+        return NoteData::collection(
+            $organisation->notes()
+                ->orderByDesc('updated_at')
+                ->paginate(
+                    perPage: $request->rowsPerPage(),
+                    page: $request->page(),
+                )
         );
     }
 }

@@ -35,8 +35,8 @@ beforeEach(function () {
 it('can get notes for an individual', function () {
     $individualNotes = Note::factory()
         ->count(5)
+        ->forIndividual($this->individual)
         ->sequence(fn ($sequence) => [
-            'individual_id' => $this->individual->id,
             'subject' => 'Note Subject '.($sequence->index + 1),
             'content' => 'Note content for test '.($sequence->index + 1),
             'updated_at' => now()->subMinutes($sequence->index),
@@ -44,16 +44,19 @@ it('can get notes for an individual', function () {
         ->create();
 
     Note::factory()
-        ->state(['application_id' => Application::factory()])
-        ->createMany(3);
+        ->forApplication()
+        ->count(3)
+        ->create();
 
     Note::factory()
-        ->state(['organisation_id' => Organisation::factory()->ownedByBrokerGroup($this->user->defaultGroup)])
-        ->createMany(3);
+        ->forOrganisation(Organisation::factory()->ownedByBrokerGroup($this->user->defaultGroup)->create())
+        ->count(3)
+        ->create();
 
     Note::factory()
-        ->state(['individual_id' => Individual::factory()->ownedByBrokerGroup($this->user->defaultGroup)])
-        ->createMany(3);
+        ->forIndividual(Individual::factory()->ownedByBrokerGroup($this->user->defaultGroup)->create())
+        ->count(3)
+        ->create();
 
     actingAs($this->user)
         ->getJson(route('api.v2.individuals.notes.index', [
@@ -75,22 +78,22 @@ it('can get notes for an individual', function () {
 
 it('returns notes ordered by updated_at desc', function () {
     $oldNote = Note::factory()
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'subject' => 'Old Note',
             'updated_at' => now()->subDays(2),
         ]);
 
     $newNote = Note::factory()
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'subject' => 'New Note',
             'updated_at' => now()->subMinutes(5),
         ]);
 
     $newestNote = Note::factory()
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'subject' => 'Newest Note',
             'updated_at' => now(),
         ]);
@@ -110,8 +113,8 @@ it('returns notes ordered by updated_at desc', function () {
 
 it('excludes notes from other individuals', function () {
     $individualNote = Note::factory()
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'subject' => 'Individual Note',
         ]);
 
@@ -120,8 +123,8 @@ it('excludes notes from other individuals', function () {
         ->create();
 
     $otherNote = Note::factory()
+        ->forIndividual($otherIndividual)
         ->create([
-            'individual_id' => $otherIndividual->id,
             'subject' => 'Other Individual Note',
         ]);
 
@@ -138,20 +141,20 @@ it('excludes notes from other individuals', function () {
 
 it('excludes notes from applications and organisations', function () {
     $individualNote = Note::factory()
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'subject' => 'Individual Note',
         ]);
 
     $applicationNote = Note::factory()
+        ->forApplication(Application::factory()->create())
         ->create([
-            'application_id' => Application::factory()->create()->id,
             'subject' => 'Application Note',
         ]);
 
     $organisationNote = Note::factory()
+        ->forOrganisation(Organisation::factory()->ownedByBrokerGroup($this->user->defaultGroup)->create())
         ->create([
-            'organisation_id' => Organisation::factory()->ownedByBrokerGroup($this->user->defaultGroup)->create()->id,
             'subject' => 'Organisation Note',
         ]);
 
@@ -183,8 +186,8 @@ it('handles individual with no notes', function () {
 it('paginates results with default page size', function () {
     Note::factory()
         ->count(20)
+        ->forIndividual($this->individual)
         ->sequence(fn ($sequence) => [
-            'individual_id' => $this->individual->id,
             'subject' => 'Note '.($sequence->index + 1),
             'content' => 'Test content '.($sequence->index + 1),
             'updated_at' => now()->subMinutes($sequence->index),
@@ -208,8 +211,8 @@ it('paginates results with default page size', function () {
 it('can return a second page of results', function () {
     Note::factory()
         ->count(20)
+        ->forIndividual($this->individual)
         ->sequence(fn ($sequence) => [
-            'individual_id' => $this->individual->id,
             'subject' => sprintf('Note %02d', $sequence->index + 1),
             'content' => 'Test content '.($sequence->index + 1),
             'updated_at' => now()->subMinutes($sequence->index),
@@ -251,8 +254,8 @@ it('can return a second page of results', function () {
 it('respects custom per_page parameter', function () {
     Note::factory()
         ->count(10)
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'content' => 'Test content',
         ]);
 
@@ -274,8 +277,8 @@ it('includes complete note data structure', function () {
     test()->travelTo('2025-11-11');
 
     $note = Note::factory()
+        ->forIndividual($this->individual)
         ->create([
-            'individual_id' => $this->individual->id,
             'subject' => 'Test Subject',
             'content' => 'Test content for the note',
         ]);

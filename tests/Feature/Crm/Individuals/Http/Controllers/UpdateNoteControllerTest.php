@@ -31,12 +31,13 @@ beforeEach(function () {
 });
 
 it('can update a note for an individual', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-        'content' => 'Original Content',
-        'subject' => 'Original Subject',
-        'created_by_id' => $this->user->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create([
+            'content' => 'Original Content',
+            'subject' => 'Original Subject',
+            'created_by_id' => $this->user->id,
+        ]);
 
     actingAs($this->user)
         ->patchJson(route('api.v2.individuals.notes.update', [
@@ -57,9 +58,9 @@ it('can update a note for an individual', function () {
 });
 
 it('validates required fields when updating a note', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.individuals.notes.update', [
@@ -74,9 +75,9 @@ it('validates required fields when updating a note', function () {
 });
 
 it('validates subject max length when updating a note', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.individuals.notes.update', [
@@ -93,9 +94,9 @@ it('validates subject max length when updating a note', function () {
 });
 
 it('validates subject data type', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.individuals.notes.update', [
@@ -112,9 +113,9 @@ it('validates subject data type', function () {
 });
 
 it('validates content data type', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.individuals.notes.update', [
@@ -136,9 +137,9 @@ it('cannot update a note belonging to different individual', function () {
         ->ownedByBrokerGroup($otherGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'individual_id' => $otherIndividual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($otherIndividual)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.individuals.notes.update', [
@@ -152,10 +153,11 @@ it('cannot update a note belonging to different individual', function () {
 });
 
 it('sanitizes HTML content when updating a note', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-        'content' => 'Original Content',
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create([
+            'content' => 'Original Content',
+        ]);
 
     $htmlContent = '<p>This is <strong>bold</strong> text with <br> line breaks and <script>alert("xss")</script> malicious content</p>';
 

@@ -11,6 +11,7 @@ use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Application\Lender;
+use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\User;
@@ -19,7 +20,6 @@ use Flat3\Lodata\Entity;
 use Flat3\Lodata\Exception\Protocol\ForbiddenException;
 use Flat3\Lodata\Helper\PropertyValue;
 use Flat3\Lodata\Helper\PropertyValues;
-use Flat3\Lodata\Property;
 use Generator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -205,6 +205,10 @@ class EloquentEntitySet extends BaseEloquentEntitySet
                 $model::class,
                 User::findOrFail($propertyValues->get('user_id')->getPrimitiveValue()),
                 Group::findOrFail($propertyValues->get('group_id')->getPrimitiveValue()),
+            ]),
+            $model instanceof Note => Gate::check('create', [
+                $model::class,
+                Application::findOrFail($propertyValues->get('application_id')->getPrimitiveValue()),
             ]),
             default => Gate::check('create', $model),
         };

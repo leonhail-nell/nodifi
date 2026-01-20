@@ -195,7 +195,6 @@ it('correctly sets default values', function () {
 
     expect(Note::first())
         ->public->toBeFalse()
-        ->organisation_id->toBeNull()
         ->deleted_at->toBeNull();
 });
 
@@ -210,7 +209,8 @@ it('correctly establishes relationship with application', function () {
         ->assertNoContent();
 
     expect(Note::first())
-        ->application_id->toBe((int) $this->application->id);
+        ->noteable_id->toBe((int) $this->application->id)
+        ->noteable_type->toBe('applications');
 });
 
 it('correctly establishes relationship with creating user', function () {

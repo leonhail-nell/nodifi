@@ -34,8 +34,9 @@ it('can get a specific note for an organisation', function () {
     $createdBy = User::factory()->newcrm()->create();
     $updatedBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'subject' => 'Test Note Subject',
         'content' => 'Test note content here',
         'created_by_id' => $createdBy->id,
@@ -62,8 +63,9 @@ it('can get a specific note for an organisation', function () {
 it('returns note with empty strings when subject and content are empty', function () {
     $createdBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'subject' => null,
         'content' => null,
         'created_by_id' => $createdBy->id,
@@ -90,8 +92,9 @@ it('returns note with empty strings when subject and content are empty', functio
 it('returns user name for created by when user exists', function () {
     $createdBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'subject' => 'Test Subject',
         'content' => 'Test content',
         'created_by_id' => $createdBy->id,
@@ -122,8 +125,9 @@ it('returns 404 when note does not exist', function () {
 });
 
 it('returns 404 when organisation does not exist', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'updated_by_id' => User::factory(),
     ]);
 
@@ -160,8 +164,9 @@ it('returns timestamps for note', function () {
 
     $createdBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'subject' => 'Timestamped Note',
         'content' => 'This note has timestamps',
         'created_by_id' => $createdBy->id,

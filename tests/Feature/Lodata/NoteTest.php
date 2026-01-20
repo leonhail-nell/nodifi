@@ -24,7 +24,8 @@ it('can create a note', function () {
     ])->assertCreated();
 
     assertDatabaseHas('notes', [
-        'application_id' => $application->id,
+        'noteable_id' => $application->id,
+        'noteable_type' => 'applications',
         'public' => true,
         'created_by_id' => $application->owner_user_id,
         'content' => 'OData is cool!',
@@ -44,7 +45,8 @@ it('can create a note with super cool emojis', function () {
     ])->assertCreated();
 
     assertDatabaseHas('notes', [
-        'application_id' => $application->id,
+        'noteable_id' => $application->id,
+        'noteable_type' => 'applications',
         'public' => true,
         'created_by_id' => $application->owner_user_id,
         'content' => '  OData  is  cool!  But  not  really ',
@@ -65,7 +67,8 @@ it('can will handle subject set in lodata too', function () {
     ])->assertCreated();
 
     assertDatabaseHas('notes', [
-        'application_id' => $application->id,
+        'noteable_id' => $application->id,
+        'noteable_type' => 'applications',
         'public' => true,
         'created_by_id' => $application->owner_user_id,
         'content' => 'OData is cool!',
@@ -86,7 +89,8 @@ it('will handles different content structures', function (string $content, strin
     ])->assertCreated();
 
     assertDatabaseHas('notes', [
-        'application_id' => $application->id,
+        'noteable_id' => $application->id,
+        'noteable_type' => 'applications',
         'public' => true,
         'created_by_id' => $application->owner_user_id,
         'content' => $expected,
@@ -124,7 +128,8 @@ it('can create a note with super cool emojis in the subject', function () {
     ])->assertCreated();
 
     assertDatabaseHas('notes', [
-        'application_id' => $application->id,
+        'noteable_id' => $application->id,
+        'noteable_type' => 'applications',
         'public' => true,
         'created_by_id' => $application->owner_user_id,
         'subject' => '😊 😀 OData 😁 is 😅 cool! 😊 But 😜 not 😟 really 😡',

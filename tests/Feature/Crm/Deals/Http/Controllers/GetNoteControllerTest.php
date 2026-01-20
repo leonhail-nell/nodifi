@@ -35,13 +35,14 @@ it('can get a specific note for a deal', function () {
     $createdBy = User::factory()->newcrm()->create();
     $updatedBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
-        'subject' => 'Test Note Subject',
-        'content' => 'Test note content here',
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => $updatedBy->id,
-    ]);
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
+            'subject' => 'Test Note Subject',
+            'content' => 'Test note content here',
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => $updatedBy->id,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.deals.notes.show', [
@@ -63,13 +64,14 @@ it('can get a specific note for a deal', function () {
 it('returns note with empty strings when subject and content are empty', function () {
     $createdBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
-        'subject' => null,
-        'content' => null,
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => null,
-    ]);
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
+            'subject' => null,
+            'content' => null,
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => null,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.deals.notes.show', [
@@ -91,13 +93,14 @@ it('returns note with empty strings when subject and content are empty', functio
 it('returns user name for created by when user exists', function () {
     $createdBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
-        'subject' => 'Test Subject',
-        'content' => 'Test content',
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => null,
-    ]);
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
+            'subject' => 'Test Subject',
+            'content' => 'Test content',
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => null,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.deals.notes.show', [
@@ -123,10 +126,11 @@ it('returns 404 when note does not exist', function () {
 });
 
 it('returns 404 when application does not exist', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
-        'updated_by_id' => User::factory(),
-    ]);
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
+            'updated_by_id' => User::factory(),
+        ]);
 
     $nonExistentApplicationGuid = '99999999-9999-9999-9999-999999999999';
 
@@ -143,10 +147,11 @@ it('returns 404 when note belongs to different application', function () {
         ->for($this->brokerGroup, 'group')
         ->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $otherApplication->id,
-        'updated_by_id' => User::factory(),
-    ]);
+    $note = Note::factory()
+        ->forApplication($otherApplication)
+        ->create([
+            'updated_by_id' => User::factory(),
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.deals.notes.show', [
@@ -161,13 +166,14 @@ it('returns timestamps for note', function () {
 
     $createdBy = User::factory()->newcrm()->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
-        'subject' => 'Timestamped Note',
-        'content' => 'This note has timestamps',
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => $createdBy->id,
-    ]);
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
+            'subject' => 'Timestamped Note',
+            'content' => 'This note has timestamps',
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => $createdBy->id,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.deals.notes.show', [

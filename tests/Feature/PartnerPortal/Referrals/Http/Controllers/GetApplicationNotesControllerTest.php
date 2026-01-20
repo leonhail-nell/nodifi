@@ -37,7 +37,7 @@ beforeEach(function () {
             ['created_at' => Date::now()->subDays(1)],
             ['created_at' => Date::now()],
         )
-        ->for($this->application)
+        ->forApplication($this->application)
         ->for($this->actor, 'createdBy')
         ->create();
 });
@@ -92,7 +92,7 @@ describe(GetApplicationNotesController::class, function () {
 
         Note::factory()
             ->count(20)
-            ->for($this->application)
+            ->forApplication($this->application)
             ->for($this->actor, 'createdBy')
             ->create();
 
@@ -119,7 +119,7 @@ describe(GetApplicationNotesController::class, function () {
 
         Note::factory()
             ->count(20)
-            ->for($this->application)
+            ->forApplication($this->application)
             ->for($this->actor, 'createdBy')
             ->create();
 

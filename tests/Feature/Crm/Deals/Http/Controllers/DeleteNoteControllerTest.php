@@ -32,9 +32,9 @@ beforeEach(function () {
 });
 
 it('can delete a note for a deal', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
-    ]);
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.deals.notes.destroy', [
@@ -51,9 +51,9 @@ it('cannot delete a note from different application', function () {
         ->for($this->user->defaultGroup, 'group')
         ->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $otherApplication->id,
-    ]);
+    $note = Note::factory()
+        ->forApplication($otherApplication)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.deals.notes.destroy', [
@@ -74,9 +74,9 @@ it('can delete note for application owned by different group when user has crm a
         ->for($otherBrokerGroup, 'group')
         ->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $otherApplication->id,
-    ]);
+    $note = Note::factory()
+        ->forApplication($otherApplication)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.deals.notes.destroy', [

@@ -31,8 +31,9 @@ beforeEach(function () {
 });
 
 it('can update a note for an organisation', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'content' => 'Original Content',
         'subject' => 'Original Subject',
         'created_by_id' => $this->user->id,
@@ -57,8 +58,9 @@ it('can update a note for an organisation', function () {
 });
 
 it('validates required fields when updating a note', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -74,8 +76,9 @@ it('validates required fields when updating a note', function () {
 });
 
 it('validates subject max length when updating a note', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -93,8 +96,9 @@ it('validates subject max length when updating a note', function () {
 });
 
 it('validates subject data type', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -112,8 +116,9 @@ it('validates subject data type', function () {
 });
 
 it('validates content data type', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -136,9 +141,9 @@ it('cannot update a note belonging to different organisation', function () {
         ->ownedByBrokerGroup($otherGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $otherOrganisation->id,
-    ]);
+    $note = Note::factory()
+        ->forOrganisation($otherOrganisation)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.organisations.notes.update', [
@@ -152,8 +157,9 @@ it('cannot update a note belonging to different organisation', function () {
 });
 
 it('sanitizes HTML content when updating a note', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
         'content' => 'Original Content',
     ]);
 

@@ -31,9 +31,9 @@ beforeEach(function () {
 });
 
 it('can delete a note for an organisation', function () {
-    $note = Note::factory()->create([
-        'organisation_id' => $this->organisation->id,
-    ]);
+    $note = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.organisations.notes.destroy', [
@@ -50,9 +50,9 @@ it('cannot delete a note from different organisation', function () {
         ->ownedByBrokerGroup($this->user->defaultGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $otherOrganisation->id,
-    ]);
+    $note = Note::factory()
+        ->forOrganisation($otherOrganisation)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.organisations.notes.destroy', [
@@ -73,9 +73,9 @@ it('cannot delete note for organisation not owned by user group', function () {
         ->ownedByBrokerGroup($otherBrokerGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $otherOrganisation->id,
-    ]);
+    $note = Note::factory()
+        ->forOrganisation($otherOrganisation)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.organisations.notes.destroy', [

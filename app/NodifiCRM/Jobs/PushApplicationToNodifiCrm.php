@@ -8,7 +8,6 @@ use App\Leads\Data\UtmData;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Lead;
-use App\Models\Application\Note;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Assister as AssisterEnum;
@@ -83,8 +82,7 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
                         Purchase::tryFrom($this->application->lead->purchase_1_kind)
                     ).UtmData::fromLead($this->application->lead)->asNotesString();
 
-                    $note = Note::create([
-                        'application_id' => $this->application->id,
+                    $note = $this->application->brokerNotes()->create([
                         'content' => $noteContent,
                         'subject' => 'Submission Notes',
                         'public' => true,

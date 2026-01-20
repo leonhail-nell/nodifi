@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Models\Application\Contracts\FamResource;
 use App\Models\Model;
 use App\User;
 use App\Webhooks\Observers\NoteObserver;
@@ -19,6 +18,8 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 use Mews\Purifier\Facades\Purifier;
@@ -37,7 +38,7 @@ use Mews\Purifier\Facades\Purifier;
 #[LodataString(name: 'subject', source: 'subject')]
 #[LodataString(name: 'content', source: 'content')]
 #[LodataBoolean(name: 'public', source: 'public')]
-class Note extends Model implements FamResource
+class Note extends Model
 {
     use HasFactory;
     use HasUuids;
@@ -51,7 +52,8 @@ class Note extends Model implements FamResource
     /** @var list<string> */
     protected $fillable = [
         'id',
-        'application_id',
+        'noteable_id',
+        'noteable_type',
         'created_by_id',
         'content',
         'subject',
@@ -59,11 +61,43 @@ class Note extends Model implements FamResource
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\Illuminate\Database\Eloquent\Model, $this>
      */
-    public function application(): BelongsTo
+    public function noteable(): MorphTo
     {
-        return $this->belongsTo(Application::class);
+        return $this->morphTo();
+    }
+
+    /**
+     * Accessor for backward compatibility with OData attributes.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<?int, never>
+     */
+    public function applicationId(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->noteable_type === Relation::getMorphAlias(Application::class)
+                ? $this->noteable_id
+                : null,
+            set: fn (?int $value) => filled($value) ? [
+                'noteable_id' => $value,
+                'noteable_type' => Relation::getMorphAlias(Application::class),
+            ] : [],
+        );
+    }
+
+    /**
+     * Accessor for backward compatibility - returns the application if this note belongs to one.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<Application|null, never>
+     */
+    public function application(): Attribute
+    {
+        return Attribute::get(fn () => $this->noteable_type === Relation::getMorphAlias(Application::class)
+            && $this->noteable instanceof Application
+                ? $this->noteable
+                : null
+        );
     }
 
     public function content(): Attribute

@@ -476,7 +476,8 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     ]);
 
     assertDatabaseHas(Note::class, [
-        'application_id' => $application->id,
+        'noteable_id' => $application->id,
+        'noteable_type' => 'applications',
         'subject' => 'Submission Notes',
         'content' => sprintf('Loan Purpose: %s', Purchase::horseFloat()->label),
         'created_by_id' => $introducer->id,

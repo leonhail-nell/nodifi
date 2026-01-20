@@ -31,9 +31,9 @@ beforeEach(function () {
 });
 
 it('can delete a note for an individual', function () {
-    $note = Note::factory()->create([
-        'individual_id' => $this->individual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($this->individual)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.individuals.notes.destroy', [
@@ -50,9 +50,9 @@ it('cannot delete a note from different individual', function () {
         ->ownedByBrokerGroup($this->user->defaultGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'individual_id' => $otherIndividual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($otherIndividual)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.individuals.notes.destroy', [
@@ -73,9 +73,9 @@ it('cannot delete note for individual not owned by user group', function () {
         ->ownedByBrokerGroup($otherBrokerGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'individual_id' => $otherIndividual->id,
-    ]);
+    $note = Note::factory()
+        ->forIndividual($otherIndividual)
+        ->create();
 
     actingAs($this->user)
         ->deleteJson(route('api.v2.individuals.notes.destroy', [

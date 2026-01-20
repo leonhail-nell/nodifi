@@ -35,7 +35,7 @@ it('does not sync if application group does not use NodifiCRM', function () {
         ->create();
 
     $note = Note::factory()
-        ->for($application)
+        ->forApplication($application)
         ->public()
         ->create([
             'created_by_id' => User::factory()->create()->id,
@@ -76,7 +76,7 @@ it('throws if no nodifiCrmId is present', function () {
         ]);
 
     $note = Note::factory()
-        ->for($application)
+        ->forApplication($application)
         ->public()
         ->create([
             'created_by_id' => User::factory()->create()->id,
@@ -126,7 +126,7 @@ it('syncs note with various subject/content', function (string $subject, string 
         ]);
 
     $note = Note::factory()
-        ->for($application)
+        ->forApplication($application)
         ->public()
         ->create([
             'subject' => $subject,
@@ -162,7 +162,7 @@ it('does not sync if note is not public', function () {
         ->create(['source_external_reference' => 'abc123DEf']);
 
     $note = Note::factory()
-        ->for($application)
+        ->forApplication($application)
         ->create([
             'created_by_id' => User::factory()->create()->id,
         ]);

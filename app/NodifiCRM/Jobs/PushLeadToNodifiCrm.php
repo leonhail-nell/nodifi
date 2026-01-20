@@ -8,7 +8,6 @@ use App\Enums\YesNo;
 use App\Leads\Data\IntroducerData;
 use App\Leads\Data\UtmData;
 use App\Models\Application\Lead;
-use App\Models\Application\Note;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Data\AttributionData;
@@ -163,8 +162,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 Purchase::tryFrom($this->lead->purchase_1_kind)
             ).UtmData::fromLead($this->lead)->asNotesString();
 
-            $note = Note::create([
-                'application_id' => $this->lead->application->id,
+            $note = $this->lead->application->brokerNotes()->create([
                 'content' => $noteContent,
                 'subject' => 'Submission Notes',
                 'public' => true,

@@ -106,7 +106,8 @@ describe(CreateReferralNoteController::class, function () {
 
         assertDatabaseHas('notes', [
             'created_by_id' => $user->id,
-            'application_id' => $application->id,
+            'noteable_id' => $application->id,
+            'noteable_type' => 'applications',
             'public' => true,
             'content' => 'This is a test',
             'subject' => 'Your note has a subject',
@@ -145,7 +146,8 @@ describe(CreateReferralNoteController::class, function () {
 
         assertDatabaseHas('notes', [
             'created_by_id' => $user->id,
-            'application_id' => $application->id,
+            'noteable_id' => $application->id,
+            'noteable_type' => 'applications',
             'public' => true,
             'content' => 'This is a test',
             'subject' => 'This is a test subject',
@@ -220,7 +222,8 @@ describe(CreateReferralNoteController::class, function () {
 
         assertDatabaseHas('notes', [
             'created_by_id' => $user->id,
-            'application_id' => $application->id,
+            'noteable_id' => $application->id,
+            'noteable_type' => 'applications',
             'public' => true,
             'content' => 'This is a test to NodifiCRM',
             'subject' => 'This is a test subject to NodifiCRM',
@@ -274,7 +277,8 @@ describe(CreateReferralNoteController::class, function () {
 
         assertDatabaseHas('notes', [
             'created_by_id' => $user->id,
-            'application_id' => $application->id,
+            'noteable_id' => $application->id,
+            'noteable_type' => 'applications',
             'public' => true,
             'content' => 'This is a test to NodifiCRM',
             'subject' => 'This is a test subject to NodifiCRM',
@@ -315,7 +319,8 @@ describe(CreateReferralNoteController::class, function () {
 
         assertDatabaseHas('notes', [
             'created_by_id' => $user->id,
-            'application_id' => $application->id,
+            'noteable_id' => $application->id,
+            'noteable_type' => 'applications',
             'public' => true,
             'content' => 'This is a test',
             'subject' => '🥳 It works!',

@@ -32,8 +32,9 @@ beforeEach(function () {
 });
 
 it('can update a note for a deal', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
         'content' => 'Original Content',
         'subject' => 'Original Subject',
         'created_by_id' => $this->user->id,
@@ -58,8 +59,9 @@ it('can update a note for a deal', function () {
 });
 
 it('validates required fields when updating a note', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -75,8 +77,9 @@ it('validates required fields when updating a note', function () {
 });
 
 it('validates subject max length when updating a note', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -94,8 +97,9 @@ it('validates subject max length when updating a note', function () {
 });
 
 it('validates subject data type', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -113,8 +117,9 @@ it('validates subject data type', function () {
 });
 
 it('validates content data type', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
     ]);
 
     actingAs($this->user)
@@ -137,9 +142,9 @@ it('cannot update a note belonging to different application', function () {
         ->for($otherGroup, 'group')
         ->create();
 
-    $note = Note::factory()->create([
-        'application_id' => $otherApplication->id,
-    ]);
+    $note = Note::factory()
+        ->forApplication($otherApplication)
+        ->create();
 
     actingAs($this->user)
         ->patchJson(route('api.v2.deals.notes.update', [
@@ -153,8 +158,9 @@ it('cannot update a note belonging to different application', function () {
 });
 
 it('sanitizes HTML content when updating a note', function () {
-    $note = Note::factory()->create([
-        'application_id' => $this->application->id,
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
         'content' => 'Original Content',
     ]);
 

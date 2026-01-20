@@ -15,13 +15,13 @@ class GetNotesController
         Application $application,
         GetNotesRequest $request,
     ) {
-        return NoteData::collection(Note::query()
-            ->where('application_id', $application->id)
-            ->orderByDesc('updated_at')
-            ->paginate(
-                perPage: $request->rowsPerPage(),
-                page: $request->page(),
-            )
+        return NoteData::collection(
+            $application->brokerNotes()
+                ->orderByDesc('updated_at')
+                ->paginate(
+                    perPage: $request->rowsPerPage(),
+                    page: $request->page(),
+                )
         );
     }
 }
