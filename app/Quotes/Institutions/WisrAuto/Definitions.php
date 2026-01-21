@@ -66,7 +66,7 @@ interface Definitions
 
     public const float RATE_DISCOUNT_ELECTRIC_VEHICLE = -0.5;
 
-    public const float RATE_LOADING_SEVEN_YEAR_TERM = 0.5;
+    public const float RATE_LOADING_SEVEN_YEAR_TERM = 0.0;
 
     public const float RATE_DISCOUNT_CARAVAN = -0.5;
 

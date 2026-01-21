@@ -99,10 +99,10 @@ describe(WisrAuto::class, function () {
     })->with([
         'No loadings' => [null, 60, null, '2020', 0.0],
         'Electric vehicle discount' => ['Full Electric', 60, null, '2020', -0.5],
-        'Seven year term loading' => [null, 84, null, '2025', 0.5],
+        'Seven year term loading' => [null, 84, null, '2025', 0.0],
         'Caravan discount' => [null, 60, 'Caravan', '2020', -0.5],
         'Motorbike add on' => [null, 60, 'Motorbike - Road Registered', '2020', 1.0],
-        'Multiple loadings: electric and seven year' => ['Full Electric', 84, null, '2025', 0.0],
+        'Multiple loadings: electric and seven year' => ['Full Electric', 84, null, '2025', -0.5],
         'Multiple loadings: caravan and motorbike' => [null, 60, 'Caravan', '2020', -0.5],
     ]);
 });
