@@ -262,7 +262,7 @@ export const NodifiTable = <TData,>({
   }, [headers, windowDimensions.width, table]);
 
   return (
-    <TableContainer ref={tableContainerRef} sx={{ flex: 1, maxHeight: { xs: '60vh', md: '70vh' } }}>
+    <TableContainer ref={tableContainerRef} sx={{ flex: 1, overflow: 'auto' }}>
       <Table stickyHeader sx={{ minWidth: 500, tableLayout: 'fixed' }} {...slotProps?.tableProps}>
         <TableHead>
           {table.getHeaderGroups().map((headerGroup) => (

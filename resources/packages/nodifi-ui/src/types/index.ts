@@ -13,6 +13,7 @@ export * from './entityStructure';
 export * from './equifax';
 export * from './expenses';
 export * from './filter';
+export * from './filters';
 export * from './financialAnalysis';
 export * from './financialScorecard';
 export * from './integrationSettings';
