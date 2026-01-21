@@ -66,6 +66,8 @@ class Individual extends Model
         'residential_address_id' => 'string',
         'postal_address_id' => 'string',
         'primary_business_location_id' => 'string',
+        'marketing_consent' => 'boolean',
+        'staying_in_touch' => 'boolean',
     ];
 
     /**
@@ -83,6 +85,16 @@ class Individual extends Model
     {
         return $this
             ->belongsToMany(Crm\Collection::class, 'collection_individuals')
+            ->withTimestamps();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\MarketingTag, $this>
+     */
+    public function marketingTags(): BelongsToMany
+    {
+        return $this
+            ->belongsToMany(MarketingTag::class, 'individual_marketing_tag')
             ->withTimestamps();
     }
 

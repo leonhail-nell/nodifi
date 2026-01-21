@@ -28,6 +28,8 @@ class IndividualFactory extends Factory
             'phone' => AustralianPhoneNumber::make($this->faker->numerify('04########')),
             'date_of_birth' => $this->faker->date(),
             'residential_address_id' => Address::factory(),
+            'marketing_consent' => false,
+            'staying_in_touch' => false,
         ];
     }
 

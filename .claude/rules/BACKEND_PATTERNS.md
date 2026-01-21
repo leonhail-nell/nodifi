@@ -3,11 +3,13 @@
 ## Controller Location Logic
 
 When creating/finding controllers:
+
 - **Domain-specific controllers**: `app/{Domain}/Http/Controllers/` or `app/{Domain}/Controllers/`
 
 ## Action Location Logic
 
 When creating/finding actions:
+
 - **Global actions**: `app/Actions/{Feature}/`
 - **Domain actions**: `app/{Domain}/Actions/`
 - **ApplicationForms actions**: `app/ApplicationForms/{Subdomain}/Actions/`
@@ -15,32 +17,34 @@ When creating/finding actions:
 ## Request Location Logic
 
 When creating/finding form requests:
+
 - **API requests**: `app/Http/Requests/Api/{Feature}/`
 - **Domain requests**: `app/{Domain}/Http/Requests/`
 
 ## DTO Location Logic
 
 When creating/finding DTOs:
+
 - **Global DTOs**: `app/Data/{Feature}/`
 - **Domain DTOs**: `app/{Domain}/Data/`
 - **Response DTOs**: `app/{Domain}/Data/Responses/`
 
 ## Common Base Classes
 
-| Type | Base Class | Import |
-|------|------------|--------|
+| Type        | Base Class    | Import                                   |
+| ----------- | ------------- | ---------------------------------------- |
 | FormRequest | `FormRequest` | `Illuminate\Foundation\Http\FormRequest` |
-| DTO | `Data` | `\App\Data\Data` |
-| Model | `Model` | `\App\Models\Model` |
-| Job | `Job` | (implements `ShouldQueue`) |
+| DTO         | `Data`        | `\App\Data\Data`                         |
+| Model       | `Model`       | `\App\Models\Model`                      |
+| Job         | `Job`         | (implements `ShouldQueue`)               |
 
 ## Common Traits
 
-| Trait | Purpose | Location |
-|-------|---------|----------|
-| `HasFactory` | Model factories | `Illuminate\Database\Eloquent\Factories\HasFactory` |
-| `SoftDeletes` | Soft deletion | `Illuminate\Database\Eloquent\SoftDeletes` |
-| `Searchable` | Scout search | `Laravel\Scout\Searchable` |
+| Trait         | Purpose         | Location                                            |
+| ------------- | --------------- | --------------------------------------------------- |
+| `HasFactory`  | Model factories | `Illuminate\Database\Eloquent\Factories\HasFactory` |
+| `SoftDeletes` | Soft deletion   | `Illuminate\Database\Eloquent\SoftDeletes`          |
+| `Searchable`  | Scout search    | `Laravel\Scout\Searchable`                          |
 
 ## Database Connection Usage
 
