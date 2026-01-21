@@ -8,6 +8,7 @@ import {
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesFrequency,
 } from '@nodifi/types';
+import { fromIsoDate } from '@nodifi/utils';
 import { ReactNode, useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
@@ -181,9 +182,9 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
             CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
           paymentTerm: String(loanDetails.lenderDetailsData.paymentTerm ?? ''),
           paymentTermInMonths: String(loanDetails.lenderDetailsData.paymentTermInMonths ?? ''),
-          settlementDate: loanDetails.settlementDate ? new Date(loanDetails.settlementDate) : null,
-          estimatedSettlement: loanDetails.estimatedSettlement ? new Date(loanDetails.estimatedSettlement) : null,
-          maturityDate: loanDetails.maturityDate ? new Date(loanDetails.maturityDate) : null,
+          settlementDate: loanDetails.settlementDate ? fromIsoDate(loanDetails.settlementDate) : null,
+          estimatedSettlement: loanDetails.estimatedSettlement ? fromIsoDate(loanDetails.estimatedSettlement) : null,
+          maturityDate: loanDetails.maturityDate ? fromIsoDate(loanDetails.maturityDate) : null,
           feeRequirements: {
             saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
             personalLoanReason: loanDetails?.lenderDetailsData.personalLoanReason ?? null,
@@ -203,7 +204,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           },
           structuredPayments: loanDetails.scheduledPayments.map((o) => ({
             period: o.period,
-            date: new Date(o.date),
+            date: fromIsoDate(o.date) ?? new Date(),
             paymentAmount: o.paymentAmount,
             plusRegularPayment: o.plusRegularPayment,
           })),

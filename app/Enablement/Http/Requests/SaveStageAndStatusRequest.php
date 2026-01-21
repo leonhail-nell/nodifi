@@ -25,15 +25,8 @@ class SaveStageAndStatusRequest extends FormRequest
             'settlementDate' => [
                 'nullable',
                 'date',
-                'before_or_equal:today',
+                'before_or_equal:tomorrow',
             ],
         ];
-    }
-
-    protected function prepareForValidation(): void
-    {
-        $this->merge([
-            'settlementDate' => $this->localDate('settlementDate'),
-        ]);
     }
 }

@@ -1,4 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
+import { toIsoDate } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChangeApplicationStatusSchemaType } from '../../schemas';
 
@@ -12,7 +13,10 @@ export const useChangeApplicationStatus = () => {
 
   return useMutation({
     mutationFn: ({ application, data }: useChangeApplicationStatusRequest) =>
-      clientApi.patch(`applications/${application}/enablement/change-stage-and-status`, data),
+      clientApi.patch(`applications/${application}/enablement/change-stage-and-status`, {
+        ...data,
+        settlementDate: toIsoDate(data.settlementDate),
+      }),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },

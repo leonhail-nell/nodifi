@@ -1,4 +1,5 @@
 import { EnablementEnumsBrokerageMethod, EnumsApplicationsProductType, EnumsFinancialMethod } from '@nodifi/types';
+import { fromIsoDate } from '@nodifi/utils';
 import debounce from 'lodash/debounce';
 import { useEffect, useMemo, useState } from 'react';
 import { UseFormHandleSubmit, UseFormSetValue, UseFormWatch } from 'react-hook-form';
@@ -111,7 +112,7 @@ export const useCalculatedLoanFields = (
     setValue('totalAmountFinanced', data.amountFinanced.value);
     setValue('monthlyRepayment', data.monthlyRepayment.value);
     setValue('paymentTermInMonths', data.paymentTermInMonths.toString());
-    setValue('maturityDate', data.maturityDate ? new Date(data.maturityDate) : null);
+    setValue('maturityDate', data.maturityDate ? fromIsoDate(data.maturityDate) : null);
 
     if (
       data.productType !== EnumsApplicationsProductType.PersonalLoan &&

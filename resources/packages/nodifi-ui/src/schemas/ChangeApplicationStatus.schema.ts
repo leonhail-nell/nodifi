@@ -1,6 +1,5 @@
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { dateInUtc, isNonFutureDate } from '@nodifi/utils';
 import z from 'zod';
 
 export const changeApplicationStatusSchema = z
@@ -11,11 +10,7 @@ export const changeApplicationStatusSchema = z
     stage: z.nativeEnum(NodifiEnumValuesApplicationStage, {
       error: t('common.required', { ns: 'fields', field: 'Stage' }),
     }),
-    settlementDate: z
-      .date()
-      .refine(isNonFutureDate, { error: 'Settlement Date cannot be in the future' })
-      .nullable()
-      .transform(dateInUtc),
+    settlementDate: z.date().nullable(),
   })
   .superRefine((data, ctx) => {
     if (

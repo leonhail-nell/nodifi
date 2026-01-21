@@ -6,7 +6,6 @@ import {
   NodifiEnumValuesPersonalLoanReason,
   NodifiEnumValuesSaleType,
 } from '@nodifi/types';
-import { dateInUtc, isNonFutureDate } from '@nodifi/utils';
 import { z } from 'zod';
 import { fixedPaymentSchema } from './FixedPayment.schema';
 
@@ -26,13 +25,6 @@ export const feeRequirementsSchema = z.object({
   otherBankFeesFinanced: z.boolean(),
   totalFinancedFees: z.string(),
   totalUpfrontFees: z.string(),
-});
-
-export const payoutFeesSchema = z.object({
-  payoutQuote: z.string(),
-  payoutQuoteExpiry: z.date().nullable().transform(dateInUtc),
-  actualPayoutAmount: z.string(),
-  actualPayoutDate: z.date().nullable().transform(dateInUtc),
 });
 
 export const editLoanSpecificDetailsSchema = z.object({
@@ -69,13 +61,9 @@ export const editLoanSpecificDetailsSchema = z.object({
   paymentTerm: z.string().refine((val) => Number(val) > 0, {
     error: 'The term must be above zero.',
   }),
-  estimatedSettlement: z.date().nullable().transform(dateInUtc),
-  settlementDate: z
-    .date()
-    .refine(isNonFutureDate, { error: 'Settlement Date cannot be in the future' })
-    .nullable()
-    .transform(dateInUtc),
-  maturityDate: z.date().nullable().transform(dateInUtc),
+  estimatedSettlement: z.date().nullable(),
+  settlementDate: z.date().nullable(),
+  maturityDate: z.date().nullable(),
   paymentTermInMonths: z.string(),
   structuredPayments: z.array(
     z.object({

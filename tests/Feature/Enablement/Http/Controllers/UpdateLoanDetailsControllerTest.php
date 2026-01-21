@@ -506,7 +506,7 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )
             ->assertJsonFragment([
-                'settlementDate' => ['The settlement date field must be a date before or equal to today.'],
+                'settlementDate' => ['The settlement date field must be a date before or equal to tomorrow.'],
             ])
             ->assertUnprocessable()
             ->assertValidationFields(

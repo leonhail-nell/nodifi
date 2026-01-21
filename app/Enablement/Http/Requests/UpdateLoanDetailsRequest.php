@@ -164,7 +164,7 @@ class UpdateLoanDetailsRequest extends FormRequest
             'settlementDate' => [
                 'nullable',
                 'date',
-                'before_or_equal:today',
+                'before_or_equal:tomorrow',
             ],
             'estimatedSettlement' => [
                 'nullable',

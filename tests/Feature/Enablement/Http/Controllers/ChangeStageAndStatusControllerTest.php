@@ -110,7 +110,7 @@ it('sets the application settlement date to today when stage and status is Close
     assertEquals(new CarbonImmutable('17-06-2025'), $application->settlement_date);
 });
 
-it('sets the application settlement date to null when stage and status is not CLosed Won', function () {
+it('sets the application settlement date to null when stage and status is not Closed Won', function () {
     $application = Application::factory()->targetNone()->create([
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
     ]);
@@ -151,7 +151,7 @@ it('wont accept if the application settlement date is a future date', function (
         ]
     )
         ->assertJsonFragment([
-            'settlementDate' => ['The settlement date field must be a date before or equal to today.'],
+            'settlementDate' => ['The settlement date field must be a date before or equal to tomorrow.'],
         ])
         ->assertUnprocessable()
         ->assertValidationFields(

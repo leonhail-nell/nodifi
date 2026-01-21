@@ -19,6 +19,7 @@ import { format, parse } from 'date-fns';
 import { useCallback, useEffect, useState } from 'react';
 import { Control, UseFormSetValue, UseFormWatch, useFieldArray, useForm } from 'react-hook-form';
 import { AutocompleteField, CheckboxField, CurrencyField, StyledTableRow } from '../../../components';
+import { DateFormat } from '../../../constants';
 import { useStructuredPaymentPeriods } from '../../../hooks';
 import { StructuredPaymentPeriodsRequest } from '../../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import {
@@ -69,7 +70,7 @@ export const LoanStructuredPaymentsForm = ({ control, watch, setValue }: LoanStr
         periods.forEach(({ period, formattedDate }) => {
           append({
             period,
-            date: dateInUtc(parse(formattedDate, 'dd/MM/yyyy', new Date())) as Date,
+            date: parse(formattedDate, DateFormat.DAY_MONTH_YEAR, new Date()),
             paymentAmount: data.paymentAmount,
             plusRegularPayment: data.plusRegularPayment,
           });
@@ -98,7 +99,7 @@ export const LoanStructuredPaymentsForm = ({ control, watch, setValue }: LoanStr
   useEffect(() => {
     if (!structuredPayments && productType) {
       setStructuredPayments({
-        estimatedSettlementDate: dateInUtc(settlementDate ?? new Date()) as Date,
+        estimatedSettlementDate: settlementDate ?? new Date(),
         term: paymentTerm === undefined ? '60' : paymentTerm,
         paymentTerms: paymentTerms ?? NodifiEnumValuesPaymentTerm.InAdvance,
       });

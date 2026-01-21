@@ -6,6 +6,7 @@ import {
   TypeOfNodifiEnumValuesApplicationStage,
   TypeOfNodifiEnumValuesApplicationStatus,
 } from '@nodifi/types';
+import { fromIsoDate } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
@@ -36,7 +37,7 @@ export const ChangeApplicationStatusDialog = () => {
           values: {
             stage: data.stage,
             status: data.status,
-            settlementDate: data.settledAt ? new Date(data?.settledAt) : null,
+            settlementDate: data.settledAt ? fromIsoDate(data?.settledAt) : null,
           },
         }
       : {}),
