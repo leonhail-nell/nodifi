@@ -30,14 +30,14 @@ final class SyncReferredByApplication extends NodifiCrmJob implements ShouldQueu
             return;
         }
 
-        $opportunity = $salesforce->findRecord(
+        $opportunity = $salesforce->recordsOnly()->findRecord(
             'Opportunity',
             ['NodifiApplicationExternalID__c' => (string) $this->application->id],
             ['Id']
         );
 
-        if (empty($opportunity) || ! array_key_exists('Id', $opportunity)) {
-            Log::info('Existing referrer opportunity not found', ['application' => $this->application->id, 'opportunity' => $opportunity]);
+        if (empty($opportunity)) {
+            Log::info('Existing referrer opportunity not found', ['application' => $this->application->id]);
 
             return;
         }
