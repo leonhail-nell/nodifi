@@ -2,7 +2,7 @@ import { OrganisationIntroducerContent, PageContainer, PageContent, PageHeader, 
 
 const Introducer = () => {
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Introducer'} />
       </PageHeader>

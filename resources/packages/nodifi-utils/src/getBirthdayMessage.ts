@@ -29,8 +29,13 @@ export const getBirthdayMessage = (name: string, dateOfBirth: string | null) => 
   const nextBirthday = isBefore(thisYearBirthday, today) ? setYear(birthDate, getYear(today) + 1) : thisYearBirthday;
   const daysUntilBirthday = differenceInCalendarDays(nextBirthday, today);
   if (daysUntilBirthday > 30) return null;
-  const ageWithSuffix = `${differenceInYears(nextBirthday, birthDate)}${getOrdinalSuffix(differenceInYears(nextBirthday, birthDate))}`;
-  const formattedDate = format(nextBirthday, "do 'of' MMMM");
+  const age = differenceInYears(nextBirthday, birthDate);
+  const ageWithSuffix = `${age}<sup>${getOrdinalSuffix(age)}</sup>`;
+
+  const day = format(nextBirthday, 'd');
+  const month = format(nextBirthday, 'MMMM');
+  const formattedDate = `${day}<sup>${getOrdinalSuffix(parseInt(day))}</sup> of ${month}`;
+
   if (daysUntilBirthday === 0) return `${name}'s ${ageWithSuffix} birthday is today!`;
   if (daysUntilBirthday === 1) return `${name}'s ${ageWithSuffix} birthday is tomorrow, on the ${formattedDate}.`;
   return `${name}'s ${ageWithSuffix} birthday is in ${daysUntilBirthday} days, on the ${formattedDate}.`;

@@ -11,7 +11,7 @@ describe('getBirthdayMessage', () => {
   it('returns today message if birthday is today', () => {
     const dob = new Date();
     dob.setFullYear(dob.getFullYear() - 18);
-    expect(getBirthdayMessage('Alice', dob.toISOString())).toBe(`Alice's 18th birthday is today!`);
+    expect(getBirthdayMessage('Alice', dob.toISOString())).toBe(`Alice's 18<sup>th</sup> birthday is today!`);
   });
 
   it('returns tomorrow message if birthday is tomorrow', () => {

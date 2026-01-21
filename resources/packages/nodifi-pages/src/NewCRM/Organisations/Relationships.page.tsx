@@ -2,7 +2,7 @@ import { PageContainer, PageContent, PageHeader, PageTitle, RelationshipsContent
 
 const Relationships = () => {
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Relationships'} />
       </PageHeader>

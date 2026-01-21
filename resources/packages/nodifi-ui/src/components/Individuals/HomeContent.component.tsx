@@ -1,6 +1,6 @@
 import CakeOutlined from '@mui/icons-material/CakeOutlined';
 import RecentActorsOutlined from '@mui/icons-material/RecentActorsOutlined';
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { getBirthdayMessage } from '@nodifi/utils';
 import { useMemo } from 'react';
@@ -57,13 +57,28 @@ export const HomeContent = () => {
           {individualData?.isArchived && (
             <PageAlert
               severity="warning"
+              variant="standard"
               label={'This user is currently archived, to un-archive edit their details.'}
             />
           )}
-          {!!birthdayMessage && <PageAlert severity="info" icon={<CakeOutlined />} label={birthdayMessage} />}
+          {!!birthdayMessage && (
+            <PageAlert
+              severity="info"
+              variant="standard"
+              icon={<CakeOutlined />}
+              label={
+                <Typography
+                  component="span"
+                  dangerouslySetInnerHTML={{ __html: birthdayMessage as string }}
+                  sx={{ '& sup': { fontSize: '10px' }, fontWeight: '500' }}
+                />
+              }
+            />
+          )}
           {!!duplicatesData && duplicatesData.length > 1 && (
             <PageAlert
               severity="info"
+              variant="standard"
               icon={<RecentActorsOutlined />}
               label={'Potential duplicate contacts found, please review contacts to remove duplicates.'}
               primaryAction={{
