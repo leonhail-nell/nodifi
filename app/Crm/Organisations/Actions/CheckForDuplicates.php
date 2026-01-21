@@ -23,6 +23,10 @@ class CheckForDuplicates
         ?string $legalName = null,
         ?string $businessName = null,
     ): Collection {
+        if(!$abn && !$acn && !$legalName && !$businessName) {
+          return collect();
+        }
+
         return Organisation::query()
             ->where('owning_broker_group_id', $ownedByBrokerGroup->id)
             ->where(fn ($query) => $query
