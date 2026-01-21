@@ -108,7 +108,31 @@ describe(SyncReferredByApplication::class, function () {
             'crm' => Crm::NodifiCRM,
         ])->save();
 
-        Log::shouldReceive('info')->with('Existing referrer opportunity not found', ['application' => $application->id])->once();
+        Log::shouldReceive('info')->with('Existing referrer opportunity not found', ['application' => $application->id, 'opportunity' => null])->once();
+
+        SyncReferredByApplication::dispatchSync($application);
+    });
+
+    it('should skip sync if existing referrer opportunity not returned with Id key set', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'access_token' => 'fake_token',
+                'instance_url' => 'https://fake.salesforce.com',
+            ]),
+            ExecuteQuery::class => MockResponse::make([[]]),
+        ]);
+
+        $application = Application::factory()
+            ->coPilotApplication()
+            ->createQuietly([
+                'id' => '885042140821524480',
+            ]);
+
+        $application->referredBy->defaultGroup->forceFill([
+            'crm' => Crm::NodifiCRM,
+        ])->save();
+
+        Log::shouldReceive('info')->with('Existing referrer opportunity not found', ['application' => $application->id, 'opportunity' => []])->once();
 
         SyncReferredByApplication::dispatchSync($application);
     });

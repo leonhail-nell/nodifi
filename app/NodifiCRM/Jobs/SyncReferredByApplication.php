@@ -36,8 +36,8 @@ final class SyncReferredByApplication extends NodifiCrmJob implements ShouldQueu
             ['Id']
         );
 
-        if (empty($opportunity)) {
-            Log::info('Existing referrer opportunity not found', ['application' => $this->application->id]);
+        if (empty($opportunity) || ! array_key_exists('Id', $opportunity)) {
+            Log::info('Existing referrer opportunity not found', ['application' => $this->application->id, 'opportunity' => $opportunity]);
 
             return;
         }
