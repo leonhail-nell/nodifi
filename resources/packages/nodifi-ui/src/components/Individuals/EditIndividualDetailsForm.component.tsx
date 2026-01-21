@@ -2,11 +2,14 @@ import { Autocomplete, FormControlLabel, Stack, TextField, Typography } from '@m
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { CrmEnumIntroducerAgreementType, CrmEnumIntroducerCategory } from '@nodifi/types';
 import { removeNonNumeric } from '@nodifi/utils';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { NumberFormatBase, patternFormatter } from 'react-number-format';
-import { TextEditorField } from '..';
-import { DateFormat } from '../../constants';
+import { AbnField, AbnLookupDrawer, TextEditorField } from '..';
+import { DateFormat, Modal } from '../../constants';
+import { useModal } from '../../hooks';
 import { EditIndividualSchemaType } from '../../schemas';
+import { AbnLookupDrawerProps } from '../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { AddressField } from '../Forms/AddressField/AddressField.component';
@@ -20,11 +23,23 @@ export const EditIndividualDetailsForm = () => {
     control,
     watch,
     register,
+    setValue,
   } = useFormContext<EditIndividualSchemaType>();
-
+  const [open, close] = useModal(Modal.SearchAbnDrawer);
   const isSoleTraderValue = watch('isSoleTrader');
   const introducerAgreementTypeValue = watch('introducerAgreementType');
   const introducerCategoryValue = watch('introducerCategory');
+  const abn = watch('abn');
+
+  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
+    (selected) => {
+      setValue('abn', selected.abn ?? '');
+      setValue('abnRegistrationDate', selected.abnRegistered ? new Date(selected.abnRegistered) : null);
+      setValue('gstRegistrationDate', selected.gstRegistered ? new Date(selected.gstRegistered) : null);
+      close();
+    },
+    [close, setValue]
+  );
 
   return (
     <Stack spacing={1}>
@@ -35,6 +50,11 @@ export const EditIndividualDetailsForm = () => {
           label={'First Name'}
           error={!!errors.firstName}
           errorMessage={errors.firstName?.message}
+          labelAdornment={
+            <Typography variant="small" fontStyle={'italic'}>
+              Required
+            </Typography>
+          }
           renderField={(error, id) => <TextField {...register('firstName')} id={id} error={error} />}
         />
         <FieldWrapper
@@ -48,6 +68,11 @@ export const EditIndividualDetailsForm = () => {
           fieldId={'lastName'}
           label={'Last Name'}
           error={!!errors.lastName}
+          labelAdornment={
+            <Typography variant="small" fontStyle={'italic'}>
+              Required
+            </Typography>
+          }
           errorMessage={errors.lastName?.message}
           renderField={(error, id) => <TextField {...register('lastName')} id={id} error={error} />}
         />
@@ -148,7 +173,9 @@ export const EditIndividualDetailsForm = () => {
             <FieldWrapper
               label={'ABN'}
               fieldId={'abn'}
-              renderField={(error, id) => <TextField {...register('abn')} id={id} error={error} />}
+              renderField={(error, id) => (
+                <AbnField id={id} control={control} name={'abn'} error={error} onSearch={open} showSearchButton />
+              )}
             />
           </LayoutGridItem>
           <LayoutGridItem breakPoints={{ xs: 12 }}>
@@ -176,7 +203,9 @@ export const EditIndividualDetailsForm = () => {
             <FieldWrapper
               fieldId={'website'}
               label={'Website'}
-              renderField={(error, id) => <TextField {...register('website')} id={id} error={error} type="url" />}
+              error={!!errors?.website}
+              errorMessage={errors?.website?.message}
+              renderField={(error, id) => <TextField {...register('website')} id={id} error={error} type={'url'} />}
             />
           </LayoutGridItem>
           <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
@@ -445,6 +474,7 @@ export const EditIndividualDetailsForm = () => {
           )}
         />
       </LayoutGrid>
+      <AbnLookupDrawer onSelected={handleSelectAbn} value={abn ?? ''} />
     </Stack>
   );
 };

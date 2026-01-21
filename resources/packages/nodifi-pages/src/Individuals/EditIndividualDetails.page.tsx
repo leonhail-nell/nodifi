@@ -28,7 +28,7 @@ const EditIndividualDetails = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.ArchiveIndividualDialog);
-  const { mutate } = useUpdateIndividual();
+  const { mutate: updateIndividual, isPending } = useUpdateIndividual();
 
   const methods = useForm<EditIndividualSchemaType>({
     mode: 'onBlur',
@@ -42,7 +42,7 @@ const EditIndividualDetails = () => {
       values: {
         firstName: data.firstName,
         middleName: data.middleName,
-        lastName: data.lastName,
+        lastName: data.lastName ?? '',
         preferredName: data.preferredName,
         phone: data.phone,
         email: data.email,
@@ -79,11 +79,16 @@ const EditIndividualDetails = () => {
     if (!isDirty) return;
     handleSubmit(
       (data) => {
-        mutate(
+        updateIndividual(
           {
             individual,
             data: {
               ...data,
+              website: data?.website
+                ? data.website.startsWith('http')
+                  ? data.website
+                  : `https://${data.website}`
+                : null,
             },
           },
           {
@@ -102,7 +107,7 @@ const EditIndividualDetails = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [isDirty, handleSubmit, individual, mutate, addNotification]);
+  }, [isDirty, handleSubmit, individual, updateIndividual, addNotification]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
@@ -118,6 +123,9 @@ const EditIndividualDetails = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: isPending,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',
@@ -128,7 +136,7 @@ const EditIndividualDetails = () => {
           onClick: open,
         }}
       />
-      <ArchiveIndividualDialog />
+      <ArchiveIndividualDialog individual={data} />
     </PageContainer>
   );
 };

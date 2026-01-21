@@ -1,26 +1,32 @@
 import { Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Modal } from '../../constants';
 import { useArchiveIndividual, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 interface ArchiveIndividualDialogProps {
-  individual?: App.Crm.Individuals.Data.Responses.IndividualRowData;
+  individual?: App.Crm.Individuals.Data.Responses.IndividualData | App.Crm.Individuals.Data.Responses.IndividualRowData;
 }
 
 export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogProps) => {
   const [, close, isOpen] = useModal(Modal.ArchiveIndividualDialog);
 
   const { addNotification } = useNotifications();
-  const { mutate } = useArchiveIndividual();
+  const { mutate: archiveIndividual, isPending } = useArchiveIndividual();
+
+  const name = useMemo(
+    () => (individual ? ('fullname' in individual ? individual.fullname : individual.name) : ''),
+    [individual]
+  );
 
   const handleClickArchive = useCallback(() => {
     if (!individual) {
       console.error('No individual provided');
       return;
     }
-    mutate(
+
+    archiveIndividual(
       {
         individualId: individual.id,
         isArchived: individual.isArchived,
@@ -28,21 +34,21 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
       {
         onSuccess: () => {
           addNotification({
-            title: `${individual.name} ${individual.isArchived ? 'un-archived' : 'archived'} successfully.`,
+            title: `${name} ${individual.isArchived ? 'un-archived' : 'archived'} successfully.`,
             severity: 'success',
           });
           close();
         },
         onError: () => {
           addNotification({
-            title: `Failed to ${individual.isArchived ? 'un-archived' : 'archived'} ${individual.name}.`,
+            title: `Failed to ${individual.isArchived ? 'un-archived' : 'archived'} ${name}.`,
             severity: 'error',
           });
           close();
         },
       }
     );
-  }, [individual, mutate, close, addNotification]);
+  }, [individual, archiveIndividual, close, addNotification, name]);
 
   return (
     <BaseDialog
@@ -54,6 +60,7 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
         onClick: handleClickArchive,
         buttonProps: {
           variant: 'text',
+          loading: isPending,
         },
       }}
       secondaryAction={{
@@ -67,7 +74,7 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
     >
       <Stack spacing={2}>
         <Typography>
-          Are you sure you want to {individual?.isArchived ? 'un-archive' : 'archive'} {individual?.name}?
+          Are you sure you want to {individual?.isArchived ? 'un-archive' : 'archive'} {name}?
         </Typography>
       </Stack>
     </BaseDialog>

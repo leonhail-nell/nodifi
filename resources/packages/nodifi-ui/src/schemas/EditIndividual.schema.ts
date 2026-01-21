@@ -9,7 +9,7 @@ export const editIndividualSchema = z
   .object({
     firstName: z.string().min(1, t('common.required', { ns: 'fields', field: 'First Name' })),
     middleName: z.string().optional().nullable(),
-    lastName: z.string().optional().nullable(),
+    lastName: z.string().min(1, t('common.required', { ns: 'fields', field: 'Last Name' })),
     preferredName: z.string().optional().nullable(),
     phone: z
       .string()
@@ -37,7 +37,7 @@ export const editIndividualSchema = z
     primaryBusinessLocation: addressFieldFormSchema.nullable(),
     legalEntityName: z.string().optional().nullable(),
     businessName: z.string().optional().nullable(),
-    website: z.string().optional().nullable(),
+    website: z.string().or(z.literal('')).optional().nullable(),
     abnRegistrationDate: z
       .date()
       .refine((value) => (value ? isPast(value) : true), { error: t('date.past', { ns: 'fields' }) })
