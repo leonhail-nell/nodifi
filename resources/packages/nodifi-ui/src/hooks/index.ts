@@ -483,6 +483,7 @@ export { useGetAvailableRecipients } from './SmsWidget/useGetAvailableRecipients
 export { useGetSmsTemplates } from './SmsWidget/useGetSmsTemplates';
 export { usePaginatedSmsList } from './SmsWidget/usePaginatedSmsList';
 export { useSendSms } from './SmsWidget/useSendSms';
+export { useApplicationBarSms } from './useApplicationBarSms';
 
 // Statement Of Position
 export { useCreateStatementOfPositionCalculator } from './StatementOfPosition/useCreateStatementOfPositionCalculator';

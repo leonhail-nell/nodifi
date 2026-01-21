@@ -100,6 +100,7 @@ export const ApplicationBar = () => {
         applicationBarTabs.actions,
         applicationBarTabs.introducer,
         applicationBarTabs.marketing,
+        applicationBarTabs.sms,
       ],
     }),
     [applicationData?.applicationFormType]
