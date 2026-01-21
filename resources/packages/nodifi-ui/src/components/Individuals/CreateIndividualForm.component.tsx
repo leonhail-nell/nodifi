@@ -11,7 +11,6 @@ import {
 } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { useFormContext } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 import { StyledTableRow } from '..';
 import { CreateIndividualSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -26,7 +25,6 @@ interface CreateIndividualFormProps {
 
 export const CreateIndividualForm = ({ duplicates = [] }: CreateIndividualFormProps) => {
   const methods = useFormContext<CreateIndividualSchemaType>();
-  const navigate = useNavigate();
 
   const {
     formState: { errors },
@@ -35,8 +33,8 @@ export const CreateIndividualForm = ({ duplicates = [] }: CreateIndividualFormPr
   } = methods;
 
   return (
-    <Stack spacing={1}>
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 4 }}>
+    <Stack spacing={2}>
+      <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, sm: 4 }}>
         <FieldWrapper
           fieldId={'firstName'}
           label={'First Name'}
@@ -104,7 +102,7 @@ export const CreateIndividualForm = ({ duplicates = [] }: CreateIndividualFormPr
               <TableBody>
                 {duplicates.map((individual, index) => (
                   <StyledTableRow
-                    onClick={() => navigate(paths.individuals.individual.home.href(individual.id))}
+                    onClick={() => window.open(paths.individuals.individual.home.href(individual.id), '_blank')}
                     noHover
                     key={individual.id}
                     noBorderBottom={duplicates.length === index + 1}

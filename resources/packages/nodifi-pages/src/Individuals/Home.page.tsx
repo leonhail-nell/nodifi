@@ -18,11 +18,10 @@ const Home = () => {
   }
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Home'} />
       </PageHeader>
-
       <PageContent spacing={2}>
         <HomeContent />
       </PageContent>

@@ -29,7 +29,7 @@ export const EditIndividualDetailsForm = () => {
   return (
     <Stack spacing={1}>
       <Typography variant={'h3'}>Personal Details</Typography>
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 4 }}>
+      <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, sm: 4 }}>
         <FieldWrapper
           fieldId={'firstName'}
           label={'First Name'}

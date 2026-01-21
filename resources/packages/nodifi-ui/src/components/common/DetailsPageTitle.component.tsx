@@ -67,12 +67,16 @@ export const DetailsPageTitle = () => {
       },
       [individuals.individuals.path]: {
         title: individualData?.fullname || '',
-        subtitle: `${individualData?.email} ${individualData?.phone && '• ' + individualData.phone} ${(individualData?.postalAddress && '• ' + individualData.postalAddress) || ''}`,
+        subtitle: [individualData?.phone, individualData?.email, individualData?.postalAddress?.state]
+          .filter(Boolean)
+          .join(' • '),
         roles: individualData?.roles || [],
       },
       [organisations.organisations.path]: {
         title: organisationData?.displayName || '',
-        subtitle: `${organisationData?.legalEntityName} • ${organisationData?.abn} • ${organisationData?.acn || ''}`,
+        subtitle: [organisationData?.legalEntityName, organisationData?.abn, organisationData?.acn]
+          .filter(Boolean)
+          .join(' • '),
       },
       [groups.groups.path]: {
         title: groupData?.name || '',

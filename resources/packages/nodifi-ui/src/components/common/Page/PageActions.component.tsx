@@ -115,9 +115,11 @@ export const PageActions = ({
         )}
       </Toolbar>
 
-      <Stack px={{ sm: 2 }} pb={{ sm: 2 }}>
-        {bottomContent}
-      </Stack>
+      {bottomContent && (
+        <Stack px={{ sm: 2 }} pb={{ sm: 2 }}>
+          {bottomContent}
+        </Stack>
+      )}
     </AppBar>
   );
 };
