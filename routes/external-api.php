@@ -30,3 +30,13 @@ Route::prefix('/individuals')->name('individuals.')->group(function () {
         'client:'.ExternalApiScopes::IndividualsCreate->value,
     ])->name('store');
 });
+
+Route::prefix('/organisations')->name('organisations.')->group(function () {
+    Route::post('/', Controllers\CreateOrganisationController::class)->middleware([
+        'client:'.ExternalApiScopes::OrganisationsCreate->value,
+    ])->name('store');
+
+    Route::get('/{organisation}', Controllers\ShowOrganisationController::class)->middleware([
+        'client:'.ExternalApiScopes::OrganisationsRead->value,
+    ])->name('show');
+});

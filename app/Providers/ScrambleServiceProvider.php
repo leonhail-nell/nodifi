@@ -62,6 +62,7 @@ class ScrambleServiceProvider extends ServiceProvider
                 'api/client/documents/privacy-disclosure',
                 'api/client/lixi/applications',
                 'api/individuals',
+                'api/organisations',
                 'api/partners',
                 'api/v2/client/leads',
             ]

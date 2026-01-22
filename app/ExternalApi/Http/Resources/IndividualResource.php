@@ -14,8 +14,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * Individual contact resource for External API.
  *
- * Represents a contact person in the CRM system, either from NewCRM (database)
- * or NodifiCRM/Salesforce (external API).
+ * Represents a person in the CRM system, either from CRM or Salesforce.
  *
  * @mixin \App\Models\Crm\Individual
  */
@@ -58,7 +57,7 @@ class IndividualResource extends JsonResource
     {
         return [
             /**
-             * The unique identifier. Numeric for NewCRM, 18-character string for Salesforce.
+             * The unique identifier. Numeric for CRM, 18-character string for Salesforce.
              *
              * @example 12345
              */

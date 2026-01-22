@@ -11,7 +11,7 @@ class ShowIndividualRequest extends ClientTokenRequest
 {
     public function authorize(): bool
     {
-        // Authorization is handled by the IndividualFetcher implementation
+        // Authorization is handled by the CrmFetcher implementation
         // Each fetcher knows how to authorize access for its CRM type
         return true;
     }

@@ -1,0 +1,21 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Wed, 26 Mar 2025 05:01:45 GMT",
+    "Set-Cookie": [
+      "CookieConsentPolicy=0:1; path=\/; expires=Thu, 26-Mar-2026 05:01:45 GMT; Max-Age=31536000; secure",
+      "LSKey-c$CookieConsentPolicy=0:1; path=\/; expires=Thu, 26-Mar-2026 05:01:45 GMT; Max-Age=31536000; secure",
+      "BrowserId=aqpHsQn_EfCSVlnekZ6Zsg; domain=.salesforce.com; path=\/; expires=Thu, 26-Mar-2026 05:01:45 GMT; Max-Age=31536000; secure; SameSite=None"
+    ],
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "X-Robots-Tag": "none",
+    "Cache-Control": "no-cache,must-revalidate,max-age=0,no-store,private",
+    "Expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+    "X-ReadOnlyMode": "false",
+    "Content-Type": "application\/json;charset=UTF-8",
+    "Vary": "Accept-Encoding",
+    "Transfer-Encoding": "chunked"
+  },
+  "data": "{\"access_token\":\"REDACTED\",\"instance_url\":\"https:\\\/\\\/nodifi.test\",\"id\":\"https:\\\/\\\/test.salesforce.com\\\/id\\\/00D920000027wkTEAQ\\\/0059200000AvOPgAAN\",\"token_type\":\"Bearer\",\"issued_at\":\"1742965306035\",\"signature\":\"AZDsuUBKTarl7k1J\\\/onKo9W8d+dPKyAVi8unonjVMMI=\"}"
+}

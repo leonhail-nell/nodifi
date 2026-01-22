@@ -21,8 +21,8 @@ class CreateIndividualController extends Controller
     /**
      * Create an individual.
      *
-     * Creates a new individual contact record in the broker's CRM system.
-     * This endpoint is only available for groups using NewCRM.
+     * Creates a new individual contact record in the CRM.
+     * This endpoint is not available for groups using Salesforce.
      *
      * The system performs duplicate detection based on name and contact details.
      * If potential duplicates are found, you must acknowledge them by setting
@@ -58,7 +58,7 @@ class CreateIndividualController extends Controller
     )]
     #[Scramble\Response(
         status: 422,
-        description: 'Validation failed. Individual creation is not available for this CRM type (only NewCRM is supported).',
+        description: 'Validation failed. Individual creation is only available for CRM.',
     )]
     public function __invoke(
         CreateIndividualRequest $request,

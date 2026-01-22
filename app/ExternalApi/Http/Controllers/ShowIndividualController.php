@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\ExternalApi\Http\Controllers;
 
 use App\Enums\RequestHeader;
+use App\ExternalApi\Crm\Exceptions\CrmException;
 use App\ExternalApi\Http\Requests\Crm\ShowIndividualRequest;
 use App\ExternalApi\Http\Resources\IndividualResource;
 use App\ExternalApi\Individuals\Actions\GetIndividual;
-use App\ExternalApi\Individuals\Exceptions\IndividualException;
-use App\Salesforce\Exceptions\UnexpectedRecordsException;
 use App\User;
 use Dedoc\Scramble\Attributes as Scramble;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Container\Attributes\CurrentUser;
 
 /**
@@ -26,7 +26,7 @@ class ShowIndividualController extends Controller
      * Show an individual.
      *
      * Retrieves an individual contact record by their unique identifier.
-     * Supports both NewCRM (numeric ID) and NodifiCRM/Salesforce (18-character ID) identifiers.
+     * Supports both CRM (numeric ID) and Salesforce (18-character ID) identifiers.
      *
      * The individual must be accessible to the authenticated user and belong to a group
      * using a supported CRM system.
@@ -57,7 +57,7 @@ class ShowIndividualController extends Controller
     )]
     #[Scramble\Response(
         status: 422,
-        description: "Individual retrieval is not available for the group's CRM type. Only NewCRM and NodifiCRM are supported.",
+        description: "Individual retrieval is not available for the group's CRM type. Only CRM and Salesforce are supported.",
     )]
     public function __invoke(
         ShowIndividualRequest $request,
@@ -69,10 +69,10 @@ class ShowIndividualController extends Controller
                 user: $user,
                 individualId: $individual,
             );
-        } catch (IndividualException $e) {
+        } catch (CrmException $e) {
             abort(404, $e->getMessage());
-        } catch (UnexpectedRecordsException $e) {
-            abort(404, "Individual with ID {$individual} not found");
+        } catch (AuthorizationException $e) {
+            abort(403, $e->getMessage());
         }
     }
 }

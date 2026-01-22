@@ -12,6 +12,10 @@ enum ExternalApiScopes: string
 
     case IndividualsRead = 'individuals:read';
 
+    case OrganisationsCreate = 'organisations:create';
+
+    case OrganisationsRead = 'organisations:read';
+
     case PartnersCreate = 'partners:create';
 
     public function description(): string
@@ -20,6 +24,8 @@ enum ExternalApiScopes: string
             self::ApplicationsRead => 'Read application details',
             self::IndividualsCreate => 'Create individual contacts',
             self::IndividualsRead => 'Read individual contacts',
+            self::OrganisationsCreate => 'Create organisations',
+            self::OrganisationsRead => 'Read organisations',
             self::PartnersCreate => 'Create partner organisations',
         };
     }

@@ -25,13 +25,16 @@ class GetAccountFromSalesforceAction extends SalesforceAction
     {
         return [
             'Owner.NodifiUserId__c',
+            'Owner.BrokerGroupId__c',
+            'OwnerBrokerGroup__c',
             'MyCRM_ID__c',
             'Email__c',
             'EntityType__c',
             'Phone',
             'AccountName__c',
             'BusinessName__c',
-            'BusinessAddress__c',
+            'ABN__c',
+            'ACN__c',
         ];
     }
 }

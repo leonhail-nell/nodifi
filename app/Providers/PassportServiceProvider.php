@@ -57,6 +57,8 @@ class PassportServiceProvider extends ServiceProvider
             ExternalApiScopes::ApplicationsRead->value => 'Show application records.',
             ExternalApiScopes::IndividualsCreate->value => 'Create individual records.',
             ExternalApiScopes::IndividualsRead->value => 'Show individual records.',
+            ExternalApiScopes::OrganisationsCreate->value => 'Create organisation records.',
+            ExternalApiScopes::OrganisationsRead->value => 'Show organisation records.',
             ExternalApiScopes::PartnersCreate->value => 'Create partner records.',
         ]);
     }

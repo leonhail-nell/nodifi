@@ -26,6 +26,7 @@ class SecurityOperationExtension extends OperationExtension
             'api/partners' => collect(['oauth2' => [ExternalApiScopes::PartnersCreate]]),
             'api/individuals/{individual}' => collect(['oauth2' => [ExternalApiScopes::IndividualsRead]]),
             'api/individuals' => collect(['oauth2' => [ExternalApiScopes::IndividualsCreate]]),
+            'api/organisations' => collect(['oauth2' => [ExternalApiScopes::OrganisationsCreate]]),
         ])
             ->first(fn ($_, $path) => Str::of($operation->path)->contains($path))
             ?->tap(fn ($security) => $operation->addSecurity($security));

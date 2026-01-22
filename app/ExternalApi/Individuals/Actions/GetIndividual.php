@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 namespace App\ExternalApi\Individuals\Actions;
 
+use App\ExternalApi\Crm\CrmFetcherManager;
 use App\ExternalApi\Http\Resources\IndividualResource;
-use App\ExternalApi\Individuals\IndividualFetcherManager;
 use App\User;
 
 final readonly class GetIndividual
 {
-    public function __construct(private IndividualFetcherManager $manager) {}
+    public function __construct(private CrmFetcherManager $manager) {}
 
     public function __invoke(User $user, string $individualId): IndividualResource
     {
-        /** @var \App\ExternalApi\Individuals\Contracts\IndividualFetcher $fetcher */
+        /** @var \App\ExternalApi\Crm\Contracts\CrmFetcher $fetcher */
         $fetcher = $this->manager->driver($user->defaultGroupOrFail()->crm?->value);
 
-        return $fetcher->fetch($user, $individualId);
+        return $fetcher->fetchIndividual($user, $individualId);
     }
 }

@@ -12,10 +12,14 @@ describe(UpdateEntityData::class, function () {
         $contact = new AccountData(
             id: '0019200000jDcahAAC',
             ownerId: null,
+            brokerGroupId: null,
+            brokerGroupName: null,
             mycrmId: null,
             email: 'testing.company@nodifi.test',
             entityType: 'Company',
             phone: null,
+            abn: null,
+            acn: null,
             name: 'Testing Company',
             companyName: 'Widget Testing Pty Limited',
         );

@@ -1,0 +1,21 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Wed, 26 Mar 2025 05:01:46 GMT",
+    "Set-Cookie": [
+      "CookieConsentPolicy=0:1; path=\/; expires=Thu, 26-Mar-2026 05:01:46 GMT; Max-Age=31536000; secure",
+      "LSKey-c$CookieConsentPolicy=0:1; path=\/; expires=Thu, 26-Mar-2026 05:01:46 GMT; Max-Age=31536000; secure",
+      "BrowserId=asStGgn_EfC5gSvAhGg1-g; domain=.salesforce.com; path=\/; expires=Thu, 26-Mar-2026 05:01:46 GMT; Max-Age=31536000; secure; SameSite=None"
+    ],
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "X-Robots-Tag": "none",
+    "Cache-Control": "no-cache,must-revalidate,max-age=0,no-store,private",
+    "Sforce-Limit-Info": "api-usage=327\/5000000",
+    "ETag": "\"gTI7lF2oYMlDxM+gTW1a62nzqxfxxihRqAygUNh9DPs=\"",
+    "Content-Type": "application\/json;charset=UTF-8",
+    "Vary": "Accept-Encoding",
+    "Transfer-Encoding": "chunked"
+  },
+  "data": "{\"attributes\":{\"type\":\"Account\",\"url\":\"\/services\/data\/v51.0\/sobjects\/Account\/0019200000jDcahAAC\"},\"Owner\":{\"attributes\":{\"type\":\"User\",\"url\":\"\/services\/data\/v51.0\/sobjects\/User\/0059200000AvOPgAAN\"},\"NodifiUserId__c\":\"123\",\"BrokerGroupId__c\":\"456\"},\"OwnerBrokerGroup__c\":\"Test Broker Group\",\"MyCRM_ID__c\":null,\"Email__c\":null,\"EntityType__c\":\"Company\",\"Phone\":\"0402497654\",\"AccountName__c\":\"Artisan Experiences Pty Ltd\",\"BusinessName__c\":\"Artisan Experiences\",\"ABN__c\":\"12345678901\",\"ACN__c\":\"123456789\",\"Id\":\"0019200000jDcahAAC\"}"
+}

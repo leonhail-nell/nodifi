@@ -3,6 +3,7 @@
 use App\Scramble\ExternalApiErrorResponseExtension;
 use App\Scramble\LaravelPassportOperationExtension;
 use App\Scramble\SecurityOperationExtension;
+use App\Scramble\SpatieEnumToSchemaExtension;
 
 return [
     /*
@@ -90,5 +91,6 @@ return [
         SecurityOperationExtension::class,
         LaravelPassportOperationExtension::class,
         ExternalApiErrorResponseExtension::class,
+        SpatieEnumToSchemaExtension::class,
     ],
 ];
