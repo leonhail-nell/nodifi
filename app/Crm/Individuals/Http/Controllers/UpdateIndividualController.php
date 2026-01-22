@@ -24,7 +24,7 @@ final readonly class UpdateIndividualController
             'middle_name' => $request->input('middleName'),
             'last_name' => $request->input('lastName'),
             'preferred_name' => $request->input('preferredName'),
-            'phone' => $request->has('phone')
+            'phone' => $request->filled('phone')
                 ? AustralianPhoneNumber::make($request->input('phone'))
                 : null,
             'email' => $request->input('email'),
