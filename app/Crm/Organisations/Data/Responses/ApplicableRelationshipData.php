@@ -43,6 +43,7 @@ class ApplicableRelationshipData extends Data
             applicableIndividuals: self::childPartsForModel($organisation)
                 ->filter(fn ($child) => $child->child instanceof Individual)
                 ->map(TreeData::fromProfessionalContact(...))
+                ->values()
                 ->all(),
         );
     }
@@ -58,6 +59,7 @@ class ApplicableRelationshipData extends Data
             applicableOrganisations: self::parentPartsForModel($individual)
                 ->filter(fn ($child) => $child->parent instanceof Organisation)
                 ->map(TreeData::fromConnectedOrganisation(...))
+                ->values()
                 ->all(),
         );
     }

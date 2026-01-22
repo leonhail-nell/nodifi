@@ -739,6 +739,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('{organisation}/entity-structure/add-relationship', Organisations\AddEntityStructureRelationshipController::class)->name('entity-structure.add-relationship');
             Route::get('{organisation}/relationships', Organisations\GetRelationshipsController::class)->name('relationships');
             Route::get('{organisation}/relationships/applicable-relationships', Organisations\GetApplicableRelationshipsController::class)->name('relationships.applicable-relationships');
+            Route::post('{organisation}/relationships/add-individual', Organisations\AddIndividualRelationshipController::class)->name('relationships.add-individual');
+            Route::post('{organisation}/relationships/add-organisation', Organisations\AddOrganisationRelationshipController::class)->name('relationships.add-organisation');
             Route::post('{organisation}/relationships/remove-relationship', Organisations\RemoveRelationshipController::class)->name('relationships.remove-relationship');
             Route::get('{organisation}/documents', Organisations\GetDocumentsController::class)->name('documents');
 
