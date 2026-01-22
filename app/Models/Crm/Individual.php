@@ -268,6 +268,24 @@ class Individual extends Model
         $this->update(['archived_at' => null]);
     }
 
+    public function toggleMarketingConsent(): self
+    {
+        $this->update([
+            'marketing_consent' => ! $this->marketing_consent,
+        ]);
+
+        return $this;
+    }
+
+    public function toggleStayingInTouch(): self
+    {
+        $this->update([
+            'staying_in_touch' => ! $this->staying_in_touch,
+        ]);
+
+        return $this;
+    }
+
     /**
      * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
      */

@@ -275,3 +275,25 @@ it('does not overwrite an existing archived timestamp', function () {
         ->is_archived->toBeTrue()
         ->archived_at->toEqual(Date::create(2024, 7, 14));
 });
+
+it('can toggle marketing consent', function (bool $initial, bool $expected) {
+    $this->individual->update(['marketing_consent' => $initial]);
+
+    $this->individual->toggleMarketingConsent();
+
+    expect($this->individual->marketing_consent)->toBe($expected);
+})->with([
+    'false to true' => [false, true],
+    'true to false' => [true, false],
+]);
+
+it('can toggle staying in touch', function (bool $initial, bool $expected) {
+    $this->individual->update(['staying_in_touch' => $initial]);
+
+    $this->individual->toggleStayingInTouch();
+
+    expect($this->individual->staying_in_touch)->toBe($expected);
+})->with([
+    'false to true' => [false, true],
+    'true to false' => [true, false],
+]);
