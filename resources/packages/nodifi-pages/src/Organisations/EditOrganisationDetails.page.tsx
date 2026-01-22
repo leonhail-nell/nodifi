@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
-import { CrmEnumIntroducerAgreementType } from '@nodifi/types';
+import { CrmEnumIntroducerAgreementType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import {
   ArchiveIndividualDialog,
   EditOrganisationDetailsForm,
@@ -70,6 +70,7 @@ const EditOrganisationDetails = () => {
             organisation,
             data: {
               ...data,
+              trustType: data.entityType === NodifiEnumKindsBusiness.Trust ? data.trustType : undefined,
             },
           },
           {

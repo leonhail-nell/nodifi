@@ -70,6 +70,13 @@ export const editOrganisationSchema = z
         message: t('common.required', { ns: 'fields', field: 'Introducer Category' }),
       });
     }
+    if (data.entityType === NodifiEnumKindsBusiness.Trust && !data.trustType) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['trustType'],
+        message: t('common.required', { ns: 'fields', field: 'Trust Type' }),
+      });
+    }
   });
 
 export type EditOrganisationSchemaType = z.infer<typeof editOrganisationSchema>;
