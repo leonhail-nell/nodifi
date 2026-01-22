@@ -696,6 +696,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('relationships', Individuals\GetRelationshipsController::class)->name('relationships');
                 Route::get('marketing', Individuals\GetMarketingController::class)->name('marketing');
 
+                Route::prefix('marketing/tags')->name('marketing.tags.')->group(function () {
+                    Route::get('/', Individuals\GetAvailableMarketingTagsController::class)->name('index');
+                    Route::post('/', Individuals\AttachMarketingTagController::class)->name('store');
+                    Route::delete('{marketingTag}', Individuals\DetachMarketingTagController::class)->name('destroy');
+                });
+
                 Route::get('notes', Individuals\GetNotesController::class)->name('notes.index');
                 Route::post('notes', Individuals\CreateNoteController::class)->name('notes.store');
                 Route::get('notes/{note:id}', Individuals\GetNoteController::class)->name('notes.show');
