@@ -101,7 +101,7 @@ describe(CreatePartnerController::class, function () {
             ExternalApiScopes::PartnersCreate->value,
         ]);
 
-        $destinationGroup = $client->groups()->save(
+        $destinationGroup = $client->groups()->saveQuietly(
             Group::factory()->canOwnApplications()->nodifiCrm()->make()
         );
 

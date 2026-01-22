@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lenders\Actions\CreateOnPanelLendersForGroup;
 use App\Models\Application\Group;
@@ -31,6 +32,20 @@ class GroupObserver
 
         $group->platformDomains()->create([
             'platform_id' => Platform::CustomerPortal->id(),
+        ]);
+
+        if ($this->shouldCreatePartnerDomain($group)) {
+            $group->platformDomains()->create([
+                'platform_id' => Platform::IntroducerPortal->id(),
+            ]);
+        }
+    }
+
+    private function shouldCreatePartnerDomain(Group $group): bool
+    {
+        return in_array($group->crm, [
+            Crm::NewCRM,
+            Crm::NodifiCRM,
         ]);
     }
 }

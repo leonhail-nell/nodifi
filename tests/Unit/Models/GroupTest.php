@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Models;
 
 use App\Enums\AuState;
+use App\Enums\Crm;
+use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\Models\Application\ReferralHub;
@@ -411,4 +413,37 @@ describe(Group::class, function () {
             ->and(Group::factory()->nodifiCrm()->make())->usesOriginationPlatform()->toBe(false)
             ->and(Group::factory()->mycrm()->make())->usesOriginationPlatform()->toBe(false);
     });
+
+    it('creates partner portal domain for nodificrm groups', function () {
+        $group = Group::forceCreate([
+            'name' => 'NodifiCRM Broker',
+            'crm' => Crm::NodifiCRM,
+        ]);
+
+        expect($group->platformDomains()->where('domain', 'nodificrm-broker.introducer.test'))
+            ->exists()->toBeTrue();
+    });
+
+    it('creates partner portal domain for newcrm groups', function () {
+        $group = Group::forceCreate([
+            'name' => 'NodifiCRM Broker',
+            'crm' => Crm::NewCRM,
+        ]);
+
+        expect($group->platformDomains()->where('domain', 'nodificrm-broker.introducer.test'))
+            ->exists()->toBeTrue();
+    });
+
+    it('does not create partner portal domain for other crm groups', function (?Crm $crm) {
+        $group = Group::forceCreate([
+            'name' => 'NodifiCRM Broker',
+            'crm' => $crm,
+        ]);
+
+        expect($group->platformDomains()->where('platform_id', Platform::IntroducerPortal->id()))
+            ->doesntExist()->toBeTrue();
+    })->with([
+        'PSP' => [Crm::PSP],
+        'MyCRM' => [Crm::MyCRM],
+    ]);
 });
