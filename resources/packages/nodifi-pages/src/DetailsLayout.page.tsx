@@ -19,6 +19,7 @@ import {
   useApplicationTabs,
   useBusinessOrCommercialLayoutRoute,
   useFeatureAccess,
+  usePlatformContext,
   useRoleTree,
   useRouteHandle,
 } from '@nodifi/ui';
@@ -29,6 +30,7 @@ const DetailsLayout = (): ReactElement => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
+  const { isAfx } = usePlatformContext();
 
   const { context, showTabs } = useRouteHandle();
   const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
@@ -61,7 +63,7 @@ const DetailsLayout = (): ReactElement => {
   );
 
   return (
-    <PageContainer size={false} disableGutters={true} sx={{ maxWidth: '100%', overflowX: 'hidden' }}>
+    <PageContainer size={false} disableGutters={true} sx={{ maxWidth: '100%', overflowX: 'hidden', pt: isAfx ? 3 : 0 }}>
       <PageHeader>
         <DetailsPageTitle />
       </PageHeader>
