@@ -9,8 +9,10 @@ use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Actions\Tenants\EmailAccountCreated;
+use App\Nova\Actions\Tenants\GenerateAPIToken;
 use App\Nova\Actions\ValidateBrokerSetup;
 use App\Nova\Resource;
+use App\Nova\Resources\Passport\PersonalAccessToken;
 use App\User as UserModel;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -20,6 +22,7 @@ use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\Hidden;
 use Laravel\Nova\Fields\ID;
@@ -88,6 +91,8 @@ class User extends Resource
     {
         return [
             ID::make()->sortable(),
+
+            HasMany::make('API Tokens', 'tokens', PersonalAccessToken::class)->onlyOnDetail(),
 
             Hidden::make('Created By', 'created_by_user_id')
                 ->default(fn ($request) => $request->user()?->id),
@@ -226,6 +231,7 @@ class User extends Resource
                 ->confirmButtonText('Validate')
                 ->cancelButtonText('Cancel'),
             new EmailAccountCreated(),
+            new GenerateAPIToken(),
         ];
     }
 }
