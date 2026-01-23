@@ -118,7 +118,9 @@ describe(GetPeopleCalculatorController::class, function () {
     it('it returns only people calculators without scorecard with indexes reset', function () {
         $person3 = Person::factory()
             ->for($this->application)
-            ->createOne();
+            ->createOne([
+                'created_at' => now()->subWeek(),
+            ]);
 
         $calculator3 = Calculator::factory()
             ->for(Application::factory())
