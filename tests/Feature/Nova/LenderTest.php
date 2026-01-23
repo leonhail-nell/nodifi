@@ -36,11 +36,13 @@ describe(Lender::class, function () {
             'name' => 'Original Lender',
             'slug' => 'original-lender',
             'business_name' => 'Vianca Lending Service Pty Ltd',
-            'business_name' => 'https://viancalendingservice.com.au',
+            'website_url' => 'https://viancalendingservice.com.au',
         ]);
 
         putJson("/nova-api/lenders/{$lender->id}", [
             'name' => 'Update Lender Name',
+            'business_name' => 'Vianca Lending Service Pty Ltd',
+            'website_url' => 'https://viancalendingservice.com.au',
         ])->assertStatus(200);
 
         expect($lender->refresh())

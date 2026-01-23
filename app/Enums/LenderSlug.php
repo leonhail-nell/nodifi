@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
@@ -14,7 +15,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum LenderSlug: string
 {
-    use Options;
+    use Options, TriesFromNull;
 
     case AblCorpFinance = 'abl-corp-finance';
 

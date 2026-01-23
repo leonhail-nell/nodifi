@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Actions\Lenders\UploadLenderLogo;
+use App\Enums\LenderSlug;
+use App\Models\Application\Address;
 use App\Nova\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -12,12 +14,12 @@ use Illuminate\Validation\Rules\File;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\FormData;
-use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Laravel\Nova\Panel;
 
 /**
  * @mixin \App\Models\Application\Lender
@@ -66,6 +68,29 @@ class Lender extends Resource
                 lender: $model,
             );
         }
+
+        if ($request->anyFilled([
+            'street_number',
+            'street_name',
+            'street_type',
+            'suburb',
+            'state',
+            'postcode',
+            'country',
+        ])) {
+            $model
+                ->address()
+                ->associate(tap($model->address ?: Address::create())->update([
+                    'street_number' => $request->input('street_number'),
+                    'street_name' => $request->input('street_name'),
+                    'street_type' => $request->input('street_type'),
+                    'suburb' => $request->input('suburb'),
+                    'state' => $request->input('state'),
+                    'postcode' => $request->input('postcode'),
+                    'country' => $request->input('country'),
+                ]))
+                ->save();
+        }
     }
 
     public function title()
@@ -85,6 +110,7 @@ class Lender extends Resource
 
             Text::make('Name')
                 ->sortable()
+                ->rules('required')
                 ->required(),
 
             Text::make('Slug')
@@ -95,6 +121,8 @@ class Lender extends Resource
                 }),
 
             Text::make('Business Name')
+                ->required()
+                ->rules('required')
                 ->sortable(),
 
             Image::make('Logo', 'logo_url')
@@ -110,6 +138,7 @@ class Lender extends Resource
                 ->disableDownload(),
 
             URL::make('Website URL')
+                ->rules('required')
                 ->required(),
 
             Boolean::make('Active')
@@ -123,7 +152,43 @@ class Lender extends Resource
             BelongsToMany::make('Group', 'groups')
                 ->nullable(),
 
-            HasOne::make('Address'),
+            Panel::make('Address', [
+                Text::make('Street Number', resolveCallback: fn () => $this->address?->street_number ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+                Text::make('Street Name', resolveCallback: fn () => $this->address?->street_name ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+                Text::make('Street Type', resolveCallback: fn () => $this->address?->street_type ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+                Text::make('Suburb', resolveCallback: fn () => $this->address?->suburb ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+                Text::make('State', resolveCallback: fn () => $this->address?->state ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+                Text::make('Postcode', resolveCallback: fn () => $this->address?->postcode ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+                Text::make('Country', resolveCallback: fn () => $this->address?->country ?: '')
+                    ->hideFromIndex()
+                    ->readonly(fn () => filled(LenderSlug::tryFromNull($this->slug)))
+                    ->help(LenderSlug::tryFromNull($this->slug) ? 'This field is not editable as this lender is managed by internal processes.' : '')
+                    ->fillUsing(fn () => []),
+            ]),
         ];
     }
 
