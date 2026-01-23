@@ -8,15 +8,15 @@ export const useApplicationOwnerAccess = (): ApplicationOwnerAccess => {
   const { data: groups } = useAccessibleGroups();
   const { data: users } = useAccessibleUsers({ groupId: currentUser?.user?.defaultGroup?.id ?? '' });
 
-  const defaultUserId = currentUser?.user?.id ?? users?.at(0)?.id ?? '';
+  const defaultUserId = currentUser?.user?.id ?? users?.data?.at(0)?.id ?? '';
   const defaultUserGroupId = currentUser?.user?.defaultGroup?.id ?? groups?.at(0)?.id ?? '';
 
   return {
-    isFetched: !!users && !!groups && !!isAccessible,
-    users: users ?? [],
+    isFetched: !!users?.data && !!groups && !!isAccessible,
+    users: users?.data ?? [],
     groups: groups ?? [],
     showGroups: (groups?.length ?? 0) > 1,
-    showUser: (users?.length ?? 0) > 1 && isAccessible('canSelectAppOwnerOthers'),
+    showUser: (users?.data?.length ?? 0) > 1 && isAccessible('canSelectAppOwnerOthers'),
     canSelectSelf: isAccessible('canSelectAppOwnerOwn'),
     defaultUserId,
     defaultUserGroupId,

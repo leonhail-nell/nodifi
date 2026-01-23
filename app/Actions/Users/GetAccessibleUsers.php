@@ -5,15 +5,21 @@ declare(strict_types=1);
 namespace App\Actions\Users;
 
 use App\User;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 final readonly class GetAccessibleUsers
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Collection<array-key, \App\User>
+     * @return \Illuminate\Pagination\LengthAwarePaginator<array-key, \App\User>
      */
-    public function __invoke(User $user, bool $canOwnApplications = false, ?string $nameFilter = null, ?string $groupId = null): Collection
-    {
+    public function __invoke(
+        User $user,
+        bool $canOwnApplications = false,
+        ?string $nameFilter = null,
+        ?string $groupId = null,
+        int $page = 1,
+        int $perPage = 20,
+    ): LengthAwarePaginator {
         return User::query()
             ->with([
                 'groups',
@@ -31,7 +37,9 @@ final readonly class GetAccessibleUsers
                 fn ($query) => $query->canOwnApplications($user)
             )
             ->orderBy('name')
-            ->limit(20)
-            ->get();
+            ->paginate(
+                perPage: $perPage,
+                page: $page
+            );
     }
 }

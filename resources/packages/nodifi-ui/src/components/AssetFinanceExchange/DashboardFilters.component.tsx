@@ -79,7 +79,7 @@ export const DashboardFilters = ({
               onChange={(e) => handleChangeFilter(DashboardFilterFields.user, e.target.value)}
             >
               <MenuItem value={'all'}>All</MenuItem>
-              {users?.map((user) => (
+              {users?.data?.map((user) => (
                 <MenuItem key={user.id} value={user.id}>
                   {user.name}
                 </MenuItem>

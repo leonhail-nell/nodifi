@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api;
 
+use App\Http\Requests\Concerns\Paginatable;
+use App\Http\Requests\Contracts\HasPagination;
 use Illuminate\Foundation\Http\FormRequest;
 
-class GetAccessibleUsersRequest extends FormRequest
+final class GetAccessibleUsersRequest extends FormRequest implements HasPagination
 {
+    use Paginatable;
+
     public function rules(): array
     {
         return [
@@ -24,6 +28,7 @@ class GetAccessibleUsersRequest extends FormRequest
                 'sometimes',
                 'boolean',
             ],
+            ...$this->paginationRules(),
         ];
     }
 }

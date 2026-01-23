@@ -67,8 +67,8 @@ const Deals = () => {
   const filterErrors = useApiValidationErrors(error);
 
   const userOptions = useMemo(() => {
-    if (!usersData) return [];
-    return usersData.map((user) => ({
+    if (!usersData?.data) return [];
+    return usersData.data.map((user) => ({
       id: String(user.id),
       label: user.name || user.email,
     }));

@@ -27,7 +27,7 @@ it('returns accessible users for who can own existing application', function (st
 
     getJson(route('api.v2.applications.available-owners', $application))
         ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
+        ->tap(fn ($response) => expect($response->json('data'))
             ->toHaveCount($expectedCount)
         );
 })->with([
@@ -60,7 +60,7 @@ it('can filter available owner users by name', function (string $user, int $expe
         'filter' => 'testing.user',
     ]))
         ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
+        ->tap(fn ($response) => expect($response->json('data'))
             ->toHaveCount($expectedCount)
         );
 })->with([

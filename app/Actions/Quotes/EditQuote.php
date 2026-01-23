@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\Quotes;
 
-use App\Actions\Users\GetAccessibleUsers;
 use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\ElectricVehicle;
@@ -23,8 +22,6 @@ use DateTimeInterface;
 
 class EditQuote
 {
-    public function __construct(private GetAccessibleUsers $getAccessibleUsers) {}
-
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
      */

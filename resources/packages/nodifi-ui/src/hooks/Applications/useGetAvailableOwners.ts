@@ -1,10 +1,11 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
+import { Paginator } from '../../types';
 
 export const useGetAvailableOwners = ({ application, filter }: { application?: string; filter?: string }) => {
-  return useQuery<App.Data.UserListData[]>({
-    queryKey: ['users', 'accessible-users', filter],
-    queryFn: () => clientApi.get(`applications/${application}/available-owners`, { filter }),
+  return useQuery<Paginator<App.Data.UserListData>>({
+    queryKey: ['applications', application, 'available-owners', filter],
+    queryFn: () => clientApi.get(`applications/${application}/available-owners`, { filter, per_page: 20 }),
     enabled: !!application,
   });
 };

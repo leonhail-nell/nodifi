@@ -1,74 +1,106 @@
-[
-    {
-        "id": "101",
-        "name": "testing not in group",
-        "firstName": "testing",
-        "lastName": "not in group",
-        "username": "testing.not-in-group",
-        "email": "testing.not-in-group@nodifi.com.au"
-    },
-    {
-        "id": "1",
-        "name": "testing.admin",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.admin",
-        "email": "testing.admin@nodifi.com.au"
-    },
-    {
-        "id": "3",
-        "name": "testing.app_viewer",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.app_viewer",
-        "email": "testing.app_viewer@nodifi.com.au"
-    },
-    {
-        "id": "5",
-        "name": "testing.group_app_manager",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.group_app_manager",
-        "email": "testing.group_app_manager@nodifi.com.au"
-    },
-    {
-        "id": "6",
-        "name": "testing.group_app_support",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.group_app_support",
-        "email": "testing.group_app_support@nodifi.com.au"
-    },
-    {
-        "id": "7",
-        "name": "testing.group_user_manager",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.group_user_manager",
-        "email": "testing.group_user_manager@nodifi.com.au"
-    },
-    {
-        "id": "2",
-        "name": "testing.tenant_app_manager",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.tenant_app_manager",
-        "email": "testing.tenant_app_manager@nodifi.com.au"
-    },
-    {
-        "id": "8",
-        "name": "testing.user",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.user",
-        "email": "testing.user@nodifi.com.au"
-    },
-    {
-        "id": "4",
-        "name": "testing.user_manager",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.user_manager",
-        "email": "testing.user_manager@nodifi.com.au"
+{
+    "data": [
+        {
+            "id": "101",
+            "name": "testing not in group",
+            "firstName": "testing",
+            "lastName": "not in group",
+            "username": "testing.not-in-group",
+            "email": "testing.not-in-group@nodifi.com.au"
+        },
+        {
+            "id": "1",
+            "name": "testing.admin",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.admin",
+            "email": "testing.admin@nodifi.com.au"
+        },
+        {
+            "id": "3",
+            "name": "testing.app_viewer",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.app_viewer",
+            "email": "testing.app_viewer@nodifi.com.au"
+        },
+        {
+            "id": "5",
+            "name": "testing.group_app_manager",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.group_app_manager",
+            "email": "testing.group_app_manager@nodifi.com.au"
+        },
+        {
+            "id": "6",
+            "name": "testing.group_app_support",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.group_app_support",
+            "email": "testing.group_app_support@nodifi.com.au"
+        },
+        {
+            "id": "7",
+            "name": "testing.group_user_manager",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.group_user_manager",
+            "email": "testing.group_user_manager@nodifi.com.au"
+        },
+        {
+            "id": "2",
+            "name": "testing.tenant_app_manager",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.tenant_app_manager",
+            "email": "testing.tenant_app_manager@nodifi.com.au"
+        },
+        {
+            "id": "8",
+            "name": "testing.user",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.user",
+            "email": "testing.user@nodifi.com.au"
+        },
+        {
+            "id": "4",
+            "name": "testing.user_manager",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.user_manager",
+            "email": "testing.user_manager@nodifi.com.au"
+        }
+    ],
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "active": false
+        },
+        {
+            "url": "http:\/\/localhost\/api\/v2\/users\/accessible-users?page=1",
+            "label": "1",
+            "active": true
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "active": false
+        }
+    ],
+    "meta": {
+        "current_page": 1,
+        "first_page_url": "http:\/\/localhost\/api\/v2\/users\/accessible-users?page=1",
+        "from": 1,
+        "last_page": 1,
+        "last_page_url": "http:\/\/localhost\/api\/v2\/users\/accessible-users?page=1",
+        "next_page_url": null,
+        "path": "http:\/\/localhost\/api\/v2\/users\/accessible-users",
+        "per_page": 20,
+        "prev_page_url": null,
+        "to": 9,
+        "total": 9
     }
-]
+}

@@ -239,7 +239,7 @@ export const ApplicationAssignedTo = (): ReactNode => {
 
       <AssigneeMenu
         anchor={anchorEl}
-        assignees={assignees}
+        assignees={assignees?.data}
         onSelect={handleSubmitApplicationOwner}
         handleClose={handleClose}
       />

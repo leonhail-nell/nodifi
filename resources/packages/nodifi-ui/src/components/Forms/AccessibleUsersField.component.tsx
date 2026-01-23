@@ -36,7 +36,7 @@ export const AccessibleUsersField = ({
       isOptionEqualToValue={(option, value) => option.id === value.id}
       getOptionLabel={(option) => option.name || option.email || 'Unknown User'}
       onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
-      options={users || []}
+      options={users?.data || []}
       value={selectedUser || null}
       onChange={(_, newValue, reason) => {
         setSelectedUser(newValue);

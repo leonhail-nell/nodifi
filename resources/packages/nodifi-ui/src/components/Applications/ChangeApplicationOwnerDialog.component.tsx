@@ -113,9 +113,9 @@ export const ChangeApplicationOwnerDialog = ({ application, ownerId }: { applica
                   }}
                   loading={isFetchingAssignees}
                   getOptionLabel={(option) => option.name}
-                  value={assignees?.find((assignee) => assignee.id === value)}
+                  value={assignees?.data?.find((assignee) => assignee.id === value)}
                   isOptionEqualToValue={(option, value) => option.id === value?.id}
-                  options={assignees ?? []}
+                  options={assignees?.data ?? []}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                   disableClearable
                   fullWidth

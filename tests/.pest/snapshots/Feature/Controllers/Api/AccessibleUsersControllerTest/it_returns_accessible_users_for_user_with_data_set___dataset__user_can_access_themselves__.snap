@@ -1,10 +1,42 @@
-[
-    {
-        "id": "8",
-        "name": "testing.user",
-        "firstName": "",
-        "lastName": "",
-        "username": "testing.user",
-        "email": "testing.user@nodifi.com.au"
+{
+    "data": [
+        {
+            "id": "8",
+            "name": "testing.user",
+            "firstName": "",
+            "lastName": "",
+            "username": "testing.user",
+            "email": "testing.user@nodifi.com.au"
+        }
+    ],
+    "links": [
+        {
+            "url": null,
+            "label": "&laquo; Previous",
+            "active": false
+        },
+        {
+            "url": "http:\/\/localhost\/api\/v2\/users\/accessible-users?page=1",
+            "label": "1",
+            "active": true
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "active": false
+        }
+    ],
+    "meta": {
+        "current_page": 1,
+        "first_page_url": "http:\/\/localhost\/api\/v2\/users\/accessible-users?page=1",
+        "from": 1,
+        "last_page": 1,
+        "last_page_url": "http:\/\/localhost\/api\/v2\/users\/accessible-users?page=1",
+        "next_page_url": null,
+        "path": "http:\/\/localhost\/api\/v2\/users\/accessible-users",
+        "per_page": 20,
+        "prev_page_url": null,
+        "to": 1,
+        "total": 1
     }
-]
+}

@@ -16,11 +16,13 @@ final readonly class GetAvailableOwnersController
         Application $application,
         GetAccessibleUsers $getAccessibleUsers,
     ) {
-        return $getAccessibleUsers->__invoke(
+        return UserListData::collection($getAccessibleUsers->__invoke(
             user: $request->authenticatedUser(),
             canOwnApplications: true,
             nameFilter: $request->input('filter'),
-            groupId: $application->group_id
-        )->map(UserListData::fromUser(...));
+            groupId: $application->group_id,
+            page: $request->page(),
+            perPage: $request->rowsPerPage(20),
+        ));
     }
 }

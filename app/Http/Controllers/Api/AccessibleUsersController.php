@@ -14,11 +14,13 @@ final readonly class AccessibleUsersController
         GetAccessibleUsersRequest $request,
         GetAccessibleUsers $getAccessibleUsers,
     ) {
-        return $getAccessibleUsers->__invoke(
+        return UserListData::collection($getAccessibleUsers->__invoke(
             user: $request->authenticatedUser(),
             canOwnApplications: $request->boolean('canOwnApplications'),
             nameFilter: $request->input('filter'),
-            groupId: $request->input('groupId')
-        )->map(UserListData::fromUser(...));
+            groupId: $request->input('groupId'),
+            page: $request->page(),
+            perPage: $request->rowsPerPage(20),
+        ));
     }
 }

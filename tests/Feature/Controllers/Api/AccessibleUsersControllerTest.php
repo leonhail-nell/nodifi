@@ -51,7 +51,7 @@ it('can filter accessible users', function () {
         'filter' => '\'); drop table users;',
     ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(1, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(1, $response->json('data')));
 });
 
 it('can filter accessible users by group', function () {
@@ -81,7 +81,7 @@ it('can filter accessible users by group', function () {
         'groupId' => $group->id,
     ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(3, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(3, $response->json('data')));
 });
 
 it('can filter accessible users with multiple groups', function () {
@@ -125,13 +125,13 @@ it('can filter accessible users with multiple groups', function () {
         'groupId' => $group1->id,
     ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(3, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(3, $response->json('data')));
 
     getJson(route('api.v2.users.accessible-users', [
         'groupId' => $group2->id,
     ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(2, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(2, $response->json('data')));
 });
 
 it('returns empty users for invalid group filter', function () {
@@ -155,7 +155,7 @@ it('returns empty users for invalid group filter', function () {
         'groupId' => 'absncddfdf',
     ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(0, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(0, $response->json('data')));
 });
 
 it('returns only users who can own applications', function () {
@@ -177,7 +177,7 @@ it('returns only users who can own applications', function () {
         'showOnlyApplicationOwners' => true,
     ]))
         ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
+        ->tap(fn ($response) => expect($response->json('data'))
             ->toBeArray()
             ->toHaveCount(9)
         );
@@ -205,7 +205,7 @@ it('returns only users who can own applications for specific group and name', fu
         'filter' => 'bobby',
     ]))
         ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
+        ->tap(fn ($response) => expect($response->json('data'))
             ->toBeArray()
             ->toHaveCount(1)
         );

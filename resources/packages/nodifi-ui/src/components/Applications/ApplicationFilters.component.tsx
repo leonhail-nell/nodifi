@@ -96,7 +96,7 @@ export const ApplicationFilters = ({
                 setAccessibleUserSearch(newInputValue);
               }}
               isOptionEqualToValue={(option, value) => option.id === value.id}
-              options={assignees ?? []}
+              options={assignees?.data ?? []}
               getOptionLabel={(option) => option.name}
               renderInput={(params) => <TextField {...params} />}
               loading={isFetchingAssignees}

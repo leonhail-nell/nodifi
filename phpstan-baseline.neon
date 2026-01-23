@@ -367,12 +367,6 @@ parameters:
 			path: app/Actions/Quotes/CreateQuoteSetting.php
 
 		-
-			message: '#^Property App\\Actions\\Quotes\\DeleteQuote\:\:\$getAccessibleUsers is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: app/Actions/Quotes/DeleteQuote.php
-
-		-
 			message: '#^Cannot access property \$value on App\\Enums\\YesNo\|null\.$#'
 			identifier: property.nonObject
 			count: 2
@@ -381,12 +375,6 @@ parameters:
 		-
 			message: '#^Method App\\Actions\\Quotes\\EditQuote\:\:__invoke\(\) should return Spatie\\LaravelData\\DataCollection\<\(int\|string\), App\\Data\\Quotes\\ResultData\> but returns App\\Models\\Application\\QuoteSetting\.$#'
 			identifier: return.type
-			count: 1
-			path: app/Actions/Quotes/EditQuote.php
-
-		-
-			message: '#^Property App\\Actions\\Quotes\\EditQuote\:\:\$getAccessibleUsers is never read, only written\.$#'
-			identifier: property.onlyWritten
 			count: 1
 			path: app/Actions/Quotes/EditQuote.php
 
