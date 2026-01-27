@@ -57,6 +57,7 @@ export * from './EditAccommodationExpensesForm.schema';
 export * from './EditAddressDrawer.schema';
 export * from './EditBidSecondaryLenderDrawerForm.schema';
 export * from './EditBusinessIncomeForm.schema';
+export * from './EditConditions.schema';
 export * from './EditConsolidatedGroupName.schema';
 export * from './EditCpdDocument.schema';
 export * from './EditEnquiryDetails.schema';

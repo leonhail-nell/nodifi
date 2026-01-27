@@ -5,15 +5,19 @@ import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
 import { marked } from 'marked';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
 import { KeyDates } from '../../NewCRM/KeyDates.component';
+import { EditConditionsDrawer } from './EditConditionsDrawer.component';
 import dealsData from './OpportunitySummaryMockData.json';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 
 export const OpportunitySummaryContent = () => {
   const { data } = dealsData;
+  const [openEditConditionsDrawer] = useModal(Modal.EditConditionsDrawer);
 
   return (
     <Stack spacing={2}>
@@ -80,7 +84,12 @@ export const OpportunitySummaryContent = () => {
 
       <Stack direction={'row'} alignContent={'center'} justifyContent={'space-between'}>
         <Typography variant={'h4'}>Conditions</Typography>
-        <Button variant={'text'} color={'primary'} startIcon={<Edit fontSize={'small'} />}>
+        <Button
+          variant={'text'}
+          color={'primary'}
+          startIcon={<Edit fontSize={'small'} />}
+          onClick={openEditConditionsDrawer}
+        >
           Edit
         </Button>
       </Stack>
@@ -90,6 +99,7 @@ export const OpportunitySummaryContent = () => {
       />
 
       <KeyDates data={data.keyDates} />
+      <EditConditionsDrawer />
     </Stack>
   );
 };

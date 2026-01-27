@@ -94,4 +94,5 @@ export const Modal = {
   CreateOrEditOrganisationNoteDrawer: 'create-or-edit-organisation-note-drawer',
   EditEnquirySummaryDrawer: 'edit-enquiry-summary-drawer',
   AddKeyContactDrawer: 'add-key-contact-drawer',
+  EditConditionsDrawer: 'edit-conditions-drawer',
 } as const;
