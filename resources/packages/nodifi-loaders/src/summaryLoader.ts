@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { getDealSummaryPathFromApplicationStatus } from '@nodifi/utils/src/getDealSummaryPathFromApplicationStatus';
 import { QueryClient } from '@tanstack/react-query';
 import { redirect } from 'react-router';
 
@@ -15,16 +14,5 @@ export const summaryLoader = async ({ queryClient, application }: SummaryLoaderP
     queryFn: () => clientApi.get(`applications/${application}`),
   });
 
-  // For "New" status, redirect to Enquiry Summary
-  if (applicationData.status === NodifiEnumValuesApplicationStatus.New) {
-    return redirect(paths.applications.application.summary.enquiry.href(application!));
-  }
-
-  // For "Closed - Won" status, redirect to Deal Summary
-  if (applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon) {
-    return redirect(paths.applications.application.summary.deal.href(application!));
-  }
-
-  // For all other statuses, redirect to Opportunity Summary
-  return redirect(paths.applications.application.summary.opportunity.href(application!));
+  return redirect(getDealSummaryPathFromApplicationStatus(applicationData.status, application!));
 };

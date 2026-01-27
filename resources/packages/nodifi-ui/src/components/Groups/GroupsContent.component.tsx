@@ -110,7 +110,7 @@ export const GroupsContent = ({ searchable = false }: { searchable: boolean }) =
             onClick: () => handleClickGroup(row),
           },
           {
-            title: 'Archive',
+            title: row.isArchived ? 'Un-Archive' : 'Archive',
             onClick: () => handleClickArchive(row),
           },
         ],

@@ -43,7 +43,7 @@ export const ArchiveGroupDialog = ({ group }: { group?: App.Crm.Collections.Data
     <BaseDialog
       onClose={close}
       open={isOpen}
-      title={'Archive Group?'}
+      title={group?.isArchived ? 'Un-Archive Group?' : 'Archive Group?'}
       primaryAction={{
         text: group?.isArchived ? 'Un-Archive' : 'Archive',
         onClick: handleClickArchive,

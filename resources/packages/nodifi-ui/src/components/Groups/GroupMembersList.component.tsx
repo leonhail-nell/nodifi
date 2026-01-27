@@ -1,5 +1,5 @@
 import { Stack, Typography } from '@mui/material';
-import { CrmEnumEntityType } from '@nodifi/types';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -25,11 +25,7 @@ export const GroupMembersList = ({ members, isFetching, group }: GroupMembersLis
 
   const handleClickMember = useCallback(
     (member: App.Crm.Collections.Data.Responses.CollectionMemberRowData) => {
-      if (member.contactType === CrmEnumEntityType.Individual) {
-        return navigate(`/individauls/${member.id}`);
-      }
-
-      return navigate(`/organisations/${member.id}`);
+      return navigate(paths.individuals.individual.home.href(member.id));
     },
     [navigate]
   );
@@ -104,13 +100,14 @@ export const GroupMembersList = ({ members, isFetching, group }: GroupMembersLis
         }}
       />
       <DeleteDialog
-        title="Delete"
+        title="Remove Member?"
         open={!!isOpen}
-        description="Are you sure you want to delete this member?"
+        description="Are you sure you want to remove the member from this group?"
         isLoading={isDeletingMember}
         onDelete={handleDeleteMember}
         onClose={close}
         onCancel={close}
+        primaryActionText={'Remove'}
       />
     </Stack>
   );

@@ -10,6 +10,8 @@ use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
 use App\Enums\LoanTerm;
 use App\Enums\YesNo;
+use App\Exceptions\ApplicationException;
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
@@ -57,7 +59,7 @@ use RuntimeException;
  * @property-read \Carbon\CarbonInterface|null $final_date
  */
 #[ObservedBy(LoanObserver::class)]
-class Loan extends Model
+class Loan extends Model implements FamResource
 {
     use HasFactory;
     use HasSnowflakes;
@@ -643,6 +645,16 @@ class Loan extends Model
             ->map->child
             ->filter(fn ($child) => $child instanceof Business)
             ->values();
+    }
+
+    /**
+     * @throws \App\Exceptions\ApplicationException
+     */
+    public function applicationOrFail(): Application
+    {
+        return filled($this->application)
+            ? $this->application
+            : throw ApplicationException::noApplication($this);
     }
 
     protected function totalNaf(): Attribute

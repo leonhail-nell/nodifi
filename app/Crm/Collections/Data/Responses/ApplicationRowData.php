@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Collections\Data\Responses;
 
 use App\Data\Data;
+use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -27,8 +28,11 @@ final class ApplicationRowData extends Data
     public static function fromApplication(Application $application): self
     {
         return new self(
-            id: $application->id,
-            description: $application->loan?->description,
+            id: $application->guid,
+            description: vsprintf('%s %s', [
+                LoanDetails::fromApplication($application)->amountRequired()->toDollars(allowWholeNumber: true),
+                $application->loan?->description,
+            ]),
             assignedTo: $application->owner?->name,
             status: $application->status,
             lender: $application->loan?->lender_name,

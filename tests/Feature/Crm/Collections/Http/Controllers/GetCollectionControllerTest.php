@@ -182,8 +182,8 @@ it('gets information about the collection', function () {
             ->where('activeLoans', 2)
             ->has('applications', fn (AssertableJson $json) => $json
                 ->has(0, fn (AssertableJson $json) => $json
-                    ->where('id', $this->app1->id)
-                    ->where('description', '2023 Nissan Leaf 2')
+                    ->where('id', $this->app1->guid)
+                    ->where('description', '$38,000 2023 Nissan Leaf 2')
                     ->where('assignedTo', 'testing.user')
                     ->where('status', ApplicationStatus::submitted()->value)
                     ->where('lender', 'Westpac')
@@ -191,8 +191,8 @@ it('gets information about the collection', function () {
                     ->where('productType', ProductType::ConsumerLoan->value)
                 )
                 ->has(1, fn (AssertableJson $json) => $json
-                    ->where('id', $this->app3->id)
-                    ->where('description', '2014 Toyota Landcruiser 2')
+                    ->where('id', $this->app3->guid)
+                    ->where('description', '$47,471 2014 Toyota Landcruiser 2')
                     ->where('assignedTo', 'testing.user')
                     ->where('status', ApplicationStatus::submitted()->value)
                     ->where('lender', 'Westpac')
@@ -202,8 +202,8 @@ it('gets information about the collection', function () {
             )
             ->has('loans', fn (AssertableJson $json) => $json
                 ->has(0, fn (AssertableJson $json) => $json
-                    ->where('id', $this->app2->loan->id)
-                    ->where('description', '2022 John Deere Tractor Green')
+                    ->where('id', $this->app2->guid)
+                    ->where('description', '$33,070.45 2022 John Deere Tractor Green')
                     ->where('assignedTo', 'testing.user')
                     ->where('productType', ProductType::ConsumerLoan->value)
                     ->where('lender', 'Money3')
@@ -211,8 +211,8 @@ it('gets information about the collection', function () {
                     ->where('maturityDate', '2029-07-01')
                 )
                 ->has(1, fn (AssertableJson $json) => $json
-                    ->where('id', $this->app4->loan->id)
-                    ->where('description', '2013 Yamaha Seafarer White')
+                    ->where('id', $this->app4->guid)
+                    ->where('description', '$15,054.58 2013 Yamaha Seafarer White')
                     ->where('assignedTo', 'testing.user')
                     ->where('productType', ProductType::ConsumerLoan->value)
                     ->where('lender', 'Money3')

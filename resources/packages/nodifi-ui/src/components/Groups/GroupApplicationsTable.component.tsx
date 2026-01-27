@@ -1,8 +1,11 @@
-import { Button, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
+import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { getDealSummaryPathFromApplicationStatus } from '@nodifi/utils/src/getDealSummaryPathFromApplicationStatus';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import { DateFormat } from '../../constants';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
@@ -13,13 +16,23 @@ export const GroupApplicationsTable = ({
 }: {
   applications: App.Crm.Collections.Data.Responses.ApplicationRowData[];
 }) => {
+  const navigate = useNavigate();
   const columnHelper = createColumnHelper<App.Crm.Collections.Data.Responses.ApplicationRowData>();
+
+  const handleClickApplicationRow = useCallback(
+    (row: App.Crm.Collections.Data.Responses.ApplicationRowData) => {
+      return navigate(
+        getDealSummaryPathFromApplicationStatus(row.status ?? NodifiEnumValuesApplicationStatus.New, row.id)
+      );
+    },
+    [navigate]
+  );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Collections.Data.Responses.ApplicationRowData, any>[]>(
     () => [
       columnHelper.accessor('description', {
-        header: 'Purchase',
+        header: 'Description',
         minSize: 260,
       }),
       columnHelper.accessor('assignedTo', {
@@ -32,7 +45,7 @@ export const GroupApplicationsTable = ({
         cell: (context) => <Typography noWrap>{t(context.getValue(), { ns: 'applicationProductTypes' })}</Typography>,
       }),
       columnHelper.accessor('status', {
-        header: 'Status & Stage',
+        header: 'Status',
         size: 150,
       }),
       columnHelper.accessor('lender', {
@@ -61,29 +74,21 @@ export const GroupApplicationsTable = ({
         ),
       }),
       createActionsDisplayColumn({
-        getMenuItems: () => [
+        getMenuItems: (row: App.Crm.Collections.Data.Responses.ApplicationRowData) => [
           {
             title: 'Edit',
-            onClick: () => {},
-          },
-          {
-            title: 'Delete',
-            color: 'error',
-            onClick: () => {},
+            onClick: () => handleClickApplicationRow(row),
           },
         ],
       }),
     ],
-    [columnHelper]
+    [columnHelper, handleClickApplicationRow]
   );
 
   return (
     <Stack spacing={1}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Applications</Typography>
-        <Button variant={'text'} color={'info'}>
-          View all {`(${applications.length})`}
-        </Button>
       </Stack>
       <NodifiTable
         slotProps={{
@@ -93,7 +98,9 @@ export const GroupApplicationsTable = ({
         }}
         data={applications}
         columns={columns}
-        rowConfig={{ onClickRow: () => {} }}
+        rowConfig={{
+          onClickRow: handleClickApplicationRow,
+        }}
       />
     </Stack>
   );

@@ -16,7 +16,7 @@ export const CreateGroupForm = () => {
     <LayoutGrid container spacing={2} breakPoints={{ xs: 12 }}>
       <FieldWrapper
         fieldId={'Name'}
-        label={'First Name'}
+        label={'Name'}
         error={!!errors?.name}
         errorMessage={errors?.name?.message}
         labelAdornment={
