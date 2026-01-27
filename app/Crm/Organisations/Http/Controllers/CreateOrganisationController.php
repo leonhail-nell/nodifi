@@ -7,6 +7,7 @@ namespace App\Crm\Organisations\Http\Controllers;
 use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use App\Crm\Organisations\Actions\CreateOrganisation;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
+use App\Crm\Organisations\Data\Responses\OrganisationData;
 use App\Crm\Organisations\Http\Requests\SaveOrganisationRequest;
 use App\Enums\TrustType;
 use App\Nodifi\Enum\Kinds;
@@ -32,7 +33,7 @@ class CreateOrganisationController
 
             CreateBoxFolderForCrmEntity::dispatch($organisation);
 
-            return response()->noContent();
+            return OrganisationData::fromOrganisation($organisation);
         } catch (UnacknowledgedDuplicateOrganisationException) {
             throw ValidationException::withMessages([
                 'duplicatesChecked' => 'The duplicates checked field must be accepted as this organisation has duplicates.',

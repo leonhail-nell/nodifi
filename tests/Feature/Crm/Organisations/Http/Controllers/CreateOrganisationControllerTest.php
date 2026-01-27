@@ -8,6 +8,7 @@ use App\Enums\TrustType;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\User;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -33,7 +34,8 @@ it('creates an organisation successfully', function () {
         'acn' => '123456789',
         'legalName' => 'Test Company Pty Ltd',
         'businessName' => 'Test Company',
-    ])->assertNoContent();
+    ])->assertCreated()
+        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::query()->count())->toBe(1);
 
@@ -64,7 +66,8 @@ it('creates a trust organisation with trust type', function () {
         'abn' => '98765432101',
         'legalName' => 'Test Trust',
         'businessName' => 'Test Trust Trading',
-    ])->assertNoContent();
+    ])->assertCreated()
+        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::first())
         ->kind_id->toBe(Kinds\Business::trust()->value)
@@ -88,7 +91,8 @@ it('creates organisation with minimal required data', function () {
 
     postJson(route('api.v2.organisations.store'), [
         'entityType' => Kinds\Business::partnership()->value,
-    ])->assertNoContent();
+    ])->assertCreated()
+        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::first())
         ->kind_id->toBe(Kinds\Business::partnership()->value)
@@ -219,7 +223,8 @@ it('allows creation when duplicate check is acknowledged', function () {
         'entityType' => Kinds\Business::company()->value,
         'legalName' => 'Duplicate Company',
         'duplicatesChecked' => true,
-    ])->assertNoContent();
+    ])->assertCreated()
+        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::query()->count())->toBe(1);
 });
@@ -296,7 +301,8 @@ it('dispatches the job to create the box folder', function () {
         data: [
             'entityType' => Kinds\Business::partnership()->value,
         ]
-    )->assertNoContent();
+    )->assertCreated()
+        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
 
     Queue::assertPushed(CreateBoxFolderForCrmEntity::class);
 });

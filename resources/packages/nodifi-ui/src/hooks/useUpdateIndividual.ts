@@ -12,7 +12,10 @@ export const useUpdateIndividual = () => {
 
   return useMutation({
     mutationFn: ({ individual, data }: useUpdateIndividualRequest) =>
-      clientApi.patch(`individuals/${individual}`, data),
+      clientApi.patch<App.Crm.Individuals.Data.Responses.IndividualData, EditIndividualSchemaType>(
+        `individuals/${individual}`,
+        data
+      ),
     onSuccess: (_, { individual }) => {
       queryClient.invalidateQueries({ queryKey: ['individuals', individual] });
     },

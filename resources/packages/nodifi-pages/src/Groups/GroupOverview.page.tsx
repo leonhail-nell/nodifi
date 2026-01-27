@@ -13,7 +13,7 @@ const GroupOverview = () => {
   const { data } = useGetGroup(group);
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle variant={'flexible'} title={'Overview'} />
       </PageHeader>

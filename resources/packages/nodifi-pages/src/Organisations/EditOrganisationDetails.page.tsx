@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumIntroducerAgreementType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import {
   ArchiveIndividualDialog,
@@ -27,10 +28,10 @@ import { useNavigate } from 'react-router-dom';
 const EditOrganisationDetails = () => {
   const { organisation } = useValidatedParams('organisation');
   const { data: organisationData, isSuccess: isSuccessGetOrganisation } = useGetOrganisation(organisation);
-  const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.ArchiveIndividualDialog);
   const { mutate: updateOrganisation } = useUpdateOrganisation();
+  const navigate = useNavigate();
 
   const methods = useForm<EditOrganisationSchemaType>({
     mode: 'onBlur',
@@ -74,11 +75,14 @@ const EditOrganisationDetails = () => {
             },
           },
           {
-            onSuccess: () =>
+            onSuccess: (data) => {
               addNotification({
                 description: `Successfully saved organisation details.`,
                 severity: 'success',
-              }),
+              });
+
+              navigate(organisations.organisations.organisation.href(data.id));
+            },
             onError: (error) => {
               addNotification({
                 description: getServerError(error),
@@ -90,7 +94,7 @@ const EditOrganisationDetails = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [isDirty, handleSubmit, organisation, updateOrganisation, addNotification]);
+  }, [isDirty, handleSubmit, organisation, updateOrganisation, addNotification, navigate]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>

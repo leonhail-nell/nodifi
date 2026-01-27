@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumIntroducerAgreementType } from '@nodifi/types';
 import {
   ArchiveIndividualDialog,
@@ -92,11 +93,14 @@ const EditIndividualDetails = () => {
             },
           },
           {
-            onSuccess: () =>
+            onSuccess: (data) => {
               addNotification({
                 description: `Successfully saved individual details.`,
                 severity: 'success',
-              }),
+              });
+
+              navigate(individuals.individuals.individual.href(data.id));
+            },
             onError: () =>
               addNotification({
                 description: 'Failed to save individual details.',
@@ -107,7 +111,7 @@ const EditIndividualDetails = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [isDirty, handleSubmit, individual, updateIndividual, addNotification]);
+  }, [isDirty, handleSubmit, individual, updateIndividual, addNotification, navigate]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>

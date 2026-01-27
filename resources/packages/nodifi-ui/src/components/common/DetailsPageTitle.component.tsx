@@ -5,6 +5,7 @@ import { deals } from '@nodifi/paths/shared/deals.paths';
 import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
+import { formatAbnAcn, formatPhoneWithPattern } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
@@ -67,14 +68,22 @@ export const DetailsPageTitle = () => {
       },
       [individuals.individuals.path]: {
         title: individualData?.fullname || '',
-        subtitle: [individualData?.phone, individualData?.email, individualData?.postalAddress?.state]
+        subtitle: [
+          formatPhoneWithPattern(individualData?.phone),
+          individualData?.email,
+          individualData?.postalAddress?.state,
+        ]
           .filter(Boolean)
           .join(' • '),
         roles: individualData?.roles || [],
       },
       [organisations.organisations.path]: {
         title: organisationData?.displayName || '',
-        subtitle: [organisationData?.legalEntityName, organisationData?.abn, organisationData?.acn]
+        subtitle: [
+          organisationData?.legalEntityName,
+          formatAbnAcn(organisationData?.abn),
+          formatAbnAcn(organisationData?.acn),
+        ]
           .filter(Boolean)
           .join(' • '),
       },

@@ -15,7 +15,7 @@ import SwapHorizOutlined from '@mui/icons-material/SwapHorizOutlined';
 import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined';
 import { Divider, Stack, StackProps, SvgIcon, SxProps, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
+import { applications, applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import {
@@ -287,10 +287,7 @@ export const ActionsContent = () => {
     }
   }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported, applicationData?.guid, navigate]);
 
-  const handleCreateNewApplication = useCallback(() => {
-    // TODO: do this when working on the new create application page
-    console.log('handleCreateNewApplication');
-  }, []);
+  const handleCreateNewApplication = useCallback(() => navigate(applications.applications.create.href()), [navigate]);
 
   const handleCreateNewReferral = useCallback(() => {
     // TODO: do this when working on the new create application page

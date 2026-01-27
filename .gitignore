@@ -13,6 +13,8 @@ box_private_key.pem
 !.claude/rules/
 .claude/settings.local.json
 CLAUDE.local.md
+bin/
+thoughts/
 
 resources/apps/*/tsconfig.tsbuildinfo
 resources/apps/*/node_modules

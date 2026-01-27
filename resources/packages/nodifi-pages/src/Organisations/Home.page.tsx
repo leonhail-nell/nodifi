@@ -196,7 +196,7 @@ const Home = () => {
               </Button>
             </Stack>
           )}
-          {organisationData && organisationData?.keyContacts.length > 0 && (
+          {organisationData && (
             <KeyContactsTable
               contacts={organisationData.keyContacts}
               isLoading={isMakePrimaryKeyContactPending}
@@ -209,13 +209,9 @@ const Home = () => {
               onSetPrimaryContact={handleSetPrimaryContact}
             />
           )}
-          {organisationData && organisationData.applications.length > 0 && (
-            <ApplicationsTable applications={organisationData.applications} />
-          )}
-          {organisationData && organisationData.loans.length > 0 && <LoansTable loans={organisationData.loans} />}
-          {organisationData && organisationData.relatedApplications.length > 0 && (
-            <RelatedApplicationsTable applications={organisationData.relatedApplications} />
-          )}
+          {organisationData && <ApplicationsTable applications={organisationData.applications} />}
+          {organisationData && <LoansTable loans={organisationData.loans} />}
+          {organisationData && <RelatedApplicationsTable applications={organisationData.relatedApplications} />}
           <DeleteDialog
             onDelete={handleRemoveContact}
             onClose={closeDeleteDialog}

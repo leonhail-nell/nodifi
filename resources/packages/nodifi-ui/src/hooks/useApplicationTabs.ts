@@ -1,3 +1,4 @@
+import DataObjectOutlined from '@mui/icons-material/DataObjectOutlined';
 import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { EnumsApplicationsProductType, EnumsCrm, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
@@ -54,6 +55,20 @@ export const useApplicationTabs = (): DetailsTab[] => {
     ];
   }, [isNewCRM, isCommercial, applicationData?.status]);
 
+  const dataTab = useMemo(
+    () =>
+      isNewCRM
+        ? [
+            {
+              label: 'Data',
+              route: 'data',
+              icon: DataObjectOutlined,
+            },
+          ]
+        : [],
+    [isNewCRM]
+  );
+
   const includesAmortisation = useMemo(
     () => applicationData?.productType !== EnumsApplicationsProductType.BusinessFunding,
     [applicationData]
@@ -76,6 +91,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
       ...(isSuccessPrimaryScenario ? PrimaryScenarioDetailsTabs : []),
       ...CommercialTabs,
       ...(includeSubmissions ? ApiSubmissionsTabs : []),
+      ...dataTab,
     ];
   }
 
@@ -85,6 +101,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
       ...BusinessTabs,
       ...(includesAmortisation ? AmortisationTabs : []),
       ...(includeSubmissions ? ApiSubmissionsTabs : []),
+      ...dataTab,
     ];
   }
 
@@ -94,6 +111,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
       ...IndividualTabs,
       ...(includesAmortisation ? AmortisationTabs : []),
       ...(includeSubmissions ? ApiSubmissionsTabs : []),
+      ...dataTab,
     ];
   }
 

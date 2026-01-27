@@ -19,11 +19,11 @@ const GroupMembers = () => {
   const [openAddMember] = useModal(Modal.AddMemberDrawer);
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle
-          variant={'flexible'}
           title={'Members'}
+          variant={'flexible'}
           endAdornment={
             <Button startIcon={<AddOutlined />} variant={'contained'} color={'primary'} onClick={openAddMember}>
               Add Member

@@ -56,12 +56,12 @@ const CreateOrganisation = () => {
     handleSubmit(
       (data) => {
         createOrganisation(data, {
-          onSuccess: () => {
+          onSuccess: (data) => {
             addNotification({
               title: 'Entity created successfully.',
               severity: 'success',
             });
-            navigate(paths.organisations.href());
+            navigate(paths.organisations.organisation.home.href(data.id));
           },
           onError: () =>
             addNotification({
