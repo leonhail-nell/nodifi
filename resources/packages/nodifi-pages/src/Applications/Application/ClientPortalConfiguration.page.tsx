@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import Delete from '@mui/icons-material/Delete';
 import Link from '@mui/icons-material/Link';
 import MailOutline from '@mui/icons-material/MailOutline';
@@ -15,6 +16,7 @@ import {
   ListSubheader,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
@@ -64,6 +66,7 @@ const ClientPortalConfiguration = () => {
   const [recipient, setRecipient] = useState<App.ClientPortal.Data.Responses.ClientPortalPeopleData | null>(null);
   const { data: peopleData } = useClientPortalPeople(application);
   const { addNotification } = useNotifications();
+  const [copiedValue, setCopiedValue] = useState<string>();
   const { data: configurationData } = useClientPortalConfiguration(application, recipient?.id);
 
   const { data: entitiesData, isSuccess: isSuccessEntitiesData } = useBusinesses(application, {
@@ -135,6 +138,12 @@ const ClientPortalConfiguration = () => {
     [recipient]
   );
 
+  const showAccountSetupUrl = useMemo(
+    () =>
+      recipient && recipient.clientPortalAccessSent && !recipient.hasSetupAccount && recipient.accountSetupUrl !== '',
+    [recipient]
+  );
+
   const handleSendInvite = useCallback(() => {
     if (!recipient) {
       return console.error('Recipient is required to send an invite.', application, recipient);
@@ -203,6 +212,12 @@ const ClientPortalConfiguration = () => {
       );
     })();
   }, [addNotification, application, handleSubmit, navigate, recipient, updateConfiguration]);
+
+  const handleCopyAccountSetupUrl = useCallback((url: string) => {
+    navigator.clipboard.writeText(url);
+    setCopiedValue(url);
+    setTimeout(() => setCopiedValue(undefined), 1500);
+  }, []);
 
   const handleRevokeAccess = useCallback(() => {
     if (!recipient?.id) {
@@ -300,6 +315,36 @@ const ClientPortalConfiguration = () => {
             />
           )}
         />
+
+        {recipient && showAccountSetupUrl && (
+          <Box p={2} bgcolor={(theme) => theme.palette.grey[50]} borderRadius={1}>
+            {recipient.isTokenExpired ? (
+              <Alert severity="warning">
+                The account setup link has expired. Please send a new invite to generate a fresh link.
+              </Alert>
+            ) : (
+              <Stack spacing={1}>
+                <Typography variant="body2" color="text.secondary">
+                  Account Setup Link
+                </Typography>
+                <Tooltip placement="top" open={copiedValue === recipient.accountSetupUrl} title="Copied to clipboard">
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    alignItems="center"
+                    onClick={() => handleCopyAccountSetupUrl(recipient.accountSetupUrl!)}
+                    sx={{ cursor: 'pointer' }}
+                  >
+                    <ContentCopyIcon color="info" fontSize="small" />
+                    <Typography color="info.main" variant="body2" sx={{ wordBreak: 'break-all' }}>
+                      {recipient.accountSetupUrl}
+                    </Typography>
+                  </Stack>
+                </Tooltip>
+              </Stack>
+            )}
+          </Box>
+        )}
 
         <Divider />
 
