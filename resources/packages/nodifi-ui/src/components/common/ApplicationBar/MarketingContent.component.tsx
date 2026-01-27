@@ -1,131 +1,124 @@
-import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
-import { Autocomplete, FormControlLabel, IconButton, Stack, Switch, TextField, Typography } from '@mui/material';
-import { memo, useCallback, useState } from 'react';
-
-interface MarketingTag {
-  id: string;
-  name: string;
-}
-
-interface TagItemProps {
-  tag: MarketingTag;
-  onDelete: (id: string) => void;
-}
-
-// TODO: Mock data for development - to be replaced with API hook
-const mockMarketingSettings = {
-  marketingConsent: true,
-  stayInTouch: false,
-};
-
-const mockExistingTags: MarketingTag[] = [
-  { id: '1', name: 'Asset Finance: Stay in Touch' },
-  { id: '2', name: 'Lead Nurture - Car Finance' },
-  { id: '3', name: 'Lead Nurture - Equipment Finance' },
-  { id: '4', name: 'Hot Lead Accelerator' },
-];
-
-const mockAvailableTags: MarketingTag[] = [
-  { id: '5', name: 'Happy Birthday' },
-  { id: '6', name: 'Next Asset Opportunity' },
-  { id: '7', name: 'Business Loan & Working Capital' },
-];
-
-const MarketingSwitch = memo(
-  ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) => (
-    <FormControlLabel
-      control={<Switch checked={checked} onChange={(_, value) => onChange(value)} />}
-      label={<Typography variant="body2">{label}</Typography>}
-      sx={{ ml: 0 }}
-    />
-  )
-);
-
-const TagItem = memo(({ tag, onDelete }: TagItemProps) => (
-  <Stack
-    direction="row"
-    alignItems="center"
-    justifyContent="space-between"
-    sx={{ py: 1.5, borderBottom: 1, borderColor: 'grey.300' }}
-  >
-    <Typography variant="body2">{tag.name}</Typography>
-    <IconButton
-      size="small"
-      onClick={() => onDelete(tag.id)}
-      aria-label={`Remove ${tag.name} tag`}
-      sx={{ color: 'error.main' }}
-    >
-      <RemoveCircleOutline sx={{ fontSize: 20 }} />
-    </IconButton>
-  </Stack>
-));
+import { Divider, Stack, Typography } from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
+import {
+  useAttachIndividualMarketingTag,
+  useDebounce,
+  useDetachIndividualMarketingTag,
+  useGetAvailableMarketingTags,
+  useGetIndividualMarketing,
+  useToggleMarketingConsent,
+  useToggleStayingInTouch,
+  useValidatedParams,
+} from '../../../hooks';
+import { MarketingSwitch } from './MarketingSwitch.component';
+import { MarketingTagAutocomplete } from './MarketingTagAutocomplete.component';
+import { MarketingTagItem } from './MarketingTagItem.component';
 
 export const MarketingContent = () => {
-  // TODO: Replace with useMarketingDetails hook when API is ready
-  const [marketingConsent, setMarketingConsent] = useState(mockMarketingSettings.marketingConsent);
-  const [stayInTouch, setStayInTouch] = useState(mockMarketingSettings.stayInTouch);
-  const [tags, setTags] = useState<MarketingTag[]>(mockExistingTags);
+  const { individual } = useValidatedParams(['individual']);
+  const [inputValue, setInputValue] = useState('');
+  const [deletingTagId, setDeletingTagId] = useState<string | null>(null);
 
-  const handleConsentChange = useCallback((checked: boolean) => {
-    setMarketingConsent(checked);
-    // TODO: API mutation when backend is ready
-  }, []);
+  const debouncedFilter = useDebounce(inputValue, 300);
 
-  const handleStayInTouchChange = useCallback((checked: boolean) => {
-    setStayInTouch(checked);
-    // TODO: API mutation when backend is ready
-  }, []);
+  const { data: marketingData } = useGetIndividualMarketing(individual);
+  const { data: availableTags, isLoading: isLoadingTags } = useGetAvailableMarketingTags({
+    individual,
+    filter: debouncedFilter,
+  });
 
-  const handleDeleteTag = useCallback((tagId: string) => {
-    setTags((prev) => prev.filter((tag) => tag.id !== tagId));
-    // TODO: API mutation when backend is ready
-  }, []);
+  const { mutate: toggleConsent, isPending: isTogglingConsent } = useToggleMarketingConsent();
+  const { mutate: toggleStayingInTouch, isPending: isTogglingStayingInTouch } = useToggleStayingInTouch();
+  const { mutate: attachTag, isPending: isAttaching } = useAttachIndividualMarketingTag();
+  const { mutate: detachTag } = useDetachIndividualMarketingTag();
 
-  const handleAddTag = useCallback((newTag: MarketingTag | string) => {
-    if (typeof newTag === 'string') {
-      setTags((prev) => [...prev, { id: `custom-${Date.now()}`, name: newTag }]);
-    } else {
-      setTags((prev) => [...prev, newTag]);
-    }
-    // TODO: API mutation when backend is ready
-  }, []);
+  const handleConsentChange = useCallback(() => {
+    if (isTogglingConsent) return;
+    toggleConsent({ individual });
+  }, [individual, isTogglingConsent, toggleConsent]);
 
-  // Filter available tags to exclude already-added tags
-  const availableOptions = mockAvailableTags.filter((option) => !tags.some((tag) => tag.id === option.id));
+  const handleStayInTouchChange = useCallback(() => {
+    if (isTogglingStayingInTouch) return;
+    toggleStayingInTouch({ individual });
+  }, [individual, isTogglingStayingInTouch, toggleStayingInTouch]);
+
+  const handleDeleteTag = useCallback(
+    (tagId: string) => {
+      setDeletingTagId(tagId);
+      detachTag(
+        { individual, marketingTag: tagId },
+        {
+          onSettled: () => setDeletingTagId(null),
+        }
+      );
+    },
+    [individual, detachTag]
+  );
+
+  const handleAddExistingTag = useCallback(
+    (tag: App.Crm.Data.Responses.MarketingTagData) => {
+      attachTag({ individual, data: tag });
+      setInputValue('');
+    },
+    [individual, attachTag]
+  );
+
+  const handleAddNewTag = useCallback(
+    (tagName: string) => {
+      if (!tagName) return;
+
+      attachTag({ individual, data: { id: '', name: tagName.trim() } });
+      setInputValue('');
+    },
+    [individual, attachTag]
+  );
+
+  const handleInputChange = useCallback((value: string) => setInputValue(value), []);
+
+  const existingTagNames = useMemo(
+    () => marketingData?.tags.map((tag) => tag.name.toLowerCase()) || [],
+    [marketingData?.tags]
+  );
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h6">Marketing</Typography>
+      <Stack spacing={0.5}>
+        <Typography variant={'h6'}>Marketing</Typography>
 
-      <Stack spacing={1}>
-        <MarketingSwitch label="Marketing Consent" checked={marketingConsent} onChange={handleConsentChange} />
-        <MarketingSwitch label="Stay In Touch" checked={stayInTouch} onChange={handleStayInTouchChange} />
+        <MarketingSwitch
+          label={'Marketing Consent'}
+          checked={marketingData?.marketingConsent ?? false}
+          onChange={handleConsentChange}
+        />
+        <MarketingSwitch
+          label={'Stay In Touch'}
+          checked={marketingData?.stayingInTouch ?? false}
+          onChange={handleStayInTouchChange}
+        />
       </Stack>
 
-      <Typography variant="body2" fontWeight={600}>
-        Tags
-      </Typography>
+      <Stack spacing={0.5}>
+        <Typography variant={'body2'} fontWeight={600}>
+          Tags
+        </Typography>
 
-      <Stack spacing={0}>
-        {tags.map((tag) => (
-          <TagItem key={tag.id} tag={tag} onDelete={handleDeleteTag} />
-        ))}
+        <Stack sx={{ mx: -2 }} divider={<Divider />}>
+          {marketingData?.tags.map((tag) => (
+            <MarketingTagItem key={tag.id} tag={tag} onDelete={handleDeleteTag} isDeleting={deletingTagId === tag.id} />
+          ))}
+        </Stack>
+
+        <MarketingTagAutocomplete
+          options={availableTags || []}
+          existingTagNames={existingTagNames}
+          isLoading={isLoadingTags}
+          isDisabled={isAttaching}
+          inputValue={inputValue}
+          onInputChange={handleInputChange}
+          onAddExistingTag={handleAddExistingTag}
+          onAddNewTag={handleAddNewTag}
+        />
       </Stack>
-
-      <Autocomplete
-        options={availableOptions}
-        getOptionLabel={(option) => (typeof option === 'string' ? option : option.name)}
-        freeSolo
-        onChange={(_, value) => {
-          if (value) {
-            handleAddTag(value);
-          }
-        }}
-        renderInput={(params) => <TextField {...params} placeholder="Add tag..." size="small" />}
-        clearOnBlur
-        selectOnFocus
-        handleHomeEndKeys
-      />
     </Stack>
   );
 };

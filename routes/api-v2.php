@@ -694,17 +694,19 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
                 Route::get('relationships', Individuals\GetRelationshipsController::class)->name('relationships');
-                Route::get('marketing', Individuals\GetMarketingController::class)->name('marketing');
+
                 Route::prefix('marketing')->name('marketing.')->group(function () {
+                    Route::get('/', Individuals\GetMarketingController::class)->name('show');
                     Route::post('toggle-consent', Individuals\ToggleMarketingConsentController::class)->name('toggle-consent');
                     Route::post('toggle-staying-in-touch', Individuals\ToggleStayingInTouchController::class)->name('toggle-staying-in-touch');
+
+                    Route::prefix('tags')->name('tags.')->group(function () {
+                        Route::get('/', Individuals\GetAvailableMarketingTagsController::class)->name('index');
+                        Route::post('/', Individuals\AttachMarketingTagController::class)->name('store');
+                        Route::delete('{marketingTag}', Individuals\DetachMarketingTagController::class)->name('destroy');
+                    });
                 });
 
-                Route::prefix('marketing/tags')->name('marketing.tags.')->group(function () {
-                    Route::get('/', Individuals\GetAvailableMarketingTagsController::class)->name('index');
-                    Route::post('/', Individuals\AttachMarketingTagController::class)->name('store');
-                    Route::delete('{marketingTag}', Individuals\DetachMarketingTagController::class)->name('destroy');
-                });
 
                 Route::get('notes', Individuals\GetNotesController::class)->name('notes.index');
                 Route::post('notes', Individuals\CreateNoteController::class)->name('notes.store');

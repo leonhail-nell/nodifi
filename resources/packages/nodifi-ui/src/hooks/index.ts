@@ -377,6 +377,15 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 // New CRM
 export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
 export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
+
+// Individual Marketing
+export { useAttachIndividualMarketingTag } from './useAttachIndividualMarketingTag';
+export { useDetachIndividualMarketingTag } from './useDetachIndividualMarketingTag';
+export { useGetAvailableMarketingTags } from './useGetAvailableMarketingTags';
+export { useGetIndividualMarketing } from './useGetIndividualMarketing';
+export { useToggleMarketingConsent } from './useToggleMarketingConsent';
+export { useToggleStayingInTouch } from './useToggleStayingInTouch';
+
 export { useAddGroupMember } from './useAddGroupMember';
 export { useAddOrganisationKeyContact } from './useAddOrganisationKeyContact';
 export { useAddRelationship } from './useAddRelationship';

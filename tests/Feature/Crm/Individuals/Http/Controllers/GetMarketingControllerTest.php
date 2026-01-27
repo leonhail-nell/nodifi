@@ -39,7 +39,7 @@ describe(GetMarketingController::class, function () {
             'owning_broker_group_id' => $group->id,
         ]);
 
-        getJson(route('api.v2.individuals.marketing', $individual))
+        getJson(route('api.v2.individuals.marketing.show', $individual))
             ->assertForbidden();
     });
 
@@ -50,7 +50,7 @@ describe(GetMarketingController::class, function () {
             'staying_in_touch' => false,
         ]);
 
-        getJson(route('api.v2.individuals.marketing', $individual))
+        getJson(route('api.v2.individuals.marketing.show', $individual))
             ->assertOk()
             ->assertJson([
                 'marketingConsent' => true,
@@ -83,7 +83,7 @@ describe(GetMarketingController::class, function () {
         // Attach in non-alphabetical order
         $individual->marketingTags()->attach([$tagC->id, $tagA->id, $tagB->id]);
 
-        $response = getJson(route('api.v2.individuals.marketing', $individual))
+        $response = getJson(route('api.v2.individuals.marketing.show', $individual))
             ->assertOk()
             ->tap(fn ($response) =>
                 expect($response->json('tags'))
@@ -114,7 +114,7 @@ describe(GetMarketingController::class, function () {
         $individual1->marketingTags()->attach($tag1->id);
         $individual2->marketingTags()->attach($tag2->id);
 
-        $response = getJson(route('api.v2.individuals.marketing', $individual1))
+        $response = getJson(route('api.v2.individuals.marketing.show', $individual1))
             ->assertOk()
             ->tap(fn ($response) =>
                 expect($response->json('tags'))
@@ -137,7 +137,7 @@ describe(GetMarketingController::class, function () {
 
         $individual->marketingTags()->attach($tag->id);
 
-        getJson(route('api.v2.individuals.marketing', $individual))
+        getJson(route('api.v2.individuals.marketing.show', $individual))
             ->assertOk()
             ->assertJson([
                 'marketingConsent' => true,
