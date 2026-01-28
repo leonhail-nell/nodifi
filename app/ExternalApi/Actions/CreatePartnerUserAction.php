@@ -41,6 +41,10 @@ final class CreatePartnerUserAction
             }),
         ])->refresh()->load('defaultGroup.destinationGroup');
 
+        $user->userSetting()->create([
+            'b2b' => 1,
+        ]);
+
         $this->sendPasswordResetNotification($user);
 
         return $user;

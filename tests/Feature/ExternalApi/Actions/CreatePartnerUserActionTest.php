@@ -84,6 +84,10 @@ describe(CreatePartnerUserAction::class, function () {
         // Verify user was created with null password (cannot login)
         expect($user->password)->toBeNull();
 
+        // Verify userSetting was created with b2b enabled
+        expect($user->userSetting)->not->toBeNull();
+        expect($user->userSetting->b2b)->toBe(1);
+
         // Verify password reset token was created
         assertDatabaseHas('password_resets', [
             'email' => $user->email,
