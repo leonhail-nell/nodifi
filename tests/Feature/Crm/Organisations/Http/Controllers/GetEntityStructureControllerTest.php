@@ -48,6 +48,7 @@ it('can get organisation entity structure', function () {
 
     expect($response->json())
         ->edgeId->toBe('')
+        ->edgeKind->toBeNull()
         ->nodeId->toBe($wineBrothers->id)
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('')
@@ -60,6 +61,7 @@ it('can get organisation entity structure', function () {
 
     // Test first child (Jason Thompson - Director)
     expect($response->json('children.0'))
+        ->edgeKind->toBe('3-4')
         ->entityType->toBe('Individual')
         ->title->toBe('Jason Thompson')
         ->titleSuffix->toBe('Director')
@@ -69,6 +71,7 @@ it('can get organisation entity structure', function () {
 
     // Test second child (Wine Brothers Trust - Partner)
     expect($response->json('children.1'))
+        ->edgeKind->toBe('3-7')
         ->entityType->toBe('Organisation')
         ->title->toBe('Wine Brothers Trust Pty Ltd')
         ->titleSuffix->toBe('Partner')
@@ -78,6 +81,7 @@ it('can get organisation entity structure', function () {
 
     // Test Wine Brothers Trust child (Grapes Co. - Trustee)
     expect($response->json('children.1.children.0'))
+        ->edgeKind->toBe('3-13')
         ->entityType->toBe('Organisation')
         ->title->toBe('Grapes Co. Pty Ltd')
         ->titleSuffix->toBe('Trustee')
@@ -87,6 +91,7 @@ it('can get organisation entity structure', function () {
 
     // Test Wine Brothers Trust child (Wine Brothers - Trustee)
     expect($response->json('children.1.children.1'))
+        ->edgeKind->toBe('3-13')
         ->entityType->toBe('Organisation')
         ->title->toBe('Wine Brothers Pty Ltd')
         ->titleSuffix->toBe('Trustee')
@@ -96,6 +101,7 @@ it('can get organisation entity structure', function () {
 
     // Test Grapes Co. child (Judy Thompson - Director)
     expect($response->json('children.1.children.0.children.0'))
+        ->edgeKind->toBe('3-4')
         ->entityType->toBe('Individual')
         ->title->toBe('Judy Thompson')
         ->titleSuffix->toBe('Director')
@@ -105,6 +111,7 @@ it('can get organisation entity structure', function () {
 
     // Test Grapes Co. child (Wine Brothers - Beneficial Owner)
     expect($response->json('children.1.children.0.children.1'))
+        ->edgeKind->toBe('3-3')
         ->entityType->toBe('Organisation')
         ->title->toBe('Wine Brothers Pty Ltd')
         ->titleSuffix->toBe('Beneficial Owner')
@@ -114,6 +121,7 @@ it('can get organisation entity structure', function () {
 
     // Test third child (Grapes Pty Ltd - Partner)
     expect($response->json('children.2'))
+        ->edgeKind->toBe('3-7')
         ->entityType->toBe('Organisation')
         ->title->toBe('Grapes Pty Ltd')
         ->titleSuffix->toBe('Partner')
@@ -123,6 +131,7 @@ it('can get organisation entity structure', function () {
 
     // Test Grapes Pty Ltd children (George and Sally Riddler - Directors)
     expect($response->json('children.2.children.0'))
+        ->edgeKind->toBe('3-4')
         ->entityType->toBe('Individual')
         ->title->toBe('George Riddler')
         ->titleSuffix->toBe('Director')
@@ -130,6 +139,7 @@ it('can get organisation entity structure', function () {
         ->children->toHaveCount(0);
 
     expect($response->json('children.2.children.1'))
+        ->edgeKind->toBe('3-4')
         ->entityType->toBe('Individual')
         ->title->toBe('Sally Riddler')
         ->titleSuffix->toBe('Director')

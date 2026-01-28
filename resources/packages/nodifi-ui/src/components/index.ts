@@ -641,6 +641,7 @@ export { SummaryContent } from './Applications/Summary/SummaryContent.component'
 export { CreateOrEditNoteDrawer } from './common/CreateOrEditNoteDrawer.component';
 export { DetailsPageTitle } from './common/DetailsPageTitle.component';
 export { NotesTable } from './common/NotesTable.component';
+export { RelationshipsListView } from './common/RelationshipsListView.component';
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';
@@ -666,11 +667,9 @@ export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
-export { IndividualRelationshipsContent } from './NewCRM/IndividualRelationshipsContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
-export { RelationshipsContent } from './NewCRM/Organisations/RelationshipsContent.component';
 export { TableActions } from './NewCRM/TableActions.component';
 export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';
@@ -682,6 +681,7 @@ export { EntityStructureList } from './Organisations/EntityStructure/EntityStruc
 export { EntityStructureListNode } from './Organisations/EntityStructure/EntityStructureListNode.component';
 export { OrganisationDocuments } from './Organisations/OrganisationDocuments.component';
 export { OrganisationsContent } from './Organisations/OrganisationsContent.component';
+export { RelationshipsContent } from './RelationshipsContent.component';
 
 // IntegrationSettings > LenderSettingsDescription components
 export { CapitalSettingsDescription } from './IntegrationSettings/LenderSettingsDescription/CapitalSettingsDescription.component';

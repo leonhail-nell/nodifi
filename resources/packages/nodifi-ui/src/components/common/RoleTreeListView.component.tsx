@@ -5,9 +5,7 @@ import { Button, List, Stack, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typogr
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Link } from 'react-router';
-import { RoleTreeListViewVariant } from '../../constants';
 import { useRoleTreeViewModeContext } from '../../providers';
-import { TypeOfRoleTreeListViewVariant } from '../../types';
 import { RoleTreeListNode } from './RoleTreeListNode.component';
 
 interface RoleTreeListViewProps {
@@ -15,7 +13,6 @@ interface RoleTreeListViewProps {
   currentStructureId?: string;
   createSpvRoute?: string;
   isReadOnly?: boolean;
-  variant?: TypeOfRoleTreeListViewVariant;
   handleChangePrimaryEntity?: () => void;
   handleNodeClick?: (structureId?: string, childId?: string) => void;
   handleNodeDelete?: (childId?: string) => void;
@@ -27,7 +24,6 @@ export const RoleTreeListView = ({
   currentStructureId,
   createSpvRoute = '',
   isReadOnly = false,
-  variant = RoleTreeListViewVariant.Structure,
   handleNodeClick,
   handleNodeDelete,
   handleStructureDelete,
@@ -63,11 +59,10 @@ export const RoleTreeListView = ({
           handleStructureDelete={() => handleStructureDelete?.(node.id)}
           renderChildren={(children) => renderTreeNodes(children, depth + 1)}
           isReadOnly={isReadOnly}
-          variant={variant}
         />
       ));
     },
-    [handleNodeClick, handleNodeDelete, handleStructureDelete, isReadOnly, variant]
+    [handleNodeClick, handleNodeDelete, handleStructureDelete, isReadOnly]
   );
 
   if (!roleTree) {
@@ -94,50 +89,46 @@ export const RoleTreeListView = ({
 
       {currentStructure && (
         <Stack width={'100%'}>
-          {variant === RoleTreeListViewVariant.Structure && (
-            <Stack
-              direction={'row'}
-              justifyContent={'space-between'}
-              sx={{ position: 'relative', borderBottom: 1, borderColor: 'divider', marginX: -2 }}
-            >
-              <Tabs variant={'scrollable'} scrollButtons={'auto'} value={currentStructureId}>
-                {roleTree?.structures?.map((rootStructure, index) => (
-                  <Tab
-                    id={`${rootStructure.entity.name}-${index}`}
-                    key={index}
-                    component={Link}
-                    to={`../${rootStructure.id}`}
-                    sx={{ maxWidth: '250px' }}
-                    label={tabLabel(rootStructure, currentStructureId === rootStructure.id)}
-                    value={rootStructure.id}
-                    preventScrollReset
-                    replace
-                  />
-                ))}
-              </Tabs>
+          <Stack
+            direction={'row'}
+            justifyContent={'space-between'}
+            sx={{ position: 'relative', borderBottom: 1, borderColor: 'divider', marginX: -2 }}
+          >
+            <Tabs variant={'scrollable'} scrollButtons={'auto'} value={currentStructureId}>
+              {roleTree?.structures?.map((rootStructure, index) => (
+                <Tab
+                  id={`${rootStructure.entity.name}-${index}`}
+                  key={index}
+                  component={Link}
+                  to={`../${rootStructure.id}`}
+                  sx={{ maxWidth: '250px' }}
+                  label={tabLabel(rootStructure, currentStructureId === rootStructure.id)}
+                  value={rootStructure.id}
+                  preventScrollReset
+                  replace
+                />
+              ))}
+            </Tabs>
 
-              <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-                <Button variant={'text'} startIcon={<Add />} disabled={isReadOnly} component={Link} to={createSpvRoute}>
-                  Entity
-                </Button>
-              </Stack>
+            <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
+              <Button variant={'text'} startIcon={<Add />} disabled={isReadOnly} component={Link} to={createSpvRoute}>
+                Entity
+              </Button>
             </Stack>
-          )}
+          </Stack>
 
           <List disablePadding>{renderTreeNodes([currentStructure])}</List>
         </Stack>
       )}
-      {variant === RoleTreeListViewVariant.Structure && (
-        <Button
-          variant={'light'}
-          color={'primary'}
-          startIcon={<LanOutlined />}
-          sx={{ display: { xs: 'none', md: 'inline-flex' } }}
-          onClick={() => setViewMode('tree')}
-        >
-          Show Tree View
-        </Button>
-      )}
+      <Button
+        variant={'light'}
+        color={'primary'}
+        startIcon={<LanOutlined />}
+        sx={{ display: { xs: 'none', md: 'inline-flex' } }}
+        onClick={() => setViewMode('tree')}
+      >
+        Show Tree View
+      </Button>
     </Stack>
   );
 };

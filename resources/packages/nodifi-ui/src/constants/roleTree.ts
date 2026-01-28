@@ -1,10 +1,5 @@
 import { IdInformationDefaultValues } from './discovery';
 
-export const RoleTreeListViewVariant = {
-  Structure: 'structure',
-  Relationship: 'relationship',
-} as const;
-
 export const RoleTreeAddBusinessFormDefaults = {
   id: '',
   entityType: undefined,

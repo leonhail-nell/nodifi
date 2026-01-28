@@ -1,0 +1,49 @@
+import {
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  RelationshipsContent,
+  useGetOrganisationRelationships,
+  useNotifications,
+  useRemoveOrganisationRelationship,
+  useValidatedParams,
+} from '@nodifi/ui';
+import { useCallback } from 'react';
+
+const Relationships = () => {
+  const { organisation } = useValidatedParams(['organisation']);
+  const { data } = useGetOrganisationRelationships(organisation);
+  const { mutate: removeRelationship } = useRemoveOrganisationRelationship();
+  const { addNotification } = useNotifications();
+
+  const handleRemoveRelationship = useCallback(
+    (node: App.Crm.Data.Responses.TreeData, parent?: App.Crm.Data.Responses.TreeData) => {
+      removeRelationship(
+        { organisation, partId: parent?.edgeId ?? node.edgeId, keyIndividualId: parent ? node.nodeId : undefined },
+        {
+          onSuccess: () => {
+            addNotification({ title: 'Relationship removed successfully', severity: 'success' });
+          },
+          onError: () => {
+            addNotification({ title: 'Error removing relationship', severity: 'error' });
+          },
+        }
+      );
+    },
+    [removeRelationship, organisation, addNotification]
+  );
+
+  return (
+    <PageContainer disableGutters={false}>
+      <PageHeader>
+        <PageTitle variant={'flexible'} title={'Relationships'} />
+      </PageHeader>
+      <PageContent>
+        <RelationshipsContent relationships={data} onRemoveRelationship={handleRemoveRelationship} />
+      </PageContent>
+    </PageContainer>
+  );
+};
+
+export default Relationships;

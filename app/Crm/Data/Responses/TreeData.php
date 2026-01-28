@@ -26,6 +26,7 @@ class TreeData extends Data
     public function __construct(
         public string $edgeId,
         public string $nodeId,
+        public ?Kinds\Part $edgeKind,
         public EntityType $entityType,
         public string $titlePrefix,
         public string $title,
@@ -44,6 +45,7 @@ class TreeData extends Data
 
         return new self(
             edgeId: '',
+            edgeKind: null,
             nodeId: $organisation->id,
             entityType: EntityType::Organisation,
             titlePrefix: '',
@@ -71,6 +73,7 @@ class TreeData extends Data
 
         return new self(
             edgeId: $part->id,
+            edgeKind: Kinds\Part::from($part->kind_id ?: ''),
             nodeId: $entity->id,
             entityType: EntityType::Organisation,
             titlePrefix: sprintf('%s of', Kinds\Part::from($part->kind_id ?: '')->label),
@@ -92,6 +95,7 @@ class TreeData extends Data
 
         return new self(
             edgeId: $part->id,
+            edgeKind: Kinds\Part::from($part->kind_id ?: ''),
             nodeId: $entity->id,
             entityType: EntityType::fromModel($entity),
             titlePrefix: sprintf('%s for', Kinds\Part::from($part->kind_id ?: '')->label),
@@ -119,6 +123,7 @@ class TreeData extends Data
 
         return new self(
             edgeId: $part->id,
+            edgeKind: Kinds\Part::from($part->kind_id ?: ''),
             nodeId: $entity->id,
             entityType: EntityType::fromModel($entity),
             titlePrefix: '',
@@ -149,6 +154,7 @@ class TreeData extends Data
 
         return new self(
             edgeId: $part->id,
+            edgeKind: Kinds\Part::from($part->kind_id ?: ''),
             nodeId: $entity->id,
             entityType: EntityType::fromModel($entity),
             titlePrefix: '',
@@ -165,6 +171,7 @@ class TreeData extends Data
     {
         return new self(
             edgeId: $this->edgeId,
+            edgeKind: $this->edgeKind,
             nodeId: $this->nodeId,
             entityType: $this->entityType,
             titlePrefix: $this->titlePrefix,

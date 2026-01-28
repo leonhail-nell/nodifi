@@ -55,6 +55,7 @@ it('can get organisation relationships', function () {
     // Test Connected Organisations
     // Wine Brothers is partner of Grapes Group
     expect($response->json('connectedOrganisations.0'))
+        ->edgeKind->toBe('3-7')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Partner of')
         ->title->toBe('Grapes Group Pty Ltd')
@@ -63,6 +64,7 @@ it('can get organisation relationships', function () {
 
     // Wine Brothers is beneficial owner of Grapes Co.
     expect($response->json('connectedOrganisations.1'))
+        ->edgeKind->toBe('3-3')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Beneficial Owner of')
         ->title->toBe('Grapes Co. Pty Ltd')
@@ -71,6 +73,7 @@ it('can get organisation relationships', function () {
 
     // Wine Brothers is trustee of Wine Brothers Trust
     expect($response->json('connectedOrganisations.2'))
+        ->edgeKind->toBe('3-13')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Trustee of')
         ->title->toBe('Wine Brothers Trust Pty Ltd')
@@ -80,6 +83,7 @@ it('can get organisation relationships', function () {
     // Test Related Entities
     // George Riddler as accountant
     expect($response->json('relatedEntities.0'))
+        ->edgeKind->toBe('3-17')
         ->entityType->toBe('Individual')
         ->titlePrefix->toBe('Accountant for')
         ->title->toBe('George Riddler')
@@ -90,6 +94,7 @@ it('can get organisation relationships', function () {
 
     // Sally Riddler as solicitor
     expect($response->json('relatedEntities.1'))
+        ->edgeKind->toBe('3-16')
         ->entityType->toBe('Individual')
         ->titlePrefix->toBe('Solicitor for')
         ->title->toBe('Sally Riddler')
@@ -100,6 +105,7 @@ it('can get organisation relationships', function () {
 
     // Ultimo Accounting as guarantor
     expect($response->json('relatedEntities.2'))
+        ->edgeKind->toBe('3-5')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Guarantor for')
         ->title->toBe('Ultimo Accounting Pty Ltd')
@@ -119,6 +125,7 @@ it('can get organisation relationships', function () {
     // Test Professional Contacts
     // Ultimo Law as solicitor
     expect($response->json('professionalContacts.0'))
+        ->edgeKind->toBe('3-16')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('')
         ->title->toBe('Ultimo Law Pty Ltd')
@@ -144,6 +151,7 @@ it('can get organisation relationships', function () {
 
     // Ultimo Accounting as accountant
     expect($response->json('professionalContacts.1'))
+        ->edgeKind->toBe('3-17')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('')
         ->title->toBe('Ultimo Accounting Pty Ltd')

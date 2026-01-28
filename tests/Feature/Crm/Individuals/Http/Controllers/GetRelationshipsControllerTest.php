@@ -198,6 +198,7 @@ it('can get individual relationships', function () {
     // Test Connected Entities
     // Individual is partner of Acme Corp
     expect($response->json('connectedOrganisations.0'))
+        ->edgeKind->toBe('3-7')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Partner of')
         ->title->toBe('Acme Corp Pty Ltd')
@@ -205,6 +206,7 @@ it('can get individual relationships', function () {
 
     // Individual is beneficial owner of Beta Trust
     expect($response->json('connectedOrganisations.1'))
+        ->edgeKind->toBe('3-3')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Beneficial Owner of')
         ->title->toBe('Beta Trust Pty Ltd')
@@ -212,6 +214,7 @@ it('can get individual relationships', function () {
 
     // Individual is trustee of Charlie Holdings
     expect($response->json('connectedOrganisations.2'))
+        ->edgeKind->toBe('3-13')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Trustee of')
         ->title->toBe('Charlie Holdings Pty Ltd')
@@ -219,6 +222,7 @@ it('can get individual relationships', function () {
 
     // Individual is director of Delta Enterprises
     expect($response->json('connectedOrganisations.3'))
+        ->edgeKind->toBe('3-4')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Director of')
         ->title->toBe('Delta Enterprises Pty Ltd')
@@ -227,6 +231,7 @@ it('can get individual relationships', function () {
     // Test Related Entities
     // Alice Johnson
     expect($response->json('relatedEntities.0'))
+        ->edgeKind->toBe('3-17')
         ->entityType->toBe('Individual')
         ->titlePrefix->toBe('Accountant for')
         ->title->toBe('Alice Johnson')
@@ -236,6 +241,7 @@ it('can get individual relationships', function () {
 
     // Delta Accounting with primary contact
     expect($response->json('relatedEntities.1'))
+        ->edgeKind->toBe('3-16')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('Solicitor for')
         ->title->toBe('Delta Accounting Pty Ltd')
@@ -253,6 +259,7 @@ it('can get individual relationships', function () {
     // Test Professional Contacts (sorted alphabetically)
     // Echo Law
     expect($response->json('professionalContacts.0'))
+        ->edgeKind->toBe('3-17')
         ->entityType->toBe('Organisation')
         ->titlePrefix->toBe('')
         ->title->toBe('Echo Law Pty Ltd')
@@ -269,6 +276,7 @@ it('can get individual relationships', function () {
 
     // Fiona Green (individual professional contact)
     expect($response->json('professionalContacts.1'))
+        ->edgeKind->toBe('3-16')
         ->entityType->toBe('Individual')
         ->titlePrefix->toBe('')
         ->title->toBe('Fiona Green')

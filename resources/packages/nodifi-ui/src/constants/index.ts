@@ -14,6 +14,7 @@ export * from './directIntegrations';
 export * from './discovery';
 export * from './documentCollection';
 export * from './enablement';
+export * from './entityStructure';
 export * from './equifax';
 export * from './expenses';
 export * from './feasibility';

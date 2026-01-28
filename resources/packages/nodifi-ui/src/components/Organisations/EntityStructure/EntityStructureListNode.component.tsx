@@ -5,7 +5,9 @@ import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import { Box, IconButton, List, ListItem, Stack, Theme, Typography } from '@mui/material';
 import { CrmEnumEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { memo, ReactNode, useCallback, useMemo, useState } from 'react';
-import { EntityStructureNodeMenuData } from '../../../types';
+import { EntityStructureListViewVariant } from '../../../constants';
+import { EntityStructureNodeMenuData, TypeOfEntityStructureListViewVariant } from '../../../types';
+import { ActionsMenu } from '../../common/ActionsMenu.component';
 import { DeleteDialog } from '../../common/DeleteDialog.component';
 import { AddEntityDrawer } from '../AddEntityDrawer.component';
 import { EntityStructureNodeControl } from './EntityStructureNodeControl.component';
@@ -15,6 +17,8 @@ interface EntityStructureListNodeProps {
   depth: number;
   hasSiblings: boolean;
   isReadOnly: boolean;
+  disableRemove?: boolean;
+  variant?: TypeOfEntityStructureListViewVariant;
   renderChildren: (children: App.Crm.Data.Responses.TreeData[]) => ReactNode;
   handleNodeClick: () => void;
   handleOnDeleteNode: () => void;
@@ -66,6 +70,8 @@ export const EntityStructureListNode = ({
   depth,
   hasSiblings,
   isReadOnly,
+  disableRemove = false,
+  variant = EntityStructureListViewVariant.Structure,
   renderChildren,
   handleNodeClick,
   handleOnDeleteNode,
@@ -75,6 +81,7 @@ export const EntityStructureListNode = ({
   const isRootNode = useMemo(() => depth === 0, [depth]);
   const isPersonEntity = useMemo(() => node.entityType === CrmEnumEntityType.Individual, [node]);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const isStructure = useMemo(() => variant === EntityStructureListViewVariant.Structure, [variant]);
 
   const onDeleteNode = useCallback(() => {
     handleOnDeleteNode();
@@ -111,34 +118,38 @@ export const EntityStructureListNode = ({
 
   return (
     <>
-      <DeleteDialog
-        onDelete={onDeleteNode}
-        onClose={() => setOpenDeleteDialog(false)}
-        onCancel={() => setOpenDeleteDialog(false)}
-        open={openDeleteDialog}
-        title={'Delete Node?'}
-      >
-        <Stack spacing={2}>
-          <Typography>
-            Are you sure you want to delete {node.title} from the structure? Any child nodes will also be unlinked from
-            the tree.
-          </Typography>
+      {isStructure && (
+        <DeleteDialog
+          onDelete={onDeleteNode}
+          onClose={() => setOpenDeleteDialog(false)}
+          onCancel={() => setOpenDeleteDialog(false)}
+          open={openDeleteDialog}
+          title={'Delete Node?'}
+        >
+          <Stack spacing={2}>
+            <Typography>
+              Are you sure you want to delete {node.title} from the structure? Any child nodes will also be unlinked
+              from the tree.
+            </Typography>
 
-          <Typography>
-            This action cannot be undone, however the entity details are not deleted and can be re-added under the
-            select existing option when adding an entity.
-          </Typography>
-        </Stack>
-      </DeleteDialog>
+            <Typography>
+              This action cannot be undone, however the entity details are not deleted and can be re-added under the
+              select existing option when adding an entity.
+            </Typography>
+          </Stack>
+        </DeleteDialog>
+      )}
 
-      <AddEntityDrawer
-        open={openAddEntityDrawer}
-        onClose={handleClose}
-        title={addEntityData?.label}
-        kind={addEntityData?.kind}
-        type={addEntityData?.type}
-        nodeData={node}
-      />
+      {isStructure && (
+        <AddEntityDrawer
+          open={openAddEntityDrawer}
+          onClose={handleClose}
+          title={addEntityData?.label}
+          kind={addEntityData?.kind}
+          type={addEntityData?.type}
+          nodeData={node}
+        />
+      )}
 
       <ListItem
         id={`node-${depth}`}
@@ -153,8 +164,8 @@ export const EntityStructureListNode = ({
               position: 'absolute',
               top: '-73px',
               left: '-12px',
-              borderLeft: '1px dashed',
-              borderBottom: '1px dashed',
+              borderLeft: isStructure ? '1px dashed' : 'none',
+              borderBottom: isStructure ? '1px dashed' : 'none',
               borderColor: 'grey.300',
               width: '20px',
               height: '105px',
@@ -168,7 +179,7 @@ export const EntityStructureListNode = ({
                 position: 'absolute',
                 top: '32px',
                 left: '-12px',
-                borderLeft: '1px dashed',
+                borderLeft: isStructure ? '1px dashed' : 'none',
                 borderColor: 'grey.300',
                 width: '20px',
                 height: '100%',
@@ -212,6 +223,11 @@ export const EntityStructureListNode = ({
                 <Box flex={1} maxWidth={{ xs: 'calc(100% - 100px)' }}>
                   <Stack spacing={0.5} flex={1}>
                     <Stack direction={'row'} alignItems={'center'} flexWrap={'wrap'} columnGap={2}>
+                      {node.titlePrefix && (
+                        <Typography variant={'small'} color={'textSecondary'} fontWeight={600}>
+                          {node.titlePrefix}
+                        </Typography>
+                      )}
                       <Typography variant={'body2'}>{node.title}</Typography>
                       <Typography variant={'small'} color={'textSecondary'} fontWeight={600}>
                         {node.titleSuffix}
@@ -230,36 +246,59 @@ export const EntityStructureListNode = ({
                     </Typography>
                   </Stack>
                 </Box>
-                <ChevronRight sx={{ visibility: isReadOnly ? 'hidden' : 'visible' }} />
+                {isStructure ? (
+                  <ChevronRight sx={{ visibility: isReadOnly ? 'hidden' : 'visible' }} />
+                ) : (
+                  <ActionsMenu
+                    actions={[
+                      {
+                        title: 'View',
+                        onClick: handleNodeClick,
+                      },
+                      ...(disableRemove
+                        ? []
+                        : [
+                            {
+                              title: 'Remove',
+                              onClick: handleOnDeleteNode,
+                            },
+                          ]),
+                    ]}
+                  />
+                )}
               </Stack>
             </Box>
-            <Stack
-              spacing={{ xs: 0.5, md: 1 }}
-              direction={'row'}
-              alignSelf={{ xs: 'flex-end', md: 'center' }}
-              sx={{ zIndex: 3 }}
-            >
-              {hasNodeControls && <EntityStructureNodeControl onSelect={handleOnSelect} businessType={businessType} />}
+            {isStructure && (
+              <Stack
+                spacing={{ xs: 0.5, md: 1 }}
+                direction={'row'}
+                alignSelf={{ xs: 'flex-end', md: 'center' }}
+                sx={{ zIndex: 3 }}
+              >
+                {hasNodeControls && (
+                  <EntityStructureNodeControl onSelect={handleOnSelect} businessType={businessType} />
+                )}
 
-              {!isRootNode && (
-                <IconButton
-                  disabled={isReadOnly}
-                  onClick={() => setOpenDeleteDialog(true)}
-                  size={'small'}
-                  sx={{
-                    backgroundColor: 'error.lighter',
-                    color: 'error.main',
-                    borderRadius: 1,
-                    ':hover': {
-                      backgroundColor: 'error.main',
-                      color: 'common.white',
-                    },
-                  }}
-                >
-                  <Delete />
-                </IconButton>
-              )}
-            </Stack>
+                {!isRootNode && (
+                  <IconButton
+                    disabled={isReadOnly}
+                    onClick={() => setOpenDeleteDialog(true)}
+                    size={'small'}
+                    sx={{
+                      backgroundColor: 'error.lighter',
+                      color: 'error.main',
+                      borderRadius: 1,
+                      ':hover': {
+                        backgroundColor: 'error.main',
+                        color: 'common.white',
+                      },
+                    }}
+                  >
+                    <Delete />
+                  </IconButton>
+                )}
+              </Stack>
+            )}
           </Stack>
         </Stack>
 
