@@ -1,5 +1,6 @@
 import { Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { t } from '@nodifi/i18n';
+import { useCallback, useMemo } from 'react';
 import { Modal } from '../../constants';
 import { useArchiveGroup, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
@@ -9,6 +10,11 @@ export const ArchiveGroupDialog = ({ group }: { group?: App.Crm.Collections.Data
   const [, close, isOpen] = useModal(Modal.ArchiveGroupDialog);
   const { addNotification } = useNotifications();
   const { mutate: archivedGroup, isPending } = useArchiveGroup();
+
+  const archivedText = useMemo(
+    () => t('archiveText', { ns: 'newCrm', context: String(group?.isArchived) }),
+    [group?.isArchived]
+  );
 
   const handleClickArchive = useCallback(() => {
     if (!group) {
@@ -23,29 +29,29 @@ export const ArchiveGroupDialog = ({ group }: { group?: App.Crm.Collections.Data
       {
         onSuccess: () => {
           addNotification({
-            title: `${group.name} ${group.isArchived ? 'un-archived' : 'archived'} successfully.`,
+            title: `${group.name} ${archivedText} successfully.`,
             severity: 'success',
           });
           close();
         },
         onError: () => {
           addNotification({
-            title: `Failed to ${group.isArchived ? 'un-archived' : 'archived'} ${group.name}.`,
+            title: `Failed to ${archivedText} ${group.name}.`,
             severity: 'error',
           });
           close();
         },
       }
     );
-  }, [group, archivedGroup, close, addNotification]);
+  }, [group, archivedGroup, close, addNotification, archivedText]);
 
   return (
     <BaseDialog
       onClose={close}
       open={isOpen}
-      title={group?.isArchived ? 'Un-Archive Group?' : 'Archive Group?'}
+      title={`${archivedText} Group?`}
       primaryAction={{
-        text: group?.isArchived ? 'Un-Archive' : 'Archive',
+        text: archivedText,
         onClick: handleClickArchive,
         buttonProps: {
           variant: 'text',
@@ -63,7 +69,7 @@ export const ArchiveGroupDialog = ({ group }: { group?: App.Crm.Collections.Data
     >
       <Stack spacing={2}>
         <Typography>
-          Are you sure you want to {group?.isArchived ? 'un-archive' : 'archive'} {group?.name}?
+          Are you sure you want to {archivedText} {group?.name}?
         </Typography>
       </Stack>
     </BaseDialog>

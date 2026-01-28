@@ -28,9 +28,13 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 interface CreateOrganisationFormProps {
   duplicates?: App.Crm.Organisations.Data.Responses.DuplicateData[];
+  isDuplicateAbnOrAcn?: boolean;
 }
 
-export const CreateOrganisationForm = ({ duplicates = [] }: CreateOrganisationFormProps) => {
+export const CreateOrganisationForm = ({
+  duplicates = [],
+  isDuplicateAbnOrAcn = false,
+}: CreateOrganisationFormProps) => {
   const methods = useFormContext<CreateOrganizationSchemaType>();
   const navigate = useNavigate();
   const [openAbnModal, closeAbnModal] = useModal(Modal.SearchAbnDrawer);
@@ -48,7 +52,10 @@ export const CreateOrganisationForm = ({ duplicates = [] }: CreateOrganisationFo
   });
 
   const entityTypeOptions = useMemo(
-    () => Object.entries(NodifiEnumKindsBusiness).map(([label, value]) => ({ value, label })),
+    () =>
+      Object.entries(NodifiEnumKindsBusiness)
+        .map(([label, value]) => ({ value, label }))
+        .filter((option) => option.value !== NodifiEnumKindsBusiness.Business),
     []
   );
 
@@ -187,10 +194,12 @@ export const CreateOrganisationForm = ({ duplicates = [] }: CreateOrganisationFo
               </TableBody>
             </Table>
           </TableContainer>
-          <FormControlLabel
-            label={'Duplicates checked'}
-            control={<CheckboxField control={control} name={`duplicatesChecked`} />}
-          />
+          {!isDuplicateAbnOrAcn && (
+            <FormControlLabel
+              label={'Duplicates checked'}
+              control={<CheckboxField control={control} name={`duplicatesChecked`} />}
+            />
+          )}
         </Stack>
       )}
       <AbnLookupDrawer onSelected={handleSelectAbn} value={abnValue} />

@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import { t } from '@nodifi/i18n';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumIntroducerAgreementType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import {
@@ -116,7 +117,7 @@ const EditOrganisationDetails = () => {
           onClick: () => navigate(`../`),
         }}
         tertiaryAction={{
-          text: 'Archive',
+          text: t('archiveText', { ns: 'newCrm', context: String(organisationData?.isArchived) }),
           onClick: open,
           buttonProps: {
             startIcon: <Inventory2OutlinedIcon />,

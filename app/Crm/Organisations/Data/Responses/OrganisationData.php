@@ -19,6 +19,7 @@ class OrganisationData extends Data
 {
     public function __construct(
         public string $id,
+        public readonly bool $isArchived,
         public string $displayName,
         public string $displayType,
         /** @var \App\Crm\Enum\TaggedRole[] $roles */
@@ -49,6 +50,7 @@ class OrganisationData extends Data
     {
         return new self(
             id: $organisation->id,
+            isArchived: $organisation->isArchived(),
             displayName: $organisation->display_name,
             displayType: $organisation->display_type,
             roles: $organisation->roles->all(),

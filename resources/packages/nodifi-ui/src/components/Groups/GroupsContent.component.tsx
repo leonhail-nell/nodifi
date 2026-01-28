@@ -1,5 +1,6 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
@@ -110,7 +111,7 @@ export const GroupsContent = ({ searchable = false }: { searchable: boolean }) =
             onClick: () => handleClickGroup(row),
           },
           {
-            title: row.isArchived ? 'Un-Archive' : 'Archive',
+            title: t('archiveText', { ns: 'newCrm', context: String(row?.isArchived) }),
             onClick: () => handleClickArchive(row),
           },
         ],

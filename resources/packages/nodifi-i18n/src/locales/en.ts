@@ -668,4 +668,8 @@ export default {
       plural: "Groups",
     },
   },
+  newCrm: {
+    archiveText_false: "Archive",
+    archiveText_true: "Un-Archive",
+  },
 } as const;

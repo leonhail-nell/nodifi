@@ -1,5 +1,6 @@
 import { Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { t } from '@nodifi/i18n';
+import { useCallback, useMemo } from 'react';
 import { Modal } from '../../constants';
 import { useArchiveOrganisation, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
@@ -15,6 +16,11 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
   const { addNotification } = useNotifications();
   const { mutate: archiveOrganisation } = useArchiveOrganisation();
 
+  const archivedText = useMemo(
+    () => t('archiveText', { ns: 'newCrm', context: String(organisation?.isArchived) }),
+    [organisation?.isArchived]
+  );
+
   const handleClickArchive = useCallback(() => {
     if (!organisation) {
       return;
@@ -28,21 +34,21 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
       {
         onSuccess: () => {
           addNotification({
-            title: `${organisation.name} ${organisation.isArchived ? 'un-archived' : 'archived'} successfully.`,
+            title: `${organisation.name} ${archivedText} successfully.`,
             severity: 'success',
           });
           close();
         },
         onError: () => {
           addNotification({
-            title: `Failed to ${organisation.isArchived ? 'un-archived' : 'archived'} ${organisation.name}.`,
+            title: `Failed to ${archivedText} ${organisation.name}.`,
             severity: 'error',
           });
           close();
         },
       }
     );
-  }, [organisation, archiveOrganisation, close, addNotification]);
+  }, [organisation, archiveOrganisation, close, addNotification, archivedText]);
 
   return (
     <BaseDialog
@@ -50,7 +56,7 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
       open={isOpen}
       title={'Archive Organisation?'}
       primaryAction={{
-        text: organisation?.isArchived ? 'Un-Archive' : 'Archive',
+        text: archivedText,
         onClick: handleClickArchive,
         buttonProps: {
           variant: 'text',
@@ -67,7 +73,7 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
     >
       <Stack spacing={2}>
         <Typography>
-          Are you sure you want to {organisation?.isArchived ? 'un-archive' : 'archive'} {organisation?.name}?
+          Are you sure you want to {archivedText} {organisation?.name}?
         </Typography>
       </Stack>
     </BaseDialog>

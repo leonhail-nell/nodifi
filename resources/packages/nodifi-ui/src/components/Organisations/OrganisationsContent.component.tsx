@@ -1,5 +1,6 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
@@ -109,7 +110,7 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
             onClick: () => navigate(paths.organisations.organisation.href(org.id)),
           },
           {
-            title: 'Archive',
+            title: t('archiveText', { ns: 'newCrm', context: String(org?.isArchived) }),
             onClick: () => handleClickArchive(org),
           },
         ],

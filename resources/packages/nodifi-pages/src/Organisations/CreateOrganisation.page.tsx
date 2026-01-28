@@ -43,7 +43,11 @@ const CreateOrganisation = () => {
   const { data: duplicateData, isFetching: isFetchingDuplicates } = useGetDuplicateOrganisations(debouncedValues);
 
   const isDuplicateAbnOrAcn = useMemo(
-    () => !!duplicateData && duplicateData.some((duplicate) => duplicate.abn === abn),
+    () =>
+      !!duplicateData &&
+      duplicateData.some(
+        (duplicate) => (duplicate.abn && duplicate.abn === abn) || (duplicate.acn && duplicate.acn === abn)
+      ),
     [duplicateData, abn]
   );
 
@@ -81,7 +85,7 @@ const CreateOrganisation = () => {
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
-          <CreateOrganisationForm duplicates={duplicateData} />
+          <CreateOrganisationForm duplicates={duplicateData} isDuplicateAbnOrAcn={isDuplicateAbnOrAcn} />
         </FormProvider>
         {isDuplicateAbnOrAcn && (
           <Alert severity="warning">
