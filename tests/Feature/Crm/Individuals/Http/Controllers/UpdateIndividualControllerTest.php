@@ -137,7 +137,7 @@ it('can update an individual', function () {
     )
         ->assertOk()
         ->assertJson(
-            fn(AssertableJson $json) => $json
+            fn (AssertableJson $json) => $json
                 ->where('id', $individual->id)
                 ->where('isArchived', false)
                 ->where('firstName', 'First')
@@ -150,7 +150,7 @@ it('can update an individual', function () {
                 ->where('dateOfBirth', '1988-01-01')
                 ->has(
                     'residentialAddress',
-                    fn(AssertableJson $json) => $json
+                    fn (AssertableJson $json) => $json
                         ->where('streetNumber', '321')
                         ->where('streetName', 'Name')
                         ->where('streetType', 'Road')
@@ -162,7 +162,7 @@ it('can update an individual', function () {
                 )
                 ->has(
                     'postalAddress',
-                    fn(AssertableJson $json) => $json
+                    fn (AssertableJson $json) => $json
                         ->where('streetNumber', '654')
                         ->where('streetName', 'Name')
                         ->where('streetType', 'Road')
@@ -177,7 +177,7 @@ it('can update an individual', function () {
                 ->where('businessName', 'New Business Name')
                 ->has(
                     'primaryBusinessLocation',
-                    fn(AssertableJson $json) => $json
+                    fn (AssertableJson $json) => $json
                         ->where('streetNumber', '987')
                         ->where('streetName', 'Name')
                         ->where('streetType', 'Road')

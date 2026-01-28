@@ -22,7 +22,6 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
 use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
-use App\Rules\BelongsToApplication;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;

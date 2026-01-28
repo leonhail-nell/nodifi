@@ -14,7 +14,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 enum ListStatus: string
 {
     case New = 'new';
-    
+
     case Draft = 'draft';
 
     case Review = 'review';

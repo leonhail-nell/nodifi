@@ -85,12 +85,11 @@ describe(GetMarketingController::class, function () {
 
         $response = getJson(route('api.v2.individuals.marketing.show', $individual))
             ->assertOk()
-            ->tap(fn ($response) =>
-                expect($response->json('tags'))
-                    ->toHaveCount(3)
-                    ->{0}->name->toBe('Alpha Tag')
-                    ->{1}->name->toBe('Bravo Tag')
-                    ->{2}->name->toBe('Zulu Tag')
+            ->tap(fn ($response) => expect($response->json('tags'))
+                ->toHaveCount(3)
+                ->{0}->name->toBe('Alpha Tag')
+                ->{1}->name->toBe('Bravo Tag')
+                ->{2}->name->toBe('Zulu Tag')
             );
     });
 
@@ -116,10 +115,9 @@ describe(GetMarketingController::class, function () {
 
         $response = getJson(route('api.v2.individuals.marketing.show', $individual1))
             ->assertOk()
-            ->tap(fn ($response) =>
-                expect($response->json('tags'))
-                    ->toHaveCount(1)
-                    ->{0}->name->toBe('Individual 1 Tag')
+            ->tap(fn ($response) => expect($response->json('tags'))
+                ->toHaveCount(1)
+                ->{0}->name->toBe('Individual 1 Tag')
             );
     });
 

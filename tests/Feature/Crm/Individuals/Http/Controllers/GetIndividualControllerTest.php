@@ -87,7 +87,7 @@ it('can get an individual', function () {
     )
         ->assertOk()
         ->assertJson(
-            fn(AssertableJson $json) => $json
+            fn (AssertableJson $json) => $json
                 ->has('id')
                 ->where('isArchived', false)
                 ->where('firstName', 'John')
@@ -100,7 +100,7 @@ it('can get an individual', function () {
                 ->where('dateOfBirth', '2000-05-14')
                 ->has(
                     'residentialAddress',
-                    fn(AssertableJson $json) => $json
+                    fn (AssertableJson $json) => $json
                         ->where('streetNumber', '123')
                         ->where('streetName', 'Test')
                         ->where('streetType', 'Street')
@@ -111,7 +111,7 @@ it('can get an individual', function () {
                 )
                 ->has(
                     'postalAddress',
-                    fn(AssertableJson $json) => $json
+                    fn (AssertableJson $json) => $json
                         ->where('streetNumber', '456')
                         ->where('streetName', 'Test')
                         ->where('streetType', 'Street')
@@ -125,7 +125,7 @@ it('can get an individual', function () {
                 ->where('businessName', 'Some Business')
                 ->has(
                     'primaryBusinessLocation',
-                    fn(AssertableJson $json) => $json
+                    fn (AssertableJson $json) => $json
                         ->where('streetNumber', '789')
                         ->where('streetName', 'Test')
                         ->where('streetType', 'Street')

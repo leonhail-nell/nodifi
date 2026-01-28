@@ -35,10 +35,10 @@ it('can update a note for a deal', function () {
     $note = Note::factory()
         ->forApplication($this->application)
         ->create([
-        'content' => 'Original Content',
-        'subject' => 'Original Subject',
-        'created_by_id' => $this->user->id,
-    ]);
+            'content' => 'Original Content',
+            'subject' => 'Original Subject',
+            'created_by_id' => $this->user->id,
+        ]);
 
     actingAs($this->user)
         ->patchJson(route('api.v2.deals.notes.update', [
@@ -62,7 +62,7 @@ it('validates required fields when updating a note', function () {
     $note = Note::factory()
         ->forApplication($this->application)
         ->create([
-    ]);
+        ]);
 
     actingAs($this->user)
         ->patchJson(route('api.v2.deals.notes.update', [
@@ -80,7 +80,7 @@ it('validates subject max length when updating a note', function () {
     $note = Note::factory()
         ->forApplication($this->application)
         ->create([
-    ]);
+        ]);
 
     actingAs($this->user)
         ->patchJson(route('api.v2.deals.notes.update', [
@@ -100,7 +100,7 @@ it('validates subject data type', function () {
     $note = Note::factory()
         ->forApplication($this->application)
         ->create([
-    ]);
+        ]);
 
     actingAs($this->user)
         ->patchJson(route('api.v2.deals.notes.update', [
@@ -120,7 +120,7 @@ it('validates content data type', function () {
     $note = Note::factory()
         ->forApplication($this->application)
         ->create([
-    ]);
+        ]);
 
     actingAs($this->user)
         ->patchJson(route('api.v2.deals.notes.update', [
@@ -161,8 +161,8 @@ it('sanitizes HTML content when updating a note', function () {
     $note = Note::factory()
         ->forApplication($this->application)
         ->create([
-        'content' => 'Original Content',
-    ]);
+            'content' => 'Original Content',
+        ]);
 
     $htmlContent = '<p>This is <strong>bold</strong> text with <br> line breaks and <script>alert("xss")</script> malicious content</p>';
 

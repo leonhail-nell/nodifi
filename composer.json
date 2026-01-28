@@ -175,6 +175,7 @@
       "@php artisan key:generate --ansi"
     ],
     "check-style": [
+      "pwd",
       "./vendor/bin/pint --version",
       "./vendor/bin/pint --diff=master --parallel --test app database tests config routes"
     ],

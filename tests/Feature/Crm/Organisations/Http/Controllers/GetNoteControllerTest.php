@@ -37,11 +37,11 @@ it('can get a specific note for an organisation', function () {
     $note = Note::factory()
         ->forOrganisation($this->organisation)
         ->create([
-        'subject' => 'Test Note Subject',
-        'content' => 'Test note content here',
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => $updatedBy->id,
-    ]);
+            'subject' => 'Test Note Subject',
+            'content' => 'Test note content here',
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => $updatedBy->id,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.organisations.notes.show', [
@@ -66,11 +66,11 @@ it('returns note with empty strings when subject and content are empty', functio
     $note = Note::factory()
         ->forOrganisation($this->organisation)
         ->create([
-        'subject' => null,
-        'content' => null,
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => null,
-    ]);
+            'subject' => null,
+            'content' => null,
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => null,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.organisations.notes.show', [
@@ -95,11 +95,11 @@ it('returns user name for created by when user exists', function () {
     $note = Note::factory()
         ->forOrganisation($this->organisation)
         ->create([
-        'subject' => 'Test Subject',
-        'content' => 'Test content',
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => null,
-    ]);
+            'subject' => 'Test Subject',
+            'content' => 'Test content',
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => null,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.organisations.notes.show', [
@@ -128,8 +128,8 @@ it('returns 404 when organisation does not exist', function () {
     $note = Note::factory()
         ->forOrganisation($this->organisation)
         ->create([
-        'updated_by_id' => User::factory(),
-    ]);
+            'updated_by_id' => User::factory(),
+        ]);
 
     $nonExistentOrganisationId = 99999;
 
@@ -167,11 +167,11 @@ it('returns timestamps for note', function () {
     $note = Note::factory()
         ->forOrganisation($this->organisation)
         ->create([
-        'subject' => 'Timestamped Note',
-        'content' => 'This note has timestamps',
-        'created_by_id' => $createdBy->id,
-        'updated_by_id' => $createdBy->id,
-    ]);
+            'subject' => 'Timestamped Note',
+            'content' => 'This note has timestamps',
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => $createdBy->id,
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.organisations.notes.show', [

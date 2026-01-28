@@ -7,7 +7,6 @@ namespace App\Crm\Deals\Http\Controllers;
 use App\Crm\Data\Responses\NoteData;
 use App\Crm\Http\Requests\GetNotesRequest;
 use App\Models\Application\Application;
-use App\Models\Application\Note;
 
 class GetNotesController
 {

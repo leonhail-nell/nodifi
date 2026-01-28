@@ -6,8 +6,8 @@ namespace App\Crm\Organisations\Http\Controllers;
 
 use App\Crm\Jobs\CreateBoxFolderForCrmEntity;
 use App\Crm\Organisations\Actions\CreateOrganisation;
-use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Crm\Organisations\Data\Responses\OrganisationData;
+use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Crm\Organisations\Http\Requests\SaveOrganisationRequest;
 use App\Enums\TrustType;
 use App\Nodifi\Enum\Kinds;

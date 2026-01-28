@@ -35,7 +35,7 @@ final class ClientPortalPeopleData extends Data
             ->first();
 
         $passwordReset = PasswordReset::where('email', $user?->email)->first();
-        $tokenExpiryMinutes = (int) config('auth.passwords.' . config('fortify.passwords', 'users') . '.expire', 60);
+        $tokenExpiryMinutes = (int) config('auth.passwords.'.config('fortify.passwords', 'users').'.expire', 60);
         $isTokenExpired = $passwordReset?->created_at?->addMinutes($tokenExpiryMinutes)->isPast() ?? true;
         $hasSetupAccount = filled($user?->password);
 

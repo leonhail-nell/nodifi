@@ -712,7 +712,6 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     });
                 });
 
-
                 Route::get('notes', Individuals\GetNotesController::class)->name('notes.index');
                 Route::post('notes', Individuals\CreateNoteController::class)->name('notes.store');
                 Route::get('notes/{note:id}', Individuals\GetNoteController::class)->name('notes.show');

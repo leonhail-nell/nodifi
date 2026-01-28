@@ -35,7 +35,7 @@ it('creates an organisation successfully', function () {
         'legalName' => 'Test Company Pty Ltd',
         'businessName' => 'Test Company',
     ])->assertCreated()
-        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
+        ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::query()->count())->toBe(1);
 
@@ -67,7 +67,7 @@ it('creates a trust organisation with trust type', function () {
         'legalName' => 'Test Trust',
         'businessName' => 'Test Trust Trading',
     ])->assertCreated()
-        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
+        ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::first())
         ->kind_id->toBe(Kinds\Business::trust()->value)
@@ -92,7 +92,7 @@ it('creates organisation with minimal required data', function () {
     postJson(route('api.v2.organisations.store'), [
         'entityType' => Kinds\Business::partnership()->value,
     ])->assertCreated()
-        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
+        ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::first())
         ->kind_id->toBe(Kinds\Business::partnership()->value)
@@ -224,7 +224,7 @@ it('allows creation when duplicate check is acknowledged', function () {
         'legalName' => 'Duplicate Company',
         'duplicatesChecked' => true,
     ])->assertCreated()
-        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
+        ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());
 
     expect(Organisation::query()->count())->toBe(1);
 });
@@ -302,7 +302,7 @@ it('dispatches the job to create the box folder', function () {
             'entityType' => Kinds\Business::partnership()->value,
         ]
     )->assertCreated()
-        ->assertJson(fn(AssertableJson $json) => $json->has('id')->etc());
+        ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());
 
     Queue::assertPushed(CreateBoxFolderForCrmEntity::class);
 });
