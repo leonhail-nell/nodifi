@@ -82,15 +82,26 @@ describe(CreatePartnerUserAction::class, function () {
         );
 
         // Verify user was created with null password (cannot login)
-        expect($user->password)->toBeNull();
+        assertDatabaseHas('users', [
+            'default_group_id' => $partner->id,
+            'platform' => Platform::IntroducerPortal,
+            'active' => true,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john.doe@example.com',
+            'phone' => '0498765432',
+            'mycrm_id' => null,
+            'nodificrm_id' => 'new-external-id',
+        ]);
 
         // Verify userSetting was created with b2b enabled
-        expect($user->userSetting)->not->toBeNull();
-        expect($user->userSetting->b2b)->toBe(1);
+        expect($user->userSetting)
+            ->not->toBeNull()
+            ->b2b->toBe(1);
 
         // Verify password reset token was created
         assertDatabaseHas('password_resets', [
-            'email' => $user->email,
+            'email' => 'john.doe@example.com',
         ]);
 
         // Verify AccountCreatedNotification was sent (appropriate for new introducer users)

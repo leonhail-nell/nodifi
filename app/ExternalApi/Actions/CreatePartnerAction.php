@@ -24,6 +24,7 @@ final class CreatePartnerAction
             'platform' => Platform::IntroducerPortal,
             'name' => $name,
             'active' => true,
+            'crm' => null,
             ...(match ($group->crm) {
                 Crm::MyCRM => ['mycrm_id' => $externalId],
                 Crm::NodifiCRM => ['nodificrm_id' => $externalId],

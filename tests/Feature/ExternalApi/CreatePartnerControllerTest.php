@@ -134,6 +134,7 @@ describe(CreatePartnerController::class, function () {
             'name' => 'Test Partner',
             'platform' => Platform::IntroducerPortal,
             'active' => true,
+            'crm' => null,
             'nodificrm_id' => 'test-external-id',
             'mycrm_id' => null,
         ]);
@@ -181,6 +182,7 @@ describe(CreatePartnerController::class, function () {
             'name' => 'Test Partner',
             'platform' => Platform::IntroducerPortal,
             'active' => true,
+            'crm' => null,
             'nodificrm_id' => null,
             'mycrm_id' => 'test-external-id',
         ]);
