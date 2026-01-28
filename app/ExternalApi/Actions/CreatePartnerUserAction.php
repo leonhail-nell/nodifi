@@ -8,7 +8,9 @@ use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\User;
+use Illuminate\Auth\Events\PasswordResetLinkSent;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -24,7 +26,7 @@ final class CreatePartnerUserAction
     ): User {
         $this->ensureValidContext($partner, $externalId);
 
-        return $partner->users()->forceCreate([
+        $user = $partner->users()->forceCreate([
             'default_group_id' => $partner->id,
             'platform' => Platform::IntroducerPortal,
             'active' => true,
@@ -37,7 +39,23 @@ final class CreatePartnerUserAction
                 Crm::NodifiCRM => ['nodificrm_id' => $externalId],
                 default => [],
             }),
-        ])->load('defaultGroup');
+        ])->refresh()->load('defaultGroup.destinationGroup');
+
+        $this->sendPasswordResetNotification($user);
+
+        return $user;
+    }
+
+    protected function sendPasswordResetNotification(User $user): void
+    {
+        /** @var \Illuminate\Auth\Passwords\PasswordBroker $broker */
+        $broker = Password::broker(config('fortify.passwords'));
+
+        $user->sendPasswordResetNotification(
+            $broker->createToken($user)
+        );
+
+        event(new PasswordResetLinkSent($user));
     }
 
     protected function ensureValidContext(Group $partner, string $externalId): void

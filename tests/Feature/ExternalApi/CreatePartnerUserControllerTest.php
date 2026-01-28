@@ -7,6 +7,7 @@ use App\Enums\RequestHeader;
 use App\ExternalApi\Enums\ExternalApiScopes;
 use App\ExternalApi\Http\Controllers\CreatePartnerUserController;
 use App\Models\Application\Group;
+use App\Models\Application\PlatformDomain;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -94,6 +95,10 @@ describe(CreatePartnerUserController::class, function () {
         $destinationGroup = $client->groups()->save(
             Group::factory()->canOwnApplications()->mycrm()->make()
         );
+
+        PlatformDomain::factory()->introducer()->for($destinationGroup)->create([
+            'domain' => 'test-introducer.test',
+        ]);
 
         $partner = Group::factory()->for($destinationGroup, 'destinationGroup')->create([
             'platform' => Platform::IntroducerPortal,
