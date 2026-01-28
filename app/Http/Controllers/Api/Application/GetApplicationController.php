@@ -17,6 +17,12 @@ class GetApplicationController
     ) {
         abort_unless(filled($currentUser = $request->user()), 403);
 
+        activity()
+            ->event('viewed')
+            ->performedOn($application)
+            ->causedBy($currentUser)
+            ->log('Application viewed');
+
         return collect(ApplicationData::fromApplicationAndUser($application, $currentUser)->toArray())
             ->put('loan', LoanData::tryFrom($application->loan));
     }

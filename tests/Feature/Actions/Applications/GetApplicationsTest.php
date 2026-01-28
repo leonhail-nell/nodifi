@@ -367,3 +367,170 @@ it('handles filtering for an owner when the request user can access to all users
         perPage: 20
     ))->toHaveCount(17);
 });
+
+describe('recently viewed filter', function () {
+    it('returns only applications the user has recently viewed', function () {
+        // Create activity log entries for the user viewing some applications
+        $viewedApplications = $this->businessApplications->take(3);
+
+        foreach ($viewedApplications as $application) {
+            activity()
+                ->event('viewed')
+                ->performedOn($application)
+                ->causedBy($this->gam)
+                ->log('Application viewed');
+        }
+
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+        );
+
+        expect($result)
+            ->toHaveCount(3)
+            ->pluck('id')->toArray()->toEqual($viewedApplications->pluck('id')->toArray());
+    });
+
+    it('orders results by most recently viewed first', function () {
+        $applications = $this->businessApplications->take(3);
+
+        // View in a specific order with time gaps
+        foreach ($applications as $index => $application) {
+            $this->travel($index)->minutes();
+            activity()
+                ->event('viewed')
+                ->performedOn($application)
+                ->causedBy($this->gam)
+                ->log('Application viewed');
+        }
+
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+        );
+
+        // Should be in reverse order (most recent first)
+        expect($result->pluck('id')->toArray())
+            ->toEqual($applications->reverse()->pluck('id')->toArray());
+    });
+
+    it('excludes views older than 90 days', function () {
+        $recentApplication = $this->businessApplications->first();
+        $oldApplication = $this->businessApplications->last();
+
+        // Recent view
+        activity()
+            ->event('viewed')
+            ->performedOn($recentApplication)
+            ->causedBy($this->gam)
+            ->log('Application viewed');
+
+        // Old view (91 days ago)
+        $this->travel(-91)->days();
+        activity()
+            ->event('viewed')
+            ->performedOn($oldApplication)
+            ->causedBy($this->gam)
+            ->log('Application viewed');
+        $this->travelBack();
+
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+        );
+
+        expect($result)
+            ->toHaveCount(1)
+            ->first()->id->toBe($recentApplication->id);
+    });
+
+    it('only includes views from the requesting user', function () {
+        $application = $this->businessApplications->first();
+
+        // View by GAM user
+        activity()
+            ->event('viewed')
+            ->performedOn($application)
+            ->causedBy($this->gam)
+            ->log('Application viewed');
+
+        // View by different user
+        activity()
+            ->event('viewed')
+            ->performedOn($this->businessApplications->last())
+            ->causedBy($this->user)
+            ->log('Application viewed');
+
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+        );
+
+        expect($result)
+            ->toHaveCount(1)
+            ->first()->id->toBe($application->id);
+    });
+
+    it('returns empty results when user has not viewed any applications', function () {
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+        );
+
+        expect($result)->toHaveCount(0);
+    });
+
+    it('limits recently viewed to 200 applications', function () {
+        // Create 210 applications
+        $extraApplications = Application::factory()
+            ->for($this->gam, 'owner')
+            ->consumerIndividual()
+            ->createMany(210);
+
+        // View all of them
+        foreach ($extraApplications as $application) {
+            activity()
+                ->event('viewed')
+                ->performedOn($application)
+                ->causedBy($this->gam)
+                ->log('Application viewed');
+        }
+
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+            perPage: 250,
+        );
+
+        // Should be limited to 200
+        expect($result->total())->toBe(200);
+    });
+
+    it('can combine recently viewed with other filters', function () {
+        // View some applications
+        foreach ($this->businessApplications as $application) {
+            activity()
+                ->event('viewed')
+                ->performedOn($application)
+                ->causedBy($this->gam)
+                ->log('Application viewed');
+        }
+
+        foreach ($this->individualConsumerApplications as $application) {
+            activity()
+                ->event('viewed')
+                ->performedOn($application)
+                ->causedBy($this->gam)
+                ->log('Application viewed');
+        }
+
+        // Filter by status (draft) - only businessApplications are draft
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            recentlyViewed: true,
+            statuses: [ApplicationStatus::draft()->value],
+        );
+
+        expect($result)->toHaveCount(5);
+    });
+});

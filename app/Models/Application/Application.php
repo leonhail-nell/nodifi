@@ -1324,22 +1324,29 @@ class Application extends Model
     {
         // There are a few places the application name can be derived from. Here
         // we query for that name.
-        $query->where(fn ($query) => $query
-            ->whereHas('leads', fn ($query) => $query
-                ->where('name', 'like', "%{$partialName}%")
-                ->orWhere('person_1_first_name', 'like', $partialName.'%')
-                ->orWhere('person_1_last_name', 'like', $partialName.'%')
-                ->orWhereRaw('CONCAT_WS(" ", `person_1_first_name`, `person_1_last_name`) LIKE ?', $partialName.'%')
-            )
-            ->orWhereHas('businesses', fn ($query) => $query
-                ->where('registered_business_name', 'like', "%{$partialName}%")
-                ->orWhere('business_legal_name', 'like', "%{$partialName}%")
-            )
-            ->orWhereHas('people', fn ($query) => $query
-                ->where('first_name', 'like', $partialName.'%')
-                ->orWhere('last_name', 'like', $partialName.'%')
-                ->orWhereRaw("CONCAT_WS(' ', `first_name`, `last_name`) LIKE ?", $partialName.'%')
-            )
+        $query->where(
+            fn ($query) => $query
+                ->whereHas(
+                    'leads',
+                    fn ($query) => $query
+                        ->where('name', 'like', "%{$partialName}%")
+                        ->orWhere('person_1_first_name', 'like', $partialName.'%')
+                        ->orWhere('person_1_last_name', 'like', $partialName.'%')
+                        ->orWhereRaw('CONCAT_WS(" ", `person_1_first_name`, `person_1_last_name`) LIKE ?', $partialName.'%')
+                )
+                ->orWhereHas(
+                    'businesses',
+                    fn ($query) => $query
+                        ->where('registered_business_name', 'like', "%{$partialName}%")
+                        ->orWhere('business_legal_name', 'like', "%{$partialName}%")
+                )
+                ->orWhereHas(
+                    'people',
+                    fn ($query) => $query
+                        ->where('first_name', 'like', $partialName.'%')
+                        ->orWhere('last_name', 'like', $partialName.'%')
+                        ->orWhereRaw("CONCAT_WS(' ', `first_name`, `last_name`) LIKE ?", $partialName.'%')
+                )
         );
     }
 
@@ -1894,10 +1901,11 @@ class Application extends Model
             return match (true) {
                 ! $this->requiresBid() => null,
                 $people->isNotEmpty() && $people
-                    ->reject(fn ($person) => $person
-                        ->commitments
-                        ->filter->hasTerm(TermSlug::BidDocumentManuallySigned)
-                        ->isNotEmpty()
+                    ->reject(
+                        fn ($person) => $person
+                            ->commitments
+                            ->filter->hasTerm(TermSlug::BidDocumentManuallySigned)
+                            ->isNotEmpty()
                     )
                     ->isEmpty() => IndividualDetailsStatus::ManuallySigned,
                 $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
@@ -2004,11 +2012,12 @@ class Application extends Model
 
     protected function normalisedExternalReference(): Attribute
     {
-        return Attribute::get(fn () => Str::of((string) $this->source_external_reference)
-            ->after('Lixi-')
-            ->after(' ')
-            ->between('(', ')')
-            ->value() ?: null
+        return Attribute::get(
+            fn () => Str::of((string) $this->source_external_reference)
+                ->after('Lixi-')
+                ->after(' ')
+                ->between('(', ')')
+                ->value() ?: null
         );
     }
 

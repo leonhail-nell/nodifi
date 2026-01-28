@@ -298,9 +298,10 @@ it('returns a summation of all financed and upfront fees', function () {
         'application' => $application->guid,
     ]))
         ->assertOk()
-        ->tap(fn (TestResponse $response) => expect($response->json('loan'))
-            ->totalFinancedFees->value->toBe('3000.00')
-            ->totalUpfrontFees->value->toBe('10.00')
+        ->tap(
+            fn (TestResponse $response) => expect($response->json('loan'))
+                ->totalFinancedFees->value->toBe('3000.00')
+                ->totalUpfrontFees->value->toBe('10.00')
         );
 });
 
@@ -318,7 +319,90 @@ it('allows standalone CRM users to update the application owner', function () {
         ]))
         ->assertOk()
         ->dump()
-        ->tap(fn (TestResponse $response) => expect($response->json())
-            ->applicationUserContext->canUpdateApplicationOwner->toBeTrue()
+        ->tap(
+            fn (TestResponse $response) => expect($response->json())
+                ->applicationUserContext->canUpdateApplicationOwner->toBeTrue()
         );
+});
+
+describe('activity log view tracking', function () {
+    it('records an activity log entry when a newcrm user views an application', function () {
+        $actor = User::factory()->newcrm()->create();
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create([
+                'group_id' => $actor->defaultGroup->id,
+            ]);
+
+        actingAs($actor)
+            ->getJson(route('api.v2.applications.show', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk();
+
+        $activity = \Spatie\Activitylog\Models\Activity::query()
+            ->where('event', 'viewed')
+            ->where('subject_type', $application->getMorphClass())
+            ->where('subject_id', $application->id)
+            ->where('causer_id', $actor->id)
+            ->first();
+
+        expect($activity)
+            ->not->toBeNull()
+            ->description->toBe('Application viewed');
+    });
+
+    it('records an activity log entry when a non-newcrm user views an application', function () {
+        $application = Application::factory()->commercialEntity()->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.show', [
+            'application' => $application->guid,
+        ]))
+            ->assertOk();
+
+        $activity = \Spatie\Activitylog\Models\Activity::query()
+            ->where('event', 'viewed')
+            ->where('subject_type', $application->getMorphClass())
+            ->where('subject_id', $application->id)
+            ->where('causer_id', $actor->id)
+            ->first();
+
+        expect($activity)
+            ->not->toBeNull()
+            ->description->toBe('Application viewed');
+    });
+
+    it('records multiple views as separate activity log entries', function () {
+        $actor = User::factory()->newcrm()->create();
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create([
+                'group_id' => $actor->defaultGroup->id,
+            ]);
+
+        actingAs($actor)
+            ->getJson(route('api.v2.applications.show', ['application' => $application->guid]))
+            ->assertOk();
+
+        $this->travel(1)->minute();
+
+        actingAs($actor)
+            ->getJson(route('api.v2.applications.show', ['application' => $application->guid]))
+            ->assertOk();
+
+        $activities = \Spatie\Activitylog\Models\Activity::query()
+            ->where('event', 'viewed')
+            ->where('subject_type', $application->getMorphClass())
+            ->where('subject_id', $application->id)
+            ->where('causer_id', $actor->id)
+            ->get();
+
+        expect($activities)->toHaveCount(2);
+    });
 });

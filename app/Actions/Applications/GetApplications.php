@@ -10,6 +10,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Spatie\Activitylog\Models\Activity;
 
 final readonly class GetApplications
 {
@@ -36,6 +37,7 @@ final readonly class GetApplications
         ?CarbonInterface $dateFrom = null,
         ?CarbonInterface $dateTo = null,
         bool $filterCommercial = false,
+        bool $recentlyViewed = false,
     ): LengthAwarePaginator {
         // Rather than performing a `whereHas` (`EXISTS`) query to get applications for accessible
         // users, we first fetch the accessible users for the relevant user we then filter down
@@ -53,6 +55,32 @@ final readonly class GetApplications
             ->unique()
             ->values();
 
+        $recentlyViewedIds = collect();
+
+        if ($recentlyViewed) {
+            $recentlyViewedIds = Activity::query()
+                ->selectRaw('subject_id, MAX(created_at) as last_viewed_at')
+                ->where('event', 'viewed')
+                ->where('causer_type', $user->getMorphClass())
+                ->where('causer_id', $user->id)
+                ->where('subject_type', (new Application())->getMorphClass())
+                ->where('created_at', '>=', now()->subDays(90))
+                ->groupBy('subject_id')
+                ->orderByDesc('last_viewed_at')
+                ->limit(200)
+                ->pluck('subject_id');
+
+            if ($recentlyViewedIds->isEmpty()) {
+                // No recently viewed applications, return empty result
+                return new LengthAwarePaginator(
+                    items: collect(),
+                    total: 0,
+                    perPage: $perPage,
+                    currentPage: $page,
+                );
+            }
+        }
+
         return Application::with([
             'owner',
             'loan.actualLender',
@@ -62,6 +90,11 @@ final readonly class GetApplications
         ])
             ->when(filled($nameFilter), fn (Builder $query) => $query->whereNameLike($nameFilter))
             ->when($searchUsers->isNotEmpty(), fn (Builder $query) => $query->whereIntegerInRaw('owner_user_id', $searchUsers))
+            ->when($recentlyViewed,
+                fn (Builder $query) => $query
+                    ->whereIn('id', $recentlyViewedIds)
+                    ->orderByRaw('FIELD(id, '.$recentlyViewedIds->map(fn ($id) => (int) $id)->implode(',').')')
+            )
             ->when(filled($statuses), fn (Builder $query) => $query->whereIn('status', $statuses))
             ->when(filled($dateTo),
                 fn (Builder $query) => $query->whereDate('created_at', '<=', $dateTo?->endOfDay()->toDateString())
@@ -85,7 +118,8 @@ final readonly class GetApplications
                 ->when($requiredLoanAmountMin > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '>=', $requiredLoanAmountMin))
                 ->when($requiredLoanAmountMax > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '<=', $requiredLoanAmountMax))
             )
-            ->orderBy($sortField, $sortOrder)
+            // Only apply default sorting when not using recently viewed (which has its own FIELD ordering)
+            ->when(! $recentlyViewed, fn (Builder $query) => $query->orderBy($sortField, $sortOrder))
             ->paginate(
                 perPage: $perPage,
                 page: $page

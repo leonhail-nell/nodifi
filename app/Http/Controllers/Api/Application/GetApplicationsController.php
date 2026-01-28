@@ -16,8 +16,10 @@ final readonly class GetApplicationsController
         GetApplicationsRequest $request,
         GetApplications $getApplications,
     ) {
+        $user = $request->authenticatedUser();
+
         return ApplicationRowData::collection($getApplications->__invoke(
-            user: $request->authenticatedUser(),
+            user: $user,
             page: $request->page(),
             perPage: $request->rowsPerPage(),
             sortField: $request->sortField('created_at'),
@@ -33,12 +35,11 @@ final readonly class GetApplicationsController
                 ->filter()
                 ->all(),
             lenders: $request->array('lenders'),
-            requiredLoanAmountMin: $request->float('requiredLoanAmountMin'),
-            requiredLoanAmountMax: $request->float('requiredLoanAmountMax'),
             dateFrom: $request->date('dateFrom'),
             dateTo: $request->date('dateTo'),
             filterCommercial: $request->collect('product')
-                ->contains(ListProduct::Commercial->value)
+                ->contains(ListProduct::Commercial->value),
+            recentlyViewed: $request->input('view') === 'recently_viewed' && ($user->defaultGroup->can_access_new_crm ?? false),
         ));
     }
 }

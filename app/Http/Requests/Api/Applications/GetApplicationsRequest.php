@@ -79,6 +79,14 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
                 'before_or_equal:today',
                 Rule::when($this->filled('dateFrom'), 'after_or_equal:dateFrom'),
             ],
+            'view' => [
+                'nullable',
+                'string',
+                Rule::in([
+                    'all',
+                    'recently_viewed',
+                ]),
+            ],
             ...$this->paginationRules(),
             ...$this->sortingRules(),
         ];
