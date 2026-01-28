@@ -37,8 +37,8 @@ class EquifaxReportFactory extends Factory
             'report_type' => ReportType::ScoreSeeker,
             'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
             'status' => Status::Pending,
-            'request' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-request.xml'),
-            'response' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-response.xml'),
+            'request' => $this->loadXml('tests/Fixtures/xml/equifax/equifax-report-request.xml'),
+            'response' => $this->loadXml('tests/Fixtures/xml/equifax/equifax-report-response.xml'),
             'form_request' => [
                 'reportType' => ScoreSeekerReportType::Behavioural->value,
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,

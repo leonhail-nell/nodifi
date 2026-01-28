@@ -27,7 +27,7 @@ it('creates lenders from the commercial secured sheet', function (
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_SECURED,
-            path: base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-secured.csv'),
         ),
     ])->handle();
 
@@ -61,7 +61,7 @@ it('creates lenders from the commercial unsecured sheet', function (
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_UNSECURED,
-            path: base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-unsecured.csv'),
         ),
     ])->handle();
 
@@ -85,7 +85,7 @@ it('creates facets from the commercial secured sheet', function () {
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_SECURED,
-            path: base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-secured.csv'),
         ),
     ])->handle();
 
@@ -114,7 +114,7 @@ it('creates facets from the commercial unsecured sheet', function () {
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_UNSECURED,
-            path: base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-unsecured.csv'),
         ),
     ])->handle();
 

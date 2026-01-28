@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\ParallelTesting;
 use Saloon\Http\Faking\MockClient;
-use Saloon\MockConfig;
 use Tests\Concerns\CreatesApplication;
 use Tests\Concerns\PreventSaloonRequests;
 
@@ -25,8 +24,6 @@ abstract class TestCase extends BaseTestCase
 
         // Resets unique values in factories between each test.
         app(Generator::class)->unique(reset: true);
-
-        MockConfig::setFixturePath('tests/fixtures/saloon');
     }
 
     public function assertSignedRoute(string $actual, ?string $name = null, array $parameters = []): self

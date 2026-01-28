@@ -8,7 +8,7 @@
 
 Tests may be run using the `composer test` script. Additional arguments, for example, to run an individual test class may be passed directly i.e. `composer test tests/Unit/GlobalHelpersTest.php`
 
-The `composer test` script runs some composer configuration then runs phpunit. 
+The `composer test` script runs some composer configuration then runs phpunit.
 
 ```bash
 "test": [
@@ -17,7 +17,7 @@ The `composer test` script runs some composer configuration then runs phpunit.
 ],
 ```
 ### Test Options
-You can pass `phpunit` options through the `composer test` command using the double dash `--`. 
+You can pass `phpunit` options through the `composer test` command using the double dash `--`.
 The full list of options for phpunit can be found in the [phpunit docs](https://phpunit.readthedocs.io/en/8.5/textui.html). Below are some examples of common options you may want to use.
 
 ### Option: Show Test Names
@@ -27,11 +27,11 @@ composer test -- tests/Unit/GlobalHelpersTest.php --testdox
 ```
 
 ### Option: Filter a Single Test Method
-Add phpunit's `--filter` option e.g. 
+Add phpunit's `--filter` option e.g.
 ```bash
 composer test -- --filter method_name path/to/file.php
 ```
-Or using one of our existing tests (and combining with the above `--testdox` option) 
+Or using one of our existing tests (and combining with the above `--testdox` option)
 ```bash
 composer test -- --filter it_handles_getting_bare_nodifi_cloud_url tests/Unit/GlobalHelpersTest.php --testdox
 ```
@@ -186,7 +186,7 @@ class MySpecialTest extends TenantedTestCase
     /** @return class-string[] */
     protected function seeders(): array
     {
-        // Only the `ClientSeeder::class` will be run against the universal tenant 
+        // Only the `ClientSeeder::class` will be run against the universal tenant
         return [
             ClientSeeder::class
         ];
@@ -205,7 +205,7 @@ $centralUser = $this->centralUser();
 <a name="fixtures" />
 ### Fixtures
 
-When making assertions against static data, rather than cluttering up your test methods with large data structures, you should instead use fixtures. Fixtures are JSON objects stored within the `tests/fixtures` directory, and can be named however you deem ncessary
+When making assertions against static data, rather than cluttering up your test methods with large data structures, you should instead use fixtures. Fixtures are JSON objects stored within the `tests/Fixtures` directory, and can be named however you deem ncessary
 
 Fixture data does not necessarily need to represent a JSON API response payload, but can be used to keep structured data outside of your tests.
 
@@ -241,7 +241,7 @@ Payloads are the inverse of [fixtures](#fixtures), and allow you to store struct
 Because PHP does not handle conversion of arrays to JSON in the way we necessarily expect, for example, converting an empty object (`{}`) into an empty array (`[]`), storing the structured JSON data will yield more reliable transformations.
 
 ```json
-// tests/fixtures/payloads/create-application.json
+// tests/Fixtures/payloads/create-application.json
 {
   "type": "applications",
   "attributes": {},
@@ -331,7 +331,7 @@ You should analyse code using `composer stan` _before_ pushing to GitHub, catchi
 
 ## Manipulating time
 
-As of our [Laravel 8 upgrade](https://github.com/positivegroup/nodifi-data/pull/172), the codebase will use immutable datetime objects across the board. 
+As of our [Laravel 8 upgrade](https://github.com/positivegroup/nodifi-data/pull/172), the codebase will use immutable datetime objects across the board.
 
 By using immutable dates, we limit edge case scenarios that may lead to unpredictable behaviour in our applications.
 

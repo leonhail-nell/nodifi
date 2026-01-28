@@ -7,6 +7,8 @@ namespace App\Providers;
 use App\Enums\ClientApi\Scope;
 use App\Enums\Platform;
 use App\ExternalApi\Enums\ExternalApiScopes;
+use App\Scramble\ExperimentalDocsDocumentTransformer;
+use App\Scramble\HiddenFromPublicDocsOperationExtension;
 use App\Webhooks\Services\WebhookDiscoveryService;
 use App\Webhooks\Services\WebhookOpenApiFormatter;
 use App\Webhooks\Services\WebhookSchemaExtractor;
@@ -74,6 +76,8 @@ class ScrambleServiceProvider extends ServiceProvider
             ->routes(function ($route) use ($routes) {
                 return Str::startsWith($route->uri, $routes);
             })
+            ->withOperationTransformers(HiddenFromPublicDocsOperationExtension::class)
+            ->withDocumentTransformers(ExperimentalDocsDocumentTransformer::class)
             ->withDocumentTransformers(function (OpenApi $document) {
                 $document->secure(
                     SecurityScheme::oauth2()

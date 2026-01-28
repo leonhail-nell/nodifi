@@ -9,7 +9,7 @@ trait HasPayloads
 {
     public function fixture(string $fixture, bool $asArray = true)
     {
-        $path = base_path("tests/fixtures/{$fixture}.json");
+        $path = base_path("tests/Fixtures/{$fixture}.json");
 
         if (! file_exists($path)) {
             Assert::markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
@@ -22,7 +22,7 @@ trait HasPayloads
 
     public function payload(string $fixture, array $replacements = [])
     {
-        $path = base_path("tests/fixtures/payloads/{$fixture}.json");
+        $path = base_path("tests/Fixtures/payloads/{$fixture}.json");
 
         if (! file_exists($path)) {
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
@@ -33,7 +33,7 @@ trait HasPayloads
 
     public function xmlFixture(string $fixture)
     {
-        $path = base_path("tests/fixtures/xml/{$fixture}.xml");
+        $path = base_path("tests/Fixtures/xml/{$fixture}.xml");
 
         if (! file_exists($path)) {
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");

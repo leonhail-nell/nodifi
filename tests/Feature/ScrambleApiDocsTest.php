@@ -2,18 +2,23 @@
 
 declare(strict_types=1);
 
+use App\Models\Application\DocumentationAccessKey;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('ExternalApi');
 
 it('should allow the user to access the public api docs successfully')
     ->getJson('docs/api')
     ->assertOk();
 
 it('ensures external api error responses have correct schema', function (): void {
-    $response = getJson('docs/api.json');
+    $accessKey = DocumentationAccessKey::factory()->active()->create([
+        'allowed_groups' => ['Individuals', 'Partners'],
+    ]);
+
+    $response = getJson("docs/api.json?secret={$accessKey->key}");
     $response->assertOk();
 
     $openApi = $response->json();

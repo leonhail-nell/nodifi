@@ -200,7 +200,7 @@ it('does not store malformed json', function () {
             'referrerCode' => 'TEST-notabankstatement',
             'fileCount' => 1,
             'file1' => new UploadedFile(
-                base_path('tests/fixtures/bank-statements/invalid-json.json'),
+                base_path('tests/Fixtures/bank-statements/invalid-json.json'),
                 'invalid-json.json',
                 'application/json',
                 null,
@@ -313,7 +313,7 @@ function payloadFiles()
     return [
         'fileCount' => 11,
         'file1' => new UploadedFile(
-            base_path('tests/fixtures/bank-statements/lmaa-lee-testing-bank-of-statements.json'),
+            base_path('tests/Fixtures/bank-statements/lmaa-lee-testing-bank-of-statements.json'),
             'LMAA-LeeTesting--bank_of_statements-1734-v2.json',
             'application/json',
             null,

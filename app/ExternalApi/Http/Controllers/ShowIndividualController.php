@@ -9,6 +9,7 @@ use App\ExternalApi\Crm\Exceptions\CrmException;
 use App\ExternalApi\Http\Requests\Crm\ShowIndividualRequest;
 use App\ExternalApi\Http\Resources\IndividualResource;
 use App\ExternalApi\Individuals\Actions\GetIndividual;
+use App\Scramble\Attributes\HiddenFromPublicDocs;
 use App\User;
 use Dedoc\Scramble\Attributes as Scramble;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -18,6 +19,7 @@ use Illuminate\Container\Attributes\CurrentUser;
  * Retrieve an individual contact.
  */
 #[Scramble\Group('Individuals')]
+#[HiddenFromPublicDocs]
 class ShowIndividualController extends Controller
 {
     public function __construct(private GetIndividual $getIndividual) {}

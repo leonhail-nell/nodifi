@@ -46,7 +46,7 @@ it('loads data from the product bible', function () {
         'active_to' => null,
     ]);
 
-    $consumerSecured = file_get_contents(base_path('tests/fixtures/broker-bible/consumer-secured.csv'));
+    $consumerSecured = file_get_contents(base_path('tests/Fixtures/broker-bible/consumer-secured.csv'));
 
     $this->mockGuzzle([
         new Response(200, [], $consumerSecured),
@@ -93,7 +93,7 @@ it('excludes inactive lenders', function () {
         ]);
     }));
 
-    $consumerSecured = file_get_contents(base_path('tests/fixtures/broker-bible/consumer-secured.csv'));
+    $consumerSecured = file_get_contents(base_path('tests/Fixtures/broker-bible/consumer-secured.csv'));
 
     $this->mockGuzzle([
         new Response(200, [], $consumerSecured),

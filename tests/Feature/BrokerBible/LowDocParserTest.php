@@ -26,7 +26,7 @@ it('creates lenders from the consumer other income sheet', function (
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_LOW_DOC,
-            path: base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-low-doc.csv'),
         ),
     ])->handle();
 
@@ -47,7 +47,7 @@ it('creates facets from the consumer other income sheet', function (): void {
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_LOW_DOC,
-            path: base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-low-doc.csv'),
         ),
     ])->handle();
 
@@ -79,7 +79,7 @@ it('handles the same lender with different low doc requirements', function (): v
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_LOW_DOC,
-            path: base_path('tests/fixtures/broker-bible/commercial-low-doc-duplicates.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-low-doc-duplicates.csv'),
         ),
     ])->handle();
 

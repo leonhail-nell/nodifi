@@ -26,7 +26,7 @@ it('creates lenders from the consumer other income sheet', function (
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::CONSUMER_OTHER_INCOME,
-            path: base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
+            path: base_path('tests/Fixtures/broker-bible/consumer-other-income.csv'),
         ),
     ])->handle();
 
@@ -53,7 +53,7 @@ it('creates facets from the consumer other income sheet', function (): void {
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::CONSUMER_OTHER_INCOME,
-            path: base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
+            path: base_path('tests/Fixtures/broker-bible/consumer-other-income.csv'),
         ),
     ])->handle();
 

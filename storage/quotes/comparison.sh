@@ -12,8 +12,8 @@ NODIFI_CLIENT_SECRET=
 NODIFI_CLIENT_USER=
 NODIFI_CLIENT_PASS=
 
-commercial=("../../tests/fixtures/quotes/commercial_1.json" "../../tests/fixtures/quotes/commercial_2.json" "../../tests/fixtures/quotes/commercial_3.json" "../../tests/fixtures/quotes/commercial_4.json" "../../tests/fixtures/quotes/commercial_5.json" "../../tests/fixtures/quotes/commercial_6.json" "../../tests/fixtures/quotes/commercial_7.json" "../../tests/fixtures/quotes/commercial_8.json" "../../tests/fixtures/quotes/commercial_9.json" "../../tests/fixtures/quotes/commercial_10.json")
-consumer=("../../tests/fixtures/quotes/consumer_1.json" "../../tests/fixtures/quotes/consumer_2.json" "../../tests/fixtures/quotes/consumer_3.json" "../../tests/fixtures/quotes/consumer_4.json" "../../tests/fixtures/quotes/consumer_5.json" "../../tests/fixtures/quotes/consumer_6.json" "../../tests/fixtures/quotes/consumer_7.json" "../../tests/fixtures/quotes/consumer_8.json" "../../tests/fixtures/quotes/consumer_9.json" "../../tests/fixtures/quotes/consumer_10.json")
+commercial=("../../tests/Fixtures/quotes/commercial_1.json" "../../tests/Fixtures/quotes/commercial_2.json" "../../tests/Fixtures/quotes/commercial_3.json" "../../tests/Fixtures/quotes/commercial_4.json" "../../tests/Fixtures/quotes/commercial_5.json" "../../tests/Fixtures/quotes/commercial_6.json" "../../tests/Fixtures/quotes/commercial_7.json" "../../tests/Fixtures/quotes/commercial_8.json" "../../tests/Fixtures/quotes/commercial_9.json" "../../tests/Fixtures/quotes/commercial_10.json")
+consumer=("../../tests/Fixtures/quotes/consumer_1.json" "../../tests/Fixtures/quotes/consumer_2.json" "../../tests/Fixtures/quotes/consumer_3.json" "../../tests/Fixtures/quotes/consumer_4.json" "../../tests/Fixtures/quotes/consumer_5.json" "../../tests/Fixtures/quotes/consumer_6.json" "../../tests/Fixtures/quotes/consumer_7.json" "../../tests/Fixtures/quotes/consumer_8.json" "../../tests/Fixtures/quotes/consumer_9.json" "../../tests/Fixtures/quotes/consumer_10.json")
 
 fetch_lightning () {
     # First we authenticate to get a token

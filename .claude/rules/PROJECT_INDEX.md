@@ -176,7 +176,7 @@ This index helps Claude Code quickly locate code without extensive searching.
 
 | Location | Purpose |
 |----------|---------|
-| `tests/fixtures/saloon/` | HTTP mock fixtures for API tests |
+| `tests/Fixtures/Saloon/` | HTTP mock fixtures for API tests |
 | `tests/Concerns/` | Shared test traits |
 | `database/factories/` | Model factories |
 | `database/seeders/` | Database seeders |

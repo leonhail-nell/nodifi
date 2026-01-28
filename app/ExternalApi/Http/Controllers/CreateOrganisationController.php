@@ -11,6 +11,7 @@ use App\Enums\TrustType;
 use App\ExternalApi\Http\Requests\Crm\CreateOrganisationRequest;
 use App\ExternalApi\Http\Resources\OrganisationResource;
 use App\Nodifi\Enum\Kinds;
+use App\Scramble\Attributes\HiddenFromPublicDocs;
 use Dedoc\Scramble\Attributes as Scramble;
 use Illuminate\Validation\ValidationException;
 
@@ -18,6 +19,7 @@ use Illuminate\Validation\ValidationException;
  * Create a new organisation.
  */
 #[Scramble\Group('Organisations')]
+#[HiddenFromPublicDocs]
 class CreateOrganisationController extends Controller
 {
     /**

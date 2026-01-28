@@ -9,6 +9,7 @@ use App\Nova\Resources\Passport\Client;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\BankStatementCallback;
 use App\Nova\Resources\Tenant\BankStatementRequest;
+use App\Nova\Resources\Tenant\DocumentationAccessKey;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
 use App\Nova\Resources\Tenant\InsightsInteraction;
@@ -101,6 +102,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make('Documentation', [
                     MenuItem::make('Developer')->path('https://nodifi.cloud/docs/1.0/setup')->external()->openInNewTab(),
                     MenuItem::make('API')->path('https://app.nodifi.cloud/api/docs/v1/')->external()->openInNewTab(),
+                    MenuItem::resource(DocumentationAccessKey::class),
                 ])->icon('desktop-computer'),
             ];
 

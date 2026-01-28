@@ -67,7 +67,7 @@ it('doesnt return lenders not specified in list', function () {
 
     Event::fake(TriggeredService::class);
 
-    $path = base_path('tests/fixtures/lightning-response-run-quote-consumer-individual.json');
+    $path = base_path('tests/Fixtures/lightning-response-run-quote-consumer-individual.json');
 
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
@@ -100,7 +100,7 @@ it('returns specified lenders in list', function () {
 
     Event::fake(TriggeredService::class);
 
-    $path = base_path('tests/fixtures/lightning-response-run-quote-consumer-individual.json');
+    $path = base_path('tests/Fixtures/lightning-response-run-quote-consumer-individual.json');
 
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
@@ -133,7 +133,7 @@ it('returns all lenders when no restrictions', function () {
 
     Event::fake(TriggeredService::class);
 
-    $path = base_path('tests/fixtures/lightning-response-run-quote-consumer-individual.json');
+    $path = base_path('tests/Fixtures/lightning-response-run-quote-consumer-individual.json');
 
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),

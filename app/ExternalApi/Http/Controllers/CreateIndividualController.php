@@ -9,6 +9,7 @@ use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Enums\RequestHeader;
 use App\ExternalApi\Http\Requests\Crm\CreateIndividualRequest;
 use App\ExternalApi\Http\Resources\IndividualResource;
+use App\Scramble\Attributes\HiddenFromPublicDocs;
 use Dedoc\Scramble\Attributes as Scramble;
 use Illuminate\Validation\ValidationException;
 
@@ -16,6 +17,7 @@ use Illuminate\Validation\ValidationException;
  * Create a new individual contact.
  */
 #[Scramble\Group('Individuals')]
+#[HiddenFromPublicDocs]
 class CreateIndividualController extends Controller
 {
     /**

@@ -9,6 +9,7 @@ use App\ExternalApi\Actions\CreatePartnerUserAction;
 use App\ExternalApi\Http\Requests\Partners\CreatePartnerUserRequest;
 use App\ExternalApi\Http\Resources\PartnerUserResource;
 use App\Models\Application\Group;
+use App\Scramble\Attributes\HiddenFromPublicDocs;
 use Dedoc\Scramble\Attributes as Scramble;
 use Dedoc\Scramble\Attributes\PathParameter;
 
@@ -16,6 +17,7 @@ use Dedoc\Scramble\Attributes\PathParameter;
  * Create a new user account for an existing partner organisation.
  */
 #[Scramble\Group('Partners')]
+#[HiddenFromPublicDocs]
 class CreatePartnerUserController extends Controller
 {
     /**

@@ -431,7 +431,7 @@ composer ptest
 - `tests/Feature/` - Integration tests
 - `tests/Unit/` - Unit tests
 - `tests/Concerns/` - Test traits
-- `tests/fixtures/saloon/` - HTTP mock fixtures
+- `tests/Fixtures/Saloon/` - HTTP mock fixtures
 
 **Base Classes**:
 - `TestCase` - Standard Laravel test case

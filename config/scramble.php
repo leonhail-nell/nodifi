@@ -1,6 +1,7 @@
 <?php
 
 use App\Scramble\ExternalApiErrorResponseExtension;
+use App\Scramble\HiddenFromPublicDocsOperationExtension;
 use App\Scramble\LaravelPassportOperationExtension;
 use App\Scramble\SecurityOperationExtension;
 use App\Scramble\SpatieEnumToSchemaExtension;
@@ -92,5 +93,20 @@ return [
         LaravelPassportOperationExtension::class,
         ExternalApiErrorResponseExtension::class,
         SpatieEnumToSchemaExtension::class,
+        HiddenFromPublicDocsOperationExtension::class,
+    ],
+
+    /*
+     * Directories to scan for hidden documentation endpoints.
+     *
+     * These paths are searched for controllers with the HiddenFromPublicDocs attribute.
+     * Used by the DiscoverHiddenDocumentationGroups action to find available
+     * documentation groups for access key scoping.
+     */
+    'hidden_docs' => [
+        'paths' => [
+            'app/Http/Controllers',
+            'app/ExternalApi/Http/Controllers',
+        ],
     ],
 ];

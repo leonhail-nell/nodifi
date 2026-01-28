@@ -27,7 +27,7 @@ it('creates lenders from the consumer secured sheet', function (
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::CONSUMER_SECURED,
-            path: base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/consumer-secured.csv'),
         ),
     ])->handle();
 
@@ -61,7 +61,7 @@ it('creates lenders from the consumer unsecured sheet', function (
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::CONSUMER_UNSECURED,
-            path: base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/consumer-unsecured.csv'),
         ),
     ])->handle();
 
@@ -84,7 +84,7 @@ it('creates facets from the consumer secured sheet', function () {
         'config' => new DocumentConfig(
             documentId: 'abc123',
             sheetId: '1234',
-            path: base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/consumer-secured.csv'),
         ),
     ])->handle();
 
@@ -113,7 +113,7 @@ it('creates facets from the consumer unsecured sheet', function () {
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::CONSUMER_UNSECURED,
-            path: base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
+            path: base_path('tests/Fixtures/broker-bible/consumer-unsecured.csv'),
         ),
     ])->handle();
 

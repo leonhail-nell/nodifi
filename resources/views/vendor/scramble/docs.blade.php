@@ -89,9 +89,14 @@
     (async () => {
         const docs = document.getElementById('docs');
 
+        // Preserve secret parameter from current URL when fetching JSON spec
+        const urlParams = new URLSearchParams(window.location.search);
+        const secret = urlParams.get('secret');
+        const jsonUrl = secret ? `/docs/api.json?secret=${encodeURIComponent(secret)}` : '/docs/api.json';
+
         // Instead of using the embedded spec, fetch from the webhook-enhanced JSON endpoint
         try {
-            const response = await fetch('/docs/api.json');
+            const response = await fetch(jsonUrl);
             if (response.ok) {
                 const spec = await response.json();
                 docs.apiDescriptionDocument = spec;

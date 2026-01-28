@@ -26,7 +26,7 @@ it('creates lenders from the commercial facilities sheet', function (string $nam
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_FACILITY,
-            path: base_path('tests/fixtures/broker-bible/commercial-facility-health-medical.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-facility-health-medical.csv'),
             category: Category::Health,
             industry: Industry::Medical
         ),
@@ -48,7 +48,7 @@ it('creates facets from the commercial facilities sheet', function () {
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_FACILITY,
-            path: base_path('tests/fixtures/broker-bible/commercial-facility-health-medical.csv'),
+            path: base_path('tests/Fixtures/broker-bible/commercial-facility-health-medical.csv'),
             category: Category::Health,
             industry: Industry::Medical
         ),

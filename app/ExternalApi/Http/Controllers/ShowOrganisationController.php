@@ -9,6 +9,7 @@ use App\ExternalApi\Crm\Exceptions\CrmException;
 use App\ExternalApi\Http\Requests\Crm\ShowOrganisationRequest;
 use App\ExternalApi\Http\Resources\OrganisationResource;
 use App\ExternalApi\Organisations\Actions\GetOrganisation;
+use App\Scramble\Attributes\HiddenFromPublicDocs;
 use App\User;
 use Dedoc\Scramble\Attributes as Scramble;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -18,6 +19,7 @@ use Illuminate\Container\Attributes\CurrentUser;
  * Retrieve an organisation.
  */
 #[Scramble\Group('Organisations')]
+#[HiddenFromPublicDocs]
 class ShowOrganisationController extends Controller
 {
     public function __construct(private GetOrganisation $getOrganisation) {}

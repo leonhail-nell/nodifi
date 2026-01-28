@@ -8,12 +8,14 @@ use App\Enums\RequestHeader;
 use App\ExternalApi\Actions\CreatePartnerAction;
 use App\ExternalApi\Http\Requests\Partners\CreatePartnerRequest;
 use App\ExternalApi\Http\Resources\PartnerResource;
+use App\Scramble\Attributes\HiddenFromPublicDocs;
 use Dedoc\Scramble\Attributes as Scramble;
 
 /**
  * Create a new partner organisation.
  */
 #[Scramble\Group('Partners')]
+#[HiddenFromPublicDocs]
 class CreatePartnerController extends Controller
 {
     /**

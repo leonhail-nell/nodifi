@@ -152,7 +152,7 @@ Find all applications that were created between the given dates. When the `$crea
 ```php
 // Signature
 getApplications(
-    DateTime $createdFrom, 
+    DateTime $createdFrom,
     ?DateTime $createdTo = null
 ): GetApplicationsResponse
 
@@ -438,7 +438,7 @@ $response = $client->getApplication(
     Application::forId('8200-2396-7882-4078')
 );
 
-// Saves to tests/fixtures/simplekyc-api-<callee>-<YmdHis>.json
+// Saves to tests/Fixtures/simplekyc-api-<callee>-<YmdHis>.json
 $client->snapshot();
 ```
 
@@ -457,12 +457,12 @@ To use the fake client, first, bind the implementation to the container:
 App::singleton(Client::class, FakeSimpleKycClient::class);
 ```
 
-Now when resolving the `Client` from the container, a fake will be returned that always uses fixture data taken from `tests/fixtures`.<br><br>
+Now when resolving the `Client` from the container, a fake will be returned that always uses fixture data taken from `tests/Fixtures`.<br><br>
 
 ```php
 $client->getApplication(Application::forId('anything-will-do'));
 
-// Returns a `GetApplicationDataResponse` for `tests/fixtures/simplekyc-api-response-getApplicationData.json`
+// Returns a `GetApplicationDataResponse` for `tests/Fixtures/simplekyc-api-response-getApplicationData.json`
 ```
 <br>
 If you have taken a [`snapshot`](#supporting-method-snapshot) of a response that you would like to pass through the corresponding fake client, you may do so with the `overrideResponse` method, passing it the fixture name (without `.json` extension).
@@ -472,7 +472,7 @@ $client
     ->overrideResponse('simplekyc-api-response-getApplicationData-interesting-response')
     ->getApplicationData();
 
-// Returns a `GetApplicationDataResponse` for `tests/fixtures/simplekyc-api-response-getApplicationData-interesting-response.json`
+// Returns a `GetApplicationDataResponse` for `tests/Fixtures/simplekyc-api-response-getApplicationData-interesting-response.json`
 ```
 
 <larecipe-card type="info">
@@ -494,7 +494,7 @@ You may also lookup non-incorporated entities with the ABR as there are no costs
 <a name="sample-responses" />
 ## Sample responses
 
-Sample responses for each of the [client methods](#available-methods) are included in the `tests/fixtures` folder of the repository as `*.json` files.<br><br>
+Sample responses for each of the [client methods](#available-methods) are included in the `tests/Fixtures` folder of the repository as `*.json` files.<br><br>
 
 These sample responses are saved in the format of `simplekyc-api-response-<method>.json` and map to the corresponding client method name.<br><br>
 
