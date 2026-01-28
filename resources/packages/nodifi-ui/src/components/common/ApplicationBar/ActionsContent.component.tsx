@@ -48,6 +48,7 @@ import { GenerateBrokerAcknowledgementDialog } from '../../Applications/Generate
 import { SendBankStatementRequestDrawer } from '../../Applications/SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
 import { SendPrivacyPolicyAndCreditGuideDialog } from '../../Applications/SendPrivacyPolicyAndCreditGuideDialog.component';
 import { SubmitCoPilotDialog } from '../../Applications/SubmitCoPilotDialog.component';
+import { LinkToIntroducerDrawer } from '../../NewCRM/Organisations/LinkToIntroducerDrawer.component';
 import { CoPilotIcon } from '../Icons/CoPilotIcon.component';
 
 interface ActionButtonProps extends StackProps {
@@ -120,6 +121,7 @@ export const ActionsContent = () => {
     Modal.ConfigurePrintApplicationForBusinessApplicantDialog
   );
   const [openDirectIntegrationDrawer] = useModal(Modal.DirectIntegrationsDrawer);
+  const [openLinkToIntroducerDrawer] = useModal(Modal.LinkToIntroducerDrawer);
 
   const navigate = useNavigate();
 
@@ -295,9 +297,9 @@ export const ActionsContent = () => {
   }, []);
 
   const handleLinkToIntroducer = useCallback(() => {
+    openLinkToIntroducerDrawer();
     // TODO: there is a separate ticket for this NDPT-24910
-    console.log('handleLinkToIntroducer');
-  }, []);
+  }, [openLinkToIntroducerDrawer]);
 
   const contextNeedsAction = useCallback(
     (action: string) => {
@@ -506,6 +508,7 @@ export const ActionsContent = () => {
       <GenerateBrokerAcknowledgementDialog application={application} />
       <SubmitCoPilotDialog application={application} />
       <ConfigurePrintApplicationForBusinessApplicant />
+      <LinkToIntroducerDrawer />
     </Stack>
   );
 };

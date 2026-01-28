@@ -95,4 +95,5 @@ export const Modal = {
   EditEnquirySummaryDrawer: 'edit-enquiry-summary-drawer',
   AddKeyContactDrawer: 'add-key-contact-drawer',
   EditConditionsDrawer: 'edit-conditions-drawer',
+  LinkToIntroducerDrawer: 'link-to-introducer-drawer',
 } as const;
