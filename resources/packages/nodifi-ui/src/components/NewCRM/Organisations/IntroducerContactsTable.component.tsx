@@ -5,7 +5,10 @@ import { NodifiEnumKindsPart } from '@nodifi/types';
 import { getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
 import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
+import { AddIntroducerDrawer } from './AddIntroducerDrawer.component';
 
 type ContactDataType = {
   id: string;
@@ -18,6 +21,7 @@ type ContactDataType = {
 };
 
 export const IntroducerContactsTable = () => {
+  const [openAddIntroducerDrawer] = useModal(Modal.AddIntroducerDrawer);
   const applications = [
     {
       id: '1',
@@ -100,7 +104,7 @@ export const IntroducerContactsTable = () => {
     <Stack spacing={1}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Introducer Contacts</Typography>
-        <Button variant={'text'} color={'info'} startIcon={<Add />}>
+        <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={openAddIntroducerDrawer}>
           Introducer Contact
         </Button>
       </Stack>
@@ -114,6 +118,7 @@ export const IntroducerContactsTable = () => {
         columns={columns}
         rowConfig={{ onClickRow: () => {} }}
       />
+      <AddIntroducerDrawer />
     </Stack>
   );
 };

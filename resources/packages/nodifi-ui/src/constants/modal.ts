@@ -97,4 +97,5 @@ export const Modal = {
   EditConditionsDrawer: 'edit-conditions-drawer',
   LinkToIntroducerDrawer: 'link-to-introducer-drawer',
   BulkEditApplicationsDialog: 'bulk-edit-applications-dialog',
+  AddIntroducerDrawer: 'add-introducer-drawer',
 } as const;
