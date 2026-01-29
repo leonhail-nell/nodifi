@@ -1,10 +1,13 @@
 import {
+  AddConnectionDrawer,
+  Modal,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   RelationshipsContent,
   useGetOrganisationRelationships,
+  useModal,
   useNotifications,
   useRemoveOrganisationRelationship,
   useValidatedParams,
@@ -16,6 +19,7 @@ const Relationships = () => {
   const { data } = useGetOrganisationRelationships(organisation);
   const { mutate: removeRelationship } = useRemoveOrganisationRelationship();
   const { addNotification } = useNotifications();
+  const [open] = useModal(Modal.AddConnectionDrawer);
 
   const handleRemoveRelationship = useCallback(
     (node: App.Crm.Data.Responses.TreeData, parent?: App.Crm.Data.Responses.TreeData) => {
@@ -40,7 +44,12 @@ const Relationships = () => {
         <PageTitle variant={'flexible'} title={'Relationships'} />
       </PageHeader>
       <PageContent>
-        <RelationshipsContent relationships={data} onRemoveRelationship={handleRemoveRelationship} />
+        <RelationshipsContent
+          relationships={data}
+          onRemoveRelationship={handleRemoveRelationship}
+          onClickAddRelationship={open}
+        />
+        <AddConnectionDrawer />
       </PageContent>
     </PageContainer>
   );

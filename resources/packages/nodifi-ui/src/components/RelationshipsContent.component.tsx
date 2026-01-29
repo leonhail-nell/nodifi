@@ -5,10 +5,12 @@ import { RelationshipsListView } from './common/RelationshipsListView.component'
 export const RelationshipsContent = ({
   relationships,
   onRemoveRelationship,
+  onClickAddRelationship,
   isLoading,
 }: {
   relationships?: App.Crm.Data.Responses.RelationshipsData;
   onRemoveRelationship?: (node: App.Crm.Data.Responses.TreeData, parent?: App.Crm.Data.Responses.TreeData) => void;
+  onClickAddRelationship?: () => void;
   isLoading?: boolean;
 }) => {
   return (
@@ -17,7 +19,7 @@ export const RelationshipsContent = ({
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'h4'}>Connected Organisations</Typography>
 
-          <Button variant={'text'} color={'info'} startIcon={<Add />}>
+          <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={onClickAddRelationship}>
             Relationship
           </Button>
         </Stack>

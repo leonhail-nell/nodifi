@@ -5,7 +5,7 @@ import { CrmEnumEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusines
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useRevalidator } from 'react-router';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';
-import { useRemoveRelationship, useValidatedParams } from '../../../hooks';
+import { useEntityStructureRemoveRelationship, useValidatedParams } from '../../../hooks';
 import { useNotifications } from '../../../providers/NotificationsProvider';
 import { EntityStructureNodeData, EntityStructureNodeMenuData } from '../../../types';
 import { DeleteDialog } from '../../common/DeleteDialog.component';
@@ -18,7 +18,7 @@ export const EntityStructureTreeNode = (props: NodeProps<EntityStructureNodeData
   const [open, setOpen] = useState(false);
   const [openAddEntityDrawer, setOpenAddEntityDrawer] = useState(false);
   const [addEntityData, setAddEntityData] = useState<EntityStructureNodeMenuData | null>(null);
-  const removeRelationship = useRemoveRelationship();
+  const removeRelationship = useEntityStructureRemoveRelationship();
   const notifications = useNotifications();
   const revalidator = useRevalidator();
   const navigate = useNavigate();

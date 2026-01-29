@@ -10,9 +10,9 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  useEntityStructureRemoveRelationship,
   useGetEntityStructure,
   useNotifications,
-  useRemoveRelationship,
   useRoleTreeViewModeContext,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -36,7 +36,7 @@ const EntityStructureListView = () => {
   const revalidator = useRevalidator();
   const notifications = useNotifications();
   const navigate = useNavigate();
-  const removeRelationship = useRemoveRelationship();
+  const removeRelationship = useEntityStructureRemoveRelationship();
 
   const handleNodeClick = useCallback(
     (node: App.Crm.Data.Responses.TreeData) =>
