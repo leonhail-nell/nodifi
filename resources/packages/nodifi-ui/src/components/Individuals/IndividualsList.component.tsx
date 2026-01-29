@@ -17,9 +17,13 @@ import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
 export const IndividualsList = ({
   individuals = [],
   isLoading,
+  showSearchBar = true,
+  showCheckboxes = true,
 }: {
   individuals: App.Crm.Individuals.Data.Responses.IndividualRowData[];
   isLoading: boolean;
+  showSearchBar?: boolean;
+  showCheckboxes?: boolean;
 }) => {
   const navigate = useNavigate();
   const [selectAll, setSelectAll] = useState(false);
@@ -32,6 +36,11 @@ export const IndividualsList = ({
   const isAllItemsSelected = useMemo(
     () => selectedIndividuals.length === individuals.length && individuals.length > 0,
     [selectedIndividuals, individuals]
+  );
+
+  const selectionColumn = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.IndividualRowData, unknown>[]>(
+    () => (showCheckboxes ? [createSelectionColumn()] : []),
+    [showCheckboxes]
   );
 
   const handleClickIndividual = useCallback(
@@ -52,7 +61,7 @@ export const IndividualsList = ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.IndividualRowData, any>[]>(
     () => [
-      createSelectionColumn(),
+      ...selectionColumn,
       columnHelper.accessor('name', {
         header: 'Name',
         minSize: 250,
@@ -117,28 +126,30 @@ export const IndividualsList = ({
         ],
       }),
     ],
-    [columnHelper, handleClickIndividual, handleClickArchive]
+    [columnHelper, handleClickIndividual, handleClickArchive, selectionColumn]
   );
 
   return (
     <>
-      <Stack direction={'row'} spacing={2} mb={2} px={2}>
-        <Box width={300}>
-          <Autocomplete
-            value={'All Individuals'}
-            isOptionEqualToValue={(option, value) => value === option}
-            options={['All Individuals', 'All Introducers', 'Upcoming Birthdays']}
-            renderInput={(params) => <TextField {...params} placeholder="Select" />}
+      {showSearchBar && (
+        <Stack direction={'row'} spacing={2} mb={2} px={2}>
+          <Box width={300}>
+            <Autocomplete
+              value={'All Individuals'}
+              isOptionEqualToValue={(option, value) => value === option}
+              options={['All Individuals', 'All Introducers', 'Upcoming Birthdays']}
+              renderInput={(params) => <TextField {...params} placeholder="Select" />}
+            />
+          </Box>
+          <TextField
+            fullWidth
+            placeholder="Search this list"
+            onChange={() => true}
+            onKeyDown={(e) => e.key === 'Enter' && true}
+            slotProps={{ input: { startAdornment: <SearchOutlined sx={{ color: 'text.secondary' }} /> } }}
           />
-        </Box>
-        <TextField
-          fullWidth
-          placeholder="Search this list"
-          onChange={() => true}
-          onKeyDown={(e) => e.key === 'Enter' && true}
-          slotProps={{ input: { startAdornment: <SearchOutlined sx={{ color: 'text.secondary' }} /> } }}
-        />
-      </Stack>
+        </Stack>
+      )}
       <NodifiTable
         slotProps={{
           tableProps: {

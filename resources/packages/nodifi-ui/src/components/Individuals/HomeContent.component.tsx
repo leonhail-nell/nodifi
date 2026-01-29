@@ -18,12 +18,18 @@ import { SoleTraderBusinessDetails } from './SoleTraderBusinessDetails.component
 export const HomeContent = () => {
   const { individual } = useValidatedParams(['individual']);
   const { data: individualData, isSuccess } = useGetIndividualHome(individual);
-  const { data: duplicatesData } = useGetDuplicateIndividuals({
-    firstName: individualData?.firstName,
-    ...(individualData?.lastName && { lastName: individualData.lastName }),
-    ...(individualData?.phone && { phone: individualData.phone }),
-    ...(individualData?.email && { email: individualData.email }),
-  });
+  const { data: duplicatesData } = useGetDuplicateIndividuals(
+    {
+      firstName: individualData?.firstName,
+      ...(individualData?.lastName && { lastName: individualData.lastName }),
+      ...(individualData?.phone && { phone: individualData.phone }),
+      ...(individualData?.email && { email: individualData.email }),
+    },
+    {
+      enabled: !!individualData?.firstName && !!individualData?.lastName,
+      throwOnError: true,
+    }
+  );
 
   const navigate = useNavigate();
 
@@ -70,7 +76,7 @@ export const HomeContent = () => {
                 <Typography
                   component="span"
                   dangerouslySetInnerHTML={{ __html: birthdayMessage as string }}
-                  sx={{ '& sup': { fontSize: '10px' }, fontWeight: '500' }}
+                  sx={{ color: 'inherit', fontWeight: '600' }}
                 />
               }
             />

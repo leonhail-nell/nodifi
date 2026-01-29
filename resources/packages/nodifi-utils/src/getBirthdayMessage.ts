@@ -30,11 +30,11 @@ export const getBirthdayMessage = (name: string, dateOfBirth: string | null) => 
   const daysUntilBirthday = differenceInCalendarDays(nextBirthday, today);
   if (daysUntilBirthday > 30) return null;
   const age = differenceInYears(nextBirthday, birthDate);
-  const ageWithSuffix = `${age}<sup>${getOrdinalSuffix(age)}</sup>`;
+  const ageWithSuffix = `${age}<sup style="font-size: 10px; color: inherit">${getOrdinalSuffix(age)}</sup>`;
 
   const day = format(nextBirthday, 'd');
   const month = format(nextBirthday, 'MMMM');
-  const formattedDate = `${day}<sup>${getOrdinalSuffix(parseInt(day))}</sup> of ${month}`;
+  const formattedDate = `${day}<sup style="font-size: 10px; color: inherit">${getOrdinalSuffix(parseInt(day))}</sup> of ${month}`;
 
   if (daysUntilBirthday === 0) return `${name}'s ${ageWithSuffix} birthday is today!`;
   if (daysUntilBirthday === 1) return `${name}'s ${ageWithSuffix} birthday is tomorrow, on the ${formattedDate}.`;
