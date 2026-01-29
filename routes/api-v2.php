@@ -791,6 +791,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('enquiry-summary', Deals\GetEnquirySummaryController::class)->name('enquiry-summary');
             Route::patch('enquiry-summary', Deals\UpdateEnquirySummaryController::class)->name('enquiry-summary.update');
 
+            Route::get('opportunity-summary', Deals\GetOpportunitySummaryController::class)->name('opportunity-summary');
+            Route::patch('opportunity-summary', Deals\UpdateOpportunitySummaryController::class)->name('opportunity-summary.update');
+
             Route::prefix('contact-attempts')->name('contact-attempts.')->group(function () {
                 Route::post('increment', Deals\IncrementContactAttemptsController::class)->name('increment');
                 Route::post('decrement', Deals\DecrementContactAttemptsController::class)->name('decrement');

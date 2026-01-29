@@ -30,7 +30,7 @@ final class DuplicateData extends Data
             id: $individual->id,
             name: $individual->display_name,
             email: $individual->email,
-            phone: $individual->phone->formatted(),
+            phone: $individual->phone?->formatted(),
             roles: [],
             createdAt: $individual->created_at,
             updatedAt: $individual->updated_at,

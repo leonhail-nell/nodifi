@@ -53,6 +53,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Mews\Purifier\Facades\Purifier;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
@@ -145,6 +146,8 @@ class Application extends Model
         'engagement_external_reference',
         'fact_find_locked',
         'actual_partner_split',
+        'approval_conditions',
+        'settlement_conditions',
     ];
 
     /**
@@ -2026,6 +2029,32 @@ class Application extends Model
                 ->after(' ')
                 ->between('(', ')')
                 ->value() ?: null
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, string|null>
+     */
+    protected function approvalConditions(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => filled($this->approval_condition) ? Str::squish(Purifier::clean($this->approval_condition)) : null,
+            set: fn (?string $value) => [
+                'approval_condition' => filled($value) ? Str::squish(Purifier::clean($value)) : null,
+            ],
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, string|null>
+     */
+    protected function settlementConditions(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => filled($this->settlement_docs_req) ? Str::squish(Purifier::clean($this->settlement_docs_req)) : null,
+            set: fn (?string $value) => [
+                'settlement_docs_req' => filled($value) ? Str::squish(Purifier::clean($value)) : null,
+            ],
         );
     }
 

@@ -39,6 +39,7 @@ use Illuminate\Support\Str;
  * @property-read string $display_name
  * @property-read string $display_type
  * @property-read \Illuminate\Support\Collection<array-key, \App\Crm\Enum\TaggedRole> $roles
+ * @property-read \App\Values\AustralianPhoneNumber|null $phone
  */
 class Organisation extends Model
 {

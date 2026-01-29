@@ -40,6 +40,7 @@ use Illuminate\Support\Str;
  * @property-read bool $is_archived
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Group> $introducer_groups
  * @property-read \App\Models\Application\Group|null $sole_trader_introducer_group
+ * @property-read \App\Values\AustralianPhoneNumber|null $phone
  */
 class Individual extends Model
 {
