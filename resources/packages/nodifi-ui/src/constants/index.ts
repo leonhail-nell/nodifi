@@ -18,7 +18,6 @@ export * from './entityStructure';
 export * from './equifax';
 export * from './expenses';
 export * from './feasibility';
-export * from './filters';
 export * from './financialScorecard';
 export * from './groupLogo';
 export * from './income';

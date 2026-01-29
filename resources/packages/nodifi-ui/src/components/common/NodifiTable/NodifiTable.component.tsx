@@ -123,6 +123,7 @@ const StyledLoadingOverlayCell = styled(TableCell, {
   left: 0,
   right: 0,
   bottom: 0,
+  minHeight: 80,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -262,7 +263,7 @@ export const NodifiTable = <TData,>({
   }, [headers, windowDimensions.width, table]);
 
   return (
-    <TableContainer ref={tableContainerRef} sx={{ flex: 1, overflow: 'auto' }}>
+    <TableContainer ref={tableContainerRef} sx={{ flex: 1, overflow: 'auto', position: 'relative' }}>
       <Table stickyHeader sx={{ minWidth: 500, tableLayout: 'fixed' }} {...slotProps?.tableProps}>
         <TableHead>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -346,22 +347,22 @@ export const NodifiTable = <TData,>({
 
           {isLoading && !isFetchingNextPage && (
             <TableRow>
-              <StyledLoadingOverlayCell colSpan={columns.length} sx={{ marginTop: 5 }}>
+              <StyledLoadingOverlayCell colSpan={columns.length}>
                 <CircularProgress />
               </StyledLoadingOverlayCell>
             </TableRow>
           )}
 
           {isFetchingNextPage && (
-            <TableRow>
+            <TableRow sx={{ '&:hover': { background: 'none' }, cursor: 'auto' }}>
               <TableCell colSpan={columns.length} sx={{ textAlign: 'center', border: 'none' }}>
                 <CircularProgress size={35} />
               </TableCell>
             </TableRow>
           )}
 
-          {onScrollEnd && !isLoading && data.length > 0 && (
-            <TableRow ref={onScrollEnd} sx={{ height: 1 }}>
+          {onScrollEnd && !isLoading && !isFetchingNextPage && data.length > 0 && (
+            <TableRow ref={onScrollEnd} sx={{ height: 1, '&:hover': { background: 'none' }, cursor: 'auto' }}>
               <TableCell colSpan={columns.length} sx={{ border: 'none', padding: 0, height: 1 }} />
             </TableRow>
           )}

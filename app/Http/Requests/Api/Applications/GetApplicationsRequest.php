@@ -13,7 +13,10 @@ use App\Http\Requests\Contracts\HasSorting;
 use App\Models\Application\Lender;
 use App\Rules\UserAccessible;
 use App\User;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
 final class GetApplicationsRequest extends FormRequest implements HasPagination, HasSorting
@@ -87,9 +90,26 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
                     'recently_viewed',
                 ]),
             ],
+            'archived' => [
+                'nullable',
+                'boolean',
+            ],
             ...$this->paginationRules(),
             ...$this->sortingRules(),
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        $errors = $validator->errors()->toArray();
+
+        // Transforms "products.0.name" => ["Error"]
+        // into ["products" => [0 => ["name" => ["Error"]]]]
+        $nestedErrors = Arr::undot($errors);
+
+        throw new HttpResponseException(response()->json([
+            'errors' => $nestedErrors,
+        ], 422));
     }
 
     protected function sortFields(): array

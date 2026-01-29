@@ -555,8 +555,6 @@ export { useDownload } from './useDownload';
 export { useEmbed } from './useEmbed';
 export { useEquifaxProducts } from './useEquifaxProducts';
 export { useFeatureAccess } from './useFeatureAccess';
-export { useFilterParams } from './useFilterParams';
-export type { UseFilterParamsResult } from './useFilterParams';
 export { useFormulas } from './useFormulas';
 export { useGetTheme } from './useGetTheme';
 export {

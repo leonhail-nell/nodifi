@@ -38,6 +38,7 @@ final readonly class GetApplications
         ?CarbonInterface $dateTo = null,
         bool $filterCommercial = false,
         bool $recentlyViewed = false,
+        bool $includeArchived = false,
     ): LengthAwarePaginator {
         // Rather than performing a `whereHas` (`EXISTS`) query to get applications for accessible
         // users, we first fetch the accessible users for the relevant user we then filter down
@@ -101,6 +102,9 @@ final readonly class GetApplications
             )
             ->when(filled($dateFrom),
                 fn (Builder $query) => $query->whereDate('created_at', '>=', $dateFrom?->startOfDay()->toDateString())
+            )
+            ->when(! $includeArchived,
+                fn (Builder $query) => $query->withoutArchived()
             )
             ->when($filterCommercial || filled($productTypes), fn (Builder $query) => $query
                 ->where(function (Builder $query) use ($filterCommercial, $productTypes) {

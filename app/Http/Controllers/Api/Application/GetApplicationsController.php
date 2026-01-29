@@ -40,6 +40,7 @@ final readonly class GetApplicationsController
             filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value),
             recentlyViewed: $request->input('view') === 'recently_viewed' && ($user->defaultGroup->can_access_new_crm ?? false),
+            includeArchived: $request->boolean('archived')
         ));
     }
 }

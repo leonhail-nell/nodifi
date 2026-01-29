@@ -15,7 +15,6 @@ import { ChangeApplicationOwnerDialog } from '../Applications/ChangeApplicationO
 import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
-import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { NodifiTableSearch, ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
@@ -24,7 +23,8 @@ import { BulkEditApplicationsDialog } from './BulkEditApplicationsDialog.compone
 interface DealsContentProps {
   data: App.Data.Applications.ApplicationRowData[];
   total: number;
-  isLoading: boolean;
+  isPending: boolean;
+  isFetching: boolean;
   isFetchingNextPage: boolean;
   hasNextPage: boolean;
   fetchNextPage: () => void;
@@ -38,7 +38,7 @@ interface DealsContentProps {
 export const DealsContent = ({
   data,
   total,
-  isLoading,
+  isPending,
   isFetchingNextPage,
   hasNextPage,
   fetchNextPage,
@@ -201,10 +201,6 @@ export const DealsContent = ({
     [columnHelper, handleChangeAssignee, handleClickApplication, handleDuplicateApplication]
   );
 
-  if (data && data.length > 0) {
-    columns.unshift(createSelectionColumn());
-  }
-
   const handleSearch = useCallback(
     (term?: string) => {
       if (term !== undefined) {
@@ -236,7 +232,7 @@ export const DealsContent = ({
         <NodifiTable
           data={data}
           columns={columns}
-          isLoading={isLoading}
+          isLoading={isPending}
           isFetchingNextPage={isFetchingNextPage}
           isSelectAll={selectAll}
           onChangeSelectedRows={setSelectedApplications}

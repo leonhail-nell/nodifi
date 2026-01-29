@@ -5,27 +5,19 @@ import { Paginator } from '../../types';
 export type ApplicationView = 'all' | 'recently_viewed';
 
 interface UseApplicationsInfiniteParams {
-  filters?: Record<string, string | string[] | boolean | null>;
-  search?: string;
+  filters?: Record<string, string | string[] | boolean | null> | string;
   rowsPerPage?: number;
   view?: ApplicationView;
 }
 
-export const useApplicationsInfinite = ({
-  filters = {},
-  search,
-  rowsPerPage = 20,
-  view,
-}: UseApplicationsInfiniteParams) => {
+export const useApplicationsInfinite = ({ view, filters = {}, rowsPerPage = 20 }: UseApplicationsInfiniteParams) => {
   return useInfiniteQuery<Paginator<App.Data.Applications.ApplicationRowData>>({
-    queryKey: ['applications-infinite', filters, search, rowsPerPage, view],
+    queryKey: ['applications-infinite', filters, rowsPerPage, view],
     queryFn: async ({ pageParam }) => {
-      return await clientApi.get('applications', {
-        ...filters,
-        search,
-        view,
+      return await clientApi.get(`applications` + filters, {
         page: pageParam,
         per_page: rowsPerPage,
+        view,
       });
     },
     initialPageParam: 1,

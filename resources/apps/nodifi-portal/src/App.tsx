@@ -9,6 +9,7 @@ import { EnumsPlatform } from '@nodifi/types';
 import { BrandThemeProvider, LayoutProvider, NotificationsProvider, PlatformProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
 import { useState } from 'react';
 import { MainRoutesProvider } from './routes/main.routes';
 
@@ -31,26 +32,28 @@ const App = () => {
   );
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <Datadog />
+    <NuqsAdapter>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <Datadog />
 
-      <QueryClientProvider client={queryClient}>
-        <ReactQueryDevtools buttonPosition={'bottom-right'} />
-        <AuthProvider>
-          <I18nextProvider i18n={i18next}>
-            <BrandThemeProvider>
-              <PlatformProvider platform={EnumsPlatform.Nodifi}>
-                <NotificationsProvider>
-                  <LayoutProvider>
-                    <MainRoutesProvider queryClient={queryClient} />
-                  </LayoutProvider>
-                </NotificationsProvider>
-              </PlatformProvider>
-            </BrandThemeProvider>
-          </I18nextProvider>
-        </AuthProvider>
-      </QueryClientProvider>
-    </LocalizationProvider>
+        <QueryClientProvider client={queryClient}>
+          <ReactQueryDevtools buttonPosition={'bottom-right'} />
+          <AuthProvider>
+            <I18nextProvider i18n={i18next}>
+              <BrandThemeProvider>
+                <PlatformProvider platform={EnumsPlatform.Nodifi}>
+                  <NotificationsProvider>
+                    <LayoutProvider>
+                      <MainRoutesProvider queryClient={queryClient} />
+                    </LayoutProvider>
+                  </NotificationsProvider>
+                </PlatformProvider>
+              </BrandThemeProvider>
+            </I18nextProvider>
+          </AuthProvider>
+        </QueryClientProvider>
+      </LocalizationProvider>
+    </NuqsAdapter>
   );
 };
 

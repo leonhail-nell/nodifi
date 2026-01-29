@@ -131,11 +131,10 @@ describe(GetApplicationsController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'ownerUserFilter.0',
-                'ownerUserFilter.1',
+                'ownerUserFilter',
                 'lenders',
-                'product.0',
-                'statuses.0',
+                'product',
+                'statuses',
                 'requiredLoanAmountMax',
                 'dateFrom',
                 'dateTo',
@@ -231,7 +230,7 @@ describe(GetApplicationsController::class, function () {
             headers: $this->authenticateAsActor(),
         )
             ->assertUnprocessable()
-            ->assertValidationFields('ownerUserFilter.1');
+            ->assertValidationFields('ownerUserFilter');
     });
 
     it('will filter for different lenders if passed in', function () {
@@ -360,5 +359,107 @@ describe(GetApplicationsController::class, function () {
 
         date_default_timezone_set($originalTz);
         config(['app.timezone' => $originalTz]);
+    });
+
+    it('can filter archived applications', function () {
+        $this->actor = $this->resolveActor('group_app_manager');
+
+        Application::factory()
+            ->count(3)
+            ->withLoan()
+            ->draft()
+            ->create([
+                'archived_at' => now(),
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        Application::factory()
+            ->count(2)
+            ->withLoan()
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.index'),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('meta.total'))
+                ->toBe(2)
+            );
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'archived' => true,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('meta.total'))
+                ->toBe(5)
+            );
+    });
+
+    it('can combine archived filter with other filters', function () {
+        $this->actor = $this->resolveActor('group_app_manager');
+
+        Application::factory()
+            ->count(2)
+            ->withLoan([
+                'product_type' => ProductType::ConsumerLoan,
+            ])
+            ->draft()
+            ->create([
+                'archived_at' => now(),
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        Application::factory()
+            ->count(3)
+            ->withLoan([
+                'product_type' => ProductType::ChattelMortgageSSA,
+            ])
+            ->draft()
+            ->create([
+                'archived_at' => now(),
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        Application::factory()
+            ->count(2)
+            ->withLoan([
+                'product_type' => ProductType::ConsumerLoan,
+            ])
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'archived' => true,
+                'product' => [ListProduct::ConsumerLoan->value],
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('meta.total'))
+                ->toBe(4)
+            );
+    });
+
+    it('validates archived parameter', function () {
+        $this->actor = $this->resolveActor('user');
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'archived' => 'invalid-boolean',
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('archived');
     });
 });

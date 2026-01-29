@@ -1,5 +1,4 @@
-export { FilterAutocomplete } from './FilterAutocomplete.component';
-export { FilterCheckbox } from './FilterCheckbox.component';
-export { FilterDateRange } from './FilterDateRange.component';
-export { FilterField } from './FilterField.component';
+export { DealsFilterSidebar, dealsFilterSerializer, type DealsFilterState } from './DealsFilterSidebar.component';
+export type { DealsFilterErrors } from './DealsFilterSidebar.component';
+export { dealsQueryState, type DealsFilterOption } from './DealsFilterSidebar.config';
 export { FilterSidebar } from './FilterSidebar.component';

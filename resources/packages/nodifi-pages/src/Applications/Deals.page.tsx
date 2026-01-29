@@ -2,61 +2,39 @@ import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
 import {
   DealsContent,
-  dealsFilterConfig,
-  FilterSidebar,
+  dealsFilterSerializer,
+  DealsFilterSidebar,
+  dealsQueryState,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  useAccessibleUsers,
   useApiValidationErrors,
   useApplicationsInfinite,
-  useFilterParams,
-  useLenders,
+  useDebounce,
   ViewOption,
+  type DealsFilterErrors,
 } from '@nodifi/ui';
-import { useCallback, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useQueryStates } from 'nuqs';
+import { useMemo, useState } from 'react';
 
 const Deals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
   const [view, setView] = useState<ViewOption>('recently_viewed');
-  const { filters } = useFilterParams(dealsFilterConfig);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [filters, setFilters] = useQueryStates(dealsQueryState);
 
-  const { data: usersData, isLoading: usersLoading } = useAccessibleUsers({
-    canOwnApplications: true,
-  });
-
-  const { data: lendersData, isLoading: lendersLoading } = useLenders();
-
-  const search = searchParams.get('search') || '';
-
-  const updateSearch = useCallback(
-    (newSearch: string) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (newSearch) {
-          next.set('search', newSearch);
-        } else {
-          next.delete('search');
-        }
-        return next;
-      });
-    },
-    [setSearchParams]
-  );
+  const debouncedFilters = useDebounce(filters, 400);
 
   const {
     data: applicationsData,
     fetchNextPage,
     hasNextPage,
+    isPending,
     isFetchingNextPage,
     isFetching,
     error,
   } = useApplicationsInfinite({
-    filters,
-    search,
+    filters: dealsFilterSerializer(debouncedFilters),
     rowsPerPage: 20,
     view,
   });
@@ -67,23 +45,7 @@ const Deals = () => {
 
   const total = applicationsData?.pages[0]?.meta?.total ?? 0;
 
-  const filterErrors = useApiValidationErrors(error);
-
-  const userOptions = useMemo(() => {
-    if (!usersData?.data) return [];
-    return usersData.data.map((user) => ({
-      id: String(user.id),
-      label: user.name || user.email,
-    }));
-  }, [usersData]);
-
-  const lenderOptions = useMemo(() => {
-    if (!lendersData) return [];
-    return lendersData.map((lender) => ({
-      id: lender.slug,
-      label: lender.name,
-    }));
-  }, [lendersData]);
+  const filterErrors = useApiValidationErrors<DealsFilterErrors>(error);
 
   return (
     <PageContainer size={false}>
@@ -121,33 +83,21 @@ const Deals = () => {
             <DealsContent
               data={flattenedApplications}
               total={total}
-              isLoading={isFetching}
+              isPending={isPending}
+              isFetching={isFetching}
               isFetchingNextPage={isFetchingNextPage}
               hasNextPage={hasNextPage ?? false}
               fetchNextPage={fetchNextPage}
-              searchTerm={search}
-              onSearchChange={updateSearch}
               searchable
               view={view}
               onViewChange={setView}
+              searchTerm={filters.filter ?? ''}
+              onSearchChange={(value) => setFilters({ filter: value || null })}
             />
           </PageContent>
         </Stack>
 
-        <FilterSidebar
-          config={dealsFilterConfig}
-          dynamicOptions={{
-            assignedTo: userOptions,
-            lender: lenderOptions,
-          }}
-          isLoading={{
-            assignedTo: usersLoading,
-            lender: lendersLoading,
-          }}
-          isOpen={isFilterSidebarOpen}
-          onOpenChange={setIsFilterSidebarOpen}
-          errors={filterErrors}
-        />
+        <DealsFilterSidebar isOpen={isFilterSidebarOpen} onOpenChange={setIsFilterSidebarOpen} errors={filterErrors} />
       </Stack>
     </PageContainer>
   );

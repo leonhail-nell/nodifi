@@ -1311,6 +1311,12 @@ class Application extends Model
             ->whereNotNull('archived_at');
     }
 
+    public function scopeWithoutArchived(Builder $query): void
+    {
+        $query
+            ->whereNull('archived_at');
+    }
+
     public function scopeActive(Builder $query): void
     {
         $query
