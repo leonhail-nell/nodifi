@@ -13,6 +13,7 @@ use App\Enums\TermSlug;
 use App\Exceptions\ApplicationException;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Concerns\HasScratchpad;
 use App\Models\Crm\RelatedContact;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\Step;
@@ -87,6 +88,7 @@ class Application extends Model
 {
     use CastsEnums;
     use HasFactory;
+    use HasScratchpad;
     use HasSnowflakes;
     use LogsActivity;
 

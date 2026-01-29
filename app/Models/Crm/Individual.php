@@ -13,6 +13,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Concerns\HasScratchpad;
 use App\Models\Crm;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -42,6 +43,7 @@ class Individual extends Model
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\IndividualFactory> */
     use HasFactory;
 
+    use HasScratchpad;
     use HasSnowflakes;
     use SoftDeletes;
 

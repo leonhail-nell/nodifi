@@ -55,7 +55,10 @@ use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageControlle
 use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\Crm\Collections\Http\Controllers as Collections;
 use App\Crm\Deals\Http\Controllers as Deals;
+use App\Crm\Enums\ScratchpadEntityType;
+use App\Crm\Http\Controllers as Crm;
 use App\Crm\Http\Middleware\AuthorizeCrmEntity;
+use App\Crm\Http\Middleware\AuthorizeScratchpadEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\Crm\Individuals\Http\Controllers as Individuals;
 use App\Crm\Organisations\Http\Controllers as Organisations;
@@ -703,7 +706,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('relationships/add-individual', Individuals\AddIndividualRelationshipController::class)->name('relationships.add-individual');
                 Route::post('relationships/add-organisation', Individuals\AddOrganisationRelationshipController::class)->name('relationships.add-organisation');
                 Route::post('relationships/remove-relationship', Individuals\RemoveRelationshipController::class)->name('relationships.remove-relationship');
-                
+
                 Route::prefix('marketing')->name('marketing.')->group(function () {
                     Route::get('/', Individuals\GetMarketingController::class)->name('show');
                     Route::post('toggle-consent', Individuals\ToggleMarketingConsentController::class)->name('toggle-consent');
@@ -1040,6 +1043,15 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
     Route::get('formulas', GetFormulasController::class)->name('formulas.index');
+
+    Route::prefix('scratchpad/{scratchpadEntity}/{id}')
+        ->name('scratchpad.')
+        ->where(['scratchpadEntity' => ScratchpadEntityType::routePattern()])
+        ->middleware(AuthorizeScratchpadEntity::class)
+        ->group(function () {
+            Route::get('/', Crm\GetScratchpadController::class)
+                ->name('show');
+        });
 
     Route::middleware(EnsureFeaturesAreActive::using(NodifiInsights::class))->prefix('insights')->name('insights.')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {

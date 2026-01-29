@@ -82,6 +82,7 @@ class AppServiceProvider extends ServiceProvider
                 ->toArray(),
             'individuals' => Individual::class,
             'organisations' => Organisation::class,
+            'collections' => Collection::class,
         ]);
 
         $this->registerCustomPolicies();

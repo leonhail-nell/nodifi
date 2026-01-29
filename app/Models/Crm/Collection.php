@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Crm;
 
 use App\Models\Application\Group;
+use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -24,6 +25,7 @@ class Collection extends Model
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\CollectionFactory> */
     use HasFactory;
 
+    use HasScratchpad;
     use HasSnowflakes;
     use SoftDeletes;
 

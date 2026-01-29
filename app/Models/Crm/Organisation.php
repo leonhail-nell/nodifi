@@ -16,6 +16,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Kind;
 use App\Models\Application\Note;
 use App\Models\Application\Part;
+use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
@@ -44,6 +45,7 @@ class Organisation extends Model
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\OrganisationFactory> */
     use HasFactory;
 
+    use HasScratchpad;
     use HasSnowflakes;
     use SoftDeletes;
 

@@ -25,7 +25,7 @@ class AuthorizeApplicationForms
         'api.v2.applications.customer.document-collection.finish',
     ];
 
-    public function __invoke(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next)
     {
         /** @var \App\Models\Application\Application|null $application */
         $application = $request->route('application');

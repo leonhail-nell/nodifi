@@ -47,6 +47,7 @@ class Note extends Model
     public $casts = [
         'id' => 'string',
         'public' => 'bool',
+        'is_scratchpad' => 'bool',
     ];
 
     /** @var list<string> */
@@ -58,6 +59,8 @@ class Note extends Model
         'content',
         'subject',
         'public',
+        'is_scratchpad',
+        'updated_by_id',
     ];
 
     /**
@@ -146,6 +149,11 @@ class Note extends Model
     public function scopePublic(Builder $query): void
     {
         $query->where('public', true);
+    }
+
+    public function scopeScratchpad(Builder $query): void
+    {
+        $query->where('is_scratchpad', true);
     }
 
     public function setHtmlContentAttribute(string $value)

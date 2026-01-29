@@ -146,10 +146,11 @@ it('returns 404 when note belongs to different organisation', function () {
         ->ownedByBrokerGroup($this->brokerGroup)
         ->create();
 
-    $note = Note::factory()->create([
-        'organisation_id' => $otherOrganisation->id,
-        'updated_by_id' => User::factory(),
-    ]);
+    $note = Note::factory()
+        ->forOrganisation($otherOrganisation)
+        ->create([
+            'updated_by_id' => User::factory(),
+        ]);
 
     actingAs($this->user)
         ->getJson(route('api.v2.organisations.notes.show', [
