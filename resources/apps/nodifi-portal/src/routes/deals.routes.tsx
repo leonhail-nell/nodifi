@@ -9,7 +9,7 @@ export const dealsRoutes = (): RouteObject[] => [
     children: [
       {
         index: true,
-        lazy: async () => await import('@nodifi/pages/NewCRM/Deals/Deals.page').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/Applications/Deals.page').then(convertModule()),
       },
     ],
   },

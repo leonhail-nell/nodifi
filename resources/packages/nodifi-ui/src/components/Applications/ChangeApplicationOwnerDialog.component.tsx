@@ -10,6 +10,7 @@ import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const ChangeApplicationOwnerDialog = ({ application, ownerId }: { application?: string; ownerId?: string }) => {
+  const [, close, isOpen] = useModal(Modal.ChangeApplicationOwnerDialog);
   const { data: assignees, isFetching: isFetchingAssignees } = useGetAvailableOwners({ application });
   const { addNotification } = useNotifications();
   const { mutate: changeApplicationOwner, isPending } = useChangeApplicationOwner();
@@ -31,7 +32,6 @@ export const ChangeApplicationOwnerDialog = ({ application, ownerId }: { applica
     control,
   } = methods;
 
-  const [, close, isOpen] = useModal(Modal.ChangeApplicationOwnerDialog);
   const assignedTo = useWatch({
     control,
     name: 'assignTo',

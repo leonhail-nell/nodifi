@@ -8,10 +8,10 @@ import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
 import { useModal } from '../../hooks';
-import { TableActions } from '../NewCRM/TableActions.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
+import { TableActions } from '../common/TableActions.component';
 import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
 
 export const IndividualsList = ({

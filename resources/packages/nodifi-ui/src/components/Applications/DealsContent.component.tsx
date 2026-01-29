@@ -1,3 +1,4 @@
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
@@ -5,13 +6,20 @@ import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router';
+import { Modal } from '../../constants';
+import { useBulkArchiveApplications } from '../../hooks/Applications/useBulkArchiveApplications';
+import { useDuplicateApplication } from '../../hooks/Applications/useDuplicateApplication';
+import { useModal } from '../../hooks/useModal';
+import { useNotifications } from '../../providers';
+import { ChangeApplicationOwnerDialog } from '../Applications/ChangeApplicationOwnerDialog.component';
 import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
-import { TableActions } from './TableActions.component';
+import { NodifiTableSearch, ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
+import { TableActions } from '../common/TableActions.component';
+import { BulkEditApplicationsDialog } from './BulkEditApplicationsDialog.component';
 
 interface DealsContentProps {
   data: App.Data.Applications.ApplicationRowData[];
@@ -23,6 +31,8 @@ interface DealsContentProps {
   searchTerm: string;
   onSearchChange: (term: string) => void;
   searchable?: boolean;
+  view?: ViewOption;
+  onViewChange?: (view: ViewOption) => void;
 }
 
 export const DealsContent = ({
@@ -35,27 +45,82 @@ export const DealsContent = ({
   searchTerm,
   onSearchChange,
   searchable = false,
+  view,
+  onViewChange,
 }: DealsContentProps) => {
   const navigate = useNavigate();
+  const { addNotification } = useNotifications();
 
   const [selectAll, setSelectAll] = useState(false);
   const [selectedApplications, setSelectedApplications] = useState<App.Data.Applications.ApplicationRowData[]>([]);
+  const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationRowData | null>(null);
+  const [openChangeApplicationOwnerDialog] = useModal(Modal.ChangeApplicationOwnerDialog);
+  const [openBulkEditApplicationsDialog] = useModal(Modal.BulkEditApplicationsDialog);
+  const { mutate: duplicateApplication } = useDuplicateApplication();
+  const { mutate: bulkArchive } = useBulkArchiveApplications();
+  const { ref: inViewRef, inView } = useInView();
 
   const columnHelper = createColumnHelper<App.Data.Applications.ApplicationRowData>();
 
-  const { ref: inViewRef, inView } = useInView();
-
-  const handleClickRow = useCallback(
+  const handleClickApplication = useCallback(
     (application: App.Data.Applications.ApplicationRowData) => navigate(`/v2/applications/${application.guid}`),
     [navigate]
   );
 
-  const handleChangeAssignee = useCallback((application: App.Data.Applications.ApplicationRowData) => {
-    console.log('Change Assignee for application:', application);
-  }, []);
+  const handleChangeAssignee = useCallback(
+    (application: App.Data.Applications.ApplicationRowData) => {
+      setSelectedApplication(application);
+      openChangeApplicationOwnerDialog();
+    },
+    [openChangeApplicationOwnerDialog]
+  );
 
-  const handleDuplicate = useCallback((application: App.Data.Applications.ApplicationRowData) => {
-    console.log('Duplicate application:', application);
+  const handleDuplicateApplication = useCallback(
+    (application: App.Data.Applications.ApplicationRowData) => {
+      duplicateApplication(
+        { application: application.guid },
+        {
+          onSuccess: () => {
+            addNotification({
+              title: 'Application was successfully duplicated.',
+              severity: 'success',
+            });
+          },
+          onError: () => {
+            addNotification({
+              title: 'Error updating application owner.',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    },
+    [addNotification, duplicateApplication]
+  );
+
+  const handleBulkArchive = useCallback(() => {
+    const guids = selectedApplications.map((app) => app.guid);
+    bulkArchive(
+      { applications: guids },
+      {
+        onSuccess: (data) => {
+          addNotification({
+            title: `${data.archived} application(s) archived`,
+            severity: 'success',
+          });
+          setSelectedApplications([]);
+          setSelectAll(false);
+        },
+        onError: () => {
+          addNotification({ title: 'Failed to archive applications', severity: 'error' });
+        },
+      }
+    );
+  }, [selectedApplications, bulkArchive, addNotification]);
+
+  const handleBulkEditSuccess = useCallback(() => {
+    setSelectedApplications([]);
+    setSelectAll(false);
   }, []);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -120,7 +185,7 @@ export const DealsContent = ({
         getMenuItems: (deal) => [
           {
             title: 'View',
-            onClick: () => handleClickRow(deal),
+            onClick: () => handleClickApplication(deal),
           },
           {
             title: 'Change Assignee',
@@ -128,12 +193,12 @@ export const DealsContent = ({
           },
           {
             title: 'Duplicate',
-            onClick: () => handleDuplicate(deal),
+            onClick: () => handleDuplicateApplication(deal),
           },
         ],
       }),
     ],
-    [columnHelper, handleChangeAssignee, handleClickRow, handleDuplicate]
+    [columnHelper, handleChangeAssignee, handleClickApplication, handleDuplicateApplication]
   );
 
   if (data && data.length > 0) {
@@ -158,7 +223,15 @@ export const DealsContent = ({
   return (
     <Stack direction={'row'} height={'100%'}>
       <Stack direction={'column'} flexGrow={1} height={'100%'} minWidth={0}>
-        {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={onSearchChange} onSearch={handleSearch} />}
+        {searchable && (
+          <NodifiTableSearch
+            searchTerm={searchTerm}
+            onChange={onSearchChange}
+            onSearch={handleSearch}
+            view={view}
+            onViewChange={onViewChange}
+          />
+        )}
 
         <NodifiTable
           data={data}
@@ -177,17 +250,22 @@ export const DealsContent = ({
         <TableActions
           primaryAction={{
             text: 'Edit',
-            onClick: () => true,
-            buttonProps: { variant: 'light', color: 'primary', disabled: true },
+            onClick: openBulkEditApplicationsDialog,
+            buttonProps: {
+              variant: 'light',
+              color: 'primary',
+              startIcon: <EditOutlined />,
+              disabled: selectedApplications.length === 0,
+            },
           }}
           secondaryAction={{
             text: 'Archive',
-            onClick: () => true,
+            onClick: handleBulkArchive,
             buttonProps: {
               variant: 'light',
               color: 'warning',
               startIcon: <Inventory2Outlined />,
-              disabled: true,
+              disabled: selectedApplications.length === 0,
             },
           }}
           itemsSelected={selectedApplications.length}
@@ -197,6 +275,12 @@ export const DealsContent = ({
             onClick: () => setSelectAll(!selectAll),
           }}
         />
+
+        <ChangeApplicationOwnerDialog
+          application={selectedApplication?.guid || ''}
+          ownerId={selectedApplication?.owner?.id || ''}
+        />
+        <BulkEditApplicationsDialog applications={selectedApplications} onSuccess={handleBulkEditSuccess} />
       </Stack>
     </Stack>
   );

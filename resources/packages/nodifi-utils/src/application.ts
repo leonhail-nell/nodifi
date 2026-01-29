@@ -20,6 +20,7 @@ export const fetchApplicationType = async ({ queryClient, application }: Applica
   >({
     queryKey: ['applications', application, 'details'],
     queryFn: () => clientApi.get(`applications/${application}`),
+    staleTime: 0, // Always refetch to ensure application views are logged
   });
 
   return {

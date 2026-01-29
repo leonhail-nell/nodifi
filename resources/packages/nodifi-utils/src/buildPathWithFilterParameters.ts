@@ -18,7 +18,8 @@ export const buildPathWithFilterParameters = <T extends FiltersType, H>(
   filters?: T,
   searchTerm?: string,
   order?: H,
-  orderKey?: string
+  orderKey?: string,
+  view?: 'all' | 'recently_viewed'
 ) => {
   const params = new URLSearchParams();
 
@@ -47,6 +48,10 @@ export const buildPathWithFilterParameters = <T extends FiltersType, H>(
   if (order && orderKey) {
     params.set('order', order === 'asc' ? '0' : '1');
     params.set('sort', orderKey);
+  }
+
+  if (view) {
+    params.set('view', view);
   }
 
   if (params.size === 0) return basePath;

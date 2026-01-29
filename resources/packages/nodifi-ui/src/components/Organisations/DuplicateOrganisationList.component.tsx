@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { TableActions } from '../NewCRM/TableActions.component';
+import { TableActions } from '../common/TableActions.component';
 
 interface DuplicateOrganisationListProps {
   searchable: boolean;

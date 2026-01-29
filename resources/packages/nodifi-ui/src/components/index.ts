@@ -633,6 +633,8 @@ export { IntegrationSettingsForm } from './IntegrationSettings/IntegrationSettin
 export { IntegrationTable } from './IntegrationSettings/IntegrationTable.component';
 
 // New CRM components
+export { BulkEditApplicationsDialog } from './Applications/BulkEditApplicationsDialog.component';
+export { DealsContent } from './Applications/DealsContent.component';
 export { EditEnquirySummaryDrawer } from './Applications/Summary/EditEnquirySummaryDrawer.component';
 export { EnquirySummaryContent } from './Applications/Summary/EnquirySummaryContent.component';
 export { OpportunitySummaryContent } from './Applications/Summary/OpportunitySummaryContent.component';
@@ -642,6 +644,7 @@ export { CreateOrEditNoteDrawer } from './common/CreateOrEditNoteDrawer.componen
 export { DetailsPageTitle } from './common/DetailsPageTitle.component';
 export { NotesTable } from './common/NotesTable.component';
 export { RelationshipsListView } from './common/RelationshipsListView.component';
+export { TableActions } from './common/TableActions.component';
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';
@@ -662,7 +665,6 @@ export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
 export { CreateDealForm } from './NewCRM/CreateDealForm.component';
 export { DealDataContent } from './NewCRM/DealDataContent.component';
-export { DealsContent } from './NewCRM/DealsContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
@@ -670,7 +672,6 @@ export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerConten
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
-export { TableActions } from './NewCRM/TableActions.component';
 export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';
 export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';
@@ -878,7 +879,7 @@ export { createActionDisplayColumn } from './common/NodifiTable/helpers/createAc
 export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createActionsDisplayColumn';
 export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
 export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
-export { NodifiTableSearch } from './common/NodifiTable/NodifiTableSearch.component';
+export { NodifiTableSearch, type ViewOption } from './common/NodifiTable/NodifiTableSearch.component';
 
 // common > icons components
 

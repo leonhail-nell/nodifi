@@ -13,12 +13,14 @@ import {
   useApplicationsInfinite,
   useFilterParams,
   useLenders,
+  ViewOption,
 } from '@nodifi/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 const Deals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
+  const [view, setView] = useState<ViewOption>('recently_viewed');
   const { filters } = useFilterParams(dealsFilterConfig);
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -56,6 +58,7 @@ const Deals = () => {
     filters,
     search,
     rowsPerPage: 20,
+    view,
   });
 
   const flattenedApplications = useMemo(() => {
@@ -125,6 +128,8 @@ const Deals = () => {
               searchTerm={search}
               onSearchChange={updateSearch}
               searchable
+              view={view}
+              onViewChange={setView}
             />
           </PageContent>
         </Stack>

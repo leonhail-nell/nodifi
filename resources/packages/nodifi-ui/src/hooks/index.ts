@@ -33,7 +33,9 @@ export { useApplicationAttribution } from './Applications/useApplicationAttribut
 export { useApplicationDetails } from './Applications/useApplicationDetails';
 export { useApplicationQuote } from './Applications/useApplicationQuote';
 export { useApplicationQuotes } from './Applications/useApplicationQuotes';
-export { useApplicationsInfinite } from './Applications/useApplicationsInfinite';
+export { useApplicationsInfinite, type ApplicationView } from './Applications/useApplicationsInfinite';
+export { useBulkArchiveApplications } from './Applications/useBulkArchiveApplications';
+export { useBulkAssignApplications } from './Applications/useBulkAssignApplications';
 export { useCalculatedLoanFields } from './Applications/useCalculatedLoanFields';
 export { useChangeApplicationOwner } from './Applications/useChangeApplicationOwner';
 export { useChangeApplicationStatus } from './Applications/useChangeApplicationStatus';

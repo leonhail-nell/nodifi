@@ -3,6 +3,7 @@ import { Order } from '../types';
 import { usePaginated } from './usePaginated';
 
 export type SortableFields = 'created_at' | 'updated_at';
+export type ApplicationView = 'all' | 'recently_viewed';
 
 export type ApplicationFilter = {
   statuses: {
@@ -82,15 +83,14 @@ export const useApplications = (
     searchTerm?: string;
     order?: Order;
     orderKey?: SortableFields;
+    view?: ApplicationView;
   }
 ) => {
-  let path = 'applications';
-
-  const { filters, searchTerm, order, orderKey } = options || {};
+  const { filters, searchTerm, order, orderKey, view } = options || {};
 
   return usePaginated<App.Data.Applications.ApplicationRowData>(
-    buildPathWithFilterParameters(path, filters, searchTerm, order, orderKey),
-    ['applications', page, rows, filters, searchTerm, order, orderKey],
+    buildPathWithFilterParameters('applications', filters, searchTerm, order, orderKey, view),
+    ['applications', page, rows, filters, searchTerm, order, orderKey, view],
     page,
     rows
   );

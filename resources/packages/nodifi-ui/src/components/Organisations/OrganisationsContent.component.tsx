@@ -12,7 +12,7 @@ import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/create
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
-import { TableActions } from '../NewCRM/TableActions.component';
+import { TableActions } from '../common/TableActions.component';
 import { ArchiveOrganisationDialog } from './ArchiveOrganisationDialog.component';
 
 export const OrganisationsContent = ({ searchable = false }: { searchable: boolean }) => {
