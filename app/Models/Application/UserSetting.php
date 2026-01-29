@@ -32,6 +32,8 @@ class UserSetting extends Model
     public static $excludeFromSchemaAttributes = [
         'settingable_type',
         'api_rate_limit',
+        'introducer_email',
+        'introducer_phone',
     ];
 
     /** @var list<string> */
@@ -68,6 +70,8 @@ class UserSetting extends Model
         'introducer',
         'introducer_support',
         'api_rate_limit',
+        'introducer_email',
+        'introducer_phone',
     ];
 
     /**
@@ -115,6 +119,8 @@ class UserSetting extends Model
         'asset_broker' => 'integer',
         'restrict_to_lightning_lenders' => 'array',
         'api_rate_limit' => 'integer',
+        'introducer_email' => 'string',
+        'introducer_phone' => 'string',
     ];
 
     public static function foreignKeyName()

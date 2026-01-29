@@ -92,6 +92,14 @@ class Organisation extends Model
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     */
+    public function introducerGroup(): BelongsTo
+    {
+        return $this->belongsTo(Group::class, 'introducer_group_id');
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
      */
     public function primaryBusinessLocation(): BelongsTo
@@ -149,13 +157,6 @@ class Organisation extends Model
     public function isSupplier(): bool
     {
         // TODO: Is on an application, as a contact, with a role of "Supplier".
-        // This relationship does not exist yet.
-        return false;
-    }
-
-    public function isIntroducer(): bool
-    {
-        // TODO: Is linked to an introducer group.
         // This relationship does not exist yet.
         return false;
     }
@@ -290,6 +291,14 @@ class Organisation extends Model
         return $query->whereNotIn('id', $organisations->pluck('id'));
     }
 
+    public function isIntroducer(): bool
+    {
+        // The organisation should display introducer information if they have
+        // any historical data relating to introduced deals available. That
+        // is, it is attached to an introducer group.
+        return filled($this->introducerGroup);
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<truthy-string, never>
      */
@@ -327,5 +336,17 @@ class Organisation extends Model
     protected function organisationType(): Attribute
     {
         return Attribute::get(fn () => Kinds\Business::from($this->kind_id));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enum\IntroducerAgreementType|null, never>
+     */
+    protected function introducerAgreementType(): Attribute
+    {
+        return Attribute::get(fn ($value) => match (true) {
+            is_null($this->introducerGroup) => IntroducerAgreementType::None,
+            $this->introducerGroup->usesAfx() => IntroducerAgreementType::AFX,
+            default => IntroducerAgreementType::tryFromNull($value),
+        });
     }
 }

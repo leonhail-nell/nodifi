@@ -112,7 +112,7 @@ it('updates an organisation successfully', function () {
         ->abn_registration_date->format('Y-m-d')->toBe('2022-01-01')
         ->gst_registration_date->format('Y-m-d')->toBe('2023-01-01')
         ->business_background->toBe('Updated background')
-        ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
+        ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
         ->introducer_category->toBe(IntroducerCategory::Other)
         ->introducer_other_category->toBe('Custom Category')
         ->introducer_primary_email->toBe('new.primary@updated.com')

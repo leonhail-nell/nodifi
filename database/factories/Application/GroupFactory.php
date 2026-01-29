@@ -32,6 +32,7 @@ class GroupFactory extends Factory
     public function afx()
     {
         return $this->state([
+            'crm' => null,
             'platform' => Platform::Afx,
         ]);
     }

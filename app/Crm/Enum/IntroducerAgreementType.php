@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Enum;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -12,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum IntroducerAgreementType: string
 {
+    use TriesFromNull;
+
     case None = 'None';
 
     case AFX = 'AFX';
@@ -19,4 +22,9 @@ enum IntroducerAgreementType: string
     case PrivatePaid = 'Private - Paid';
 
     case PrivateUnpaid = 'Private - Unpaid';
+
+    public function isIntroducer(): bool
+    {
+        return $this !== self::None;
+    }
 }

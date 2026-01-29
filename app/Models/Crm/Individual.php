@@ -18,6 +18,7 @@ use App\Models\Crm;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -37,6 +38,8 @@ use Illuminate\Support\Str;
  * @property \App\Models\Application\Group $owningBrokerGroup
  * @property-read string $display_name
  * @property-read bool $is_archived
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Group> $introducer_groups
+ * @property-read \App\Models\Application\Group|null $sole_trader_introducer_group
  */
 class Individual extends Model
 {
@@ -78,6 +81,14 @@ class Individual extends Model
     public function owningBrokerGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\User, $this>
+     */
+    public function introducerUsers(): HasMany
+    {
+        return $this->hasMany(User::class);
     }
 
     /**
@@ -334,11 +345,57 @@ class Individual extends Model
         return $query->whereNotIn('id', $individuals->pluck('id'));
     }
 
+    public function isIntroducer(): bool
+    {
+        // The individual should display introducer information if they have
+        // any data historical relating to introduced deals available. That
+        // is, they are attached to any introducer group through a user.
+        return filled($this->introducerUsers);
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {
         return Attribute::get(fn () => filled($this->archived_at));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<array-key, \App\Models\Application\Group|null>, never>
+     */
+    protected function introducerGroups(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->loadMissing('introducerUsers.defaultGroup.introducerOrganisations')
+            ->introducerUsers
+            ->map->defaultGroup
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Models\Application\Group|null, never>
+     */
+    protected function soleTraderIntroducerGroup(): Attribute
+    {
+        // If this individual has operated as a sole trader intoducer, they
+        // will be related to an introducer group that does not have
+        // an attached organisation.
+        return Attribute::get(fn () => $this
+            ->introducer_groups
+            ->first(fn ($group) => $group?->introducerOrganisations->isEmpty() ?: false)
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enum\IntroducerAgreementType|null, never>
+     */
+    protected function introducerAgreementType(): Attribute
+    {
+        return Attribute::get(fn ($value) => match (true) {
+            blank($this->introducerUsers) || ! $this->is_sole_trader => IntroducerAgreementType::None,
+            $this->sole_trader_introducer_group?->usesAfx() => IntroducerAgreementType::AFX,
+            default => IntroducerAgreementType::tryFromNull($value),
+        });
     }
 }

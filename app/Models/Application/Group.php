@@ -240,6 +240,22 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Organisation, $this>
+     */
+    public function organisations(): HasMany
+    {
+        return $this->hasMany(Organisation::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Organisation, $this>
+     */
+    public function introducerOrganisations(): HasMany
+    {
+        return $this->hasMany(Organisation::class, 'introducer_group_id');
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
      */
     public function parent(): BelongsTo
@@ -332,14 +348,6 @@ class Group extends Model implements LodataReadonly
     public function individuals(): HasMany
     {
         return $this->hasMany(Individual::class, 'owning_broker_group_id');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Organisation, $this>
-     */
-    public function organisations(): HasMany
-    {
-        return $this->hasMany(Organisation::class, 'owning_broker_group_id');
     }
 
     /**
