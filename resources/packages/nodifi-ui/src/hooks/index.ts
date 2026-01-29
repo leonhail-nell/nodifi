@@ -388,6 +388,7 @@ export { useGetIndividualMarketing } from './useGetIndividualMarketing';
 export { useToggleMarketingConsent } from './useToggleMarketingConsent';
 export { useToggleStayingInTouch } from './useToggleStayingInTouch';
 
+export { useIndividualsInfinite, type IndividualView } from './Individuals/useIndividualsInfinite';
 export { useAddGroupMember } from './useAddGroupMember';
 export { useAddOrganisationKeyContact } from './useAddOrganisationKeyContact';
 export { useAddRelationship } from './useAddRelationship';

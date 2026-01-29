@@ -855,8 +855,22 @@ export { DeleteDialog } from './common/DeleteDialog.component';
 export { ErrorBoundary } from './common/ErrorBoundary.component';
 export { ErrorDialog } from './common/ErrorDialog.component';
 export { FileNotAvailable } from './common/FileNotAvailable.component';
-export { DealsFilterSidebar, dealsFilterSerializer, dealsQueryState } from './common/FilterSidebar';
-export type { DealsFilterErrors, DealsFilterOption, DealsFilterState } from './common/FilterSidebar';
+export {
+  DealsFilterSidebar,
+  IndividualsFilterSidebar,
+  dealsFilterSerializer,
+  dealsQueryState,
+  individualsFilterSerializer,
+  individualsQueryState,
+} from './common/FilterSidebar';
+export type {
+  DealsFilterErrors,
+  DealsFilterOption,
+  DealsFilterState,
+  IndividualsFilterErrors,
+  IndividualsFilterOption,
+  IndividualsFilterState,
+} from './common/FilterSidebar';
 export { FilterSidebar } from './common/FilterSidebar/FilterSidebar.component';
 export { FormulaDrawer } from './common/FormulaDrawer.component';
 export { HandleViteModuleError } from './common/HandleViteModuleError.component';

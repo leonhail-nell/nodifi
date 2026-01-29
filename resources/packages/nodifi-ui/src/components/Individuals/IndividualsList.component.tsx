@@ -1,30 +1,49 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
-import SearchOutlined from '@mui/icons-material/SearchOutlined';
-import { Autocomplete, Box, Stack, TextField, Tooltip, Typography } from '@mui/material';
+import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
 import { useModal } from '../../hooks';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { NodifiTableSearch, ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { TableActions } from '../common/TableActions.component';
 import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
 
-export const IndividualsList = ({
-  individuals = [],
-  isLoading,
-  showSearchBar = true,
-  showCheckboxes = true,
-}: {
+interface IndividualsListProps {
   individuals: App.Crm.Individuals.Data.Responses.IndividualRowData[];
-  isLoading: boolean;
+  total?: number;
+  isPending: boolean;
+  isFetchingNextPage?: boolean;
+  hasNextPage?: boolean;
+  fetchNextPage?: () => void;
+  searchTerm?: string;
+  onSearchChange?: (term: string) => void;
+  view?: ViewOption;
+  onViewChange?: (view: ViewOption) => void;
   showSearchBar?: boolean;
   showCheckboxes?: boolean;
-}) => {
+  showTableActions?: boolean;
+}
+
+export const IndividualsList = ({
+  individuals = [],
+  total = 0,
+  isPending,
+  isFetchingNextPage = false,
+  hasNextPage = false,
+  fetchNextPage,
+  searchTerm = '',
+  onSearchChange = () => {},
+  showSearchBar = true,
+  showCheckboxes = true,
+  showTableActions = true,
+}: IndividualsListProps) => {
   const navigate = useNavigate();
   const [selectAll, setSelectAll] = useState(false);
   const [selectedIndividuals, setSelectedIndividuals] = useState<
@@ -32,11 +51,7 @@ export const IndividualsList = ({
   >([]);
   const [selectedIndividual, setSelectedIndividual] = useState<App.Crm.Individuals.Data.Responses.IndividualRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveIndividualDialog);
-
-  const isAllItemsSelected = useMemo(
-    () => selectedIndividuals.length === individuals.length && individuals.length > 0,
-    [selectedIndividuals, individuals]
-  );
+  const { ref: inViewRef, inView } = useInView();
 
   const selectionColumn = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.IndividualRowData, unknown>[]>(
     () => (showCheckboxes ? [createSelectionColumn()] : []),
@@ -129,27 +144,25 @@ export const IndividualsList = ({
     [columnHelper, handleClickIndividual, handleClickArchive, selectionColumn]
   );
 
+  const handleSearch = useCallback(
+    (term?: string) => {
+      if (term !== undefined) {
+        onSearchChange(term);
+      }
+    },
+    [onSearchChange]
+  );
+
+  useEffect(() => {
+    if (inView && hasNextPage && !isFetchingNextPage && fetchNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+
   return (
     <>
-      {showSearchBar && (
-        <Stack direction={'row'} spacing={2} mb={2} px={2}>
-          <Box width={300}>
-            <Autocomplete
-              value={'All Individuals'}
-              isOptionEqualToValue={(option, value) => value === option}
-              options={['All Individuals', 'All Introducers', 'Upcoming Birthdays']}
-              renderInput={(params) => <TextField {...params} placeholder="Select" />}
-            />
-          </Box>
-          <TextField
-            fullWidth
-            placeholder="Search this list"
-            onChange={() => true}
-            onKeyDown={(e) => e.key === 'Enter' && true}
-            slotProps={{ input: { startAdornment: <SearchOutlined sx={{ color: 'text.secondary' }} /> } }}
-          />
-        </Stack>
-      )}
+      {showSearchBar && <NodifiTableSearch searchTerm={searchTerm} onChange={onSearchChange} onSearch={handleSearch} />}
+
       <NodifiTable
         slotProps={{
           tableProps: {
@@ -160,30 +173,37 @@ export const IndividualsList = ({
         columns={columns}
         onChangeSelectedRows={setSelectedIndividuals}
         isSelectAll={selectAll}
-        isLoading={isLoading}
+        isLoading={isPending}
+        isFetchingNextPage={isFetchingNextPage}
+        onScrollEnd={fetchNextPage ? inViewRef : undefined}
         rowConfig={{
           onClickRow: (row: App.Crm.Individuals.Data.Responses.IndividualRowData) => handleClickIndividual(row),
         }}
       />
-      <TableActions
-        primaryAction={{
-          text: 'Edit',
-          onClick: () => true,
-          buttonProps: { variant: 'light', color: 'primary', disabled: true },
-        }}
-        secondaryAction={{
-          text: 'Archive',
-          onClick: () => true,
-          buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
-        }}
-        itemsSelected={selectedIndividuals.length}
-        selectAllAction={{
-          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${individuals.length} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: individuals.length === 0 },
-          onClick: () => setSelectAll(!selectAll),
-        }}
-      />
-      <ArchiveIndividualDialog individual={selectedIndividual} />
+
+      {showTableActions && (
+        <>
+          <TableActions
+            primaryAction={{
+              text: 'Edit',
+              onClick: () => true,
+              buttonProps: { variant: 'light', color: 'primary', disabled: true },
+            }}
+            secondaryAction={{
+              text: 'Archive',
+              onClick: () => true,
+              buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
+            }}
+            itemsSelected={selectedIndividuals.length}
+            selectAllAction={{
+              text: `${total === selectedIndividuals.length ? 'Unselect' : 'Select'} all ${total} items`,
+              buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
+              onClick: () => setSelectAll(!selectAll),
+            }}
+          />
+          <ArchiveIndividualDialog individual={selectedIndividual} />
+        </>
+      )}
     </>
   );
 };

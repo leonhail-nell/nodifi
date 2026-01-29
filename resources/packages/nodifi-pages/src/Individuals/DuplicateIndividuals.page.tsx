@@ -43,9 +43,10 @@ const DuplicateIndividuals = () => {
       <PageContent>
         <IndividualsList
           individuals={individuals}
-          isLoading={isFetchingDuplicates}
+          isPending={isFetchingDuplicates}
           showCheckboxes={false}
           showSearchBar={false}
+          showTableActions={false}
         />
       </PageContent>
     </PageContainer>

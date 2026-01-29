@@ -193,9 +193,9 @@ it('can filter for individuals created between certain dates', function () {
         );
 });
 
-it('can search for individuals by first name', function () {
+it('can filter for individuals by first name', function () {
     getJson(uri: route('api.v2.individuals.index', [
-        'search' => 'Mi',
+        'filter' => 'Mi',
     ]))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
@@ -206,9 +206,9 @@ it('can search for individuals by first name', function () {
         );
 });
 
-it('can search for individuals by last name', function () {
+it('can filter for individuals by last name', function () {
     getJson(uri: route('api.v2.individuals.index', [
-        'search' => 'will',
+        'filter' => 'will',
     ]))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
@@ -218,9 +218,9 @@ it('can search for individuals by last name', function () {
         );
 });
 
-it('can search for individuals by middle name', function () {
+it('can filter for individuals by middle name', function () {
     getJson(uri: route('api.v2.individuals.index', [
-        'search' => 'ame',
+        'filter' => 'ame',
     ]))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
@@ -230,9 +230,9 @@ it('can search for individuals by middle name', function () {
         );
 });
 
-it('can search for individuals by phone number', function () {
+it('can filter for individuals by phone number', function () {
     getJson(uri: route('api.v2.individuals.index', [
-        'search' => '112',
+        'filter' => '112',
     ]))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
@@ -242,9 +242,9 @@ it('can search for individuals by phone number', function () {
         );
 });
 
-it('can search for individuals by email', function () {
+it('can filter for individuals by email', function () {
     getJson(uri: route('api.v2.individuals.index', [
-        'search' => '@individual.test',
+        'filter' => '@individual.test',
     ]))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
@@ -256,9 +256,9 @@ it('can search for individuals by email', function () {
         );
 });
 
-it('can search archived users', function () {
+it('can filter archived users', function () {
     getJson(uri: route('api.v2.individuals.index', [
-        'search' => 'Harper',
+        'filter' => 'Harper',
         'showArchived' => true,
     ]))
         ->assertOk()

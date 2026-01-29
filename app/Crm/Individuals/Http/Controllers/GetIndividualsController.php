@@ -51,13 +51,13 @@ final readonly class GetIndividualsController
                     fn (Builder $query) => $query->where('created_at', '<=', $request->date('createdTo'))
                 )
                 ->when(
-                    $request->has('search'),
+                    $request->has('filter'),
                     fn (Builder $query) => $query->where(fn (Builder $query) => $query
-                        ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.strtolower($request->input('search', '')).'%')
-                        ->orWhereRaw('LOWER(middle_name) LIKE ?', '%'.strtolower($request->input('search', '')).'%')
-                        ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.strtolower($request->input('search', '')).'%')
-                        ->orWhereLike('phone', '%'.$request->input('search', '').'%')
-                        ->orWhereRaw('LOWER(email) LIKE ?', '%'.strtolower($request->input('search', '')).'%')
+                        ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                        ->orWhereRaw('LOWER(middle_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                        ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                        ->orWhereLike('phone', '%'.$request->input('filter', '').'%')
+                        ->orWhereRaw('LOWER(email) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
                     )
                 )
                 ->paginate(

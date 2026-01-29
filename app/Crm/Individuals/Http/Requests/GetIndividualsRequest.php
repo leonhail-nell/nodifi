@@ -20,7 +20,7 @@ class GetIndividualsRequest extends FormRequest
                 'nullable',
                 Rule::enum(IndividualListView::class),
             ],
-            'search' => [
+            'filter' => [
                 'nullable',
                 'string',
             ],
