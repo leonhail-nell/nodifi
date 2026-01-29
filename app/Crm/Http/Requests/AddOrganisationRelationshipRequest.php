@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Organisations\Http\Requests;
+namespace App\Crm\Http\Requests;
 
 use App\Crm\Enum\RelationshipType;
 use App\Models\Crm\Individual;

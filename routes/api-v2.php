@@ -699,7 +699,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
                 Route::get('relationships', Individuals\GetRelationshipsController::class)->name('relationships');
-
+                Route::get('relationships/applicable-relationships', Individuals\GetApplicableRelationshipsController::class)->name('relationships.applicable-relationships');
+                Route::post('relationships/add-individual', Individuals\AddIndividualRelationshipController::class)->name('relationships.add-individual');
+                Route::post('relationships/add-organisation', Individuals\AddOrganisationRelationshipController::class)->name('relationships.add-organisation');
+                Route::post('relationships/remove-relationship', Individuals\RemoveRelationshipController::class)->name('relationships.remove-relationship');
+                
                 Route::prefix('marketing')->name('marketing.')->group(function () {
                     Route::get('/', Individuals\GetMarketingController::class)->name('show');
                     Route::post('toggle-consent', Individuals\ToggleMarketingConsentController::class)->name('toggle-consent');

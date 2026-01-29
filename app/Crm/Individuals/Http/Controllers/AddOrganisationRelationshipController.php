@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Individuals\Http\Controllers;
+
+use App\Crm\Actions\SaveOrganisationRelationship;
+use App\Crm\Enum\RelationshipType;
+use App\Crm\Http\Requests\AddOrganisationRelationshipRequest;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
+use Illuminate\Validation\ValidationException;
+
+class AddOrganisationRelationshipController
+{
+    public function __invoke(
+        Individual $individual,
+        AddOrganisationRelationshipRequest $request,
+        SaveOrganisationRelationship $saveOrganisationRelationship,
+    ) {
+        $relatedEntity = Organisation::findOrFail($request->string('organisationId'));
+
+        $keyIndividuals = Individual::find($request->collect('keyIndividualIds'));
+
+        $relationship = RelationshipType::from($request->input('relationshipType'));
+
+        $kind = Kinds\Part::from($request->input('kind'));
+
+        $childrenIds = $relatedEntity
+            ->childParts
+            ->map->child_partable_id
+            ->all();
+
+        throw_unless(
+            condition: collect($keyIndividuals)
+                ->reject(fn ($keyIndividual) => in_array($keyIndividual->id, $childrenIds))
+                ->isEmpty(),
+            exception: ValidationException::withMessages([
+                'keyIndividuals' => 'Key individuals must have a direct relationship with the related organisation.',
+            ]),
+        );
+
+        throw_unless(
+            condition: in_array($kind, $relationship->toValidKinds($individual, $relatedEntity)),
+            exception: ValidationException::withMessages([
+                'kind' => 'Kind is not valid for this parent and child.',
+            ]),
+        );
+
+        match ($relationship) {
+            RelationshipType::ConnectedOrganisation => $saveOrganisationRelationship->asConnectedOrganisation(
+                organisation: $relatedEntity,
+                rootEntity: $individual,
+                kind: $kind,
+            ),
+            RelationshipType::RelatedEntity => $saveOrganisationRelationship->asRelatedEntity(
+                organisation: $relatedEntity,
+                rootEntity: $individual,
+                kind: $kind,
+                keyIndividuals: $keyIndividuals,
+            ),
+            RelationshipType::ProfessionalContact => $saveOrganisationRelationship->asProfessionalContact(
+                organisation: $relatedEntity,
+                rootEntity: $individual,
+                kind: $kind,
+                keyIndividuals: $keyIndividuals,
+            ),
+        };
+
+        return response()->noContent();
+    }
+}

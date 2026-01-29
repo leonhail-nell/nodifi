@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Individuals\Http\Controllers;
+
+use App\Crm\Http\Requests\RemoveRelationshipRequest;
+use App\Models\Application\Part;
+use App\Models\Crm\Individual;
+use Illuminate\Http\Response;
+use Illuminate\Validation\ValidationException;
+
+class RemoveRelationshipController
+{
+    public function __invoke(
+        Individual $individual,
+        RemoveRelationshipRequest $request,
+    ): Response {
+        $part = Part::findOrFail($request->string('partId'));
+
+        throw_if(
+            condition: $part->isKeyContact() && $part->priority === 1,
+            exception: ValidationException::withMessages([
+                'partId' => 'Cannot remove a primary contact relationship.',
+            ]),
+        );
+
+        throw_unless(
+            condition: $individual->parentParts->contains->hasKey($part->id)
+            || $individual->childParts->contains->hasKey($part->id),
+            exception: ValidationException::withMessages([
+                'partId' => 'Cannot remove a part that is not a direct relationship with the individual.',
+            ])
+        );
+
+        // If a key individual is supplied we remove it. Otherwise, we
+        // remove the entire relationship by deleting the part.
+        if ($request->has('keyIndividualId')) {
+            $part->update([
+                'metadata->keyIndividuals' => collect($part->metadata->keyIndividuals ?: [])
+                    ->diff([$request->input('keyIndividualId')])
+                    ->all(),
+            ]);
+        } else {
+            $part->delete();
+        }
+
+        return response()->noContent();
+    }
+}

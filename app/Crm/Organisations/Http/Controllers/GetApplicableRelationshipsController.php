@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Http\Controllers;
 
 use App\Crm\Enum\EntityType;
+use App\Crm\Http\Requests\GetApplicableRelationshipsRequest;
 use App\Crm\Organisations\Data\Responses\ApplicableRelationshipData;
-use App\Crm\Organisations\Http\Requests\GetApplicableRelationshipsRequest;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use Illuminate\Support\Facades\DB;

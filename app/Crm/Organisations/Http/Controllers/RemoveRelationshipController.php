@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Organisations\Http\Requests\RemoveRelationshipRequest;
+use App\Crm\Http\Requests\RemoveRelationshipRequest;
 use App\Models\Application\Part;
 use App\Models\Crm\Organisation;
 use Illuminate\Http\Response;
