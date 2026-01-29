@@ -15,6 +15,8 @@ export const useChangeApplicationStatus = () => {
     mutationFn: ({ application, data }: useChangeApplicationStatusRequest) =>
       clientApi.patch(`applications/${application}/enablement/change-stage-and-status`, {
         ...data,
+        submittedDate: toIsoDate(data.submittedDate),
+        approvedDate: toIsoDate(data.approvedDate),
         settlementDate: toIsoDate(data.settlementDate),
       }),
     onSuccess: (_, { application }) => {

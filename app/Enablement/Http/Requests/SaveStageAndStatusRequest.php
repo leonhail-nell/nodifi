@@ -27,6 +27,16 @@ class SaveStageAndStatusRequest extends FormRequest
                 'date',
                 'before_or_equal:tomorrow',
             ],
+            'submittedDate' => [
+                'nullable',
+                'date',
+                'before_or_equal:tomorrow',
+            ],
+            'approvedDate' => [
+                'nullable',
+                'date',
+                'before_or_equal:tomorrow',
+            ],
         ];
     }
 }

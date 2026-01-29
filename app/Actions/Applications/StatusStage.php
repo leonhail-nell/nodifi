@@ -19,11 +19,15 @@ class StatusStage
         ApplicationStatus $status,
         ApplicationStage $stage,
         ?CarbonInterface $settlementDate,
+        ?CarbonInterface $submittedDate,
+        ?CarbonInterface $approvedDate,
     ) {
         $application->update([
             'status' => $status,
             'stage' => $stage,
             'settlement_date' => $settlementDate,
+            'submitted_to_lender_date' => $submittedDate,
+            'approval_date' => $approvedDate,
         ]);
     }
 }

@@ -18,6 +18,22 @@ import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { DatePickerField } from '../Forms/DatePickerField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
+const submittedStages: TypeOfNodifiEnumValuesApplicationStage[] = [
+  NodifiEnumValuesApplicationStage.SubmittedToLender,
+  NodifiEnumValuesApplicationStage.ReferredByLender,
+  NodifiEnumValuesApplicationStage.DeferredByLender,
+];
+
+const approvedStages: TypeOfNodifiEnumValuesApplicationStage[] = [
+  NodifiEnumValuesApplicationStage.ApprovedWithConditions,
+  NodifiEnumValuesApplicationStage.TaxInvoiceRequested,
+  NodifiEnumValuesApplicationStage.InsuranceOfferingSent,
+  NodifiEnumValuesApplicationStage.FinalModificationsRFS,
+  NodifiEnumValuesApplicationStage.FinalModificationsWOAA,
+  NodifiEnumValuesApplicationStage.FinalModificationsApproved,
+  NodifiEnumValuesApplicationStage.WithSourcingAgent,
+];
+
 export const ChangeApplicationStatusDialog = () => {
   const { application } = useParams();
   const { data, isSuccess } = useApplication(application);
@@ -29,7 +45,9 @@ export const ChangeApplicationStatusDialog = () => {
     defaultValues: {
       status: NodifiEnumValuesApplicationStatus.Draft,
       stage: NodifiEnumValuesApplicationStage.Active,
-      settlementDate: new Date(),
+      submittedDate: null,
+      approvedDate: null,
+      settlementDate: null,
     },
     mode: 'onChange',
     ...(isSuccess && data
@@ -37,7 +55,9 @@ export const ChangeApplicationStatusDialog = () => {
           values: {
             stage: data.stage,
             status: data.status,
-            settlementDate: data.settledAt ? fromIsoDate(data?.settledAt) : null,
+            submittedDate: data.submittedToLenderAt ? fromIsoDate(data.submittedToLenderAt) : null,
+            approvedDate: data.approvedAt ? fromIsoDate(data.approvedAt) : null,
+            settlementDate: data.settledAt ? fromIsoDate(data.settledAt) : null,
           },
         }
       : {}),
@@ -64,11 +84,11 @@ export const ChangeApplicationStatusDialog = () => {
 
   const handleSubmitApplicationStatus = useCallback(() => {
     handleSubmit(
-      (data) => {
+      (formData) => {
         changeApplicationStatus.mutate(
           {
             application,
-            data: { status: data.status, stage: data.stage, settlementDate: data.settlementDate },
+            data: formData,
           },
           {
             onSuccess: () => {
@@ -147,10 +167,21 @@ export const ChangeApplicationStatusDialog = () => {
                   {...field}
                   onChange={({ target: { value: newValue } }) => {
                     onChange(newValue);
-                    setValue(
-                      'settlementDate',
-                      newValue === NodifiEnumValuesApplicationStatus.ClosedWon ? new Date() : null
-                    );
+                    // Set appropriate date field based on the new status
+                    if (newValue === NodifiEnumValuesApplicationStatus.Submitted) {
+                      setValue('submittedDate', new Date());
+                      setValue('approvedDate', null);
+                      setValue('settlementDate', null);
+                    } else if (newValue === NodifiEnumValuesApplicationStatus.Approved) {
+                      setValue('approvedDate', new Date());
+                      setValue('settlementDate', null);
+                    } else if (newValue === NodifiEnumValuesApplicationStatus.ClosedWon) {
+                      setValue('settlementDate', new Date());
+                    } else {
+                      setValue('submittedDate', null);
+                      setValue('approvedDate', null);
+                      setValue('settlementDate', null);
+                    }
                   }}
                 >
                   {filteredValues.map((status) => (
@@ -199,6 +230,42 @@ export const ChangeApplicationStatusDialog = () => {
             />
           )}
         />
+        {statusValue === NodifiEnumValuesApplicationStatus.Submitted && submittedStages.includes(stageValue) && (
+          <FieldWrapper
+            fieldId={'submittedDate'}
+            label={'Submitted Date'}
+            error={!!errors.submittedDate}
+            errorMessage={errors.submittedDate?.message}
+            renderField={(error, id) => (
+              <DatePickerField
+                id={id}
+                control={control}
+                name={'submittedDate'}
+                format={DateFormat.DAY_MONTH_YEAR}
+                error={error}
+                disableFuture
+              />
+            )}
+          />
+        )}
+        {statusValue === NodifiEnumValuesApplicationStatus.Approved && approvedStages.includes(stageValue) && (
+          <FieldWrapper
+            fieldId={'approvedDate'}
+            label={'Approved Date'}
+            error={!!errors.approvedDate}
+            errorMessage={errors.approvedDate?.message}
+            renderField={(error, id) => (
+              <DatePickerField
+                id={id}
+                control={control}
+                name={'approvedDate'}
+                format={DateFormat.DAY_MONTH_YEAR}
+                error={error}
+                disableFuture
+              />
+            )}
+          />
+        )}
         {statusValue === NodifiEnumValuesApplicationStatus.ClosedWon &&
           stageValue === NodifiEnumValuesApplicationStage.ClosedWon && (
             <FieldWrapper

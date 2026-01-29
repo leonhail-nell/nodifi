@@ -189,3 +189,151 @@ it('allows today as a settlement date', function () {
     date_default_timezone_set($originalTz);
     config(['app.timezone' => $originalTz]);
 });
+
+it('changes the application submitted date when status is Submitted', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::submitted(),
+            'stage' => (string) ApplicationStage::submittedToLender(),
+            'submittedDate' => '10-06-2025',
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::submitted(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::submittedToLender(), $application->stage);
+    assertEquals(new CarbonImmutable('10-06-2025'), $application->submitted_to_lender_date);
+});
+
+it('changes the application approval date when status is Approved', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::approved(),
+            'stage' => (string) ApplicationStage::approvedWithConditions(),
+            'approvedDate' => '12-06-2025',
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::approved(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::approvedWithConditions(), $application->stage);
+    assertEquals(new CarbonImmutable('12-06-2025'), $application->approval_date);
+});
+
+it('validates submittedDate is not in the future', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::submitted(),
+            'stage' => (string) ApplicationStage::submittedToLender(),
+            'submittedDate' => '20-06-2025',
+        ]
+    )
+        ->assertJsonFragment([
+            'submittedDate' => ['The submitted date field must be a date before or equal to tomorrow.'],
+        ])
+        ->assertUnprocessable()
+        ->assertValidationFields(
+            'submittedDate'
+        );
+});
+
+it('validates approvedDate is not in the future', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::approved(),
+            'stage' => (string) ApplicationStage::approvedWithConditions(),
+            'approvedDate' => '20-06-2025',
+        ]
+    )
+        ->assertJsonFragment([
+            'approvedDate' => ['The approved date field must be a date before or equal to tomorrow.'],
+        ])
+        ->assertUnprocessable()
+        ->assertValidationFields(
+            'approvedDate'
+        );
+});
+
+it('sets submitted_to_lender_date to null when status changes away from Submitted', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        'submitted_to_lender_date' => new CarbonImmutable('15-06-2025'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::draft(),
+            'stage' => (string) ApplicationStage::active(),
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::draft(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::active(), $application->stage);
+    expect($application->submitted_to_lender_date)->toBeNull();
+});
+
+it('sets approval_date to null when status changes away from Approved', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        'approval_date' => new CarbonImmutable('15-06-2025'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::draft(),
+            'stage' => (string) ApplicationStage::active(),
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::draft(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::active(), $application->stage);
+    expect($application->approval_date)->toBeNull();
+});

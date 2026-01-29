@@ -24,6 +24,8 @@ class ChangeStageAndStatusController extends Controller
             ApplicationStatus::from($request->status),
             ApplicationStage::from($request->stage),
             $request->settlementDate ? new CarbonImmutable($request->settlementDate) : null,
+            $request->submittedDate ? new CarbonImmutable($request->submittedDate) : null,
+            $request->approvedDate ? new CarbonImmutable($request->approvedDate) : null,
         );
 
         return response()->noContent();
