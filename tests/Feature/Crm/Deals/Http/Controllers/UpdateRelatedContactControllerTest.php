@@ -153,7 +153,7 @@ it('updates a related contacts deal roles', function () {
             ->has('relatedContact', fn (AssertableJson $json) => $json
                 ->where('id', $individual->id)
                 ->where('name', 'John King Smith')
-                ->where('phone', '0400 789 101')
+                ->where('phone', '0400789101')
                 ->where('email', 'john.smith@individual.test')
                 ->where('roles', [])
                 ->where('relatedOrganisations', [])

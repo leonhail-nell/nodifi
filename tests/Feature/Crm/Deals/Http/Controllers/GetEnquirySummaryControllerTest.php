@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Crm\Deals\Enum\DealRole;
+use App\Crm\Deals\Enum\RelatedContactType;
 use App\Enums\Leads;
 use App\Enums\ProductType;
 use App\Models\Application\Application;
@@ -140,22 +141,33 @@ it('returns an enquiry summary', function () {
 
     $organisationRelatedContact = Organisation::factory()
         ->ownedByBrokerGroup($this->broker->defaultGroup)
+        ->company()
         ->create([
             'legal_name' => 'Supplier Organisation',
             'phone' => AustralianPhoneNumber::make('1300000002'),
+            'abn' => '11111111111',
+            'acn' => '111111111',
         ]);
 
-    RelatedContact::create([
+    $relatedContact1 = RelatedContact::create([
         'application_id' => $application->id,
         'individual_id' => $individualRelatedContact->id,
         'roles' => collect([DealRole::Accountant, DealRole::FinancialPlanner]),
     ]);
 
-    RelatedContact::create([
+    $relatedContact2 = RelatedContact::create([
         'application_id' => $application->id,
         'organisation_id' => $organisationRelatedContact->id,
         'roles' => collect([DealRole::Supplier]),
     ]);
+
+    $application
+        ->brokerNotes()
+        ->create([
+            'subject' => 'Test Note',
+            'content' => 'Test Note Body',
+            'created_by_id' => $this->broker->id,
+        ]);
 
     getJson(
         uri: route('api.v2.deals.enquiry-summary', [
@@ -176,7 +188,7 @@ it('returns an enquiry summary', function () {
             ->has('latestNote', fn (AssertableJson $json) => $json
                 ->where('heading', 'Test Note')
                 ->where('body', 'Test Note Body')
-                ->where('author', 'Test Author')
+                ->where('author', 'testing.user')
                 ->where('createdAt', '2025-12-18')
             )
             ->has('unlinkedApplicants', fn (AssertableJson $json) => $json
@@ -238,17 +250,48 @@ it('returns an enquiry summary', function () {
             ->has('relatedContacts', fn (AssertableJson $json) => $json
                 ->has(0, fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('partyType', ApplicantType::person()->value)
                     ->where('name', 'Accountant One')
                     ->where('roles', [DealRole::Accountant->value, DealRole::FinancialPlanner->value])
                     ->where('phone', '0400000003')
                     ->where('email', 'accountant.one@individual.test')
+                    ->has('relatedContact', fn (AssertableJson $json) => $json
+                        ->where('id', $relatedContact1->id)
+                        ->where('relatedContactId', $individualRelatedContact->id)
+                        ->where('relatedContactType', RelatedContactType::Individual->value)
+                        ->has('relatedContact', fn (AssertableJson $json) => $json
+                            ->where('id', $individualRelatedContact->id)
+                            ->where('name', 'Accountant One')
+                            ->where('phone', '0400000003')
+                            ->where('email', 'accountant.one@individual.test')
+                            ->where('roles', [])
+                            ->where('relatedOrganisations', [])
+                        )
+                        ->where('dealRoles', [DealRole::Accountant->value, DealRole::FinancialPlanner->value])
+                    )
                 )
                 ->has(1, fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('partyType', ApplicantType::business()->value)
                     ->where('name', 'Supplier Organisation')
                     ->where('roles', [DealRole::Supplier->value])
                     ->where('phone', '1300000002')
                     ->where('email', null)
+                    ->has('relatedContact', fn (AssertableJson $json) => $json
+                        ->where('id', $relatedContact2->id)
+                        ->where('relatedContactId', $organisationRelatedContact->id)
+                        ->where('relatedContactType', RelatedContactType::Organisation->value)
+                        ->has('relatedContact', fn (AssertableJson $json) => $json
+                            ->where('id', $organisationRelatedContact->id)
+                            ->where('name', 'Supplier Organisation')
+                            ->where('type', Kinds\Business::company()->value)
+                            ->where('abn', '11111111111')
+                            ->where('acn', '111111111')
+                            ->where('roles', [])
+                            ->where('relatedOrganisations', [])
+                        )
+                        ->where('dealRoles', [DealRole::Supplier->value])
+                    )
                 )
             )
         );

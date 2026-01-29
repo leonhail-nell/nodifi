@@ -10,7 +10,10 @@ export const ACTIONS_COLUMN_ID = 'actions';
 export function createActionsDisplayColumn<T>(config: ActionsColumnConfig<T>): DisplayColumnDef<T> {
   return {
     id: ACTIONS_COLUMN_ID,
-    cell: ({ row }) => <ActionsMenu actions={config.getMenuItems(row.original)} />,
+    cell: ({ row }) => {
+      const items = config.getMenuItems(row.original);
+      return items.length > 0 ? <ActionsMenu actions={items} /> : null;
+    },
     size: 40,
     meta: {
       align: 'center',

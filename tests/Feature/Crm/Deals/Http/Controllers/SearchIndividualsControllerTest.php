@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\Models\Crm\RelatedContact;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
@@ -89,7 +90,7 @@ it('gets a list of individuals', function () {
             ->has('data.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->where('name', 'Geraldine Tracy Willow')
-                ->where('phone', '0400 112 131')
+                ->where('phone', '0400112131')
                 ->where('email', 'geraldine.willow@individual.test')
                 ->where('roles', [])
                 ->where('relatedOrganisations', [])
@@ -97,7 +98,7 @@ it('gets a list of individuals', function () {
             ->has('data.1', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->where('name', 'John King Smith')
-                ->where('phone', '0400 789 101')
+                ->where('phone', '0400789101')
                 ->where('email', 'john.smith@individual.test')
                 ->where('roles', [])
                 ->where('relatedOrganisations', [])
@@ -105,7 +106,7 @@ it('gets a list of individuals', function () {
             ->has('data.2', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->where('name', 'Thomas James Miller')
-                ->where('phone', '0400 123 456')
+                ->where('phone', '0400123456')
                 ->where('email', 'thomas.miller@individual.test')
                 ->where('roles', [])
                 ->where('relatedOrganisations', [])
@@ -202,6 +203,38 @@ it('can search by introducer email addresses', function () {
             ->has('data', 2)
             ->where('data.0.name', 'John King Smith')
             ->where('data.1.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('does not show a result for individuals that have already been added as a related contact', function () {
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
+        ->create([
+            'first_name' => 'Related',
+            'middle_name' => null,
+            'preferred_name' => null,
+            'last_name' => 'Contact',
+            'phone' => AustralianPhoneNumber::make('0400 789 202'),
+            'email' => 'related.contact@individual.test',
+        ]);
+
+    RelatedContact::create([
+        'application_id' => $this->application->id,
+        'individual_id' => $individual->id,
+    ]);
+
+    getJson(
+        uri: route('api.v2.deals.related-contacts.search.individuals', [
+            'application' => $this->application->guid,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Thomas James Miller')
             ->etc()
         );
 });

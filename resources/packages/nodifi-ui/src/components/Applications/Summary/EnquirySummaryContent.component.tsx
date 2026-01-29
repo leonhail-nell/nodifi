@@ -7,6 +7,8 @@ import PermIdentityOutlined from '@mui/icons-material/PermIdentityOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Avatar, Box, IconButton, Stack, styled, Typography } from '@mui/material';
 import { NodifiEnumApplicantType } from '@nodifi/types';
+import { formatAbn, formatPhoneWithPattern } from '@nodifi/utils';
+import { marked } from 'marked';
 import { useState } from 'react';
 import { BusinessTypes } from '../../../constants';
 import { KeyValue } from '../../common/KeyValue.component';
@@ -31,12 +33,12 @@ const UnlinkedApplicantList = ({
 }) => {
   const getBusinessDisplayTitle = (business: App.Crm.Deals.Data.Responses.BusinessData) => {
     return business.businessType || business.abn
-      ? `${business.businessType ? BusinessTypes[business.businessType] : ''} ${business.abn ? `• ABN ${business.abn}` : ''}`
+      ? `${business.businessType ? BusinessTypes[business.businessType] : ''} ${business.abn ? `• ABN ${formatAbn(business.abn)}` : ''}`
       : '';
   };
 
   const getPersonDisplayTitle = (person: App.Crm.Deals.Data.Responses.PersonData) => {
-    return person.phone || person.email ? `${person.phone ?? ''} • ${person.email ?? ''}` : '';
+    return person.phone || person.email ? `${formatPhoneWithPattern(person.phone ?? '')} • ${person.email ?? ''}` : '';
   };
 
   return (
@@ -124,21 +126,28 @@ export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Dat
           </LayoutGrid>
         </Stack>
       </Stack>
-      <Typography variant={'h4'}>Latest Note</Typography>
-      <Stack direction={'row'} spacing={2}>
-        <IconButton color={'grey'}>
-          <StickyNote2Outlined />
-        </IconButton>
+      {summary?.latestNote && (
+        <>
+          <Typography variant={'h4'}>Latest Note</Typography>
+          <Stack direction={'row'} spacing={2}>
+            <IconButton color={'grey'}>
+              <StickyNote2Outlined />
+            </IconButton>
 
-        <Stack sx={{ width: '70%' }}>
-          <Typography variant={'body2'}>{summary?.latestNote?.heading}</Typography>
-          <Typography>{summary?.latestNote?.body}</Typography>
-        </Stack>
-        <Stack sx={{ width: '30%' }}>
-          <Typography>{summary?.latestNote?.author}</Typography>
-          <Typography variant={'small'}>{summary?.latestNote?.createdAt}</Typography>
-        </Stack>
-      </Stack>
+            <Stack sx={{ width: '70%' }}>
+              <Typography variant={'body2'}>{summary?.latestNote?.heading}</Typography>
+              <Box
+                dangerouslySetInnerHTML={{ __html: marked.parse(summary?.latestNote?.body ?? '', { async: false }) }}
+                sx={{ whiteSpace: 'break-spaces' }}
+              />
+            </Stack>
+            <Stack sx={{ width: '30%' }}>
+              <Typography>{summary?.latestNote?.author}</Typography>
+              <Typography variant={'small'}>{summary?.latestNote?.createdAt}</Typography>
+            </Stack>
+          </Stack>
+        </>
+      )}
 
       <Typography variant={'h4'}>Contacts</Typography>
       {summary?.unlinkedApplicants.length ? (

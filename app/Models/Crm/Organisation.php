@@ -285,6 +285,11 @@ class Organisation extends Model
             ->orderByRaw('COALESCE(legal_name, business_name) ASC');
     }
 
+    public function scopeNotIncluding(Builder $query, Collection $organisations): Builder
+    {
+        return $query->whereNotIn('id', $organisations->pluck('id'));
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<truthy-string, never>
      */

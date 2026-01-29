@@ -20,8 +20,8 @@ final readonly class CreateRelatedContactController
         Application $application,
     ) {
         $contact = match (true) {
-            $request->forIndividual() => Individual::findOrFail($request->input('individualId'))->sole(),
-            $request->forOrganisation() => Organisation::findOrFail($request->input('organisationId'))->sole(),
+            $request->forIndividual() => Individual::where('id', $request->input('individualId'))->firstOrFail(),
+            $request->forOrganisation() => Organisation::where('id', $request->input('organisationId'))->firstOrFail(),
             default => throw new RuntimeException('No contact selected.'),
         };
 

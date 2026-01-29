@@ -7,6 +7,7 @@ namespace App\Crm\Deals\Http\Controllers;
 use App\Crm\Deals\Data\Responses\IndividualData;
 use App\Crm\Deals\Http\Requests\SearchRequest;
 use App\Models\Application\Application;
+use App\Models\Crm\RelatedContact;
 
 final readonly class SearchIndividualsController
 {
@@ -19,6 +20,12 @@ final readonly class SearchIndividualsController
             ->defaultGroupOrFail()
             ->individuals()
             ->defaultFilter($request->input('search'))
+            ->notIncluding(
+                $application
+                    ->relatedContacts
+                    ->map(fn (RelatedContact $contact) => $contact->individual)
+                    ->filter()
+            )
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),

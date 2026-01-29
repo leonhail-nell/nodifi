@@ -3,20 +3,21 @@ import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType, NodifiEnumKindsPart } from '@nodifi/types';
-import { getKindById } from '@nodifi/utils';
+import { formatPhoneWithPattern, getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { Modal } from '../../../constants';
-import { useModal } from '../../../hooks';
+import { useDeleteRelatedContact, useModal, useValidatedParams } from '../../../hooks';
+import { useNotifications } from '../../../providers';
 import { createActionsDisplayColumn } from '../../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
 import { AddRelatedContactDrawer } from '../../Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 import { EditRelatedContactDrawer } from '../../Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 
-type SummaryContactsTableData = (
-  | App.Crm.Deals.Data.Responses.InvolvedPartyRowData
-  | App.Crm.Deals.Data.Responses.RelatedContactRowData
-) & { category: 'involvedParties' | 'relatedContacts' };
+type InvolvedPartyRow = App.Crm.Deals.Data.Responses.InvolvedPartyRowData & { category: 'involvedParties' };
+type RelatedContactRow = App.Crm.Deals.Data.Responses.RelatedContactRowData & { category: 'relatedContacts' };
+type SummaryContactsTableData = InvolvedPartyRow | RelatedContactRow;
 
 interface SummaryContactsTableProps {
   involvedParties: App.Crm.Deals.Data.Responses.InvolvedPartyRowData[];
@@ -24,12 +25,13 @@ interface SummaryContactsTableProps {
 }
 
 export const SummaryContactsTable = ({ involvedParties, relatedContacts }: SummaryContactsTableProps) => {
-  const [selectedContact, setSelectedContact] = useState<
-    App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData | null
-  >(null);
+  const [selectedContact, setSelectedContact] = useState<App.Crm.Deals.Data.Responses.RelatedContactData | null>(null);
   const [openAddRelatedContactDrawer] = useModal(Modal.AddRelatedContactDrawer);
   const [openEditRelatedContactDrawer] = useModal(Modal.EditRelatedContactDrawer);
   const columnHelper = createColumnHelper<SummaryContactsTableData>();
+  const { application } = useValidatedParams('application');
+  const { mutate: deleteRelatedContact } = useDeleteRelatedContact();
+  const { addNotification } = useNotifications();
 
   const categoriesData = useMemo(
     () => [
@@ -46,13 +48,45 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
   );
 
   const handleClickContact = useCallback(
-    (person: unknown) => {
-      setSelectedContact(
-        person as App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData
-      );
+    (person: RelatedContactRow) => {
+      setSelectedContact(person.relatedContact);
       openEditRelatedContactDrawer();
     },
     [setSelectedContact, openEditRelatedContactDrawer]
+  );
+
+  const handleRemoveContact = useCallback(
+    (contact: RelatedContactRow) => {
+      deleteRelatedContact(
+        {
+          application,
+          relatedContact: contact.id,
+        },
+        {
+          onSuccess: () => {
+            addNotification({ title: 'Successfully removed contact.', severity: 'success' });
+          },
+          onError: () => addNotification({ title: 'Failed to remove contact', severity: 'error' }),
+        }
+      );
+    },
+    [addNotification, application, deleteRelatedContact]
+  );
+
+  const formatRole = useCallback((data: SummaryContactsTableData) => {
+    switch (data.category) {
+      case 'involvedParties':
+        return data.roles.map((value: string) => getKindById(NodifiEnumKindsPart, value).name).join(', ');
+      case 'relatedContacts':
+        return data.roles.join(', ');
+    }
+  }, []);
+
+  const handleClickRow = useCallback(
+    (row: SummaryContactsTableData) => {
+      return row.category === 'relatedContacts' ? handleClickContact(row) : null;
+    },
+    [handleClickContact]
   );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -80,9 +114,9 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
         meta: {
           textOverflow: true,
         },
-        cell: (context) => (
+        cell: ({ row }) => (
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
-            {context.getValue().map((value: string) => getKindById(NodifiEnumKindsPart, value).name)}
+            {formatRole(row.original)}
           </Stack>
         ),
       }),
@@ -92,6 +126,12 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
         meta: {
           textOverflow: true,
         },
+        cell: ({ row }) =>
+          row.original.phone ? (
+            <Link to={`tel:${row.original.phone}`} onClick={(e) => e.stopPropagation()}>
+              <Typography>{formatPhoneWithPattern(row.original.phone)}</Typography>
+            </Link>
+          ) : null,
       }),
       columnHelper.accessor('email', {
         header: 'Email',
@@ -99,6 +139,12 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
         meta: {
           textOverflow: true,
         },
+        cell: ({ row }) =>
+          row.original.email ? (
+            <Link to={`mailto:${row.original.email}`} onClick={(e) => e.stopPropagation()}>
+              <Typography>{row.original.email}</Typography>
+            </Link>
+          ) : null,
       }),
       columnHelper.accessor('category', {
         header: 'Category',
@@ -108,16 +154,16 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
           entity.category === 'relatedContacts'
             ? [
                 {
-                  title: 'View',
+                  title: 'Remove',
                   onClick: () => {
-                    handleClickContact(entity);
+                    handleRemoveContact(entity);
                   },
                 },
               ]
             : [],
       }),
     ],
-    [columnHelper, handleClickContact]
+    [columnHelper, formatRole, handleRemoveContact]
   );
 
   return (
@@ -125,10 +171,25 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
       <NodifiTable
         data={categoriesData ?? []}
         columns={columns}
+        rowConfig={{
+          onClickRow: (row: SummaryContactsTableData) => handleClickRow(row),
+        }}
         groupingConfig={{
           columnIds: ['category'],
           expanded: true,
-          renderGroupRow: ({ row }) => (
+          groupConfigs: [
+            {
+              id: 'involvedParties',
+              name: 'Involved Parties',
+              alwaysShow: true,
+            },
+            {
+              id: 'relatedContacts',
+              name: 'Related Contacts',
+              alwaysShow: true,
+            },
+          ],
+          renderGroupRow: ({ config }) => (
             <Stack
               direction="row"
               spacing={2}
@@ -136,8 +197,8 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
               justifyContent={'space-between'}
               sx={{ width: '100%' }}
             >
-              <Typography>{row.original.category}</Typography>
-              {row.original.category === 'relatedContacts' && (
+              <Typography>{config.name}</Typography>
+              {config.id === 'relatedContacts' && (
                 <Button
                   size="small"
                   variant="text"

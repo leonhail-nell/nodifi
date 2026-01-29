@@ -7,6 +7,7 @@ namespace App\Crm\Deals\Http\Controllers;
 use App\Crm\Deals\Data\Responses\OrganisationData;
 use App\Crm\Deals\Http\Requests\SearchRequest;
 use App\Models\Application\Application;
+use App\Models\Crm\RelatedContact;
 
 final readonly class SearchOrganisationsController
 {
@@ -19,6 +20,12 @@ final readonly class SearchOrganisationsController
             ->defaultGroupOrFail()
             ->organisations()
             ->defaultFilter($request->input('search'))
+            ->notIncluding(
+                $application
+                    ->relatedContacts
+                    ->map(fn (RelatedContact $contact) => $contact->organisation)
+                    ->filter()
+            )
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),

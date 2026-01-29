@@ -148,7 +148,7 @@ it('creates a related contact between an application and an individual', functio
             ->has('relatedContact', fn (AssertableJson $json) => $json
                 ->where('id', $individual->id)
                 ->where('name', 'Thomas James Miller')
-                ->where('phone', '0400 123 456')
+                ->where('phone', '0400123456')
                 ->where('email', 'thomas.miller@individual.test')
                 ->where('roles', [])
                 ->where('relatedOrganisations', [])

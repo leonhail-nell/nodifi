@@ -40,6 +40,7 @@ final class EnquirySummaryData extends Data
     public static function fromApplication(Application $application): self
     {
         $lead = $application->lead;
+        $latestNote = $application->brokerNotes()->latest()->first();
 
         return new self(
             leadPurpose: $lead?->purpose,
@@ -51,13 +52,9 @@ final class EnquirySummaryData extends Data
             createdDate: $lead?->created_at,
             closedDate: $application->closed_date,
             lastUpdatedDate: max($application->updated_at, $application->loanOrFail()->updated_at, $lead?->updated_at),
-            // TODO: Update this with real note data
-            latestNote: new NoteData(
-                heading: 'Test Note',
-                body: 'Test Note Body',
-                author: 'Test Author',
-                createdAt: now()
-            ),
+            latestNote: $latestNote
+                ? NoteData::fromBrokerNote($latestNote)
+                : null,
             unlinkedApplicants: PartTree::make($application)
                 ->entities()
                 ->reject(fn (Person|Business $entity) => $entity->is_linked_to_crm)

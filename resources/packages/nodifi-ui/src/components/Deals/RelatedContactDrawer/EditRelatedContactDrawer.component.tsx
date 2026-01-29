@@ -1,7 +1,8 @@
 import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 import { Stack, Typography } from '@mui/material';
 import { TypeOfCrmDealsEnumDealRole } from '@nodifi/types';
-import { useCallback, useState } from 'react';
+import { CrmDealsEnumRelatedContactType } from '@nodifi/types/src/enums';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import { useDeleteRelatedContact, useModal, useUpdateRelatedContact, useValidatedParams } from '../../../hooks';
 import { useNotifications } from '../../../providers';
@@ -9,7 +10,7 @@ import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
 import { RelatedContactDetails } from './RelatedContactDetails.component';
 
 interface EditRelatedContactDrawerProps {
-  contact: App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData | null;
+  contact?: App.Crm.Deals.Data.Responses.RelatedContactData | null;
 }
 
 export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerProps) => {
@@ -21,6 +22,12 @@ export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerPr
 
   const { mutate: updateRelatedContact, isPending: isUpdatingRelatedContact } = useUpdateRelatedContact();
   const { mutate: deleteRelatedContact, isPending: isDeletingRelatedContact } = useDeleteRelatedContact();
+
+  useLayoutEffect(() => {
+    if (contact) {
+      setSelectedDealRoles(contact.dealRoles);
+    }
+  }, [contact, setSelectedDealRoles]);
 
   const handleDealRoleToggle = useCallback((role: TypeOfCrmDealsEnumDealRole) => {
     setSelectedDealRoles((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]));
@@ -69,10 +76,10 @@ export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerPr
       },
       {
         onSuccess: () => {
-          addNotification({ title: 'Successfully deleted contact.', severity: 'success' });
+          addNotification({ title: 'Successfully removed contact.', severity: 'success' });
           handleClose();
         },
-        onError: () => addNotification({ title: 'Failed to delete contact', severity: 'error' }),
+        onError: () => addNotification({ title: 'Failed to remove contact', severity: 'error' }),
       }
     );
   }, [handleClose, deleteRelatedContact, addNotification, application, contact]);
@@ -115,9 +122,10 @@ export const EditRelatedContactDrawer = ({ contact }: EditRelatedContactDrawerPr
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
         {contact ? (
           <RelatedContactDetails
-            contact={contact}
+            contact={contact.relatedContact}
             selectedDealRoles={selectedDealRoles}
             onToggleDealRoles={handleDealRoleToggle}
+            isOrganisation={contact.relatedContactType === CrmDealsEnumRelatedContactType.Organisation}
           />
         ) : (
           <Typography color="text.secondary">No contact selected</Typography>

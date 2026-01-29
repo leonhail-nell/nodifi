@@ -14,6 +14,7 @@ interface ContactDetailsProps {
   contact: App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData;
   selectedDealRoles: TypeOfCrmDealsEnumDealRole[];
   onToggleDealRoles: (role: TypeOfCrmDealsEnumDealRole) => void;
+  isOrganisation: boolean;
 }
 
 const StyledAvatar = styled(Avatar)(({ theme }) => ({
@@ -24,7 +25,12 @@ const StyledAvatar = styled(Avatar)(({ theme }) => ({
   fontSize: 16,
 }));
 
-export const RelatedContactDetails = ({ contact, selectedDealRoles, onToggleDealRoles }: ContactDetailsProps) => {
+export const RelatedContactDetails = ({
+  contact,
+  selectedDealRoles,
+  onToggleDealRoles,
+  isOrganisation,
+}: ContactDetailsProps) => {
   const navigate = useNavigate();
 
   return (
@@ -36,7 +42,11 @@ export const RelatedContactDetails = ({ contact, selectedDealRoles, onToggleDeal
           </Typography>
           <IconButton
             size="small"
-            onClick={() => navigate(individualsPaths.individuals.individual.home.href(contact.id))}
+            onClick={() =>
+              isOrganisation
+                ? navigate(organisationsPaths.organisations.organisation.home.href(contact.id))
+                : navigate(individualsPaths.individuals.individual.home.href(contact.id))
+            }
           >
             <OpenInNew fontSize="small" color="primary" />
           </IconButton>

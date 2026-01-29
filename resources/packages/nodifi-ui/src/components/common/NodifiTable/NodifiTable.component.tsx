@@ -142,13 +142,22 @@ declare module '@tanstack/react-table' {
   }
 }
 
+type GroupConfig = {
+  id: string;
+  name: string;
+  // Will still show the group even if there is no data for it
+  alwaysShow?: boolean;
+};
+
 type GroupingConfig<TData> = {
   columnIds: string[];
   expanded?: boolean;
+  groupConfigs?: GroupConfig[];
   renderGroupRow?: (props: {
-    row: Row<TData>;
+    row: Row<TData> | null;
     colSpan: number;
     groupValue: unknown;
+    config: GroupConfig;
     leafRows: Row<TData>[];
   }) => ReactNode;
 };
@@ -227,6 +236,22 @@ export const NodifiTable = <TData,>({
 
   const headers = useMemo(() => table.getFlatHeaders(), [table]);
 
+  // Calculate which group values from labels doesn't have any data
+  const emptyGroupValues = useMemo(() => {
+    if (!groupingConfig?.groupConfigs || !groupingConfig.renderGroupRow) {
+      return [];
+    }
+
+    const renderedGroupValues = new Set(
+      table
+        .getRowModel()
+        .rows.filter((row) => row.getIsGrouped())
+        .map((row) => row.getGroupingValue(row.groupingColumnId ?? ''))
+    );
+
+    return groupingConfig.groupConfigs.filter((label) => !renderedGroupValues.has(label.id));
+  }, [groupingConfig, table]);
+
   useEffect(() => {
     if (rowSelection) {
       onChangeSelectedRows?.(table.getSelectedRowModel().flatRows.map((row) => row.original));
@@ -295,6 +320,11 @@ export const NodifiTable = <TData,>({
               const groupValue = row.getGroupingValue(row.groupingColumnId ?? '');
               const leafRows = row.getLeafRows();
 
+              const config = groupingConfig.groupConfigs?.find((label) => label.id === groupValue) ?? {
+                id: String(groupValue),
+                name: String(groupValue),
+              };
+
               return (
                 <StyledGroupRow key={row.id}>
                   <StyledGroupCell colSpan={columns.length}>
@@ -302,6 +332,7 @@ export const NodifiTable = <TData,>({
                       row,
                       colSpan: columns.length,
                       groupValue,
+                      config,
                       leafRows,
                     })}
                   </StyledGroupCell>
@@ -342,6 +373,29 @@ export const NodifiTable = <TData,>({
                   );
                 })}
               </StyledBodyRow>
+            );
+          })}
+
+          {emptyGroupValues.map((groupValue) => {
+            const config = groupingConfig?.groupConfigs?.find((label) => label.id === groupValue.id) ?? {
+              id: String(groupValue),
+              name: String(groupValue),
+            };
+
+            return (
+              config.alwaysShow && (
+                <StyledGroupRow key={`empty-group-${groupValue.id}`}>
+                  <StyledGroupCell colSpan={columns.length}>
+                    {groupingConfig?.renderGroupRow?.({
+                      row: null,
+                      colSpan: columns.length,
+                      groupValue,
+                      config,
+                      leafRows: [],
+                    })}
+                  </StyledGroupCell>
+                </StyledGroupRow>
+              )
             );
           })}
 

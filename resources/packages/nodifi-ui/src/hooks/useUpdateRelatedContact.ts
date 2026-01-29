@@ -18,6 +18,8 @@ export const useUpdateRelatedContact = () => {
       clientApi.patch(`deals/${application}/related-contacts/${relatedContact}`, data),
     onSuccess: (_, { application, relatedContact }) => {
       queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', relatedContact] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', 'search'] });
     },
   });
 };

@@ -329,6 +329,11 @@ class Individual extends Model
             ->orderBy('last_name');
     }
 
+    public function scopeNotIncluding(Builder $query, Collection $individuals): Builder
+    {
+        return $query->whereNotIn('id', $individuals->pluck('id'));
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
      */

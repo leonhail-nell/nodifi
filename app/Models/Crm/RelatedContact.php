@@ -120,4 +120,26 @@ class RelatedContact extends Model implements FamResource
         }
         );
     }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     */
+    protected function abn(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->organisation)
+            ? $this->organisation->abn
+            : null
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     */
+    protected function acn(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->organisation)
+            ? $this->organisation->acn
+            : null
+        );
+    }
 }

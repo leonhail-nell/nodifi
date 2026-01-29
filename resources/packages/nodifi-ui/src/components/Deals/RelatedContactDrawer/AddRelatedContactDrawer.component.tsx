@@ -58,6 +58,18 @@ export const AddRelatedContactDrawer = () => {
     setSelectedDealRoles([]);
   }, []);
 
+  const handleReset = useCallback(() => {
+    setSelectedContact(null);
+    setSelectedDealRoles([]);
+    setSearchTerm('');
+    setContactType(CrmDealsEnumRelatedContactType.Individual);
+  }, [setSelectedDealRoles, setSearchTerm, setContactType, setSelectedContact]);
+
+  const handleClose = useCallback(() => {
+    close();
+    handleReset();
+  }, [close, handleReset]);
+
   const handleDealRoleToggle = useCallback((role: TypeOfCrmDealsEnumDealRole) => {
     setSelectedDealRoles((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]));
   }, []);
@@ -83,22 +95,8 @@ export const AddRelatedContactDrawer = () => {
       }
     );
 
-    close();
-    setSelectedDealRoles([]);
-  }, [close, selectedDealRoles, createRelatedContact, selectedContact, addNotification]);
-
-  const handleReset = useCallback(() => {
-    setSelectedDealRoles([]);
-    setSearchTerm('');
-    setContactType(CrmDealsEnumRelatedContactType.Individual);
-  }, [setSelectedDealRoles, setSearchTerm, setContactType]);
-
-  const handleClose = useCallback(() => {
-    close();
-    if (!isOpen) {
-      handleReset();
-    }
-  }, [close, isOpen, handleReset]);
+    handleClose();
+  }, [createRelatedContact, selectedContact, selectedDealRoles, handleClose, addNotification]);
 
   return (
     <BaseDrawer
@@ -134,6 +132,7 @@ export const AddRelatedContactDrawer = () => {
             contact={selectedContact}
             selectedDealRoles={selectedDealRoles}
             onToggleDealRoles={handleDealRoleToggle}
+            isOrganisation={contactType === CrmDealsEnumRelatedContactType.Organisation}
           />
         </Stack>
       ) : (

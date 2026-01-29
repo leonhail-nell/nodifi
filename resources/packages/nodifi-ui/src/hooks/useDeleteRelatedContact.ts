@@ -15,6 +15,8 @@ export const useDeleteRelatedContact = () => {
       clientApi.delete(`deals/${application}/related-contacts/${relatedContact}`),
     onSuccess: (_, { application, relatedContact }) => {
       queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', relatedContact] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', 'search'] });
     },
   });
 };

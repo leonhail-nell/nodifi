@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Kinds;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
@@ -134,6 +135,36 @@ it('can search by name', function () {
         ->assertJson(fn (AssertableJson $json) => $json
             ->has('data', 1)
             ->where('data.0.name', 'Trust Org')
+            ->etc()
+        );
+});
+
+it('does not show a result for organisations that have already been added as a related contact', function () {
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->broker->defaultGroup)
+        ->company()
+        ->create([
+            'legal_name' => 'Related Contact',
+            'abn' => '55555555555',
+            'acn' => '555555555',
+        ]);
+
+    RelatedContact::create([
+        'application_id' => $this->application->id,
+        'organisation_id' => $organisation->id,
+    ]);
+
+    getJson(
+        uri: route('api.v2.deals.related-contacts.search.organisations', [
+            'application' => $this->application->guid,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Company Org')
+            ->where('data.1.name', 'Partnership Org')
+            ->where('data.2.name', 'Trust Org')
             ->etc()
         );
 });

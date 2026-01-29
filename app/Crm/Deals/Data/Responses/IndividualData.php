@@ -27,7 +27,7 @@ final class IndividualData extends Data
         return new self(
             id: $individual->id,
             name: $individual->display_name,
-            phone: $individual->phone->formatted(),
+            phone: $individual->phone?->value(),
             email: $individual->email,
             // TODO: Need to figure out Individual Roles
             roles: [],
