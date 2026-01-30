@@ -157,6 +157,7 @@ use App\Quotes\Http\Controllers\GetStandaloneQuotesController;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\Agreement\SendReferralHubAgreementController;
+use App\ReferralHubs\Http\Controllers\GetLatestAgreementForGroupController;
 use App\ReferralHubs\Http\Controllers\GetOwnedGroupReferrersController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementsController;
@@ -977,6 +978,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
         Route::get('/', GetReferralHubsController::class)->name('index');
         Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
+
+        Route::get('/agreements-for-group/{group}', GetLatestAgreementForGroupController::class)->name('agreements-for-group');
     });
 
     Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
