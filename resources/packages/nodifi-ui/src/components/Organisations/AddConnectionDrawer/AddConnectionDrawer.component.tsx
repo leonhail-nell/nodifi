@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack } from '@mui/material';
-import { CrmEnumEntityType, CrmEnumRelationshipType, TypeOfCrmEnumEntityType } from '@nodifi/types';
+import { CrmEnumsEntityType, CrmEnumsRelationshipType, TypeOfCrmEnumsEntityType } from '@nodifi/types';
 import { getServerError } from '@nodifi/utils';
 import { ChangeEvent, useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -28,7 +28,7 @@ export const AddConnectionDrawer = () => {
   const { organisation } = useParams();
   const [, close, isOpen] = useModal(Modal.AddConnectionDrawer);
   const [searchTerm, setSearchTerm] = useState('');
-  const [entityType, setEntityType] = useState<TypeOfCrmEnumEntityType | null>(null);
+  const [entityType, setEntityType] = useState<TypeOfCrmEnumsEntityType | null>(null);
   const [selectedConnection, setSelectedConnection] =
     useState<App.Crm.Organisations.Data.Responses.ApplicableRelationshipData | null>(null);
 
@@ -37,7 +37,7 @@ export const AddConnectionDrawer = () => {
   const addOrganisation = useAddOrganisationRelationship();
 
   const isOrganisation = useMemo(
-    () => selectedConnection?.entityType === CrmEnumEntityType.Organisation,
+    () => selectedConnection?.entityType === CrmEnumsEntityType.Organisation,
     [selectedConnection]
   );
 
@@ -66,7 +66,7 @@ export const AddConnectionDrawer = () => {
     setSearchTerm(event.target.value);
   }, []);
 
-  const handleChangeEntityType = useCallback((type: TypeOfCrmEnumEntityType | null) => {
+  const handleChangeEntityType = useCallback((type: TypeOfCrmEnumsEntityType | null) => {
     setEntityType(type);
   }, []);
 
@@ -128,11 +128,11 @@ export const AddConnectionDrawer = () => {
       addOrganisation.isPending ||
       addIndividual.isPending ||
       !relationshipType ||
-      (selectedConnection.entityType === CrmEnumEntityType.Organisation &&
-        relationshipType === CrmEnumRelationshipType.RelatedEntity &&
+      (selectedConnection.entityType === CrmEnumsEntityType.Organisation &&
+        relationshipType === CrmEnumsRelationshipType.RelatedEntity &&
         !!selectedConnection.applicableIndividuals.length &&
         !keyIndividualIds) ||
-      (selectedConnection.entityType === CrmEnumEntityType.Individual &&
+      (selectedConnection.entityType === CrmEnumsEntityType.Individual &&
         !!selectedConnection.applicableOrganisations.length &&
         !throughOrganisationId)
     );

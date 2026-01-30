@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import { t } from '@nodifi/i18n';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
-import { CrmEnumIntroducerAgreementType, NodifiEnumKindsBusiness } from '@nodifi/types';
+import { CrmEnumsIntroducerAgreementType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import {
   ArchiveIndividualDialog,
   EditOrganisationDetailsForm,
@@ -53,7 +53,7 @@ const EditOrganisationDetails = () => {
         gstRegistrationDate: organisationData.gstRegistrationDate
           ? new Date(organisationData.gstRegistrationDate)
           : null,
-        introducerAgreementType: organisationData.introducerAgreementType ?? CrmEnumIntroducerAgreementType.None,
+        introducerAgreementType: organisationData.introducerAgreementType ?? CrmEnumsIntroducerAgreementType.None,
       },
     }),
   });

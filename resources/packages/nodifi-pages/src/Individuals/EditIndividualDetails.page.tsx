@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { t } from '@nodifi/i18n';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
-import { CrmEnumIntroducerAgreementType } from '@nodifi/types';
+import { CrmEnumsIntroducerAgreementType } from '@nodifi/types';
 import {
   ArchiveIndividualDialog,
   EditIndividualDetailsForm,
@@ -61,7 +61,7 @@ const EditIndividualDetails = () => {
         abnRegistrationDate: data.abnRegistrationDate ? new Date(data.abnRegistrationDate) : null,
         gstRegistrationDate: data.gstRegistrationDate ? new Date(data.gstRegistrationDate) : null,
         businessBackground: data.businessBackground,
-        introducerAgreementType: data.introducerAgreementType ?? CrmEnumIntroducerAgreementType.None,
+        introducerAgreementType: data.introducerAgreementType ?? CrmEnumsIntroducerAgreementType.None,
         introducerCategory: data.introducerCategory,
         introducerOtherCategory: data.introducerOtherCategory,
         introducerPrimaryEmail: data.introducerPrimaryEmail,

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Http\Controllers;
 
 use App\Crm\Actions\SaveOrganisationRelationship;
-use App\Crm\Enum\RelationshipType;
+use App\Crm\Enums\RelationshipType;
 use App\Crm\Http\Requests\AddOrganisationRelationshipRequest;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;

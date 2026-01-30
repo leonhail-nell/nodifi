@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Http\Requests;
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Rules\Ruleset;
 use App\Rules\AustralianPhone;
 use Illuminate\Foundation\Http\FormRequest;

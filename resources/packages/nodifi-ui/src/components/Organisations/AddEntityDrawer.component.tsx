@@ -18,9 +18,9 @@ import {
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import {
-  CrmEnumEntityType,
+  CrmEnumsEntityType,
   NodifiEnumKindsBusiness,
-  TypeOfCrmEnumEntityType,
+  TypeOfCrmEnumsEntityType,
   TypeOfNodifiEnumKindsPart,
 } from '@nodifi/types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -45,7 +45,7 @@ type AddEntityDrawerProps = {
   open: boolean;
   nodeData: EntityStructureNodeData;
   title?: string;
-  type?: TypeOfCrmEnumEntityType;
+  type?: TypeOfCrmEnumsEntityType;
   kind?: TypeOfNodifiEnumKindsPart;
   onClose: () => void;
 };
@@ -75,12 +75,12 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
   const { data: applicableOrganisations, isFetching: isLoadingOrganisations } = useGetApplicableOrganisations(
     organisation,
     { abn, acn, entityName, entityType },
-    open && type === CrmEnumEntityType.Organisation
+    open && type === CrmEnumsEntityType.Organisation
   );
   const { data: applicableIndividuals, isFetching: isLoadingIndividuals } = useGetApplicableIndividuals(
     organisation,
     { firstName, lastName, phone, email },
-    open && type === CrmEnumEntityType.Individual
+    open && type === CrmEnumsEntityType.Individual
   );
   const addRelationship = useAddRelationship();
 
@@ -98,8 +98,8 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
       {
         organisation,
         data: {
-          organisationId: type === CrmEnumEntityType.Organisation ? selectedEntity : undefined,
-          individualId: type === CrmEnumEntityType.Individual ? selectedEntity : undefined,
+          organisationId: type === CrmEnumsEntityType.Organisation ? selectedEntity : undefined,
+          individualId: type === CrmEnumsEntityType.Individual ? selectedEntity : undefined,
           parentId: nodeData.nodeId,
           kind,
         },
@@ -114,7 +114,7 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
   }, [selectedEntity, nodeData?.nodeId, kind, addRelationship, organisation, type, handleClose, notifications]);
 
   const getEntityData = useMemo(
-    () => (type === CrmEnumEntityType.Organisation ? applicableOrganisations?.data : applicableIndividuals?.data),
+    () => (type === CrmEnumsEntityType.Organisation ? applicableOrganisations?.data : applicableIndividuals?.data),
     [type, applicableOrganisations?.data, applicableIndividuals?.data]
   );
 
@@ -154,7 +154,7 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
     >
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
         <Stack px={3} pt={3} pb={2}>
-          {type === CrmEnumEntityType.Individual ? (
+          {type === CrmEnumsEntityType.Individual ? (
             <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
               <FieldWrapper
                 fieldId={'firstName'}
@@ -279,7 +279,7 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
                   size="small"
                   target="_blank"
                   href={
-                    type === CrmEnumEntityType.Organisation
+                    type === CrmEnumsEntityType.Organisation
                       ? organisationsPaths.organisations.organisation.home.href(item.id)
                       : individualsPaths.individuals.individual.home.href(item.id)
                   }

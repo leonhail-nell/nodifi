@@ -2,7 +2,7 @@ import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Avatar, Chip, ListItem, ListItemButton, Stack, Typography, styled } from '@mui/material';
-import { CrmEnumEntityType } from '@nodifi/types';
+import { CrmEnumsEntityType } from '@nodifi/types';
 
 interface ConnectionListItemProps {
   connection: App.Crm.Organisations.Data.Responses.ApplicableRelationshipData;
@@ -22,13 +22,13 @@ export const ConnectionListItem = ({ connection, onClick }: ConnectionListItemPr
             variant="rounded"
             sx={(theme) => ({
               backgroundColor:
-                connection.entityType === CrmEnumEntityType.Organisation
+                connection.entityType === CrmEnumsEntityType.Organisation
                   ? theme.palette.primary.lighter
                   : theme.palette.green[50],
               borderRadius: 4,
             })}
           >
-            {connection.entityType === CrmEnumEntityType.Organisation ? (
+            {connection.entityType === CrmEnumsEntityType.Organisation ? (
               <BusinessOutlined color="primary" />
             ) : (
               <PersonOutlineOutlined color="success" />

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories\Crm;
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Enums\TrustType;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;

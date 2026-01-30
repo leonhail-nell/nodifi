@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
-use App\Crm\Enum\TaggedRole;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
+use App\Crm\Enums\TaggedRole;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\TrustType;
 use App\Models\Application\Address;
@@ -38,7 +38,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Enum\Kinds\Business $organisation_type
  * @property-read string $display_name
  * @property-read string $display_type
- * @property-read \Illuminate\Support\Collection<array-key, \App\Crm\Enum\TaggedRole> $roles
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Crm\Enums\TaggedRole> $roles
  * @property-read \App\Values\AustralianPhoneNumber|null $phone
  */
 class Organisation extends Model
@@ -320,7 +320,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<covariant \Illuminate\Support\Collection<array-key, covariant \App\Crm\Enum\TaggedRole>, never>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<covariant \Illuminate\Support\Collection<array-key, covariant \App\Crm\Enums\TaggedRole>, never>
      */
     protected function roles(): Attribute
     {
@@ -340,7 +340,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enum\IntroducerAgreementType|null, never>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enums\IntroducerAgreementType|null, never>
      */
     protected function introducerAgreementType(): Attribute
     {

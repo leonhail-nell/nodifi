@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Enum\EntityType;
+use App\Crm\Enums\EntityType;
 use App\Crm\Http\Requests\GetApplicableRelationshipsRequest;
 use App\Crm\Organisations\Data\Responses\ApplicableRelationshipData;
 use App\Models\Crm\Individual;

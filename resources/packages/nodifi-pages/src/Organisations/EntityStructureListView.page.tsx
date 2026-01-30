@@ -3,7 +3,7 @@ import TableRowsOutlinedIcon from '@mui/icons-material/TableRowsOutlined';
 import { Stack, styled, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
-import { CrmEnumEntityType } from '@nodifi/types';
+import { CrmEnumsEntityType } from '@nodifi/types';
 import {
   EntityStructureList,
   PageContainer,
@@ -40,7 +40,7 @@ const EntityStructureListView = () => {
 
   const handleNodeClick = useCallback(
     (node: App.Crm.Data.Responses.TreeData) =>
-      node.entityType === CrmEnumEntityType.Individual
+      node.entityType === CrmEnumsEntityType.Individual
         ? navigate(individualsPaths.individuals.individual.home.href(node.nodeId))
         : navigate(organisationsPaths.organisations.organisation.home.href(node.nodeId)),
     [navigate]

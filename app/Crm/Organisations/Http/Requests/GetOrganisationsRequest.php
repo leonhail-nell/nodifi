@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Requests;
 
-use App\Crm\Enum\TaggedRole;
+use App\Crm\Enums\TaggedRole;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Nodifi\Enum\Kinds;
 use App\Rules\AcceptedEnum;

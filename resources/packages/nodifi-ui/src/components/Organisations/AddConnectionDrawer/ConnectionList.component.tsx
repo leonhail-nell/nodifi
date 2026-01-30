@@ -11,21 +11,21 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material';
-import { CrmEnumEntityType, TypeOfCrmEnumEntityType } from '@nodifi/types';
+import { CrmEnumsEntityType, TypeOfCrmEnumsEntityType } from '@nodifi/types';
 import { ChangeEvent, useCallback } from 'react';
 import { useOnInView } from 'react-intersection-observer';
 import { ConnectionListItem } from './ConnectionListItem.component';
 
 interface ConnectionListProps {
   searchTerm: string;
-  entityType?: TypeOfCrmEnumEntityType | null;
+  entityType?: TypeOfCrmEnumsEntityType | null;
   connections: App.Crm.Organisations.Data.Responses.ApplicableRelationshipData[];
   isLoading: boolean;
   fetchNextPage?: () => void;
   hasNextPage?: boolean;
   isFetchingNextPage?: boolean;
   onChangeSearch: (event: ChangeEvent<HTMLInputElement>) => void;
-  onChangeEntityType: (type: TypeOfCrmEnumEntityType | null) => void;
+  onChangeEntityType: (type: TypeOfCrmEnumsEntityType | null) => void;
   onSelect: (connection: App.Crm.Organisations.Data.Responses.ApplicableRelationshipData) => void;
 }
 
@@ -72,10 +72,10 @@ export const ConnectionList = ({
           value={entityType}
           onChange={(_, value) => onChangeEntityType(value)}
         >
-          <ToggleButton value={CrmEnumEntityType.Organisation}>
+          <ToggleButton value={CrmEnumsEntityType.Organisation}>
             <BusinessOutlined />
           </ToggleButton>
-          <ToggleButton value={CrmEnumEntityType.Individual}>
+          <ToggleButton value={CrmEnumsEntityType.Individual}>
             <PersonOutlineOutlined />
           </ToggleButton>
         </ToggleButtonGroup>

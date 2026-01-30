@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Enum\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerAgreementType;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
 use Tests\TenantedTestCase;

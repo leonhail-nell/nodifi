@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Actions;
 
-use App\Crm\Enum\RelationshipType;
+use App\Crm\Enums\RelationshipType;
 use App\Models\Application\Part;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;

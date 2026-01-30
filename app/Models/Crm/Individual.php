@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -389,7 +389,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enum\IntroducerAgreementType|null, never>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enums\IntroducerAgreementType|null, never>
      */
     protected function introducerAgreementType(): Attribute
     {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Enum\TaggedRole;
+use App\Crm\Enums\TaggedRole;
 use App\Crm\Organisations\Data\Responses\OrganisationRowData;
 use App\Crm\Organisations\Http\Requests\GetOrganisationsRequest;
 use App\Nodifi\Enum\Kinds;

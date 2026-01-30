@@ -1,4 +1,4 @@
-import { TypeOfCrmEnumEntityType, TypeOfNodifiEnumKindsPart } from '@nodifi/types';
+import { TypeOfCrmEnumsEntityType, TypeOfNodifiEnumKindsPart } from '@nodifi/types';
 import { EntityStructureListViewVariant } from '../constants';
 
 export type KeyOfEntityStructureListViewVariant = keyof typeof EntityStructureListViewVariant;
@@ -8,7 +8,7 @@ export type TypeOfEntityStructureListViewVariant =
 export type EntityStructureNodeData = {
   nodeId: string;
   edgeId: string;
-  entityType: TypeOfCrmEnumEntityType;
+  entityType: TypeOfCrmEnumsEntityType;
   title: string;
   titleSuffix?: string;
   titlePrefix?: string;
@@ -17,6 +17,6 @@ export type EntityStructureNodeData = {
 
 export type EntityStructureNodeMenuData = {
   label: string;
-  type: TypeOfCrmEnumEntityType;
+  type: TypeOfCrmEnumsEntityType;
   kind: TypeOfNodifiEnumKindsPart;
 };

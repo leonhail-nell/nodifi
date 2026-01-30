@@ -14,7 +14,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { CrmEnumEntityType, CrmEnumRelationshipType, NodifiEnumKindsPart } from '@nodifi/types';
+import { CrmEnumsEntityType, CrmEnumsRelationshipType, NodifiEnumKindsPart } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -34,7 +34,7 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
   const { data: organisationData } = useGetOrganisation(organisation);
 
   const isOrganisation = useMemo(
-    () => connection.entityType === CrmEnumEntityType.Organisation,
+    () => connection.entityType === CrmEnumsEntityType.Organisation,
     [connection.entityType]
   );
 
@@ -120,9 +120,9 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
           <Stack>
             <Typography variant="h6">Connected Entity</Typography>
             <RadioGroup
-              value={relationshipTypeValue === CrmEnumRelationshipType.ConnectedOrganisation ? kindValue : null}
+              value={relationshipTypeValue === CrmEnumsRelationshipType.ConnectedOrganisation ? kindValue : null}
               onChange={(e) => {
-                setValue('relationshipType', CrmEnumRelationshipType.ConnectedOrganisation);
+                setValue('relationshipType', CrmEnumsRelationshipType.ConnectedOrganisation);
                 setValue('kind', e.target.value);
                 setValue('organisationId', connection.id);
               }}
@@ -147,9 +147,9 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
         <Stack>
           <Typography variant="h6">Related Entity</Typography>
           <RadioGroup
-            value={relationshipTypeValue === CrmEnumRelationshipType.RelatedEntity ? kindValue : null}
+            value={relationshipTypeValue === CrmEnumsRelationshipType.RelatedEntity ? kindValue : null}
             onChange={(e) => {
-              setValue('relationshipType', CrmEnumRelationshipType.RelatedEntity);
+              setValue('relationshipType', CrmEnumsRelationshipType.RelatedEntity);
               setValue('kind', e.target.value);
               setValue(isOrganisation ? 'organisationId' : 'individualId', connection.id);
             }}
@@ -167,7 +167,7 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
                   }
                 />
                 {isOrganisation &&
-                  relationshipTypeValue === CrmEnumRelationshipType.RelatedEntity &&
+                  relationshipTypeValue === CrmEnumsRelationshipType.RelatedEntity &&
                   kindValue === role.id && (
                     <Stack spacing={1} pl={3}>
                       <Controller
@@ -235,9 +235,9 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
           <Stack>
             <Typography variant="h6">Professional Contact</Typography>
             <RadioGroup
-              value={relationshipTypeValue === CrmEnumRelationshipType.ProfessionalContact ? kindValue : null}
+              value={relationshipTypeValue === CrmEnumsRelationshipType.ProfessionalContact ? kindValue : null}
               onChange={(e) => {
-                setValue('relationshipType', CrmEnumRelationshipType.ProfessionalContact);
+                setValue('relationshipType', CrmEnumsRelationshipType.ProfessionalContact);
                 setValue('kind', e.target.value);
                 setValue(isOrganisation ? 'organisationId' : 'individualId', connection.id);
               }}
@@ -255,7 +255,7 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
                     }
                   />
                   {!isOrganisation &&
-                    relationshipTypeValue === CrmEnumRelationshipType.ProfessionalContact &&
+                    relationshipTypeValue === CrmEnumsRelationshipType.ProfessionalContact &&
                     kindValue === role.id && (
                       <Stack spacing={1} pl={3}>
                         <Controller

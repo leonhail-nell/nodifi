@@ -1,6 +1,6 @@
 import { Menu, MenuItem } from '@mui/material';
 import {
-  CrmEnumEntityType,
+  CrmEnumsEntityType,
   NodifiEnumKindsBusiness,
   NodifiEnumKindsPart,
   TypeOfNodifiEnumKindsBusiness,
@@ -21,51 +21,51 @@ export const EntityStructureNodeMenu = ({ type, anchorEl, onClose, onSelect }: E
     [NodifiEnumKindsBusiness.Company]: [
       {
         label: 'Director',
-        type: CrmEnumEntityType.Individual,
+        type: CrmEnumsEntityType.Individual,
         kind: NodifiEnumKindsPart.Director,
       },
       {
         label: 'Beneficial Owner (Business)',
-        type: CrmEnumEntityType.Organisation,
+        type: CrmEnumsEntityType.Organisation,
         kind: NodifiEnumKindsPart.BeneficialOwner,
       },
       {
         label: 'Beneficial Owner (Individual)',
-        type: CrmEnumEntityType.Individual,
+        type: CrmEnumsEntityType.Individual,
         kind: NodifiEnumKindsPart.BeneficialOwner,
       },
     ],
     [NodifiEnumKindsBusiness.Trust]: [
       {
         label: 'Trustee (Business)',
-        type: CrmEnumEntityType.Organisation,
+        type: CrmEnumsEntityType.Organisation,
         kind: NodifiEnumKindsPart.Trustee,
       },
       {
         label: 'Trustee (Individual)',
-        type: CrmEnumEntityType.Individual,
+        type: CrmEnumsEntityType.Individual,
         kind: NodifiEnumKindsPart.Trustee,
       },
       {
         label: 'Beneficial Owner (Business)',
-        type: CrmEnumEntityType.Organisation,
+        type: CrmEnumsEntityType.Organisation,
         kind: NodifiEnumKindsPart.BeneficialOwner,
       },
       {
         label: 'Beneficial Owner (Individual)',
-        type: CrmEnumEntityType.Individual,
+        type: CrmEnumsEntityType.Individual,
         kind: NodifiEnumKindsPart.BeneficialOwner,
       },
     ],
     [NodifiEnumKindsBusiness.Partnership]: [
       {
         label: 'Partner (Business)',
-        type: CrmEnumEntityType.Organisation,
+        type: CrmEnumsEntityType.Organisation,
         kind: NodifiEnumKindsPart.Partner,
       },
       {
         label: 'Partner (Individual)',
-        type: CrmEnumEntityType.Individual,
+        type: CrmEnumsEntityType.Individual,
         kind: NodifiEnumKindsPart.Partner,
       },
     ],

@@ -17,7 +17,7 @@ class OrganisationRowData extends Data
         public string $name,
         public string $primaryContact,
         public string $type,
-        /** @var \App\Crm\Enum\TaggedRole[] $roles */
+        /** @var \App\Crm\Enums\TaggedRole[] $roles */
         public array $roles,
         public bool $isArchived,
         public ?CarbonInterface $createdAt,

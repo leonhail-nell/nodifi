@@ -1,7 +1,7 @@
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { t } from '@nodifi/i18n';
-import { CrmEnumTaggedRole, NodifiEnumKindsBusiness } from '@nodifi/types';
+import { CrmEnumsTaggedRole, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { useQueryStates } from 'nuqs';
 import { useCallback, useMemo, useState } from 'react';
 import { DateFormat } from '../../../constants';
@@ -34,7 +34,7 @@ const entityTypeOptions = [
   { id: NodifiEnumKindsBusiness.Trust, label: t(NodifiEnumKindsBusiness.Trust, { ns: 'kinds' }) },
 ];
 
-const roleOptions = Object.values(CrmEnumTaggedRole).map((v) => ({
+const roleOptions = Object.values(CrmEnumsTaggedRole).map((v) => ({
   id: v,
   label: v,
 }));

@@ -16,7 +16,7 @@ final class IndividualData extends Data
         public readonly string $name,
         public readonly ?string $phone,
         public readonly ?string $email,
-        /** @var \App\Crm\Enum\TaggedRole[] */
+        /** @var \App\Crm\Enums\TaggedRole[] */
         public readonly array $roles = [],
         /** @var \App\Crm\Deals\Data\Responses\RelatedOrganisationData[] */
         public readonly array $relatedOrganisations = [],

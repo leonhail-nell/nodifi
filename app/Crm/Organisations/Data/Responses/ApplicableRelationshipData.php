@@ -6,7 +6,7 @@ namespace App\Crm\Organisations\Data\Responses;
 
 use App\Crm\Concerns\GeneratesSubtitles;
 use App\Crm\Data\Responses\TreeData;
-use App\Crm\Enum\EntityType;
+use App\Crm\Enums\EntityType;
 use App\Data\Data;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;

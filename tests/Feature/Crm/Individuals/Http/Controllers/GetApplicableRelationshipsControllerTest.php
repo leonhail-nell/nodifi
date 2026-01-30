@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Enum\EntityType;
+use App\Crm\Enums\EntityType;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;

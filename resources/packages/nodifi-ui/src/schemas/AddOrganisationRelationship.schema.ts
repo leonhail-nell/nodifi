@@ -1,14 +1,14 @@
 import { t } from '@nodifi/i18n';
-import { CrmEnumRelationshipType } from '@nodifi/types';
+import { CrmEnumsRelationshipType } from '@nodifi/types';
 import { z } from 'zod';
 
 export const addOrganisationRelationshipSchema = z
   .object({
     relationshipType: z.enum(
       [
-        CrmEnumRelationshipType.ConnectedOrganisation,
-        CrmEnumRelationshipType.RelatedEntity,
-        CrmEnumRelationshipType.ProfessionalContact,
+        CrmEnumsRelationshipType.ConnectedOrganisation,
+        CrmEnumsRelationshipType.RelatedEntity,
+        CrmEnumsRelationshipType.ProfessionalContact,
       ],
       {
         error: t('common.required', { ns: 'fields', field: 'Relationship Type' }),
@@ -20,7 +20,7 @@ export const addOrganisationRelationshipSchema = z
   })
   .superRefine((data, ctx) => {
     if (
-      data.relationshipType === CrmEnumRelationshipType.ConnectedOrganisation &&
+      data.relationshipType === CrmEnumsRelationshipType.ConnectedOrganisation &&
       data.keyIndividualIds &&
       data.keyIndividualIds.length > 0
     ) {

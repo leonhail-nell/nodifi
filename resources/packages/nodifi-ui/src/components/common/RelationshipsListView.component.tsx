@@ -1,5 +1,5 @@
 import { Box, List, Skeleton, Stack, Typography } from '@mui/material';
-import { CrmEnumEntityType, NodifiEnumKindsPart } from '@nodifi/types';
+import { CrmEnumsEntityType, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EntityStructureListViewVariant } from '../../constants';
@@ -34,7 +34,7 @@ export const RelationshipsListView = ({
           hasSiblings={nodes.length > 1 && index < nodes.length - 1}
           handleNodeClick={() =>
             navigate(
-              node.entityType === CrmEnumEntityType.Organisation
+              node.entityType === CrmEnumsEntityType.Organisation
                 ? organisationsPaths.organisations.organisation.home.href(node.nodeId)
                 : individualsPaths.individuals.individual.home.href(node.nodeId)
             )

@@ -3,7 +3,7 @@ import ChevronRight from '@mui/icons-material/ChevronRight';
 import Delete from '@mui/icons-material/Delete';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import { Box, IconButton, List, ListItem, Stack, Theme, Typography } from '@mui/material';
-import { CrmEnumEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
+import { CrmEnumsEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { memo, ReactNode, useCallback, useMemo, useState } from 'react';
 import { EntityStructureListViewVariant } from '../../../constants';
 import { EntityStructureNodeMenuData, TypeOfEntityStructureListViewVariant } from '../../../types';
@@ -79,7 +79,7 @@ export const EntityStructureListNode = ({
   const [openAddEntityDrawer, setOpenAddEntityDrawer] = useState(false);
   const [addEntityData, setAddEntityData] = useState<EntityStructureNodeMenuData | null>(null);
   const isRootNode = useMemo(() => depth === 0, [depth]);
-  const isPersonEntity = useMemo(() => node.entityType === CrmEnumEntityType.Individual, [node]);
+  const isPersonEntity = useMemo(() => node.entityType === CrmEnumsEntityType.Individual, [node]);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const isStructure = useMemo(() => variant === EntityStructureListViewVariant.Structure, [variant]);
 
@@ -95,7 +95,7 @@ export const EntityStructureListNode = ({
 
   const hasNodeControls = useMemo(
     () =>
-      node.entityType === CrmEnumEntityType.Organisation
+      node.entityType === CrmEnumsEntityType.Organisation
         ? businessType === NodifiEnumKindsBusiness.Trust ||
           businessType === NodifiEnumKindsBusiness.Company ||
           businessType === NodifiEnumKindsBusiness.Partnership

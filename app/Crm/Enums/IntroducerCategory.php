@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Enum;
+namespace App\Crm\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

@@ -1,8 +1,8 @@
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import {
-  CrmEnumIntroducerAgreementType,
-  CrmEnumIntroducerCategory,
+  CrmEnumsIntroducerAgreementType,
+  CrmEnumsIntroducerCategory,
   EnumsTrustType,
   NodifiEnumKindsBusiness,
 } from '@nodifi/types';
@@ -279,9 +279,9 @@ export const EditOrganisationDetailsForm = () => {
                   id={'introducerAgreementType'}
                   onChange={(_, value) => onChange(value)}
                   value={value}
-                  readOnly={introducerAgreementTypeValue === CrmEnumIntroducerAgreementType.AFX}
-                  options={Object.values(CrmEnumIntroducerAgreementType).filter(
-                    (option) => option !== CrmEnumIntroducerAgreementType.AFX
+                  readOnly={introducerAgreementTypeValue === CrmEnumsIntroducerAgreementType.AFX}
+                  options={Object.values(CrmEnumsIntroducerAgreementType).filter(
+                    (option) => option !== CrmEnumsIntroducerAgreementType.AFX
                   )}
                   renderInput={(params) => (
                     <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
@@ -305,7 +305,7 @@ export const EditOrganisationDetailsForm = () => {
                   id={'introducerCategory'}
                   onChange={(_, value) => onChange(value)}
                   value={value}
-                  options={Object.values(CrmEnumIntroducerCategory)}
+                  options={Object.values(CrmEnumsIntroducerCategory)}
                   renderInput={(params) => (
                     <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
                   )}
@@ -314,7 +314,7 @@ export const EditOrganisationDetailsForm = () => {
             />
           )}
         />
-        {introducerCategoryValue === CrmEnumIntroducerCategory.Other && (
+        {introducerCategoryValue === CrmEnumsIntroducerCategory.Other && (
           <FieldWrapper
             fieldId={'introducerOtherCategory'}
             label={'Other Category'}

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Collections\Data\Responses;
 
-use App\Crm\Enum\EntityType;
+use App\Crm\Enums\EntityType;
 use App\Data\Data;
 use App\Models\Crm\Individual;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

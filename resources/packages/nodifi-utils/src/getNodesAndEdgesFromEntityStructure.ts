@@ -1,4 +1,4 @@
-import { TypeOfCrmEnumEntityType } from '@nodifi/types';
+import { TypeOfCrmEnumsEntityType } from '@nodifi/types';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
@@ -9,7 +9,7 @@ const NODE_HEIGHT = 130;
 type EntityStructureNodeData = {
   nodeId: string;
   edgeId?: string;
-  entityType: TypeOfCrmEnumEntityType;
+  entityType: TypeOfCrmEnumsEntityType;
   title: string;
   titleSuffix?: string;
   titlePrefix?: string;

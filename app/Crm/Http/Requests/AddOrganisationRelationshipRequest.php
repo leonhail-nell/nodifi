@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Http\Requests;
 
-use App\Crm\Enum\RelationshipType;
+use App\Crm\Enums\RelationshipType;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Enum\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerAgreementType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;

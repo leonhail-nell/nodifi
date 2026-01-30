@@ -6,7 +6,7 @@ namespace App\Crm\Organisations\Http\Controllers;
 
 use App\Crm\Actions\SaveIndividualRelationship;
 use App\Crm\Actions\SaveOrganisationRelationship;
-use App\Crm\Enum\RelationshipType;
+use App\Crm\Enums\RelationshipType;
 use App\Crm\Http\Requests\AddIndividualRelationshipRequest;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;

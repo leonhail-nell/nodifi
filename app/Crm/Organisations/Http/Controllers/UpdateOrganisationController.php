@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Crm\Organisations\Http\Requests\UpdateOrganisationRequest;
 use App\Enums\TrustType;

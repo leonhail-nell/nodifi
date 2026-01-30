@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Enum\RelationshipType;
+use App\Crm\Enums\RelationshipType;
 use App\Lodata\Models\Part;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;

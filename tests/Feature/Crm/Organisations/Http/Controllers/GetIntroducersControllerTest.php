@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;

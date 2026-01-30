@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Data\Responses;
 
 use App\Crm\Concerns\GeneratesSubtitles;
-use App\Crm\Enum\EntityType;
+use App\Crm\Enums\EntityType;
 use App\Data\Data;
 use App\Models\Application\Part;
 use App\Models\Crm\Individual;

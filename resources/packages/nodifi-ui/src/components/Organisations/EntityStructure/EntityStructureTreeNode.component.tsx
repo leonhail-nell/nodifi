@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
-import { CrmEnumEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
+import { CrmEnumsEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useRevalidator } from 'react-router';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';
@@ -34,7 +34,7 @@ export const EntityStructureTreeNode = (props: NodeProps<EntityStructureNodeData
 
   const handleClickNode = useCallback(
     () =>
-      props.data.entityType === CrmEnumEntityType.Individual
+      props.data.entityType === CrmEnumsEntityType.Individual
         ? navigate(individualsPaths.individuals.individual.home.href(props.data.nodeId))
         : navigate(organisationsPaths.organisations.organisation.home.href(props.data.nodeId)),
     [props.data.entityType, props.data.nodeId, navigate]
@@ -55,7 +55,7 @@ export const EntityStructureTreeNode = (props: NodeProps<EntityStructureNodeData
 
   const hasNodeControls = useMemo(
     () =>
-      props.data.entityType === CrmEnumEntityType.Organisation
+      props.data.entityType === CrmEnumsEntityType.Organisation
         ? businessType === NodifiEnumKindsBusiness.Trust ||
           businessType === NodifiEnumKindsBusiness.Company ||
           businessType === NodifiEnumKindsBusiness.Partnership

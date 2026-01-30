@@ -18,7 +18,7 @@ final class OrganisationData extends Data
         public readonly Kinds\Business $type,
         public readonly ?string $abn,
         public readonly ?string $acn,
-        /** @var \App\Crm\Enum\TaggedRole[] */
+        /** @var \App\Crm\Enums\TaggedRole[] */
         public readonly array $roles = [],
         /** @var \App\Crm\Deals\Data\Responses\RelatedOrganisationData[] */
         public readonly array $relatedOrganisations = [],

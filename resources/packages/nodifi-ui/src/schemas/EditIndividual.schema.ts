@@ -1,5 +1,5 @@
 import { t } from '@nodifi/i18n';
-import { CrmEnumIntroducerAgreementType, CrmEnumIntroducerCategory } from '@nodifi/types';
+import { CrmEnumsIntroducerAgreementType, CrmEnumsIntroducerCategory } from '@nodifi/types';
 import { dateInUtc, isNull, isOver18, isValidAustralianPhoneNumber } from '@nodifi/utils';
 import { isPast } from 'date-fns';
 import { z } from 'zod';
@@ -53,8 +53,8 @@ export const editIndividualSchema = z
       .optional()
       .nullable(),
     businessBackground: z.string().optional().nullable(),
-    introducerAgreementType: z.nativeEnum(CrmEnumIntroducerAgreementType).optional().nullable(),
-    introducerCategory: z.nativeEnum(CrmEnumIntroducerCategory).optional().nullable(),
+    introducerAgreementType: z.nativeEnum(CrmEnumsIntroducerAgreementType).optional().nullable(),
+    introducerCategory: z.nativeEnum(CrmEnumsIntroducerCategory).optional().nullable(),
     introducerOtherCategory: z.string().optional().nullable(),
     introducerPrimaryEmail: z.string().email().or(z.literal('')).optional().nullable(),
     introducerSecondaryEmail: z.string().email().or(z.literal('')).optional().nullable(),
@@ -63,14 +63,14 @@ export const editIndividualSchema = z
     introducerBankAccountNumber: z.string().optional().nullable(),
   })
   .superRefine((data, ctx) => {
-    if (data.introducerCategory === CrmEnumIntroducerCategory.Other && !data.introducerOtherCategory) {
+    if (data.introducerCategory === CrmEnumsIntroducerCategory.Other && !data.introducerOtherCategory) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['introducerOtherCategory'],
         message: t('common.required', { ns: 'fields', field: 'Other Category' }),
       });
     }
-    if (data.introducerAgreementType !== CrmEnumIntroducerAgreementType.None && !data.introducerCategory) {
+    if (data.introducerAgreementType !== CrmEnumsIntroducerAgreementType.None && !data.introducerCategory) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['introducerCategory'],

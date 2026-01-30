@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Data\Responses;
 
-use App\Crm\Enum\IntroducerAgreementType;
-use App\Crm\Enum\IntroducerCategory;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Data\Data;
 use App\Data\FullAddress;
 use App\Models\Crm\Individual;

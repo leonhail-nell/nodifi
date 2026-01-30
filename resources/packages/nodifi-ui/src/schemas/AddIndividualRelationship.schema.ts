@@ -1,10 +1,10 @@
 import { t } from '@nodifi/i18n';
-import { CrmEnumRelationshipType } from '@nodifi/types';
+import { CrmEnumsRelationshipType } from '@nodifi/types';
 import { z } from 'zod';
 
 export const addIndividualRelationshipSchema = z
   .object({
-    relationshipType: z.enum([CrmEnumRelationshipType.RelatedEntity, CrmEnumRelationshipType.ProfessionalContact], {
+    relationshipType: z.enum([CrmEnumsRelationshipType.RelatedEntity, CrmEnumsRelationshipType.ProfessionalContact], {
       error: t('common.required', { ns: 'fields', field: 'Relationship Type' }),
     }),
     kind: z.string().min(1, t('common.required', { ns: 'fields', field: 'Kind' })),
@@ -12,7 +12,7 @@ export const addIndividualRelationshipSchema = z
     throughOrganisationId: z.string().optional().nullable(),
   })
   .superRefine((data, ctx) => {
-    if (data.relationshipType === CrmEnumRelationshipType.ProfessionalContact && !data.throughOrganisationId) {
+    if (data.relationshipType === CrmEnumsRelationshipType.ProfessionalContact && !data.throughOrganisationId) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['throughOrganisationId'],
@@ -20,7 +20,7 @@ export const addIndividualRelationshipSchema = z
       });
     }
 
-    if (data.relationshipType === CrmEnumRelationshipType.RelatedEntity && data.throughOrganisationId) {
+    if (data.relationshipType === CrmEnumsRelationshipType.RelatedEntity && data.throughOrganisationId) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['throughOrganisationId'],
