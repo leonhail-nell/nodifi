@@ -4,10 +4,11 @@ import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useGetCrmOrganisations, useModal } from '../../hooks';
+import { useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
@@ -15,9 +16,31 @@ import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.compo
 import { TableActions } from '../common/TableActions.component';
 import { ArchiveOrganisationDialog } from './ArchiveOrganisationDialog.component';
 
-export const OrganisationsContent = ({ searchable = false }: { searchable: boolean }) => {
+interface OrganisationsContentProps {
+  data: App.Crm.Organisations.Data.Responses.OrganisationRowData[];
+  total: number;
+  isPending: boolean;
+  isFetching: boolean;
+  isFetchingNextPage: boolean;
+  hasNextPage: boolean;
+  fetchNextPage: () => void;
+  searchable?: boolean;
+  searchTerm: string;
+  onSearchChange: (term: string) => void;
+}
+
+export const OrganisationsContent = ({
+  data,
+  total,
+  isPending,
+  isFetchingNextPage,
+  hasNextPage,
+  fetchNextPage,
+  searchable = false,
+  searchTerm,
+  onSearchChange,
+}: OrganisationsContentProps) => {
   const navigate = useNavigate();
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectAll, setSelectAll] = useState(false);
   const [selectedOrganisations, setSelectedOrganisations] = useState<
     App.Crm.Organisations.Data.Responses.OrganisationRowData[]
@@ -26,20 +49,20 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
     useState<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveOrganisationDialog);
-  const { data, isFetching } = useGetCrmOrganisations({ filter: searchTerm });
+  const { ref: inViewRef, inView } = useInView();
 
   const handleSearch = useCallback(
-    (searchTerm?: string) => {
-      if (searchTerm) {
-        setSearchTerm(searchTerm);
+    (term?: string) => {
+      if (term !== undefined) {
+        onSearchChange(term);
       }
     },
-    [setSearchTerm]
+    [onSearchChange]
   );
 
   const isAllItemsSelected = useMemo(
-    () => selectedOrganisations.length === data?.data.length && data?.data.length > 0,
-    [selectedOrganisations, data]
+    () => selectedOrganisations.length === total && total > 0,
+    [selectedOrganisations, total]
   );
 
   const handleClickArchive = useCallback(
@@ -49,6 +72,12 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
     },
     [setSelectedOrganisation, openArchiveDialog]
   );
+
+  useEffect(() => {
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Organisations.Data.Responses.OrganisationRowData, any>[]>(
@@ -121,14 +150,16 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
 
   return (
     <>
-      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={setSearchTerm} onSearch={handleSearch} />}
+      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={onSearchChange} onSearch={handleSearch} />}
 
       <NodifiTable
-        data={data?.data ?? []}
+        data={data}
         columns={columns}
-        isLoading={isFetching}
+        isLoading={isPending}
+        isFetchingNextPage={isFetchingNextPage}
         isSelectAll={selectAll}
         onChangeSelectedRows={setSelectedOrganisations}
+        onScrollEnd={inViewRef}
         rowConfig={{
           onClickRow: (row: App.Crm.Organisations.Data.Responses.OrganisationRowData) =>
             navigate(paths.organisations.organisation.href(row.id)),
@@ -148,8 +179,8 @@ export const OrganisationsContent = ({ searchable = false }: { searchable: boole
         }}
         itemsSelected={selectedOrganisations.length}
         selectAllAction={{
-          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${data?.data.length} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: data?.data.length === 0 },
+          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
           onClick: () => setSelectAll(!selectAll),
         }}
       />

@@ -859,10 +859,13 @@ export { FileNotAvailable } from './common/FileNotAvailable.component';
 export {
   DealsFilterSidebar,
   IndividualsFilterSidebar,
+  OrganisationsFilterSidebar,
   dealsFilterSerializer,
   dealsQueryState,
   individualsFilterSerializer,
   individualsQueryState,
+  organisationsFilterSerializer,
+  organisationsQueryState,
 } from './common/FilterSidebar';
 export type {
   DealsFilterErrors,
@@ -871,6 +874,8 @@ export type {
   IndividualsFilterErrors,
   IndividualsFilterOption,
   IndividualsFilterState,
+  OrganisationsFilterErrors,
+  OrganisationsFilterState,
 } from './common/FilterSidebar';
 export { FilterSidebar } from './common/FilterSidebar/FilterSidebar.component';
 export { FormulaDrawer } from './common/FormulaDrawer.component';

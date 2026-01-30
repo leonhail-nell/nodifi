@@ -379,6 +379,7 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 // New CRM
 export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
 export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
+export { useOrganisationsInfinite } from './NewCRM/useOrganisationsInfinite';
 
 // Individual Marketing
 export { useAttachIndividualMarketingTag } from './useAttachIndividualMarketingTag';

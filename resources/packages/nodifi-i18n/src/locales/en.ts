@@ -13,6 +13,7 @@ import {
   NodifiBrokerBibleEnumsApplicationType,
   NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
+  NodifiEnumKindsBusiness,
   NodifiEnumKindsExpense,
   NodifiEnumKindsIncome,
   NodifiEnumKindsLiability,
@@ -54,6 +55,9 @@ export default {
     },
   },
   kinds: {
+    [NodifiEnumKindsBusiness.Company]: "Company",
+    [NodifiEnumKindsBusiness.Partnership]: "Partnership",
+    [NodifiEnumKindsBusiness.Trust]: "Trust",
     [NodifiEnumKindsExpense.LivingWithParents]: "Living With Parents",
     [NodifiEnumKindsExpense.EmployerProvided]: "Employer Provided",
     [NodifiEnumKindsExpense.Boarder]: "Boarder",
