@@ -16,7 +16,7 @@ import {
   type DealsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 const Deals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
@@ -25,25 +25,12 @@ const Deals = () => {
 
   const debouncedFilters = useDebounce(filters, 400);
 
-  const {
-    data: applicationsData,
-    fetchNextPage,
-    hasNextPage,
-    isPending,
-    isFetchingNextPage,
-    isFetching,
-    error,
-  } = useApplicationsInfinite({
-    filters: dealsFilterSerializer(debouncedFilters),
-    rowsPerPage: 20,
-    view,
-  });
-
-  const flattenedApplications = useMemo(() => {
-    return applicationsData?.pages.flatMap((page) => page.data) ?? [];
-  }, [applicationsData?.pages]);
-
-  const total = applicationsData?.pages[0]?.meta?.total ?? 0;
+  const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
+    useApplicationsInfinite({
+      filters: dealsFilterSerializer(debouncedFilters),
+      rowsPerPage: 20,
+      view,
+    });
 
   const filterErrors = useApiValidationErrors<DealsFilterErrors>(error);
 
@@ -81,7 +68,7 @@ const Deals = () => {
 
           <PageContent minHeight={0} overflow={'hidden'} paddingBottom={0}>
             <DealsContent
-              data={flattenedApplications}
+              data={items}
               total={total}
               isPending={isPending}
               isFetching={isFetching}

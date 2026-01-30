@@ -15,7 +15,7 @@ import {
   type IndividualsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 const Individuals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
@@ -23,23 +23,10 @@ const Individuals = () => {
 
   const debouncedFilters = useDebounce(filters, 400);
 
-  const {
-    data: individualsData,
-    fetchNextPage,
-    hasNextPage,
-    isPending,
-    isFetchingNextPage,
-    error,
-  } = useIndividualsInfinite({
+  const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, error } = useIndividualsInfinite({
     filters: individualsFilterSerializer(debouncedFilters),
     rowsPerPage: 20,
   });
-
-  const flattenedIndividuals = useMemo(() => {
-    return individualsData?.pages.flatMap((page) => page.data) ?? [];
-  }, [individualsData?.pages]);
-
-  const total = individualsData?.pages[0]?.meta?.total ?? 0;
 
   const filterErrors = useApiValidationErrors<IndividualsFilterErrors>(error);
 
@@ -77,7 +64,7 @@ const Individuals = () => {
 
           <PageContent minHeight={0} overflow={'hidden'} paddingBottom={0}>
             <IndividualsList
-              individuals={flattenedIndividuals}
+              individuals={items}
               total={total}
               isPending={isPending}
               isFetchingNextPage={isFetchingNextPage}

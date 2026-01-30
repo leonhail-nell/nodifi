@@ -15,7 +15,7 @@ import {
   type OrganisationsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 const Organisations = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
@@ -23,24 +23,11 @@ const Organisations = () => {
 
   const debouncedFilters = useDebounce(filters, 400);
 
-  const {
-    data: organisationsData,
-    fetchNextPage,
-    hasNextPage,
-    isPending,
-    isFetchingNextPage,
-    isFetching,
-    error,
-  } = useOrganisationsInfinite({
-    filters: organisationsFilterSerializer(debouncedFilters),
-    rowsPerPage: 20,
-  });
-
-  const flattenedOrganisations = useMemo(() => {
-    return organisationsData?.pages.flatMap((page) => page.data) ?? [];
-  }, [organisationsData?.pages]);
-
-  const total = organisationsData?.pages[0]?.meta?.total ?? 0;
+  const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
+    useOrganisationsInfinite({
+      filters: organisationsFilterSerializer(debouncedFilters),
+      rowsPerPage: 20,
+    });
 
   const filterErrors = useApiValidationErrors<OrganisationsFilterErrors>(error);
 
@@ -78,7 +65,7 @@ const Organisations = () => {
 
           <PageContent minHeight={0} overflow={'hidden'} paddingBottom={0}>
             <OrganisationsContent
-              data={flattenedOrganisations}
+              data={items}
               total={total}
               isPending={isPending}
               isFetching={isFetching}

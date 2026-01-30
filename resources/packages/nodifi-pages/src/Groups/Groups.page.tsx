@@ -15,7 +15,7 @@ import {
   type GroupsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
 const Groups = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
@@ -23,24 +23,11 @@ const Groups = () => {
 
   const debouncedFilters = useDebounce(filters, 400);
 
-  const {
-    data: groupsData,
-    fetchNextPage,
-    hasNextPage,
-    isPending,
-    isFetchingNextPage,
-    isFetching,
-    error,
-  } = useGroupsInfinite({
-    filters: groupsFilterSerializer(debouncedFilters),
-    rowsPerPage: 20,
-  });
-
-  const flattenedGroups = useMemo(() => {
-    return groupsData?.pages.flatMap((page) => page.data) ?? [];
-  }, [groupsData?.pages]);
-
-  const total = groupsData?.pages[0]?.meta?.total ?? 0;
+  const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
+    useGroupsInfinite({
+      filters: groupsFilterSerializer(debouncedFilters),
+      rowsPerPage: 20,
+    });
 
   const filterErrors = useApiValidationErrors<GroupsFilterErrors>(error);
 
@@ -78,7 +65,7 @@ const Groups = () => {
 
           <PageContent minHeight={0} overflow={'hidden'} paddingBottom={0}>
             <GroupsContent
-              data={flattenedGroups}
+              data={items}
               total={total}
               isPending={isPending}
               isFetching={isFetching}
