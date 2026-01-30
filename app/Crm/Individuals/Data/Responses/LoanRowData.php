@@ -6,6 +6,7 @@ namespace App\Crm\Individuals\Data\Responses;
 
 use App\Data\Data;
 use App\Enums\Applications\ProductType;
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -22,6 +23,11 @@ final class LoanRowData extends Data
         public readonly ?CarbonInterface $startDate,
         public readonly ?CarbonInterface $maturityDate,
     ) {}
+
+    public static function fromApplication(Application $application): self
+    {
+        return self::fromLoan($application->loanOrFail());
+    }
 
     public static function fromLoan(Loan $loan): self
     {

@@ -9,6 +9,7 @@ use App\Crm\Enum\IntroducerCategory;
 use App\Data\Data;
 use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Application;
+use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -68,6 +69,56 @@ class OrganisationIntroducerData extends Data
             introducerBankAccountName: $organisation->introducer_bank_account_name ?: '',
             introducerBankAccountNumber: $organisation->introducer_bank_account_number ?: '',
             introducerBankAccountBsb: $organisation->introducer_bank_account_bsb ?: '',
+            introducerContacts: $introducerGroup
+                ?->users
+                ->sortByDesc->name
+                ->map(OrganisationIntroducerContactRowData::fromUser(...))
+                ->all() ?: [],
+            applications: $applications
+                ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
+                ->values()
+                ->sortByDesc->created_at
+                ->map(ApplicationRowData::fromApplication(...))
+                ->all(),
+            loans: $applications
+                ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
+                ->values()
+                ->sortByDesc->created_at
+                ->map(LoanRowData::fromApplication(...))
+                ->all(),
+        );
+    }
+
+    public static function fromSoleTrader(Individual $individual): self
+    {
+        $introducerGroup = $individual->sole_trader_introducer_group;
+
+        $applications = filled($introducerGroup) ? Application::query()
+            ->whereHas('referredBy', fn ($query) => $query->where('default_group_id', $introducerGroup->id))
+            ->get() : collect();
+
+        return new self(
+            isActive: $introducerGroup?->active ?: false,
+            isAfx: $introducerGroup?->usesAfx() ?: false,
+            numberOfReferrals: $applications->count() ?: 0,
+            totalLending: $applications
+                ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
+                ->values()
+                ->map(fn (Application $application) => LoanDetails::fromApplication($application)->amountFinanced())
+                ->reduce(fn (Money $carry, Money $loan) => $carry->add($loan), new Money()),
+            totalCommissions: $applications
+                ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
+                ->values()
+                ->map(fn (Application $application) => $application->loan?->total_commissions ?: Money::make(0))
+                ->reduce(fn (Money $carry, Money $loan) => $carry->add($loan), new Money()),
+            agreementType: $individual->introducer_agreement_type,
+            introducerCategory: $individual->introducer_category,
+            isReferralPortalActive: $introducerGroup?->active ?: false,
+            introducerPrimaryEmail: $individual->introducer_primary_email ?: '',
+            introducerSecondaryEmail: $individual->introducer_secondary_email ?: '',
+            introducerBankAccountName: $individual->introducer_bank_account_name ?: '',
+            introducerBankAccountNumber: $individual->introducer_bank_account_number ?: '',
+            introducerBankAccountBsb: $individual->introducer_bank_account_bsb ?: '',
             introducerContacts: $introducerGroup
                 ?->users
                 ->sortByDesc->name

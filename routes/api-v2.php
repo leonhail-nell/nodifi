@@ -702,6 +702,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('archive', Individuals\ArchiveIndividualController::class)->name('archive');
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
+                Route::get('introducers', Individuals\GetIntroducersController::class)->name('introducers');
                 Route::get('relationships', Individuals\GetRelationshipsController::class)->name('relationships');
                 Route::get('relationships/applicable-relationships', Individuals\GetApplicableRelationshipsController::class)->name('relationships.applicable-relationships');
                 Route::post('relationships/add-individual', Individuals\AddIndividualRelationshipController::class)->name('relationships.add-individual');
