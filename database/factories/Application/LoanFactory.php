@@ -582,6 +582,16 @@ class LoanFactory extends Factory
         });
     }
 
+    public function noFinancedFees(): self
+    {
+        return $this->state([
+            'risk_fee_financed' => false,
+            'ppsr_fee_financed' => false,
+            'bank_fees_financed' => false,
+            'other_bank_fees_financed' => false,
+        ]);
+    }
+
     public function pepper()
     {
         return $this->state([

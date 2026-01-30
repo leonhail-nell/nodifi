@@ -276,6 +276,14 @@ class User extends Authenticatable implements LodataReadonly
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Application, $this>
+     */
+    public function referredApplications(): HasMany
+    {
+        return $this->hasMany(Application::class, 'referred_by_id', 'id');
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Connector, $this>
      */
     public function ownedConnectors(): HasMany
