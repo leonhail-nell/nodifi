@@ -3,10 +3,11 @@ import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useGetGroups, useModal } from '../../hooks';
+import { useModal } from '../../hooks';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
@@ -14,30 +15,48 @@ import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.compo
 import { TableActions } from '../common/TableActions.component';
 import { ArchiveGroupDialog } from './ArchiveGroupDialog.component';
 
-export const GroupsContent = ({ searchable = false }: { searchable: boolean }) => {
+interface GroupsContentProps {
+  data: App.Crm.Collections.Data.Responses.CollectionRowData[];
+  total: number;
+  isPending: boolean;
+  isFetching: boolean;
+  isFetchingNextPage: boolean;
+  hasNextPage: boolean;
+  fetchNextPage: () => void;
+  searchable?: boolean;
+  searchTerm: string;
+  onSearchChange: (term: string) => void;
+}
+
+export const GroupsContent = ({
+  data,
+  total,
+  isPending,
+  isFetchingNextPage,
+  hasNextPage,
+  fetchNextPage,
+  searchable = false,
+  searchTerm,
+  onSearchChange,
+}: GroupsContentProps) => {
   const navigate = useNavigate();
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectAll, setSelectAll] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<App.Crm.Collections.Data.Responses.CollectionRowData[]>([]);
   const [selectedGroup, setSelectedGroup] = useState<App.Crm.Collections.Data.Responses.CollectionRowData>();
+  const columnHelper = createColumnHelper<App.Crm.Collections.Data.Responses.CollectionRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveGroupDialog);
-  const { data: groups, isFetching } = useGetGroups({
-    filter: searchTerm,
-  });
+  const { ref: inViewRef, inView } = useInView();
 
   const handleSearch = useCallback(
-    (searchTerm?: string) => {
-      if (searchTerm) {
-        setSearchTerm(searchTerm);
+    (term?: string) => {
+      if (term !== undefined) {
+        onSearchChange(term);
       }
     },
-    [setSearchTerm]
+    [onSearchChange]
   );
 
-  const isAllItemsSelected = useMemo(
-    () => selectedGroups.length === groups?.data.length && groups?.data.length > 0,
-    [selectedGroups, groups]
-  );
+  const isAllItemsSelected = useMemo(() => selectedGroups.length === total && total > 0, [selectedGroups, total]);
 
   const handleClickGroup = useCallback(
     (group: App.Crm.Collections.Data.Responses.CollectionRowData) => navigate(`/groups/${group.id}`),
@@ -52,7 +71,11 @@ export const GroupsContent = ({ searchable = false }: { searchable: boolean }) =
     [setSelectedGroup, openArchiveDialog]
   );
 
-  const columnHelper = createColumnHelper<App.Crm.Collections.Data.Responses.CollectionRowData>();
+  useEffect(() => {
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Collections.Data.Responses.CollectionRowData, any>[]>(
@@ -122,7 +145,7 @@ export const GroupsContent = ({ searchable = false }: { searchable: boolean }) =
 
   return (
     <>
-      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={setSearchTerm} onSearch={handleSearch} />}
+      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={onSearchChange} onSearch={handleSearch} />}
 
       <NodifiTable
         slotProps={{
@@ -130,15 +153,18 @@ export const GroupsContent = ({ searchable = false }: { searchable: boolean }) =
             'data-testid': 'groups-list-table',
           },
         }}
-        data={groups?.data ?? []}
+        data={data}
         columns={columns}
-        onChangeSelectedRows={setSelectedGroups}
+        isLoading={isPending}
+        isFetchingNextPage={isFetchingNextPage}
         isSelectAll={selectAll}
-        isLoading={isFetching}
+        onChangeSelectedRows={setSelectedGroups}
+        onScrollEnd={inViewRef}
         rowConfig={{
           onClickRow: (row: App.Crm.Collections.Data.Responses.CollectionRowData) => handleClickGroup(row),
         }}
       />
+
       <TableActions
         primaryAction={{
           text: 'Edit',
@@ -152,11 +178,12 @@ export const GroupsContent = ({ searchable = false }: { searchable: boolean }) =
         }}
         itemsSelected={selectedGroups.length}
         selectAllAction={{
-          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${groups?.data.length} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: groups?.data.length === 0 },
+          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
+          buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
           onClick: () => setSelectAll(!selectAll),
         }}
       />
+
       <ArchiveGroupDialog group={selectedGroup} />
     </>
   );

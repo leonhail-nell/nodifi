@@ -858,10 +858,13 @@ export { ErrorDialog } from './common/ErrorDialog.component';
 export { FileNotAvailable } from './common/FileNotAvailable.component';
 export {
   DealsFilterSidebar,
+  GroupsFilterSidebar,
   IndividualsFilterSidebar,
   OrganisationsFilterSidebar,
   dealsFilterSerializer,
   dealsQueryState,
+  groupsFilterSerializer,
+  groupsQueryState,
   individualsFilterSerializer,
   individualsQueryState,
   organisationsFilterSerializer,
@@ -871,6 +874,8 @@ export type {
   DealsFilterErrors,
   DealsFilterOption,
   DealsFilterState,
+  GroupsFilterErrors,
+  GroupsFilterState,
   IndividualsFilterErrors,
   IndividualsFilterOption,
   IndividualsFilterState,

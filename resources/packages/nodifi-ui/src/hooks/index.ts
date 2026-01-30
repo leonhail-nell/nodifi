@@ -435,6 +435,7 @@ export { useGetOrganisationNotes } from './useGetOrganisationNotes';
 export { useGetOrganisationRelationships } from './useGetOrganisationRelationships';
 export { useGetRelatedContacts } from './useGetRelatedContacts';
 export { useGetScratchpad } from './useGetScratchpad';
+export { useGroupsInfinite } from './useGroupsInfinite';
 export { useMakePrimaryKeyContact } from './useMakePrimaryKeyContact';
 export { useRemoveIndividualRelationship } from './useRemoveIndividualRelationship';
 export { useRemoveOrganisationRelationship } from './useRemoveOrganisationRelationship';
