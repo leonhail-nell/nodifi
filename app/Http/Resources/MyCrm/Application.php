@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\MyCrm;
 
+use App\Enums\MyCRM;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Frequency;
@@ -29,7 +30,7 @@ class Application extends JsonResource
             'submitted-date' => ($this->target?->isAssister() ? $this->submitted_to_assister_date : $this->submitted_to_lender_date)?->toDateString(),
             'approval-date' => $this->approval_date?->toDateString(),
             'settlement-date' => $this->settlement_date?->toDateString(),
-            'closed-reason' => $this->closed_reason,
+            'closed-reason' => MyCRM\ClosedReason::tryFromNodifi($this->closed_reason)?->value,
             'purpose' => $this->loan->lead_purpose,
             'security-type' => $this->securityType(),
             'lender-reference' => $this->loan->actual_lender_reference,

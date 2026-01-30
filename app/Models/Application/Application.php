@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ClosedReason;
 use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
 use App\Enums\TermSlug;
@@ -180,7 +181,7 @@ class Application extends Model
         'settlement_docs_req' => 'string',
         'submitted_to_assister_date' => 'date:Y-m-d',
         'submitted_to_lender_date' => 'date:Y-m-d',
-        'closed_reason' => 'string',
+        'closed_reason' => ClosedReason::class,
         'lender' => 'array',
         'notes' => 'string',
         'created_at' => 'datetime',

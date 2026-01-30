@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\MyCRM;
 
+use App\Enums\Applications as Nodifi;
+use App\Enums\MyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
@@ -410,7 +412,7 @@ class ApplicationTransformTest extends TenantedTestCase
                 'submitted-date' => '2022-01-01',
                 'approval-date' => '2022-01-01',
                 'settlement-date' => '2022-01-01',
-                'closed-reason' => 'Lost to Cash',
+                'closed-reason' => MyCRM\ClosedReason::LostToCash->value,
                 'purchases' => [[
                     'id' => $purchase->id,
                     'description' => 'test',
@@ -425,7 +427,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertSame('2022-01-01', $application->approval_date->format('Y-m-d'));
         $this->assertSame('2022-01-01', $application->settlement_date->format('Y-m-d'));
         $this->assertSame('2022-01-01', $application->submitted_to_lender_date->format('Y-m-d'));
-        $this->assertSame('Lost to Cash', $application->closed_reason);
+        $this->assertSame(Nodifi\ClosedReason::LostToCash, $application->closed_reason);
         $this->assertCount(1, $application->purchases);
         $this->assertSame('test', $application->purchases[0]->description);
         $this->assertSame(100_000.00, $application->purchases[0]->purchase_price);
@@ -521,7 +523,7 @@ class ApplicationTransformTest extends TenantedTestCase
                 'approval_date' => '2025-03-25',
                 'settlement_date' => '2025-03-26',
                 'submitted_to_lender_date' => '2025-03-24',
-                'closed_reason' => 'Doing some testing',
+                'closed_reason' => Nodifi\ClosedReason::LostToCash,
             ]);
 
         $this->putJson(route('mycrm.application.update', $application), [
@@ -722,5 +724,45 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertSuccessful();
 
         $this->assertEquals('Monthly', $response->json('data.repayment-frequency'));
+    }
+
+    #[Test]
+    public function it_maps_nodifi_closed_reasons_to_mycrm_reasons(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('admin'))
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                // The backing values of these variants are different
+                'closed_reason' => Nodifi\ClosedReason::LoanAmountPurpose,
+            ]);
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful();
+
+        $this->assertEquals(MyCRM\ClosedReason::LoanAmountPurpose->value, $response->json('data.closed-reason'));
+    }
+
+    #[Test]
+    public function it_maps_returns_null_if_unable_to_map_closed_reason(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('admin'))
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                // MyCRM does not have this closed reason
+                'closed_reason' => Nodifi\ClosedReason::Settled,
+            ]);
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful();
+
+        $this->assertNull($response->json('data.closed-reason'));
     }
 }

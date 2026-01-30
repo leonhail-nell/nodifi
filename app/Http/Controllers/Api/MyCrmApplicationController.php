@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\MyCRM;
 use App\Http\Requests\MyCRM\UpdateApplicationRequest;
 use App\Http\Resources\MyCrm\Application as ApplicationResource;
 use App\Models\Application\Application;
@@ -61,7 +62,7 @@ class MyCrmApplicationController
             'approval_date' => $request->json('data.approval-date'),
             'settlement_date' => $request->json('data.settlement-date'),
             'submitted_to_lender_date' => $request->json('data.submitted-date'),
-            'closed_reason' => $request->json('data.closed-reason'),
+            'closed_reason' => MyCRM\ClosedReason::tryFrom($request->json('data.closed-reason'))?->toNodifi(),
             'status' => $request->json('data.status'),
         ])->mergeWhen(
             $request->json('data.owner-user-id'),
