@@ -14,7 +14,6 @@ import {
   useAddSpv,
   useApplicationType,
   useExistingBusinesses,
-  useFeatureAccess,
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -25,7 +24,6 @@ import { useNavigate } from 'react-router';
 
 const AddBusinessSpv = () => {
   const { application } = useValidatedParams(['application']);
-  const { isAccessible } = useFeatureAccess();
   const { isCommercial } = useApplicationType();
   const { addNotification } = useNotifications();
   const { mutate: addSpvMutation, isPending } = useAddSpv();
@@ -40,17 +38,10 @@ const AddBusinessSpv = () => {
   const { handleSubmit } = methods;
 
   const { to, label } = useMemo(() => {
-    if (isCommercial && isAccessible('commercialSoleTrader')) {
+    if (isCommercial) {
       return {
         to: paths.applications.application.commercial.discovery.spvCreate.href(application),
         label: 'Add Entity',
-      };
-    }
-
-    if (isCommercial) {
-      return {
-        to: paths.applications.application.commercial.discovery.href(application),
-        label: 'Entity Structure',
       };
     }
 
@@ -58,7 +49,7 @@ const AddBusinessSpv = () => {
       to: paths.applications.application.business.entityStructure.create.href(application),
       label: 'Add Entity',
     };
-  }, [isCommercial, isAccessible, application]);
+  }, [isCommercial, application]);
 
   const handleAdd = useCallback(() => {
     handleSubmit(

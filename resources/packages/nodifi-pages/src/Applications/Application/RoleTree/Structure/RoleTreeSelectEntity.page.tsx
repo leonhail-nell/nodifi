@@ -8,16 +8,14 @@ import {
   PageHeader,
   PageTitle,
   useApplicationType,
-  useFeatureAccess,
   useValidatedParams,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const RoleTreeSelectEntity = () => {
   const { application } = useValidatedParams(['application']);
   const { isCommercial, isIndividualForBusiness } = useApplicationType();
-  const { isAccessible } = useFeatureAccess();
   const navigate = useNavigate();
 
   const backRoutePath = useMemo(() => {
@@ -71,15 +69,6 @@ const RoleTreeSelectEntity = () => {
     ],
     [individualRoutePath, organisationRoutePath]
   );
-
-  if (!isAccessible('commercialSoleTrader') && isCommercial) {
-    return (
-      <Navigate
-        to={paths.applications.application.commercial.discovery.spvCreate.organisation.href(application)}
-        replace
-      />
-    );
-  }
 
   return (
     <PageContainer size={'sm'} disableGutters={false}>

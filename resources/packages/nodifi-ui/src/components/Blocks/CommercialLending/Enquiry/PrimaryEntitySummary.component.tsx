@@ -7,7 +7,6 @@ import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types'
 import { formatAbn, formatAcn } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useFeatureAccess } from '../../../../hooks';
 import { KeyValue } from '../../../common/KeyValue.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
@@ -19,7 +18,6 @@ interface PrimaryEntitySummaryProps {
 }
 
 export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
-  const { isAccessible } = useFeatureAccess();
   const isIndividual = useMemo(
     () =>
       activeBorrower?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Individual ||
@@ -53,17 +51,15 @@ export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }:
               Organisation
             </Button>
 
-            {isAccessible('commercialSoleTrader') && (
-              <Button
-                component={Link}
-                to={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(application)}
-                variant={'contained'}
-                data-testid={'page-borrower-button-set'}
-                startIcon={<Add />}
-              >
-                Individual
-              </Button>
-            )}
+            <Button
+              component={Link}
+              to={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(application)}
+              variant={'contained'}
+              data-testid={'page-borrower-button-set'}
+              startIcon={<Add />}
+            >
+              Individual
+            </Button>
           </Stack>
         )}
       </Stack>

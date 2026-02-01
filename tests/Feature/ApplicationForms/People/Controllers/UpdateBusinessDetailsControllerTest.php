@@ -7,11 +7,9 @@ namespace Tests\Feature\ApplicationForms\People\Controllers;
 use App\ApplicationForms\People\Data\Responses\BusinessDetailsData;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use Illuminate\Support\Facades\Date;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -24,8 +22,6 @@ beforeEach(function () {
     Date::setTestNow('2024-01-15');
 
     $this->actor = $this->resolveActor('admin');
-
-    Feature::define(CommercialSoleTrader::class, true);
 
     $this->application = Application::factory()->create([
         'guid' => 'test-application-guid',
@@ -48,20 +44,6 @@ describe('the update business details controller endpoint', function () {
             'person' => $this->person->id,
         ]))
             ->assertUnauthorized();
-    });
-
-    it('requires CommercialSoleTrader feature flag', function () {
-        Feature::define(CommercialSoleTrader::class, false);
-
-        actingAs($this->actor);
-
-        patchJson(route('api.v2.applications.forms.people.business-details.update', [
-            'application' => $this->application->guid,
-            'person' => $this->person->id,
-        ]), [
-            'abn' => '98765432109',
-        ])
-            ->assertForbidden();
     });
 
     it('fails when the person id is invalid', function () {

@@ -7,7 +7,6 @@ namespace App\Data\Applications;
 use App\Data\Data;
 use App\Enums\Applications\ApplicationFormType;
 use App\Features\ApplicationInsights;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -23,7 +22,6 @@ class ApplicationUserContext extends Data
         public bool $isDocumentCollectionAvailable,
         public bool $isDocumentCollectionDisabled,
         public bool $areApplicationInsightsAvailable,
-        public bool $commercialSoleTraderSupported,
         public bool $canUpdateApplicationOwner = false,
         public bool $isChangeApplicationTypeDisabled = false,
     ) {}
@@ -42,8 +40,6 @@ class ApplicationUserContext extends Data
                 && $application->application_form_type !== ApplicationFormType::Commercial,
             isDocumentCollectionDisabled: $application->isClosed(),
             areApplicationInsightsAvailable: $user->features()->active(ApplicationInsights::class),
-            commercialSoleTraderSupported: $user->features()->active(CommercialSoleTrader::class)
-                && $application->application_form_type === ApplicationFormType::Commercial,
             canUpdateApplicationOwner: (is_null($application->group?->crm) || $application->group->can_access_new_crm)
                 && User::query()
                     ->active()

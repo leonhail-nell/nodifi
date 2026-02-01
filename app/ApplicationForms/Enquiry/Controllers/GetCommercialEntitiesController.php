@@ -6,20 +6,17 @@ namespace App\ApplicationForms\Enquiry\Controllers;
 
 use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\Enums\Applications\ApplicationFormType;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use Illuminate\Http\Request;
 
 final readonly class GetCommercialEntitiesController
 {
     public function __invoke(
-        Request $request,
         Application $application,
     ) {
         $availableEntities = $application->businesses->reject->isPrimaryBusiness();
 
-        if ($application->application_form_type === ApplicationFormType::Commercial && $request->authenticatedUser()->features()->active(CommercialSoleTrader::class)) {
+        if ($application->application_form_type === ApplicationFormType::Commercial) {
             $availableEntities = $availableEntities->concat(
                 ($application->loan?->specialPurposeVehicles() ?: collect())
                     ->filter(fn ($part) => $part->child instanceof Person)

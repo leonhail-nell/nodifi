@@ -90,7 +90,6 @@ use App\Equifax\Controllers\SubmitApplicationBusinessReportController;
 use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
-use App\Features\CommercialSoleTrader;
 use App\Features\InternalUser;
 use App\Features\NodifiInsights;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
@@ -424,7 +423,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\MakeEntityPrimaryBorrowerController::class)->name('make-primary');
                     });
 
-                    Route::middleware(EnsureFeaturesAreActive::using(CommercialSoleTrader::class))->prefix('individual')->name('individual.')->group(function () {
+                    Route::prefix('individual')->name('individual.')->group(function () {
                         Route::get('/', Enquiry\PrimaryBorrower\GetPrimaryIndividualController::class)->name('show');
                         Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryIndividualController::class)->name('store');
                         Route::patch('{person:id}', Enquiry\PrimaryBorrower\UpdatePrimaryIndividualController::class)->name('update');
@@ -470,10 +469,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
                     Route::patch('{person:id}/remove', People\RemovePersonController::class)->name('remove');
 
-                    Route::middleware([
-                        AuthorizeBusinessDetails::class,
-                        EnsureFeaturesAreActive::using(CommercialSoleTrader::class),
-                    ])->group(function () {
+                    Route::middleware(AuthorizeBusinessDetails::class)->group(function () {
                         Route::get('{person:id}/business-details', People\GetBusinessDetailsController::class)->name('business-details');
                         Route::patch('{person:id}/business-details', People\UpdateBusinessDetailsController::class)->name('business-details.update');
                     });

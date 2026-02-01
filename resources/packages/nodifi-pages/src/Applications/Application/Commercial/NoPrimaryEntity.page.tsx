@@ -1,10 +1,9 @@
 import { Stack } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { PageContainer, PrimaryBorrowerRequiredPrompt, useFeatureAccess, useValidatedParams } from '@nodifi/ui';
+import { PageContainer, PrimaryBorrowerRequiredPrompt, useValidatedParams } from '@nodifi/ui';
 
 const NoPrimaryEntity = () => {
   const { application } = useValidatedParams(['application']);
-  const { isAccessible } = useFeatureAccess();
 
   return (
     <PageContainer size={'sm'} disableGutters={false}>
@@ -12,7 +11,7 @@ const NoPrimaryEntity = () => {
         <Stack alignContent={'center'} justifyContent={'center'} width={350}>
           <PrimaryBorrowerRequiredPrompt
             primaryButtonLink={paths.applications.application.commercial.enquiry.primaryEntity.create.href(application)}
-            showSecondaryButton={isAccessible('commercialSoleTrader')}
+            showSecondaryButton
             secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
               application
             )}

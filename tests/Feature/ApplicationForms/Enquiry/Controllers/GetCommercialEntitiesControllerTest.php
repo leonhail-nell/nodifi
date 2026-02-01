@@ -6,14 +6,12 @@ namespace Tests\Feature\ApplicationForms\Enquiry\Controllers;
 
 use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -68,49 +66,7 @@ describe(GetCommercialEntitiesController::class, function () {
             });
     });
 
-    it('does not include the individual entities which are SPVs on the role tree if feature not enabled', function () {
-        Feature::for($this->actor)->deactivate(CommercialSoleTrader::class);
-
-        actingAs($this->actor);
-
-        $this->application->forceFill([
-            'type' => ApplicationType::commercialLending(),
-        ])->save();
-
-        AddApplicationPart::make($this->application)
-            ->add(Person::factory()->soleTrader()->create())
-            ->toLoan()
-            ->as(Kinds\Part::specialPurposeVehicle())
-            ->save();
-
-        AddApplicationPart::make($this->application)
-            ->add(Person::factory()->soleTrader()->create())
-            ->toLoan()
-            ->as(Kinds\Part::specialPurposeVehicle())
-            ->save();
-
-        $this->application->people()->saveMany([
-            Person::factory()->create(),
-            Person::factory()->create(),
-        ]);
-
-        getJson(
-            route('api.v2.applications.forms.enquiry.commercial-entities', [
-                'application' => $this->application->guid,
-            ])
-        )
-            ->assertOk()
-            ->tap(function ($response) {
-                expect($response)
-                    ->toHaveDataStructureInCollection(BorrowerData::class)
-                    ->and($response->json())
-                    ->toHaveCount(3);
-            });
-    });
-
     it('does not include the individual entities which are SPVs on the role tree if not a commercial application', function () {
-        Feature::for($this->actor)->activate(CommercialSoleTrader::class);
-
         actingAs($this->actor);
 
         AddApplicationPart::make($this->application)
@@ -145,8 +101,6 @@ describe(GetCommercialEntitiesController::class, function () {
     });
 
     it('includes individual entities which are SPVs on the role tree when a commercial application', function () {
-        Feature::for($this->actor)->activate(CommercialSoleTrader::class);
-
         $this->application->forceFill([
             'type' => ApplicationType::commercialLending(),
         ])->save();
@@ -183,8 +137,6 @@ describe(GetCommercialEntitiesController::class, function () {
     });
 
     it('does not include duplicate entities which are also business SPVs on the role tree when a commercial application', function () {
-        Feature::for($this->actor)->activate(CommercialSoleTrader::class);
-
         $this->application->forceFill([
             'type' => ApplicationType::commercialLending(),
         ])->save();

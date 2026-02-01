@@ -18,7 +18,6 @@ import {
   useApplication,
   useApplicationTabs,
   useBusinessOrCommercialLayoutRoute,
-  useFeatureAccess,
   usePlatformContext,
   useRoleTree,
   useRouteHandle,
@@ -36,7 +35,6 @@ const DetailsLayout = (): ReactElement => {
   const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
   const applicationTabs = useApplicationTabs();
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
-  const { isAccessible } = useFeatureAccess();
 
   const tabs: { [key: string]: DetailsTab[] } = useMemo(
     () => ({
@@ -88,7 +86,7 @@ const DetailsLayout = (): ReactElement => {
           <Stack alignContent={'center'} justifyContent={'center'} width={350}>
             <PrimaryBorrowerRequiredPrompt
               primaryButtonLink={addPrimaryEntityPath}
-              showSecondaryButton={isCommercialApplication && isAccessible('commercialSoleTrader')}
+              showSecondaryButton={isCommercialApplication}
               secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
                 application || ''
               )}

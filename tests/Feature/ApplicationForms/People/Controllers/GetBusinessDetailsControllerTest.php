@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Enums\CommercialLending\AnzsicDescription;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -39,8 +38,6 @@ beforeEach(function () {
 });
 
 it('authorises the endpoint', function () {
-    Feature::define(CommercialSoleTrader::class, true);
-
     getJson(
         uri: route('api.v2.applications.forms.people.business-details', [
             'application' => $this->application,
@@ -50,8 +47,6 @@ it('authorises the endpoint', function () {
 });
 
 it('prevents access when user cannot access the application', function () {
-    Feature::define(CommercialSoleTrader::class, true);
-
     $unauthorizedUser = User::factory()->active()->create();
 
     actingAs($unauthorizedUser);
@@ -64,23 +59,8 @@ it('prevents access when user cannot access the application', function () {
     )->assertForbidden();
 });
 
-it('prevents access when CommercialSoleTrader feature is inactive', function () {
-    actingAs($this->actor);
-
-    Feature::define(CommercialSoleTrader::class, false);
-
-    getJson(
-        uri: route('api.v2.applications.forms.people.business-details', [
-            'application' => $this->application,
-            'person' => $this->person,
-        ])
-    )->assertForbidden();
-});
-
 it('returns the business details if person set as a sole trader', function () {
     actingAs($this->actor);
-
-    Feature::define(CommercialSoleTrader::class, true);
 
     getJson(
         uri: route('api.v2.applications.forms.people.business-details', [
@@ -106,8 +86,6 @@ it('returns the business details if person set as a sole trader', function () {
 });
 
 it('throws an exception if person is not a sole trader', function () {
-    Feature::define(CommercialSoleTrader::class, true);
-
     actingAs($this->actor);
 
     $this->person->update([

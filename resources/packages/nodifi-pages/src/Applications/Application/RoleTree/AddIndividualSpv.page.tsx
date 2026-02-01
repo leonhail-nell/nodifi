@@ -15,7 +15,6 @@ import {
   useAddIndividualSpv,
   useApplicationType,
   useExistingPeople,
-  useFeatureAccess,
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -30,7 +29,6 @@ const AddIndividualSpv = () => {
   const { mutate, isPending } = useAddIndividualSpv();
   const { addNotification } = useNotifications();
   const { data: existingPeople } = useExistingPeople({ application, excludeRootPeople: true });
-  const { isAccessible } = useFeatureAccess();
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
@@ -38,10 +36,7 @@ const AddIndividualSpv = () => {
   });
   const { handleSubmit } = methods;
 
-  const showSoleTrader = useMemo(
-    () => isCommercial && isAccessible('commercialSoleTrader'),
-    [isAccessible, isCommercial]
-  );
+  const showSoleTrader = useMemo(() => isCommercial, [isCommercial]);
 
   const handleError = useCallback(() => {
     addNotification({

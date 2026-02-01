@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryIndividualController;
 use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\State;
@@ -18,8 +17,6 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
-    Feature::define(CommercialSoleTrader::class, true);
-
     Date::setTestNow('2020-06-25');
 
     $this->actor = $this->resolveActor('user_manager');
@@ -49,19 +46,6 @@ describe(UpdatePrimaryIndividualController::class, function () {
 
     it('authorises the endpoint', function () {
         actingAs($this->resolveActor('user'));
-
-        patchJson(
-            uri: route('api.v2.applications.forms.enquiry.individual.update', [
-                'application' => $this->application->guid,
-                'person' => $this->primaryBorrower->id,
-            ]),
-        )
-            ->assertForbidden();
-    });
-
-    it('prevents access if requesting user does not have feature enabled', function () {
-        Feature::define(CommercialSoleTrader::class, false);
-        actingAs($this->actor);
 
         patchJson(
             uri: route('api.v2.applications.forms.enquiry.individual.update', [

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Features\ApplicationInsights;
-use App\Features\CommercialSoleTrader;
 use App\Features\DirectIntegrations;
 use App\Features\NewSubmitViaApi;
 use App\Features\NodifiInsights;
@@ -32,7 +31,6 @@ class UserFeatureData
         public bool $nodifiInsights,
         public bool $directIntegrations,
         public bool $applicationInsights,
-        public bool $commercialSoleTrader,
         public bool $nodifiInsightsConsole,
     ) {}
 
@@ -53,7 +51,6 @@ class UserFeatureData
             nodifiInsights: $user->features()->active(NodifiInsights::class),
             directIntegrations: $user->features()->active(DirectIntegrations::class),
             applicationInsights: $user->features()->active(ApplicationInsights::class),
-            commercialSoleTrader: $user->features()->active(CommercialSoleTrader::class),
             nodifiInsightsConsole: $user->features()->active(NodifiInsightsConsole::class),
         );
     }

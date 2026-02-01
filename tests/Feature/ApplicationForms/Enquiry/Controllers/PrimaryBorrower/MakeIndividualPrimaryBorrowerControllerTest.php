@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Data\Responses\BorrowerData;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\MakeIndividualPrimaryBorrowerController;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
@@ -54,8 +53,6 @@ describe(MakeIndividualPrimaryBorrowerController::class, function () {
     });
 
     it('authorises the endpoint', function () {
-        Feature::define(CommercialSoleTrader::class, true);
-
         actingAs($this->resolveActor('user'));
 
         patchJson(
@@ -67,23 +64,7 @@ describe(MakeIndividualPrimaryBorrowerController::class, function () {
             ->assertForbidden();
     });
 
-    it('prevents a the endpoint if feature flag not set', function () {
-        Feature::define(CommercialSoleTrader::class, false);
-
-        actingAs($this->actor);
-
-        patchJson(
-            uri: route('api.v2.applications.forms.enquiry.individual.make-primary', [
-                'application' => $this->application->guid,
-                'person' => $this->personSpv->id,
-            ]),
-        )
-            ->assertForbidden();
-    });
-
     it('allows the user to change the primary borrower to an individual on commercial application', function () {
-        Feature::define(CommercialSoleTrader::class, true);
-
         actingAs($this->actor);
 
         patchJson(
@@ -105,8 +86,6 @@ describe(MakeIndividualPrimaryBorrowerController::class, function () {
     });
 
     it('prevents changing the primary borrower to an individual on non-commercial application', function () {
-        Feature::define(CommercialSoleTrader::class, true);
-
         actingAs($this->actor);
 
         $application = Application::factory()

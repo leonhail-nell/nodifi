@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryIndividualController;
 use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use Tests\TenantedTestCase;
@@ -16,8 +15,6 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
-    Feature::define(CommercialSoleTrader::class, true);
-
     $this->actor = $this->resolveActor('user_manager');
 
     $this->application = Application::factory()->withLoan()->commercialLending()->create([
@@ -45,18 +42,6 @@ describe(GetPrimaryIndividualController::class, function () {
             route('api.v2.applications.forms.enquiry.individual.show', [
                 'application' => $this->application,
             ])
-        )->assertForbidden();
-    });
-
-    it('prevents hitting the endpoint when CommercialSoleTrader feature is disabled', function () {
-        Feature::define(CommercialSoleTrader::class, false);
-
-        actingAs($this->actor);
-
-        getJson(
-            route('api.v2.applications.forms.enquiry.individual.show', [
-                'application' => $this->application,
-            ]),
         )->assertForbidden();
     });
 

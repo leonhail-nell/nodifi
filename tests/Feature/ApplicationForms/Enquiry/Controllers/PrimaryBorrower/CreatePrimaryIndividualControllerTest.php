@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryIndividualController;
 use App\ApplicationForms\Enquiry\Data\Responses\PersonalDetailsData;
 use App\Calculators\Enums\CalculatorType;
-use App\Features\CommercialSoleTrader;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\State;
@@ -19,8 +18,6 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
-    Feature::define(CommercialSoleTrader::class, true);
-
     Date::setTestNow('2020-06-25');
 
     $this->actor = $this->resolveActor('user_manager');
@@ -43,18 +40,6 @@ describe(CreatePrimaryIndividualController::class, function () {
 
     it('authorises the endpoint', function () {
         actingAs($this->resolveActor('user'));
-
-        postJson(
-            uri: route('api.v2.applications.forms.enquiry.individual.store', [
-                'application' => $this->application->guid,
-            ]),
-        )
-            ->assertForbidden();
-    });
-
-    it('prevents access if requesting user does not have feature enabled', function () {
-        Feature::define(CommercialSoleTrader::class, false);
-        actingAs($this->actor);
 
         postJson(
             uri: route('api.v2.applications.forms.enquiry.individual.store', [
