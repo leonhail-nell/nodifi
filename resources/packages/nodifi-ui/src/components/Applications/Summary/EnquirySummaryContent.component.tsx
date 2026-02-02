@@ -1,82 +1,16 @@
-import AddLinkOutlined from '@mui/icons-material/AddLinkOutlined';
 import AddShoppingCartOutlined from '@mui/icons-material/AddShoppingCartOutlined';
 import AttachMoneyOutlined from '@mui/icons-material/AttachMoneyOutlined';
 import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
-import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
-import PermIdentityOutlined from '@mui/icons-material/PermIdentityOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
-import { Avatar, Box, IconButton, Stack, styled, Typography } from '@mui/material';
+import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType } from '@nodifi/types';
-import { formatAbn, formatPhoneWithPattern } from '@nodifi/utils';
 import { marked } from 'marked';
 import { useState } from 'react';
-import { BusinessTypes } from '../../../constants';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-
-const StyledAvatar = styled(Avatar)(({ theme }) => ({
-  backgroundColor: theme.palette.success.lighter,
-  borderRadius: 4,
-  height: 40,
-  width: 40,
-  fontSize: 16,
-}));
-
-const UnlinkedApplicantList = ({
-  applicant,
-  isBusiness,
-}: {
-  applicant: App.Crm.Deals.Data.Responses.PersonData | App.Crm.Deals.Data.Responses.BusinessData;
-  isBusiness: boolean;
-}) => {
-  const getBusinessDisplayTitle = (business: App.Crm.Deals.Data.Responses.BusinessData) => {
-    return business.businessType || business.abn
-      ? `${business.businessType ? BusinessTypes[business.businessType] : ''} ${business.abn ? `• ABN ${formatAbn(business.abn)}` : ''}`
-      : '';
-  };
-
-  const getPersonDisplayTitle = (person: App.Crm.Deals.Data.Responses.PersonData) => {
-    return person.phone || person.email ? `${formatPhoneWithPattern(person.phone ?? '')} • ${person.email ?? ''}` : '';
-  };
-
-  return (
-    <Box
-      key={applicant.id}
-      sx={{
-        border: (theme) => `2px solid ${theme.palette.grey[300]}`,
-        borderRadius: 1,
-        width: '100%',
-        padding: 1,
-        marginTop: 1,
-      }}
-    >
-      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-        <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <StyledAvatar
-            sx={(theme) => ({
-              backgroundColor: isBusiness ? theme.palette.primary.lighter : theme.palette.success.lighter,
-            })}
-          >
-            {isBusiness ? <BusinessOutlined color={'primary'} /> : <PermIdentityOutlined color={'success'} />}
-          </StyledAvatar>
-          <Stack>
-            <Typography>{applicant.name}</Typography>
-            <Typography variant={'small'} color={'textSecondary'}>
-              {isBusiness
-                ? getBusinessDisplayTitle(applicant as App.Crm.Deals.Data.Responses.BusinessData)
-                : getPersonDisplayTitle(applicant as App.Crm.Deals.Data.Responses.PersonData)}
-            </Typography>
-          </Stack>
-        </Stack>
-        <StyledAvatar>
-          <AddLinkOutlined color={'success'} />
-        </StyledAvatar>
-      </Stack>
-    </Box>
-  );
-};
+import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
 
 export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Data.Responses.EnquirySummaryData }) => {
   const [expanded, setExpanded] = useState(true);

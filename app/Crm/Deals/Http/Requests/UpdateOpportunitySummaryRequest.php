@@ -12,11 +12,13 @@ class UpdateOpportunitySummaryRequest extends FormRequest
     {
         return [
             'approvalConditions' => [
-                'required',
+                'present',
+                'nullable',
                 'string',
             ],
             'settlementConditions' => [
-                'required',
+                'present',
+                'nullable',
                 'string',
             ],
         ];

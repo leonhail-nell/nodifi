@@ -4,83 +4,168 @@ import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import {
+  EnumsApplicationsProductType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationStatus,
+  NodifiEnumValuesFrequency,
+} from '@nodifi/types';
+import { fromIsoDate } from '@nodifi/utils';
+import { format } from 'date-fns';
 import { marked } from 'marked';
-import { Modal } from '../../../constants';
-import { useModal } from '../../../hooks';
+import { useCallback, useMemo, useState } from 'react';
+import { DateFormat, Modal } from '../../../constants';
+import { useModal, useUpdateOpportunitySummary } from '../../../hooks';
+import { EditConditionsSchemaType } from '../../../schemas';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
-import { KeyDates } from '../../NewCRM/KeyDates.component';
+import { PageAlert } from '../../common/Page/PageAlert.component';
+import { ContentSection } from '../ContentSection.component';
 import { EditConditionsDrawer } from './EditConditionsDrawer.component';
-import dealsData from './OpportunitySummaryMockData.json';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
+import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
 
-export const OpportunitySummaryContent = () => {
-  const { data } = dealsData;
-  const [openEditConditionsDrawer] = useModal(Modal.EditConditionsDrawer);
+interface OpportunitySummaryContentProps {
+  application: string;
+  summary: App.Crm.Deals.Data.Responses.OpportunitySummaryData;
+}
+
+export const OpportunitySummaryContent = ({ application, summary }: OpportunitySummaryContentProps) => {
+  const [openEditConditionsDrawer, closeEditConditionsDrawer] = useModal(Modal.EditConditionsDrawer);
+  const [expanded, setExpanded] = useState(true);
+  const { mutate: updateConditions, isPending: isSavingConditions } = useUpdateOpportunitySummary();
+
+  const handleSaveConditions = (data: EditConditionsSchemaType) => {
+    updateConditions({ application, data });
+    closeEditConditionsDrawer();
+  };
+
+  const formatDate = useCallback((date: string | null) => {
+    const parsed = fromIsoDate(date);
+    return parsed ? format(parsed, DateFormat.HR_DAY_MONTH_YEAR) : null;
+  }, []);
+
+  const regularRepaymentLabel = useMemo(
+    () =>
+      summary.productType === EnumsApplicationsProductType.LeaseNovatedLease ||
+      summary.productType === EnumsApplicationsProductType.RentalOperatingLease
+        ? 'Regular Repayment (Ex GST & AKF)'
+        : 'Regular Repayment (Ex AKF)',
+    [summary.productType]
+  );
+
+  const termEndLabel = useMemo(() => {
+    const baseLabel = t(summary.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' });
+
+    if (
+      summary.paymentFrequency !== NodifiEnumValuesFrequency.Monthly &&
+      summary.paymentFrequency !== NodifiEnumValuesFrequency.Structured
+    ) {
+      return `${summary.paymentTerm} ${baseLabel} (${summary.paymentTermInMonths} Months)`;
+    }
+
+    return `${summary.paymentTerm} ${baseLabel}`;
+  }, [summary.paymentFrequency, summary.paymentTerm, summary.paymentTermInMonths]);
+
+  const closedLostReason = useMemo(
+    () => (summary.closedReason ? `Closed Lost. ${summary.closedReason}` : `Closed Lost`),
+    [summary.closedReason]
+  );
 
   return (
     <Stack spacing={2}>
+      {summary.status === NodifiEnumValuesApplicationStatus.ClosedLost && (
+        <PageAlert severity="error" variant="standard" label={closedLostReason} />
+      )}
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <PlaceOutlined />
           </IconButton>
-          <KeyValue keyText={'Estimated Settlement Date'} valueText={data.estimatedSettlementDate} />
+          <KeyValue keyText={'Estimated Settlement Date'} valueText={formatDate(summary.estimatedSettlementDate)} />
         </Stack>
-        <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <IconButton color={'grey'}>
-            <CheckCircleOutlineOutlined />
-          </IconButton>
-          <KeyValue keyText={'First Approval Date'} valueText={data.firstApprovalDate} />
-        </Stack>
+        {summary.approvalDate ? (
+          <Stack direction={'row'} spacing={1} alignItems={'center'}>
+            <IconButton color={'grey'}>
+              <CheckCircleOutlineOutlined />
+            </IconButton>
+            <KeyValue keyText={'First Approval Date'} valueText={formatDate(summary.approvalDate)} />
+          </Stack>
+        ) : (
+          <Stack direction={'row'} spacing={1} alignItems={'center'}>
+            <IconButton color={'grey'}>
+              <CheckCircleOutlineOutlined />
+            </IconButton>
+            <KeyValue keyText={'Submitted Date'} valueText={formatDate(summary.submittedDate)} />
+          </Stack>
+        )}
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <MonetizationOnOutlined />
           </IconButton>
-          <KeyValue keyText={'Total Commission'} valueText={data.totalCommission} />
+          <KeyValue keyText={'Total Commission'} valueText={summary.totalCommission.currency} />
         </Stack>
       </LayoutGrid>
 
       <Typography variant={'h4'}>Loan Details Summary</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 2 }}>
-        {data.loanDetailsSummary.lender && (
-          <LenderLogo
-            slug={data.loanDetailsSummary.lender}
-            name={data.loanDetailsSummary.lender}
-            maxWidth={200}
-            maxHeight={25}
-          />
+        {summary.lender && (
+          <LenderLogo slug={summary.lender?.slug} name={summary.lender?.name} maxWidth={200} maxHeight={25} />
         )}
-        <KeyValue keyText={'Required Amount'} valueText={data.loanDetailsSummary.requiredAmount} />
-        <KeyValue keyText={'Total Amount Financed'} valueText={data.loanDetailsSummary.totalAmountFinance} />
-        <KeyValue keyText={'Regular Repayment (ex AKF)'} valueText={data.loanDetailsSummary.regularRepayment} />
-        <KeyValue keyText={'Loan Term'} valueText={data.loanDetailsSummary.loanTerm} />
-        <KeyValue keyText={'Balloon Value'} valueText={data.loanDetailsSummary.balloon} />
+        <KeyValue keyText={'Required Amount'} valueText={summary.requiredAmount.currency} />
+        <KeyValue keyText={'Total Amount Financed'} valueText={summary.totalAmountFinanced.currency} />
+        <KeyValue
+          keyText={regularRepaymentLabel}
+          valueText={`${summary.regularRepayment?.currency} ${t(summary.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencyLabel' }).toLowerCase()}`}
+        />
+        <KeyValue keyText={'Loan Term'} valueText={termEndLabel} />
+        <KeyValue keyText={'Balloon Value'} valueText={summary.balloon?.amount.currency} />
       </LayoutGrid>
 
-      <Typography variant={'h4'}>Latest Note</Typography>
-      <Stack direction={'row'} spacing={2}>
-        <IconButton color={'grey'}>
-          <StickyNote2Outlined />
-        </IconButton>
+      {summary.latestNote && (
+        <>
+          <Typography variant={'h4'}>Latest Note</Typography>
+          <Stack direction={'row'} spacing={2}>
+            <IconButton color={'grey'}>
+              <StickyNote2Outlined />
+            </IconButton>
 
-        <Stack sx={{ maxWidth: '70%' }}>
-          <Typography variant={'body2'}>Note Heading</Typography>
-          <Typography>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis. Lorem
-            ipsum dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis. Lorem ipsum
-            dolor sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis. Lorem ipsum dolor
-            sit amet, consectetur adipiscing elit. Proin vehicula est risus, at ornare felis.
+            <Stack sx={{ width: '70%' }}>
+              <Typography variant={'body2'}>{summary.latestNote.heading}</Typography>
+              <Box
+                dangerouslySetInnerHTML={{ __html: marked.parse(summary.latestNote.body ?? '', { async: false }) }}
+                sx={{ whiteSpace: 'break-spaces' }}
+              />
+            </Stack>
+            <Stack sx={{ width: '30%' }}>
+              <Typography>{summary.latestNote.author}</Typography>
+              <Typography variant={'small'}>{summary.latestNote.createdAt}</Typography>
+            </Stack>
+          </Stack>
+        </>
+      )}
+
+      <Typography variant={'h4'}>Contacts</Typography>
+      {summary.unlinkedApplicants.length ? (
+        <ContentSection
+          heading={`${summary.unlinkedApplicants.length} Unlinked Applicants`}
+          expanded={expanded}
+          onExpanded={() => setExpanded(!expanded)}
+        >
+          <Typography color={'textSecondary'}>
+            We recommend linking these applicants to a contact record, this allows you to keep your data organised and
+            view all associated applications in one place.
           </Typography>
-        </Stack>
-        <Stack sx={{ maxWidth: '30%' }}>
-          <Typography>{data.owner.name}</Typography>
-          <Typography variant={'small'}>{data.owner.date}</Typography>
-        </Stack>
-      </Stack>
+          {summary.unlinkedApplicants.map((applicant) => {
+            const isBusiness = applicant.applicantType === NodifiEnumApplicantType.Business;
 
-      <SummaryContactsTable involvedParties={[]} relatedContacts={[]} />
+            return <UnlinkedApplicantList key={applicant.id} applicant={applicant} isBusiness={isBusiness} />;
+          })}
+        </ContentSection>
+      ) : null}
+      <SummaryContactsTable involvedParties={summary.involvedParties} relatedContacts={summary.relatedContacts} />
 
       <Stack direction={'row'} alignContent={'center'} justifyContent={'space-between'}>
         <Typography variant={'h4'}>Conditions</Typography>
@@ -93,13 +178,42 @@ export const OpportunitySummaryContent = () => {
           Edit
         </Button>
       </Stack>
-      <Box
-        dangerouslySetInnerHTML={{ __html: marked.parse(data.conditions ?? '') }}
-        sx={{ whiteSpace: 'break-spaces' }}
-      />
 
-      <KeyDates data={data.keyDates} />
-      <EditConditionsDrawer />
+      {summary.approvalConditions && summary.approvalConditions !== '' && (
+        <Stack>
+          <Typography variant={'h6'}>Approval Conditions</Typography>
+          <Box
+            dangerouslySetInnerHTML={{ __html: marked.parse(summary.approvalConditions ?? '', { async: false }) }}
+            sx={{ whiteSpace: 'break-spaces' }}
+          />
+        </Stack>
+      )}
+
+      {summary.settlementConditions && summary.settlementConditions !== '' && (
+        <Stack>
+          <Typography variant={'h6'}>Settlement Conditions</Typography>
+          <Box
+            dangerouslySetInnerHTML={{ __html: marked.parse(summary.settlementConditions ?? '', { async: false }) }}
+            sx={{ whiteSpace: 'break-spaces' }}
+          />
+        </Stack>
+      )}
+
+      <Stack spacing={2}>
+        <Typography variant={'h4'}>Key Dates</Typography>
+        <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+          <KeyValue keyText={'Created Date'} valueText={formatDate(summary.createdDate)} />
+          <KeyValue keyText={'Submitted Date'} valueText={formatDate(summary.submittedDate)} />
+          <KeyValue keyText={'Closed Date'} valueText={formatDate(summary.closedDate)} />
+        </LayoutGrid>
+      </Stack>
+
+      <EditConditionsDrawer
+        approvalConditions={summary.approvalConditions}
+        settlementConditions={summary.settlementConditions}
+        onSave={handleSaveConditions}
+        isSaving={isSavingConditions}
+      />
     </Stack>
   );
 };

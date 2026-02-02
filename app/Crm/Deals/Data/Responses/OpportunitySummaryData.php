@@ -7,6 +7,8 @@ namespace App\Crm\Deals\Data\Responses;
 use App\Data\Data;
 use App\Data\LenderData;
 use App\Enablement\Data\Responses\FixedPayment;
+use App\Enums\Applications\ClosedReason;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
@@ -21,8 +23,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class OpportunitySummaryData extends Data
 {
     public function __construct(
-        public readonly bool $viaAfx,
         public readonly ?ApplicationStatus $status,
+        public readonly ?ClosedReason $closedReason,
+        public readonly ?ProductType $productType,
         public readonly ?CarbonInterface $estimatedSettlementDate,
         public readonly ?CarbonInterface $submittedDate,
         public readonly ?CarbonInterface $approvalDate,
@@ -54,8 +57,9 @@ final class OpportunitySummaryData extends Data
         $latestNote = $application->brokerNotes()->latest()->first();
 
         return new self(
-            viaAfx: filled($application->referredTo),
             status: $application->status,
+            closedReason: $application->closed_reason,
+            productType: $loan->product_type ?: ProductType::defaultForApplication($application),
             estimatedSettlementDate: $loan->estimated_settlement,
             submittedDate: collect([
                 $application->submitted_to_assister_date,

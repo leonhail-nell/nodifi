@@ -211,8 +211,9 @@ it('returns an opportunity summary', function () {
     )
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
-            ->where('viaAfx', true)
             ->where('status', ApplicationStatus::closedLost()->value)
+            ->where('closedReason', null)
+            ->where('productType', ProductType::ChattelMortgageSSA->value)
             ->where('estimatedSettlementDate', '2025-12-25')
             ->where('submittedDate', '2025-12-19')
             ->where('approvalDate', null)

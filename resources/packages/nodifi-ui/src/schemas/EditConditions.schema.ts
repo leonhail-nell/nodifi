@@ -1,8 +1,8 @@
 import z from 'zod';
 
 export const editConditionsSchema = z.object({
-  approval: z.string().min(1, { error: 'Approval is required.' }),
-  settlement: z.string().min(1, { error: 'Settlement is required.' }),
+  approvalConditions: z.string().nullable(),
+  settlementConditions: z.string().nullable(),
 });
 
 export type EditConditionsSchemaType = z.infer<typeof editConditionsSchema>;

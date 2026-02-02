@@ -599,4 +599,6 @@ export { useYTDPayCalculator } from './useYTDPayCalculator';
 
 // Deals / CRM
 export { useEnquirySummary } from './useEnquirySummary';
+export { useOpportunitySummary } from './useOpportunitySummary';
 export { useUpdateEnquirySummary } from './useUpdateEnquirySummary';
+export { useUpdateOpportunitySummary } from './useUpdateOpportunitySummary';

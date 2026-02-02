@@ -14,6 +14,7 @@ export const useCreateRelatedContact = (guid: string) => {
     onSuccess: () => {
       // Invalidate relevant queries to refetch data
       queryClient.invalidateQueries({ queryKey: ['deals', guid, 'enquiry-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', guid, 'opportunity-summary'] });
       queryClient.invalidateQueries({ queryKey: ['deals', guid, 'related-contacts', 'search'] });
     },
   });
