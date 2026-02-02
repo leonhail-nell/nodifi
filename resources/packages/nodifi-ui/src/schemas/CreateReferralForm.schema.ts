@@ -1,5 +1,5 @@
 import { t } from '@nodifi/i18n';
-import { isValidAustralianMobileNumberPrefix } from '@nodifi/utils';
+import { isValidAustralianPhoneNumber } from '@nodifi/utils';
 import z from 'zod';
 
 export const createReferralFormSchema = z
@@ -19,7 +19,7 @@ export const createReferralFormSchema = z
       .min(1, {
         error: t('common.required', { ns: 'fields', field: 'Mobile Number' }),
       })
-      .refine(isValidAustralianMobileNumberPrefix, { error: t('string.mobileNumber', { ns: 'fields' }) }),
+      .refine(isValidAustralianPhoneNumber, { error: t('string.mobileNumber', { ns: 'fields' }) }),
     email: z.string().email(),
     hasClientsConsent: z.boolean().refine((val) => val, { error: t('string.required', { ns: 'fields' }) }),
   })

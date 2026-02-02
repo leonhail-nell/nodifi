@@ -16,6 +16,7 @@ use App\Salesforce\Actions\FindAccountAction;
 use App\Salesforce\Actions\FindContactAction;
 use App\Salesforce\Actions\FindUserByNodifiIdAction;
 use App\Salesforce\Exceptions\UnexpectedRecordsException;
+use App\Values\AustralianPhoneNumber;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -67,11 +68,17 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'IndividualEmail__c' => $this->lead->person_1_email,
             'FirstName' => $this->lead->person_1_first_name,
             'LastName' => $this->lead->person_1_last_name,
-            'MobilePhone' => $this->lead->person_1_mobile,
-            'Phone' => $this->lead->person_1_other_phone,
+            'MobilePhone' => filled($this->lead->person_1_mobile)
+                ? AustralianPhoneNumber::make($this->lead->person_1_mobile)->value()
+                : null,
+            'Phone' => filled($this->lead->person_1_other_phone)
+                ? AustralianPhoneNumber::make($this->lead->person_1_other_phone)->value()
+                : null,
             'IndividualFirstName__c' => $this->lead->person_1_first_name,
             'IndividualLastName__c' => $this->lead->person_1_last_name,
-            'IndividualMobilePhone__c' => $this->lead->person_1_mobile,
+            'IndividualMobilePhone__c' => filled($this->lead->person_1_mobile)
+                ? AustralianPhoneNumber::make($this->lead->person_1_mobile)->value()
+                : null,
             'LeadType__c' => filled($this->lead->business_1_name) ? 'Organisation' : 'Individual',
             'PreferredLoanAmount__c' => $loanAmount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,

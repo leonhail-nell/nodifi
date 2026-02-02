@@ -17,6 +17,7 @@ use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use App\Salesforce\Actions\CreateLeadAction;
 use App\User;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
@@ -900,5 +901,71 @@ it('will map the introducer contact details correctly', function (
     'Landline Phone has area code' => [
         '08 8234 1012',
         ['Phone' => '0882341012'],
+    ],
+]);
+
+it('formats phone numbers correctly', function (string $leadMobile, ?string $leadOtherPhone, array $expectedAttributes) {
+    Queue::fake([
+        PushAttributionToNodifiCRM::class,
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationToNodifiCrm::class,
+        CreateFoldersForApplication::class,
+        SyncNoteToNodifiCrm::class,
+    ]);
+
+    Saloon::fake([
+        LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
+        ExecuteQuery::class => MockResponse::fixture('salesforce/user/query_by_id'),
+        CreateRecord::class => MockResponse::fixture('salesforce/lead/create_success'),
+    ]);
+
+    $this->mock(CreateLeadAction::class, function ($mock) use ($expectedAttributes) {
+        $mock
+            ->shouldReceive('__invoke')
+            ->once()
+            ->with(Mockery::on(fn (array $attributes) => count(array_intersect($expectedAttributes, $attributes)) === count($expectedAttributes))
+            );
+    });
+
+    $owner = User::factory()->create([
+        'id' => '885043203943370752',
+        'first_name' => 'Distinguished',
+        'last_name' => 'Introducer',
+        'email' => 'distinguished.introducer@lmgaf.test',
+    ]);
+
+    $group = Group::factory()->nodifiCrm()->create([
+        'id' => '885043016017580032',
+    ]);
+
+    $application = Application::factory()->create([
+        'id' => '885042140821524480',
+        'owner_user_id' => $owner->id,
+    ]);
+
+    $application->forceFill(['group_id' => $group->id])->save();
+
+    // This triggers the call to `PushLeadToNodifiCrm` via Observers
+    Lead::factory()->withoutApplication()->create([
+        'id' => 135173,
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => $leadMobile,
+        'person_1_other_phone' => $leadOtherPhone,
+        'person_1_address_1_state' => null,
+        'application_id' => $application->id,
+    ]);
+})->with([
+    'basic country prefix' => [
+        '61400000000',
+        '61400000000',
+        ['MobilePhone' => '0400000000', 'Phone' => '0400000000'],
+    ],
+    'country prefix' => [
+        '+61400000000',
+        '+61400000000',
+        ['MobilePhone' => '0400000000', 'Phone' => '0400000000'],
     ],
 ]);
