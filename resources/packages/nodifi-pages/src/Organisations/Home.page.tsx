@@ -1,12 +1,12 @@
 import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
-import ExpandMore from '@mui/icons-material/ExpandMore';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
-import { Box, Button, Collapse, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import {
   AddKeyContactDrawer,
   ApplicationsTable,
   DeleteDialog,
+  ExpandableContent,
   IconTile,
   InsightsSection,
   KeyContactsTable,
@@ -29,6 +29,7 @@ import {
   useValidatedParams,
 } from '@nodifi/ui';
 import { marked } from 'marked';
+
 import { useCallback, useMemo, useState } from 'react';
 
 const Home = () => {
@@ -39,7 +40,6 @@ const Home = () => {
   const { mutate: makePrimaryKeyContact, isPending: isMakePrimaryKeyContactPending } = useMakePrimaryKeyContact();
   const [openAddKeyCContact] = useModal(Modal.AddKeyContactDrawer);
   const [openDeleteDialog, closeDeleteDialog, isOpenDeleteDialog] = useModal(Modal.DeleteDialog);
-  const [expanded, setExpanded] = useState(false);
   const [selectedContact, setSelectedContact] = useState('');
 
   const getInsightsData: NewCrmInsightItem[] = useMemo(
@@ -163,39 +163,13 @@ const Home = () => {
               <KeyValue keyText={'GST Registered Date'} valueText={organisationData?.gstRegistrationDate} />
             </LayoutGrid>
           </Stack>
-          {organisationData?.businessBackground && (
-            <Stack spacing={1}>
-              <Typography variant="body2" color="textSecondary">
-                Business Background
-              </Typography>
-              <Box
-                sx={{
-                  whiteSpace: 'normal',
-                  lineHeight: 1.4,
-                }}
-              >
-                <Collapse in={expanded} collapsedSize={`${5 * 1.4}em`} timeout="auto" sx={{ overflow: 'hidden' }}>
-                  <Box
-                    dangerouslySetInnerHTML={{ __html: marked.parse(organisationData?.businessBackground) }}
-                    sx={{
-                      'p, div': { margin: 0 },
-                    }}
-                  />
-                </Collapse>
-              </Box>
-              <Button
-                onClick={() => setExpanded(!expanded)}
-                color={'info'}
-                sx={{ boxShadow: expanded ? 'none' : '0px -17px 10px 2px white' }}
-                endIcon={
-                  <ExpandMore sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)', transition: '200ms' }} />
-                }
-                size={'small'}
-              >
-                {expanded ? 'View Less' : 'View More'}
-              </Button>
-            </Stack>
-          )}
+          <ExpandableContent label="Business Background">
+            <Box
+              dangerouslySetInnerHTML={{
+                __html: marked.parse(organisationData?.businessBackground ?? ''),
+              }}
+            />
+          </ExpandableContent>
           {organisationData && (
             <KeyContactsTable
               contacts={organisationData.keyContacts}

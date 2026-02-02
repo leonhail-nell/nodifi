@@ -1,10 +1,9 @@
 import CampaignOutlined from '@mui/icons-material/CampaignOutlined';
-import ExpandMore from '@mui/icons-material/ExpandMore';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
-import { Box, Button, Collapse, IconButton, Stack, Typography } from '@mui/material';
+import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { marked } from 'marked';
-import { useState } from 'react';
+import { ExpandableContent } from '../../common/ExpandableContent.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { NewCrmInsights } from '../NewCrmInsights.component';
@@ -14,10 +13,6 @@ import { OrganisationLoansTable } from './OrganisationLoansTable.component';
 import { OrganisationRelatedApplicationTable } from './OrganisationRelatedApplicationTable.component';
 
 export const OrganisationEntityDetailsContent = () => {
-  const [expanded, setExpanded] = useState(false);
-
-  const collapsedSize = `${3 * 1.4}em`;
-
   const data = {
     address: '151 Pirie Street Adelaide, South Australia 5000',
     phone: '08 8511 1111',
@@ -61,37 +56,13 @@ export const OrganisationEntityDetailsContent = () => {
         </Stack>
       </Stack>
 
-      <Stack spacing={1}>
-        <Typography variant="body2" color="textSecondary">
-          Business Background
-        </Typography>
-
+      <ExpandableContent label="Business Background">
         <Box
-          sx={{
-            whiteSpace: 'normal',
-            lineHeight: 1.4,
+          dangerouslySetInnerHTML={{
+            __html: marked.parse(data.businessInfo),
           }}
-        >
-          <Collapse in={expanded} collapsedSize={collapsedSize} timeout="auto" sx={{ overflow: 'hidden' }}>
-            <Box
-              dangerouslySetInnerHTML={{ __html: marked.parse(data.businessInfo ?? '') }}
-              sx={{
-                'p, div': { margin: 0 },
-              }}
-            />
-          </Collapse>
-        </Box>
-
-        <Button
-          onClick={() => setExpanded(!expanded)}
-          color={'info'}
-          sx={{ boxShadow: expanded ? 'none' : '0px -17px 10px 2px white' }}
-          endIcon={<ExpandMore sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)', transition: '200ms' }} />}
-          size={'small'}
-        >
-          {expanded ? 'View Less' : 'View More'}
-        </Button>
-      </Stack>
+        />
+      </ExpandableContent>
 
       <OrganisationContactsTable />
       <OrganinsationApplicationTable />

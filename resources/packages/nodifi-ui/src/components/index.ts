@@ -855,6 +855,7 @@ export { ContentLoader } from './common/ContentLoader.component';
 export { DeleteDialog } from './common/DeleteDialog.component';
 export { ErrorBoundary } from './common/ErrorBoundary.component';
 export { ErrorDialog } from './common/ErrorDialog.component';
+export { ExpandableContent } from './common/ExpandableContent.component';
 export { FileNotAvailable } from './common/FileNotAvailable.component';
 export {
   DealsFilterSidebar,
