@@ -13,6 +13,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\State;
 use App\User;
 use App\Values\AustralianPhoneNumber;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -98,7 +99,46 @@ it('updates an organisation successfully', function () {
             'postcode' => '2000',
         ],
     ])
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJson(
+            fn (AssertableJson $json) => $json
+                ->where('id', $this->organisation->id)
+                ->where('isArchived', false)
+                ->where('displayName', 'Updated Trust Name')
+                ->where('displayType', 'Unit Trust')
+                ->where('organisationType', Kinds\Business::trust()->value)
+                ->where('trustType', TrustType::UnitTrust->value)
+                ->where('abn', '22222222222')
+                ->where('acn', '222222222')
+                ->where('legalEntityName', 'Updated Trust Name')
+                ->where('businessName', 'Updated Business')
+                ->where('businessBackground', 'Updated background')
+                ->has(
+                    'primaryBusinessLocation',
+                    fn (AssertableJson $json) => $json
+                        ->where('streetNumber', '456')
+                        ->where('streetName', 'Updated')
+                        ->where('streetType', 'Avenue')
+                        ->where('suburb', 'Sydney')
+                        ->where('state', 'New South Wales')
+                        ->where('postcode', '2000')
+                        ->etc()
+                )
+                ->where('abnRegistrationDate', '2022-01-01')
+                ->where('gstRegistrationDate', '2023-01-01')
+                ->where('website', 'https://updated.com')
+                ->where('phoneNumber', '0411111111')
+                ->where('isIntroducer', false)
+                ->where('introducerPrimaryEmail', 'new.primary@updated.com')
+                ->where('introducerSecondaryEmail', 'new.secondary@updated.com')
+                ->where('introducerBankAccountName', 'Updated Bank Account')
+                ->where('introducerBankAccountBsb', '654321')
+                ->where('introducerBankAccountNumber', '9876543210')
+                ->where('introducerAgreementType', IntroducerAgreementType::None->value)
+                ->where('introducerCategory', IntroducerCategory::Other->value)
+                ->where('introducerOtherCategory', 'Custom Category')
+                ->etc()
+        );
 
     expect($this->organisation->refresh())
         ->kind_id->toBe(Kinds\Business::trust()->value)
@@ -140,7 +180,13 @@ it('updates organisation with minimal data', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::partnership()->value,
     ])
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJson(
+            fn (AssertableJson $json) => $json
+                ->where('id', $this->organisation->id)
+                ->where('organisationType', Kinds\Business::partnership()->value)
+                ->etc()
+        );
     expect($this->organisation->refresh())
         ->kind_id->toBe(Kinds\Business::partnership()->value)
         ->trust_type->toBeNull();
@@ -283,7 +329,7 @@ it('allows update when allowable duplicate check is acknowledged', function () {
         'duplicatesChecked' => true,
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
-        ->assertNoContent();
+        ->assertOk();
     expect($this->organisation->refresh()->legal_name)->toBe('Duplicate Company');
 });
 
@@ -344,7 +390,7 @@ it('allows update when both allowable and hard duplicate checks return no duplic
         'acn' => '666666666',
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
-        ->assertNoContent();
+        ->assertOk();
     expect($this->organisation->refresh()->legal_name)->toBe('Clean Company');
 });
 
@@ -510,7 +556,7 @@ it('updates primary business location when provided', function () {
             'postcode' => '6000',
         ],
     ])
-        ->assertNoContent();
+        ->assertOk();
 
     // Should update the existing location, not create a new one
     expect($this->organisation->refresh()->primary_business_location_id)->toBe($originalLocationId);

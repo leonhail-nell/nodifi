@@ -7,6 +7,7 @@ namespace App\Crm\Organisations\Http\Controllers;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
+use App\Crm\Organisations\Data\Responses\OrganisationData;
 use App\Crm\Organisations\Http\Requests\UpdateOrganisationRequest;
 use App\Enums\TrustType;
 use App\Models\Application\Address;
@@ -89,9 +90,10 @@ class UpdateOrganisationController
             );
 
             $organisation->primary_business_location_id = $primaryBusinessLocation->id;
-            $organisation->save();
         }
 
-        return response()->noContent();
+        $organisation->save();
+
+        return OrganisationData::fromOrganisation($organisation);
     }
 }

@@ -81,8 +81,7 @@ const EditOrganisationDetails = () => {
                 description: `Successfully saved organisation details.`,
                 severity: 'success',
               });
-
-              navigate(organisations.organisations.organisation.href(data.id));
+              navigate(organisations.organisations.organisation.home.href(data.id));
             },
             onError: (error) => {
               addNotification({
