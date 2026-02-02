@@ -1,0 +1,379 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "@UniqueID": "sole-trader-test-pkg",
+        "Publisher": {
+            "@CompanyName": "Test Publisher",
+            "@LIXICode": "TESTPUB"
+        },
+        "Content": {
+            "Application": {
+                "@UniqueID": "sole-trader-test-app",
+                "Address": [
+                        {
+                            "@AustralianPostCode": "11223344",
+                            "@AustralianState": "VIC",
+                            "@City": "Suburb",
+                            "@Country": "AU",
+                            "@Suburb": "Suburb",
+                            "@Type": "Standard",
+                            "@UniqueID": "Address_15255757",
+                            "Standard": {
+                                "@BuildingName": "BN",
+                                "@Level": "L",
+                                "@StreetName": "SNa",
+                                "@StreetNumber": "SNo",
+                                "@StreetType": "Street",
+                                "@Unit": "U"
+                            }
+                        },
+                        {
+                            "@AustralianPostCode": "3181",
+                            "@AustralianState": "VIC",
+                            "@City": "Prahran",
+                            "@Country": "AU",
+                            "@Latitude": -37.8552783,
+                            "@Longitude": 145.0079824,
+                            "@Suburb": "Prahran",
+                            "@Type": "Standard",
+                            "@UniqueID": "Address_3605279",
+                            "Standard": {
+                                "@StreetNumber": "14"
+                            }
+                        },
+                        {
+                            "@AustralianPostCode": "3121",
+                            "@AustralianState": "VIC",
+                            "@City": "Cremorne",
+                            "@Country": "AU",
+                            "@Latitude": -37.82564,
+                            "@Longitude": 144.991233,
+                            "@Suburb": "Cremorne",
+                            "@Type": "Standard",
+                            "@UniqueID": "Address_3605280",
+                            "Standard": {
+                                "@StreetNumber": "9-11"
+                            }
+                        },
+                        {
+                            "@AustralianPostCode": "4000",
+                            "@AustralianState": "QLD",
+                            "@City": "BRISBANE CITY",
+                            "@Country": "AU",
+                            "@Latitude": -27.4676885,
+                            "@Longitude": 153.0303725,
+                            "@Suburb": "BRISBANE CITY",
+                            "@Type": "Standard",
+                            "@UniqueID": "Address_807535",
+                            "Standard": {
+                                "@Level": "26",
+                                "@StreetName": "EAGLE",
+                                "@StreetNumber": "111",
+                                "@StreetType": "Street"
+                            }
+                        }
+                    ],
+                    "BusinessChannel": {
+                        "@CompanyName": "",
+                        "@UniqueID": "Lender29",
+                        "Contact": {}
+                    },
+                    "CompanyFinancials": [
+                        {
+                            "@UniqueID": "Family_463852",
+                            "BalanceSheet": {
+                                "@NetAssets": 44000.0,
+                                "Assets": {
+                                    "@Cash": 0.0,
+                                    "@Intangibles": 0.0,
+                                    "@TangibleAssets": 50000.0,
+                                    "@TotalAssets": 50000.0,
+                                    "@TotalCurrentAssets": 50000.0
+                                },
+                                "Liabilities": {
+                                    "@TotalCurrentLiabilities": 0.0,
+                                    "@TotalLiabilities": 6000.0
+                                }
+                            },
+                            "ProfitAndLoss": {
+                                "@TotalExpenses": 212.0
+                            }
+                        }
+                    ],
+                    "Household": [
+                        {
+                            "@NumberOfAdults": 1,
+                            "@NumberOfDependants": 0,
+                            "@UniqueID": "Family_9095639",
+                            "ExpenseDetails": {}
+                        }
+                    ],
+                    "Liability": [
+                        {
+                            "@AnnualInterestRate": 0.0,
+                            "@ClearingFromThisLoan": "No",
+                            "@ClearingFromThisLoanAmount": 6000.0,
+                            "@CreditLimit": 11666.0,
+                            "@HasArrears": "No",
+                            "@OutstandingBalance": 6000.0,
+                            "@Type": "Other Loan",
+                            "@UniqueID": "FinancialLiability_81893276",
+                            "AccountNumber": {
+                                "@FinancialInstitution": "Other",
+                                "@OtherFIName": "ANZ Australia"
+                            },
+                            "ContinuingRepayment": [
+                                {
+                                    "@LoanPaymentScheduleType": "Even Total Payments",
+                                    "@PaymentType": "Principal and Interest",
+                                    "@TaxDeductible": "No"
+                                }
+                            ],
+                            "PercentOwned": {
+                                "@Proportions": "Specified",
+                                "Owner": [
+                                    {
+                                        "@Percent": 100.0,
+                                        "@x_Party": "Family_463852"
+                                    }
+                                ]
+                            },
+                            "Repayment": [
+                                {
+                                    "@LoanPaymentScheduleType": "Even Total Payments",
+                                    "@PaymentType": "Principal and Interest",
+                                    "@Regular": "Yes",
+                                    "@RepaymentAmount": 555.0,
+                                    "@RepaymentFrequency": "Monthly",
+                                    "@TaxDeductible": "No"
+                                }
+                            ]
+                        }
+                    ],
+                    "LoanDetails": [
+                        {
+                            "@AmountRequested": 50222.0,
+                            "@LoanType": "Term Loan",
+                            "@LVR": 0.0,
+                            "@Secured": "Yes",
+                            "@TaxDeductible": "No",
+                            "Borrowers": {},
+                            "FeaturesSelected": {
+                                "@ChequeBook": "No",
+                                "@CreditCard": "No",
+                                "@RateLock": "No",
+                                "@Redraw": "No"
+                            },
+                            "ProposedRepayment": {
+                                "RegularRepayment": [
+                                    {
+                                        "@Frequency": "Monthly"
+                                    }
+                                ]
+                            },
+                            "Term": {
+                                "@PaymentType": "Principal and Interest",
+                                "@TotalTermType": "Total Term",
+                                "@TotalTermUnits": "Years"
+                            }
+                        }
+                    ],
+                    "NonRealEstateAsset": [
+                        {
+                            "@ToBeSold": "No",
+                            "@ToBeUsedAsSecurity": "No",
+                            "@Type": "Motor Vehicle and Transport",
+                            "@UniqueID": "FinancialInfo_18842810",
+                            "EstimatedValue": {
+                                "@EstimateBasis": "Applicant Estimate",
+                                "@Value": 50000.0
+                            },
+                            "MotorVehicle": {
+                                "@Age": 5,
+                                "@Description": "eqweqwqweqwe",
+                                "@Make": "Missyoubibi",
+                                "@Type": "Car",
+                                "@Year": "2021"
+                            },
+                            "PercentOwned": {
+                                "@Proportions": "Specified",
+                                "Owner": [
+                                    {
+                                        "@Percent": 100.0,
+                                        "@x_Party": "Family_463852"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "OtherIncome": [
+                        {
+                            "@Amount": 5000.0,
+                            "@Description": "123123",
+                            "@Frequency": "Monthly",
+                            "@IsTaxable": "Yes",
+                            "@Type": "Other Income",
+                            "@UniqueID": "FinancialInfo_3069065",
+                            "PercentOwned": {
+                                "@Proportions": "Specified",
+                                "Owner": [
+                                    {
+                                        "@Percent": 100.0,
+                                        "@x_Party": "Family_463852"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "Overview": {
+                        "@ApplicationType": "Loan",
+                        "@BrokerApplicationReferenceNumber": "56804",
+                        "@IsBridgingFinance": "No"
+                    },
+                    "PersonApplicant": [
+                        {
+                            "@ApplicantType": "Borrower",
+                            "@CRMReferenceNumber": "11468039",
+                            "@DateOfBirth": "1990-01-01",
+                            "@FirstHomeBuyer": "No",
+                            "@Gender": "Male",
+                            "@HasPreviousName": "No",
+                            "@IsExistingCustomer": "No",
+                            "@MaritalStatus": "Single",
+                            "@PrimaryApplicant": "Yes",
+                            "@ResidencyStatus": "Non Resident",
+                            "@UnderstandApplication": "Yes",
+                            "@UniqueID": "Family_11468039",
+                            "@x_Household": "Family_9095639",
+                            "Contact": {
+                                "@PreferredContact": "Mobile",
+                                "EmailAddress": [
+                                    {
+                                        "@Email": "person@local.lmg",
+                                        "@EmailType": "Home"
+                                    }
+                                ],
+                                "Mobile": {
+                                    "@AustralianDialingCode": "04",
+                                    "@CountryCode": "61",
+                                    "@Number": "0412322222"
+                                }
+                            },
+                            "PersonName": {
+                                "@FirstName": "Some",
+                                "@KnownAs": "Some Guy",
+                                "@MiddleNames": "",
+                                "@Surname": "Guy"
+                            },
+                            "Privacy": {
+                                "@AllowCreditBureauIdentityCheck": "Yes",
+                                "@AllowCreditCheck": "No",
+                                "@AllowElectronicIdentityCheck": "Yes",
+                                "@PrivacyActConsentSigned": "Yes"
+                            },
+                            "ResponsibleLending": {
+                                "@AnticipatedChanges": "No"
+                            }
+                        }
+                    ],
+                    "RelatedCompany": [
+                        {
+                            "@ABN": "5345345345",
+                            "@BusinessName": "SoulTraderCompany",
+                            "@BusinessStructure": "Sole Trader",
+                            "@CompanyName": "SoulTraderCompany",
+                            "@CRMReferenceNumber": "463852",
+                            "@NumberOfBeneficiaries": 0,
+                            "@NumberOfDirectors": 0,
+                            "@NumberOfPartners": 0,
+                            "@UniqueID": "Family_463852",
+                            "BeneficialOwner": [
+                                {
+                                    "@x_BeneficialOwner": "Family_11468039"
+                                }
+                            ],
+                            "Contact": {
+                                "@Email": "soletrader@local.lmg",
+                                "@x_Address": "Address_15255757",
+                                "@x_RegisteredAddress": "Address_15255757",
+                                "OfficePhone": {
+                                    "@Number": "61423265666"
+                                },
+                                "TradingAddress": [
+                                    {
+                                        "@SequenceNumber": 0,
+                                        "@x_Address": "Address_15255757"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "SalesChannel": {
+                        "@Type": "Mortgage Broker",
+                        "Aggregator": {
+                            "@ABN": "67632405504",
+                            "@LicenceNumber": "517192",
+                            "@LicenceType": "ACL",
+                            "@UniqueID": "Aggregator_2",
+                            "Contact": {
+                                "@Email": "customerservice@loanmarket.com.au",
+                                "@x_Address": "Address_807535",
+                                "OfficePhone": {
+                                    "@Number": "1800 763 486 (free call)"
+                                }
+                            }
+                        },
+                        "Company": {
+                            "@ABN": "63605295234",
+                            "@CompanyName": "Entourage Finance Pty Ltd",
+                            "@LicenceNumber": "475676"
+                        },
+                        "LoanWriter": {
+                            "@FirstName": "Damien",
+                            "@NameTitle": "Mr",
+                            "@Surname": "RXXXXXXe",
+                            "@UniqueID": "Family_2435409",
+                            "Contact": {
+                                "@Email": "dXXXXXXXXXXXXXe@eXXXXXXXXXXXX.Xu",
+                                "@x_Address": "Address_3605279",
+                                "Fax": {
+                                    "@Number": ""
+                                },
+                                "Mobile": {
+                                    "@Number": "0421555555"
+                                },
+                                "OfficePhone": {
+                                    "@Number": "0555555551"
+                                }
+                            }
+                        }
+                    },
+                    "Summary": {
+                        "Fee": [
+                            {
+                                "@CapitaliseFee": "No",
+                                "@PayFeesFrom": "Account",
+                                "@Type": "LMI"
+                            }
+                        ],
+                        "LoanToValuationRatio": {}
+                    }
+                },
+                "NeedsAnalysis": {}
+            },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full"
+                }
+            }
+        },
+        "Recipient": [
+            {}
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.35"
+        }
+    }
+}

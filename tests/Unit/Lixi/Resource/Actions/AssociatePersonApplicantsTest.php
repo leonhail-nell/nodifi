@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Calculators\Enums\CalculatorType;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicants;
 use App\Nodifi\Lixi\LixiPackage;
@@ -170,5 +172,77 @@ describe(AssociatePersonApplicants::class, function () {
             'kind_id' => null,
             'priority' => 3,
         ]))->doesntExist())->toBeTrue();
+    });
+
+    it('creates financial scorecard for all person roots with a SPV + Applicant part kind', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->withLoan()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/multiple-person-applicants')));
+
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
+
+        // All person applicants with a part kind should have a scorecard
+        $primaryApplicant = $application->people()->where([
+            'first_name' => 'Elliot',
+            'last_name' => 'Bloem',
+        ])->first();
+
+        $nonBorrowingSpouse = $application->people()->where([
+            'first_name' => 'Anjelica',
+            'last_name' => 'Bloem',
+        ])->first();
+
+        $thirdPerson = $application->people()->where([
+            'first_name' => 'Testing',
+            'last_name' => 'Test',
+        ])->first();
+
+        expect($primaryApplicant->calculators()->financialScorecards()->count())->toBe(1)
+            ->and($primaryApplicant->calculators()->financialScorecards()->first())
+            ->type->toBe(CalculatorType::FinancialScorecard)
+            ->application_id->toBe($application->id);
+
+        expect($nonBorrowingSpouse->calculators()->financialScorecards()->count())->toBe(0);
+
+        // Person without a part kind should not have a scorecard
+        expect($thirdPerson->calculators()->financialScorecards()->count())->toBe(0);
+    });
+
+    it('merges sole trader data into person applicant when beneficial owner matches', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->withLoan()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/sole-trader-related-company')));
+
+        // Pre-create address for the sole trader's primary business location
+        $address = $application->addresses()
+            ->save(Address::factory()->make());
+
+        $traveler->setFamResource('Address_15255757', $address->getKey());
+
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
+
+        expect($application->people()->firstWhere([
+            'first_name' => 'Some',
+            'last_name' => 'Guy',
+        ]))
+            ->not->toBeNull()
+            ->is_sole_trader->toBeTrue()
+            ->primary_business_location_id->toBe((int) $address->getKey());
+    });
+
+    it('merges sole trader data without address when address not in FAM resources', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->withLoan()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/sole-trader-related-company')));
+
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
+
+        expect($application->people()->firstWhere([
+            'first_name' => 'Some',
+            'last_name' => 'Guy',
+        ]))
+            ->not->toBeNull()
+            ->is_sole_trader->toBeTrue()
+            ->primary_business_location_id->toBeNull();
     });
 });

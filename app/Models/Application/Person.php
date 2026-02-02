@@ -195,6 +195,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         'abn_registration_date',
         'gst_registration_date',
         'anzsic_code',
+        'primary_business_location_id',
     ];
 
     /**

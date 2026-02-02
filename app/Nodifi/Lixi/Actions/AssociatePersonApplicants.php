@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 class AssociatePersonApplicants extends LixiAction
@@ -35,6 +37,11 @@ class AssociatePersonApplicants extends LixiAction
                         ->as($kind)
                         ->withPriority($key + 1)
                         ->save();
+
+                    // Create financial scorecard for applicants & SPVs
+                    if ($kind->isSpecialPurposeVehicle() || $kind->isApplicant()) {
+                        app(CreateEntityScorecard::class)->__invoke($person->refresh());
+                    }
                 }
             });
     }
@@ -45,6 +52,19 @@ class AssociatePersonApplicants extends LixiAction
             if ($household = $this->getPackage()->resource($applicant->x_Household)) {
                 $data = array_merge($data, $household->toNodifi());
             }
+
+            // Map sole trader applicant data if it exists
+            collect($this->getPackage()->application()->relatedCompany)
+                ->filter(fn (RelatedCompany $soleTraderCompany) => $this->isSoleTraderToSync($soleTraderCompany, $applicant->identifier()))
+                ->map(fn (RelatedCompany $soleTraderCompany) => array_filter([
+                    ...$soleTraderCompany->toNodifiAsPerson(),
+                    'primary_business_location_id' => filled($addressRef = $soleTraderCompany->getAddressReference()) && $this->hasFamResource($addressRef)
+                        ? $this->getFamResource($addressRef)
+                        : null,
+                ]))
+                ->each(function ($soleTraderData) use (&$data) {
+                    $data = array_merge($data, $soleTraderData);
+                });
 
             collect($applicant->proofOfIdentity)
                 ->filter(fn (ProofOfIdentity $proof) => $this->isAcceptedProofOfIdentity($proof))
@@ -64,7 +84,7 @@ class AssociatePersonApplicants extends LixiAction
 
     private function createPerson(?array $attributes = []): Person
     {
-        return $this->getApplication()->people()->create($attributes ?: []);
+        return $this->getApplication()->people()->forceCreate($attributes ?: []);
     }
 
     private function applicantKind(int $key): ?PartKind
@@ -79,5 +99,18 @@ class AssociatePersonApplicants extends LixiAction
             $key === 1 => PartKind::nonBorrowingSpouse(),
             default => null
         };
+    }
+
+    /**
+     *  Sole traders don't need to create separate business role tree entries.
+     *  We should just ensure the sole trader data is updated accordingly on the person record
+     *  prior to doing the HydrateRoleTree step.
+     */
+    private function isSoleTraderToSync(RelatedCompany $related, string $identifier): bool
+    {
+        return $related->isSoleTrader()
+            && collect($related->beneficialOwner)
+                ->first()
+                ?->reference() === $identifier;
     }
 }

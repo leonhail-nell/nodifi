@@ -88,7 +88,7 @@ class HydrateRoleTree extends LixiAction
     ): void {
         $related = $this->getRelatedEntity($entity->reference());
 
-        if (is_null($related)) {
+        if (is_null($related) || ($related instanceof RelatedCompany && $related->isSoleTrader())) {
             return;
         }
 

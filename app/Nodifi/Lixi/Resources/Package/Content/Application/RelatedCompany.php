@@ -135,4 +135,39 @@ class RelatedCompany extends LixiDataTransferObject
             'business_phone_number' => $this->contact?->officePhone?->number,
         ];
     }
+
+    /**
+     * Convert sole trader data to Person model attributes.
+     *
+     * @return array<string, mixed>
+     */
+    public function toNodifiAsPerson(): array
+    {
+        return [
+            'is_sole_trader' => true,
+            'abn' => $this->ABN,
+            'abn_registration_date' => $this->ABNActiveFrom?->toDateString(),
+            'gst_registration_date' => $this->GSTRegisteredDate?->toDateString(),
+        ];
+    }
+
+    /**
+     * Determine if this RelatedCompany represents a sole trader.
+     */
+    public function isSoleTrader(): bool
+    {
+        return $this->businessStructure?->isSoleTrader() ?: false;
+    }
+
+    /**
+     * Get the address reference for linking to the Company.
+     */
+    public function getAddressReference(): ?string
+    {
+        if (is_null($this->contact)) {
+            return null;
+        }
+
+        return $this->contact->x_Address ?? $this->contact->x_RegisteredAddress;
+    }
 }

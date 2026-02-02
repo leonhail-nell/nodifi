@@ -261,4 +261,37 @@ describe(HydrateRoleTree::class, function () {
         expect($primaryApplicant->refresh())
             ->guarantors->toHaveCount(1);
     });
+
+    it('does not create a Business record for sole trader RelatedCompany', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/sole-trader-related-company')));
+
+        /** @var \App\Models\Application\Business $business */
+        $traveler->setFamResource(
+            'Company_Main_1',
+            ($business = $application->businesses()->save(Business::factory()->make([
+                'business_legal_name' => 'Main Company Pty Ltd',
+            ])))->getKey()
+        );
+
+        AddApplicationPart::make($application)->add($business)->toLoan()->asPrimaryApplicant()->save();
+
+        // Person_Director_1 is the director who is also the sole trader beneficial owner
+        $traveler->setFamResource(
+            'Person_Director_1',
+            $application->people()->save(Person::factory()->make([
+                'first_name' => 'John',
+                'last_name' => 'Smith',
+            ]))->getKey()
+        );
+
+        $this->invokeAction(HydrateRoleTree::class, $traveler);
+
+        // Sole trader should not create a Business record
+        // Only the main company applicant should have a Business
+        expect($application->refresh()->businesses)
+            ->toHaveCount(1)
+            ->first()->business_legal_name->toBe('Main Company Pty Ltd');
+    });
 });
