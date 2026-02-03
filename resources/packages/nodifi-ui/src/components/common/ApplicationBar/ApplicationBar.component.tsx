@@ -262,14 +262,8 @@ export const ApplicationBar = () => {
                 borderColor: theme.palette.grey[300],
               })}
             >
-              <Stack p={2} flexGrow={1} height={'100%'} overflow={'auto'}>
-                <Stack
-                  alignContent={'center'}
-                  justifyContent={'center'}
-                  gap={1}
-                  sx={{ position: 'sticky', top: 0, backgroundColor: 'white', zIndex: 1 }}
-                  mb={2}
-                >
+              <Stack flexGrow={1} height={'100%'}>
+                <Stack p={2} alignContent={'center'} justifyContent={'center'} gap={1}>
                   <ApplicationAssignedTo />
 
                   {context === applications.applications.path && <ApplicationStageAndStatus />}
@@ -286,7 +280,9 @@ export const ApplicationBar = () => {
                   </Box>
                 </Stack>
 
-                {applicationBarContent}
+                <Stack flex={1} overflow={'auto'} px={2} pb={10} minHeight={0}>
+                  {applicationBarContent}
+                </Stack>
               </Stack>
 
               <Stack

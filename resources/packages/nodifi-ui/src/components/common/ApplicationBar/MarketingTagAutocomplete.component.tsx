@@ -83,9 +83,6 @@ export const MarketingTagAutocomplete = ({
               <Typography component={'span'} noWrap sx={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Add {option.inputValue}
               </Typography>
-              <Typography component={'span'} sx={{ color: 'info.main', whiteSpace: 'nowrap', ml: 0.5 }}>
-                Shift + ⏎
-              </Typography>
             </Stack>
           </Box>
         );
@@ -113,12 +110,6 @@ export const MarketingTagAutocomplete = ({
 
   const handleChange = useCallback(
     (e: SyntheticEvent, value: TagOption | string | null) => {
-      // Handle Shift + Enter for creating new tag
-      if (e.nativeEvent instanceof KeyboardEvent && e.nativeEvent.shiftKey) {
-        onAddNewTag(inputValue);
-        return;
-      }
-
       if (value) {
         if (typeof value === 'string') {
           onAddNewTag(value);
@@ -129,7 +120,7 @@ export const MarketingTagAutocomplete = ({
         }
       }
     },
-    [inputValue, isCreateOption, onAddExistingTag, onAddNewTag]
+    [isCreateOption, onAddExistingTag, onAddNewTag]
   );
 
   const renderInput = useCallback(
@@ -161,7 +152,7 @@ export const MarketingTagAutocomplete = ({
       filterOptions={filterOptions}
       renderOption={renderOption}
       freeSolo
-      autoHighlight={false}
+      autoHighlight
       blurOnSelect
       clearOnBlur
       sx={{ marginTop: 1 }}
