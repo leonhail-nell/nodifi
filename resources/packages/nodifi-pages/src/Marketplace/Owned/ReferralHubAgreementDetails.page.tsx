@@ -15,6 +15,7 @@ import {
   PageLoader,
   PageTitle,
   ReferralHubFees,
+  useCurrentUser,
   useGetOwnedReferralHubAgreement,
   useModal,
   useNotifications,
@@ -25,6 +26,7 @@ import { useNavigate, useParams } from 'react-router';
 
 const ReferralHubAgreementDetails = () => {
   const { id } = useParams();
+  const { isMyCRM } = useCurrentUser();
   const { addNotification } = useNotifications();
   const { data, isFetching } = useGetOwnedReferralHubAgreement(id, { throwOnError: true });
   const { mutate: terminateAgreement, isPending: terminating } = useTerminateAgreement();
@@ -73,7 +75,10 @@ const ReferralHubAgreementDetails = () => {
               alignItems={'center'}
               spacing={1}
             >
-              <NavigationBack buttonProps={{ onClick: () => navigate(paths.marketplace.owned.href()) }} />
+              <NavigationBack
+                buttonProps={{ onClick: () => navigate(paths.marketplace.owned.href()) }}
+                hide={isMyCRM}
+              />
               {data?.agreement?.executedAt && <AgreementStatusChip agreementStatus={data.agreement.status} />}
             </Stack>
           }
