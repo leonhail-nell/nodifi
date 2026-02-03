@@ -459,8 +459,8 @@ class LendersBaseData
             'business_name' => 'Flexicommerical Pty Ltd',
             'website_url' => 'https://www.flexicommercial.com.au',
             'address' => [
-                'street_number' => 'Level 1/121',
-                'street_name' => 'Harrington',
+                'street_number' => 'Level 14/255',
+                'street_name' => 'Pitt',
                 'street_type' => 'Street',
                 'suburb' => 'Sydney',
                 'state' => 'New South Wales',
