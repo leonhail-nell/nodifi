@@ -36,10 +36,10 @@ final class OpportunitySummaryData extends Data
         public readonly Money $requiredAmount,
         public readonly Money $totalAmountFinanced,
         public readonly Money $regularRepayment,
-        public int $paymentTerm,
-        public ?int $paymentTermInMonths,
+        public readonly int $paymentTerm,
+        public readonly ?int $paymentTermInMonths,
         public readonly ?Frequency $paymentFrequency,
-        public ?FixedPayment $balloon,
+        public readonly ?FixedPayment $balloon,
         public readonly ?NoteData $latestNote,
         /** @var array<\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData> $unlinkedApplicants */
         public readonly array $unlinkedApplicants,

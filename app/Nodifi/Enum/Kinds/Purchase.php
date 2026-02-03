@@ -115,4 +115,78 @@ class Purchase extends Kind
     {
         return $this->isInsurance() || $this->isWarranty();
     }
+
+    public function hasVin(): bool
+    {
+        return in_array($this->value, [
+            self::motorVehicle(),
+            self::camperTrailer(),
+            self::caravan(),
+            self::horseFloat(),
+            self::lightTrailer(),
+            self::motorbikeRoadRegistered(),
+            self::motorhome(),
+            self::bus(),
+            self::crane(),
+            self::primeMover(),
+            self::rigidTruck45t(),
+            self::trailerTruck(),
+            self::agriculturalMachinery(),
+        ]);
+    }
+
+    public function hasHin(): bool
+    {
+        return in_array($this->value, [
+            self::boatMoared(),
+            self::boatTrailered(),
+            self::jetski(),
+        ]);
+    }
+
+    public function hasEngineNumber(): bool
+    {
+        return in_array($this->value, [
+            self::marineEngine(),
+        ]);
+    }
+
+    public function hasSerialNumber(): bool
+    {
+        return in_array($this->value, [
+            self::trailBikeUnregistered(),
+            self::computerHardware(),
+            self::industrialPlantLathesEtc(),
+            self::materialHandlingForkLiftsEtc(),
+            self::medicalEquipment(),
+            self::officeEquipmentCopiersEtc(),
+            self::otherEquipment(),
+            self::POSSystems(),
+            self::solarEquipment(),
+            self::yellowGoods(),
+        ]);
+    }
+
+    public function hasRegistrationNumber(): bool
+    {
+        return in_array($this->value, [
+            self::motorVehicle(),
+            self::camperTrailer(),
+            self::caravan(),
+            self::horseFloat(),
+            self::lightTrailer(),
+            self::motorbikeRoadRegistered(),
+            self::motorhome(),
+            self::bus(),
+            self::crane(),
+            self::primeMover(),
+            self::rigidTruck45t(),
+            self::trailerTruck(),
+            self::agriculturalMachinery(),
+            self::boatMoared(),
+            self::boatTrailered(),
+            self::jetski(),
+            self::yellowGoods(),
+        ]);
+    }
 }

@@ -339,3 +339,50 @@ it('does not override dependent fields if they are adjusted', function () {
 
     expect($application->loan->refresh()->regular_repayment->toFloat())->toBe(1_000.0);
 });
+
+it('returns metadata for the purchase', function (?PurchaseKind $kind, array $attributes, array $expected) {
+    $purchase = Purchase::factory()
+        ->create([
+            'kind_id' => $kind?->value,
+            ...$attributes,
+        ]);
+
+    expect($purchase->metadata->toArray())->toEqualCanonicalizing($expected);
+})->with([
+    'generic motor vehicle' => [
+        fn () => PurchaseKind::motorVehicle(),
+        [
+            'vin' => 'SOMEVIN',
+            'registration_number' => 'REGO_NUMBER',
+        ],
+        [
+            'VIN' => 'SOMEVIN',
+            'Registration Number' => 'REGO_NUMBER',
+        ],
+    ],
+    'empty if no kind' => [
+        null,
+        [],
+        [],
+    ],
+    'removes null values' => [
+        fn () => PurchaseKind::motorVehicle(),
+        [
+            'vin' => null,
+            'registration_number' => 'REGO_NUMBER',
+        ],
+        [
+            'Registration Number' => 'REGO_NUMBER',
+        ],
+    ],
+    'removes empty values' => [
+        fn () => PurchaseKind::motorVehicle(),
+        [
+            'vin' => '',
+            'registration_number' => 'REGO_NUMBER',
+        ],
+        [
+            'Registration Number' => 'REGO_NUMBER',
+        ],
+    ],
+]);

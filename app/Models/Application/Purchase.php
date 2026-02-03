@@ -366,6 +366,27 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<string, string>, never>
+     */
+    protected function metadata(): Attribute
+    {
+        return Attribute::get(function () {
+            if (is_null($kind = $this->purchase_kind)) {
+                /** @var \Illuminate\Support\Collection<string, string> */
+                return collect();
+            }
+
+            return collect()
+                ->mergeWhen($kind->hasVin() && filled($this->vin), ['VIN' => $this->vin])
+                ->mergeWhen($kind->hasHin() && filled($this->hin), ['HIN' => $this->hin])
+                ->mergeWhen($kind->hasEngineNumber() && filled($this->engine_number), ['Engine Number' => $this->engine_number])
+                ->mergeWhen($kind->hasSerialNumber() && filled($this->serial_number), ['Serial Number' => $this->serial_number])
+                ->mergeWhen($kind->hasRegistrationNumber() && filled($this->registration_number), ['Registration Number' => $this->registration_number])
+                ->reject(fn ($value) => blank($value));
+        });
+    }
+
+    /**
      * Generate a loan description based on various fields that describe the purchase
      *
      * If all the fields are `null` then just use the Kind description.
