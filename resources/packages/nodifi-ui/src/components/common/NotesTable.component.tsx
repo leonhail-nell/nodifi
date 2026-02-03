@@ -45,11 +45,16 @@ export const NotesTable = ({
       columnHelper.accessor('content', {
         header: 'Item',
         cell: ({ row }) => (
-          <Stack direction={'row'} spacing={1} alignContent={'center'}>
+          <Stack direction={'row'} spacing={1.5} alignContent={'center'}>
             <Box
-              sx={(theme) => ({ backgroundColor: theme.palette.grey[50], padding: 1, borderRadius: 2, maxHeight: 40 })}
+              sx={(theme) => ({
+                backgroundColor: theme.palette.blueGrey[50],
+                padding: 1,
+                borderRadius: 4,
+                maxHeight: 40,
+              })}
             >
-              <StickyNote2Outlined fontSize={'small'} />
+              <StickyNote2Outlined />
             </Box>
             <Stack sx={{ minWidth: 0, flex: 1 }}>
               <Typography variant={'body2'}>{row.original.subject}</Typography>
