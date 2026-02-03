@@ -60,6 +60,7 @@ class Organisation extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'introducer_group_id' => 'string',
         'kind_id' => 'string',
         'primary_business_location_id' => 'string',
         'trust_type' => TrustType::class,

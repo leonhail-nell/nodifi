@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ReferralHubs\Actions\Agreement;
 
+use App\Crm\Actions\CreateCrmEntitiesForReferralHub;
 use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
@@ -23,6 +24,7 @@ class ExecuteReferralHubAgreement
 {
     public function __construct(
         private readonly GenerateReferralHubAgreementDocument $generateReferralHubAgreementDocument,
+        private readonly CreateCrmEntitiesForReferralHub $createCrmEntitiesForReferralHub,
     ) {}
 
     public function __invoke(User $user, ReferralHub $referralHub): ReferralHubAgreement
@@ -78,6 +80,11 @@ class ExecuteReferralHubAgreement
             $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user, $firstTimeAgreement);
             $this->syncIntroducer($user, $referralHub);
 
+            $this->createCrmEntitiesForReferralHub->__invoke(
+                referrer: $user,
+                referralHub: $referralHub,
+            );
+
             return $referralHubAgreement;
         }
 
@@ -92,6 +99,11 @@ class ExecuteReferralHubAgreement
 
         $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user);
         $this->syncIntroducer($user, $referralHub);
+
+        $this->createCrmEntitiesForReferralHub->__invoke(
+            referrer: $user,
+            referralHub: $referralHub,
+        );
 
         return $referralHubAgreement;
     }

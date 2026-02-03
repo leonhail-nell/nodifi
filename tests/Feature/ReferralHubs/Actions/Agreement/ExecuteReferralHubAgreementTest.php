@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Enums\IntroducerAgreementType;
 use App\Enums\Crm;
 use App\Exceptions\UserException;
 use App\Models\Application\Group;
@@ -9,7 +10,9 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
+use App\Models\Crm\Organisation;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\Nodifi\Enum\Kinds;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
@@ -540,4 +543,271 @@ describe(ExecuteReferralHubAgreement::class, function () {
         conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
+});
+
+it('creates an organisation for the referring group in the broker group', function () {
+    ReferralHubAgreementTerms::factory()->available()->create();
+
+    $referralHub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
+        ->for($brokerGroup = Group::factory()->newcrm()->withGroupAppManager()->withBrokerDetails()->create())
+        ->open()
+        ->create();
+
+    $introducerGroup = Group::factory()->withBrokerDetails()->afx()->create([
+        'phone' => '0400000000',
+        'account_name' => 'Bank Account',
+        'bsb_number' => '123456',
+        'account_number' => '123456789',
+    ]);
+
+    $introducerGroup->users()->save($introducerUser = User::factory()->referralAgreementExecutor()->create([
+        'default_group_id' => $introducerGroup->id,
+        'phone' => '0400000001',
+    ]));
+
+    $brokerGroup->users()->save(User::factory()->referralAgreementExecutor()->create([
+        'mycrm_id' => '123456',
+        'default_group_id' => $brokerGroup->id,
+    ]));
+
+    $brokerGroup->groupAppManagers()->first()->update([
+        'active' => 1,
+    ]);
+
+    app(ExecuteReferralHubAgreement::class)->__invoke(
+        user: $introducerUser,
+        referralHub: $referralHub,
+    );
+
+    expect($brokerGroup->organisations)
+        ->toHaveCount(1)
+        ->get(0)->id->not->toBeNull()
+        ->get(0)->kind_id->toBe(Kinds\Business::company()->value)
+        ->get(0)->abn->toBe($introducerGroup->abn)
+        ->get(0)->legal_name->toBe($introducerGroup->legal_name)
+        ->get(0)->business_name->toBe($introducerGroup->name)
+        ->get(0)->phone->value()->toBe($introducerGroup->phone)
+        ->get(0)->introducer_agreement_type->toBe(IntroducerAgreementType::AFX)
+        ->get(0)->introducer_primary_email->toBe($introducerGroup->email)
+        ->get(0)->introducer_secondary_email->toBe($introducerUser->email)
+        ->get(0)->introducer_bank_account_name->toBe($introducerGroup->account_name)
+        ->get(0)->introducer_bank_account_bsb->toBe($introducerGroup->bsb_number)
+        ->get(0)->introducer_bank_account_number->toBe($introducerGroup->account_number);
+
+    expect($introducerGroup->introducerOrganisations)
+        ->toHaveCount(1)
+        ->get(0)->id->not->toBeNull()
+        ->get(0)->kind_id->toBe(Kinds\Business::company()->value)
+        ->get(0)->abn->toBe($introducerGroup->abn)
+        ->get(0)->legal_name->toBe($introducerGroup->legal_name)
+        ->get(0)->business_name->toBe($introducerGroup->name)
+        ->get(0)->phone->value()->toBe($introducerGroup->phone)
+        ->get(0)->introducer_agreement_type->toBe(IntroducerAgreementType::AFX)
+        ->get(0)->introducer_primary_email->toBe($introducerGroup->email)
+        ->get(0)->introducer_secondary_email->toBe($introducerUser->email)
+        ->get(0)->introducer_bank_account_name->toBe($introducerGroup->account_name)
+        ->get(0)->introducer_bank_account_bsb->toBe($introducerGroup->bsb_number)
+        ->get(0)->introducer_bank_account_number->toBe($introducerGroup->account_number);
+
+    expect($brokerGroup->individuals)
+        ->toHaveCount(1)
+        ->get(0)->id->not->toBeNull()
+        ->get(0)->owning_broker_group_id->toBe($brokerGroup->id)
+        ->get(0)->first_name->toBe($introducerUser->first_name)
+        ->get(0)->last_name->toBe($introducerUser->last_name)
+        ->get(0)->preferred_name->toBe($introducerUser->preferred_name)
+        ->get(0)->phone->value()->toBe($introducerUser->phone)
+        ->get(0)->email->toBe($introducerUser->email)
+        ->get(0)->is_sole_trader->toBeFalse();
+
+    expect($brokerGroup->organisations->first()->id)
+        ->toBe($introducerGroup->introducerOrganisations->first()->id);
+});
+
+it('does not create an organisation for the referring group in the broker group if the broker does not use the crm', function () {
+    ReferralHubAgreementTerms::factory()->available()->create();
+
+    $referralHub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
+        // Does not use the internal CRM.
+        ->for($brokerGroup = Group::factory()->mycrm()->withGroupAppManager()->withBrokerDetails()->create())
+        ->open()
+        ->create();
+
+    $introducerGroup = Group::factory()->withBrokerDetails()->afx()->create();
+
+    $introducerGroup->users()->save($introducerUser = User::factory()->referralAgreementExecutor()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]));
+
+    $brokerGroup->users()->save(User::factory()->referralAgreementExecutor()->create([
+        'mycrm_id' => '123456',
+        'default_group_id' => $brokerGroup->id,
+    ]));
+
+    $brokerGroup->groupAppManagers()->first()->update([
+        'active' => 1,
+    ]);
+
+    app(ExecuteReferralHubAgreement::class)->__invoke(
+        user: $introducerUser,
+        referralHub: $referralHub,
+    );
+
+    expect($brokerGroup->organisations)
+        ->toHaveCount(0);
+
+    expect($introducerGroup->introducerOrganisations)
+        ->toHaveCount(0);
+});
+
+it('does not create an organisation for the referring group in the broker group if one already exists', function () {
+    ReferralHubAgreementTerms::factory()->available()->create();
+
+    $referralHub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
+        ->for($brokerGroup = Group::factory()->newcrm()->withGroupAppManager()->withBrokerDetails()->create())
+        ->open()
+        ->create();
+
+    $introducerGroup = Group::factory()->withBrokerDetails()->afx()->create();
+
+    $introducerGroup->users()->save($introducerUser = User::factory()->referralAgreementExecutor()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]));
+
+    $brokerGroup->users()->save(User::factory()->referralAgreementExecutor()->create([
+        'mycrm_id' => '123456',
+        'default_group_id' => $brokerGroup->id,
+    ]));
+
+    $brokerGroup->groupAppManagers()->first()->update([
+        'active' => 1,
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->introducesAsGroup($introducerGroup)
+        ->create();
+
+    app(ExecuteReferralHubAgreement::class)->__invoke(
+        user: $introducerUser,
+        referralHub: $referralHub,
+    );
+
+    expect($brokerGroup->organisations)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($organisation->id);
+
+    expect($introducerGroup->introducerOrganisations)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($organisation->id);
+
+    expect($brokerGroup->organisations->first()->id)
+        ->toBe($introducerGroup->introducerOrganisations->first()->id);
+});
+
+it('updates an organisation when one with the same ABN already exists.', function () {
+    ReferralHubAgreementTerms::factory()->available()->create();
+
+    $referralHub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
+        ->for($brokerGroup = Group::factory()->newcrm()->withGroupAppManager()->withBrokerDetails()->create())
+        ->open()
+        ->create();
+
+    $introducerGroup = Group::factory()->withBrokerDetails()->afx()->create([
+        'abn' => '11111111111',
+    ]);
+
+    $introducerGroup->users()->save($introducerUser = User::factory()->referralAgreementExecutor()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]));
+
+    $brokerGroup->users()->save(User::factory()->referralAgreementExecutor()->create([
+        'mycrm_id' => '123456',
+        'default_group_id' => $brokerGroup->id,
+    ]));
+
+    $brokerGroup->groupAppManagers()->first()->update([
+        'active' => 1,
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'abn' => '11111111111',
+        ]);
+
+    app(ExecuteReferralHubAgreement::class)->__invoke(
+        user: $introducerUser,
+        referralHub: $referralHub,
+    );
+
+    expect($brokerGroup->organisations)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($organisation->id)
+        ->get(0)->abn->toBe('11111111111');
+
+    expect($introducerGroup->introducerOrganisations)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($organisation->id)
+        ->get(0)->abn->toBe('11111111111');
+
+    expect($brokerGroup->organisations->first()->id)
+        ->toBe($introducerGroup->introducerOrganisations->first()->id);
+});
+
+it('does not create an organisation when one with the same ABN and introducer group already exists.', function () {
+    ReferralHubAgreementTerms::factory()->available()->create();
+
+    $referralHub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
+        ->for($brokerGroup = Group::factory()->newcrm()->withGroupAppManager()->withBrokerDetails()->create())
+        ->open()
+        ->create();
+
+    $introducerGroup = Group::factory()->withBrokerDetails()->afx()->create([
+        'abn' => '11111111111',
+    ]);
+
+    $introducerGroup->users()->save($introducerUser = User::factory()->referralAgreementExecutor()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]));
+
+    $brokerGroup->users()->save(User::factory()->referralAgreementExecutor()->create([
+        'mycrm_id' => '123456',
+        'default_group_id' => $brokerGroup->id,
+    ]));
+
+    $brokerGroup->groupAppManagers()->first()->update([
+        'active' => 1,
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->introducesAsGroup($otherGroup = Group::factory()->create())
+        ->create([
+            'abn' => '11111111111',
+        ]);
+
+    app(ExecuteReferralHubAgreement::class)->__invoke(
+        user: $introducerUser,
+        referralHub: $referralHub,
+    );
+
+    expect($brokerGroup->organisations)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($organisation->id)
+        ->get(0)->introducer_group_id->toBe($otherGroup->id)
+        ->get(0)->abn->toBe('11111111111');
+
+    expect($introducerGroup->introducerOrganisations)
+        ->toHaveCount(0);
 });

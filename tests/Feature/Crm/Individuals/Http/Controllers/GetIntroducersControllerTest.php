@@ -81,9 +81,10 @@ it('returns individual introducer data for an individual sole trader', function 
         ]);
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 
@@ -150,9 +151,10 @@ it('returns individual introducer data for an individual that is not a sole trad
         ]);
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 
@@ -228,9 +230,10 @@ it('returns individual introducer data for an individual that is a sole trader, 
 
     // Create organisation user first so it has index 0 after filtering.
     $organisationUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $organisationIntroducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($organisationUser);
 
     $organisationUser->groups()->attach($organisationIntroducerGroup);
 
@@ -242,9 +245,10 @@ it('returns individual introducer data for an individual that is a sole trader, 
     ]);
 
     $soleTraderUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $soleTraderIntroducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($soleTraderUser);
 
     $soleTraderUser->groups()->attach($soleTraderIntroducerGroup);
 
@@ -297,9 +301,10 @@ it('returns the referral count, total lending, and total commissions for a sole 
         ->create();
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 
@@ -370,9 +375,10 @@ it('returns the referral count, total lending, and total commissions for an orga
         ]);
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 
@@ -445,9 +451,10 @@ it('returns the applications for an organisation introducer user', function () {
         ]);
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 
@@ -514,9 +521,10 @@ it('returns the loans for an organisation introducer user', function () {
         ]);
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 
@@ -605,10 +613,11 @@ it('can resolve if the individual is the principal agreement holder for an AFX g
         ]);
 
     $executorUser = User::factory()->active()->referralAgreementExecutor()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
         'created_at' => now(),
     ]);
+
+    $individual->introducerUsers()->attach($executorUser);
 
     $executorUser->groups()->attach($introducerGroup);
 
@@ -619,10 +628,11 @@ it('can resolve if the individual is the principal agreement holder for an AFX g
     );
 
     $introducerUser = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $introducerGroup->id,
         'created_at' => now()->subDay(),
     ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
 
     $introducerUser->groups()->attach($introducerGroup);
 

@@ -11,7 +11,10 @@ use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Leads\Enum\State;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
@@ -273,4 +276,453 @@ describe(CreateReferral::class, function () {
 
         expect($lead->finance_for_business_purposes)->toBe(YesNo::Yes->value);
     });
+});
+
+it('creates a individual for the referring user in the broker group', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0411111111',
+        ]);
+
+    $brokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->group_id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    $introducerOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->introducesAsGroup($introducerGroup)
+        ->create();
+
+    app(CreateReferral::class)->__invoke(ReferralData::fromHubCreateReferralRequest(
+        ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+            'referral_hub_id' => $referralHub->id,
+            'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@doe.com',
+            'mobile' => '0412345678',
+            'external_id' => 'my-external-id',
+            'state' => State::NSW->value,
+            'amount' => 10000,
+            'notes' => 'This is a test note',
+        ])->setUserResolver(fn () => $introducerUser),
+        $introducerUser,
+    ));
+
+    expect(Organisation::count())->toBeOne();
+
+    expect(Organisation::first())
+        ->id->toBe($introducerOrganisation->id)
+        ->owning_broker_group_id->toBe($brokerGroup->id)
+        ->introducer_group_id->toBe($introducerGroup->id);
+
+    expect(Individual::count())->toBeOne();
+
+    expect(Individual::first())
+        ->owning_broker_group_id->toBe($brokerGroup->id)
+        ->first_name->toBe($introducerUser->first_name)
+        ->last_name->toBe($introducerUser->last_name)
+        ->preferred_name->toBe($introducerUser->preferred_name)
+        ->phone->value()->toBe($introducerUser->phone)
+        ->email->toBe($introducerUser->email)
+        ->is_sole_trader->toBeFalse();
+});
+
+it('creates an organisation for the referring user in the broker group if one does not exist', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0411111111',
+        ]);
+
+    $brokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->group_id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    app(CreateReferral::class)->__invoke(ReferralData::fromHubCreateReferralRequest(
+        ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+            'referral_hub_id' => $referralHub->id,
+            'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@doe.com',
+            'mobile' => '0412345678',
+            'external_id' => 'my-external-id',
+            'state' => State::NSW->value,
+            'amount' => 10000,
+            'notes' => 'This is a test note',
+        ])->setUserResolver(fn () => $introducerUser),
+        $introducerUser,
+    ));
+
+    expect(Organisation::count())->toBeOne();
+
+    expect(Organisation::first())
+        ->owning_broker_group_id->toBe($brokerGroup->id)
+        ->introducer_group_id->toBe($introducerGroup->id);
+
+    expect(Individual::count())->toBeOne();
+
+    expect(Individual::first())
+        ->owning_broker_group_id->toBe($brokerGroup->id)
+        ->first_name->toBe($introducerUser->first_name)
+        ->last_name->toBe($introducerUser->last_name)
+        ->preferred_name->toBe($introducerUser->preferred_name)
+        ->phone->value()->toBe($introducerUser->phone)
+        ->email->toBe($introducerUser->email)
+        ->is_sole_trader->toBeFalse();
+});
+
+it('does not create an individual for the referring user in the broker group does not use the internal CRM.', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    // This broker group does NOT use the internal CRM.
+    $brokerGroup = Group::factory()->mycrm()->create();
+
+    $introducerGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0411111111',
+        ]);
+
+    $brokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->group_id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    app(CreateReferral::class)->__invoke(ReferralData::fromHubCreateReferralRequest(
+        ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+            'referral_hub_id' => $referralHub->id,
+            'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@doe.com',
+            'mobile' => '0412345678',
+            'external_id' => 'my-external-id',
+            'state' => State::NSW->value,
+            'amount' => 10000,
+            'notes' => 'This is a test note',
+        ])->setUserResolver(fn () => $introducerUser),
+        $introducerUser,
+    ));
+
+    expect(Organisation::count())->toBe(0);
+
+    expect(Individual::count())->toBe(0);
+});
+
+it('does not create an individual for the referring user in the broker group if one already exists.', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0411111111',
+        ]);
+
+    $brokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->group_id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    $introducerOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->introducesAsGroup($introducerGroup)
+        ->create();
+
+    $introducerIndividual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerUser
+        ->individuals()
+        ->save($introducerIndividual);
+
+    app(CreateReferral::class)->__invoke(ReferralData::fromHubCreateReferralRequest(
+        ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+            'referral_hub_id' => $referralHub->id,
+            'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@doe.com',
+            'mobile' => '0412345678',
+            'external_id' => 'my-external-id',
+            'state' => State::NSW->value,
+            'amount' => 10000,
+            'notes' => 'This is a test note',
+        ])->setUserResolver(fn () => $introducerUser),
+        $introducerUser,
+    ));
+
+    expect(Organisation::count())->toBe(1);
+
+    expect(Organisation::first())
+        ->id->toBe($introducerOrganisation->id)
+        ->owning_broker_group_id->toBe($brokerGroup->id)
+        ->introducer_group_id->toBe($introducerGroup->id);
+
+    expect(Individual::count())->toBe(1);
+
+    expect(Individual::first())
+        ->id->toBe($introducerIndividual->id)
+        ->owning_broker_group_id->toBe($brokerGroup->id);
+});
+
+it('creates a new individual for a user even if they exist in other broker groups', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    // One introducer group with many broker groups with referral hubs they can refer to.
+    $brokerGroup = Group::factory()->newcrm()->create();
+    $otherBrokerGroup = Group::factory()->newcrm()->create();
+    $introducerGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0411111111',
+        ]);
+
+    $brokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->group_id,
+        ]);
+
+    $otherBrokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($otherBrokerGroup)
+        ->create([
+            'default_group_id' => $otherBrokerGroup->group_id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    $otherReferralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $otherBrokerGroup->id,
+        ]);
+
+    $introducerOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->introducesAsGroup($introducerGroup)
+        ->create(['created_at' => now()->subMinute()]);
+
+    $introducerIndividual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['created_at' => now()->subMinute()]);
+
+    $introducerUser
+        ->individuals()
+        ->attach($introducerIndividual);
+
+    app(CreateReferral::class)->__invoke(ReferralData::fromHubCreateReferralRequest(
+        ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+            'referral_hub_id' => $otherReferralHub->id,
+            'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@doe.com',
+            'mobile' => '0412345678',
+            'external_id' => 'my-external-id',
+            'state' => State::NSW->value,
+            'amount' => 10000,
+            'notes' => 'This is a test note',
+        ])->setUserResolver(fn () => $introducerUser),
+        $introducerUser,
+    ));
+
+    expect(Organisation::all())
+        ->toHaveCount(2)
+        ->get(0)->id->toBe($introducerOrganisation->id)
+        ->get(0)->owning_broker_group_id->toBe($brokerGroup->id)
+        ->get(0)->introducer_group_id->toBe($introducerGroup->id)
+        ->get(1)->owning_broker_group_id->toBe($otherBrokerGroup->id)
+        ->get(1)->introducer_group_id->toBe($introducerGroup->id);
+
+    expect(Individual::all())
+        ->toHaveCount(2)
+        ->get(0)->id->toBe($introducerIndividual->id)
+        ->get(0)->owning_broker_group_id->toBe($brokerGroup->id)
+        ->get(1)->owning_broker_group_id->toBe($otherBrokerGroup->id);
+
+    expect($introducerUser->refresh())
+        ->individuals
+        ->toHaveCount(2);
+});
+
+it('updates an individual for a user in the correct group when attached to other broker groups', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    // One introducer group with many broker groups with referral hubs they can refer to.
+    $brokerGroup = Group::factory()->newcrm()->create();
+    $otherBrokerGroup = Group::factory()->newcrm()->create();
+    $introducerGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0411111111',
+        ]);
+
+    $brokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->group_id,
+        ]);
+
+    $otherBrokerUser = User::factory()
+        ->groupAppManager()->active()
+        ->hasAttached($otherBrokerGroup)
+        ->create([
+            'default_group_id' => $otherBrokerGroup->group_id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    $otherReferralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $otherBrokerGroup->id,
+        ]);
+
+    $introducerOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->introducesAsGroup($introducerGroup)
+        ->create(['created_at' => now()->subMinute()]);
+
+    $introducerIndividual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['created_at' => now()->subMinute()]);
+
+    $otherIntroducerOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($otherBrokerGroup)
+        ->introducesAsGroup($introducerGroup)
+        ->create(['created_at' => now()->subMinute()]);
+
+    $otherIntroducerIndividual = Individual::factory()
+        ->ownedByBrokerGroup($otherBrokerGroup)
+        ->create(['created_at' => now()->subMinute()]);
+
+    $introducerUser
+        ->individuals()
+        ->attach([
+            $introducerIndividual,
+            $otherIntroducerIndividual,
+        ]);
+
+    app(CreateReferral::class)->__invoke(ReferralData::fromHubCreateReferralRequest(
+        ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+            'referral_hub_id' => $otherReferralHub->id,
+            'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john@doe.com',
+            'mobile' => '0412345678',
+            'external_id' => 'my-external-id',
+            'state' => State::NSW->value,
+            'amount' => 10000,
+            'notes' => 'This is a test note',
+        ])->setUserResolver(fn () => $introducerUser),
+        $introducerUser,
+    ));
+
+    expect(Organisation::all())
+        ->toHaveCount(2)
+        ->get(0)->id->toBe($introducerOrganisation->id)
+        ->get(0)->owning_broker_group_id->toBe($brokerGroup->id)
+        ->get(0)->introducer_group_id->toBe($introducerGroup->id)
+        ->get(1)->id->toBe($otherIntroducerOrganisation->id)
+        ->get(1)->owning_broker_group_id->toBe($otherBrokerGroup->id)
+        ->get(1)->introducer_group_id->toBe($introducerGroup->id);
+
+    expect(Individual::all())
+        ->toHaveCount(2)
+        ->get(0)->id->toBe($introducerIndividual->id)
+        ->get(0)->owning_broker_group_id->toBe($brokerGroup->id)
+        ->get(1)->id->toBe($otherIntroducerIndividual->id)
+        ->get(1)->owning_broker_group_id->toBe($otherBrokerGroup->id);
+
+    expect($introducerUser->refresh())
+        ->individuals
+        ->toHaveCount(2);
 });

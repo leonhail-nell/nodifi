@@ -4,14 +4,21 @@ declare(strict_types=1);
 
 namespace App\Actions\Referral;
 
+use App\Crm\Actions\CreateCrmEntitiesForReferralHub;
 use App\Data\Referral\ReferralData;
 use App\Enums\YesNo;
 use App\Events\Application\Created;
 use App\Events\Lead\Created as LeadCreated;
 use App\Models\Application\Application;
+use App\Models\Application\ReferralHub;
+use App\User;
 
 final readonly class CreateReferral
 {
+    public function __construct(
+        private CreateCrmEntitiesForReferralHub $createCrmEntitiesForReferralHub,
+    ) {}
+
     public function __invoke(ReferralData $referralData): Application
     {
         $application = Application::forceCreate([
@@ -46,6 +53,28 @@ final readonly class CreateReferral
         event(new Created($application));
         event(new LeadCreated($lead));
 
+        $this->manageCrmEntities(
+            $referralData->referredById,
+            $referralData->referredToId
+        );
+
         return $application->refresh();
+    }
+
+    private function manageCrmEntities(
+        ?string $referredById,
+        ?string $referredToId,
+    ): void {
+        if (
+            blank($user = User::find($referredById))
+            || blank($referralHub = ReferralHub::find($referredToId))
+        ) {
+            return;
+        }
+
+        $this->createCrmEntitiesForReferralHub->__invoke(
+            referrer: $user,
+            referralHub: $referralHub,
+        );
     }
 }

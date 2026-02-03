@@ -344,9 +344,10 @@ it('is not an introducer group when it is not a sole trader.', function () {
         ]);
 
     $user = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $group->id,
     ]);
+
+    $individual->introducerUsers()->attach($user);
 
     expect($individual->refresh())
         ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
@@ -371,9 +372,10 @@ it('is an AFX referrer when it is a sole trader linked to an AFX referrer group.
         ]);
 
     $user = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $group->id,
     ]);
+
+    $individual->introducerUsers()->attach($user);
 
     expect($individual->refresh())
         ->introducer_agreement_type->toBe(IntroducerAgreementType::AFX)
@@ -396,9 +398,10 @@ it('is an introducer sole treader when it is linked to an active introducer grou
         ]);
 
     $user = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $group->id,
     ]);
+
+    $individual->introducerUsers()->attach($user);
 
     expect($individual->refresh())
         ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
@@ -429,9 +432,10 @@ it('is an introducer user when it is linked to an active introducer group.', fun
         ]);
 
     $user = User::factory()->active()->create([
-        'individual_id' => $individual->id,
         'default_group_id' => $group->id,
     ]);
+
+    $individual->introducerUsers()->attach($user);
 
     expect($individual->refresh())
         ->introducer_agreement_type->toBe(IntroducerAgreementType::None)

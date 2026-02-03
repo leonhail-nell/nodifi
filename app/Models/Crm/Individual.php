@@ -85,11 +85,11 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\User, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this>
      */
-    public function introducerUsers(): HasMany
+    public function introducerUsers(): BelongsToMany
     {
-        return $this->hasMany(User::class);
+        return $this->belongsToMany(User::class);
     }
 
     /**

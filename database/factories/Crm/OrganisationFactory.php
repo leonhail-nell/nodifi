@@ -61,6 +61,13 @@ class OrganisationFactory extends Factory
         ]);
     }
 
+    public function introducesAsGroup(?Group $group = null): self
+    {
+        return $this->state([
+            'introducer_group_id' => $group?->id ?: Group::factory()->create(),
+        ]);
+    }
+
     public function company(): self
     {
         return $this->state([

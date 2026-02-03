@@ -102,7 +102,6 @@ class User extends Authenticatable implements LodataReadonly
      * @var list<string>
      */
     protected $fillable = [
-        'individual_id',
         'active',
         'username',
         'email',
@@ -144,7 +143,6 @@ class User extends Authenticatable implements LodataReadonly
     protected $casts = [
         'id' => 'string',
         'created_by_user_id' => 'string',
-        'individual_id' => 'string',
         'active' => 'integer',
         'username' => 'string',
         'password' => 'string',
@@ -252,11 +250,11 @@ class User extends Authenticatable implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Individual, $this>
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\Individual, $this>
      */
-    public function individual(): BelongsTo
+    public function individuals(): BelongsToMany
     {
-        return $this->belongsTo(Individual::class);
+        return $this->belongsToMany(Individual::class);
     }
 
     /**
