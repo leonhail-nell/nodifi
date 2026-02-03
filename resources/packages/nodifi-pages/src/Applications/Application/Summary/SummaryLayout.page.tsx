@@ -60,9 +60,12 @@ const SummaryLayout = (): ReactElement => {
 
   // Redirect to /summary when the status changes as the tabs are dependent on status
   useEffect(() => {
-    if (!applicationData?.status || !currentTab) return;
+    if (!applicationData?.status) return;
 
-    if (previousStatus !== undefined && previousStatus !== applicationData.status) {
+    const statusChanged = previousStatus !== undefined && previousStatus !== applicationData.status;
+    const noMatchedTab = tabs.length > 0 && !currentTab;
+
+    if (statusChanged || noMatchedTab) {
       navigate('../summary', { replace: true });
     }
   }, [applicationData?.status, currentTab, tabs, navigate, previousStatus]);

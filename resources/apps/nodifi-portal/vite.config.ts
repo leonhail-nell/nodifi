@@ -19,6 +19,11 @@ export default defineConfig(({ mode }) => {
       }),
       react(),
     ],
+    optimizeDeps: {
+      include: ['@mui/material', '@mui/icons-material', '@emotion/react', '@emotion/styled'],
+      exclude: [],
+      force: false,
+    },
     build: {
       target: 'esnext',
       sourcemap: env.NODE_ENV === 'development' ? true : 'hidden',
