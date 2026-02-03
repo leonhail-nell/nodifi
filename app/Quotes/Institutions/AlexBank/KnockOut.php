@@ -2,7 +2,9 @@
 
 namespace App\Quotes\Institutions\AlexBank;
 
-class KnockOut
+use App\Quotes\Data\Input;
+
+class KnockOut implements Definitions
 {
     protected $assetAge = false;
 
@@ -23,6 +25,11 @@ class KnockOut
     protected $employment = false;
 
     protected $previousBankrupt = false;
+
+    public function __construct(
+        protected Input $input,
+        protected Calculations $calc,
+    ) {}
 
     public function proceed()
     {
@@ -77,9 +84,9 @@ class KnockOut
         $this->minLoanSize = $nafBeforeFees >= 2100;
     }
 
-    public function assessMaxLoanSize($naf)
+    public function assessMaxLoanSize()
     {
-        $this->maxLoanSize = $naf <= 100000;
+        $this->maxLoanSize = $this->calc->getNAF() <= $this->maxLoanSize();
     }
 
     public function assessCreditScore($creditScore)
@@ -130,5 +137,14 @@ class KnockOut
     public function assessBankrupt($previousBankrupt)
     {
         $this->previousBankrupt = $previousBankrupt !== 'Yes';
+    }
+
+    private function maxLoanSize(): float
+    {
+        if ($this->input->isLivingWithOthers()) {
+            return $this->input->isPropertyOwner() ? self::MAXIMUM_LOAN_SIZE_DEFAULT : self::MAXIMUM_LOAN_SIZE_NON_PROPERTY_OWNER;
+        } else {
+            return self::MAXIMUM_LOAN_SIZE_DEFAULT;
+        }
     }
 }

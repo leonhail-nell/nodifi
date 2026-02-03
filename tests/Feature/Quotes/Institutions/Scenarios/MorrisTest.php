@@ -33,9 +33,9 @@ describe('Morris scenarios', function () {
                 'base-rate' => 16.95,
                 'customer-rate' => 20.57,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_912.81,
+                'monthly-payment' => 1_916.97,
                 'commission-inc-gst' => 6_160.0,
-                'bank-fees' => 1045.0,
+                'bank-fees' => 1_200.0,
                 'broker-fee' => 0.0,
             ])->etc());
     });
@@ -46,9 +46,9 @@ describe('Morris scenarios', function () {
                 'base-rate' => 18.95,
                 'customer-rate' => 18.95,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_069.09,
+                'monthly-payment' => 1_071.68,
                 'commission-inc-gst' => 0.0,
-                'bank-fees' => 950.0,
+                'bank-fees' => 1_050.0,
                 'broker-fee' => 0.0,
             ])->etc());
     });
@@ -74,9 +74,9 @@ describe('Morris scenarios', function () {
                 'base-rate' => 18.95,
                 'customer-rate' => 19.03,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_179.03,
+                'monthly-payment' => 1_181.63,
                 'commission-inc-gst' => 110.0,
-                'bank-fees' => 950.0,
+                'bank-fees' => 1_050.0,
                 'broker-fee' => 0.0,
             ])->etc());
     });
@@ -87,9 +87,9 @@ describe('Morris scenarios', function () {
                 'base-rate' => 18.95,
                 'customer-rate' => 18.95,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_074.14,
+                'monthly-payment' => 1_078.16,
                 'commission-inc-gst' => 0.0,
-                'bank-fees' => 1_145.0,
+                'bank-fees' => 1_300.0,
                 'broker-fee' => 0.0,
             ])->etc());
     });
@@ -100,9 +100,9 @@ describe('Morris scenarios', function () {
                 'base-rate' => 18.95,
                 'customer-rate' => 18.95,
                 'term-in-months' => 60,
-                'monthly-payment' => 490.1,
+                'monthly-payment' => 492.69,
                 'commission-inc-gst' => 0.0,
-                'bank-fees' => 950.0,
+                'bank-fees' => 1_050.0,
                 'broker-fee' => 0.0,
             ])->etc());
     });

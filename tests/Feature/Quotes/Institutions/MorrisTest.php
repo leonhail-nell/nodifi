@@ -77,8 +77,8 @@ describe(Calculations::class, function () {
 
         expect($morris->getProductTable())->{1}->toBe($expected);
     })->with([
-        'More than 150k' => [200_000.0, 'Premium Plus'],
-        'Exactly 150k' => [150_000.0, 'Streamline'],
+        'More than 200k' => [250_000.0, 'Premium Plus'],
+        'Exactly 200k' => [200_000.0, 'Streamline'],
         'Negative inputs' => [-50_0000, 'Streamline'],
         'Extremely large inputs' => [9_999_999, 'Premium Plus'],
         'No inputs' => [0.0, 'Streamline'],

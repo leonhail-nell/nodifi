@@ -22,13 +22,15 @@ describe(WisrAuto::class, function () {
         $wisr = new Calculations(Input::fromArray([
             'asset_broker' => $assetBroker,
             'customer_discount_rate' => $customerDiscountRate,
-        ]), ['requested_broker_fee' => 100]);
+            'requested_broker_fee' => 100,
+        ]));
 
         expect($wisr->getDiscountApplied())->toBe($discountApplied);
     })->with([
         'Non-asset broker' => ['No', 0.0, 1.0],
-        'Asset broker with customer discount rate less than 2%' => ['Yes', 1.0, 1.0],
-        'Asset broker with customer discount rate greater than 2%' => ['Yes', 5.0, 2.0],
+        'Asset broker non-eligible (zero rate)' => ['Yes', 0.0, 0.0],
+        'Asset broker eligible (low rate)' => ['Yes', 1.0, 1.0],
+        'Asset broker eligible (high rate)' => ['Yes', 5.0, 2.0],
     ]);
 
     it('correctly determines initial allowable term age', function (string $year, int $expected) {

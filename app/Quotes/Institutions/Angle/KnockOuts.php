@@ -186,6 +186,10 @@ class KnockOuts
     {
         $incomeVerification = $this->input->businessIncomeVerificationMethod();
 
+        if ($this->startUpRules()) {
+            return true;
+        }
+
         if ($incomeVerification?->isFullDocumentation()) {
             return $this->input->abnRegisteredTerm > 2;
         }

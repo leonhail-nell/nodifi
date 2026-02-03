@@ -6,15 +6,15 @@ namespace App\Quotes\Institutions\Morris;
 
 interface Definitions
 {
-    public const int LENDER_FEE_NON_DEALER = 195;
+    public const int LENDER_FEE_NON_DEALER = 250;
 
-    public const int LENDER_FEE_PRIMARY = 795;
+    public const int LENDER_FEE_PRIMARY = 895;
 
-    public const int LENDER_FEE_PREMIUM = 1395;
+    public const int LENDER_FEE_PREMIUM = 1_495;
 
-    public const int LENDER_FEE_PREMIUM_PLUS = 1495;
+    public const int LENDER_FEE_PREMIUM_PLUS = 1_595;
 
-    public const int LENDER_FEE_STREAMLINE = 895;
+    public const int LENDER_FEE_STREAMLINE = 995;
 
     public const float MAX_BROKER_FEE = 0;
 
@@ -32,7 +32,7 @@ interface Definitions
 
     public const float PREMIUM_MINIMUM_LOAN_AMOUNT = 100_000;
 
-    public const float PREMIUM_PLUS_MINIMUM_LOAN_AMOUNT = 150_000;
+    public const float PREMIUM_PLUS_MINIMUM_LOAN_AMOUNT = 200_000;
 
     public const float RISK_FEE = 0.0;
 

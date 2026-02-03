@@ -10,15 +10,15 @@ class AlexBank extends Institution implements Definitions
 {
     public function getOutput()
     {
-        $knockouts = new KnockOut();
         $calc = new Calculations($this->input);
+        $knockouts = new KnockOut($this->input, $calc);
 
         $knockouts->assessAssetAge($calc->getActualTerm());
         $knockouts->assessLoanUsage($this->input['loan_product']);
         $knockouts->assessLTV($calc->getLTVApplicable(), static::MAX_ALLOWABLE_LTV);
         $knockouts->assessAssetClass($this->input['asset_type'], $this->input['sub_asset_type']);
         $knockouts->assessMinLoanSize($this->input['amount_required']);
-        $knockouts->assessMaxLoanSize($calc->getNAF());
+        $knockouts->assessMaxLoanSize();
         $knockouts->assessCreditScore($this->input['credit_score_range']);
         $knockouts->assessDealerOnly($this->input['vendor_type']);
         $knockouts->assessEmployment($this->input['term_current_employment'], $this->input['employment_type']);

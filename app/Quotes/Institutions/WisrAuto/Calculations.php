@@ -265,7 +265,17 @@ class Calculations implements Definitions
             return self::NON_ASSET_BROKER_DISCOUNT_RATE;
         }
 
-        return (float) ($this->input['customer_discount_rate'] > 2) ? static::DEFAULT_DISCOUNT_RATE : $this->input['customer_discount_rate'];
+        return match (true) {
+            $this->input->customerDiscountRate > 1.75 => self::NON_ASSET_BROKER_DISCOUNT_RATE_MAX,
+            $this->input->customerDiscountRate > 1.5 => self::NON_ASSET_BROKER_DISCOUNT_RATE_VERY_HIGH,
+            $this->input->customerDiscountRate > 1.25 => self::NON_ASSET_BROKER_DISCOUNT_RATE_HIGH,
+            $this->input->customerDiscountRate > 1 => self::NON_ASSET_BROKER_DISCOUNT_RATE_MEDIUM_HIGH,
+            $this->input->customerDiscountRate > 0.75 => self::NON_ASSET_BROKER_DISCOUNT_RATE_STANDARD,
+            $this->input->customerDiscountRate > 0.5 => self::NON_ASSET_BROKER_DISCOUNT_RATE_LOW,
+            $this->input->customerDiscountRate > 0.25 => self::NON_ASSET_BROKER_DISCOUNT_RATE_MIN,
+            $this->input->customerDiscountRate > 0.0 => self::NON_ASSET_BROKER_DISCOUNT_RATE_DEFAULT,
+            default => 0.0,
+        };
     }
 
     public function getCommissionRate()

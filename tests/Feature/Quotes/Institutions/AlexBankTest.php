@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Quotes\Data\Input;
 use App\Quotes\Institutions\AlexBank;
 use App\Quotes\Institutions\AlexBank\Calculations;
+use App\Quotes\Institutions\AlexBank\KnockOut;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
 
@@ -75,5 +76,32 @@ describe(AlexBank::class, function () {
         'Property Owner' => ['Yes', -0.5],
         'Non Property Owner' => ['No', 0.0],
         'No input' => ['', 0.0],
+    ]);
+});
+
+describe(KnockOut::class, function () {
+    it('correctly assess loan size knockout', function (
+        string $propertyOwner,
+        string $residentialStatus,
+        float $amountRequired,
+        string $expected,
+    ) {
+        $calc = new Calculations($input = (Input::fromArray([
+            'property_owner' => $propertyOwner,
+            'residential_status' => $residentialStatus,
+            'amount_required' => $amountRequired,
+        ])));
+        $morris = new KnockOut($input, $calc);
+
+        $morris->assessMaxLoanSize();
+
+        expect($morris->summary())->{'maxLoanSize'}->toBe($expected);
+    })->with([
+        'Happy input' => ['Yes', 'Boarder', 90_000.0, 'Pass'],
+        'Non eligible case' => ['No', 'Boarder', 100_000.0, 'Fail'],
+        'Negative inputs' => ['Yes', 'Renter - Agent', -100_000.0, 'Pass'],
+        'Extremely large inputs' => ['Yes', 'Boarder', 999_999_999_999.0, 'Fail'],
+        'Empty input' => ['Yes', '', 100_000.0, 'Fail'],
+        'Missing fields' => ['', '', 15_555.55, 'Pass'],
     ]);
 });

@@ -21,4 +21,8 @@ interface Definitions
     public const float PROPERTY_OWNER_DISCOUNT = -0.5;
 
     public const float RISK_FEE = 0.0;
+
+    public const float MAXIMUM_LOAN_SIZE_DEFAULT = 100_000.0;
+
+    public const float MAXIMUM_LOAN_SIZE_NON_PROPERTY_OWNER = 50_000.0;
 }
