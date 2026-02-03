@@ -273,6 +273,32 @@ it('respects custom per_page parameter', function () {
         );
 });
 
+it('excludes scratchpad notes', function () {
+    $regularNote = Note::factory()
+        ->forIndividual($this->individual)
+        ->create([
+            'subject' => 'Regular Note',
+            'is_scratchpad' => false,
+        ]);
+
+    $scratchpadNote = Note::factory()
+        ->forIndividual($this->individual)
+        ->create([
+            'subject' => 'Scratchpad Note',
+            'is_scratchpad' => true,
+        ]);
+
+    actingAs($this->user)
+        ->getJson(route('api.v2.individuals.notes.index', [
+            'individual' => $this->individual->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect(collect($response->json('data'))->pluck('id'))
+            ->toContain((string) $regularNote->id)
+            ->not->toContain((string) $scratchpadNote->id)
+        );
+});
+
 it('includes complete note data structure', function () {
     test()->travelTo('2025-11-11');
 

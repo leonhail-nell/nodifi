@@ -1,4 +1,4 @@
-import { Box, SxProps, Theme, styled } from '@mui/material';
+import { Box, Skeleton, Stack, SxProps, Theme, styled } from '@mui/material';
 import { EditorContent } from '@tiptap/react';
 import { ForwardedRef, useCallback } from 'react';
 import { typography } from '../../../themes/typography';
@@ -88,9 +88,10 @@ const TextEditorContainer = styled(Box, {
 interface TextEditorFieldContentProps {
   innerRef: ForwardedRef<HTMLDivElement | null>;
   error?: boolean;
+  isLoading?: boolean;
 }
 
-export const TextEditorFieldContent = ({ error, innerRef, ...rest }: TextEditorFieldContentProps) => {
+export const TextEditorFieldContent = ({ error, isLoading, innerRef, ...rest }: TextEditorFieldContentProps) => {
   const { editor, isScratchPad } = useTextEditorFieldContext();
 
   const handleFocus = useCallback(() => editor?.commands.focus(), [editor]);
@@ -99,7 +100,15 @@ export const TextEditorFieldContent = ({ error, innerRef, ...rest }: TextEditorF
     <TextEditorContainer error={error} isScratchPad={isScratchPad} {...rest} onClick={handleFocus}>
       {editor && <TextEditorActionButtons />}
 
-      <EditorContent innerRef={innerRef} editor={editor} />
+      {isLoading ? (
+        <Stack spacing={1} sx={{ py: 1.75 }}>
+          <Skeleton variant={'text'} sx={{ fontSize: '1rem' }} />
+          <Skeleton variant={'text'} sx={{ fontSize: '1rem', width: '80%' }} />
+          <Skeleton variant={'text'} sx={{ fontSize: '1rem', width: '60%' }} />
+        </Stack>
+      ) : (
+        <EditorContent innerRef={innerRef} editor={editor} />
+      )}
     </TextEditorContainer>
   );
 };

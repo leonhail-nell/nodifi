@@ -1,26 +1,16 @@
 import { clientApi } from '@nodifi/client-api';
+import { TypeOfCrmEnumsScratchpadEntityType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetScratchpad = ({
-  application,
-  collection,
-  individual,
-  organisation,
-}: {
-  application?: string;
-  collection?: string;
-  individual?: string;
-  organisation?: string;
-} = {}) => {
-  return useQuery<App.Crm.Data.Responses.NoteData>({
-    queryKey: ['shared', 'scratchpad'],
-    queryFn: () =>
-      clientApi.get('shared/scratchpad', {
-        application,
-        collection,
-        individual,
-        organisation,
-      }),
-    enabled: !!application || !!collection || !!individual || !!organisation,
+interface UseGetScratchpadParams {
+  entityType: TypeOfCrmEnumsScratchpadEntityType;
+  entityId?: string;
+}
+
+export const useGetScratchpad = ({ entityType, entityId }: UseGetScratchpadParams) => {
+  return useQuery<App.Data.Shared.Responses.ScratchpadData>({
+    queryKey: ['scratchpad', entityType, entityId],
+    queryFn: () => clientApi.get(`scratchpad/${entityType}/${entityId}`),
+    enabled: !!entityId,
   });
 };

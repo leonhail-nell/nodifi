@@ -12,7 +12,7 @@ import { applications } from '@nodifi/paths/shared/applications.paths';
 import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
-import { TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
+import { CrmEnumsScratchpadEntityType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { EasingValue } from '../../../constants';
@@ -106,6 +106,19 @@ export const ApplicationBar = () => {
     [applicationData?.applicationFormType]
   );
 
+  const entityType = useMemo(() => {
+    switch (context) {
+      case paths.individuals.path:
+        return CrmEnumsScratchpadEntityType.Individuals;
+      case paths.organisations.path:
+        return CrmEnumsScratchpadEntityType.Organisations;
+      case paths.groups.path:
+        return CrmEnumsScratchpadEntityType.Collections;
+      default:
+        return CrmEnumsScratchpadEntityType.Applications;
+    }
+  }, [context]);
+
   const applicationBarContent = useMemo(() => {
     switch (currentTab) {
       case applicationBarTabs.contacts.id:
@@ -119,13 +132,15 @@ export const ApplicationBar = () => {
       case applicationBarTabs.todo.id:
         return <ToDoContent />;
       case applicationBarTabs.scratch.id:
-        return <ScratchContent showSaveButton={context !== groups.groups.path} />;
+        return (
+          <ScratchContent entityId={application || organisation || group || individual || ''} entityType={entityType} />
+        );
       case applicationBarTabs.sms.id:
         return <SMSContent />;
       default:
         return null;
     }
-  }, [context, currentTab]);
+  }, [application, currentTab, entityType, group, individual, organisation]);
 
   const applicationContext: TypeOfEnumsApplicationsApplicationFormType = useMemo(
     () => applicationData?.applicationFormType || 'individual',

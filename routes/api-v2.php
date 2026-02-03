@@ -1057,6 +1057,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         ->group(function () {
             Route::get('/', Crm\GetScratchpadController::class)
                 ->name('show');
+            Route::patch('/', Crm\UpdateScratchpadController::class)
+                ->name('update');
+            Route::post('/convert-to-note', Crm\ConvertScratchpadToNoteController::class)
+                ->name('convert-to-note');
         });
 
     Route::middleware(EnsureFeaturesAreActive::using(NodifiInsights::class))->prefix('insights')->name('insights.')->group(function () {

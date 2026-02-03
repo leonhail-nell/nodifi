@@ -7,6 +7,7 @@ import { TextEditorFieldProvider } from './TextEditorFieldProvider.component';
 export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   editable?: boolean;
   error?: boolean;
+  isLoading?: boolean;
   onBlur?: () => void;
   onChange?: (value: string) => void;
   value?: Content;
@@ -15,7 +16,16 @@ export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
 
 export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorFieldProps>(
   (
-    { editable = true, value = '', onChange, onBlur, error, isScratchPad = false, ...rest }: TextEditorFieldProps,
+    {
+      editable = true,
+      value = '',
+      onChange,
+      onBlur,
+      error,
+      isLoading = false,
+      isScratchPad = false,
+      ...rest
+    }: TextEditorFieldProps,
     ref
   ) => {
     return (
@@ -26,7 +36,7 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
         value={value}
         isScratchPad={isScratchPad}
       >
-        <TextEditorFieldContent error={error} innerRef={ref} {...rest} />
+        <TextEditorFieldContent error={error} isLoading={isLoading} innerRef={ref} {...rest} />
       </TextEditorFieldProvider>
     );
   }

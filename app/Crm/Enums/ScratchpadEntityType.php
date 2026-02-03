@@ -11,11 +11,14 @@ use App\Models\Application\Application;
 use App\Models\Crm\Collection;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Values;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 #[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum ScratchpadEntityType: string
 {
     use Values;

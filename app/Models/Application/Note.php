@@ -156,10 +156,13 @@ class Note extends Model
         $query->where('is_scratchpad', true);
     }
 
-    public function setHtmlContentAttribute(string $value)
+    public function scopeWithoutScratchpad(Builder $query): void
     {
-        $this->setRawAttributes([
-            'content' => Str::squish(Purifier::clean($value)),
-        ]);
+        $query->where('is_scratchpad', false);
+    }
+
+    public function setHtmlContentAttribute(?string $value): void
+    {
+        $this->attributes['content'] = is_null($value) ? null : Str::squish(Purifier::clean($value));
     }
 }

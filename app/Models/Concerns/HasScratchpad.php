@@ -38,7 +38,6 @@ trait HasScratchpad
             [
                 'subject' => 'Scratchpad',
                 'content' => '',
-                'public' => false,
                 'created_by_id' => $user->id,
             ],
         );

@@ -16,6 +16,7 @@ class GetNotesController
     ) {
         return NoteData::collection(
             $application->brokerNotes()
+                ->withoutScratchpad()
                 ->orderByDesc('updated_at')
                 ->paginate(
                     perPage: $request->rowsPerPage(),

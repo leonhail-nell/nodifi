@@ -397,6 +397,7 @@ export { useAddOrganisationRelationship } from './useAddOrganisationRelationship
 export { useAddRelationship } from './useAddRelationship';
 export { useArchiveGroup } from './useArchiveGroup';
 export { useArchiveIndividual } from './useArchiveIndividual';
+export { useConvertScratchpadToNote } from './useConvertScratchpadToNote';
 export { useCreateDealNote } from './useCreateDealNote';
 export { useCreateGroup } from './useCreateGroup';
 export { useCreateIndividual } from './useCreateIndividual';
@@ -446,6 +447,7 @@ export { useUpdateIndividualNote } from './useUpdateIndividualNote';
 export { useUpdateOrganisation } from './useUpdateOrganisation';
 export { useUpdateOrganisationNote } from './useUpdateOrganisationNote';
 export { useUpdateRelatedContact } from './useUpdateRelatedContact';
+export { useUpdateScratchpad } from './useUpdateScratchpad';
 
 // Property Development Funding Worksheet
 export { useCreatePropertyDevelopmentFundingWorksheetCalculator } from './PropertyDevelopmentFundingWorksheet/useCreatePropertyDevelopmentFundingWorksheetCalculator';

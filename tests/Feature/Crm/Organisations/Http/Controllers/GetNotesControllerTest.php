@@ -273,6 +273,32 @@ it('respects custom per_page parameter', function () {
         );
 });
 
+it('excludes scratchpad notes', function () {
+    $regularNote = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
+            'subject' => 'Regular Note',
+            'is_scratchpad' => false,
+        ]);
+
+    $scratchpadNote = Note::factory()
+        ->forOrganisation($this->organisation)
+        ->create([
+            'subject' => 'Scratchpad Note',
+            'is_scratchpad' => true,
+        ]);
+
+    actingAs($this->user)
+        ->getJson(route('api.v2.organisations.notes.index', [
+            'organisation' => $this->organisation->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect(collect($response->json('data'))->pluck('id'))
+            ->toContain((string) $regularNote->id)
+            ->not->toContain((string) $scratchpadNote->id)
+        );
+});
+
 it('includes complete note data structure', function () {
     test()->travelTo('2025-11-11');
 
