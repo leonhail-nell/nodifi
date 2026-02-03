@@ -2,136 +2,201 @@ import LastPageOutlined from '@mui/icons-material/LastPageOutlined';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import { IconButton, Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumApplicantType, NodifiEnumValuesFrequency } from '@nodifi/types';
+import { fromIsoDate } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
-import { useMemo } from 'react';
+import { format } from 'date-fns';
+import { useCallback, useMemo, useState } from 'react';
+import { DateFormat } from '../../../constants';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
 import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
-import { KeyDates } from '../../NewCRM/KeyDates.component';
+import { PageAlert } from '../../common/Page/PageAlert.component';
+import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-import dealsData from './SummaryMockData.json';
+import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
 
-type purchaseDataType = {
-  description: string;
-  purchasePrice: string;
-  depositTrade: string;
-  amountRequired: string;
-};
+interface SummaryContentProps {
+  summary?: App.Crm.Deals.Data.Responses.DealSummaryData;
+}
 
-export const SummaryContent = () => {
-  const { data } = dealsData;
-  const purchaseData = [
-    {
-      description: 'New 2023 Mailbu Boat Trailer',
-      purchasePrice: '$99,999,999.99',
-      depositTrade: '$99,999,999.99',
-      amountRequired: '$99,999,999.99',
-    },
-    {
-      description: 'New 2023 Mailbu Boat Trailer',
-      purchasePrice: '$99,999,999.99',
-      depositTrade: '$99,999,999.99',
-      amountRequired: '$99,999,999.99',
-    },
-    {
-      description: 'New 2023 Mailbu Boat Trailer',
-      purchasePrice: '$99,999,999.99',
-      depositTrade: '$99,999,999.99',
-      amountRequired: '$99,999,999.99',
-    },
-  ];
+export const SummaryContent = ({ summary }: SummaryContentProps) => {
+  const [expanded, setExpanded] = useState(true);
 
-  const columnHelper = createColumnHelper<purchaseDataType>();
+  const formatDate = useCallback((date: string | null | undefined) => {
+    const parsed = fromIsoDate(date ?? null);
+    return parsed ? format(parsed, DateFormat.HR_DAY_MONTH_YEAR) : null;
+  }, []);
+
+  const termEndLabel = useMemo(() => {
+    const baseLabel = t(summary?.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' });
+
+    if (
+      summary?.paymentFrequency !== NodifiEnumValuesFrequency.Monthly &&
+      summary?.paymentFrequency !== NodifiEnumValuesFrequency.Structured
+    ) {
+      return `${summary?.paymentTerm} ${baseLabel} (${summary?.paymentTermInMonths} Months)`;
+    }
+
+    return `${summary?.paymentTerm} ${baseLabel}`;
+  }, [summary?.paymentFrequency, summary?.paymentTerm, summary?.paymentTermInMonths]);
+
+  const columnHelper = createColumnHelper<App.Crm.Deals.Data.Responses.PurchaseRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<purchaseDataType, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Deals.Data.Responses.PurchaseRowData, any>[]>(
     () => [
       columnHelper.accessor('description', {
         id: 'description',
         header: 'Description',
+        cell: ({ row }) => {
+          const metadataEntries = Object.entries(row.original.purchaseMetadata);
+          return (
+            <Stack>
+              <Typography>{row.original.description}</Typography>
+              {metadataEntries.length > 0 && (
+                <Typography variant={'small'} sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 3 }}>
+                  {metadataEntries.map(([key, value]) => (
+                    <span key={key}>
+                      {key}: {value}
+                    </span>
+                  ))}
+                </Typography>
+              )}
+            </Stack>
+          );
+        },
         meta: {
           isGrow: true,
         },
       }),
-      columnHelper.accessor('purchasePrice', {
+      columnHelper.accessor('purchasePrice.currency', {
         id: 'purchasePrice',
         header: 'Purchase Price',
         size: 200,
-        footer: () => '$99,999,999.99',
+        footer: () => summary?.totalPurchasePrice.currency ?? '-',
         meta: {
           textOverflow: true,
         },
       }),
-      columnHelper.accessor('depositTrade', {
+      columnHelper.accessor('depositTrade.currency', {
         id: 'depositTrade',
         header: 'Deposit/Trade',
         size: 200,
-        footer: () => '$99,999,999.99',
+        footer: () => summary?.totalDepositTrade.currency ?? '-',
         meta: {
           textOverflow: true,
         },
       }),
-      columnHelper.accessor('amountRequired', {
+      columnHelper.accessor('amountRequired.currency', {
         id: 'amountRequired',
         header: 'Amount Required',
         size: 200,
-        footer: () => '$99,999,999.99',
+        footer: () => summary?.totalAmountRequired.currency ?? '-',
         meta: {
           textOverflow: true,
         },
       }),
     ],
-    [columnHelper]
+    [
+      columnHelper,
+      summary?.totalPurchasePrice.currency,
+      summary?.totalDepositTrade.currency,
+      summary?.totalAmountRequired.currency,
+    ]
   );
 
   return (
     <Stack spacing={2}>
+      {summary?.balloonDueInDays && (
+        <PageAlert
+          severity="warning"
+          variant="standard"
+          label={`Balloon amount of ${summary.balloon?.amount.currency} due in ${summary.balloonDueInDays} days`}
+        />
+      )}
       <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <PlaceOutlined />
           </IconButton>
-          <KeyValue keyText={'Settlement Date'} valueText={data.settlementDate} />
+          <KeyValue keyText={'Settlement Date'} valueText={formatDate(summary?.settlementDate)} />
         </Stack>
-        <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          <IconButton color={'grey'}>
-            <LastPageOutlined />
-          </IconButton>
-          <KeyValue keyText={'Maturity Date'} valueText={data.maturityDate} />
-        </Stack>
+        {summary?.actualEarlyPayoutDate ? (
+          <Stack direction={'row'} spacing={1} alignItems={'center'}>
+            <IconButton color={'grey'}>
+              <LastPageOutlined />
+            </IconButton>
+            <KeyValue keyText={'Actual Early Payout Date'} valueText={formatDate(summary?.actualEarlyPayoutDate)} />
+          </Stack>
+        ) : (
+          <Stack direction={'row'} spacing={1} alignItems={'center'}>
+            <IconButton color={'grey'}>
+              <LastPageOutlined />
+            </IconButton>
+            <KeyValue keyText={'Maturity Date'} valueText={formatDate(summary?.maturityDate)} />
+          </Stack>
+        )}
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <MonetizationOnOutlined />
           </IconButton>
-          <KeyValue keyText={'Total Commission'} valueText={data.totalCommission} />
+          <KeyValue keyText={'Total Commission'} valueText={summary?.totalCommission.currency} />
         </Stack>
       </LayoutGrid>
 
       <Typography variant={'h4'}>Loan Details Summary</Typography>
       <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 2 }}>
-        {data.loanDetailsSummary.lender && (
-          <LenderLogo
-            slug={data.loanDetailsSummary.lender}
-            name={data.loanDetailsSummary.lender}
-            maxWidth={200}
-            maxHeight={25}
-          />
+        {summary?.lender && (
+          <LenderLogo slug={summary.lender.slug} name={summary.lender.name} maxWidth={200} maxHeight={25} />
         )}
-        <KeyValue keyText={'Lender Reference'} valueText={data.loanDetailsSummary.lenderReference} />
-        <KeyValue keyText={'Total Amount Financed'} valueText={data.loanDetailsSummary.totalAmountFinance} />
-        <KeyValue keyText={'Regular Repayment (ex AKF)'} valueText={data.loanDetailsSummary.regularRepayment} />
-        <KeyValue keyText={'Loan Term'} valueText={data.loanDetailsSummary.loanTerm} />
-        <KeyValue keyText={'Balloon Value'} valueText={data.loanDetailsSummary.balloon} />
+        <KeyValue keyText={'Lender Reference'} valueText={summary?.lenderReference} />
+        <KeyValue keyText={'Total Amount Financed'} valueText={summary?.totalAmountFinanced.currency} />
+        <KeyValue
+          keyText={'Regular Repayment (Ex AKF)'}
+          valueText={`${summary?.regularRepayment?.currency} ${t(summary?.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencyLabel' }).toLowerCase()}`}
+        />
+        <KeyValue keyText={'Loan Term'} valueText={termEndLabel} />
+        <KeyValue keyText={'Balloon Value'} valueText={summary?.balloon?.amount.currency} />
       </LayoutGrid>
 
       <Typography variant={'h4'}>Purchases Summary</Typography>
-      <NodifiTable data={purchaseData} columns={columns} showFooter />
+      <NodifiTable data={summary?.purchasesSummary ?? []} columns={columns} showFooter fillHeight={false} />
 
       <Typography variant={'h4'}>Contacts</Typography>
-      <SummaryContactsTable involvedParties={[]} relatedContacts={[]} />
+      {summary?.unlinkedApplicants?.length ? (
+        <ContentSection
+          heading={`${summary.unlinkedApplicants.length} Unlinked Applicants`}
+          expanded={expanded}
+          onExpanded={() => setExpanded(!expanded)}
+        >
+          <Typography color={'textSecondary'}>
+            We recommend linking these applicants to a contact record, this allows you to keep your data organised and
+            view all associated applications in one place.
+          </Typography>
+          {summary.unlinkedApplicants.map((applicant) => {
+            const isBusiness = applicant.applicantType === NodifiEnumApplicantType.Business;
 
-      <KeyDates data={data.keyDates} />
+            return <UnlinkedApplicantList key={applicant.id} applicant={applicant} isBusiness={isBusiness} />;
+          })}
+        </ContentSection>
+      ) : null}
+      <SummaryContactsTable
+        involvedParties={summary?.involvedParties ?? []}
+        relatedContacts={summary?.relatedContacts ?? []}
+      />
+
+      <Stack spacing={2}>
+        <Typography variant={'h4'}>Key Dates</Typography>
+        <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+          <KeyValue keyText={'Created Date'} valueText={formatDate(summary?.createdDate)} />
+          <KeyValue keyText={'Submitted Date'} valueText={formatDate(summary?.submittedDate)} />
+          <KeyValue keyText={'Approved Date'} valueText={formatDate(summary?.approvalDate)} />
+          <KeyValue keyText={'Closed Date'} valueText={formatDate(summary?.closedDate)} />
+        </LayoutGrid>
+      </Stack>
     </Stack>
   );
 };

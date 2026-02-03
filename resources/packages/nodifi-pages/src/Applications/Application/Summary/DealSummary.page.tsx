@@ -1,7 +1,22 @@
 import { Typography } from '@mui/material';
-import { PageContainer, PageContent, PageHeader, SummaryContent } from '@nodifi/ui';
+import {
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  SummaryContent,
+  useDealSummary,
+  useValidatedParams,
+} from '@nodifi/ui';
 
 const DealSummary = () => {
+  const { application } = useValidatedParams('application');
+  const { data: summary, isLoading } = useDealSummary({ application });
+
+  if (isLoading) {
+    return <PageLoader isLoading />;
+  }
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader sx={{ my: 2 }}>
@@ -9,7 +24,7 @@ const DealSummary = () => {
       </PageHeader>
 
       <PageContent>
-        <SummaryContent />
+        <SummaryContent summary={summary} />
       </PageContent>
     </PageContainer>
   );

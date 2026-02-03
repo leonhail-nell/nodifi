@@ -167,6 +167,7 @@ type NodifiTableProps<TData> = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<TData, any>[];
   showFooter?: boolean;
+  fillHeight?: boolean;
   isSelectAll?: boolean;
   rowConfig?: {
     onClickRow?: (row: TData) => void;
@@ -196,6 +197,7 @@ export const NodifiTable = <TData,>({
   isLoading = false,
   isError = false,
   showFooter = false,
+  fillHeight = true,
   onScrollEnd,
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
@@ -288,7 +290,10 @@ export const NodifiTable = <TData,>({
   }, [headers, windowDimensions.width, table]);
 
   return (
-    <TableContainer ref={tableContainerRef} sx={{ flex: 1, overflow: 'auto', position: 'relative' }}>
+    <TableContainer
+      ref={tableContainerRef}
+      sx={{ ...(fillHeight ? { flex: 1 } : {}), overflow: 'auto', position: 'relative' }}
+    >
       <Table stickyHeader sx={{ minWidth: 500, tableLayout: 'fixed' }} {...slotProps?.tableProps}>
         <TableHead>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -444,6 +449,9 @@ export const NodifiTable = <TData,>({
                 borderTop: `solid 1px ${theme.palette.grey[200]}`,
                 borderBottom: 'none',
                 backgroundColor: 'white',
+              },
+              '&:hover': {
+                background: '#f5f5f5',
               },
             })}
           >

@@ -600,6 +600,7 @@ export { useWindowSize } from './useWindowSize';
 export { useYTDPayCalculator } from './useYTDPayCalculator';
 
 // Deals / CRM
+export { useDealSummary } from './useDealSummary';
 export { useEnquirySummary } from './useEnquirySummary';
 export { useOpportunitySummary } from './useOpportunitySummary';
 export { useUpdateEnquirySummary } from './useUpdateEnquirySummary';

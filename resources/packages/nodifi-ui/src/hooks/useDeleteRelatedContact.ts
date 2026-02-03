@@ -17,6 +17,7 @@ export const useDeleteRelatedContact = () => {
       queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', relatedContact] });
       queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
       queryClient.invalidateQueries({ queryKey: ['deals', application, 'opportunity-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'deal-summary'] });
       queryClient.invalidateQueries({ queryKey: ['deals', application, 'related-contacts', 'search'] });
     },
   });

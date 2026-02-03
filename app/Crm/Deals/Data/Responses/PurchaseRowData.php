@@ -14,7 +14,7 @@ final class PurchaseRowData extends Data
 {
     public function __construct(
         public readonly string $id,
-        public readonly ?string $description,
+        public readonly string $description,
         /** @var array<string, string> $purchaseMetadata */
         public readonly array $purchaseMetadata,
         public readonly Money $purchasePrice,
