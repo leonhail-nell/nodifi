@@ -102,11 +102,11 @@ class TreeData extends Data
             title: $entity->display_name,
             titleSuffix: '',
             subtitles: self::subtitles($entity),
-            children: $entity
-                ->childParts
+            children: self::childPartsForModel($entity)
                 ->filter(fn ($part) => $part->hasKind(...PartGroup::primaryContacts()))
-                ->filter(fn ($part) => $part->child instanceof Individual && $part->priority === 1)
-                ->map(fn ($part) => TreeData::fromPart($part))
+                ->filter(fn ($part) => $part->child instanceof Individual)
+                ->filter(fn ($child) => $child->priority === 1 || in_array($child->child?->id, $part->metadata->parentKeyIndividuals))
+                ->map(TreeData::fromPart(...))
                 ->values()
                 ->all(),
         );
@@ -131,13 +131,10 @@ class TreeData extends Data
             titleSuffix: Kinds\Part::from($part->kind_id ?: '')->label,
             subtitles: self::subtitles($entity),
             children: self::childPartsForModel($entity)
-                ->filter(fn ($child) => $child->hasKind(
-                    ...PartGroup::primaryContacts(),
-                    ...PartGroup::professionalContacts(),
-                ))
+                ->filter(fn ($part) => $part->hasKind(...PartGroup::primaryContacts()))
                 ->filter(fn ($child) => $child->child instanceof Individual)
-                ->filter(fn ($child) => $child->priority === 1 || in_array($child->child?->id, $part->metadata->keyIndividuals))
-                ->map(fn ($child) => TreeData::fromPart($child))
+                ->filter(fn ($child) => $child->priority === 1 || in_array($child->child?->id, $part->metadata->childKeyIndividuals))
+                ->map(TreeData::fromPart(...))
                 ->values()
                 ->all(),
         );

@@ -163,7 +163,46 @@ it('removes a key individual on a professional contact', function () {
 
     expect($part->fresh())
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toHaveCount(0);
+        ->metadata->childKeyIndividuals->toHaveCount(0);
+});
+
+it('removes a key individual on a related entity', function () {
+    $relatedOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $keyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyIndividual)
+        ->to($relatedOrganisation)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $part = AddCrmPart::make($this->brokerGroup)
+        ->add($this->organisation)
+        ->to($relatedOrganisation)
+        ->as(Kinds\Part::guarantor())
+        ->withParentKeyIndividuals($keyIndividual)
+        ->save();
+
+    actingAs($this->broker)
+        ->postJson(
+            uri: route('api.v2.organisations.relationships.remove-relationship', [
+                'organisation' => $this->organisation->id,
+            ]),
+            data: [
+                'partId' => $part->id,
+                'keyIndividualId' => $keyIndividual->id,
+            ],
+        )
+        ->assertNoContent();
+
+    expect($part->fresh())
+        ->not->toBeNull()
+        ->metadata->parentKeyIndividuals->toHaveCount(0);
 });
 
 it('fails if the part is a primary contact', function () {
@@ -241,7 +280,7 @@ it('does nothing if the key individual is not attached to the part', function ()
 
     expect($part->fresh())
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toHaveCount(1);
+        ->metadata->childKeyIndividuals->toHaveCount(1);
 });
 
 it('can delete each relationship type from a part obtained from the GET endpoint', function () {

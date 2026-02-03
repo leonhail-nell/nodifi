@@ -21,7 +21,10 @@ class AddCrmPart
     private ?int $priority = null;
 
     /** @var string[] */
-    private ?array $keyIndividuals = null;
+    private ?array $parentKeyIndividuals = null;
+
+    /** @var string[] */
+    private ?array $childKeyIndividuals = null;
 
     public function __construct(private Group $group) {}
 
@@ -58,9 +61,16 @@ class AddCrmPart
         return $this;
     }
 
-    public function withKeyIndividuals(Individual ...$individuals): self
+    public function withParentKeyIndividuals(Individual ...$individuals): self
     {
-        $this->keyIndividuals = array_column($individuals, 'id');
+        $this->parentKeyIndividuals = array_column($individuals, 'id');
+
+        return $this;
+    }
+
+    public function withChildKeyIndividuals(Individual ...$individuals): self
+    {
+        $this->childKeyIndividuals = array_column($individuals, 'id');
 
         return $this;
     }
@@ -105,7 +115,8 @@ class AddCrmPart
         $part = Part::forceCreate([
             'kind_id' => $this->part->value,
             'priority' => $this->priority,
-            'metadata->keyIndividuals' => $this->keyIndividuals ?: [],
+            'metadata->parentKeyIndividuals' => $this->parentKeyIndividuals ?: [],
+            'metadata->childKeyIndividuals' => $this->childKeyIndividuals ?: [],
         ]);
 
         $part

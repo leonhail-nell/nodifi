@@ -41,7 +41,8 @@ class ApplicableRelationshipData extends Data
             roles: [],
             entityType: EntityType::Organisation,
             applicableIndividuals: self::childPartsForModel($organisation)
-                ->filter(fn ($child) => $child->child instanceof Individual)
+                ->filter(fn ($child) => $child->child instanceof Individual && $child->isKeyContact())
+                ->reject(fn ($child) => $child->priority === 1)
                 ->map(TreeData::fromProfessionalContact(...))
                 ->values()
                 ->all(),

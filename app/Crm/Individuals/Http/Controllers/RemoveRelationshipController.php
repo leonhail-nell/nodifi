@@ -34,16 +34,22 @@ class RemoveRelationshipController
         );
 
         // If a key individual is supplied we remove it. Otherwise, we
-        // remove the entire relationship by deleting the part.
-        if ($request->has('keyIndividualId')) {
-            $part->update([
-                'metadata->keyIndividuals' => collect($part->metadata->keyIndividuals ?: [])
+        // remove the entire relationship by deleting the part. We determine
+        // the relationship type by checking which side of the part tree the
+        // individual is on.
+        match (true) {
+            $request->has('keyIndividualId') && $individual->childParts->contains->hasKey($part->id) => $part->update([
+                'metadata->childKeyIndividuals' => collect($part->metadata->childKeyIndividuals ?: [])
                     ->diff([$request->input('keyIndividualId')])
                     ->all(),
-            ]);
-        } else {
-            $part->delete();
-        }
+            ]),
+            $request->has('keyIndividualId') && $individual->parentParts->contains->hasKey($part->id) => $part->update([
+                'metadata->parentKeyIndividuals' => collect($part->metadata->parentKeyIndividuals ?: [])
+                    ->diff([$request->input('keyIndividualId')])
+                    ->all(),
+            ]),
+            default => $part->delete()
+        };
 
         return response()->noContent();
     }

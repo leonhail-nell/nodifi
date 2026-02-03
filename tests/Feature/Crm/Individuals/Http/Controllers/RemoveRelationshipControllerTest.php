@@ -142,7 +142,7 @@ it('removes a key individual on a professional contact', function () {
         ->add($organisation)
         ->to($this->individual)
         ->as(Kinds\Part::solicitor())
-        ->withKeyIndividuals($keyIndividual)
+        ->withChildKeyIndividuals($keyIndividual)
         ->save();
 
     actingAs($this->broker)
@@ -159,7 +159,46 @@ it('removes a key individual on a professional contact', function () {
 
     expect($part->fresh())
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toHaveCount(0);
+        ->metadata->childKeyIndividuals->toHaveCount(0);
+});
+
+it('removes a key individual on a related entity', function () {
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $keyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyIndividual)
+        ->to($organisation)
+        ->as(Kinds\Part::guarantor())
+        ->save();
+
+    $part = AddCrmPart::make($this->brokerGroup)
+        ->add($this->individual)
+        ->to($organisation)
+        ->as(Kinds\Part::guarantor())
+        ->withParentKeyIndividuals($keyIndividual)
+        ->save();
+
+    actingAs($this->broker)
+        ->postJson(
+            uri: route('api.v2.individuals.relationships.remove-relationship', [
+                'individual' => $this->individual->id,
+            ]),
+            data: [
+                'partId' => $part->id,
+                'keyIndividualId' => $keyIndividual->id,
+            ],
+        )
+        ->assertNoContent();
+
+    expect($part->fresh())
+        ->not->toBeNull()
+        ->metadata->parentKeyIndividuals->toHaveCount(0);
 });
 
 it('fails if the part is not a direct relationship with the individual', function () {
@@ -208,7 +247,7 @@ it('does nothing if the key individual is not attached to the part', function ()
         ->add($organisation)
         ->to($this->individual)
         ->as(Kinds\Part::solicitor())
-        ->withKeyIndividuals($keyIndividual)
+        ->withChildKeyIndividuals($keyIndividual)
         ->save();
 
     actingAs($this->broker)
@@ -225,7 +264,7 @@ it('does nothing if the key individual is not attached to the part', function ()
 
     expect($part->fresh())
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toHaveCount(1);
+        ->metadata->childKeyIndividuals->toHaveCount(1);
 });
 
 it('fails if the part is a primary contact', function () {

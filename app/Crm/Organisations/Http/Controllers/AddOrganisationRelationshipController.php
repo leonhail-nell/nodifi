@@ -29,7 +29,9 @@ class AddOrganisationRelationshipController
 
         $childrenIds = $relatedEntity
             ->childParts
+            ->filter->isKeyContact()
             ->map->child_partable_id
+            ->values()
             ->all();
 
         throw_unless(
@@ -37,7 +39,7 @@ class AddOrganisationRelationshipController
                 ->reject(fn ($individual) => in_array($individual->id, $childrenIds))
                 ->isEmpty(),
             exception: ValidationException::withMessages([
-                'keyIndividuals' => 'Key individuals must have a direct relationship with the related organisation.',
+                'keyIndividuals' => 'Key individuals must be key contact of the related organisation.',
             ]),
         );
 

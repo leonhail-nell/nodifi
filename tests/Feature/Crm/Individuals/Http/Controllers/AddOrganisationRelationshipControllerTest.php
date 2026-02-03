@@ -108,7 +108,7 @@ it('creates an organisation relationship with key individuals', function () {
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual)
         ->to($organisation)
-        ->as(Kinds\Part::solicitor())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     actingAs($this->broker)
@@ -135,7 +135,7 @@ it('creates an organisation relationship with key individuals', function () {
 
     expect($part)
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toEqualCanonicalizing([
+        ->metadata->parentKeyIndividuals->toEqualCanonicalizing([
             $keyIndividual->id,
         ]);
 });
@@ -171,6 +171,39 @@ it('cannot add key individuals that are not children of the organisation', funct
     $keyIndividual = Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
         ->create();
+
+    actingAs($this->broker)
+        ->postJson(
+            uri: route('api.v2.individuals.relationships.add-organisation', [
+                'individual' => $this->individual->id,
+            ]),
+            data: [
+                'relationshipType' => RelationshipType::RelatedEntity,
+                'organisationId' => $organisation->id,
+                'kind' => Kinds\Part::solicitor()->value,
+                'keyIndividualIds' => [$keyIndividual->id],
+            ]
+        )
+        ->assertUnprocessable();
+});
+
+it('cannot add key individuals that are children but not key contacts of the organisation', function () {
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'kind_id' => Kinds\Business::company(),
+        ]);
+
+    $keyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    // Attached as a director (not a key contact kind).
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyIndividual)
+        ->to($organisation)
+        ->as(Kinds\Part::director())
+        ->save();
 
     actingAs($this->broker)
         ->postJson(

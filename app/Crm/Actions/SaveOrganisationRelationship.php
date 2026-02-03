@@ -149,12 +149,12 @@ class SaveOrganisationRelationship
                 ->add($rootEntity)
                 ->to($organisation)
                 ->as($kind)
-                ->withKeyIndividuals(...$keyIndividuals)
+                ->withParentKeyIndividuals(...$keyIndividuals)
                 ->save();
         }
 
         return tap($existingPart)->update([
-            'metadata->keyIndividuals' => collect($existingPart->metadata->keyIndividuals ?: [])
+            'metadata->parentKeyIndividuals' => collect($existingPart->metadata->parentKeyIndividuals ?: [])
                 ->concat(collect($keyIndividuals)->map->id)
                 ->unique()
                 ->all(),
@@ -188,12 +188,12 @@ class SaveOrganisationRelationship
                 ->add($organisation)
                 ->to($rootEntity)
                 ->as($kind)
-                ->withKeyIndividuals(...$keyIndividuals)
+                ->withChildKeyIndividuals(...$keyIndividuals)
                 ->save();
         }
 
         return tap($existingPart)->update([
-            'metadata->keyIndividuals' => collect($existingPart->metadata->keyIndividuals ?: [])
+            'metadata->childKeyIndividuals' => collect($existingPart->metadata->childKeyIndividuals ?: [])
                 ->concat(collect($keyIndividuals)->map->id)
                 ->unique()
                 ->all(),

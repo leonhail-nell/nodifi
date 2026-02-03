@@ -140,13 +140,13 @@ it('creates a related entity that is an organisation with key individuals', func
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual1)
         ->to($organisation)
-        ->as(Kinds\Part::solicitor())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual2)
         ->to($organisation)
-        ->as(Kinds\Part::accountant())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
@@ -184,7 +184,7 @@ it('creates a related entity that is an organisation with key individuals', func
 
     expect($part)
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toEqualCanonicalizing([
+        ->metadata->parentKeyIndividuals->toEqualCanonicalizing([
             $keyIndividual1->id,
             $keyIndividual2->id,
             $keyIndividual3->id,
@@ -248,13 +248,13 @@ it('creates a professional contact that is an organisation with key individuals'
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual1)
         ->to($organisation)
-        ->as(Kinds\Part::solicitor())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual2)
         ->to($organisation)
-        ->as(Kinds\Part::accountant())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
@@ -292,7 +292,7 @@ it('creates a professional contact that is an organisation with key individuals'
 
     expect($part)
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toEqualCanonicalizing([
+        ->metadata->childKeyIndividuals->toEqualCanonicalizing([
             $keyIndividual1->id,
             $keyIndividual2->id,
             $keyIndividual3->id,
@@ -463,13 +463,13 @@ it('updates a related entity part when one already exists', function () {
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual1)
         ->to($organisation)
-        ->as(Kinds\Part::solicitor())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual2)
         ->to($organisation)
-        ->as(Kinds\Part::accountant())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
@@ -483,7 +483,7 @@ it('updates a related entity part when one already exists', function () {
         ->add($this->organisation)
         ->to($organisation)
         ->as(Kinds\Part::accountant())
-        ->withKeyIndividuals($keyIndividual2, $keyIndividual3)
+        ->withParentKeyIndividuals($keyIndividual2, $keyIndividual3)
         ->save();
 
     test()
@@ -504,7 +504,7 @@ it('updates a related entity part when one already exists', function () {
         )
         ->assertNoContent();
 
-    expect($part->refresh()->metadata->keyIndividuals)->toEqualCanonicalizing([
+    expect($part->refresh()->metadata->parentKeyIndividuals)->toEqualCanonicalizing([
         $keyIndividual1->id,
         $keyIndividual2->id,
         $keyIndividual3->id,
@@ -531,13 +531,13 @@ it('updates a professional contact part when one already exists', function () {
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual1)
         ->to($organisation)
-        ->as(Kinds\Part::solicitor())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual2)
         ->to($organisation)
-        ->as(Kinds\Part::accountant())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
@@ -551,7 +551,7 @@ it('updates a professional contact part when one already exists', function () {
         ->add($organisation)
         ->to($this->organisation)
         ->as(Kinds\Part::accountant())
-        ->withKeyIndividuals($keyIndividual2, $keyIndividual3)
+        ->withChildKeyIndividuals($keyIndividual2, $keyIndividual3)
         ->save();
 
     test()
@@ -572,7 +572,7 @@ it('updates a professional contact part when one already exists', function () {
         )
         ->assertNoContent();
 
-    expect($part->refresh()->metadata->keyIndividuals)->toEqualCanonicalizing([
+    expect($part->refresh()->metadata->childKeyIndividuals)->toEqualCanonicalizing([
         $keyIndividual1->id,
         $keyIndividual2->id,
         $keyIndividual3->id,
@@ -600,6 +600,52 @@ it('cannot add a related entity key individual that is not a child of the organi
                 'organisationId' => $organisation->id,
                 'keyIndividualIds' => [
                     $keyIndividual1->id,
+                ],
+                'kind' => Kinds\Part::accountant(),
+            ]
+        )
+        ->assertUnprocessable();
+
+    expect(
+        Part::query()
+            ->where('parent_partable_id', $organisation->id)
+            ->where('parent_partable_type', $organisation->getMorphClass())
+            ->where('child_partable_id', $this->organisation->id)
+            ->where('child_partable_type', $this->organisation->getMorphClass())
+            ->where('kind_id', Kinds\Part::accountant()->value)
+            ->exists()
+    )->toBeFalse();
+});
+
+it('cannot add a related entity key individual that is a child but not a key contact of the organisation', function () {
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'kind_id' => Kinds\Business::company(),
+        ]);
+
+    $keyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    // Attached as a director (not a key contact kind).
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyIndividual)
+        ->to($organisation)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    test()
+        ->actingAs($this->broker)
+        ->postJson(
+            uri: route('api.v2.organisations.relationships.add-organisation', [
+                'organisation' => $this->organisation->id,
+            ]),
+            data: [
+                'relationshipType' => RelationshipType::RelatedEntity,
+                'organisationId' => $organisation->id,
+                'keyIndividualIds' => [
+                    $keyIndividual->id,
                 ],
                 'kind' => Kinds\Part::accountant(),
             ]

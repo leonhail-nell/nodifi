@@ -161,14 +161,14 @@ it('can get individual relationships', function () {
         ->add($professionalContactOrg)
         ->to($this->individual)
         ->as(Kinds\Part::accountant())
-        ->withKeyIndividuals($keyIndividual)
+        ->withChildKeyIndividuals($keyIndividual)
         ->save();
 
-    // Key individual must be in the part graph
+    // Key individual must be in the part graph as a key contact
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual)
         ->to($professionalContactOrg)
-        ->as(Kinds\Part::accountant())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     // Individual provides legal services to individual
@@ -272,7 +272,7 @@ it('can get individual relationships', function () {
         ->entityType->toBe('Individual')
         ->titlePrefix->toBe('')
         ->title->toBe('George White')
-        ->titleSuffix->toBe('Accountant');
+        ->titleSuffix->toBe('Key Contact');
 
     // Fiona Green (individual professional contact)
     expect($response->json('professionalContacts.1'))
@@ -311,14 +311,14 @@ it('returns key individuals and primary contacts as children for professional co
         ->add($accountant)
         ->to($this->individual)
         ->as(Kinds\Part::accountant())
-        ->withKeyIndividuals($keyIndividual)
+        ->withChildKeyIndividuals($keyIndividual)
         ->save();
 
-    // The key individual must also be in the part graph.
+    // The key individual must also be in the part graph as a key contact.
     AddCrmPart::make($this->brokerGroup)
         ->add($keyIndividual)
         ->to($accountant)
-        ->as(Kinds\Part::accountant())
+        ->as(Kinds\Part::keyContact())
         ->save();
 
     AddCrmPart::make($this->brokerGroup)
@@ -358,7 +358,8 @@ it('returns key individuals and primary contacts as children for professional co
     expect($response->json('professionalContacts.0.children.1'))
         ->nodeId->toBe($keyIndividual->id);
 
-    // $keyIndividual and $notAKeyIndividual should be returned as a professional contact of $accountant.
+    // $notAKeyIndividual should be returned as a professional contact of $accountant.
+    // $keyIndividual is a key contact, not a professional contact.
     $response = actingAs($this->broker)
         ->getJson(
             uri: route('api.v2.organisations.relationships', [
@@ -368,12 +369,9 @@ it('returns key individuals and primary contacts as children for professional co
         ->assertOk();
 
     expect($response->json('professionalContacts'))
-        ->toHaveCount(2);
+        ->toHaveCount(1);
 
     expect($response->json('professionalContacts.0'))
-        ->nodeId->toBe($keyIndividual->id);
-
-    expect($response->json('professionalContacts.1'))
         ->nodeId->toBe($notAKeyIndividual->id);
 });
 
@@ -393,4 +391,139 @@ it('returns empty arrays when individual has no relationships', function () {
         ->relatedEntities->toHaveCount(0)
         ->professionalContacts->toBeArray()
         ->professionalContacts->toHaveCount(0);
+});
+
+it('returns children of related entities sorted by priority with primary contact first', function () {
+    $relatedOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $primaryContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Primary',
+            'middle_name' => null,
+            'last_name' => 'Contact',
+        ]);
+
+    $keyContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Key',
+            'middle_name' => null,
+            'last_name' => 'Contact',
+        ]);
+
+    // Add the individual as a related entity (e.g., accountant for the organisation)
+    AddCrmPart::make($this->brokerGroup)
+        ->add($this->individual)
+        ->to($relatedOrganisation)
+        ->as(Kinds\Part::accountant())
+        ->withParentKeyIndividuals($primaryContact, $keyContact)
+        ->save();
+
+    // Add key contact (no priority) first
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyContact)
+        ->to($relatedOrganisation)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    // Add primary contact (priority 1) second - should still appear first in results
+    AddCrmPart::make($this->brokerGroup)
+        ->add($primaryContact)
+        ->to($relatedOrganisation)
+        ->as(Kinds\Part::keyContact())
+        ->withPriority(1)
+        ->save();
+
+    $response = actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.individuals.relationships', [
+                'individual' => $this->individual->id,
+            ]),
+        )
+        ->assertOk();
+
+    expect($response->json('relatedEntities.0.children'))
+        ->toHaveCount(2);
+
+    // Primary contact (priority 1) should be first
+    expect($response->json('relatedEntities.0.children.0'))
+        ->nodeId->toBe($primaryContact->id)
+        ->title->toBe('Primary Contact')
+        ->titleSuffix->toBe('Primary Contact');
+
+    // Key contact (no priority) should be second
+    expect($response->json('relatedEntities.0.children.1'))
+        ->nodeId->toBe($keyContact->id)
+        ->title->toBe('Key Contact');
+});
+
+it('returns children of professional contacts sorted by priority with primary contact first', function () {
+    $professionalContactOrg = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $primaryContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Primary',
+            'middle_name' => null,
+            'last_name' => 'Professional',
+        ]);
+
+    $keyIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Key',
+            'middle_name' => null,
+            'last_name' => 'Individual',
+        ]);
+
+    // Add the professional contact organisation with a key individual
+    AddCrmPart::make($this->brokerGroup)
+        ->add($professionalContactOrg)
+        ->to($this->individual)
+        ->as(Kinds\Part::accountant())
+        ->withChildKeyIndividuals($keyIndividual)
+        ->save();
+
+    // Add key individual to the professional contact org as a key contact (no priority)
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyIndividual)
+        ->to($professionalContactOrg)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    // Add primary contact (priority 1) - should appear first
+    AddCrmPart::make($this->brokerGroup)
+        ->add($primaryContact)
+        ->to($professionalContactOrg)
+        ->as(Kinds\Part::keyContact())
+        ->withPriority(1)
+        ->save();
+
+    $response = actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.individuals.relationships', [
+                'individual' => $this->individual->id,
+            ]),
+        )
+        ->assertOk();
+
+    expect($response->json('professionalContacts.0.children'))
+        ->toHaveCount(2);
+
+    // Primary contact (priority 1) should be first
+    expect($response->json('professionalContacts.0.children.0'))
+        ->nodeId->toBe($primaryContact->id)
+        ->title->toBe('Primary Professional')
+        ->titleSuffix->toBe('Primary Contact');
+
+    // Key individual (no priority) should be second
+    expect($response->json('professionalContacts.0.children.1'))
+        ->nodeId->toBe($keyIndividual->id)
+        ->title->toBe('Key Individual')
+        ->titleSuffix->toBe('Key Contact');
 });

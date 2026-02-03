@@ -252,6 +252,16 @@ class OrganisationFactory extends Factory
                         'email' => 'liam.smith@email.test',
                     ]);
 
+                $sarahWine = Individual::factory()
+                    ->ownedByBrokerGroup($wineBrothers->owningBrokerGroup)
+                    ->create([
+                        'first_name' => 'Sarah',
+                        'middle_name' => '',
+                        'last_name' => 'Wine',
+                        'phone' => new AustralianPhoneNumber('0400000000'),
+                        'email' => 'sarah.wine@email.test',
+                    ]);
+
                 // Key contacts for organisations. A primary contact has a
                 // priority of `1`.
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
@@ -264,7 +274,7 @@ class OrganisationFactory extends Factory
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
                     ->add($oliviaJohnson)
                     ->to($ultimoLaw)
-                    ->as(Kinds\Part::solicitor())
+                    ->as(Kinds\Part::keyContact())
                     ->save();
 
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
@@ -277,7 +287,13 @@ class OrganisationFactory extends Factory
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
                     ->add($liamSmith)
                     ->to($ultimoAccounting)
-                    ->as(Kinds\Part::accountant())
+                    ->as(Kinds\Part::keyContact())
+                    ->save();
+
+                AddCrmPart::make($wineBrothers->owningBrokerGroup)
+                    ->add($sarahWine)
+                    ->to($wineBrothers)
+                    ->as(Kinds\Part::keyContact())
                     ->save();
 
                 // Entity Structure. This is the application part tree, but
@@ -372,14 +388,14 @@ class OrganisationFactory extends Factory
                     ->add($ultimoLaw)
                     ->to($wineBrothers)
                     ->as(Kinds\Part::solicitor())
-                    ->withKeyIndividuals($oliviaJohnson)
+                    ->withChildKeyIndividuals($oliviaJohnson)
                     ->save();
 
                 AddCrmPart::make($wineBrothers->owningBrokerGroup)
                     ->add($ultimoAccounting)
                     ->to($wineBrothers)
                     ->as(Kinds\Part::accountant())
-                    ->withKeyIndividuals($liamSmith)
+                    ->withChildKeyIndividuals($liamSmith)
                     ->save();
             });
     }

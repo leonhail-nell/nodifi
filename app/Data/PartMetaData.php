@@ -13,11 +13,14 @@ class PartMetaData extends Data
         public string $purpose = '',
         public string $consolidatedGroupName = '',
         /**
-         * @var string[] $keyIndividualsTracks Individuals that should also
-         *               be displayed when displaying this relationship.
-         *               These are usually individuals with specific
-         *               importance to the relationship.
+         * @var string[] $parentKeyIndividuals Individuals that should also be displayed
+         *               with this Part when traversing the Part upwards (i.e. child to parent).
          */
-        public array $keyIndividuals = [],
+        public array $parentKeyIndividuals = [],
+        /**
+         * @var string[] $childKeyIndividuals Individuals that should also be displayed
+         *               with this Part when traversing the Part downwards (i.e. parent to child).
+         */
+        public array $childKeyIndividuals = [],
     ) {}
 }

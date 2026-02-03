@@ -104,7 +104,7 @@ it('creates a professional contact from an individual through an organisation', 
 
     expect($part)
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toEqualCanonicalizing([
+        ->metadata->childKeyIndividuals->toEqualCanonicalizing([
             $individual->id,
         ]);
 })->with([
@@ -279,7 +279,7 @@ it('updates a part when one already exists', function () {
         ->add($organisation)
         ->to($this->organisation)
         ->as(Kinds\Part::accountant())
-        ->withKeyIndividuals($individual1)
+        ->withChildKeyIndividuals($individual1)
         ->save();
 
     test()
@@ -297,7 +297,7 @@ it('updates a part when one already exists', function () {
         )
         ->assertNoContent();
 
-    expect($part->refresh()->metadata->keyIndividuals)->toEqualCanonicalizing([
+    expect($part->refresh()->metadata->childKeyIndividuals)->toEqualCanonicalizing([
         $individual1->id,
         $individual2->id,
     ]);

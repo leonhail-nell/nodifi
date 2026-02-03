@@ -6,6 +6,8 @@ use App\Crm\Enums\EntityType;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\Values\AustralianPhoneNumber;
 use Tests\TenantedTestCase;
 
@@ -331,7 +333,7 @@ it('returns applicable individuals for an organisation', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json('data.0'))
             ->applicableIndividuals->toHaveCount(1)
-            ->applicableIndividuals->{0}->title->toBe('Jason Thompson')
+            ->applicableIndividuals->{0}->title->toBe('Sarah Wine')
         );
 });
 
@@ -593,4 +595,137 @@ it('only returns entities in the user broker group', function () {
         ->tap(fn ($response) => expect($response->json('data'))
             ->toHaveCount(0)
         );
+});
+
+it('only returns key contacts as applicable individuals for an organisation', function () {
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'legal_name' => 'Test Company Pty Ltd',
+        ]);
+
+    $keyContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Key',
+            'middle_name' => null,
+            'last_name' => 'Contact',
+        ]);
+
+    $nonKeyContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Non Key',
+            'middle_name' => null,
+            'last_name' => 'Person',
+        ]);
+
+    // Add the key contact to the organisation
+    AddCrmPart::make($this->brokerGroup)
+        ->add($keyContact)
+        ->to($organisation)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    // Add a non-key contact (e.g., director) to the organisation
+    AddCrmPart::make($this->brokerGroup)
+        ->add($nonKeyContact)
+        ->to($organisation)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.organisations.relationships.applicable-relationships', [
+                'organisation' => $this->organisation->id,
+                'filter' => 'Test Company',
+            ]),
+        )
+        ->assertOk()
+        ->tap(function ($response) use ($keyContact, $nonKeyContact) {
+            $organisationData = collect($response->json('data'))->first();
+
+            expect($organisationData)
+                ->applicableIndividuals->toHaveCount(1);
+
+            expect($organisationData['applicableIndividuals'][0])
+                ->nodeId->toBe($keyContact->id)
+                ->title->toBe('Key Contact');
+
+            // Verify non-key contact is not included
+            $applicableIds = collect($organisationData['applicableIndividuals'])->pluck('nodeId');
+            expect($applicableIds)->not->toContain($nonKeyContact->id);
+        });
+});
+
+it('excludes primary contacts (priority 1) from applicable individuals for an organisation', function () {
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'legal_name' => 'Test Company Pty Ltd',
+        ]);
+
+    $primaryContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Primary',
+            'middle_name' => null,
+            'last_name' => 'Contact',
+        ]);
+
+    $secondaryContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Secondary',
+            'middle_name' => null,
+            'last_name' => 'Contact',
+        ]);
+
+    $thirdContact = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'Third',
+            'middle_name' => null,
+            'last_name' => 'Contact',
+        ]);
+
+    // Add primary contact with priority 1 (should be excluded)
+    AddCrmPart::make($this->brokerGroup)
+        ->add($primaryContact)
+        ->to($organisation)
+        ->as(Kinds\Part::keyContact())
+        ->withPriority(1)
+        ->save();
+
+    // Add secondary contact with priority 2 (should be included)
+    AddCrmPart::make($this->brokerGroup)
+        ->add($secondaryContact)
+        ->to($organisation)
+        ->as(Kinds\Part::keyContact())
+        ->withPriority(2)
+        ->save();
+
+    // Add third contact with no priority (should be included)
+    AddCrmPart::make($this->brokerGroup)
+        ->add($thirdContact)
+        ->to($organisation)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.organisations.relationships.applicable-relationships', [
+                'organisation' => $this->organisation->id,
+                'filter' => 'Test Company',
+            ]),
+        )
+        ->assertOk()
+        ->tap(function ($response) use ($secondaryContact, $thirdContact) {
+            expect($response->json('data.0'))
+                ->applicableIndividuals->toHaveCount(2)
+                ->applicableIndividuals->{0}->nodeId->toBe($secondaryContact->id)
+                ->applicableIndividuals->{0}->title->toBe('Secondary Contact')
+                ->applicableIndividuals->{1}->nodeId->toBe($thirdContact->id)
+                ->applicableIndividuals->{1}->title->toBe('Third Contact');
+        });
 });

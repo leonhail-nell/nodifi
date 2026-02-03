@@ -104,7 +104,7 @@ it('creates a professional contact from an individual through an organisation', 
 
     expect($part)
         ->not->toBeNull()
-        ->metadata->keyIndividuals->toEqualCanonicalizing([
+        ->metadata->childKeyIndividuals->toEqualCanonicalizing([
             $relatedIndividual->id,
         ]);
 })->with([
