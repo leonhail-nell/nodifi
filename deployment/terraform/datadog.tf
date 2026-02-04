@@ -4,7 +4,7 @@ resource "helm_release" "datadog_operator" {
   repository       = "https://helm.datadoghq.com"
   namespace        = "datadog"
   create_namespace = true
-  version          = "2.10.0"
+  version          = "2.17.0"
 
   set {
     name  = "datadog.apiKeyExistingSecret"
