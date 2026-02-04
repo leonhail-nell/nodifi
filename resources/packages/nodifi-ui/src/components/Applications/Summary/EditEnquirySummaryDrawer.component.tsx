@@ -104,6 +104,7 @@ export const EditEnquirySummaryDrawer = () => {
           loading: isPending,
         },
       }}
+      maxWidth={600}
     >
       <Stack>
         <Stack direction="row" spacing={1.5} alignItems="center" justifyContent={'center'}>
@@ -207,44 +208,48 @@ export const EditEnquirySummaryDrawer = () => {
           </Stack>
         </Stack>
 
-        <Typography variant="body2" color="textSecondary" sx={{ mt: 2, mb: 1 }}>
-          Other Lead Information
-        </Typography>
+        <Stack marginLeft={6.5}>
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 2, mb: 1 }}>
+            Other Lead Information
+          </Typography>
 
-        <FieldWrapper
-          fieldId="bestTimeToContact"
-          label="Best Time To Contact"
-          error={!!errors.bestTimeToContact}
-          errorMessage={errors.bestTimeToContact?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name="bestTimeToContact"
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, data) => {
-                    onChange(data?.value ?? null);
-                  }}
-                  value={bestTimeToContactOptions.find((o) => o.value === value) ?? null}
-                  isOptionEqualToValue={(option, value) => option.value === value?.value}
-                  options={bestTimeToContactOptions}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
-          )}
-        />
+          <FieldWrapper
+            fieldId="bestTimeToContact"
+            label="Best Time To Contact"
+            error={!!errors.bestTimeToContact}
+            errorMessage={errors.bestTimeToContact?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name="bestTimeToContact"
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={id}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={bestTimeToContactOptions.find((o) => o.value === value) ?? null}
+                    isOptionEqualToValue={(option, value) => option.value === value?.value}
+                    options={bestTimeToContactOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
 
-        <FieldWrapper
-          fieldId="numberOfAttempts"
-          label="Number of Attempts"
-          error={!!errors.numberOfAttempts}
-          errorMessage={errors.numberOfAttempts?.message}
-          renderField={() => <IncrementorField control={control} name="numberOfAttempts" maxValue={999} minValue={0} />}
-        />
+          <FieldWrapper
+            fieldId="numberOfAttempts"
+            label="Number of Attempts"
+            error={!!errors.numberOfAttempts}
+            errorMessage={errors.numberOfAttempts?.message}
+            renderField={() => (
+              <IncrementorField control={control} name="numberOfAttempts" maxValue={999} minValue={0} />
+            )}
+          />
 
-        <KeyValue keyText="Original Lead Source" valueText={enquiryDetails?.originalLeadSource} />
+          <KeyValue keyText="Original Lead Source" valueText={enquiryDetails?.originalLeadSource} />
+        </Stack>
       </Stack>
     </BaseDrawer>
   );

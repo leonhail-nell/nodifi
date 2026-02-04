@@ -30,6 +30,7 @@ interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer> {
     Property.Width<string | number> | readonly NonNullable<Property.Width<string | number> | undefined>[] | undefined
   >;
   alertProps?: AlertProps;
+  maxWidth?: number;
 }
 
 export const BaseDrawer = ({
@@ -43,6 +44,7 @@ export const BaseDrawer = ({
   disableContentContainer = false,
   disableContentPadding = false,
   size,
+  maxWidth,
   alertProps,
   ...rest
 }: BaseDrawerProps) => {
@@ -58,6 +60,7 @@ export const BaseDrawer = ({
         sx: {
           overflow: 'hidden',
           width: size ?? { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '40%' },
+          maxWidth: maxWidth !== undefined ? `${maxWidth}px` : undefined,
         },
       }}
       {...rest}

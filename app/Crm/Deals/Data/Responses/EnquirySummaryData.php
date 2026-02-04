@@ -20,7 +20,7 @@ final class EnquirySummaryData extends Data
 {
     public function __construct(
         public readonly ?Leads\Purpose $leadPurpose,
-        public readonly Money $enquiryAmount,
+        public readonly ?Money $enquiryAmount,
         public readonly ?ProductType $loanType,
         public readonly ?Leads\Source $originalLeadSource,
         public readonly ?Leads\BestTimeToContact $bestTimeToContact,
@@ -44,7 +44,7 @@ final class EnquirySummaryData extends Data
 
         return new self(
             leadPurpose: $lead?->purpose,
-            enquiryAmount: Money::make($lead?->purchase_1_purchase_price),
+            enquiryAmount: $lead?->purchase_1_purchase_price ? Money::make($lead->purchase_1_purchase_price) : null,
             loanType: $lead?->loan_type ? ProductType::fromLead($lead) : null,
             originalLeadSource: $lead?->source,
             bestTimeToContact: $lead?->best_time_to_contact,

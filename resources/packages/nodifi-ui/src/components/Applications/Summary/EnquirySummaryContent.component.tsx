@@ -28,7 +28,7 @@ export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Dat
           <IconButton color={'grey'}>
             <AttachMoneyOutlined />
           </IconButton>
-          <KeyValue keyText={'Enquiry Amount'} valueText={summary?.enquiryAmount.currency} />
+          <KeyValue keyText={'Enquiry Amount'} valueText={summary?.enquiryAmount?.currency} />
         </Stack>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
