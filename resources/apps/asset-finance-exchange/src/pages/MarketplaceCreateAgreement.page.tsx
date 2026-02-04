@@ -6,6 +6,7 @@ import {
   NavigationBack,
   PageActions,
   PageContainer,
+  PageContent,
   PageHeader,
   PageLoader,
   PageTitle,
@@ -52,9 +53,9 @@ const MarketplaceCreateAgreementPage = () => {
           subtitle={data?.hub.name}
         />
       </PageHeader>
-      <PageContainer>
+      <PageContent>
         <AgreementCreate agreementData={data} />
-      </PageContainer>
+      </PageContent>
       {data?.canSend && (!data?.agreement?.executedAt || data?.agreement?.terminatedAt) && (
         <PageActions
           primaryAction={{
