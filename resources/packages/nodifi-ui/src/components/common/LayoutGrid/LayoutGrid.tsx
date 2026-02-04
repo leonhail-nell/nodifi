@@ -14,6 +14,9 @@ export interface LayoutGridProps extends GridProps {
   variant?: 'media' | 'container';
 }
 
+const getWidthCalc = (columns: GridSize) =>
+  `calc(100% * ${Number(columns)} / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - ${Number(columns)}) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))`;
+
 const GridWithContainer = styled(Grid, { shouldForwardProp: (prop) => prop !== 'size' })<{
   size?: {
     xs?: GridSize;
@@ -23,21 +26,31 @@ const GridWithContainer = styled(Grid, { shouldForwardProp: (prop) => prop !== '
     xl?: GridSize;
   };
 }>(({ theme, size }) => ({
-  [theme.containerQueries.up('xs')]: {
-    width: `calc(100% * ${Number(size?.xs)} / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - ${Number(size?.xs)}) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))`,
-  },
-  [theme.containerQueries.up('sm')]: {
-    width: `calc(100% * ${Number(size?.sm)} / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - ${Number(size?.sm)}) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))`,
-  },
-  [theme.containerQueries.up('md')]: {
-    width: `calc(100% * ${Number(size?.md)} / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - ${Number(size?.md)}) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))`,
-  },
-  [theme.containerQueries.up('lg')]: {
-    width: `calc(100% * ${Number(size?.lg)} / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - ${Number(size?.lg)}) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))`,
-  },
-  [theme.containerQueries.up('xl')]: {
-    width: `calc(100% * ${Number(size?.xl)} / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - ${Number(size?.xl)}) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))`,
-  },
+  ...(size?.xs !== undefined && {
+    [theme.containerQueries.up('xs')]: {
+      width: getWidthCalc(size.xs),
+    },
+  }),
+  ...(size?.sm !== undefined && {
+    [theme.containerQueries.up('sm')]: {
+      width: getWidthCalc(size.sm),
+    },
+  }),
+  ...(size?.md !== undefined && {
+    [theme.containerQueries.up('md')]: {
+      width: getWidthCalc(size.md),
+    },
+  }),
+  ...(size?.lg !== undefined && {
+    [theme.containerQueries.up('lg')]: {
+      width: getWidthCalc(size.lg),
+    },
+  }),
+  ...(size?.xl !== undefined && {
+    [theme.containerQueries.up('xl')]: {
+      width: getWidthCalc(size.xl),
+    },
+  }),
 }));
 
 export const LayoutGrid = ({ children, breakPoints, variant = 'media', ...rest }: LayoutGridProps) => {

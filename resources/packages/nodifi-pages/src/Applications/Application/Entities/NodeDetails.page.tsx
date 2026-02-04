@@ -8,6 +8,7 @@ import {
   NodeBusinessPersonDetails,
   NodeCommercialDetails,
   NodeCommercialPersonDetails,
+  PageContainer,
   PageContent,
   PageLoader,
   ScrollToSection,
@@ -122,83 +123,85 @@ const NodeDetails = () => {
   }
 
   return (
-    <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 2, pb: 0 }}>
-      <ScrollToSection
-        sections={sections}
-        renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
-          <>
-            <Stack spacing={2}>
-              <NavigationBack
-                to={paths.applications.application.entities.structure.href(application, structure)}
-                label={'Back'}
-                direction={'column'}
-                buttonProps={{ fullWidth: true }}
-              />
-
-              {isSuccess && (
-                <ScrollToSectionSidebar
-                  sections={sections}
-                  currentSection={currentSection}
-                  handleScrollToSection={handleScrollToSection}
-                  node={
-                    <Node
-                      primary
-                      hideDeleteAction
-                      data={{
-                        nodeId: node.id,
-                        kindName: node.entity.kind?.name,
-                        kindId: node.entity.kind?.id,
-                        partKindName: node.kind?.name,
-                        partKindId: node.kind?.id,
-                        entityName: node.entity.name,
-                        abn: 'abn' in node.entity ? node.entity.abn : '',
-                        acn: 'acn' in node.entity ? node.entity.acn : '',
-                        mobileNumber: 'phone' in node.entity ? node.entity.phone : '',
-                        email: 'email' in node.entity ? node.entity.email : '',
-                      }}
-                    />
-                  }
+    <PageContainer size={'xl'} disableGutters={false}>
+      <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 2, pb: 0 }}>
+        <ScrollToSection
+          sections={sections}
+          renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
+            <>
+              <Stack spacing={2}>
+                <NavigationBack
+                  to={paths.applications.application.entities.structure.href(application, structure)}
+                  label={'Back'}
+                  direction={'column'}
+                  buttonProps={{ fullWidth: true }}
                 />
-              )}
-            </Stack>
 
-            {node?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
-              isCommercial ? (
-                <NodeCommercialPersonDetails
+                {isSuccess && (
+                  <ScrollToSectionSidebar
+                    sections={sections}
+                    currentSection={currentSection}
+                    handleScrollToSection={handleScrollToSection}
+                    node={
+                      <Node
+                        primary
+                        hideDeleteAction
+                        data={{
+                          nodeId: node.id,
+                          kindName: node.entity.kind?.name,
+                          kindId: node.entity.kind?.id,
+                          partKindName: node.kind?.name,
+                          partKindId: node.kind?.id,
+                          entityName: node.entity.name,
+                          abn: 'abn' in node.entity ? node.entity.abn : '',
+                          acn: 'acn' in node.entity ? node.entity.acn : '',
+                          mobileNumber: 'phone' in node.entity ? node.entity.phone : '',
+                          email: 'email' in node.entity ? node.entity.email : '',
+                        }}
+                      />
+                    }
+                  />
+                )}
+              </Stack>
+
+              {node?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
+                isCommercial ? (
+                  <NodeCommercialPersonDetails
+                    registerRef={registerRef}
+                    handleDetailsEdit={handleDetailsEdit}
+                    handleGeneralExpensesEdit={handleGeneralExpensesEdit}
+                    handleAssetsLiabilitiesEdit={handleAssetsLiabilitiesEdit}
+                    individualPersonData={individualPersonData}
+                  />
+                ) : (
+                  <NodeBusinessPersonDetails
+                    registerRef={registerRef}
+                    handleDetailsEdit={handleDetailsEdit}
+                    handleGeneralExpensesEdit={handleGeneralExpensesEdit}
+                    handleAssetsLiabilitiesEdit={handleAssetsLiabilitiesEdit}
+                    individualPersonData={individualPersonData}
+                  />
+                )
+              ) : isCommercial ? (
+                <NodeCommercialDetails
                   registerRef={registerRef}
                   handleDetailsEdit={handleDetailsEdit}
-                  handleGeneralExpensesEdit={handleGeneralExpensesEdit}
-                  handleAssetsLiabilitiesEdit={handleAssetsLiabilitiesEdit}
-                  individualPersonData={individualPersonData}
+                  individualBusinessData={individualBusinessData}
                 />
               ) : (
-                <NodeBusinessPersonDetails
+                <NodeBusinessDetails
                   registerRef={registerRef}
                   handleDetailsEdit={handleDetailsEdit}
-                  handleGeneralExpensesEdit={handleGeneralExpensesEdit}
                   handleAssetsLiabilitiesEdit={handleAssetsLiabilitiesEdit}
-                  individualPersonData={individualPersonData}
+                  handleFinancialsEdit={handleFinancialsEdit}
+                  individualBusinessData={individualBusinessData}
                 />
-              )
-            ) : isCommercial ? (
-              <NodeCommercialDetails
-                registerRef={registerRef}
-                handleDetailsEdit={handleDetailsEdit}
-                individualBusinessData={individualBusinessData}
-              />
-            ) : (
-              <NodeBusinessDetails
-                registerRef={registerRef}
-                handleDetailsEdit={handleDetailsEdit}
-                handleAssetsLiabilitiesEdit={handleAssetsLiabilitiesEdit}
-                handleFinancialsEdit={handleFinancialsEdit}
-                individualBusinessData={individualBusinessData}
-              />
-            )}
-          </>
-        )}
-      />
-    </PageContent>
+              )}
+            </>
+          )}
+        />
+      </PageContent>
+    </PageContainer>
   );
 };
 
