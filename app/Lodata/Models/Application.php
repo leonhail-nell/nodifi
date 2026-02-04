@@ -39,6 +39,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataDate(name: 'closed_date', source: 'closed_date'),
     LodataString(name: 'status', source: 'status'),
     LodataString(name: 'stage', source: 'stage'),
+    LodataString(name: 'closed_reason', source: 'closed_reason'),
     LodataString(name: 'notes', source: 'notes'),
     LodataString(name: 'finance_for_business_purposes', source: 'finance_for_business_purposes'),
     LodataString(name: 'loan_type', source: 'loan_type'),
@@ -82,6 +83,7 @@ class Application extends NodifiApplication
     public $writeable = [
         'status',
         'stage',
+        'closed_reason',
         'submitted_to_lender_date',
         'approval_date',
         'settlement_date',

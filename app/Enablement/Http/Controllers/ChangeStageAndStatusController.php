@@ -6,6 +6,7 @@ namespace App\Enablement\Http\Controllers;
 
 use App\Actions\Applications\StatusStage;
 use App\Enablement\Http\Requests\SaveStageAndStatusRequest;
+use App\Enums\Applications\ClosedReason;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -26,6 +27,7 @@ class ChangeStageAndStatusController extends Controller
             $request->settlementDate ? new CarbonImmutable($request->settlementDate) : null,
             $request->submittedDate ? new CarbonImmutable($request->submittedDate) : null,
             $request->approvedDate ? new CarbonImmutable($request->approvedDate) : null,
+            $request->closedReason ? ClosedReason::from($request->closedReason) : null,
         );
 
         return response()->noContent();

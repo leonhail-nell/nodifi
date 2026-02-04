@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { MenuItem, Select, Stack } from '@mui/material';
+import { Autocomplete, MenuItem, Select, Stack, TextField } from '@mui/material';
 import {
+  EnumsApplicationsClosedReason,
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   TypeOfNodifiEnumValuesApplicationStage,
@@ -48,6 +49,7 @@ export const ChangeApplicationStatusDialog = () => {
       submittedDate: null,
       approvedDate: null,
       settlementDate: null,
+      closedReason: null,
     },
     mode: 'onChange',
     ...(isSuccess && data
@@ -58,6 +60,7 @@ export const ChangeApplicationStatusDialog = () => {
             submittedDate: data.submittedToLenderAt ? fromIsoDate(data.submittedToLenderAt) : null,
             approvedDate: data.approvedAt ? fromIsoDate(data.approvedAt) : null,
             settlementDate: data.settledAt ? fromIsoDate(data.settledAt) : null,
+            closedReason: data.closedReason ?? null,
           },
         }
       : {}),
@@ -167,20 +170,28 @@ export const ChangeApplicationStatusDialog = () => {
                   {...field}
                   onChange={({ target: { value: newValue } }) => {
                     onChange(newValue);
-                    // Set appropriate date field based on the new status
+                    // Set appropriate date/reason field based on the new status
                     if (newValue === NodifiEnumValuesApplicationStatus.Submitted) {
                       setValue('submittedDate', new Date());
                       setValue('approvedDate', null);
                       setValue('settlementDate', null);
+                      setValue('closedReason', null);
                     } else if (newValue === NodifiEnumValuesApplicationStatus.Approved) {
                       setValue('approvedDate', new Date());
                       setValue('settlementDate', null);
+                      setValue('closedReason', null);
                     } else if (newValue === NodifiEnumValuesApplicationStatus.ClosedWon) {
                       setValue('settlementDate', new Date());
+                      setValue('closedReason', null);
+                    } else if (newValue === NodifiEnumValuesApplicationStatus.ClosedLost) {
+                      setValue('submittedDate', null);
+                      setValue('approvedDate', null);
+                      setValue('settlementDate', null);
                     } else {
                       setValue('submittedDate', null);
                       setValue('approvedDate', null);
                       setValue('settlementDate', null);
+                      setValue('closedReason', null);
                     }
                   }}
                 >
@@ -285,6 +296,29 @@ export const ChangeApplicationStatusDialog = () => {
               )}
             />
           )}
+        {statusValue === NodifiEnumValuesApplicationStatus.ClosedLost && (
+          <FieldWrapper
+            fieldId={'closedReason'}
+            label={'Closed Reason'}
+            error={!!errors.closedReason}
+            errorMessage={errors.closedReason?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'closedReason'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    {...field}
+                    value={value}
+                    onChange={(_, newValue) => onChange(newValue)}
+                    options={Object.values(EnumsApplicationsClosedReason)}
+                    renderInput={(params) => <TextField {...params} inputRef={ref} error={error} />}
+                  />
+                )}
+              />
+            )}
+          />
+        )}
       </Stack>
     </BaseDialog>
   );

@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Applications\StatusStage;
+use App\Enums\Applications\ClosedReason;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -20,6 +21,7 @@ it('updates a status, stage and settlement date', function () {
         new CarbonImmutable('06-06-2025'),
         null,
         null,
+        null,
     );
 
     $application->refresh();
@@ -29,6 +31,7 @@ it('updates a status, stage and settlement date', function () {
     expect($application->settlement_date)->toEqual(new CarbonImmutable('06-06-2025'));
     expect($application->submitted_to_lender_date)->toBeNull();
     expect($application->approval_date)->toBeNull();
+    expect($application->closed_reason)->toBeNull();
 });
 
 it('updates submitted and approved dates', function () {
@@ -41,6 +44,7 @@ it('updates submitted and approved dates', function () {
         null,
         new CarbonImmutable('01-06-2025'),
         new CarbonImmutable('05-06-2025'),
+        null,
     );
 
     $application->refresh();
@@ -50,4 +54,25 @@ it('updates submitted and approved dates', function () {
     expect($application->settlement_date)->toBeNull();
     expect($application->submitted_to_lender_date)->toEqual(new CarbonImmutable('01-06-2025'));
     expect($application->approval_date)->toEqual(new CarbonImmutable('05-06-2025'));
+    expect($application->closed_reason)->toBeNull();
+});
+
+it('updates closed reason when status is closed lost', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+
+    StatusStage::make()->__invoke(
+        $application,
+        ApplicationStatus::closedLost(),
+        ApplicationStage::closedLost(),
+        null,
+        null,
+        null,
+        ClosedReason::NoResponseFromClient,
+    );
+
+    $application->refresh();
+
+    expect($application->status)->toEqual(ApplicationStatus::closedLost());
+    expect($application->stage)->toEqual(ApplicationStage::closedLost());
+    expect($application->closed_reason)->toEqual(ClosedReason::NoResponseFromClient);
 });

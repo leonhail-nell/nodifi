@@ -9,6 +9,7 @@ use App\Enablement\DirectIntegrations\Actions\ResolveSupportedDirectIntegrations
 use App\Enablement\Enums\ComplianceDocumentType;
 use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ClosedReason;
 use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
 use App\Models\Application\Application;
@@ -54,6 +55,7 @@ class ApplicationData extends Data
         public bool $closed,
         public ApplicationStatus $status,
         public ApplicationStage $stage,
+        public ?ClosedReason $closedReason,
         public ?CoPilotStatus $coPilotStatus,
         public ?ComplianceDocumentType $complianceDocumentType,
         public ?DateTimeImmutable $createdAt,
@@ -111,6 +113,7 @@ class ApplicationData extends Data
             $application->isClosed(),
             $application->status ?: ApplicationStatus::draft(),
             $application->stage ?: ApplicationStage::active(),
+            $application->closed_reason,
             CoPilotStatus::fromApplicationStatus($application->status ?: ApplicationStatus::draft()),
             ComplianceDocumentType::fromApplication($application),
             $application->created_at,
@@ -170,6 +173,7 @@ class ApplicationData extends Data
             closed: $this->closed,
             status: $this->status,
             stage: $this->stage,
+            closedReason: $this->closedReason,
             coPilotStatus: $this->coPilotStatus,
             complianceDocumentType: $this->complianceDocumentType,
             createdAt: $this->createdAt,

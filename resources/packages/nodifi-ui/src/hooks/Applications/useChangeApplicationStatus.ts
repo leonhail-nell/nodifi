@@ -18,6 +18,7 @@ export const useChangeApplicationStatus = () => {
         submittedDate: toIsoDate(data.submittedDate),
         approvedDate: toIsoDate(data.approvedDate),
         settlementDate: toIsoDate(data.settlementDate),
+        closedReason: data.closedReason,
       }),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application] });

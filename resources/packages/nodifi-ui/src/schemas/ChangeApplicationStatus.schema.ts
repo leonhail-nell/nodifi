@@ -1,5 +1,6 @@
 import { t } from '@nodifi/i18n';
 import {
+  EnumsApplicationsClosedReason,
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   TypeOfNodifiEnumValuesApplicationStage,
@@ -34,6 +35,7 @@ export const changeApplicationStatusSchema = z
     submittedDate: z.date().refine(isNonFutureDate, { error: 'Submitted Date cannot be in the future' }).nullable(),
     approvedDate: z.date().refine(isNonFutureDate, { error: 'Approved Date cannot be in the future' }).nullable(),
     settlementDate: z.date().refine(isNonFutureDate, { error: 'Settlement Date cannot be in the future' }).nullable(),
+    closedReason: z.enum(EnumsApplicationsClosedReason).nullable(),
   })
   .superRefine((data, ctx) => {
     if (data.status === NodifiEnumValuesApplicationStatus.Submitted && submittedStages.includes(data.stage)) {

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ClosedReason;
 use App\Enums\Crm;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Application;
@@ -98,6 +99,7 @@ it('syncs application information to a single opportunity without referrer group
         'NetAmountFinanced__c' => 66419.0, // factory default from LoanFactory consumerIndividual
         'StageName' => 'Draft', // application status
         'SubStage__c' => 'Active', // ApplicationStage::active() maps to SubStage::Active
+        'ClosedLostReason__c' => null,
         'SettlementDate__c' => '2024-02-28',
         'LoanTerm__c' => 72,
         'BalloonAmount__c' => 999.99,
@@ -209,6 +211,7 @@ it('syncs application information to an opportunity with no settlement date', fu
         'NetAmountFinanced__c' => 66419.0, // factory default from LoanFactory consumerIndividual
         'StageName' => 'Draft',
         'SubStage__c' => 'Active', // ApplicationStage::active() maps to SubStage::Active
+        'ClosedLostReason__c' => null,
         'SettlementDate__c' => null, // no settlement date
         'LoanTerm__c' => 60,
         'BalloonAmount__c' => null, // null balloon
@@ -632,6 +635,7 @@ it('syncs a co-pilot application into NodifiCRM when both referrer and hub oppor
                     'NetAmountFinanced__c' => 10_000.0,
                     'StageName' => 'Review',
                     'SubStage__c' => 'Active',
+                    'ClosedLostReason__c' => null,
                     'SettlementDate__c' => null,
                     'LoanTerm__c' => 72,
                     'BalloonAmount__c' => 999.99,
@@ -721,4 +725,73 @@ it('syncs a co-pilot application into NodifiCRM when both referrer and hub oppor
     SyncApplicationToNodifiCrm::dispatch($application->refresh());
 
     expect($updateCount)->toBe(2);
+});
+
+it('syncs closed lost reason', function () {
+    $updateRequestData = null;
+
+    Saloon::fake([
+        LoginApiUser::class => MockResponse::make([
+            'access_token' => 'fake_token',
+            'instance_url' => 'https://fake.salesforce.com',
+        ]),
+        ExecuteQuery::class => function (PendingRequest $request) {
+            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            $request = $request->getRequest();
+
+            $query = $request->defaultQuery()['q'] ?? null;
+
+            if (str_contains($query, "SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")) {
+                return MockResponse::make([
+                    'totalSize' => 1,
+                    'done' => true,
+                    'records' => [
+                        [
+                            'attributes' => [
+                                'type' => 'Opportunity',
+                                'url' => '/services/data/v61.0/sobjects/Opportunity/7385783',
+                            ],
+                            'Id' => '7385783',
+                            'BrokerGroupID__c' => '420',
+                        ],
+                    ],
+                ]);
+            }
+
+            return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
+        },
+        UpdateRecord::class => function ($request) use (&$updateRequestData) {
+            $updateRequestData = $request->getRequest()->body()->all();
+
+            return MockResponse::make(['success' => true]);
+        },
+    ]);
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'id' => 25,
+        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+        'settlement_date' => Date::create('2024-02-28'),
+        'approval_date' => Date::create('2024-04-19'),
+        'closed_reason' => ClosedReason::LostToCash,
+    ]);
+
+    $application->loan->forceFill([
+        'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_broker_fee' => 1000,
+        'actual_lender_id' => Lender::firstWhere('slug', 'anz')?->id,
+        'actual_term_months' => 72,
+        'actual_balloon' => 999.99,
+    ])->save();
+
+    $application->group->forceFill([
+        'id' => 420,
+        'crm' => Crm::NodifiCRM,
+    ])->save();
+
+    SyncApplicationToNodifiCrm::dispatch($application);
+
+    // Assert the correct opportunity data was sent
+    expect($updateRequestData)->toMatchArray([
+        'ClosedLostReason__c' => ClosedReason::LostToCash->value,
+    ]);
 });

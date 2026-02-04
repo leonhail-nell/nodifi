@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ClosedReason;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -336,4 +337,75 @@ it('sets approval_date to null when status changes away from Approved', function
     assertEquals((string) ApplicationStatus::draft(), $application->refresh()->status);
     assertEquals((string) ApplicationStage::active(), $application->stage);
     expect($application->approval_date)->toBeNull();
+});
+
+it('changes the application closed reason when status is closed lost', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedLost(),
+            'stage' => (string) ApplicationStage::closedLost(),
+            'closedReason' => ClosedReason::NoResponseFromClient->value,
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::closedLost(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::closedLost(), $application->stage);
+    expect($application->closed_reason->value)->toBe(ClosedReason::NoResponseFromClient->value);
+});
+
+it('validates closedReason is a valid enum value', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedLost(),
+            'stage' => (string) ApplicationStage::closedLost(),
+            'closedReason' => 'Invalid Reason',
+        ]
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields(
+            'closedReason'
+        );
+});
+
+it('sets closed_reason to null when status changes away from Closed Lost', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        'closed_reason' => ClosedReason::NoResponseFromClient,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::draft(),
+            'stage' => (string) ApplicationStage::active(),
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::draft(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::active(), $application->stage);
+    expect($application->closed_reason)->toBeNull();
 });

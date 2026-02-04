@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Enums\Applications\ClosedReason;
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -21,6 +22,7 @@ class StatusStage
         ?CarbonInterface $settlementDate,
         ?CarbonInterface $submittedDate,
         ?CarbonInterface $approvedDate,
+        ?ClosedReason $closedReason,
     ) {
         $application->update([
             'status' => $status,
@@ -28,6 +30,7 @@ class StatusStage
             'settlement_date' => $settlementDate,
             'submitted_to_lender_date' => $submittedDate,
             'approval_date' => $approvedDate,
+            'closed_reason' => $closedReason,
         ]);
     }
 }
