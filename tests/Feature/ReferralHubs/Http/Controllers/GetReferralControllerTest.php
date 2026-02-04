@@ -93,7 +93,7 @@ describe(GetReferralController::class, function () {
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->status->toBe(ApplicationStatus::approved()->label)
-                ->stage->toBe(ApplicationStage::active()->label)
+                ->stage->toBe(ApplicationStage::new()->label)
                 ->broker_email->toBe($application->owner?->email)
                 ->broker_name->toBe($application->owner?->name)
                 ->broker_phone->toBe($application->owner?->phone)

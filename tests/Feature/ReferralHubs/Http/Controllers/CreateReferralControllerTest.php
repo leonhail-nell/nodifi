@@ -173,8 +173,8 @@ describe(CreateReferralController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->guid->not->toBeNull()
                 ->hub_id->toBe($hub->id)
-                ->status->toBe(ApplicationStatus::draft()->value)
-                ->stage->toBe(ApplicationStage::active()->value)
+                ->status->toBe(ApplicationStatus::new()->value)
+                ->stage->toBe(ApplicationStage::new()->value)
             );
 
         expect(Application::latest()->first()->lead)

@@ -1571,6 +1571,7 @@
                                                             "null"
                                                         ],
                                                         "enum": [
+                                                            "New",
                                                             "Draft",
                                                             "Review",
                                                             "Submitted",
@@ -1587,6 +1588,7 @@
                                                             "null"
                                                         ],
                                                         "enum": [
+                                                            "New",
                                                             "Active",
                                                             "Submitting to Target",
                                                             "Submission to Target Failed",

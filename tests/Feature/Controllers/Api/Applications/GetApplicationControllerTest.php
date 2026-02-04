@@ -44,8 +44,8 @@ it('returns an application structure', function () {
             'applicantType' => (string) ApplicantType::business(),
             'isCommercial' => true,
             'referralType' => ReferralType::CoPilot->value,
-            'status' => (string) ApplicationStatus::draft(),
-            'stage' => (string) ApplicationStage::active(),
+            'status' => (string) ApplicationStatus::new(),
+            'stage' => (string) ApplicationStage::new(),
         ]);
 });
 
@@ -69,8 +69,8 @@ it('returns correct co-pilot referral flag when actor is not the referrer', func
             'isCommercial' => true,
             'isCoPilot' => true,
             'referralType' => ReferralType::CoPilot->value,
-            'status' => (string) ApplicationStatus::draft(),
-            'stage' => (string) ApplicationStage::active(),
+            'status' => (string) ApplicationStatus::new(),
+            'stage' => (string) ApplicationStage::new(),
             'applicationUserContext' => [
                 'isCoPilotReferredBy' => false,
                 'isEditApplicationDisabled' => false,
@@ -100,8 +100,8 @@ it('returns correct co-pilot referral flag when actor is the referrer for the ap
             'isCoPilot' => true,
             'locked' => false,
             'referralType' => ReferralType::CoPilot->value,
-            'status' => (string) ApplicationStatus::draft(),
-            'stage' => (string) ApplicationStage::active(),
+            'status' => (string) ApplicationStatus::new(),
+            'stage' => (string) ApplicationStage::new(),
             'coPilotStatus' => CoPilotStatus::NotSubmitted->value,
             'applicationUserContext' => [
                 'isCoPilotReferredBy' => true,

@@ -178,8 +178,8 @@ NOTES;
     assertDatabaseHas(Application::class, [
         'owner_user_id' => $user->id,
         'group_id' => $user->groups->first()->id,
-        'status' => ApplicationStatus::draft()->value,
-        'stage' => ApplicationStage::active()->value,
+        'status' => ApplicationStatus::new()->value,
+        'stage' => ApplicationStage::new()->value,
     ]);
 
     Queue::assertPushed(SyncNoteToNodifiCrm::class);
@@ -278,8 +278,8 @@ NOTES,
     assertDatabaseHas(Application::class, [
         'owner_user_id' => $user->id,
         'group_id' => $user->groups->first()->id,
-        'status' => ApplicationStatus::draft()->value,
-        'stage' => ApplicationStage::active()->value,
+        'status' => ApplicationStatus::new()->value,
+        'stage' => ApplicationStage::new()->value,
     ]);
 })->with([
     'No users found' => [

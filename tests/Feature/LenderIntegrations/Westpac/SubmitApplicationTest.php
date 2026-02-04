@@ -279,7 +279,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 'message' => 'Lender Submission Failed',
             ]);
 
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->fresh()->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->fresh()->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->fresh()->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->fresh()->stage);
     }
 }

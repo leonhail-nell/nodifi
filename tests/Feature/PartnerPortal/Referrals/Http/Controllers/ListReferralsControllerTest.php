@@ -173,7 +173,7 @@ describe(ListReferralsController::class, function () {
                 ->{0}->submittedBy->id->toBe($this->actor->id)
                 ->{0}->client->fullName->toBe($this->lead1->leadName)
                 ->{0}->proposedLoanAmount->currency->toBe(Money::make($this->lead1->purchase_1_purchase_price)->toDollars())
-                ->{0}->status->toBe(ApplicationStatus::draft()->value)
+                ->{0}->status->toBe(ApplicationStatus::new()->value)
                 ->{0}->isForBusiness->toBeFalse()
                 ->{0}->createdAt->toBe($this->application1->created_at->format(DATE_ATOM))
             );
@@ -194,7 +194,7 @@ describe(ListReferralsController::class, function () {
                 ->{0}->submittedBy->id->toBe($this->actor->id)
                 ->{0}->client->fullName->toBe($this->lead1->leadName)
                 ->{0}->proposedLoanAmount->currency->toBe(Money::make($this->lead1->purchase_1_purchase_price)->toDollars())
-                ->{0}->status->toBe(ApplicationStatus::draft()->value)
+                ->{0}->status->toBe(ApplicationStatus::new()->value)
                 ->{0}->isForBusiness->toBeFalse()
                 ->{0}->createdAt->toBe($this->application1->created_at->format(DATE_ATOM))
             );
@@ -259,7 +259,7 @@ describe(ListReferralsController::class, function () {
 
     it('can filter by status', function () {
         $this->application1->update(['status' => ApplicationStatus::review()->value]);
-        $this->application2->update(['status' => ApplicationStatus::draft()->value]);
+        $this->application2->update(['status' => ApplicationStatus::new()->value]);
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.index', [
@@ -357,7 +357,7 @@ describe(ListReferralsController::class, function () {
         getJson(
             uri: route('api.v2.partner-portal.referrals.index', [
                 'user' => $this->actor,
-                'statuses' => [ApplicationStatus::draft()->value],
+                'statuses' => [ApplicationStatus::new()->value],
                 'referralHub' => $this->referralHub->id,
                 'dateFrom' => Date::now()->subDays(10)->format('Y-m-d'),
                 'dateTo' => Date::now()->format('Y-m-d'),
@@ -373,7 +373,7 @@ describe(ListReferralsController::class, function () {
                 ->{0}->submittedBy->name->toBe($this->actor->name)
                 ->{0}->client->fullName->toBe($this->lead1->leadName)
                 ->{0}->proposedLoanAmount->currency->toBe(Money::make($this->lead1->purchase_1_purchase_price)->toDollars())
-                ->{0}->status->toBe(ApplicationStatus::draft()->value)
+                ->{0}->status->toBe(ApplicationStatus::new()->value)
                 ->{0}->isForBusiness->toBeFalse()
                 ->{0}->createdAt->toBe($this->application1->created_at->format(DATE_ATOM))
             );

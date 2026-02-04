@@ -43,8 +43,8 @@ class CreateLead
         ]);
 
         $application->update([
-            'status' => Values\ApplicationStatus::draft(),
-            'stage' => Values\ApplicationStage::active(),
+            'status' => Values\ApplicationStatus::new(),
+            'stage' => Values\ApplicationStage::new(),
         ]);
 
         $application->lead()->create([

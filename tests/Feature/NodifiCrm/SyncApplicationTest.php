@@ -97,8 +97,8 @@ it('syncs application information to a single opportunity without referrer group
         'Lender__c' => 'ANZ',
         'Amount' => 6673.23, // actual_broker_commission_inc_gst + actual_broker_fee
         'NetAmountFinanced__c' => 66419.0, // factory default from LoanFactory consumerIndividual
-        'StageName' => 'Draft', // application status
-        'SubStage__c' => 'Active', // ApplicationStage::active() maps to SubStage::Active
+        'StageName' => 'New',
+        'SubStage__c' => 'New',
         'ClosedLostReason__c' => null,
         'SettlementDate__c' => '2024-02-28',
         'LoanTerm__c' => 72,
@@ -209,8 +209,8 @@ it('syncs application information to an opportunity with no settlement date', fu
         'Lender__c' => 'ANZ',
         'Amount' => 6673.23, // actual_broker_commission_inc_gst + actual_broker_fee
         'NetAmountFinanced__c' => 66419.0, // factory default from LoanFactory consumerIndividual
-        'StageName' => 'Draft',
-        'SubStage__c' => 'Active', // ApplicationStage::active() maps to SubStage::Active
+        'StageName' => 'New',
+        'SubStage__c' => 'New',
         'ClosedLostReason__c' => null,
         'SettlementDate__c' => null, // no settlement date
         'LoanTerm__c' => 60,

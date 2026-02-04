@@ -35,6 +35,8 @@ use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\LoanType;
@@ -134,6 +136,8 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ->createQuietly([
                 'guid' => $guid,
                 'owner_user_id' => $this->user->id,
+                'status' => ApplicationStatus::new(),
+                'stage' => ApplicationStage::new(),
                 'lender' => [
                     'moneyPlace' => [
                         'bankStatementsDocId' => '111111111',

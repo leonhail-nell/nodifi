@@ -64,6 +64,7 @@
                 "status": {
                     "type": ["string", "null"],
                     "enum": [
+                        "New",
                         "Draft",
                         "Review",
                         "Submitted",
@@ -77,6 +78,7 @@
                 "stage": {
                     "type": ["string", "null"],
                     "enum": [
+                        "New",
                         "Active",
                         "Submitting to Target",
                         "Submission to Target Failed",

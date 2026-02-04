@@ -186,7 +186,7 @@ it('can clone application excluding assister submissions sub lender submission',
     });
 });
 
-it('will always set status to draft and stage to active and target is null', function () {
+it('will always set status to new and stage to new and target is null', function () {
     Event::fake(Cloned::class);
 
     $application = Application::factory()->grouped()->withAssisterSubmissions()->consumerIndividual()->withLenderSubmissions()->create();
@@ -207,8 +207,8 @@ it('will always set status to draft and stage to active and target is null', fun
 
     tap(Application::find($clonedAppId), function (Application $clonedApplication) {
         expect($clonedApplication->target)->toBeNull();
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $clonedApplication->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $clonedApplication->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $clonedApplication->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $clonedApplication->stage);
     });
 });
 

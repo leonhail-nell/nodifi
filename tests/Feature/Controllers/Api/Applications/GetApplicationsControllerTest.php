@@ -84,7 +84,7 @@ describe(GetApplicationsController::class, function () {
             ->guid->toBe('test-guid2')
             ->name->toBe('Application 12345678910')
             ->product->toBe(ListProduct::Commercial->value)
-            ->statusStage->toBe('Draft • Active')
+            ->statusStage->toBe('New • New')
             ->requiredLoanAmount->value->toBe('0.00')
             ->owner->id->toBe($this->actor->id)
             ->owner->name->toBe($this->actor->name)

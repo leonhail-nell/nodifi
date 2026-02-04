@@ -177,6 +177,9 @@ class ApplicationFactory extends Factory
     public function draft()
     {
         return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::draft();
+            $application->stage = ApplicationStage::active();
+            $application->save();
             $application->sub()->create();
             $application->users()->attach($application->owner_user_id);
         });

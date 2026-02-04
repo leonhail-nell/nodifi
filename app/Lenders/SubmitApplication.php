@@ -73,7 +73,7 @@ abstract class SubmitApplication extends BaseApi
             // Reset the application stage as we won't be submitting
             // this application with validation errors.
             $this->application->update([
-                'stage' => ApplicationStage::active(),
+                'stage' => ApplicationStage::new(),
             ]);
 
             throw $e;
@@ -83,7 +83,7 @@ abstract class SubmitApplication extends BaseApi
             ]);
 
             $this->application->update([
-                'stage' => ApplicationStage::active(),
+                'stage' => ApplicationStage::new(),
             ]);
 
             throw $e;

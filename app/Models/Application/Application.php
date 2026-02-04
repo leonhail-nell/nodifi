@@ -1726,14 +1726,7 @@ class Application extends Model
 
     public function shouldUpdateNodifiCrm(): bool
     {
-        return $this->group?->usesNodifiCrm()
-            && ! $this->isDraftNew();
-    }
-
-    public function isDraftNew(): bool
-    {
-        return $this->status?->isDraft()
-            && $this->stage?->isNew();
+        return $this->group?->usesNodifiCrm() ?? false;
     }
 
     public function toggleLocked(): self

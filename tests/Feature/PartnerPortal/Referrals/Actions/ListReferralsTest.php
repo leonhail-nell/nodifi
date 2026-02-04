@@ -234,11 +234,11 @@ describe(ListReferrals::class, function () {
             user: $this->actor,
             page: 1,
             perPage: 10,
-            statuses: [ApplicationStatus::draft()],
+            statuses: [ApplicationStatus::new()],
         );
 
         expect($referrals)
-            ->items()->{0}->status->toBe(ApplicationStatus::draft())
+            ->items()->{0}->status->toBe(ApplicationStatus::new())
             ->total()->toBe(50)
             ->currentPage()->toBe(1)
             ->lastPage()->toBe(5);

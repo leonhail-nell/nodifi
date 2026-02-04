@@ -108,8 +108,8 @@ test('submit is sync when target is assister', function (): void {
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
 
         $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
@@ -517,8 +517,8 @@ it('restores application on failed submission', function (): void {
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         $this->assertNull($application->submitted_to_lender_date);
     });
 
@@ -609,8 +609,8 @@ it('does not update application target status stage when target is assister', fu
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
 
         $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
@@ -665,7 +665,7 @@ it('restore lender submission state on successful and return data when submissio
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
         EnumAssertions::assertSameEnum(ApplicationStatus::approved(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
 
         $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
@@ -708,7 +708,7 @@ it('restore lender submission state and return message on failed when submission
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
         EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
     });
@@ -792,8 +792,8 @@ it('does not reset active to zero on failed submission', function (): void {
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
     });
@@ -838,8 +838,8 @@ it('allows to resubmit same lender when the previous lender submission is failed
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
 
         $this->assertTrue(Date::today()->isSameDay($application->submitted_to_lender_date));
@@ -899,8 +899,8 @@ it('will send an email if has an error in pre load api', function (
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
     });
@@ -950,8 +950,8 @@ it('should display external message when error encountered using society one', f
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
     });
@@ -1054,8 +1054,8 @@ it('resets application status on failed submission', function (): void {
         ->json('message');
 
     expect($message)->toBe('Lender Submission Failed');
-    expect($application->refresh()->status)->toBe(ApplicationStatus::draft());
-    expect($application->refresh()->stage)->toBe(ApplicationStage::active());
+    expect($application->refresh()->status)->toBe(ApplicationStatus::new());
+    expect($application->refresh()->stage)->toBe(ApplicationStage::new());
 });
 
 dataset('lenderProvider', function () {

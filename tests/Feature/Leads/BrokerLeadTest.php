@@ -85,8 +85,8 @@ it('can create a lead using a PAT and triggers box creation', function () {
     assertDatabaseHas('applications', [
         'owner_user_id' => $user->id,
         'group_id' => $user->default_group_id,
-        'status' => 'Draft',
-        'stage' => 'Active',
+        'status' => 'New',
+        'stage' => 'New',
     ]);
 
     Queue::assertPushed(CreateFoldersForApplication::class);
@@ -133,8 +133,8 @@ it('does not use request headers for group and user when using a PAT', function 
     assertDatabaseHas('applications', [
         'owner_user_id' => $user->id,
         'group_id' => $user->default_group_id,
-        'status' => 'Draft',
-        'stage' => 'Active',
+        'status' => 'New',
+        'stage' => 'New',
     ]);
 });
 
@@ -174,8 +174,8 @@ it('can create a lead using a PAT with request headers', function () {
     assertDatabaseHas('applications', [
         'owner_user_id' => $user->id,
         'group_id' => $user->default_group_id,
-        'status' => 'Draft',
-        'stage' => 'Active',
+        'status' => 'New',
+        'stage' => 'New',
     ]);
 
     Queue::assertPushed(CreateFoldersForApplication::class);
@@ -220,8 +220,8 @@ it('can create a lead using client credentials with a scope and headers', functi
     assertDatabaseHas(Application::class, [
         'owner_user_id' => $user->id,
         'group_id' => $group->id,
-        'status' => 'Draft',
-        'stage' => 'Active',
+        'status' => 'New',
+        'stage' => 'New',
     ]);
 
     Queue::assertPushed(CreateFoldersForApplication::class);

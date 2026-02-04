@@ -58,8 +58,8 @@ it('correctly set status and stage for scenario', function () {
         ->assertJsonSchema('schemas/services/assister-submit.json');
 
     expect($application->refresh())
-        ->status->value->toBe('Draft')
-        ->stage->value->toBe('Active');
+        ->status->value->toBe('New')
+        ->stage->value->toBe('New');
 });
 
 it('correctly set status and stage for NodifiCRM', function () {

@@ -22,8 +22,8 @@ class ApplicationObserver
     {
         // Only generate a guid if one has not already been set
         $application->guid = blank($application->guid) ? Str::orderedUuid()->toString() : $application->guid;
-        $application->status = ApplicationStatus::draft();
-        $application->stage = ApplicationStage::active();
+        $application->status = ApplicationStatus::new();
+        $application->stage = ApplicationStage::new();
     }
 
     public function created(Application $application): void

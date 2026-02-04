@@ -23,7 +23,6 @@ beforeEach(function () {
     $this->businessApplications = Application::factory()
         ->for($this->gam, 'owner')
         ->commercialEntity()
-        ->draft()
         ->createMany(5);
 
     $this->businessApplications->each(function (Application $application) {
@@ -79,7 +78,7 @@ it('returns all applications', function () {
 it('can filter by statuses', function () {
     expect($this->action->__invoke(
         user: $this->gam,
-        statuses: [ApplicationStatus::draft()->value],
+        statuses: [ApplicationStatus::new()->value],
     )->count())->toBe(5);
 });
 
@@ -137,8 +136,8 @@ it('can filter applications by different statuses', function (array $statuses, i
         statuses: $statuses,
     )->count())->toBe($expectedCount);
 })->with([
-    'Draft' => [
-        fn () => [ApplicationStatus::draft()->value],
+    'New' => [
+        fn () => [ApplicationStatus::new()->value],
         5,
     ],
     'Review' => [
@@ -158,7 +157,7 @@ it('can filter applications by different statuses', function (array $statuses, i
         10,
     ],
     'All statuses' => [
-        fn () => [ApplicationStatus::submitted()->value, ApplicationStatus::approved()->value, ApplicationStatus::review()->value, ApplicationStatus::draft()->value],
+        fn () => [ApplicationStatus::submitted()->value, ApplicationStatus::approved()->value, ApplicationStatus::review()->value, ApplicationStatus::draft()->value, ApplicationStatus::new()->value],
         15,
     ],
 ]);
@@ -409,8 +408,8 @@ it('can combine includeArchived with other filters', function () {
     expect($this->action->__invoke(
         user: $this->gam,
         includeArchived: true,
-        statuses: [ApplicationStatus::draft()->value],
-    )->total())->toBe(12);
+        statuses: [ApplicationStatus::new()->value],
+    )->total())->toBe(5);
 
     expect($this->action->__invoke(
         user: $this->gam,
@@ -581,11 +580,10 @@ describe('recently viewed filter', function () {
                 ->log('Application viewed');
         }
 
-        // Filter by status (draft) - only businessApplications are draft
         $result = $this->action->__invoke(
             user: $this->gam,
             recentlyViewed: true,
-            statuses: [ApplicationStatus::draft()->value],
+            statuses: [ApplicationStatus::new()->value],
         );
 
         expect($result)->toHaveCount(5);

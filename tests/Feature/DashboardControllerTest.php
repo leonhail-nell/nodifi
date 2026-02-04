@@ -246,6 +246,6 @@ it('ignores drafts in application count', function () {
         ]), $this->authenticateAs($user))
         ->assertOk()
         ->tap(function (TestResponse $response) {
-            $this->assertEquals(1, $response->json('data.metrics.applications.label'));
+            $this->assertEquals(2, $response->json('data.metrics.applications.label'));
         });
 });

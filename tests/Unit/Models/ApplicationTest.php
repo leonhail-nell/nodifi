@@ -623,9 +623,10 @@ it('does not allow the user to access an application when they are only attached
 });
 
 it('fetches draft applications', function () {
-    $isDraft = Application::factory()->owned()->withLoan()->create([
-        'status' => ApplicationStatus::draft(),
-    ]);
+    $isDraft = Application::factory()->owned()->withLoan()->create();
+    $isDraft->status = ApplicationStatus::draft();
+    $isDraft->save();
+
     Application::factory()->withLoan()->create([
         'status' => ApplicationStatus::draft(),
         'owner_user_id' => User::factory()->inactive()->create()->id,
@@ -1124,17 +1125,6 @@ it('determines we should update nodificrm when approved', function () {
         ]);
 
     expect($application->shouldUpdateNodifiCrm())->toBeTrue();
-});
-
-it('determines we should not update nodificrm when draft', function () {
-    $application = Application::factory()
-        ->make([
-            'group_id' => Group::factory()->nodifiCrm()->create(),
-            'status' => ApplicationStatus::draft(),
-            'stage' => ApplicationStage::new(),
-        ]);
-
-    expect($application->shouldUpdateNodifiCrm())->toBeFalse();
 });
 
 it('correctly gets primary person in a commercial application', function (

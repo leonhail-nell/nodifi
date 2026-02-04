@@ -95,8 +95,8 @@ it('processes a gravity form webhoook', function () {
     assertDatabaseHas('applications', [
         'owner_user_id' => $user->id,
         'group_id' => '12345',
-        'status' => 'Draft',
-        'stage' => 'Active',
+        'status' => 'New',
+        'stage' => 'New',
     ]);
 });
 
@@ -135,8 +135,8 @@ it('processes a gravity form webhook without a postcode', function () {
     assertDatabaseHas('applications', [
         'owner_user_id' => $user->id,
         'group_id' => '12345',
-        'status' => 'Draft',
-        'stage' => 'Active',
+        'status' => 'New',
+        'stage' => 'New',
     ]);
 });
 
