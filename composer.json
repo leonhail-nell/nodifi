@@ -175,7 +175,6 @@
       "@php artisan key:generate --ansi"
     ],
     "check-style": [
-      "pwd",
       "./vendor/bin/pint --version",
       "./vendor/bin/pint --diff=master --parallel --test app database tests config routes"
     ],
@@ -190,7 +189,7 @@
     "ptest": [
       "rm -rf storage/tenant* || true",
       "Composer\\Config::disableProcessTimeout",
-      "php -d memory_limit=-1 artisan test -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --recreate-databases"
+      "php -d memory_limit=-1 artisan test -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --recreate-databases --processes=${PTEST_PROCESSES:-10}"
     ],
     "helpers": [
       "@php artisan ide-helper:generate",
