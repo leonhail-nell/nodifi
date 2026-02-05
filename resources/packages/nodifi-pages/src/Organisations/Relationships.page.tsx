@@ -24,7 +24,13 @@ const Relationships = () => {
   const handleRemoveRelationship = useCallback(
     (node: App.Crm.Data.Responses.TreeData, parent?: App.Crm.Data.Responses.TreeData) => {
       removeRelationship(
-        { organisation, partId: parent?.edgeId ?? node.edgeId, keyIndividualId: parent ? node.nodeId : undefined },
+        {
+          organisation,
+          partId: parent?.edgeId ?? node.edgeId,
+          keyIndividualId: parent ? node.nodeId : undefined,
+          entityType: parent?.entityType ?? node?.entityType,
+          entityId: parent?.nodeId ?? node?.nodeId,
+        },
         {
           onSuccess: () => {
             addNotification({ title: 'Relationship removed successfully', severity: 'success' });

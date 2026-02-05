@@ -1,9 +1,6 @@
-import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
-import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import RemoveIcon from '@mui/icons-material/RemoveOutlined';
 import {
   Autocomplete,
-  Avatar,
   Chip,
   FormControlLabel,
   IconButton,
@@ -14,37 +11,47 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { CrmEnumsEntityType, CrmEnumsRelationshipType, NodifiEnumKindsPart } from '@nodifi/types';
+import {
+  CrmEnumsEntityType,
+  CrmEnumsRelationshipType,
+  NodifiEnumKindsBusiness,
+  NodifiEnumKindsPart,
+} from '@nodifi/types';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
-import { useGetOrganisation } from '../../../hooks';
 import { AddIndividualRelationshipSchemaType, AddOrganisationRelationshipSchemaType } from '../../../schemas';
+import { RelationEntityIcon } from './RelationEntityIcon.component';
 
 const StyledChip = styled(Chip)(() => ({
-  borderRadius: 4,
+  borderRadius: 2,
 }));
 
 interface SelectConnectionProps {
   connection: App.Crm.Organisations.Data.Responses.ApplicableRelationshipData;
+  currentEntityName: string;
+  isOrganisationContext: boolean;
 }
 
-export const SelectConnection = ({ connection }: SelectConnectionProps) => {
-  const { organisation } = useParams();
-  const { data: organisationData } = useGetOrganisation(organisation);
-
+export const SelectConnection = ({ connection, currentEntityName, isOrganisationContext }: SelectConnectionProps) => {
   const isOrganisation = useMemo(
     () => connection.entityType === CrmEnumsEntityType.Organisation,
     [connection.entityType]
   );
 
   const connectedEntityOptions = useMemo(
-    () => [
-      { id: NodifiEnumKindsPart.Partner, name: 'Partner' },
-      { id: NodifiEnumKindsPart.BeneficialOwner, name: 'Beneficial owner' },
-      { id: NodifiEnumKindsPart.Trustee, name: 'Trustee' },
-    ],
-    []
+    () => ({
+      [NodifiEnumKindsBusiness.Partnership]: [{ id: NodifiEnumKindsPart.Partner, name: 'Partner' }],
+      [NodifiEnumKindsBusiness.Trust]: [
+        { id: NodifiEnumKindsPart.BeneficialOwner, name: 'Beneficial owner' },
+        { id: NodifiEnumKindsPart.Trustee, name: 'Trustee' },
+      ],
+      [NodifiEnumKindsBusiness.Company]: [
+        { id: NodifiEnumKindsPart.BeneficialOwner, name: 'Beneficial owner' },
+        ...(!isOrganisationContext ? [{ id: NodifiEnumKindsPart.Director, name: 'Director' }] : []),
+      ],
+      [NodifiEnumKindsBusiness.Business]: [],
+    }),
+    [isOrganisationContext]
   );
 
   const relatedEntityOptions = useMemo(
@@ -91,50 +98,44 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
 
   return (
     <Stack sx={{ px: 3, py: 2 }} spacing={2}>
-      <Stack direction="row" spacing={2} alignItems="center">
-        <Avatar
-          variant="rounded"
-          sx={(theme) => ({
-            backgroundColor: isOrganisation ? theme.palette.primary.lighter : theme.palette.green[50],
-            borderRadius: 4,
-          })}
-        >
-          {isOrganisation ? <BusinessOutlined color="primary" /> : <PersonOutlineOutlined color="success" />}
-        </Avatar>
+      <Stack direction={'row'} spacing={2} alignItems={'center'}>
+        <RelationEntityIcon isOrganisationEntity={isOrganisation} />
         <Stack flexGrow={1} spacing={0.5}>
-          <Typography variant="body2" fontWeight="bold">
-            {connection.title} - {connection.id}
+          <Typography variant={'body2'} fontWeight={'bold'}>
+            {connection.title}
           </Typography>
-          <Typography variant="small" color="text.secondary">
+          <Typography variant={'small'} color={'text.secondary'}>
             {connection.subtitles.join(' • ')}
           </Typography>
         </Stack>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction={'row'} spacing={1} alignItems={'center'}>
           {connection.roles.map((role) => (
-            <StyledChip color="info" label={role} size="small" key={role} />
+            <StyledChip color={'info'} label={role} size={'small'} key={role} />
           ))}
         </Stack>
       </Stack>
       <Stack spacing={2}>
-        {isOrganisation && (
+        {connection.businessKind && isOrganisation && (
           <Stack>
-            <Typography variant="h6">Connected Entity</Typography>
+            <Typography variant={'h6'}>Connected Entity</Typography>
             <RadioGroup
               value={relationshipTypeValue === CrmEnumsRelationshipType.ConnectedOrganisation ? kindValue : null}
               onChange={(e) => {
                 setValue('relationshipType', CrmEnumsRelationshipType.ConnectedOrganisation);
                 setValue('kind', e.target.value);
                 setValue('organisationId', connection.id);
+                setValue('keyIndividualIds', []);
+                setValue('throughOrganisationId', undefined);
               }}
             >
-              {connectedEntityOptions.map((role) => (
+              {connectedEntityOptions[connection.businessKind].map((role) => (
                 <Stack key={role.id}>
                   <FormControlLabel
                     key={role.id}
                     value={role.id}
-                    control={<Radio size="small" />}
+                    control={<Radio size={'small'} />}
                     label={
-                      <Typography variant="body2">
+                      <Typography variant={'body2'}>
                         {role.name} {role.id === NodifiEnumKindsPart.Partner ? 'in' : 'of'} {connection.title}
                       </Typography>
                     }
@@ -145,23 +146,25 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
           </Stack>
         )}
         <Stack>
-          <Typography variant="h6">Related Entity</Typography>
+          <Typography variant={'h6'}>Related Entity</Typography>
           <RadioGroup
             value={relationshipTypeValue === CrmEnumsRelationshipType.RelatedEntity ? kindValue : null}
             onChange={(e) => {
               setValue('relationshipType', CrmEnumsRelationshipType.RelatedEntity);
               setValue('kind', e.target.value);
               setValue(isOrganisation ? 'organisationId' : 'individualId', connection.id);
+              setValue('keyIndividualIds', []);
+              setValue('throughOrganisationId', undefined);
             }}
           >
             {relatedEntityOptions.map((role) => (
               <Stack key={role.id}>
                 <FormControlLabel
                   value={role.id}
-                  control={<Radio size="small" />}
+                  control={<Radio size={'small'} />}
                   label={
-                    <Stack direction="row" spacing={1} alignItems="center">
-                      <Typography variant="body2">{role.name} for</Typography>
+                    <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                      <Typography variant={'body2'}>{role.name} for</Typography>
                       <Typography>{connection.title}</Typography>
                     </Stack>
                   }
@@ -172,35 +175,27 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
                     <Stack spacing={1} pl={3}>
                       <Controller
                         control={control}
-                        name="keyIndividualIds"
+                        name={'keyIndividualIds'}
                         render={({ field: { onChange } }) => (
                           <>
                             <Stack spacing={1}>
                               {selectedIndividuals.map((individual) => (
-                                <Stack key={individual.nodeId} direction="row" spacing={2} alignItems="center">
-                                  <Avatar
-                                    variant="rounded"
-                                    sx={(theme) => ({
-                                      backgroundColor: theme.palette.green[50],
-                                      borderRadius: 4,
-                                    })}
-                                  >
-                                    <PersonOutlineOutlined color="success" />
-                                  </Avatar>
+                                <Stack key={individual.nodeId} direction={'row'} spacing={2} alignItems={'center'}>
+                                  <RelationEntityIcon />
                                   <Stack flexGrow={1}>
-                                    <Stack direction="row" spacing={1} alignItems="center">
-                                      <Typography variant="body2">{individual.title}</Typography>
-                                      <Typography variant="small" color="text.secondary">
+                                    <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                                      <Typography variant={'body2'}>{individual.title}</Typography>
+                                      <Typography variant={'small'} color={'text.secondary'}>
                                         {individual.titleSuffix}
                                       </Typography>
                                     </Stack>
-                                    <Typography variant="small" color="text.secondary">
+                                    <Typography variant={'small'} color={'text.secondary'}>
                                       {individual.subtitles.join(' • ')}
                                     </Typography>
                                   </Stack>
                                   <IconButton
-                                    color="error"
-                                    size="small"
+                                    color={'error'}
+                                    size={'small'}
                                     onClick={() => onChange(keyIndividualIds.filter((id) => id !== individual.nodeId))}
                                     sx={{
                                       backgroundColor: 'error.lighter',
@@ -213,13 +208,16 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
                               ))}
                             </Stack>
                             <Autocomplete
+                              value={null}
+                              blurOnSelect
+                              clearOnBlur
                               getOptionLabel={(option) => option.title}
                               options={connection.applicableIndividuals.filter(
                                 (individual) => !keyIndividualIds.includes(individual.nodeId)
                               )}
                               onChange={(_, newValue) => newValue && onChange([...keyIndividualIds, newValue.nodeId])}
                               renderInput={(params) => (
-                                <TextField {...params} placeholder="Add key individual" size="small" />
+                                <TextField {...params} placeholder={'Add key individual'} size={'small'} />
                               )}
                             />
                           </>
@@ -233,67 +231,119 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
         </Stack>
         {showProfessionalContact && (
           <Stack>
-            <Typography variant="h6">Professional Contact</Typography>
+            <Typography variant={'h6'}>Professional Contact</Typography>
             <RadioGroup
               value={relationshipTypeValue === CrmEnumsRelationshipType.ProfessionalContact ? kindValue : null}
               onChange={(e) => {
                 setValue('relationshipType', CrmEnumsRelationshipType.ProfessionalContact);
                 setValue('kind', e.target.value);
                 setValue(isOrganisation ? 'organisationId' : 'individualId', connection.id);
+                setValue('keyIndividualIds', []);
+                setValue('throughOrganisationId', undefined);
               }}
             >
               {professionalContactsOptions.map((role) => (
                 <Stack key={role.id}>
                   <FormControlLabel
                     value={role.id}
-                    control={<Radio size="small" />}
+                    control={<Radio size={'small'} />}
                     label={
-                      <Stack direction="row" spacing={1} alignItems="center">
-                        <Typography variant="body2">{role.name} for</Typography>
-                        <Typography>{organisationData?.displayName}</Typography>
+                      <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                        <Typography variant={'body2'}>{role.name} for</Typography>
+                        <Typography>{currentEntityName}</Typography>
                       </Stack>
                     }
                   />
+                  {isOrganisation &&
+                    relationshipTypeValue === CrmEnumsRelationshipType.ProfessionalContact &&
+                    kindValue === role.id && (
+                      <Stack spacing={1} pl={3}>
+                        <Controller
+                          control={control}
+                          name={'keyIndividualIds'}
+                          render={({ field: { onChange } }) => (
+                            <>
+                              <Stack spacing={1}>
+                                {selectedIndividuals.map((individual) => (
+                                  <Stack key={individual.nodeId} direction={'row'} spacing={2} alignItems={'center'}>
+                                    <RelationEntityIcon />
+                                    <Stack flexGrow={1}>
+                                      <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                                        <Typography variant={'body2'}>{individual.title}</Typography>
+                                        <Typography variant={'small'} color={'text.secondary'}>
+                                          {individual.titleSuffix}
+                                        </Typography>
+                                      </Stack>
+                                      <Typography variant={'small'} color={'text.secondary'}>
+                                        {individual.subtitles.join(' • ')}
+                                      </Typography>
+                                    </Stack>
+                                    <IconButton
+                                      color={'error'}
+                                      size={'small'}
+                                      onClick={() =>
+                                        onChange(keyIndividualIds.filter((id) => id !== individual.nodeId))
+                                      }
+                                      sx={{
+                                        backgroundColor: 'error.lighter',
+                                        borderRadius: 1,
+                                      }}
+                                    >
+                                      <RemoveIcon />
+                                    </IconButton>
+                                  </Stack>
+                                ))}
+                              </Stack>
+                              <Autocomplete
+                                value={null}
+                                blurOnSelect
+                                clearOnBlur
+                                getOptionLabel={(option) => option.title}
+                                options={connection.applicableIndividuals.filter(
+                                  (individual) => !keyIndividualIds.includes(individual.nodeId)
+                                )}
+                                onChange={(_, newValue) => newValue && onChange([...keyIndividualIds, newValue.nodeId])}
+                                renderInput={(params) => (
+                                  <TextField {...params} placeholder={'Add key individual'} size={'small'} />
+                                )}
+                              />
+                            </>
+                          )}
+                        />
+                      </Stack>
+                    )}
                   {!isOrganisation &&
                     relationshipTypeValue === CrmEnumsRelationshipType.ProfessionalContact &&
                     kindValue === role.id && (
                       <Stack spacing={1} pl={3}>
                         <Controller
                           control={control}
-                          name="throughOrganisationId"
+                          name={'throughOrganisationId'}
                           render={({ field: { onChange } }) => (
                             <>
                               <Stack spacing={1}>
                                 {selectedOrganisation && (
                                   <Stack
                                     key={selectedOrganisation.nodeId}
-                                    direction="row"
+                                    direction={'row'}
                                     spacing={2}
-                                    alignItems="center"
+                                    alignItems={'center'}
                                   >
-                                    <Avatar
-                                      variant="rounded"
-                                      sx={(theme) => ({
-                                        backgroundColor: theme.palette.primary.lighter,
-                                        borderRadius: 4,
-                                      })}
-                                    >
-                                      <BusinessOutlined color="primary" />
-                                    </Avatar>
+                                    <RelationEntityIcon isOrganisationEntity />
                                     <Stack flexGrow={1}>
-                                      <Stack direction="row" spacing={1} alignItems="center">
-                                        <Typography variant="body2">{selectedOrganisation.title}</Typography>
-                                        <Typography variant="small" color="text.secondary">
+                                      <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                                        <Typography variant={'body2'}>{selectedOrganisation.title}</Typography>
+                                        <Typography variant={'small'} color={'text.secondary'}>
                                           {selectedOrganisation.titleSuffix}
                                         </Typography>
                                       </Stack>
-                                      <Typography variant="small" color="text.secondary">
+                                      <Typography variant={'small'} color={'text.secondary'}>
                                         {selectedOrganisation.subtitles.join(' • ')}
                                       </Typography>
                                     </Stack>
                                     <IconButton
-                                      color="error"
-                                      size="small"
+                                      color={'error'}
+                                      size={'small'}
                                       onClick={() => onChange(undefined)}
                                       sx={{
                                         backgroundColor: 'error.lighter',
@@ -306,15 +356,20 @@ export const SelectConnection = ({ connection }: SelectConnectionProps) => {
                                 )}
                               </Stack>
                               <Autocomplete
+                                value={null}
+                                blurOnSelect
+                                clearOnBlur
                                 getOptionLabel={(option) => option.title}
-                                options={connection.applicableOrganisations}
+                                options={connection.applicableOrganisations.filter(
+                                  (organisation) => organisation.nodeId !== throughOrganisationIdValue
+                                )}
                                 onChange={(_, newValue) => {
                                   if (newValue) {
                                     onChange(newValue.nodeId);
                                   }
                                 }}
                                 renderInput={(params) => (
-                                  <TextField {...params} placeholder="Select organisation" size="small" />
+                                  <TextField {...params} placeholder={'Select organisation'} size={'small'} />
                                 )}
                               />
                             </>

@@ -1,24 +1,24 @@
 import { clientApi } from '@nodifi/client-api';
 import { usePaginatedInfiniteScroll } from './usePaginatedInfiniteScroll';
 
-export const useGetApplicableRelationships = (
-  organisation?: string,
+export const useGetApplicableIndividualRelationships = (
+  individual?: string,
   filter?: string,
   entityType?: string | null,
-  perPage: number = 20,
+  perPage: number = 100,
   options?: { throwOnError: boolean }
 ) => {
   return usePaginatedInfiniteScroll<App.Crm.Organisations.Data.Responses.ApplicableRelationshipData>({
-    queryKey: ['organisations', organisation, 'relationships', 'applicable', { filter, entityType, perPage }],
+    queryKey: ['individuals', individual, 'relationships', 'applicable', { filter, entityType, perPage }],
     queryFn: ({ pageParam }) =>
-      clientApi.get(`organisations/${organisation}/relationships/applicable-relationships`, {
+      clientApi.get(`individuals/${individual}/relationships/applicable-relationships`, {
         filter,
         page: pageParam,
         per_page: perPage,
         entityType,
       }),
     initialPageParam: 1,
-    enabled: !!organisation,
+    enabled: !!individual,
     ...options,
   });
 };

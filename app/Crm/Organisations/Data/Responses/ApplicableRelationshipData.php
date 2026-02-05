@@ -10,6 +10,7 @@ use App\Crm\Enums\EntityType;
 use App\Data\Data;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -26,6 +27,7 @@ class ApplicableRelationshipData extends Data
         /** @var string[] */
         public array $roles,
         public EntityType $entityType,
+        public ?Kinds\Business $businessKind,
         /** @var \App\Crm\Data\Responses\TreeData[] */
         public array $applicableIndividuals = [],
         /** @var \App\Crm\Data\Responses\TreeData[] */
@@ -40,6 +42,7 @@ class ApplicableRelationshipData extends Data
             subtitles: self::subtitles($organisation),
             roles: [],
             entityType: EntityType::Organisation,
+            businessKind: Kinds\Business::from($organisation->kind_id ?: ''),
             applicableIndividuals: self::childPartsForModel($organisation)
                 ->filter(fn ($child) => $child->child instanceof Individual && $child->isKeyContact())
                 ->reject(fn ($child) => $child->priority === 1)
@@ -57,6 +60,7 @@ class ApplicableRelationshipData extends Data
             subtitles: self::subtitles($individual),
             roles: [],
             entityType: EntityType::Individual,
+            businessKind: null,
             applicableOrganisations: self::parentPartsForModel($individual)
                 ->filter(fn ($child) => $child->parent instanceof Organisation)
                 ->map(TreeData::fromConnectedOrganisation(...))

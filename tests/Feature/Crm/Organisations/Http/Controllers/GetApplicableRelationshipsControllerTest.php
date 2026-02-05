@@ -729,3 +729,64 @@ it('excludes primary contacts (priority 1) from applicable individuals for an or
                 ->applicableIndividuals->{1}->title->toBe('Third Contact');
         });
 });
+
+it('returns businessKind for organisations', function () {
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->company()
+        ->create([
+            'legal_name' => 'Company Organisation',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->partnership()
+        ->create([
+            'legal_name' => 'Partnership Organisation',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->trust()
+        ->create([
+            'legal_name' => 'Trust Organisation',
+        ]);
+
+    actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.organisations.relationships.applicable-relationships', [
+                'organisation' => $this->organisation->id,
+                'entityType' => EntityType::Organisation->value,
+            ]),
+        )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response->json('data'))
+                ->{0}->businessKind->toEqual(Kinds\Business::company()->value)
+                ->{1}->businessKind->toEqual(Kinds\Business::partnership()->value)
+                ->{2}->businessKind->toEqual(Kinds\Business::trust()->value);
+        });
+});
+
+it('returns null businessKind for individuals', function () {
+    Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'John',
+            'middle_name' => null,
+            'last_name' => 'Doe',
+        ]);
+
+    actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.organisations.relationships.applicable-relationships', [
+                'organisation' => $this->organisation->id,
+                'entityType' => EntityType::Individual->value,
+            ]),
+        )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response->json('data'))
+                ->{0}->businessKind->toBeNull();
+        });
+});

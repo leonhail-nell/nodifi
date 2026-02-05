@@ -1,10 +1,13 @@
 import {
+  AddConnectionDrawer,
+  Modal,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   RelationshipsContent,
   useGetIndividualRelationships,
+  useModal,
   useNotifications,
   useRemoveIndividualRelationship,
   useValidatedParams,
@@ -16,11 +19,18 @@ const Relationships = () => {
   const { data } = useGetIndividualRelationships(individual);
   const { mutate: removeRelationship } = useRemoveIndividualRelationship();
   const { addNotification } = useNotifications();
+  const [open] = useModal(Modal.AddConnectionDrawer);
 
   const handleRemoveRelationship = useCallback(
     (node: App.Crm.Data.Responses.TreeData, parent?: App.Crm.Data.Responses.TreeData) => {
       removeRelationship(
-        { individual, partId: parent?.edgeId ?? node.edgeId, keyIndividualId: parent ? node.nodeId : undefined },
+        {
+          individual,
+          partId: parent?.edgeId ?? node.edgeId,
+          keyIndividualId: parent ? node.nodeId : undefined,
+          entityType: parent?.entityType ?? node?.entityType,
+          entityId: parent?.nodeId ?? node?.nodeId,
+        },
         {
           onSuccess: () => {
             addNotification({ title: 'Relationship removed successfully', severity: 'success' });
@@ -40,7 +50,12 @@ const Relationships = () => {
         <PageTitle variant={'flexible'} title={'Relationships'} />
       </PageHeader>
       <PageContent>
-        <RelationshipsContent relationships={data} onRemoveRelationship={handleRemoveRelationship} />
+        <RelationshipsContent
+          relationships={data}
+          onRemoveRelationship={handleRemoveRelationship}
+          onClickAddRelationship={open}
+        />
+        <AddConnectionDrawer />
       </PageContent>
     </PageContainer>
   );

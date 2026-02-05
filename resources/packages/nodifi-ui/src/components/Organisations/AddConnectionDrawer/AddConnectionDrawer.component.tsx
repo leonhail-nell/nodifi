@@ -3,13 +3,18 @@ import { Divider, Stack } from '@mui/material';
 import { CrmEnumsEntityType, CrmEnumsRelationshipType, TypeOfCrmEnumsEntityType } from '@nodifi/types';
 import { getServerError } from '@nodifi/utils';
 import { ChangeEvent, useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useParams } from 'react-router';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import {
-  useAddIndividualRelationship,
-  useAddOrganisationRelationship,
-  useGetApplicableRelationships,
+  useAddIndividualToIndividualRelationship,
+  useAddIndividualToOrganisationRelationship,
+  useAddOrganisationToIndividualRelationship,
+  useAddOrganisationToOrganisationRelationship,
+  useGetApplicableIndividualRelationships,
+  useGetApplicableOrganisationRelationships,
+  useGetIndividual,
+  useGetOrganisation,
   useModal,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
@@ -25,34 +30,39 @@ import { ConnectionList } from './ConnectionList.component';
 import { SelectConnection } from './SelectedConnection.component';
 
 export const AddConnectionDrawer = () => {
-  const { organisation } = useParams();
+  const { organisation, individual } = useParams();
+  const isOrganisationContext = useMemo(() => !!organisation, [organisation]);
+  const entityId = useMemo(() => organisation ?? individual, [individual, organisation]);
+
   const [, close, isOpen] = useModal(Modal.AddConnectionDrawer);
+  const { addNotification } = useNotifications();
+
   const [searchTerm, setSearchTerm] = useState('');
   const [entityType, setEntityType] = useState<TypeOfCrmEnumsEntityType | null>(null);
   const [selectedConnection, setSelectedConnection] =
     useState<App.Crm.Organisations.Data.Responses.ApplicableRelationshipData | null>(null);
 
-  const notifications = useNotifications();
-  const addIndividual = useAddIndividualRelationship();
-  const addOrganisation = useAddOrganisationRelationship();
+  const { data: orgData } = useGetOrganisation(organisation);
+  const { data: indData } = useGetIndividual(individual);
 
-  const isOrganisation = useMemo(
-    () => selectedConnection?.entityType === CrmEnumsEntityType.Organisation,
-    [selectedConnection]
+  const currentEntityName = useMemo(
+    () => orgData?.displayName ?? indData?.fullname ?? '',
+    [indData?.fullname, orgData?.displayName]
   );
 
-  const methods = useForm<AddIndividualRelationshipSchemaType | AddOrganisationRelationshipSchemaType>({
-    resolver: (values, context, options) => {
-      const schema = isOrganisation ? addOrganisationRelationshipSchema : addIndividualRelationshipSchema;
-      return zodResolver(schema)(values, context, options);
-    },
-  });
+  const organisationApplicable = useGetApplicableOrganisationRelationships(organisation, searchTerm, entityType);
+  const individualApplicable = useGetApplicableIndividualRelationships(individual, searchTerm, entityType);
 
-  const { handleSubmit, watch, reset } = methods;
+  const applicableRelationships = useMemo(
+    () => (isOrganisationContext ? organisationApplicable : individualApplicable),
+    [individualApplicable, isOrganisationContext, organisationApplicable]
+  );
 
-  const relationshipType = watch('relationshipType');
-  const keyIndividualIds = watch('keyIndividualIds');
-  const throughOrganisationId = watch('throughOrganisationId');
+  const isOrganisationRelationshipData = (
+    data: AddIndividualRelationshipSchemaType | AddOrganisationRelationshipSchemaType
+  ): data is AddOrganisationRelationshipSchemaType => {
+    return 'organisationId' in data;
+  };
 
   const {
     items: connections,
@@ -60,7 +70,36 @@ export const AddConnectionDrawer = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useGetApplicableRelationships(organisation, searchTerm, entityType);
+  } = applicableRelationships;
+
+  const { mutate: addIndToOrg, isPending: indToOrgPending } = useAddIndividualToOrganisationRelationship();
+  const { mutate: addOrgToOrg, isPending: orgToOrgPending } = useAddOrganisationToOrganisationRelationship();
+  const { mutate: addIndToInd, isPending: indToIndPending } = useAddIndividualToIndividualRelationship();
+  const { mutate: addOrgToInd, isPending: orgToIndPending } = useAddOrganisationToIndividualRelationship();
+
+  const isMutating = useMemo(
+    () => indToOrgPending || orgToOrgPending || indToIndPending || orgToIndPending,
+    [indToIndPending, indToOrgPending, orgToIndPending, orgToOrgPending]
+  );
+
+  const isSelectedOrganisation = useMemo(
+    () => selectedConnection?.entityType === CrmEnumsEntityType.Organisation,
+    [selectedConnection]
+  );
+
+  const methods = useForm<AddIndividualRelationshipSchemaType | AddOrganisationRelationshipSchemaType>({
+    resolver: (values, context, options) => {
+      const schema = isSelectedOrganisation ? addOrganisationRelationshipSchema : addIndividualRelationshipSchema;
+      return zodResolver(schema)(values, context, options);
+    },
+  });
+
+  const { handleSubmit, control, reset } = methods;
+
+  const [relationshipType, keyIndividualIds, throughOrganisationId] = useWatch({
+    control,
+    name: ['relationshipType', 'keyIndividualIds', 'throughOrganisationId'],
+  });
 
   const handleSearch = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
@@ -85,65 +124,65 @@ export const AddConnectionDrawer = () => {
     setSelectedConnection(null);
     reset();
     close();
-  }, [close, reset, setSearchTerm, setEntityType, setSelectedConnection]);
+  }, [close, reset]);
 
   const handleSave = useCallback(() => {
-    if (!organisation) {
-      notifications.addNotification({ title: 'Error adding relationship', severity: 'error' });
-      return;
-    }
     handleSubmit(
       (data) => {
-        if (isOrganisation) {
-          addOrganisation.mutate(
-            { organisation, data: data as AddOrganisationRelationshipSchemaType },
-            {
-              onSuccess: () => {
-                notifications.addNotification({ title: 'Relationship added', severity: 'success' });
-                handleClose();
-              },
-              onError: (error) => notifications.addNotification({ title: getServerError(error), severity: 'error' }),
-            }
-          );
-        } else {
-          addIndividual.mutate(
-            { organisation, data: data as AddIndividualRelationshipSchemaType },
-            {
-              onSuccess: () => {
-                notifications.addNotification({ title: 'Relationship added', severity: 'success' });
-                handleClose();
-              },
-              onError: (error) => notifications.addNotification({ title: getServerError(error), severity: 'error' }),
-            }
-          );
+        const onSuccess = () => {
+          addNotification({ title: 'Relationship added', severity: 'success' });
+          handleClose();
+        };
+        const onError = (error: unknown) => {
+          addNotification({ title: getServerError(error), severity: 'error' });
+        };
+
+        if (isOrganisationRelationshipData(data)) {
+          if (isOrganisationContext) {
+            addOrgToOrg({ organisation: entityId!, data }, { onSuccess, onError });
+            return;
+          }
+
+          addOrgToInd({ individual: entityId!, data }, { onSuccess, onError });
+          return;
         }
+
+        if (isOrganisationContext) {
+          addIndToOrg({ organisation: entityId!, data }, { onSuccess, onError });
+          return;
+        }
+
+        addIndToInd({ individual: entityId!, data }, { onSuccess, onError });
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [organisation, isOrganisation, addOrganisation, addIndividual, notifications, handleClose, handleSubmit]);
+  }, [
+    handleSubmit,
+    isOrganisationContext,
+    addIndToInd,
+    entityId,
+    addNotification,
+    handleClose,
+    addOrgToInd,
+    addOrgToOrg,
+    addIndToOrg,
+  ]);
 
   const disableSaveButton = useMemo(() => {
     return (
       !selectedConnection ||
-      addOrganisation.isPending ||
-      addIndividual.isPending ||
+      isMutating ||
       !relationshipType ||
       (selectedConnection.entityType === CrmEnumsEntityType.Organisation &&
         relationshipType === CrmEnumsRelationshipType.RelatedEntity &&
         !!selectedConnection.applicableIndividuals.length &&
         !keyIndividualIds) ||
       (selectedConnection.entityType === CrmEnumsEntityType.Individual &&
+        relationshipType === CrmEnumsRelationshipType.ProfessionalContact &&
         !!selectedConnection.applicableOrganisations.length &&
         !throughOrganisationId)
     );
-  }, [
-    selectedConnection,
-    keyIndividualIds,
-    throughOrganisationId,
-    addOrganisation.isPending,
-    addIndividual.isPending,
-    relationshipType,
-  ]);
+  }, [selectedConnection, isMutating, relationshipType, keyIndividualIds, throughOrganisationId]);
 
   return (
     <BaseDrawer
@@ -175,7 +214,11 @@ export const AddConnectionDrawer = () => {
               <NavigationBack label={'Search'} onClick={handleBackToSearch} />
             </Stack>
             <Divider />
-            <SelectConnection connection={selectedConnection} />
+            <SelectConnection
+              connection={selectedConnection}
+              currentEntityName={currentEntityName}
+              isOrganisationContext={isOrganisationContext}
+            />
           </Stack>
         ) : (
           <ConnectionList

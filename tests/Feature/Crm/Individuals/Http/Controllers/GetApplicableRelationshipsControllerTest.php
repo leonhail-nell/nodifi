@@ -6,6 +6,7 @@ use App\Crm\Enums\EntityType;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -129,4 +130,65 @@ it('excludes archived organisations', function () {
         )
         ->assertOk()
         ->assertJsonCount(0, 'data');
+});
+
+it('returns businessKind for organisations', function () {
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->company()
+        ->create([
+            'legal_name' => 'Company Organisation',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->partnership()
+        ->create([
+            'legal_name' => 'Partnership Organisation',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->trust()
+        ->create([
+            'legal_name' => 'Trust Organisation',
+        ]);
+
+    actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.individuals.relationships.applicable-relationships', [
+                'individual' => $this->individual->id,
+                'entityType' => EntityType::Organisation->value,
+            ]),
+        )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response->json('data'))
+                ->{0}->businessKind->toEqual(Kinds\Business::company()->value)
+                ->{1}->businessKind->toEqual(Kinds\Business::partnership()->value)
+                ->{2}->businessKind->toEqual(Kinds\Business::trust()->value);
+        });
+});
+
+it('returns null businessKind for individuals', function () {
+    Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'first_name' => 'John',
+            'middle_name' => null,
+            'last_name' => 'Doe',
+        ]);
+
+    actingAs($this->broker)
+        ->getJson(
+            uri: route('api.v2.individuals.relationships.applicable-relationships', [
+                'individual' => $this->individual->id,
+                'entityType' => EntityType::Individual->value,
+            ]),
+        )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response->json('data'))
+                ->{0}->businessKind->toBeNull();
+        });
 });

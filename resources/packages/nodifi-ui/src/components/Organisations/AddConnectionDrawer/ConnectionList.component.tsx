@@ -51,19 +51,21 @@ export const ConnectionList = ({
 
   return (
     <Stack height={'100%'}>
-      <Stack direction="row" spacing={3} sx={{ px: 3, pb: 2 }}>
+      <Stack direction={'row'} spacing={3} sx={{ px: 3, pb: 2 }}>
         <TextField
-          placeholder="Search"
-          variant="outlined"
+          placeholder={'Search'}
+          variant={'outlined'}
           fullWidth
           value={searchTerm}
           onChange={onChangeSearch}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position={'start'}>
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            },
           }}
         />
         <ToggleButtonGroup
@@ -82,7 +84,7 @@ export const ConnectionList = ({
       </Stack>
       <Stack flexGrow={1} overflow={'auto'}>
         {isLoading && (
-          <Stack sx={{ px: 3, py: 4 }} alignItems="center" justifyContent="center">
+          <Stack sx={{ px: 3, py: 4 }} alignItems={'center'} justifyContent={'center'}>
             <CircularProgress />
           </Stack>
         )}
@@ -98,13 +100,13 @@ export const ConnectionList = ({
           })}
 
         {!isLoading && connections.length === 0 && (
-          <Stack sx={{ px: 3, py: 4 }} alignItems="center">
-            <Typography color="text.secondary">No connections found</Typography>
+          <Stack sx={{ px: 3, py: 4 }} alignItems={'center'}>
+            <Typography color={'text.secondary'}>No results returned.</Typography>
           </Stack>
         )}
 
         {isFetchingNextPage && (
-          <Stack sx={{ px: 3, py: 2 }} alignItems="center">
+          <Stack sx={{ px: 3, py: 2 }} alignItems={'center'}>
             <CircularProgress size={24} />
           </Stack>
         )}

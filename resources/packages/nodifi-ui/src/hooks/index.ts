@@ -391,9 +391,11 @@ export { useToggleStayingInTouch } from './useToggleStayingInTouch';
 
 export { useIndividualsInfinite, type IndividualView } from './Individuals/useIndividualsInfinite';
 export { useAddGroupMember } from './useAddGroupMember';
-export { useAddIndividualRelationship } from './useAddIndividualRelationship';
+export { useAddIndividualToIndividualRelationship } from './useAddIndividualToIndividualRelationship';
+export { useAddIndividualToOrganisationRelationship } from './useAddIndividualToOrganisationRelationship';
 export { useAddOrganisationKeyContact } from './useAddOrganisationKeyContact';
-export { useAddOrganisationRelationship } from './useAddOrganisationRelationship';
+export { useAddOrganisationToIndividualRelationship } from './useAddOrganisationToIndividualRelationship';
+export { useAddOrganisationToOrganisationRelationship } from './useAddOrganisationToOrganisationRelationship';
 export { useAddRelationship } from './useAddRelationship';
 export { useArchiveGroup } from './useArchiveGroup';
 export { useArchiveIndividual } from './useArchiveIndividual';
@@ -412,10 +414,11 @@ export { useDeleteOrganisationKeyContact } from './useDeleteOrganisationKeyConta
 export { useDeleteOrganisationNote } from './useDeleteOrganisationNote';
 export { useDeleteRelatedContact } from './useDeleteRelatedContact';
 export { useEntityStructureRemoveRelationship } from './useEntityStructureRemoveRelationship';
+export { useGetApplicableIndividualRelationships } from './useGetApplicableIndividualRelationships';
 export { useGetApplicableIndividuals } from './useGetApplicableIndividuals';
 export { useGetApplicableKeyContacts } from './useGetApplicableKeyContacts';
+export { useGetApplicableOrganisationRelationships } from './useGetApplicableOrganisationRelationships';
 export { useGetApplicableOrganisations } from './useGetApplicableOrganisations';
-export { useGetApplicableRelationships } from './useGetApplicableRelationships';
 export { useGetDealNotes } from './useGetDealNotes';
 export { useGetDuplicateIndividuals } from './useGetDuplicateIndividuals';
 export { useGetDuplicateOrganisations } from './useGetDuplicateOrganisations';
