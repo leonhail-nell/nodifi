@@ -7,7 +7,6 @@ namespace Tests\Feature\Quotes;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Lottery;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\HasPayloads;
 use Tests\Concerns\MocksGuzzle;
@@ -24,8 +23,6 @@ uses(
 
 describe('Quote proxy payloads', function () {
     it('the v2 quote endpoint generates the same payload to the proxy as the v1 quote endpoint', function (array $payload, string $expectedQuotePayload) {
-        config(['features.quotes.fetch_from_lightning' => false]);
-
         Date::setTestNow('2024-02-07');
 
         withoutExceptionHandling();
@@ -53,8 +50,6 @@ describe('Quote proxy payloads', function () {
             $payload,
             $this->authenticateAs($this->resolveActor('admin'))
         )->assertOk();
-
-        Lottery::determineResultsNormally();
     })->with('proxyPayloadProvider');
 
     dataset('proxyPayloadProvider', function () {

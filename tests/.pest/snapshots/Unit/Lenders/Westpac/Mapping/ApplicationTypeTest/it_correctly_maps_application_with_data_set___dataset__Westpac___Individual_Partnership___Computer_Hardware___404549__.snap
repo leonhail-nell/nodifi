@@ -163,8 +163,8 @@
       </Verification>
     </PersonApplicant>
   </PersonApplicants>
-  <CompanyApplicants/>
-  <TrustApplicants/>
+  <CompanyApplicants></CompanyApplicants>
+  <TrustApplicants></TrustApplicants>
   <Assets>
     <Asset>
       <AssetType>Vehicle</AssetType>

@@ -12,7 +12,6 @@ use App\Lenders\Integrations\SocietyOne\RunQuoteFactory;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Quotes\Actions\RunQuote;
 use Exception;
-use Illuminate\Container\Attributes\Config;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
@@ -32,15 +31,10 @@ class QuoteController extends NodifiApiController
 
     public function __construct(
         protected RunQuote $runQuote,
-        #[Config('features.quotes.fetch_from_lightning')] protected bool $fetchFromLightning,
     ) {}
 
     public function nodAPICall()
     {
-        if ($this->fetchFromLightning) {
-            return parent::nodAPICall();
-        }
-
         $response = [
             'data' => [
                 'id' => '',
@@ -265,15 +259,6 @@ class QuoteController extends NodifiApiController
             ],
             ['results' => $results]
         );
-    }
-
-    protected function getAuthToken()
-    {
-        // Only fetch a Lightning bearer token if we are actually going to fetch
-        // the quote result data from Lightning, otherwise nothing to do here.
-        if ($this->fetchFromLightning) {
-            return parent::getAuthToken();
-        }
     }
 
     private function handleSettings($application)

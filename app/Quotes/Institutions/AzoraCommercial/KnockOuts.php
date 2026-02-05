@@ -62,7 +62,7 @@ class KnockOuts implements Definitions
         $this->criteria['assetAge'] = $actualTerm > 0;
     }
 
-    public function assessCreditHistory(CreditHistory $creditHistory): void
+    public function assessCreditHistory(?CreditHistory $creditHistory): void
     {
         $this->criteria['creditHistory'] = $creditHistory === CreditHistory::NoInfringements;
     }

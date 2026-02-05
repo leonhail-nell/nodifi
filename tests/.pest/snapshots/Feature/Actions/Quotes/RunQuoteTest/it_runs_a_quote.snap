@@ -1,55 +1,214 @@
 [
     {
-        "lenderSlug": "wisr",
-        "lenderQuoteAlgorithmSlug": "nod-personal-wisr",
-        "name": "Wisr PL",
+        "lenderSlug": "pepper",
+        "lenderQuoteAlgorithmSlug": "nod-asset-pepper-consumer",
+        "name": "Pepper Consumer",
         "monthlyPayment": {
-            "value": "1346.54",
-            "currency": "$1,346.54"
+            "value": "765.68",
+            "currency": "$765.68"
         },
         "monthlyAccountFee": {
-            "value": "0.00",
-            "currency": "$0.00"
+            "value": "8.90",
+            "currency": "$8.90"
         },
-        "termInMonths": 36,
-        "interestRate": "3.95",
-        "customerRate": "5.95",
-        "comparisonRate": "5.95",
+        "termInMonths": 48,
+        "interestRate": "7.99",
+        "customerRate": "7.99",
+        "comparisonRate": "8.60",
         "loanAmount": {
             "value": "30000.00",
             "currency": "$30,000.00"
         },
         "originationFee": {
-            "value": "1500.00",
-            "currency": "$1,500.00"
+            "value": "500.00",
+            "currency": "$500.00"
         },
         "bankSetupFee": {
-            "value": "0.00",
-            "currency": "$0.00"
+            "value": "499.00",
+            "currency": "$499.00"
         },
         "amountFinanced": {
-            "value": "44295.00",
-            "currency": "$44,295.00"
+            "value": "31005.00",
+            "currency": "$31,005.00"
         },
         "balloon": {
             "value": "0.00",
             "currency": "$0.00"
         },
         "commission": {
-            "value": "350.00",
-            "currency": "$350.00"
+            "value": "683.48",
+            "currency": "$683.48"
         },
         "totalCommission": {
-            "value": "1850.00",
-            "currency": "$1,850.00"
+            "value": "1183.48",
+            "currency": "$1,183.48"
+        },
+        "ppsrFee": {
+            "value": "6.00",
+            "currency": "$6.00"
+        },
+        "riskFee": {
+            "value": "0.00",
+            "currency": "$0.00"
+        }
+    },
+    {
+        "lenderSlug": "ammf",
+        "lenderQuoteAlgorithmSlug": "nod-asset-ammf",
+        "name": "AMMF",
+        "monthlyPayment": {
+            "value": "761.95",
+            "currency": "$761.95"
+        },
+        "monthlyAccountFee": {
+            "value": "5.00",
+            "currency": "$5.00"
+        },
+        "termInMonths": 48,
+        "interestRate": "7.45",
+        "customerRate": "9.25",
+        "comparisonRate": "9.58",
+        "loanAmount": {
+            "value": "30000.00",
+            "currency": "$30,000.00"
+        },
+        "originationFee": {
+            "value": "500.00",
+            "currency": "$500.00"
+        },
+        "bankSetupFee": {
+            "value": "495.00",
+            "currency": "$495.00"
+        },
+        "amountFinanced": {
+            "value": "31001.00",
+            "currency": "$31,001.00"
+        },
+        "balloon": {
+            "value": "1052.00",
+            "currency": "$1,052.00"
+        },
+        "commission": {
+            "value": "1227.64",
+            "currency": "$1,227.64"
+        },
+        "totalCommission": {
+            "value": "1727.64",
+            "currency": "$1,727.64"
+        },
+        "ppsrFee": {
+            "value": "6.00",
+            "currency": "$6.00"
+        },
+        "riskFee": {
+            "value": "0.00",
+            "currency": "$0.00"
+        }
+    },
+    {
+        "lenderSlug": "latitude",
+        "lenderQuoteAlgorithmSlug": "nod-asset-latitude",
+        "name": "Latitude",
+        "monthlyPayment": {
+            "value": "944.42",
+            "currency": "$944.42"
+        },
+        "monthlyAccountFee": {
+            "value": "16.50",
+            "currency": "$16.50"
+        },
+        "termInMonths": 48,
+        "interestRate": "19.24",
+        "customerRate": "19.24",
+        "comparisonRate": "20.24",
+        "loanAmount": {
+            "value": "30000.00",
+            "currency": "$30,000.00"
+        },
+        "originationFee": {
+            "value": "500.00",
+            "currency": "$500.00"
+        },
+        "bankSetupFee": {
+            "value": "395.00",
+            "currency": "$395.00"
+        },
+        "amountFinanced": {
+            "value": "30903.00",
+            "currency": "$30,903.00"
+        },
+        "balloon": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "commission": {
+            "value": "849.83",
+            "currency": "$849.83"
+        },
+        "totalCommission": {
+            "value": "1349.83",
+            "currency": "$1,349.83"
+        },
+        "ppsrFee": {
+            "value": "8.00",
+            "currency": "$8.00"
+        },
+        "riskFee": {
+            "value": "0.00",
+            "currency": "$0.00"
+        }
+    },
+    {
+        "lenderSlug": "now-finance",
+        "lenderQuoteAlgorithmSlug": "nod-asset-now-finance",
+        "name": "Now Finance",
+        "monthlyPayment": {
+            "value": "794.92",
+            "currency": "$794.92"
+        },
+        "monthlyAccountFee": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "termInMonths": 48,
+        "interestRate": "10.59",
+        "customerRate": "10.59",
+        "comparisonRate": "10.59",
+        "loanAmount": {
+            "value": "30000.00",
+            "currency": "$30,000.00"
+        },
+        "originationFee": {
+            "value": "500.00",
+            "currency": "$500.00"
+        },
+        "bankSetupFee": {
+            "value": "495.00",
+            "currency": "$495.00"
+        },
+        "amountFinanced": {
+            "value": "30995.00",
+            "currency": "$30,995.00"
+        },
+        "balloon": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "commission": {
+            "value": "681.89",
+            "currency": "$681.89"
+        },
+        "totalCommission": {
+            "value": "1181.89",
+            "currency": "$1,181.89"
         },
         "ppsrFee": {
             "value": "0.00",
             "currency": "$0.00"
         },
         "riskFee": {
-            "value": "795.00",
-            "currency": "$795.00"
+            "value": "0.00",
+            "currency": "$0.00"
         }
     }
 ]

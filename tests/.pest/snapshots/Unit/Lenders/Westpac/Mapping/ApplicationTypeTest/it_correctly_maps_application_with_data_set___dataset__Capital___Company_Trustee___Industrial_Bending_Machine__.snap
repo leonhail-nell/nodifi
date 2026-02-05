@@ -99,7 +99,7 @@
       <CompanyNumber>
         <ACN>627554947</ACN>
       </CompanyNumber>
-      <Company/>
+      <Company></Company>
       <ContactDetails>
         <WorkPhone>
           <CountryCode>61</CountryCode>
@@ -131,7 +131,7 @@
       <ContactName>Terrill Homenick</ContactName>
       <Directors>
         <Director>
-          <References/>
+          <References></References>
         </Director>
       </Directors>
       <HasAssetsLiabilities>No</HasAssetsLiabilities>
@@ -220,7 +220,7 @@
       <TrustDeed></TrustDeed>
       <Trustees>
         <Trustee>
-          <References/>
+          <References></References>
         </Trustee>
       </Trustees>
       <TrusteesInformation></TrusteesInformation>
@@ -404,7 +404,7 @@
       </MotorVehicle>
     </MotorVehicles>
   </FinancedGoods>
-  <Partnerships/>
+  <Partnerships></Partnerships>
   <LoanDetail>
     <Loans>
       <Loan>

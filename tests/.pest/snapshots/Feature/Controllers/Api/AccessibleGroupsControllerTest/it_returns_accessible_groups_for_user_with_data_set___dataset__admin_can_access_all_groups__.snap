@@ -3,10 +3,5 @@
         "id": "101",
         "name": "Not attached!",
         "slug": "not-attached"
-    },
-    {
-        "id": "1",
-        "name": "Testing Group",
-        "slug": "testing-group"
     }
 ]

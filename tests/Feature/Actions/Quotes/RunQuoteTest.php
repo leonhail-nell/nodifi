@@ -17,6 +17,7 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Lottery;
+use Tests\Concerns\HasQuotes;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Feature\Actions\Quotes\Mocks\MockCanRunQuotes;
 use Tests\TenantedTestCase;
@@ -24,6 +25,7 @@ use Tests\TenantedTestCase;
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
+    HasQuotes::class,
 )->group('Quotes');
 
 beforeEach(function () {
@@ -34,9 +36,6 @@ beforeEach(function () {
 });
 
 it('runs a quote', function () {
-    Lottery::alwaysWin();
-    config(['features.quotes.fetch_from_lightning' => true]);
-
     $result = App::make(RunWidgetQuote::class)->__invoke(
         MockCanRunQuotes::make([
             'quote_user' => $this->resolveActor('admin'),
@@ -64,7 +63,7 @@ it('runs a quote', function () {
     );
 
     expect($result)->toBeInstanceOf(QuoteSettingData::class);
-    expect($result->results)->toHaveCount(1);
+    expect($result->results)->toHaveCount(4);
     expect($result->results->first())->toBeInstanceOf(ResultData::class);
     expect($result->results->toArray())->toMatchSnapshot();
 
@@ -101,8 +100,6 @@ it('runs a quote', function () {
 });
 
 it('sets the residential status correctly', function () {
-    config(['features.quotes.fetch_from_lightning' => true]);
-
     App::make(RunWidgetQuote::class)->__invoke(
         MockCanRunQuotes::make([
             'quote_user' => $this->resolveActor('admin'),
@@ -136,8 +133,6 @@ it('sets the residential status correctly', function () {
 });
 
 it('casts the amount required to float', function (?float $amountRequired, float $expected) {
-    config(['features.quotes.fetch_from_lightning' => true]);
-
     App::make(RunWidgetQuote::class)->__invoke(
         MockCanRunQuotes::make([
             'quote_user' => $this->resolveActor('admin'),

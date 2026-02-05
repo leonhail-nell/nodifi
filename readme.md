@@ -22,6 +22,7 @@ The Nodifi Codebase
 - [Composer](https://getcomposer.org/) - Dependency management
 - [PHP](https://www.php.net/) - PHP Runtime
 - [MySQL](https://www.mysql.com/) - Database
+- [Arbor](https://github.com/artisanexperiences/arbor) - **Optional** Git worktree manager for parallel feature development
 
 ### Suggested Environment
 
@@ -31,9 +32,163 @@ The Nodifi Codebase
 - [DBEngin](https://dbngin.com/) - Multi database server tool
     - Note, if you are using Herd Pro (paid), service management is built in
 
-### Installation
+### Worktree-Based Development (Optional)
 
-1. Clone this repo [Nodifi](https://github.com/positivegroup/nodifi-data)
+This project optionally supports [Arbor](https://github.com/artisanexperiences/arbor), a git worktree manager that simplifies working on multiple features simultaneously. Each worktree gets isolated databases, dependencies, and environments.
+
+**Benefits:**
+
+- Work on multiple features in parallel without switching branches
+- Isolated databases per worktree (prevents conflicts)
+- Automatic environment configuration
+- Simplified cleanup when features are complete
+
+#### Prerequisites for Arbor
+
+If using Arbor, you'll need these tools installed:
+
+**Required:**
+
+- [Laravel Herd](https://herd.laravel.com/) - PHP environment and MySQL/PostgreSQL
+- [Bun](https://bun.sh/docs/installation) - JavaScript runtime (with hoisted linker support)
+- [1Password CLI](https://developer.1password.com/docs/cli/) - For secrets management
+- [Composer](https://getcomposer.org/) - PHP dependency manager
+
+**Optional:**
+
+- [GitHub CLI](https://cli.github.com/) - For PR workflows
+
+#### Installing Arbor
+
+**Preferred method (Homebrew):**
+
+```bash
+brew install artisanexperiences/tap/arbor
+```
+
+**Alternative method (Binary download):**
+
+Download the latest pre-built binary from [Arbor releases](https://github.com/artisanexperiences/arbor/releases).
+
+For detailed installation instructions, see the [Arbor README](https://github.com/artisanexperiences/arbor#installation).
+
+#### Getting Started with Arbor
+
+**1. Initialize the repository (first time only):**
+
+```bash
+# Consult with your team lead or engineering manager for OP_VAULT and OP_ITEM values
+OP_VAULT="your-vault-name" OP_ITEM="your-item-name" arbor init git@github.com:positivegroup/nodifi-data.git
+```
+
+This creates a project directory with the main worktree automatically scaffolded.
+
+**2. Create a new feature worktree:**
+
+```bash
+# Create worktree with 1Password integration
+OP_VAULT="your-vault-name" OP_ITEM="your-item-name" arbor work feature/lender-integration
+```
+
+This creates a new worktree and automatically runs the scaffold process (see below).
+
+**3. Work on your feature:**
+
+```bash
+cd feature-lender-integration
+# Make changes, commit, push
+```
+
+**4. Remove worktree when done:**
+
+```bash
+cd ..
+arbor remove feature/lender-integration
+```
+
+This automatically cleans up associated databases.
+
+#### What Happens During Scaffolding
+
+The Nodifi `arbor.yaml` configuration extends the Laravel preset with custom setup:
+
+**Pre-flight Checks:**
+
+- Validates 1Password CLI (`op`) is installed
+- Confirms `OP_VAULT` and `OP_ITEM` environment variables are set
+- Verifies `.env.op` template file exists
+
+**Laravel Preset (automatic):**
+
+- Copies `.env.example` to `.env`
+- Runs `composer install`
+- Creates primary database (`nodifi_{suffix}`)
+- Generates encryption key
+- Runs database migrations and seeders
+- Links with Laravel Herd
+
+**Nodifi Customizations:**
+
+- **Herd site linking:** Automatically creates a Herd site for the worktree (e.g., `feature-lender-integration.test`)
+- **Multi-database creation:** Creates 6 isolated databases with shared suffix
+    - `nodifi_{suffix}`, `quotes_{suffix}`, `knowledge_{suffix}`
+    - `test_nodifi_{suffix}`, `test_quotes_{suffix}`, `test_knowledge_{suffix}`
+- **1Password integration:** Injects secrets into `.env` and `.env.testing`
+- **Environment configuration:** Configures domains, database connections, cache, Sanctum domains
+- **Additional migrations:** Runs migrations for quotes and knowledge databases
+- **Multiple seeders:** Seeds platforms, tenants, portal users, and domain-specific data
+- **TypeScript generation:** Runs `php artisan app:generate-typescript`
+- **Platform domains setup:** Inserts local domain mappings into database
+- **Frontend dependencies:** Installs and builds with `bun install --linker=hoisted && bun run build`
+- **Laravel Passport:** Generates encryption keys
+- **PHPUnit configuration:** Updates test database names in `phpunit.xml` and `phpunit.parallel.xml`
+
+This is a baseline setup to get you up and running quickly. For additional configuration needs, consult `.env.example`. If updates to `.env.op` are required, these can be made via PR to the repository.
+
+For complete details, see the `arbor.yaml` file in the repository root.
+
+#### Accessing Your Worktree
+
+After scaffolding completes, your worktree will be accessible at:
+
+- **Nodifi Portal:** `https://app.{worktree-name}.test`
+- **AFX Portal:** `https://afx.{worktree-name}.test`
+- **Partner Portal:** `https://{worktree-name}.test`
+- **Customer Portal:** `https://{worktree-name}.test`
+
+For example, `feature/lender-integration` would be available at:
+
+- `https://app.feature-lender-integration.test`
+- `https://afx.feature-lender-integration.test`
+- `https://feature-lender-integration.test` (Partner & Customer portals)
+
+#### Common Arbor Commands
+
+```bash
+# List all worktrees
+arbor list
+
+# Sync worktree with upstream
+arbor sync
+
+# Re-run scaffold on existing worktree
+arbor scaffold feature/lender-integration
+
+# Remove merged worktrees
+arbor prune
+```
+
+For full Arbor documentation, see the [Arbor README](https://github.com/artisanexperiences/arbor).
+
+### Manual Installation
+
+**Note:** If you're using Arbor (recommended for parallel feature development), skip to the [Worktree-Based Development](#worktree-based-development-optional) section above. This section describes manual setup without Arbor.
+
+1. Clone this repo
+    ```bash
+    git clone git@github.com:positivegroup/nodifi-data.git
+    cd nodifi-data
+    ```
 
 #### Backend
 
@@ -87,13 +242,15 @@ You will need to install the Bun runtime to install dependencies and run the fro
     ```
 
 ##### Running Applications Locally
+
 For MacOS users ONLY, you can run the cli tool to step through starting a frontend app:
-    ```bash
+`bash
     bun run app
-    ```
+    `
 Follow the prompts to get started. You will need pm2 installed globally to run the applications
 
 ##### Running Applications in Watch Mode
+
 Each frontend application can be run independently. Use the following commands from the project root:
 
 - **Asset Finance Exchange**
@@ -135,6 +292,7 @@ Refer to the [Herd documentation](https://herd.laravel.com/docs/macos/getting-st
 Ensure you have set the relevant [environment variables](#environment-variables).
 
 Once the migrations and seeders have been done below, the frontend applications should then be accessible at the following URLs:
+
 - [Asset Finance Exchange](https://asset-finance-exchange.test)
 - [Nodifi Portal](https://nodifi-portal.test)
 - [Introducer Portal](https://portal.introducer.test)
@@ -167,6 +325,8 @@ bun --filter @nodifi/ui run build
 1. Create .env.testing from 1Password
    `op item get .env.testing --fields label=notesPlain >> .env.testing`
 
+**Note for Arbor users:** If using Arbor, the `.env.testing` file is automatically configured during scaffolding with isolated test databases (`test_nodifi_{suffix}`, `test_quotes_{suffix}`, `test_knowledge_{suffix}`). You don't need to manually retrieve or configure test environment files.
+
 2. You can run the full test suite using parallel testing
    `composer ptest`
 
@@ -196,6 +356,8 @@ LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
 ### Environment Variables
 
 Add these environment variables to your `.env` file and update values accordingly based on your local setup.
+
+**Note for Arbor users:** The scaffold process automatically configures baseline environment variables including database connections, domains, cache settings, and Sanctum domains. Additional variables from `.env.example` can be manually copied as needed for specific integrations (Equifax, Salesforce, lender APIs, etc.).
 
 ```
 # This key must be set in order for any credentials functionality to work as expected.

@@ -1,7 +1,9 @@
 /nodifidb/coverage
 /nodifidb/clover.xml
 *.code-workspace
+.arbor.local
 .env.*
+!.env.op
 !.env.example
 .idea/
 .DS_Store

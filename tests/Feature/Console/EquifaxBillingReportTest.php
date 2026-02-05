@@ -38,6 +38,8 @@ beforeEach(function () {
         'last_name' => 'Pouros',
         'email' => 'garett.pouros@nodifi.test',
     ]);
+
+    EquifaxReport::query()->delete();
 });
 
 it('generates equifax csv billing report with default dates', function () {

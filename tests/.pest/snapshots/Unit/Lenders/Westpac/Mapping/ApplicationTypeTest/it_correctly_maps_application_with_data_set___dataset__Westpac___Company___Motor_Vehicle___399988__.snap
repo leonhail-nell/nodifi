@@ -136,7 +136,7 @@
       <ContactName>John Scenarioone</ContactName>
       <Directors>
         <Director>
-          <References/>
+          <References></References>
         </Director>
       </Directors>
       <HasAssetsLiabilities>No</HasAssetsLiabilities>
@@ -148,12 +148,12 @@
       </Verification>
     </CompanyApplicant>
   </CompanyApplicants>
-  <TrustApplicants/>
+  <TrustApplicants></TrustApplicants>
   <Assets>
-    <Asset/>
+    <Asset></Asset>
   </Assets>
   <Liabilities>
-    <Liability/>
+    <Liability></Liability>
   </Liabilities>
   <FinancedGoods>
     <MotorVehicles>
@@ -188,7 +188,7 @@
       </MotorVehicle>
     </MotorVehicles>
   </FinancedGoods>
-  <Partnerships/>
+  <Partnerships></Partnerships>
   <LoanDetail>
     <Loans>
       <Loan>

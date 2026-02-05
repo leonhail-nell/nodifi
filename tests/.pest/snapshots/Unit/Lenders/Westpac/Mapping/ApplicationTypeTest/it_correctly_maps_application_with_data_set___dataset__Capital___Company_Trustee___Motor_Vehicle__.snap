@@ -129,7 +129,7 @@
       <CompanyNumber>
         <ACN>652370940</ACN>
       </CompanyNumber>
-      <Company/>
+      <Company></Company>
       <ContactDetails>
         <MobilePhone>
           <CountryCode>61</CountryCode>
@@ -157,7 +157,7 @@
       <ContactName>Reuben Fisher</ContactName>
       <Directors>
         <Director>
-          <References/>
+          <References></References>
         </Director>
       </Directors>
       <HasAssetsLiabilities>No</HasAssetsLiabilities>
@@ -272,7 +272,7 @@
       <TrustDeed></TrustDeed>
       <Trustees>
         <Trustee>
-          <References/>
+          <References></References>
         </Trustee>
       </Trustees>
       <TrusteesInformation></TrusteesInformation>
@@ -652,7 +652,7 @@
       </MotorVehicle>
     </MotorVehicles>
   </FinancedGoods>
-  <Partnerships/>
+  <Partnerships></Partnerships>
   <LoanDetail>
     <Loans>
       <Loan>

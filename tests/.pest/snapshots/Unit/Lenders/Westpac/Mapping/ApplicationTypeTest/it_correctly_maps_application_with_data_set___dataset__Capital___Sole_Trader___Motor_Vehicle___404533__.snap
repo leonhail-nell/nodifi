@@ -84,8 +84,8 @@
       </Verification>
     </PersonApplicant>
   </PersonApplicants>
-  <CompanyApplicants/>
-  <TrustApplicants/>
+  <CompanyApplicants></CompanyApplicants>
+  <TrustApplicants></TrustApplicants>
   <Assets>
     <Asset>
       <AssetType>CashInvestments</AssetType>
@@ -197,7 +197,7 @@
       </MotorVehicle>
     </MotorVehicles>
   </FinancedGoods>
-  <Partnerships/>
+  <Partnerships></Partnerships>
   <LoanDetail>
     <Loans>
       <Loan>

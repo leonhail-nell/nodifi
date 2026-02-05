@@ -72,7 +72,7 @@ abstract class DataTransferObject extends FlexibleDataTransferObject
         return (new ArrayToXml($this->toArray(), $this->element()))
             ->dropXmlDeclaration()
             ->prettify()
-            ->toXml();
+            ->toXml(LIBXML_NOEMPTYTAG);
     }
 
     /**

@@ -1,0 +1,257 @@
+default_branch: master
+preset: laravel
+sync:
+  upstream: master
+  strategy: rebase
+  remote: origin
+  auto_stash: true
+
+scaffold:
+  pre_flight:
+    condition:
+      env_exists:
+        - OP_VAULT
+        - OP_ITEM
+      file_exists:
+        - .env.op
+
+  steps:
+    # Create additional databases (preset handles primary DB)
+    - name: db.create
+      args: ["--prefix", "test_nodifi"]
+
+    - name: db.create
+      args: ["--prefix", "quotes"]
+
+    - name: db.create
+      args: ["--prefix", "test_quotes"]
+
+    - name: db.create
+      args: ["--prefix", "knowledge"]
+
+    - name: db.create
+      args: ["--prefix", "test_knowledge"]
+
+    # Inject 1Password secrets into .env
+    - name: bash.run
+      command: |
+        OP_VAULT="${OP_VAULT}" OP_ITEM="${OP_ITEM}" op inject -i .env.op -o .env
+
+    # Write database names to .env
+    - name: env.write
+      key: APP_NAME
+      value: "Nodifi - {{ .DbSuffix }}"
+
+    - name: env.write
+      key: APP_TENANT_KEY
+      value: "{{ .AppKey }}"
+
+    - name: env.write
+      key: APP_URL
+      value: "https://{{ .SiteName }}.test"
+
+    - name: env.write
+      key: DB_DATABASE
+      value: "nodifi_{{ .DbSuffix }}"
+
+    - name: env.write
+      key: QUOTES_DB_DATABASE
+      value: "quotes_{{ .DbSuffix }}"
+
+    - name: env.write
+      key: KNOWLEDGE_DB_DATABASE
+      value: "knowledge_{{ .DbSuffix }}"
+
+    - name: env.write
+      key: CACHE_STORE
+      value: "array"
+
+    - name: env.write
+      key: NODIFI_DOMAINS
+      value: "app.{{ .SiteName }}.test"
+
+    - name: env.write
+      key: AFX_DOMAINS
+      value: "afx.{{ .SiteName }}.test"
+
+    - name: env.write
+      key: INTRODUCER_PORTAL_DOMAINS
+      value: "{{ .SiteName }}.test"
+
+    - name: env.write
+      key: CUSTOMER_PORTAL_DOMAINS
+      value: "{{ .SiteName }}.test"
+
+    - name: env.write
+      key: SANCTUM_STATEFUL_DOMAINS
+      value: "*.{{ .SiteName }}.test"
+
+    - name: env.write
+      key: LOCAL_NODIFI_DOMAIN
+      value: "{{ .SiteName }}.test"
+
+    # Inject 1Password secrets into .env.testing
+    - name: bash.run
+      command: |
+        OP_VAULT="${OP_VAULT}" OP_ITEM="${OP_ITEM}" op inject -i .env.op -o .env.testing
+
+    - name: php.laravel
+      args: ["key:generate", "--show"]
+      store_as: TestingAppKey
+
+    # Write variables to .env.testing
+    - name: env.write
+      key: APP_ENV
+      value: testing
+      file: .env.testing
+
+    - name: env.write
+      key: APP_KEY
+      value: "{{ .TestingAppKey }}"
+      file: .env.testing
+
+    - name: env.write
+      key: APP_TENANT_KEY
+      value: "{{ .TestingAppKey }}"
+      file: .env.testing
+
+    - name: env.write
+      key: DB_DATABASE
+      value: "test_nodifi_{{ .DbSuffix }}"
+      file: .env.testing
+
+    - name: env.write
+      key: QUOTES_DB_DATABASE
+      value: "test_quotes_{{ .DbSuffix }}"
+      file: .env.testing
+
+    - name: env.write
+      key: KNOWLEDGE_DB_DATABASE
+      value: "test_knowledge_{{ .DbSuffix }}"
+      file: .env.testing
+
+    - name: env.write
+      key: HASHID_SALT
+      value: isnotverysecurebutfinefortesting
+      file: .env.testing
+
+    - name: env.write
+      key: DB_USERNAME
+      value: root
+      file: .env.testing
+
+    - name: env.write
+      key: DB_PASSWORD
+      value: ""
+      file: .env.testing
+
+    - name: env.write
+      key: QUOTES_DB_USERNAME
+      value: root
+      file: .env.testing
+
+    - name: env.write
+      key: QUOTES_DB_PASSWORD
+      value: ""
+      file: .env.testing
+
+    - name: env.write
+      key: KNOWLEDGE_DB_USERNAME
+      value: root
+      file: .env.testing
+
+    - name: env.write
+      key: KNOWLEDGE_DB_PASSWORD
+      value: ""
+      file: .env.testing
+
+    # Copy phpunit.xml.dist to phpunit.xml and update database variables
+    - name: bash.run
+      command: |
+        cp phpunit.xml.dist phpunit.xml
+        sed -i '' 's|<server name="DB_DATABASE" value="[^"]*"|<server name="DB_DATABASE" value="test_nodifi_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
+        sed -i '' 's|<server name="QUOTES_DB_DATABASE" value="[^"]*"|<server name="QUOTES_DB_DATABASE" value="test_quotes_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
+        sed -i '' 's|<server name="KNOWLEDGE_DB_DATABASE" value="[^"]*"|<server name="KNOWLEDGE_DB_DATABASE" value="test_knowledge_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
+
+    # Generate Passport keys (after composer install and key:generate from preset)
+    - name: php.laravel
+      args: ["passport:keys", "--force", "--quiet"]
+
+    # Run additional migrations (preset handles main migrate:fresh --seed)
+    - name: php.laravel
+      args: ["migrate:fresh", "--database=quotes", "--path=database/migrations/quotes", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["migrate:fresh", "--database=knowledge", "--path=database/migrations/knowledge", "--force", "--quiet"]
+
+    # Run additional seeders (preset runs main db:seed via migrate:fresh --seed)
+    - name: php.laravel
+      args: ["db:seed", "--class=Database\\Seeders\\PlatformsSeeder", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["db:seed", "--class=Database\\Seeders\\Tenant\\App\\AppTenantSeeder", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["db:seed", "--class=Database\\Seeders\\IntroducerPortalUserSeeder", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["db:seed", "--class=Database\\Seeders\\CustomerPortalUserSeeder", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["db:seed", "--class=Database\\Seeders\\Quotes\\QuotesSystemSeeder", "--database=quotes", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["db:seed", "--class=Database\\Seeders\\Knowledge\\HemsTableSeeder", "--database=knowledge", "--force", "--quiet"]
+
+    - name: php.laravel
+      args: ["app:generate-typescript", "--quiet"]
+
+    - name: env.read
+      key: DB_DATABASE
+      store_as: DbDatabase
+      file: .env
+
+    # Configure platform domains in database
+    - name: bash.run
+      command: |
+        mysql -u root -h 127.0.0.1 "{{ .DbDatabase }}" <<'EOSQL'
+        INSERT INTO platform_domains (platform_id, group_id, domain, created_at, updated_at) VALUES
+        ('1052472990867288064', NULL, 'app.{{ .SiteName }}.test', NOW(), NOW()),
+        ('1052473020231610368', NULL, 'afx.{{ .SiteName }}.test', NOW(), NOW()),
+        ('1052473021523456000', NULL, 'introducer.{{ .SiteName }}.test', NOW(), NOW()),
+        ('1067684405925519360', NULL, 'customer.{{ .SiteName }}.test', NOW(), NOW())
+        ON DUPLICATE KEY UPDATE updated_at=NOW();
+        EOSQL
+
+    # Use Bun instead of npm (preset handles npm at priority ~15)
+    - name: node.bun
+      args: ["install", "--linker=hoisted"]
+
+    - name: node.bun
+      args: ["run", "build"]
+
+    # Display worktree URLs
+    - name: bash.run
+      command: |
+        echo ""
+        echo "✅ Worktree scaffolding complete!"
+        echo ""
+        echo "Your worktree is now accessible at the following URLs:"
+        echo "  • Nodifi Portal:     https://app.{{ .SiteName }}.test"
+        echo "  • AFX Portal:        https://afx.{{ .SiteName }}.test"
+        echo "  • Introducer Portal: https://introducer.{{ .SiteName }}.test"
+        echo "  • Customer Portal:   https://customer.{{ .SiteName }}.test"
+        echo ""
+        echo "Databases created:"
+        echo "  • nodifi_{{ .DbSuffix }}"
+        echo "  • quotes_{{ .DbSuffix }}"
+        echo "  • knowledge_{{ .DbSuffix }}"
+        echo "  • test_nodifi_{{ .DbSuffix }}"
+        echo "  • test_quotes_{{ .DbSuffix }}"
+        echo "  • test_knowledge_{{ .DbSuffix }}"
+        echo ""
+
+cleanup:
+  steps:
+    # Clean up databases
+    - name: db.destroy

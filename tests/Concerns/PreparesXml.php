@@ -15,7 +15,7 @@ trait PreparesXml
         return (new ArrayToXml(Arr::forgetRecursive($actual, $identifier), $rootElement))
             ->dropXmlDeclaration()
             ->prettify()
-            ->toXml();
+            ->toXml(LIBXML_NOEMPTYTAG);
     }
 
     /**
@@ -29,6 +29,6 @@ trait PreparesXml
         return (new ArrayToXml(Arr::forgetRecursive($actual, $identifiers), $rootElement))
             ->dropXmlDeclaration()
             ->prettify()
-            ->toXml();
+            ->toXml(LIBXML_NOEMPTYTAG);
     }
 }

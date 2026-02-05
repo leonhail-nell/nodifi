@@ -83,7 +83,7 @@
       </Verification>
     </PersonApplicant>
   </PersonApplicants>
-  <CompanyApplicants/>
+  <CompanyApplicants></CompanyApplicants>
   <TrustApplicants>
     <TrustApplicant>
       <ApplicantIndex></ApplicantIndex>
@@ -158,7 +158,7 @@
       <TrustDeed></TrustDeed>
       <Trustees>
         <Trustee>
-          <References/>
+          <References></References>
         </Trustee>
       </Trustees>
       <TrusteesInformation></TrusteesInformation>
@@ -330,7 +330,7 @@
       </EarthMovingFinancedGood>
     </EarthMovingFinancedGoods>
   </FinancedGoods>
-  <Partnerships/>
+  <Partnerships></Partnerships>
   <LoanDetail>
     <Loans>
       <Loan>

@@ -44,7 +44,6 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
-use Illuminate\Support\Lottery;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
 use Tests\Concerns\HasQuotes;
@@ -56,14 +55,6 @@ uses(
     MocksGuzzle::class,
     HasQuotes::class,
 )->group('Calculators', 'AmortisationCalculator');
-
-beforeEach(function () {
-    Lottery::alwaysWin();
-
-    config(['features.quotes.fetch_from_lightning' => true]);
-
-    $this->beforeApplicationDestroyed(fn () => Lottery::determineResultsNormally());
-});
 
 it('creates a lender comparison', function () {
     Date::setTestNow('30-06-2024');
@@ -268,8 +259,6 @@ it('throws when attempting to create a lender comparison for a personal loan app
 })->throws(QuoteException::class);
 
 it('correctly maps a quote setting from a commercial application', function (Application $application) {
-    config(['features.quotes.fetch_from_lightning' => false]);
-
     Date::setTestNow('2024-10-31 00:00:00');
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(

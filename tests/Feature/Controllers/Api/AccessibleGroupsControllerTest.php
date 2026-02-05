@@ -10,6 +10,10 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    Group::query()->delete();
+});
+
 it('returns accessible groups for user', function (string $user): void {
     Group::factory()->create([
         'id' => 101,
@@ -60,7 +64,7 @@ it('can filter accessible groups by user', function (): void {
             'user' => $user->id,
         ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(2, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(1, $response->json()));
 });
 
 it('handles invalid user', function (): void {
@@ -82,7 +86,7 @@ it('handles invalid user', function (): void {
             'user' => 'sadfssfasdfsdgf',
         ]))
         ->assertOk()
-        ->tap(fn ($response) => $this->assertCount(3, $response->json()));
+        ->tap(fn ($response) => $this->assertCount(2, $response->json()));
 });
 
 dataset('itReturnsAccessibleGroupsForUserProvider', function () {

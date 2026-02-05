@@ -29,7 +29,7 @@ enum RiskGrade: string
 
     public static function fromCreditHistory(string $creditHistory): self
     {
-        return CreditHistory::from($creditHistory) === CreditHistory::NoInfringements ? self::Prime : self::Plus;
+        return CreditHistory::tryFrom($creditHistory) === CreditHistory::NoInfringements ? self::Prime : self::Plus;
     }
 
     public static function fromBankruptcyStatus(bool $isPreviousBankrupt): self

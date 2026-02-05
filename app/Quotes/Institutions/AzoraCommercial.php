@@ -20,7 +20,7 @@ class AzoraCommercial extends Institution implements Definitions
         $knockouts->assessLoanType($this->input->loanProduct);
         $knockouts->assessBankrupt($this->input->previousBankrupt);
         $knockouts->assessAssetAge($calc->getActualTerm());
-        $knockouts->assessCreditHistory(CreditHistory::from($this->input->creditHistory));
+        $knockouts->assessCreditHistory(CreditHistory::tryFrom($this->input->creditHistory));
         $knockouts->assessCreditScore($this->input->creditScoreRange, $calc->getMinCreditScore());
         $knockouts->assessAbn($this->input->abnRegisteredTerm);
         $knockouts->assessMaxLoanAmount($calc->getNaf(), $calc->getMaxLoanAmount());
