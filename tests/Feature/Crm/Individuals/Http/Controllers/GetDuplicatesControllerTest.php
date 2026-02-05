@@ -292,3 +292,53 @@ it('can locate duplicate individuals by multiple aspects', function () {
             )
         );
 });
+
+it('excludes archived individuals totaly from duplicate results', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = $this->resolveActor('user');
+
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup);
+
+    // Archived individual - should be ignored
+    Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->archived()
+        ->create([
+            'first_name' => 'John',
+            'middle_name' => null,
+            'preferred_name' => null,
+            'last_name' => 'Smith',
+        ]);
+
+    // Active individual - should be found
+    Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'John',
+            'middle_name' => null,
+            'preferred_name' => null,
+            'last_name' => 'Smith',
+        ]);
+
+    actingAs($broker);
+
+    getJson(
+        uri: route('api.v2.individuals.duplicates', [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has(1) // Only the active one should be found
+            ->has(0, fn (AssertableJson $json) => $json
+                ->where('name', 'John Smith')
+                ->where('isArchived', false)
+                ->etc()
+            )
+        );
+});

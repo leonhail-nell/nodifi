@@ -23,6 +23,7 @@ final readonly class CheckForDuplicates
     ): Collection {
         return $ownedByBrokerGroup
             ->individuals()
+            ->notArchived()
             ->where(fn (Builder $query) => $query
                 ->where(fn (Builder $query) => $query
                     ->whereRaw('LOWER(first_name) = ?', strtolower($firstName))
