@@ -37,7 +37,7 @@ const EditIndividualDetails = () => {
     mode: 'onBlur',
     defaultValues: {
       isSoleTrader: false,
-      introducerAgreementType: null,
+      introducerAgreementType: CrmEnumsIntroducerAgreementType.None,
       introducerCategory: null,
     },
     resolver: zodResolver(editIndividualSchema),

@@ -1,4 +1,5 @@
 import { Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { useCallback, useMemo } from 'react';
 import { Modal } from '../../constants';
 import { useArchiveIndividual, useModal } from '../../hooks';
@@ -34,14 +35,14 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
       {
         onSuccess: () => {
           addNotification({
-            title: `${name} ${individual.isArchived ? 'un-archived' : 'archived'} successfully.`,
+            title: `${name} ${t('archiveAction', { ns: 'newCrm', context: String(individual?.isArchived) })} successfully.`,
             severity: 'success',
           });
           close();
         },
         onError: () => {
           addNotification({
-            title: `Failed to ${individual.isArchived ? 'un-archived' : 'archived'} ${name}.`,
+            title: `Failed to ${t('archiveAction', { ns: 'newCrm', context: String(individual?.isArchived) })} ${name}.`,
             severity: 'error',
           });
           close();
@@ -50,13 +51,15 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
     );
   }, [individual, archiveIndividual, close, addNotification, name]);
 
+  const archiveText = t('archiveText', { ns: 'newCrm', context: String(individual?.isArchived) });
+
   return (
     <BaseDialog
       onClose={close}
       open={isOpen}
-      title={'Archive Individual?'}
+      title={`${archiveText} Individual?`}
       primaryAction={{
-        text: individual?.isArchived ? 'Un-Archive' : 'Archive',
+        text: archiveText,
         onClick: handleClickArchive,
         buttonProps: {
           variant: 'text',
@@ -74,7 +77,8 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
     >
       <Stack spacing={2}>
         <Typography>
-          Are you sure you want to {individual?.isArchived ? 'un-archive' : 'archive'} {name}?
+          Are you sure you want to {t('archiveAction', { ns: 'newCrm', context: String(individual?.isArchived) })}{' '}
+          {name}?
         </Typography>
       </Stack>
     </BaseDialog>

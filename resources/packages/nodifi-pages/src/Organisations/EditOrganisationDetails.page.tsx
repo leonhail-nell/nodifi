@@ -37,7 +37,7 @@ const EditOrganisationDetails = () => {
   const methods = useForm<EditOrganisationSchemaType>({
     mode: 'onBlur',
     defaultValues: {
-      introducerAgreementType: null,
+      introducerAgreementType: CrmEnumsIntroducerAgreementType.None,
       introducerCategory: null,
     },
     resolver: zodResolver(editOrganisationSchema),

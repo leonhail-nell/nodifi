@@ -89,7 +89,8 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
       1,
       0,
       { route: paths.individuals.create.href(), label: 'Individual', icon: PersonOutlined },
-      { route: paths.organisations.create.href(), label: 'Organisation', icon: BusinessOutlined }
+      { route: paths.organisations.create.href(), label: 'Organisation', icon: BusinessOutlined },
+      { route: paths.groups.create.href(), label: 'Groups', icon: WorkspacesOutlined }
     );
   }
 

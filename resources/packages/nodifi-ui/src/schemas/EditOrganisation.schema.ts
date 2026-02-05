@@ -46,8 +46,8 @@ export const editOrganisationSchema = z
       .optional()
       .nullable(),
     businessBackground: z.string().optional().nullable(),
-    introducerAgreementType: z.nativeEnum(CrmEnumsIntroducerAgreementType).optional().nullable(),
-    introducerCategory: z.nativeEnum(CrmEnumsIntroducerCategory).optional().nullable(),
+    introducerAgreementType: z.enum(CrmEnumsIntroducerAgreementType),
+    introducerCategory: z.enum(CrmEnumsIntroducerCategory).optional().nullable(),
     introducerOtherCategory: z.string().optional().nullable(),
     introducerPrimaryEmail: z.string().email().or(z.literal('')).optional().nullable(),
     introducerSecondaryEmail: z.string().email().or(z.literal('')).optional().nullable(),

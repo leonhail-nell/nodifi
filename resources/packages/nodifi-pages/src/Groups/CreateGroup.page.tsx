@@ -56,8 +56,8 @@ const CreateGroup = () => {
   }, [createGroup, navigate, addNotification, handleSubmit]);
 
   return (
-    <PageContainer size={'md'}>
-      <PageHeader px={2}>
+    <PageContainer size={'md'} disableGutters={false}>
+      <PageHeader>
         <PageTitle title={'Create Group'} />
       </PageHeader>
       <PageContent>

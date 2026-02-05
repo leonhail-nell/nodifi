@@ -675,5 +675,7 @@ export default {
   newCrm: {
     archiveText_false: "Archive",
     archiveText_true: "Un-Archive",
+    archiveAction_false: "archive",
+    archiveAction_true: "un-archive",
   },
 } as const;

@@ -1,6 +1,10 @@
 import { Autocomplete, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { CrmEnumsIntroducerAgreementType, CrmEnumsIntroducerCategory } from '@nodifi/types';
+import {
+  CrmEnumsIntroducerAgreementType,
+  CrmEnumsIntroducerCategory,
+  TypeOfCrmEnumsIntroducerAgreementType,
+} from '@nodifi/types';
 import { removeNonNumeric } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -30,6 +34,23 @@ export const EditIndividualDetailsForm = () => {
   const introducerAgreementTypeValue = watch('introducerAgreementType');
   const introducerCategoryValue = watch('introducerCategory');
   const abn = watch('abn');
+
+  const handleAgreementTypeChange = useCallback(
+    (value: TypeOfCrmEnumsIntroducerAgreementType) => {
+      setValue('introducerAgreementType', value);
+
+      if (value === CrmEnumsIntroducerAgreementType.None) {
+        setValue('introducerCategory', null);
+        setValue('introducerOtherCategory', '');
+        setValue('introducerPrimaryEmail', '');
+        setValue('introducerSecondaryEmail', '');
+        setValue('introducerBankAccountName', '');
+        setValue('introducerBankAccountBsb', '');
+        setValue('introducerBankAccountNumber', '');
+      }
+    },
+    [setValue]
+  );
 
   const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
     (selected) => {
@@ -314,12 +335,13 @@ export const EditIndividualDetailsForm = () => {
             <Controller
               control={control}
               name={'introducerAgreementType'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
+              render={({ field: { ref, value, ...field } }) => (
                 <Autocomplete
                   id={'introducerAgreementType'}
-                  onChange={(_, value) => onChange(value)}
+                  onChange={(_, value) => handleAgreementTypeChange(value)}
                   value={value}
-                  readOnly={introducerAgreementTypeValue === CrmEnumsIntroducerAgreementType.AFX}
+                  disableClearable
+                  disabled={introducerAgreementTypeValue === CrmEnumsIntroducerAgreementType.AFX}
                   options={Object.values(CrmEnumsIntroducerAgreementType).filter(
                     (option) => option !== CrmEnumsIntroducerAgreementType.AFX
                   )}
@@ -331,149 +353,156 @@ export const EditIndividualDetailsForm = () => {
             />
           )}
         />
-        <FieldWrapper
-          fieldId={'introducerCategory'}
-          label={'Introducer Category'}
-          error={!!errors.introducerCategory}
-          errorMessage={errors.introducerCategory?.message}
-          renderField={(error) => (
-            <Controller
-              control={control}
-              name={'introducerCategory'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={'introducerCategory'}
-                  onChange={(_, value) => onChange(value)}
-                  value={value}
-                  options={Object.values(CrmEnumsIntroducerCategory)}
-                  renderInput={(params) => (
-                    <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
-                  )}
-                />
-              )}
-            />
-          )}
-        />
-        {introducerCategoryValue === CrmEnumsIntroducerCategory.Other && (
+        {introducerAgreementTypeValue !== CrmEnumsIntroducerAgreementType.None && (
           <FieldWrapper
-            fieldId={'introducerOtherCategory'}
-            label={'Other Category'}
-            error={!!errors.introducerOtherCategory}
-            errorMessage={errors.introducerOtherCategory?.message}
-            renderField={(error, id) => <TextField {...register('introducerOtherCategory')} id={id} error={error} />}
+            fieldId={'introducerCategory'}
+            label={'Introducer Category'}
+            error={!!errors.introducerCategory}
+            errorMessage={errors.introducerCategory?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'introducerCategory'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={'introducerCategory'}
+                    onChange={(_, value) => onChange(value)}
+                    value={value}
+                    options={Object.values(CrmEnumsIntroducerCategory)}
+                    renderInput={(params) => (
+                      <TextField {...params} error={error} {...field} inputRef={ref} placeholder={''} />
+                    )}
+                  />
+                )}
+              />
+            )}
           />
         )}
+        {introducerAgreementTypeValue !== CrmEnumsIntroducerAgreementType.None &&
+          introducerCategoryValue === CrmEnumsIntroducerCategory.Other && (
+            <FieldWrapper
+              fieldId={'introducerOtherCategory'}
+              label={'Other Category'}
+              error={!!errors.introducerOtherCategory}
+              errorMessage={errors.introducerOtherCategory?.message}
+              renderField={(error, id) => <TextField {...register('introducerOtherCategory')} id={id} error={error} />}
+            />
+          )}
       </LayoutGrid>
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
-        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
-          <Typography variant={'h6'}>Accounts Information</Typography>
-        </LayoutGridItem>
-        <FieldWrapper
-          fieldId={'introducerPrimaryEmail'}
-          label={'Primary Email'}
-          error={!!errors.introducerPrimaryEmail}
-          errorMessage={errors.introducerPrimaryEmail?.message}
-          renderField={(error) => (
-            <TextField
-              slotProps={{
-                htmlInput: {
-                  autocomplete: 'off',
-                  inputMode: 'email',
-                },
-              }}
-              id={'introducerPrimaryEmail'}
-              error={error}
-              {...register('introducerPrimaryEmail')}
-            />
-          )}
-        />
-        <FieldWrapper
-          fieldId={'introducerSecondaryEmail'}
-          label={'Secondary Email'}
-          error={!!errors.introducerSecondaryEmail}
-          errorMessage={errors.introducerSecondaryEmail?.message}
-          renderField={(error) => (
-            <TextField
-              slotProps={{
-                htmlInput: {
-                  autocomplete: 'off',
-                  inputMode: 'email',
-                },
-              }}
-              id={'introducerSecondaryEmail'}
-              error={error}
-              {...register('introducerSecondaryEmail')}
-            />
-          )}
-        />
-      </LayoutGrid>
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
-        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
-          <Typography variant={'h6'}>Bank Account Details</Typography>
-          <Typography color="text.secondary">
-            Add some text describing when these details are used by the system.
-          </Typography>
-        </LayoutGridItem>
-        <FieldWrapper
-          fieldId={'introducerBankAccountName'}
-          label={'Account Name'}
-          error={!!errors.introducerBankAccountName}
-          errorMessage={errors.introducerBankAccountName?.message}
-          renderField={(error) => (
-            <TextField id={'introducerBankAccountName'} {...register('introducerBankAccountName')} error={error} />
-          )}
-        />
-        <FieldWrapper
-          fieldId={'introducerBankAccountBsb'}
-          label={'BSB'}
-          error={!!errors.introducerBankAccountBsb}
-          errorMessage={errors.introducerBankAccountBsb?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'introducerBankAccountBsb'}
-              render={({ field: { ref, onChange, ...field } }) => (
-                <NumberFormatBase
-                  error={error}
-                  id={id}
-                  customInput={TextField}
-                  format={(value) => patternFormatter(value, { format: '### ###' }).trim()}
-                  inputRef={ref}
-                  onChange={(e) => {
-                    onChange?.(removeNonNumeric(e.target.value));
-                  }}
-                  {...field}
-                />
-              )}
-            />
-          )}
-        />
-        <FieldWrapper
-          fieldId={'introducerBankAccountNumber'}
-          label={'Account Number'}
-          error={!!errors.introducerBankAccountNumber}
-          errorMessage={errors.introducerBankAccountNumber?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'introducerBankAccountNumber'}
-              render={({ field: { ref, onChange, ...field } }) => (
-                <NumberFormatBase
-                  error={error}
-                  id={id}
-                  customInput={TextField}
-                  format={(value) => patternFormatter(value, { format: '#########' }).trim()}
-                  inputRef={ref}
-                  onChange={(e) => {
-                    onChange?.(removeNonNumeric(e.target.value));
-                  }}
-                  {...field}
-                />
-              )}
-            />
-          )}
-        />
-      </LayoutGrid>
+      {introducerAgreementTypeValue !== CrmEnumsIntroducerAgreementType.None && (
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+          <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+            <Typography variant={'h6'}>Accounts Information</Typography>
+          </LayoutGridItem>
+          <FieldWrapper
+            fieldId={'introducerPrimaryEmail'}
+            label={'Primary Email'}
+            error={!!errors.introducerPrimaryEmail}
+            errorMessage={errors.introducerPrimaryEmail?.message}
+            renderField={(error) => (
+              <TextField
+                slotProps={{
+                  htmlInput: {
+                    autocomplete: 'off',
+                    inputMode: 'email',
+                  },
+                }}
+                id={'introducerPrimaryEmail'}
+                error={error}
+                {...register('introducerPrimaryEmail')}
+              />
+            )}
+          />
+          <FieldWrapper
+            fieldId={'introducerSecondaryEmail'}
+            label={'Secondary Email'}
+            error={!!errors.introducerSecondaryEmail}
+            errorMessage={errors.introducerSecondaryEmail?.message}
+            renderField={(error) => (
+              <TextField
+                slotProps={{
+                  htmlInput: {
+                    autocomplete: 'off',
+                    inputMode: 'email',
+                  },
+                }}
+                id={'introducerSecondaryEmail'}
+                error={error}
+                {...register('introducerSecondaryEmail')}
+              />
+            )}
+          />
+        </LayoutGrid>
+      )}
+      {introducerAgreementTypeValue !== CrmEnumsIntroducerAgreementType.None && (
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+          <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+            <Typography variant={'h6'}>Bank Account Details</Typography>
+            <Typography color="text.secondary">
+              Add some text describing when these details are used by the system.
+            </Typography>
+          </LayoutGridItem>
+          <FieldWrapper
+            fieldId={'introducerBankAccountName'}
+            label={'Account Name'}
+            error={!!errors.introducerBankAccountName}
+            errorMessage={errors.introducerBankAccountName?.message}
+            renderField={(error) => (
+              <TextField id={'introducerBankAccountName'} {...register('introducerBankAccountName')} error={error} />
+            )}
+          />
+          <FieldWrapper
+            fieldId={'introducerBankAccountBsb'}
+            label={'BSB'}
+            error={!!errors.introducerBankAccountBsb}
+            errorMessage={errors.introducerBankAccountBsb?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'introducerBankAccountBsb'}
+                render={({ field: { ref, onChange, ...field } }) => (
+                  <NumberFormatBase
+                    error={error}
+                    id={id}
+                    customInput={TextField}
+                    format={(value) => patternFormatter(value, { format: '### ###' }).trim()}
+                    inputRef={ref}
+                    onChange={(e) => {
+                      onChange?.(removeNonNumeric(e.target.value));
+                    }}
+                    {...field}
+                  />
+                )}
+              />
+            )}
+          />
+          <FieldWrapper
+            fieldId={'introducerBankAccountNumber'}
+            label={'Account Number'}
+            error={!!errors.introducerBankAccountNumber}
+            errorMessage={errors.introducerBankAccountNumber?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'introducerBankAccountNumber'}
+                render={({ field: { ref, onChange, ...field } }) => (
+                  <NumberFormatBase
+                    error={error}
+                    id={id}
+                    customInput={TextField}
+                    format={(value) => patternFormatter(value, { format: '#########' }).trim()}
+                    inputRef={ref}
+                    onChange={(e) => {
+                      onChange?.(removeNonNumeric(e.target.value));
+                    }}
+                    {...field}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGrid>
+      )}
       <AbnLookupDrawer onSelected={handleSelectAbn} value={abn ?? ''} />
     </Stack>
   );
