@@ -26,7 +26,7 @@ const Organisations = () => {
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
     useOrganisationsInfinite({
       filters: organisationsFilterSerializer(debouncedFilters),
-      rowsPerPage: 20,
+      rowsPerPage: 50,
     });
 
   const filterErrors = useApiValidationErrors<OrganisationsFilterErrors>(error);

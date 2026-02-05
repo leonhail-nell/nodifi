@@ -25,7 +25,7 @@ const Individuals = () => {
 
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, error } = useIndividualsInfinite({
     filters: individualsFilterSerializer(debouncedFilters),
-    rowsPerPage: 20,
+    rowsPerPage: 50,
   });
 
   const filterErrors = useApiValidationErrors<IndividualsFilterErrors>(error);

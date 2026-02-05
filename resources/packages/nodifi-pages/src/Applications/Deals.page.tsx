@@ -28,7 +28,7 @@ const Deals = () => {
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
     useApplicationsInfinite({
       filters: dealsFilterSerializer(debouncedFilters),
-      rowsPerPage: 20,
+      rowsPerPage: 50,
       view,
     });
 

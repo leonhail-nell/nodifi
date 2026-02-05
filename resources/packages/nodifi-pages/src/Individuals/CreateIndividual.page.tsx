@@ -28,7 +28,7 @@ const CreateIndividual = () => {
     defaultValues: {
       duplicatesChecked: false,
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const {

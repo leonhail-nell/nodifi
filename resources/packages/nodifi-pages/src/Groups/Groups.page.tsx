@@ -26,7 +26,7 @@ const Groups = () => {
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
     useGroupsInfinite({
       filters: groupsFilterSerializer(debouncedFilters),
-      rowsPerPage: 20,
+      rowsPerPage: 50,
     });
 
   const filterErrors = useApiValidationErrors<GroupsFilterErrors>(error);
