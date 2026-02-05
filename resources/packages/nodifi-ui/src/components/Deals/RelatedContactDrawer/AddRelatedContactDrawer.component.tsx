@@ -120,7 +120,7 @@ export const AddRelatedContactDrawer = () => {
         },
       }}
       disableContentPadding
-      size={BaseDrawerSizes.lg}
+      size={{ xs: '100%', sm: BaseDrawerSizes.lg }}
     >
       {selectedContact ? (
         <Stack sx={{ height: '100%', overflow: 'auto' }}>

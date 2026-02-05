@@ -44,8 +44,8 @@ export const RelatedContactDetails = ({
             size="small"
             onClick={() =>
               isOrganisation
-                ? navigate(organisationsPaths.organisations.organisation.home.href(contact.id))
-                : navigate(individualsPaths.individuals.individual.home.href(contact.id))
+                ? window.open(organisationsPaths.organisations.organisation.home.href(contact.id), '_blank')
+                : window.open(individualsPaths.individuals.individual.home.href(contact.id), '_blank')
             }
           >
             <OpenInNew fontSize="small" color="primary" />
