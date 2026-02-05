@@ -511,6 +511,12 @@ export { usePaginatedSmsList } from './SmsWidget/usePaginatedSmsList';
 export { useSendSms } from './SmsWidget/useSendSms';
 export { useApplicationBarSms } from './useApplicationBarSms';
 
+// Todos
+export { useCreateTodo } from './useCreateTodo';
+export { useDeleteTodo } from './useDeleteTodo';
+export { useGetTodos } from './useGetTodos';
+export { useToggleTodo } from './useToggleTodo';
+
 // Statement Of Position
 export { useCreateStatementOfPositionCalculator } from './StatementOfPosition/useCreateStatementOfPositionCalculator';
 export { useEditStatementOfPositionCalculator } from './StatementOfPosition/useEditStatementOfPositionCalculator';

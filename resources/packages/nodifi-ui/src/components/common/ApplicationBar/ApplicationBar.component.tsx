@@ -16,7 +16,7 @@ import { CrmEnumsScratchpadEntityType, TypeOfEnumsApplicationsApplicationFormTyp
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { EasingValue } from '../../../constants';
-import { useApplication, useRouteHandle } from '../../../hooks';
+import { useApplication, useCurrentUser, useRouteHandle } from '../../../hooks';
 import { useLayoutProvider } from '../../../providers';
 import { Motion } from '../Motion';
 import { ActionsContent } from './ActionsContent.component';
@@ -74,6 +74,7 @@ export const ApplicationBar = () => {
     applicationBarControl: { isApplicationBarOpen, handleOpenApplicationBar },
   } = useLayoutProvider();
   const { context } = useRouteHandle();
+  const { isNewCrm } = useCurrentUser();
   const { data: applicationData } = useApplication(application);
   const [currentTab, setCurrentTab] = useState<string>('');
   const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
@@ -99,11 +100,12 @@ export const ApplicationBar = () => {
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
         applicationBarTabs.introducer,
+        ...(isNewCrm ? [applicationBarTabs.todo] : []),
         applicationBarTabs.marketing,
         applicationBarTabs.sms,
       ],
     }),
-    [applicationData?.applicationFormType]
+    [applicationData?.applicationFormType, isNewCrm]
   );
 
   const entityType = useMemo(() => {

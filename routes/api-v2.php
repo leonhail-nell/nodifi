@@ -62,6 +62,10 @@ use App\Crm\Http\Middleware\AuthorizeScratchpadEntity;
 use App\Crm\Http\Middleware\RequireCrmAccess;
 use App\Crm\Individuals\Http\Controllers as Individuals;
 use App\Crm\Organisations\Http\Controllers as Organisations;
+use App\Crm\Todos\Http\Controllers\CreateTodoController;
+use App\Crm\Todos\Http\Controllers\DeleteTodoController;
+use App\Crm\Todos\Http\Controllers\GetTodosController;
+use App\Crm\Todos\Http\Controllers\ToggleTodoController;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\DocumentCollection\Http\Controllers\CustomerPortal as CustomerPortalDocumentCollection;
 use App\Enablement\DirectIntegrations\Http\Controllers as DirectIntegrations;
@@ -285,6 +289,13 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('/available-recipients', GetAvailableRecipientsController::class)->name('available-recipients');
                 Route::get('/templates', GetTemplatesController::class)->name('templates');
                 Route::post('/send', SendSmsMessageController::class)->name('send');
+            });
+
+            Route::middleware(RequireCrmAccess::class)->prefix('{application:guid}/todos')->name('todos.')->group(function () {
+                Route::get('/', GetTodosController::class)->name('index');
+                Route::post('/', CreateTodoController::class)->name('store');
+                Route::patch('{todo}', ToggleTodoController::class)->name('update');
+                Route::delete('{todo}', DeleteTodoController::class)->name('destroy');
             });
 
             Route::post('{application:guid}/structured-payments/populate-loan', UpdateLoanFromLoanCalculatorController::class)

@@ -10,6 +10,10 @@ export const useCurrentUser = (enabled = true) => {
     enabled: enabled,
   });
 
+  const isNewCrm = useMemo(() => {
+    return currentUser.data?.user?.defaultGroup?.crm === EnumsCrm.NewCRM;
+  }, [currentUser.data?.user?.defaultGroup?.crm]);
+
   const isMyCRM = useMemo(() => {
     return currentUser.data?.user?.defaultGroup?.crm === EnumsCrm.MyCRM;
   }, [currentUser.data?.user?.defaultGroup?.crm]);
@@ -22,5 +26,5 @@ export const useCurrentUser = (enabled = true) => {
     return !!isNodifiCRM || !!isMyCRM;
   }, [isNodifiCRM, isMyCRM]);
 
-  return { ...currentUser, isMyCRM, isNodifiCRM, isCRM };
+  return { ...currentUser, isMyCRM, isNodifiCRM, isCRM, isNewCrm };
 };

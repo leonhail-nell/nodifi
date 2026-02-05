@@ -1755,6 +1755,14 @@ class Application extends Model
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Todo, $this>
+     */
+    public function todos(): HasMany
+    {
+        return $this->hasMany(Todo::class);
+    }
+
     public function actualPartnerSplit(): Attribute
     {
         return Attribute::make(
