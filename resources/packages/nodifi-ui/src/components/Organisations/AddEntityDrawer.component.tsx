@@ -119,7 +119,10 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
   );
 
   const entityTypeOptions = useMemo(
-    () => Object.entries(NodifiEnumKindsBusiness).map(([label, value]) => ({ value, label })),
+    () =>
+      Object.entries(NodifiEnumKindsBusiness)
+        .map(([label, value]) => ({ value, label }))
+        .filter((option) => option.value !== NodifiEnumKindsBusiness.Business),
     []
   );
 
@@ -219,7 +222,7 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
               />
               <FieldWrapper
                 fieldId={'entityType'}
-                label={'Personal Loan Reason'}
+                label={'Organisation Type'}
                 renderField={() => (
                   <Controller
                     control={control}

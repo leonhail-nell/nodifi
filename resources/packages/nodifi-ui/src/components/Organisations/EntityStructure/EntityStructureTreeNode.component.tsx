@@ -1,7 +1,13 @@
 import { Stack, Typography } from '@mui/material';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
-import { CrmEnumsEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
+import {
+  CrmEnumsEntityType,
+  EnumsTrustType,
+  KeyOfNodifiEnumKindsBusiness,
+  NodifiEnumKindsBusiness,
+  TypeOfEnumsTrustType,
+} from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useRevalidator } from 'react-router';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';
@@ -48,9 +54,16 @@ export const EntityStructureTreeNode = (props: NodeProps<EntityStructureNodeData
     [setAddEntityData]
   );
 
+  const isTrustType = useMemo(() => {
+    return Object.values(EnumsTrustType).includes(props.data.subtitles.at(0) as TypeOfEnumsTrustType);
+  }, [props.data.subtitles]);
+
   const businessType = useMemo(
-    () => NodifiEnumKindsBusiness[props.data.subtitles.at(0) as Exclude<KeyOfNodifiEnumKindsBusiness, 'Business'>],
-    [props.data.subtitles]
+    () =>
+      isTrustType
+        ? NodifiEnumKindsBusiness.Trust
+        : NodifiEnumKindsBusiness[props.data.subtitles.at(0) as Exclude<KeyOfNodifiEnumKindsBusiness, 'Business'>],
+    [props.data.subtitles, isTrustType]
   );
 
   const hasNodeControls = useMemo(

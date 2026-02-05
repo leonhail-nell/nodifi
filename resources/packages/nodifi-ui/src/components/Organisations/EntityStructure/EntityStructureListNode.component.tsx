@@ -3,7 +3,13 @@ import ChevronRight from '@mui/icons-material/ChevronRight';
 import Delete from '@mui/icons-material/Delete';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import { Box, IconButton, List, ListItem, Stack, Theme, Typography } from '@mui/material';
-import { CrmEnumsEntityType, KeyOfNodifiEnumKindsBusiness, NodifiEnumKindsBusiness } from '@nodifi/types';
+import {
+  CrmEnumsEntityType,
+  EnumsTrustType,
+  KeyOfNodifiEnumKindsBusiness,
+  NodifiEnumKindsBusiness,
+  TypeOfEnumsTrustType,
+} from '@nodifi/types';
 import { memo, ReactNode, useCallback, useMemo, useState } from 'react';
 import { EntityStructureListViewVariant } from '../../../constants';
 import { EntityStructureNodeMenuData, TypeOfEntityStructureListViewVariant } from '../../../types';
@@ -88,9 +94,16 @@ export const EntityStructureListNode = ({
     setOpenDeleteDialog(false);
   }, [handleOnDeleteNode]);
 
+  const isTrustType = useMemo(() => {
+    return Object.values(EnumsTrustType).includes(node.subtitles.at(0) as TypeOfEnumsTrustType);
+  }, [node.subtitles]);
+
   const businessType = useMemo(
-    () => NodifiEnumKindsBusiness[node.subtitles.at(0) as Exclude<KeyOfNodifiEnumKindsBusiness, 'Business'>],
-    [node.subtitles]
+    () =>
+      isTrustType
+        ? NodifiEnumKindsBusiness.Trust
+        : NodifiEnumKindsBusiness[node.subtitles.at(0) as Exclude<KeyOfNodifiEnumKindsBusiness, 'Business'>],
+    [node.subtitles, isTrustType]
   );
 
   const hasNodeControls = useMemo(
