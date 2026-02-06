@@ -3,7 +3,7 @@
         {
             "firstname": "Nezuko",
             "lastname": "Kamado",
-            "address": "31\/266 Marion Road Netley SA 5000 Australia",
+            "address": "31\/266 Marion Road Netley SA 5000",
             "email": "nezuko@demonslayer.com",
             "type": "borrower"
         }
@@ -12,7 +12,7 @@
         {
             "firstname": "Tanjiro",
             "lastname": "Kamado",
-            "address": "31\/266 Marion Road Netley SA 5000 Australia",
+            "address": "31\/266 Marion Road Netley SA 5000",
             "email": "tanj@demonslayer.com",
             "type": "non-borrower"
         }

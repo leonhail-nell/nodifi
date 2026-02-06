@@ -144,7 +144,7 @@ it('returns the correct data in the correct format', function () {
                     'vendorContactName' => 'Mr. Foo',
                     'vendorPhone' => '0400 000 000',
                     'vendorEmail' => 'foo@cars.com',
-                    'vendorAddress' => '262 Marion Road, Netley, South Australia, Australia, 5037',
+                    'vendorAddress' => '262 Marion Road, Netley, South Australia, 5037',
                     'hin' => '234',
                     'hours' => 4,
                     'engineNumber' => '345',

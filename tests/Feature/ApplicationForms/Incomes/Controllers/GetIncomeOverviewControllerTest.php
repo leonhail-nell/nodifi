@@ -112,7 +112,7 @@ it('returns applicant with incomes', function () {
                 ->currentIncomes->{0}->employerName->toBe("Vianca's Corporation For Company")
                 ->currentIncomes->{0}->abn->toBe('12341234123')
                 ->currentIncomes->{0}->address->fullAddress->toBe(
-                    '262 Marion Road, Netley, South Australia, Australia, 5037'
+                    '262 Marion Road, Netley, South Australia, 5037'
                 )
                 ->currentIncomes->{0}->natureOfBusiness->toBe('Test Business')
                 ->currentIncomes->{0}->isGstRegistered->toBeTrue()

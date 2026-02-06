@@ -1,7 +1,7 @@
 {
     "isDraft": false,
     "invoiceToName": "John Test Doe",
-    "invoiceToAddress": "1A\/262 Marion Road, Netley, South Australia, Australia, 5000",
+    "invoiceToAddress": "1A\/262 Marion Road, Netley, South Australia, 5000",
     "invoiceToAbn": "",
     "invoiceDate": "15\/06\/2017",
     "referenceNumber": "#REF-123",
@@ -17,7 +17,7 @@
     "businessAddress1": null,
     "businessAddress2": "",
     "clientName": "John Test Doe",
-    "clientAddress": "1A\/262 Marion Road, Netley, South Australia, Australia, 5000",
+    "clientAddress": "1A\/262 Marion Road, Netley, South Australia, 5000",
     "financeType": "Chattel Mortgage \/ SSA",
     "loanTerm": "60 Months",
     "lenderReference": null,

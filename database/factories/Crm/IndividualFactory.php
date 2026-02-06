@@ -84,6 +84,13 @@ class IndividualFactory extends Factory
         ]);
     }
 
+    public function withExternalId(?string $externalId = null): self
+    {
+        return $this->state([
+            'external_id' => filled($externalId) ? $externalId : $this->faker->uuid(),
+        ]);
+    }
+
     protected function withFaker(): Generator
     {
         return \Faker\Factory::create('en_AU');

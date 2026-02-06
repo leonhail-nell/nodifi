@@ -1,0 +1,123 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Individuals\Actions;
+
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
+use App\Data\FullAddress;
+use App\Models\Application\Address;
+use App\Models\Crm\Individual;
+use App\Nodifi\Enum\Values\Country;
+use App\Values\AustralianPhoneNumber;
+use Carbon\CarbonInterface;
+
+final readonly class UpdateIndividual
+{
+    public function __invoke(
+        Individual $individual,
+        string $firstName,
+        string $lastName,
+        bool $isSoleTrader,
+        ?string $middleName = null,
+        ?string $preferredName = null,
+        ?string $phone = null,
+        ?string $email = null,
+        ?CarbonInterface $dateOfBirth = null,
+        ?FullAddress $residentialAddress = null,
+        ?FullAddress $postalAddress = null,
+        ?string $abn = null,
+        ?string $legalEntityName = null,
+        ?string $businessName = null,
+        ?FullAddress $primaryBusinessLocation = null,
+        ?string $website = null,
+        ?CarbonInterface $abnRegistrationDate = null,
+        ?CarbonInterface $gstRegistrationDate = null,
+        ?string $businessBackground = null,
+        ?IntroducerAgreementType $introducerAgreementType = null,
+        ?IntroducerCategory $introducerCategory = null,
+        ?string $introducerOtherCategory = null,
+        ?string $introducerPrimaryEmail = null,
+        ?string $introducerSecondaryEmail = null,
+        ?string $introducerBankAccountName = null,
+        ?string $introducerBankAccountBsb = null,
+        ?string $introducerBankAccountNumber = null,
+    ): Individual {
+        $individual->update([
+            'first_name' => $firstName,
+            'middle_name' => $middleName,
+            'last_name' => $lastName,
+            'preferred_name' => $preferredName,
+            'phone' => filled($phone)
+                ? AustralianPhoneNumber::make($phone)
+                : null,
+            'email' => $email,
+            'date_of_birth' => $dateOfBirth,
+            'is_sole_trader' => $isSoleTrader,
+            'abn' => $abn,
+            'legal_entity_name' => $legalEntityName,
+            'business_name' => $businessName,
+            'website' => $website,
+            'abn_registration_date' => $abnRegistrationDate,
+            'gst_registration_date' => $gstRegistrationDate,
+            'business_background' => $businessBackground,
+            'introducer_agreement_type' => $introducerAgreementType,
+            'introducer_category' => $introducerCategory,
+            'introducer_other_category' => $introducerOtherCategory,
+            'introducer_primary_email' => $introducerPrimaryEmail,
+            'introducer_secondary_email' => $introducerSecondaryEmail,
+            'introducer_bank_account_name' => $introducerBankAccountName,
+            'introducer_bank_account_bsb' => $introducerBankAccountBsb,
+            'introducer_bank_account_number' => $introducerBankAccountNumber,
+        ]);
+
+        if (filled($residentialAddress)) {
+            $residentialAddressModel = Address::updateOrCreate(
+                ['id' => $individual->residential_address_id],
+                $this->addressAttributesFromDto($residentialAddress)
+            );
+
+            $individual->residential_address_id = $residentialAddressModel->id;
+        }
+
+        if (filled($postalAddress)) {
+            $postalAddressModel = Address::updateOrCreate(
+                ['id' => $individual->postal_address_id],
+                $this->addressAttributesFromDto($postalAddress)
+            );
+
+            $individual->postal_address_id = $postalAddressModel->id;
+        }
+
+        if (filled($primaryBusinessLocation)) {
+            $primaryBusinessLocationModel = Address::updateOrCreate(
+                ['id' => $individual->primary_business_location_id],
+                $this->addressAttributesFromDto($primaryBusinessLocation)
+            );
+
+            $individual->primary_business_location_id = $primaryBusinessLocationModel->id;
+        }
+
+        $individual->save();
+
+        return $individual->refresh();
+    }
+
+    /**
+     * @return array{unit_number: ?string, street_number: ?string, street_name: ?string, street_type: ?string, suburb: ?string, state: ?string, postcode: ?string, country: ?string}
+     */
+    private function addressAttributesFromDto(FullAddress $address): array
+    {
+        return [
+            'unit_number' => $address->unitNumber,
+            'street_number' => $address->streetNumber,
+            'street_name' => $address->streetName,
+            'street_type' => $address->streetType,
+            'suburb' => $address->suburb,
+            'state' => $address->state,
+            'postcode' => $address->postcode,
+            'country' => $address->country,
+        ];
+    }
+}

@@ -9,6 +9,7 @@ use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\State;
 use App\Values\AustralianPhoneNumber;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 
@@ -36,7 +37,7 @@ it('can update an individual', function () {
             'last_name' => 'Smith',
             'email' => 'individual@example.test',
             'phone' => AustralianPhoneNumber::make('+61445786315'),
-            'date_of_birth' => Date::create(2000, 5, 14),
+            'date_of_birth' => Date::parse('2000-05-14'),
             'residential_address_id' => Address::factory()->create([
                 'street_number' => '123',
                 'street_name' => 'Test',
@@ -66,8 +67,8 @@ it('can update an individual', function () {
                 'postcode' => '5000',
             ]),
             'website' => 'https://example.com',
-            'abn_registration_date' => Date::create(2000, 7, 23),
-            'gst_registration_date' => Date::create(2010, 11, 4),
+            'abn_registration_date' => Date::parse('2000-07-23'),
+            'gst_registration_date' => Date::parse('2010-11-4'),
             'business_background' => 'Some business background',
             'introducer_agreement_type' => IntroducerAgreementType::AFX,
             'introducer_category' => IntroducerCategory::Other,
@@ -157,7 +158,7 @@ it('can update an individual', function () {
                         ->where('suburb', 'Sydney')
                         ->where('state', 'New South Wales')
                         ->where('postcode', '2000')
-                        ->where('fullAddress', '321 Name Road Sydney New South Wales 2000 Australia')
+                        ->where('fullAddress', '321 Name Road Sydney New South Wales 2000')
                         ->etc()
                 )
                 ->has(
@@ -169,7 +170,7 @@ it('can update an individual', function () {
                         ->where('suburb', 'Sydney')
                         ->where('state', 'New South Wales')
                         ->where('postcode', '2000')
-                        ->where('fullAddress', '654 Name Road Sydney New South Wales 2000 Australia')
+                        ->where('fullAddress', '654 Name Road Sydney New South Wales 2000')
                         ->etc()
                 )
                 ->where('abn', '22222222222')
@@ -184,7 +185,7 @@ it('can update an individual', function () {
                         ->where('suburb', 'Sydney')
                         ->where('state', 'New South Wales')
                         ->where('postcode', '2000')
-                        ->where('fullAddress', '987 Name Road Sydney New South Wales 2000 Australia')
+                        ->where('fullAddress', '987 Name Road Sydney New South Wales 2000')
                         ->etc()
                 )
                 ->where('website', 'https://new.example.com')
@@ -213,7 +214,7 @@ it('can update an individual', function () {
         ->preferred_name->toBe('Preferred')
         ->phone->formatted()->toBe('0400 000 000')
         ->email->toBe('updated@example.test')
-        ->date_of_birth->toEqual(Date::create(1988))
+        ->date_of_birth->toEqual(Date::parse('1988-01-01'))
         ->and($individual->residentialAddress)
         ->street_number->toBe('321')
         ->street_name->toBe('Name')
@@ -241,8 +242,8 @@ it('can update an individual', function () {
         ->postcode->toBe('2000')
         ->and($individual)
         ->website->toBe('https://new.example.com')
-        ->abn_registration_date->toEqual(Date::create(2020))
-        ->gst_registration_date->toEqual(Date::create(2020))
+        ->abn_registration_date->toEqual(Date::parse('2020-01-01'))
+        ->gst_registration_date->toEqual(Date::parse('2020-01-01'))
         ->business_background->toBe('New Business Background')
         ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
         ->introducer_category->toBe(IntroducerCategory::Accountant)

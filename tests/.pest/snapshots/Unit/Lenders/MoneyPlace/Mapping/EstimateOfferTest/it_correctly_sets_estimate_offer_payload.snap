@@ -1,5 +1,5 @@
 {
-    "address": "6 Halton Place Balcatta Western Australia 6021 Australia",
+    "address": "6 Halton Place Balcatta Western Australia 6021",
     "address_months": 18,
     "address_status": "home owner with mortgage",
     "amount": 21113,
@@ -22,7 +22,7 @@
     "no_drivers_license": false,
     "no_drivers_licence_card_number": false,
     "personal_loan_balance": 0,
-    "previous_address": "10 Bourke Street Melbourne Victoria 3000 Australia",
+    "previous_address": "10 Bourke Street Melbourne Victoria 3000",
     "previous_address_months": 86,
     "product": "unsecured",
     "purpose": "travel",

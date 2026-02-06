@@ -198,7 +198,12 @@ class Address extends Model
 
     public function getAddressLine2Attribute(): string
     {
-        return str(collect([$this->suburb, $this->state, $this->postcode, $this->country])->filter()->join(', '))
+        return str(collect([
+            $this->suburb,
+            $this->state,
+            $this->postcode,
+            Country::tryFromNull($this->country)?->isAustralia() ? '' : $this->country,
+        ])->filter()->join(', '))
             ->squish();
     }
 
@@ -218,15 +223,13 @@ class Address extends Model
 
     protected function complete(): Attribute
     {
-        return Attribute::make(
-            get: fn ($value) => trim(vsprintf('%s %s %s %s %s', [
-                $this->address_line_1,
-                $this->suburb,
-                $this->state,
-                $this->postcode,
-                $this->country,
-            ]))
-        );
+        return Attribute::get(fn () => Str::of(vsprintf('%s %s %s %s %s', [
+            $this->address_line_1,
+            $this->suburb,
+            $this->state,
+            $this->postcode,
+            Country::tryFromNull($this->country)?->isAustralia() ? '' : $this->country,
+        ]))->squish()->toString());
     }
 
     protected function streetNumber(): Attribute

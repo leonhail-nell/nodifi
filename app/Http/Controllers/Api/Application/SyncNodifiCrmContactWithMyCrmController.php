@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Application;
 
+use App\Events\NodifiCrm\ContactCreated;
+use App\Events\NodifiCrm\ContactUpdated;
 use App\Http\Requests\Api\SyncNodifiCrmContactWithMyCrmRequest;
 use App\Http\Responses\BadRequestResponse;
 use App\Http\Responses\NoContentResponse;
@@ -87,6 +89,8 @@ class SyncNodifiCrmContactWithMyCrmController
 
         $this->syncSegmentationData($person->id, $contact);
 
+        ContactCreated::dispatch($contact);
+
         return new ResourceCreatedResponse($person);
     }
 
@@ -132,6 +136,8 @@ class SyncNodifiCrmContactWithMyCrmController
         );
 
         $this->syncSegmentationData($contact->mycrmId, $contact);
+
+        ContactUpdated::dispatch($contact);
 
         return new NoContentResponse();
     }

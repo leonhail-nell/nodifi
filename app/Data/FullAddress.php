@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Models\Application as Models;
+use App\Nodifi\Enum\Values\Country;
 use Illuminate\Support\Str;
 use Stringable;
 
@@ -20,7 +21,9 @@ class FullAddress extends Data implements Stringable
         public ?string $postcode = null,
         public ?string $country = null,
         public ?string $fullAddress = null,
-    ) {}
+    ) {
+        $this->country ??= (string) Country::australia()->value;
+    }
 
     public static function fromAddressModel(Models\Address $address)
     {
@@ -58,16 +61,14 @@ class FullAddress extends Data implements Stringable
                 $this->streetNumber,
                 $this->streetName,
                 $this->streetType,
-            ])
-                ->filter(fn ($str) => filled($str))
-                ->implode(' '),
+            ])->filter(filled(...))->implode(' '),
             $this->suburb,
             $this->state,
-            $this->country,
             $this->postcode,
-        ])
-            ->filter(fn ($str) => filled($str))
-            ->implode(', ')
-        )->squish()->toString();
+            // Given the default country is Australia, we can skip it in full display.
+            Country::tryFromNull($this->country)?->isAustralia() ? '' : $this->country,
+        ])->filter(filled(...))->implode(', '))
+            ->squish()
+            ->toString();
     }
 }

@@ -6,88 +6,64 @@ namespace App\Crm\Individuals\Http\Controllers;
 
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
+use App\Crm\Individuals\Actions\UpdateIndividual;
 use App\Crm\Individuals\Data\Responses\IndividualData;
 use App\Crm\Individuals\Http\Requests\UpdateIndividualRequest;
-use App\Models\Application\Address;
+use App\Data\FullAddress;
 use App\Models\Crm\Individual;
-use App\Nodifi\Enum\Values\State;
-use App\Values\AustralianPhoneNumber;
 
 final readonly class UpdateIndividualController
 {
+    public function __construct(
+        private UpdateIndividual $updateIndividual,
+    ) {}
+
     public function __invoke(
         UpdateIndividualRequest $request,
         Individual $individual,
     ) {
-        $individual->update([
-            'first_name' => $request->input('firstName'),
-            'middle_name' => $request->input('middleName'),
-            'last_name' => $request->input('lastName'),
-            'preferred_name' => $request->input('preferredName'),
-            'phone' => $request->filled('phone')
-                ? AustralianPhoneNumber::make($request->input('phone'))
-                : null,
-            'email' => $request->input('email'),
-            'date_of_birth' => $request->date('dateOfBirth'),
-            'is_sole_trader' => $request->boolean('isSoleTrader'),
-            'abn' => $request->input('abn'),
-            'legal_entity_name' => $request->input('legalEntityName'),
-            'business_name' => $request->input('businessName'),
-            'website' => $request->input('website'),
-            'abn_registration_date' => $request->date('abnRegistrationDate'),
-            'gst_registration_date' => $request->date('gstRegistrationDate'),
-            'business_background' => $request->input('businessBackground'),
-            'introducer_agreement_type' => $request->enum('introducerAgreementType', IntroducerAgreementType::class),
-            'introducer_category' => $request->enum('introducerCategory', IntroducerCategory::class),
-            'introducer_other_category' => $request->input('introducerOtherCategory'),
-            'introducer_primary_email' => $request->input('introducerPrimaryEmail'),
-            'introducer_secondary_email' => $request->input('introducerSecondaryEmail'),
-            'introducer_bank_account_name' => $request->input('introducerBankAccountName'),
-            'introducer_bank_account_bsb' => $request->input('introducerBankAccountBsb'),
-            'introducer_bank_account_number' => $request->input('introducerBankAccountNumber'),
-        ]);
+        $updated = $this->updateIndividual->__invoke(
+            individual: $individual,
+            firstName: $request->input('firstName'),
+            middleName: $request->input('middleName'),
+            lastName: $request->input('lastName'),
+            preferredName: $request->input('preferredName'),
+            phone: $request->input('phone'),
+            email: $request->input('email'),
+            dateOfBirth: $request->date('dateOfBirth'),
+            isSoleTrader: $request->boolean('isSoleTrader'),
+            residentialAddress: $this->prepareAddressDto($request->array('residentialAddress')),
+            postalAddress: $this->prepareAddressDto($request->array('postalAddress')),
+            abn: $request->input('abn'),
+            legalEntityName: $request->input('legalEntityName'),
+            businessName: $request->input('businessName'),
+            primaryBusinessLocation: $this->prepareAddressDto($request->array('primaryBusinessLocation')),
+            website: $request->input('website'),
+            abnRegistrationDate: $request->date('abnRegistrationDate'),
+            gstRegistrationDate: $request->date('gstRegistrationDate'),
+            businessBackground: $request->input('businessBackground'),
+            introducerAgreementType: $request->enum('introducerAgreementType', IntroducerAgreementType::class),
+            introducerCategory: $request->enum('introducerCategory', IntroducerCategory::class),
+            introducerOtherCategory: $request->input('introducerOtherCategory'),
+            introducerPrimaryEmail: $request->input('introducerPrimaryEmail'),
+            introducerSecondaryEmail: $request->input('introducerSecondaryEmail'),
+            introducerBankAccountName: $request->input('introducerBankAccountName'),
+            introducerBankAccountBsb: $request->input('introducerBankAccountBsb'),
+            introducerBankAccountNumber: $request->input('introducerBankAccountNumber'),
+        );
 
-        if (! empty($request->array('residentialAddress'))) {
-            $residentialAddress = Address::updateOrCreate(
-                ['id' => $individual->residential_address_id],
-                $this->addressAttributesFromRequest($request->array('residentialAddress'))
-            );
-
-            $individual->residential_address_id = $residentialAddress->id;
-        }
-
-        if (! empty($request->array('postalAddress'))) {
-            $postalAddress = Address::updateOrCreate(
-                ['id' => $individual->postal_address_id],
-                $this->addressAttributesFromRequest($request->array('postalAddress'))
-            );
-
-            $individual->postal_address_id = $postalAddress->id;
-        }
-
-        if (! empty($request->array('primaryBusinessLocation'))) {
-            $primaryBusinessLocation = Address::updateOrCreate(
-                ['id' => $individual->primary_business_location_id],
-                $this->addressAttributesFromRequest($request->array('primaryBusinessLocation'))
-            );
-
-            $individual->primary_business_location_id = $primaryBusinessLocation->id;
-        }
-
-        $individual->save();
-
-        return IndividualData::fromIndividual($individual);
+        return IndividualData::fromIndividual($updated);
     }
 
-    private function addressAttributesFromRequest(array $address): array
+    /**
+     * Convert validated address array to FullAddress DTO
+     */
+    private function prepareAddressDto(array $address): ?FullAddress
     {
-        return [
-            'street_number' => $address['streetNumber'] ?? null,
-            'street_name' => $address['streetName'] ?? null,
-            'street_type' => $address['streetType'] ?? null,
-            'suburb' => $address['suburb'] ?? null,
-            'state' => State::tryFrom($address['state'] ?? null),
-            'postcode' => $address['postcode'] ?? null,
-        ];
+        if (empty($address)) {
+            return null;
+        }
+
+        return FullAddress::fromArray($address);
     }
 }

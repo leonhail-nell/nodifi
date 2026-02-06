@@ -59,7 +59,7 @@ it('returns the completed score seeker data correctly', function () {
         ->scorecard->equifaxId->toBe('171128-V3M2L-000DY')
         ->scorecard->scores->toHaveCount(3)
         ->fullName->toBe('John Equi Fox')
-        ->currentAddress->toBe('12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011');
+        ->currentAddress->toBe('12 4 Hunstman CTR, Pyrmont, NSW, 2011, AU');
 });
 
 it('returns score seeker data if values are missing from form request', function () {

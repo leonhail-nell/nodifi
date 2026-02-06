@@ -46,9 +46,9 @@ it('returns an owner occupied property', function () {
                 'postcode' => '5037',
                 'state' => 'South Australia',
                 'country' => 'Australia',
-                'fullAddress' => '262 Marion Road, Netley, South Australia, Australia, 5037',
+                'fullAddress' => '262 Marion Road, Netley, South Australia, 5037',
                 'addressLine1' => '262 Marion Road',
-                'addressLine2' => 'Netley, South Australia, 5037, Australia',
+                'addressLine2' => 'Netley, South Australia, 5037',
             ],
             'liabilities' => [
                 [

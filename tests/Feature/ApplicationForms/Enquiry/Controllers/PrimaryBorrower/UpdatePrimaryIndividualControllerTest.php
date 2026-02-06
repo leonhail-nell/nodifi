@@ -156,7 +156,7 @@ describe(UpdatePrimaryIndividualController::class, function () {
                     ->mobile_phone->toBe('0499999999')
                     ->email->toBe('updated@example.com')
                     ->is_sole_trader->toBeTrue()
-                    ->currentOccupancy->address->fullAddress()->toBe('456 Updated Avenue, Updatedville, Victoria, Australia, 5001');
+                    ->currentOccupancy->address->fullAddress()->toBe('456 Updated Avenue, Updatedville, Victoria, 5001');
             });
     });
 

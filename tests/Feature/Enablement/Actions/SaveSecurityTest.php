@@ -142,7 +142,7 @@ describe(SaveSecurity::class, function () {
 
         expect(SecurityFormData::fromPurchase($security))
             ->id->toBe($security->id)
-            ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, Australia, 2011');
+            ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011');
     });
 
     it('updates existing related address of security record', function () {
@@ -157,7 +157,7 @@ describe(SaveSecurity::class, function () {
 
         expect(SecurityFormData::fromPurchase($security))
             ->id->toBe($security->id)
-            ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, Australia, 2011');
+            ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011');
     });
 
     it('updates vendor details of security record', function () {
@@ -176,7 +176,7 @@ describe(SaveSecurity::class, function () {
             ->phone->toBe('0419845874')
             ->email->toBe('vendor@test.com')
             ->address->toBeInstanceOf(AddressData::class)
-            ->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, Australia, 2011');
+            ->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011');
     });
 
     it('updates security details of security record', function () {

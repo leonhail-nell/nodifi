@@ -67,7 +67,7 @@ it('returns applicants details', function () {
                 [
                     'firstname' => 'Nezuko',
                     'lastname' => 'Kamado',
-                    'address' => '31/266 Marion Road Netley SA 5000 Australia',
+                    'address' => '31/266 Marion Road Netley SA 5000',
                     'email' => 'nezuko@demonslayer.com',
                     'type' => 'borrower',
                 ],
@@ -76,7 +76,7 @@ it('returns applicants details', function () {
                 [
                     'firstname' => 'Tanjiro',
                     'lastname' => 'Kamado',
-                    'address' => '31/266 Marion Road Netley SA 5000 Australia',
+                    'address' => '31/266 Marion Road Netley SA 5000',
                     'email' => 'tanj@demonslayer.com',
                     'type' => 'non-borrower',
                 ],
@@ -144,5 +144,5 @@ it('returns correctly gets the applicant addresses', function () {
         'postcode' => '5000',
     ]);
 
-    expect($this->getApplicants($application)['borrower'][0]['address'])->toBe('31/266 Marion Road Netley SA 5000 Australia');
+    expect($this->getApplicants($application)['borrower'][0]['address'])->toBe('31/266 Marion Road Netley SA 5000');
 });

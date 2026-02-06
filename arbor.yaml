@@ -32,15 +32,25 @@ scaffold:
     - name: db.create
       args: ["--prefix", "test_knowledge"]
 
+    - name: env.read
+      key: DB_DATABASE
+      store_as: DbDatabase
+      file: .env
+
     # Inject 1Password secrets into .env
+    # Use --force to override the .env file that was created as part of Laravel preset
     - name: bash.run
       command: |
-        OP_VAULT="${OP_VAULT}" OP_ITEM="${OP_ITEM}" op inject -i .env.op -o .env
+        OP_VAULT="${OP_VAULT}" OP_ITEM="${OP_ITEM}" op inject -i .env.op -o .env --force
 
     # Write database names to .env
     - name: env.write
+      key: DB_DATABASE
+      value: "{{ .DbDatabase }}"
+
+    - name: env.write
       key: APP_NAME
-      value: "Nodifi - {{ .DbSuffix }}"
+      value: '"Nodifi - {{ .DbSuffix }}"'
 
     - name: env.write
       key: APP_TENANT_KEY
@@ -49,10 +59,6 @@ scaffold:
     - name: env.write
       key: APP_URL
       value: "https://{{ .SiteName }}.test"
-
-    - name: env.write
-      key: DB_DATABASE
-      value: "nodifi_{{ .DbSuffix }}"
 
     - name: env.write
       key: QUOTES_DB_DATABASE
@@ -91,9 +97,10 @@ scaffold:
       value: "{{ .SiteName }}.test"
 
     # Inject 1Password secrets into .env.testing
+    # Use --force, just in case it already exists
     - name: bash.run
       command: |
-        OP_VAULT="${OP_VAULT}" OP_ITEM="${OP_ITEM}" op inject -i .env.op -o .env.testing
+        OP_VAULT="${OP_VAULT}" OP_ITEM="${OP_ITEM}" op inject -i .env.op -o .env.testing --force
 
     - name: php.laravel
       args: ["key:generate", "--show"]

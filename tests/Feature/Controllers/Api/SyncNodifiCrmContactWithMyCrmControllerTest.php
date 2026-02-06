@@ -3,8 +3,12 @@
 declare(strict_types=1);
 
 use App\Enums\RequestHeader;
+use App\Events\NodifiCrm\ContactCreated;
+use App\Events\NodifiCrm\ContactUpdated;
 use App\Http\Controllers\Api\Application\SyncNodifiCrmContactWithMyCrmController;
 use App\Http\Responses\BadRequestResponse;
+use App\Models\Application\Group;
+use App\Models\Crm\Individual;
 use App\MyCRM\Enums\ContactType;
 use App\MyCRM\Enums\EntityType;
 use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
@@ -14,6 +18,7 @@ use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\UpdatePersonSegmentationRequest;
 use App\Salesforce\Enums\SalesforceObject;
 use App\User;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
@@ -24,6 +29,7 @@ use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)->group(
@@ -826,5 +832,329 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         ])->assertBadRequest()->assertJson(function (AssertableJson $json) {
             $json->where('message', 'Validation Error: LastName is required');
         });
+    });
+
+    it('dispatches ContactCreated event when creating a new person', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        Event::fake([
+            ContactCreated::class,
+        ]);
+
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000lVvn4AAC',
+                        'MyCRMID__c' => null,
+                        'Email' => 'event.test@nodifi.test',
+                        'Phone' => '',
+                        'MobilePhone' => '0498765432',
+                        'FirstName' => 'Event',
+                        'MiddleName' => 'Test',
+                        'LastName' => 'User',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                        'Owner' => [
+                            'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => (string) $brokerGroup->id,
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'personId' => 29384756,
+                'type' => ContactType::Person->value,
+            ]),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        User::factory()->active()->create([
+            'id' => 1033915807815364608,
+            'mycrm_id' => 12093487,
+        ]);
+
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000lVvn4AAC',
+            'type' => SalesforceObject::Contact->value,
+        ])->assertCreated();
+
+        Event::assertDispatched(ContactCreated::class, function ($event) {
+            return $event->contact->id === '0039200000lVvn4AAC'
+                && $event->contact->firstName === 'Event'
+                && $event->contact->lastName === 'User';
+        });
+    });
+
+    it('dispatches ContactUpdated event when updating an existing person', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        Event::fake([
+            ContactUpdated::class,
+        ]);
+
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000lVvn4AAC',
+                        'MyCRMID__c' => '102938475',
+                        'Email' => 'update.event@nodifi.test',
+                        'Phone' => '',
+                        'MobilePhone' => '0498765432',
+                        'FirstName' => 'Updated',
+                        'MiddleName' => 'Event',
+                        'LastName' => 'User',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                        'Owner' => [
+                            'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => (string) $brokerGroup->id,
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            UpdatePersonContactRequest::class => MockResponse::make(status: 204),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        User::factory()->active()->create([
+            'id' => 1033915807815364608,
+            'mycrm_id' => 12093487,
+        ]);
+
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000lVvn4AAC',
+            'type' => SalesforceObject::Contact->value,
+        ])->assertNoContent();
+
+        Event::assertDispatched(ContactUpdated::class, function ($event) {
+            return $event->contact->id === '0039200000lVvn4AAC'
+                && $event->contact->firstName === 'Updated'
+                && $event->contact->lastName === 'User';
+        });
+    });
+
+    it('does not create Individual records for NewCRM groups', function () {
+        $newCrmGroup = Group::factory()->newcrm()->create();
+
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000NEWCRM',
+                        'MyCRMID__c' => null,
+                        'Email' => 'newcrm@example.test',
+                        'Phone' => '',
+                        'MobilePhone' => '0412345678',
+                        'FirstName' => 'NewCRM',
+                        'MiddleName' => 'Test',
+                        'LastName' => 'User',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                        'Owner' => [
+                            'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => (string) $newCrmGroup->id,
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'personId' => 29384756,
+                'type' => ContactType::Person->value,
+            ]),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        User::factory()->active()->create([
+            'id' => 1033915807815364608,
+            'mycrm_id' => 12093487,
+        ]);
+
+        // MyCRM sync should succeed
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000NEWCRM',
+            'type' => SalesforceObject::Contact->value,
+        ])->assertCreated();
+
+        // But no Individual should be created
+        assertDatabaseMissing('individuals', [
+            'external_id' => '0039200000NEWCRM',
+        ]);
+    });
+
+    it('does not create Individual records for MyCRM groups', function () {
+        $myCrmGroup = Group::factory()->mycrm()->create();
+
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000MYCRM',
+                        'MyCRMID__c' => null,
+                        'Email' => 'mycrm@example.test',
+                        'Phone' => '',
+                        'MobilePhone' => '0412345678',
+                        'FirstName' => 'MyCRM',
+                        'MiddleName' => 'Test',
+                        'LastName' => 'User',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                        'Owner' => [
+                            'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => (string) $myCrmGroup->id,
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'personId' => 29384756,
+                'type' => ContactType::Person->value,
+            ]),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        User::factory()->active()->create([
+            'id' => 1033915807815364608,
+            'mycrm_id' => 12093487,
+        ]);
+
+        // MyCRM sync should succeed
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000MYCRM',
+            'type' => SalesforceObject::Contact->value,
+        ])->assertCreated();
+
+        // But no Individual should be created
+        assertDatabaseMissing('individuals', [
+            'external_id' => '0039200000MYCRM',
+        ]);
+    });
+
+    it('creates Individual records for NodifiCRM groups', function () {
+        $nodifiCrmGroup = Group::factory()->nodifiCrm()->create();
+
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000NODIFICRM',
+                        'MyCRMID__c' => null,
+                        'Email' => 'nodificrm@example.test',
+                        'Phone' => '',
+                        'MobilePhone' => '0412345678',
+                        'FirstName' => 'NodifiCRM',
+                        'MiddleName' => 'Test',
+                        'LastName' => 'User',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                        'Owner' => [
+                            'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => (string) $nodifiCrmGroup->id,
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'personId' => 29384756,
+                'type' => ContactType::Person->value,
+            ]),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        User::factory()->active()->create([
+            'id' => 1033915807815364608,
+            'mycrm_id' => 12093487,
+        ]);
+
+        // MyCRM sync should succeed
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000NODIFICRM',
+            'type' => SalesforceObject::Contact->value,
+        ])->assertCreated();
+
+        // AND Individual should be created
+        $individual = Individual::firstWhere('external_id', '0039200000NODIFICRM');
+
+        expect($individual)
+            ->not->toBeNull()
+            ->external_id->toBe('0039200000NODIFICRM')
+            ->first_name->toBe('NodifiCRM')
+            ->last_name->toBe('User');
     });
 });

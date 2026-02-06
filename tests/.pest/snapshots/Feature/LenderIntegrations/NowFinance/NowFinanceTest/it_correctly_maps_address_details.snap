@@ -1,6 +1,6 @@
 {
     "length_residence": 17,
-    "address": "6 Halton St, Balcatta, Western Australia, Australia, 6021",
+    "address": "6 Halton St, Balcatta, Western Australia, 6021",
     "current_unit_number": null,
     "current_street_number": "6",
     "current_street_name": "Halton",
@@ -9,7 +9,7 @@
     "current_suburb": "Balcatta",
     "current_state": "WA",
     "current_country": "australia",
-    "previous_address": "111 Haydn Road, Payneham South, South Australia, Australia, 5070",
+    "previous_address": "111 Haydn Road, Payneham South, South Australia, 5070",
     "previous_unit_number": null,
     "previous_street_number": "111",
     "previous_street_name": "Haydn",

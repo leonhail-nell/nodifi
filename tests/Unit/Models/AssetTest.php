@@ -99,7 +99,7 @@ dataset('assetDescriptionProvider', function () {
             'kind_id' => Kinds\Asset::investmentProperty()->value,
         ]],
 
-        'Property with address' => ['Investment Property (262 Marion Road Netley South Australia 5037 Australia)', fn () => [
+        'Property with address' => ['Investment Property (262 Marion Road Netley South Australia 5037)', fn () => [
             'kind_id' => Kinds\Asset::investmentProperty()->value,
             'address_id' => Address::factory()->business()->create()->id,
         ]],

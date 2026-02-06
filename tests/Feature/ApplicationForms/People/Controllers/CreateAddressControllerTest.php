@@ -280,7 +280,7 @@ describe('the create address for application form endpoint', function () {
                     ->suburb->toBe('Prospect')
                     ->postcode->toBe('5082')
                     ->state->toBe('South Australia')
-                    ->fullAddress->toBe('Unit 6/69 Bosanquet Street, Prospect, South Australia, Australia, 5082');
+                    ->fullAddress->toBe('Unit 6/69 Bosanquet Street, Prospect, South Australia, 5082');
             });
     });
 

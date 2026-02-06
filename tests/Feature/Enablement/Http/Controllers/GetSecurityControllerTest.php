@@ -95,7 +95,7 @@ it('returns the correct data in the correct format', function () {
                     'postcode' => '5037',
                     'state' => 'South Australia',
                     'country' => 'Australia',
-                    'fullAddress' => '262 Marion Road, Netley, South Australia, Australia, 5037',
+                    'fullAddress' => '262 Marion Road, Netley, South Australia, 5037',
                     'addressLine1' => '262 Marion Road',
                 ],
             ],

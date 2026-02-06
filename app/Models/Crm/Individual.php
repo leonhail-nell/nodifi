@@ -61,6 +61,7 @@ class Individual extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'external_id' => 'string',
         'is_sole_trader' => 'boolean',
         'phone' => AustralianPhoneNumber::class,
         'date_of_birth' => 'date:Y-m-d',

@@ -227,4 +227,80 @@ describe(AttachMarketingTagController::class, function () {
             ->toHaveCount(1)
             ->first()->owning_broker_group_id->toBe($this->group->id);
     });
+
+    it('returns the newly attached tag when individual already has multiple tags', function () {
+        $individual = Individual::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+        ]);
+
+        // Attach existing tags to the individual
+        $existingTag1 = MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Existing Tag 1',
+        ]);
+
+        $existingTag2 = MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Existing Tag 2',
+        ]);
+
+        $individual->marketingTags()->attach([$existingTag1->id, $existingTag2->id]);
+
+        // Attach a new tag
+        $newTag = MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'New Tag',
+        ]);
+
+        $response = postJson(route('api.v2.individuals.marketing.tags.store', $individual), [
+            'id' => $newTag->id,
+        ])
+            ->assertOk()
+            ->assertJson([
+                'id' => $newTag->id,
+                'name' => 'New Tag',
+            ]);
+
+        // Verify the individual now has all three tags
+        expect($individual->refresh()->marketingTags)->toHaveCount(3);
+
+        // Verify the response returns the newly attached tag, not one of the existing tags
+        expect($response->json('id'))->toBe($newTag->id);
+        expect($response->json('name'))->toBe('New Tag');
+    });
+
+    it('returns the newly created tag when individual already has multiple tags', function () {
+        $individual = Individual::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+        ]);
+
+        // Attach existing tags to the individual
+        $existingTag1 = MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Existing Tag 1',
+        ]);
+
+        $existingTag2 = MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Existing Tag 2',
+        ]);
+
+        $individual->marketingTags()->attach([$existingTag1->id, $existingTag2->id]);
+
+        // Create and attach a new tag by name
+        $response = postJson(route('api.v2.individuals.marketing.tags.store', $individual), [
+            'name' => 'Brand New Tag',
+        ])
+            ->assertOk()
+            ->assertJsonFragment([
+                'name' => 'Brand New Tag',
+            ]);
+
+        // Verify the individual now has all three tags
+        expect($individual->refresh()->marketingTags)->toHaveCount(3);
+
+        // Verify the response returns the newly created tag, not one of the existing tags
+        expect($response->json('name'))->toBe('Brand New Tag');
+        expect($response->json('id'))->not->toBeIn([$existingTag1->id, $existingTag2->id]);
+    });
 });

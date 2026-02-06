@@ -68,6 +68,49 @@ it('returns address line 2', function (Address $address, string $expected): void
     $this->assertEquals($expected, $address->address_line2);
 })->with('addressLine2Provider');
 
+it('omits country when australia', function () {
+    $address = Address::make([
+        'street_number' => '123',
+        'street_name' => 'Fake',
+        'street_type' => 'Street',
+        'suburb' => 'Adelaide',
+        'state' => 'SA',
+        'postcode' => '5000',
+        'country' => 'Australia',
+    ]);
+
+    $this->assertSame('123 Fake Street Adelaide SA 5000', $address->complete);
+    $this->assertSame('123 Fake Street, Adelaide, SA, 5000', $address->fullAddress());
+});
+
+it('includes country when not australia', function () {
+    $address = Address::make([
+        'street_number' => '123',
+        'street_name' => 'Fake',
+        'street_type' => 'Street',
+        'suburb' => 'Auckland',
+        'postcode' => '0600',
+        'country' => 'New Zealand',
+    ]);
+
+    $this->assertSame('123 Fake Street Auckland 0600 New Zealand', $address->complete);
+    $this->assertSame('123 Fake Street, Auckland, 0600, New Zealand', $address->fullAddress());
+});
+
+it('handles missing country', function () {
+    $address = Address::make([
+        'street_number' => '123',
+        'street_name' => 'Fake',
+        'street_type' => 'Street',
+        'suburb' => 'Auckland',
+        'postcode' => '0600',
+        'country' => null,
+    ]);
+
+    $this->assertSame('123 Fake Street Auckland 0600', $address->complete);
+    $this->assertSame('123 Fake Street, Auckland, 0600', $address->fullAddress());
+});
+
 dataset('itReturnsStreetProvider', function () {
     yield 'Happy path' => [
         new Address([
@@ -124,7 +167,7 @@ dataset('itReturnsFullAddressProvider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        '266 Marion Road, Netley, SA, Australia, 5000',
+        '266 Marion Road, Netley, SA, 5000',
     ];
 
     yield 'Empty street' => [
@@ -135,7 +178,7 @@ dataset('itReturnsFullAddressProvider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        '266, Netley, SA, Australia, 5000',
+        '266, Netley, SA, 5000',
     ];
 
     yield 'Sad' => [
@@ -230,7 +273,7 @@ dataset('completeAddressProvider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        '31/266 Marion Road Netley SA 5000 Australia',
+        '31/266 Marion Road Netley SA 5000',
     ];
 
     yield 'Address w/o unit number' => [
@@ -243,7 +286,7 @@ dataset('completeAddressProvider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        '266 Marion Road Netley SA 5000 Australia',
+        '266 Marion Road Netley SA 5000',
     ];
 
     yield 'Empty street' => [
@@ -254,7 +297,7 @@ dataset('completeAddressProvider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        '266 Netley SA 5000 Australia',
+        '266 Netley SA 5000',
     ];
 
     yield 'Empty Address' => [
@@ -286,7 +329,7 @@ dataset('addressLine2Provider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        'Netley, SA, 5000, Australia',
+        'Netley, SA, 5000',
     ];
 
     yield 'No postcode' => [
@@ -299,7 +342,7 @@ dataset('addressLine2Provider', function () {
             'country' => 'Australia',
             'postcode' => null,
         ]),
-        'Netley, SA, Australia',
+        'Netley, SA',
     ];
 
     yield 'Empty state' => [
@@ -310,7 +353,7 @@ dataset('addressLine2Provider', function () {
             'country' => 'Australia',
             'postcode' => '5000',
         ]),
-        'Netley, 5000, Australia',
+        'Netley, 5000',
     ];
 
     yield 'Empty Address' => [

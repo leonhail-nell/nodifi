@@ -80,7 +80,7 @@ it('returns the score seeker correctly', function () {
         ->toMatchSnapshot()
         ->and($body)
         ->id->toBe($body['id'])
-        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011')
+        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, 2011, AU')
         ->reportType->toBe(ReportType::ScoreSeeker->value)
         ->status->toBe(Status::Pending->value)
         ->success->toBeNull()
@@ -279,7 +279,7 @@ it('returns request fields correctly', function () {
         ->success->toBeNull()
         ->failure->toBeNull()
         ->equifaxId->toBeNull()
-        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011');
+        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, 2011, AU');
 
     $equifaxRecord = EquifaxReport::find($body['id']);
 

@@ -98,7 +98,7 @@ describe('the get application enquiry endpoint', function () {
                     ->personalDetails->fullName->toBe('Joey Joe Joe')
                     ->personalDetails->phone->toBe('0411 222 333')
                     ->personalDetails->email->toBe('joey@joejoe.com')
-                    ->personalDetails->address->fullAddress->toBe('262 Marion Road, Netley, South Australia, Australia, 5037')
+                    ->personalDetails->address->fullAddress->toBe('262 Marion Road, Netley, South Australia, 5037')
                     ->and($this->application)
                     ->people->filter->isKeyContact()
                     ->toHaveCount(1);

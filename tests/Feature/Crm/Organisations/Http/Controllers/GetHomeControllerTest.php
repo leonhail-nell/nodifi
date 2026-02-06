@@ -252,7 +252,7 @@ it('can get organisation data', function () {
             )
             ->where('activeLoans', 1)
             ->where('phone', '0445 786 315')
-            ->where('address', '456 Test Street, Adelaide, South Australia, Australia, 5000')
+            ->where('address', '456 Test Street, Adelaide, South Australia, 5000')
             ->where('abnRegistrationDate', '2000-07-23')
             ->where('gstRegistrationDate', '2010-11-04')
             ->where('businessBackground', '<p>html</p>')

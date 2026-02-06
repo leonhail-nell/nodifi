@@ -8,6 +8,7 @@ use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Values\AustralianPhoneNumber;
+use Carbon\CarbonInterface;
 
 final readonly class CreateIndividual
 {
@@ -24,6 +25,8 @@ final readonly class CreateIndividual
         ?string $preferredName = null,
         ?string $phone = null,
         ?string $email = null,
+        ?string $externalId = null,
+        ?CarbonInterface $dateOfBirth = null,
     ): Individual {
         $hasDuplicates = $this->checkForDuplicates->__invoke(
             ownedByBrokerGroup: $ownedByBrokerGroup,
@@ -46,6 +49,8 @@ final readonly class CreateIndividual
             'phone' => filled($phone) ? AustralianPhoneNumber::make($phone) : null,
             'email' => $email,
             'is_sole_trader' => false,
+            'external_id' => $externalId,
+            'date_of_birth' => $dateOfBirth,
         ]);
     }
 }

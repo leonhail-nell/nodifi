@@ -79,3 +79,56 @@ it('creates a duplicate individual if acknowledged', function () {
         ->display_name->toBe('John Smith')
         ->email->toBe('individual2@example.test');
 });
+
+it('creates an individual with external id', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    expect(app(CreateIndividual::class)->__invoke(
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'John',
+        lastName: 'Smith',
+        externalId: 'SF_CONTACT_123',
+    ))
+        ->toBeInstanceOf(Individual::class)
+        ->first_name->toBe('John')
+        ->last_name->toBe('Smith')
+        ->external_id->toBe('SF_CONTACT_123');
+});
+
+it('creates an individual with date of birth', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    expect(app(CreateIndividual::class)->__invoke(
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'John',
+        lastName: 'Smith',
+        dateOfBirth: Date::parse('1990-05-15'),
+    ))
+        ->toBeInstanceOf(Individual::class)
+        ->first_name->toBe('John')
+        ->last_name->toBe('Smith')
+        ->date_of_birth->toDateString()->toBe('1990-05-15');
+});
+
+it('creates an individual with both external id and date of birth', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    expect(app(CreateIndividual::class)->__invoke(
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'John',
+        lastName: 'Smith',
+        externalId: 'SF_CONTACT_456',
+        dateOfBirth: Date::parse('1985-12-25'),
+    ))
+        ->toBeInstanceOf(Individual::class)
+        ->first_name->toBe('John')
+        ->last_name->toBe('Smith')
+        ->external_id->toBe('SF_CONTACT_456')
+        ->date_of_birth->toDateString()->toBe('1985-12-25');
+});

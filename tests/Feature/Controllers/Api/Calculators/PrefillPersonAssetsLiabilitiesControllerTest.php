@@ -120,7 +120,7 @@ describe(PrefillPersonAssetsLiabilitiesController::class, function () {
                     ],
                     [
                         'asset' => [
-                            'description' => 'Investment Property (262 Marion Road Netley South Australia 5037 Australia)',
+                            'description' => 'Investment Property (262 Marion Road Netley South Australia 5037)',
                             'amount' => [
                                 'value' => 450_000.00,
                                 'currency' => '$450,000.00',
@@ -178,7 +178,7 @@ describe(PrefillPersonAssetsLiabilitiesController::class, function () {
                 expect($response->json('property'))->toMatchArray([
                     [
                         'asset' => [
-                            'description' => 'Investment Property (262 Marion Road Netley South Australia 5037 Australia)',
+                            'description' => 'Investment Property (262 Marion Road Netley South Australia 5037)',
                             'amount' => [
                                 'value' => 450_000.00,
                                 'currency' => '$450,000.00',

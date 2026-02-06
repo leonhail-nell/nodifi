@@ -530,6 +530,11 @@ class Group extends Model implements LodataReadonly
         return $this->crm === null && $this->platform === Platform::Nodifi;
     }
 
+    public function scopeNodifiCrm(Builder $query): void
+    {
+        $query->where('crm', Crm::NodifiCRM);
+    }
+
     protected function fullAddress(): Attribute
     {
         return Attribute::get(

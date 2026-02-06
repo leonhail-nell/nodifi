@@ -135,7 +135,7 @@ describe(UpdateSecurityController::class, function () {
             ->tap(
                 fn (TestResponse $response) => expect($response->json())
                     ->id->toBe($this->purchase->id)
-                    ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, Australia, 2011')
+                    ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
             );
     });
 

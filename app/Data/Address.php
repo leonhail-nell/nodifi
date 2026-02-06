@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Models\Application as Models;
+use App\Nodifi\Enum\Values\Country;
 
 class Address extends Data
 {
@@ -14,7 +15,11 @@ class Address extends Data
         public string $state,
         public string $country,
         public string $postcode,
-    ) {}
+    ) {
+        if (blank($this->country)) {
+            $this->country = (string) Country::australia()->value;
+        }
+    }
 
     public static function fromAddress(?Models\Address $address = null): ?self
     {
