@@ -8,7 +8,6 @@ import { format } from 'date-fns';
 import { forwardRef, MutableRefObject, useCallback, useMemo } from 'react';
 import { useParams } from 'react-router';
 import { DateFormat } from '../../../constants';
-import { useFeatureAccess } from '../../../hooks';
 import { InsightsThemeProvider } from '../../../themes';
 import { ActionsMenu } from '../../common/ActionsMenu.component';
 import { SplitButton } from '../../common/SplitButton.component';
@@ -27,7 +26,6 @@ export interface AddressHistoryProps {
 export const AddressHistory = forwardRef<AddressFormMethods, AddressHistoryProps>(
   ({ addresses, onAddAddress, onCopyExistingAddress, onCopyApplicantAddressHistory, onEdit, onDelete }, ref) => {
     const { application, person } = useParams();
-    const { isAccessible } = useFeatureAccess();
     const formRef = ref as MutableRefObject<AddressFormMethods | null>;
 
     const getDateText = useCallback((to?: string | null, from?: string | null, isCurrent: boolean = false) => {
@@ -95,71 +93,66 @@ export const AddressHistory = forwardRef<AddressFormMethods, AddressHistoryProps
           />
         </Stack>
 
-        {isAccessible('applicationInsights') && (
-          <InsightsThemeProvider>
-            <NodifiInsights
-              tooltip={'Address insights from Equifax Data'}
-              application={application}
-              filter={(insight) => insight?.forId === person}
-              config={[
-                {
-                  type: InsightsEnumsInsightType.Address,
-                  label: 'Address',
-                  onAccept: () => {
-                    formRef.current?.setShowManualAddress(true);
-                    onAddAddress?.();
-                  },
-                  items: [
-                    {
-                      label: 'Street Number',
-                      fieldId: 'streetNumber',
-                      onAccept: (value) =>
-                        formRef.current?.setValue('address.streetNumber', value, { shouldDirty: true }),
-                    },
-                    {
-                      label: 'Street Name',
-                      fieldId: 'streetName',
-                      onAccept: (value) =>
-                        formRef.current?.setValue('address.streetName', value, { shouldDirty: true }),
-                    },
-                    {
-                      label: 'Street Type',
-                      fieldId: 'streetType',
-                      onAccept: (value) =>
-                        formRef.current?.setValue('address.streetType', value, { shouldDirty: true }),
-                    },
-                    {
-                      label: 'Suburb',
-                      fieldId: 'suburb',
-                      onAccept: (value) => formRef.current?.setValue('address.suburb', value, { shouldDirty: true }),
-                    },
-                    {
-                      label: 'Postcode',
-                      fieldId: 'postcode',
-                      onAccept: (value) => formRef.current?.setValue('address.postcode', value, { shouldDirty: true }),
-                    },
-                    {
-                      label: 'State',
-                      fieldId: 'state',
-                      onAccept: (value) => formRef.current?.setValue('address.state', value, { shouldDirty: true }),
-                    },
-                    {
-                      label: 'First Reported',
-                      fieldId: 'firstReportedAt',
-                      onAccept: (value) =>
-                        formRef.current?.setValue('startDate', new Date(value), { shouldDirty: true }),
-                    },
-                    {
-                      label: 'Last Reported',
-                      fieldId: 'lastReportedAt',
-                      onAccept: (value) => formRef.current?.setValue('endDate', new Date(value), { shouldDirty: true }),
-                    },
-                  ],
+        <InsightsThemeProvider>
+          <NodifiInsights
+            tooltip={'Address insights from Equifax Data'}
+            application={application}
+            filter={(insight) => insight?.forId === person}
+            config={[
+              {
+                type: InsightsEnumsInsightType.Address,
+                label: 'Address',
+                onAccept: () => {
+                  formRef.current?.setShowManualAddress(true);
+                  onAddAddress?.();
                 },
-              ]}
-            />
-          </InsightsThemeProvider>
-        )}
+                items: [
+                  {
+                    label: 'Street Number',
+                    fieldId: 'streetNumber',
+                    onAccept: (value) =>
+                      formRef.current?.setValue('address.streetNumber', value, { shouldDirty: true }),
+                  },
+                  {
+                    label: 'Street Name',
+                    fieldId: 'streetName',
+                    onAccept: (value) => formRef.current?.setValue('address.streetName', value, { shouldDirty: true }),
+                  },
+                  {
+                    label: 'Street Type',
+                    fieldId: 'streetType',
+                    onAccept: (value) => formRef.current?.setValue('address.streetType', value, { shouldDirty: true }),
+                  },
+                  {
+                    label: 'Suburb',
+                    fieldId: 'suburb',
+                    onAccept: (value) => formRef.current?.setValue('address.suburb', value, { shouldDirty: true }),
+                  },
+                  {
+                    label: 'Postcode',
+                    fieldId: 'postcode',
+                    onAccept: (value) => formRef.current?.setValue('address.postcode', value, { shouldDirty: true }),
+                  },
+                  {
+                    label: 'State',
+                    fieldId: 'state',
+                    onAccept: (value) => formRef.current?.setValue('address.state', value, { shouldDirty: true }),
+                  },
+                  {
+                    label: 'First Reported',
+                    fieldId: 'firstReportedAt',
+                    onAccept: (value) => formRef.current?.setValue('startDate', new Date(value), { shouldDirty: true }),
+                  },
+                  {
+                    label: 'Last Reported',
+                    fieldId: 'lastReportedAt',
+                    onAccept: (value) => formRef.current?.setValue('endDate', new Date(value), { shouldDirty: true }),
+                  },
+                ],
+              },
+            ]}
+          />
+        </InsightsThemeProvider>
 
         <TableContainer>
           <Table id="addressHistoryTable" data-testid={'address-history-table'}>

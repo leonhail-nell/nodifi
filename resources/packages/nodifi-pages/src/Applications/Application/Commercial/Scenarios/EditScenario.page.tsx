@@ -4,7 +4,6 @@ import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheck
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import {
-  ActionButtons,
   DeleteDialog,
   EditScenarioForm,
   EditScenarioSchemaType,
@@ -23,7 +22,6 @@ import {
   editScenarioSchema,
   useAvailableBorrowers,
   useAvailableScorecards,
-  useCurrentUser,
   useDebtServicingRatios,
   useDeleteScenario,
   useModal,
@@ -41,7 +39,6 @@ import { useNavigate } from 'react-router';
 
 const EditScenario = () => {
   const { application, scenario: scenarioId } = useValidatedParams(['application', 'scenario']);
-  const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
@@ -60,8 +57,6 @@ const EditScenario = () => {
   const { mutate: updateScenario, isPending: updateScenarioLoading } = useUpdateScenario();
   const { mutate: deleteScenario } = useDeleteScenario();
   const { addNotification } = useNotifications();
-
-  const isPrimaryScenarioAccessible = useMemo(() => currentUser?.user.features.primaryScenarios, [currentUser]);
 
   const [formState, setFormState] = useState<
     Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingScorecards'>
@@ -278,19 +273,16 @@ const EditScenario = () => {
     [handleSubmit, setFormState]
   );
 
-  const pageActions = useMemo(() => {
-    const actions: ActionButtons[] = [];
-
-    if (isPrimaryScenarioAccessible) {
-      actions.push({
+  const pageActions = useMemo(
+    () => [
+      {
         label: isPrimary ? 'Update Primary Scenario' : 'Set As Primary Scenario',
         onClick: handleUpdatePrimaryScenario,
         startIcon: PlaylistAddCheckCircleOutlined,
-      });
-    }
-
-    return actions;
-  }, [handleUpdatePrimaryScenario, isPrimary, isPrimaryScenarioAccessible]);
+      },
+    ],
+    [handleUpdatePrimaryScenario, isPrimary]
+  );
 
   useEffect(() => {
     const formWatch = watch(() => {

@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\GetLenderSubmissionsController;
-use App\Features\DirectIntegrations;
-use App\Features\NewSubmitViaApi;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Models\Application\ReferralHub;
@@ -25,21 +23,6 @@ describe(GetLenderSubmissionsController::class, function () {
         getJson(route('api.v2.applications.enablement.lender-submissions.index', [
             'application' => $application->guid,
         ]))->assertUnauthorized();
-    });
-
-    it('will not allow if disabled', function () {
-        $application = Application::factory()
-            ->withActiveLenderSubmissionsNowFinance()
-            ->create([
-                'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
-            ]);
-
-        Passport::actingAs($actor);
-
-        getJson(route('api.v2.applications.enablement.lender-submissions.index', [
-            'application' => $application->guid,
-        ]))
-            ->assertForbidden();
     });
 
     it('will not allow if referring broker', function () {
@@ -66,8 +49,6 @@ describe(GetLenderSubmissionsController::class, function () {
         $user->defaultGroup->settings->canSubmitCoPilot = true;
         $user->defaultGroup->save();
 
-        $user->features()->activate(DirectIntegrations::class);
-
         Passport::actingAs($user);
 
         getJson(route('api.v2.applications.enablement.lender-submissions.index', [
@@ -82,8 +63,6 @@ describe(GetLenderSubmissionsController::class, function () {
             ->create([
                 'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
             ]);
-
-        $actor->features()->activate(NewSubmitViaApi::class);
 
         Passport::actingAs($actor);
 
@@ -107,8 +86,6 @@ describe(GetLenderSubmissionsController::class, function () {
             ->create([
                 'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
             ]);
-
-        $actor->features()->activate(NewSubmitViaApi::class);
 
         Passport::actingAs($actor);
 

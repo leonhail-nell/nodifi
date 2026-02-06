@@ -101,7 +101,7 @@ export const ActionsContent = () => {
   const { application } = useParams();
   const { bugReportUrl } = useBugReport();
   const { isCommercial, isBusiness } = useApplicationType();
-  const { isAccessible, currentUser } = useFeatureAccess();
+  const { currentUser } = useFeatureAccess();
   const { isAfx, isNodifi } = usePlatformContext();
   const { context } = useRouteHandle();
 
@@ -184,10 +184,7 @@ export const ActionsContent = () => {
     [isCommercial, applicationData?.complianceDocumentType]
   );
 
-  const showDirectIntegrations = useMemo(
-    () => isAccessible('directIntegrations') && isNodifi,
-    [isAccessible, isNodifi]
-  );
+  const showDirectIntegrations = useMemo(() => isNodifi, [isNodifi]);
 
   const showSubmitCoPilotApplication = useMemo(
     () =>

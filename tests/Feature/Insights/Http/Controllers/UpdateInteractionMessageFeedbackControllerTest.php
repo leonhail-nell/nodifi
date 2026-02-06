@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Features\NodifiInsights;
 use App\Insights\Enums\FeedbackRating;
 use App\Insights\Http\Controllers\UpdateInteractionMessageFeedbackController;
 use App\Models\Application\InsightsInteraction;
@@ -15,10 +14,6 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\putJson;
 
 uses(TenantedTestCase::class);
-
-beforeEach(function () {
-    Feature::define(NodifiInsights::class, true);
-});
 
 describe(UpdateInteractionMessageFeedbackController::class, function () {
     it('authenticates the endpoint', function () {

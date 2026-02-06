@@ -95,7 +95,6 @@ use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
 use App\Features\InternalUser;
-use App\Features\NodifiInsights;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
 use App\Http\Controllers\Api\Abr\SearchAcnController;
 use App\Http\Controllers\Api\Abr\SearchByNameController;
@@ -1091,7 +1090,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 ->name('convert-to-note');
         });
 
-    Route::middleware(EnsureFeaturesAreActive::using(NodifiInsights::class))->prefix('insights')->name('insights.')->group(function () {
+    Route::prefix('insights')->name('insights.')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {
             Route::get('/', Insights\GetInteractionsController::class)->name('index');
             Route::post('/', Insights\CreateInteractionController::class)->name('store');

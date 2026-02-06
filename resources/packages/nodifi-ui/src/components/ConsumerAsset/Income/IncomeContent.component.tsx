@@ -4,7 +4,7 @@ import { NodifiInsights, NodifiInsightsItem } from '@nodifi/insights';
 import { InsightsEnumsInsightType, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { useFeatureAccess, useIncomes } from '../../../hooks';
+import { useIncomes } from '../../../hooks';
 import { InsightsThemeProvider } from '../../../themes';
 import { IncomeSummary } from '../../Blocks/Income/IncomeSummary.component';
 import { IncomeTable } from '../../Blocks/Income/IncomeTable.component';
@@ -14,7 +14,6 @@ export const IncomeContent = () => {
   const navigate = useNavigate();
   const { application, person } = useParams();
   const { data: incomeData, isFetching } = useIncomes(application, person, { throwOnError: true });
-  const { isAccessible } = useFeatureAccess();
 
   const showPrevious =
     incomeData?.previousIncomes.length ||
@@ -62,43 +61,41 @@ export const IncomeContent = () => {
         totalMonthlyIncome={incomeData?.totalMonthlyIncome.currency}
       />
 
-      {isAccessible('applicationInsights') && (
-        <InsightsThemeProvider>
-          <NodifiInsights
-            tooltip="Income insights from Equifax Data"
-            application={application}
-            filter={(insight) => insight?.forId === person}
-            config={[
-              {
-                type: InsightsEnumsInsightType.Employment,
-                onAccept: handleAcceptInsight,
-                items: [
-                  {
-                    fieldId: 'name',
-                    label: 'Name',
-                  },
-                  {
-                    fieldId: 'occupation',
-                    label: 'Occupation',
-                  },
-                  {
-                    fieldId: 'status',
-                    label: 'Status',
-                  },
-                  {
-                    fieldId: 'firstReportedAt',
-                    label: 'First Reported',
-                  },
-                  {
-                    fieldId: 'lastReportedAt',
-                    label: 'Last Reported',
-                  },
-                ],
-              },
-            ]}
-          />
-        </InsightsThemeProvider>
-      )}
+      <InsightsThemeProvider>
+        <NodifiInsights
+          tooltip="Income insights from Equifax Data"
+          application={application}
+          filter={(insight) => insight?.forId === person}
+          config={[
+            {
+              type: InsightsEnumsInsightType.Employment,
+              onAccept: handleAcceptInsight,
+              items: [
+                {
+                  fieldId: 'name',
+                  label: 'Name',
+                },
+                {
+                  fieldId: 'occupation',
+                  label: 'Occupation',
+                },
+                {
+                  fieldId: 'status',
+                  label: 'Status',
+                },
+                {
+                  fieldId: 'firstReportedAt',
+                  label: 'First Reported',
+                },
+                {
+                  fieldId: 'lastReportedAt',
+                  label: 'Last Reported',
+                },
+              ],
+            },
+          ]}
+        />
+      </InsightsThemeProvider>
 
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant="h5">Current Income</Typography>

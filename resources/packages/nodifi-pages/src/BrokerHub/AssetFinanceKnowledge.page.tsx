@@ -15,7 +15,6 @@ import {
   PageHeader,
   PageTitle,
   useBrokerHubContext,
-  useFeatureAccess,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -23,7 +22,6 @@ import { AssetFinanceKnowledgeNavigation } from './AssetFinanceKnowledgeNavigati
 
 const AssetFinanceKnowledgeContent = () => {
   const { parsedLenders, loanType, reset } = useBrokerHubContext();
-  const { isAccessible } = useFeatureAccess();
   const { isFullscreen, isMinimised, handleOpen, hasExistingConversation } = useKnowledgeBaseChat();
   const navigate = useNavigate();
 
@@ -40,10 +38,10 @@ const AssetFinanceKnowledgeContent = () => {
     <PageContainer size={false} disableGutters={false}>
       <Stack direction={'row'} sx={{ height: '100%' }}>
         <Stack
-          visibility={isFullscreen && isAccessible('nodifiInsights') ? 'hidden' : 'visible'}
+          visibility={isFullscreen ? 'hidden' : 'visible'}
           sx={{
             height: '100%',
-            width: isFullscreen && isAccessible('nodifiInsights') ? '0%' : '100%',
+            width: isFullscreen ? '0%' : '100%',
           }}
         >
           <PageHeader>
@@ -53,7 +51,7 @@ const AssetFinanceKnowledgeContent = () => {
                 title="LMG Asset Finance Knowledge"
               />
 
-              {isMinimised && isAccessible('nodifiInsights') && (
+              {isMinimised && (
                 <Stack sx={{ mt: 3 }}>
                   <InsightsThemeProvider>
                     <KnowledgeBaseChatFeatureButton
@@ -71,20 +69,18 @@ const AssetFinanceKnowledgeContent = () => {
           </PageContent>
         </Stack>
 
-        {isAccessible('nodifiInsights') && (
-          <Box
-            sx={{
-              minWidth: 400,
-              width: isFullscreen ? '100%' : '35%',
-              paddingLeft: isFullscreen ? 0 : 3,
-              display: isMinimised ? 'none' : 'block',
-            }}
-          >
-            <InsightsThemeProvider>
-              <AiChat />
-            </InsightsThemeProvider>
-          </Box>
-        )}
+        <Box
+          sx={{
+            minWidth: 400,
+            width: isFullscreen ? '100%' : '35%',
+            paddingLeft: isFullscreen ? 0 : 3,
+            display: isMinimised ? 'none' : 'block',
+          }}
+        >
+          <InsightsThemeProvider>
+            <AiChat />
+          </InsightsThemeProvider>
+        </Box>
       </Stack>
     </PageContainer>
   );

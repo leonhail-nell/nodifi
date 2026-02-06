@@ -2,13 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Features\NodifiInsights;
 use App\Insights\Http\Controllers\KnowledgeBaseChatController;
 use App\Models\Application\InsightsInteraction;
 use App\User;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
-use Laravel\Pennant\Feature;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -18,8 +16,6 @@ use function Tests\Helpers\mockBedrockRetrieveAndConverseResponse;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    Feature::define(NodifiInsights::class, true);
-
     Str::createRandomStringsNormally();
 });
 

@@ -27,12 +27,7 @@ it('returns the user', function () {
                 'equifax' => false,
                 'integrations' => false,
                 'internalUserFeatures' => true,
-                'newSubmitViaApi' => false,
                 'canCreateReferral' => false,
-                'primaryScenarios' => false,
-                'nodifiInsights' => false,
-                'directIntegrations' => false,
-                'applicationInsights' => false,
                 'nodifiInsightsConsole' => false,
             ],
         ]);

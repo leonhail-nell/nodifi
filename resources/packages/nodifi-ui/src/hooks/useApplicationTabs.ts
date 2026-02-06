@@ -17,11 +17,9 @@ import { usePrimaryScenario } from './CommercialLending/Scenarios/usePrimaryScen
 import { useApplication } from './useApplication';
 import { useApplicationType } from './useApplicationType';
 import { useCurrentUser } from './useCurrentUser';
-import { useFeatureAccess } from './useFeatureAccess';
 
 export const useApplicationTabs = (): DetailsTab[] => {
   const { application } = useParams();
-  const { isAccessible } = useFeatureAccess();
   const { data: applicationData, isPending } = useApplication(application);
   const { data: currentUser } = useCurrentUser();
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
@@ -74,13 +72,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
     [applicationData]
   );
 
-  const includeSubmissions = useMemo(
-    () =>
-      (isAccessible('newSubmitViaApi') || isAccessible('directIntegrations')) &&
-      applicationData &&
-      applicationData.hasLenderSubmissions,
-    [applicationData, isAccessible]
-  );
+  const includeSubmissions = useMemo(() => applicationData && applicationData.hasLenderSubmissions, [applicationData]);
 
   if (isPending) {
     return [];

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Features\NodifiInsights;
 use App\Insights\Http\Controllers\GetDefaultPromptsController;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -11,10 +10,6 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
-
-beforeEach(function () {
-    Feature::define(NodifiInsights::class, true);
-});
 
 describe(GetDefaultPromptsController::class, function () {
     it('authenticates the endpoint', function () {

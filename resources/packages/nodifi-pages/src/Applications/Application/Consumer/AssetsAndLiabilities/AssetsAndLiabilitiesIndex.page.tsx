@@ -19,7 +19,6 @@ import {
   useApplicants,
   useAssetsAndLiabilities,
   useDownloadPersonStatementOfPosition,
-  useFeatureAccess,
   useNotifications,
 } from '@nodifi/ui';
 import { startCase } from 'lodash';
@@ -38,7 +37,6 @@ const AssetsAndLiabilitiesIndex = () => {
   const { mutate: downloadPersonPdf } = useDownloadPersonStatementOfPosition();
   const { data: applicants, isSuccess: isSuccessApplicants } = useApplicants(application, { throwOnError: true });
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
-  const { isAccessible } = useFeatureAccess();
 
   const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
 
@@ -202,35 +200,33 @@ const AssetsAndLiabilitiesIndex = () => {
           </Tabs>
         </Stack>
 
-        {isAccessible('applicationInsights') && (
-          <InsightsThemeProvider>
-            <NodifiInsights
-              tooltip="Credit account insights from Equifax Data and bank statement data from Illion"
-              application={application}
-              filter={(insight) => (!isHouseholdRoutes ? insight?.forId === person : true)}
-              config={[
-                {
-                  type: InsightsEnumsInsightType.Account,
-                  onAccept: handleAcceptInsight,
-                  items: [
-                    {
-                      fieldId: 'liability',
-                    },
-                    {
-                      fieldId: 'financialInstitution',
-                    },
-                    {
-                      fieldId: 'otherFinancialInstitution',
-                    },
-                    {
-                      fieldId: 'amount',
-                    },
-                  ],
-                },
-              ]}
-            />
-          </InsightsThemeProvider>
-        )}
+        <InsightsThemeProvider>
+          <NodifiInsights
+            tooltip="Credit account insights from Equifax Data and bank statement data from Illion"
+            application={application}
+            filter={(insight) => (!isHouseholdRoutes ? insight?.forId === person : true)}
+            config={[
+              {
+                type: InsightsEnumsInsightType.Account,
+                onAccept: handleAcceptInsight,
+                items: [
+                  {
+                    fieldId: 'liability',
+                  },
+                  {
+                    fieldId: 'financialInstitution',
+                  },
+                  {
+                    fieldId: 'otherFinancialInstitution',
+                  },
+                  {
+                    fieldId: 'amount',
+                  },
+                ],
+              },
+            ]}
+          />
+        </InsightsThemeProvider>
 
         <AssetsAndLiabilitiesTable
           key={data?.id}

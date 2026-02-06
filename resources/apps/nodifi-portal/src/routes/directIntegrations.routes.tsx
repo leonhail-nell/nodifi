@@ -29,20 +29,13 @@ export const directIntegrationsRoutes = ({ queryClient }: { queryClient: QueryCl
               status: HttpStatusCode.NotFound,
             });
           }
-          const userData = await queryClient.fetchQuery<{
-            user: App.Data.UserData;
-            tenant: App.Data.TenantData;
-          }>({
-            queryKey: queryKeys.users.current,
-            queryFn: () => clientApi.get('users/current-user'),
-          });
 
           const applicationData = await queryClient.fetchQuery<App.Data.Applications.ApplicationData>({
             queryKey: queryKeys.applications.details(params.application),
             queryFn: () => clientApi.get(`applications/${params.application}`),
           });
 
-          if (!applicationData.isDirectSubmissionSupported || !userData.user.features.directIntegrations) {
+          if (!applicationData.isDirectSubmissionSupported) {
             throw new Response('Not Found', {
               status: HttpStatusCode.NotFound,
             });

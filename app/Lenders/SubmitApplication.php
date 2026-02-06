@@ -3,8 +3,6 @@
 namespace App\Lenders;
 
 use App\Enablement\Actions\CheckLenderSubmission;
-use App\Enablement\Exceptions\LenderSubmissionValidationException;
-use App\Features\NewSubmitViaApi;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -45,22 +43,6 @@ abstract class SubmitApplication extends BaseApi
         $this->lenderSubmission?->update([
             'connector_id' => $this->connector?->id,
         ]);
-
-        if ($this->authenticatedUser?->features()->active(NewSubmitViaApi::class)) {
-            try {
-                $this->checkLenderSubmission?->__invoke($this->application);
-            } catch (LenderSubmissionValidationException $e) {
-                $this->failed('Unable to build application submission request.', [
-                    'exception' => $e->getPrevious()?->getMessage() ?: '',
-                ]);
-
-                $this->lenderSubmission?->update([
-                    'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
-                ]);
-
-                throw $e;
-            }
-        }
 
         try {
             $request = $this->makeRequest();

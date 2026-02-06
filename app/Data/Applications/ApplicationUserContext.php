@@ -6,7 +6,6 @@ namespace App\Data\Applications;
 
 use App\Data\Data;
 use App\Enums\Applications\ApplicationFormType;
-use App\Features\ApplicationInsights;
 use App\Models\Application\Application;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -21,7 +20,6 @@ class ApplicationUserContext extends Data
         public bool $isBankStatementsDisabled,
         public bool $isDocumentCollectionAvailable,
         public bool $isDocumentCollectionDisabled,
-        public bool $areApplicationInsightsAvailable,
         public bool $canUpdateApplicationOwner = false,
         public bool $isChangeApplicationTypeDisabled = false,
     ) {}
@@ -39,7 +37,6 @@ class ApplicationUserContext extends Data
             isDocumentCollectionAvailable: (! $application->isCoPilot())
                 && $application->application_form_type !== ApplicationFormType::Commercial,
             isDocumentCollectionDisabled: $application->isClosed(),
-            areApplicationInsightsAvailable: $user->features()->active(ApplicationInsights::class),
             canUpdateApplicationOwner: (is_null($application->group?->crm) || $application->group->can_access_new_crm)
                 && User::query()
                     ->active()

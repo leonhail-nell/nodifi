@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Features\NodifiInsights;
 use App\Insights\Enums\FeedbackRating;
 use App\Insights\Http\Controllers\DeleteInteractionMessageFeedbackController;
 use App\Models\Application\InsightsInteraction;
@@ -14,10 +13,6 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\deleteJson;
 
 uses(TenantedTestCase::class);
-
-beforeEach(function () {
-    Feature::define(NodifiInsights::class, true);
-});
 
 describe(DeleteInteractionMessageFeedbackController::class, function () {
     it('authenticates the endpoint', function () {

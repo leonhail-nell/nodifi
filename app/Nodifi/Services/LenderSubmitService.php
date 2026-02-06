@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Features\DirectIntegrations;
 use App\Lender\Submit;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
@@ -22,12 +21,7 @@ class LenderSubmitService extends ApplicationSubmitService
 
     protected function qualify()
     {
-        /** @var \App\User $user */
-        $user = static::$request->user();
-
-        if ($user->features()->inactive(DirectIntegrations::class)) {
-            $this->checkActiveLenderSubmission();
-        }
+        //
     }
 
     protected function submit()
@@ -114,28 +108,5 @@ class LenderSubmitService extends ApplicationSubmitService
             ->withLenderSubmission($lenderSubmission)
             ->forUser(static::$request->user())
             ->now();
-    }
-
-    private function checkActiveLenderSubmission()
-    {
-        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLender(
-            $this->application->loan->actualLender
-        );
-
-        if (empty($lenderSubmission) || empty($lenderSubmission->status)) {
-            return;
-        }
-
-        abort_unless(
-            $lenderSubmission->status, // status us always expected. if there is no status, it means the submission execution broke before being able to resolve (same as fail)
-            400,
-            'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
-        );
-
-        abort_unless(
-            $lenderSubmission->status->isLenderSubmissionFailed(),
-            400,
-            'Cannot submit the application with existing active '.data_get($lenderSubmission, 'lender.name').' lender submission.'
-        );
     }
 }

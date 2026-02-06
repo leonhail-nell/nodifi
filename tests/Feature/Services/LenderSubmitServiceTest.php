@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enums\LenderSlug;
 use App\Enums\RequestHeader;
 use App\Events\Services\TriggeredService;
-use App\Features\DirectIntegrations;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
 use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as PepperSubmitCommercialApp;
@@ -46,6 +45,7 @@ beforeEach(function () {
     $this->travelTo('2022-08-29');
 
     config([
+        'app.tenant_key' => 'base64:'.base64_encode(str_repeat('a', 32)),
         'services' => [
             'now-finance' => [
                 'token-key' => 'lender submit token key',
@@ -202,38 +202,6 @@ it('can submit lender application when selected lender is inactive in lender sub
         $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
         $this->assertNull($application->submitted_to_lender_date);
     });
-});
-
-it('cannot submit lender application when selected lender is active in lender submissions', function (): void {
-    Event::fake(TriggeredService::class);
-    Bus::fake(LenderSubmitApplication::class);
-    $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
-
-    /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withActiveLenderSubmissionsNowFinance()->create();
-
-    $application->owner->ownedConnectors()->save(
-        Connector::factory()->active()->nowFinance()->make()
-    );
-
-    $existingLenderSubmission = $application->lenderSubmissions()->first();
-
-    $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertBadRequest();
-
-    $this->assertTrue(
-        $application->getActiveLenderSubmissionFromLender($lender)->is($existingLenderSubmission)
-    );
-    $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-    $this->assertNull($application->submitted_to_lender_date);
-
-    Event::assertNotDispatched(TriggeredService::class);
-    Bus::assertNotDispatched(LenderSubmitApplication::class);
 });
 
 it('cannot submit lender application when application guid is incorrect', function (): void {
@@ -1013,7 +981,6 @@ it('allows to resubmit even with existing successful submission', function (): v
     $previousLenderSubmission->application()->associate($application)->save();
 
     $user = $this->resolveActor('admin');
-    Feature::for($user)->activate(DirectIntegrations::class);
 
     $message = $this
         ->postJson(route('run-service', 'lender-submit'), [

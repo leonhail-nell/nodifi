@@ -16,7 +16,6 @@ use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
-use App\Features\ApplicationInsights;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditScoreInsight;
@@ -476,8 +475,6 @@ it('will return a complete report when the details provided have no associated f
 
 describe('insights', function () {
     beforeEach(function () {
-        Feature::for($this->user)->activate(ApplicationInsights::class);
-
         Saloon::fake([
             EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply/200055420'),
             PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Features\NodifiInsights;
 use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
@@ -15,10 +14,6 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
-
-beforeEach(function () {
-    Feature::define(NodifiInsights::class, true);
-});
 
 describe(CreateInteractionController::class, function () {
     it('authenticates the endpoint', function () {

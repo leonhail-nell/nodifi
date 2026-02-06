@@ -12,7 +12,6 @@ import {
   DateFormat,
   MinMaxCreditScoreValues,
 } from '../../../constants';
-import { useFeatureAccess } from '../../../hooks';
 import { CreditInformationSchemaType } from '../../../schemas';
 import { InsightsThemeProvider } from '../../../themes';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
@@ -23,7 +22,6 @@ import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
 export const CreditInformation = () => {
   const { application, person } = useParams();
-  const { isAccessible } = useFeatureAccess();
   const {
     formState: { errors },
     control,
@@ -55,28 +53,26 @@ export const CreditInformation = () => {
     <Stack spacing={2}>
       <Typography variant="h3">Credit Information</Typography>
 
-      {isAccessible('applicationInsights') && (
-        <InsightsThemeProvider>
-          <NodifiInsights
-            application={application}
-            filter={(insight) => insight?.forId === person}
-            config={[
-              {
-                type: InsightsEnumsInsightType.CreditScore,
-                label: 'Credit score data has automatically been applied from the latest Equifax Apply Report',
-                items: [
-                  {
-                    fieldId: 'type',
-                  },
-                  {
-                    fieldId: 'score',
-                  },
-                ],
-              },
-            ]}
-          />
-        </InsightsThemeProvider>
-      )}
+      <InsightsThemeProvider>
+        <NodifiInsights
+          application={application}
+          filter={(insight) => insight?.forId === person}
+          config={[
+            {
+              type: InsightsEnumsInsightType.CreditScore,
+              label: 'Credit score data has automatically been applied from the latest Equifax Apply Report',
+              items: [
+                {
+                  fieldId: 'type',
+                },
+                {
+                  fieldId: 'score',
+                },
+              ],
+            },
+          ]}
+        />
+      </InsightsThemeProvider>
 
       <Box>
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
