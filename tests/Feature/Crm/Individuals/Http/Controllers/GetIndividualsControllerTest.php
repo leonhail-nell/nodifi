@@ -284,3 +284,126 @@ it('can find individuals with upcoming birthdays', function () {
             ->etc()
         );
 });
+
+it('sorts by name descending', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'name',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Thomas James Miller')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Geraldine Tracy Willow')
+            ->etc()
+        );
+});
+
+it('sorts by name ascending', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'name',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('sorts by email ascending', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'email',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.email', 'geraldine.willow@individual.test')
+            ->where('data.1.email', 'john.smith@individual.test')
+            ->where('data.2.email', 'thomas.miller@individual.test')
+            ->etc()
+        );
+});
+
+it('sorts by email descending', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'email',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.email', 'thomas.miller@individual.test')
+            ->where('data.1.email', 'john.smith@individual.test')
+            ->where('data.2.email', 'geraldine.willow@individual.test')
+            ->etc()
+        );
+});
+
+it('sorts by created_at ascending', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'created_at',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Thomas James Miller')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Geraldine Tracy Willow')
+            ->etc()
+        );
+});
+
+it('sorts by created_at descending', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'created_at',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 3)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->where('data.2.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('sorting is additive to view filtering', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'view' => IndividualListView::UpcomingBirthdays,
+        'sort' => 'email',
+        'order' => 1,
+        'showArchived' => true,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 4)
+            ->where('data.0.email', 'alice.harper@individual.test')
+            ->where('data.1.email', 'geraldine.willow@individual.test')
+            ->where('data.2.email', 'john.smith@individual.test')
+            ->where('data.3.email', 'thomas.miller@individual.test')
+            ->etc()
+        );
+});
+
+it('rejects invalid sort fields', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'invalid_field',
+        'order' => 1,
+    ]))
+        ->assertUnprocessable();
+});
+
+it('requires order when sort is provided', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'sort' => 'name',
+    ]))
+        ->assertUnprocessable();
+});

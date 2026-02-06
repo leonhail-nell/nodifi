@@ -15,6 +15,7 @@ final readonly class GetIndividualsController
         GetIndividualsRequest $request,
     ) {
         $view = $request->enum('view', IndividualListView::class) ?: IndividualListView::AllIndividuals;
+        $hasSortParam = $request->has('sort');
 
         return IndividualRowData::collection(
             $request
@@ -22,22 +23,35 @@ final readonly class GetIndividualsController
                 ->defaultGroupOrFail()
                 ->individuals()
                 ->when(
-                    $view->isAllIndividuals(),
-                    // Technically ordering is meant to be by display_name, but this is an attribute, and as display_name
-                    // is composed with the first_name first, and as first_name is required, functionally, this is the same
-                    fn (Builder $query) => $query->orderBy('first_name')->orderBy('last_name')
-                )
-                ->when(
                     $view->isAllIntroducers(),
-                    // Technically ordering is meant to be by display_name, but this is an attribute, and as display_name
-                    // is composed with the first_name first, and as first_name is required, functionally, this is the same
-                    // TODO: probably need more filtering here for this view
-                    fn (Builder $query) => $query->orderBy('first_name')->orderBy('last_name')
+                    // TODO: View logic is being applied on a different PR
+                    fn (Builder $query) => $query
                 )
                 ->when(
                     $view->isUpcomingBirthdays(),
+                    fn (Builder $query) => $query->whereNotNull('date_of_birth')
+                )
+                ->when(
+                    $hasSortParam,
+                    function (Builder $query) use ($request) {
+                        $sortOrder = $request->sortOrder();
+
+                        if ($request->sortField() === 'name') {
+                            $query->orderBy('first_name', $sortOrder)->orderBy('last_name', $sortOrder);
+                        } else {
+                            $query->orderBy($request->sortField(), $sortOrder);
+                        }
+                    }
+                )
+                ->when(
+                    ! $hasSortParam && ($view->isAllIndividuals() || $view->isAllIntroducers()),
+                    fn (Builder $query) => $query->orderBy('first_name')->orderBy('last_name')
+                )
+                ->when(
+                    ! $hasSortParam && $view->isUpcomingBirthdays(),
                     fn (Builder $query) => $query->orderByRaw('EXTRACT(MONTH FROM date_of_birth) ASC, EXTRACT(DAY FROM date_of_birth) ASC')
                 )
+                // Common filters
                 ->when(
                     ! $request->boolean('showArchived'),
                     fn (Builder $query) => $query->whereNull('archived_at')
