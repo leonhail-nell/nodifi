@@ -668,17 +668,21 @@ class User extends Authenticatable implements LodataReadonly
         $platformDomain = match (true) {
             $this->isAfxUser() => $q
                 ->wherePlatformId(Platform::Afx->id())
+                ->latest()
                 ->first(),
             $this->isNodifiUser() => $q
                 ->wherePlatformId(Platform::Nodifi->id())
+                ->latest()
                 ->first(),
             $this->isCustomerPortalUser() => $q
                 ->wherePlatformId(Platform::CustomerPortal->id())
                 ->whereGroupId($this->defaultGroup?->id)
+                ->latest()
                 ->first(),
             $this->isIntroducerUser() => $q
                 ->wherePlatformId(Platform::IntroducerPortal->id())
                 ->whereGroupId($this->defaultGroup?->destination_group_id)
+                ->latest()
                 ->first(),
             default => null,
         };

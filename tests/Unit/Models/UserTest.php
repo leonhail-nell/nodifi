@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Exceptions\UserException;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
@@ -9,12 +10,15 @@ use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\Group;
+use App\Models\Application\PlatformDomain;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\travelTo;
 
 uses(
     TenantedTestCase::class,
@@ -267,13 +271,87 @@ it('returns correct platform domain for introducer user', function () {
 });
 
 it('returns correct platform domain for customer portal user', function () {
-    $customerGroup = Group::factory()->customer()->create();
+    // As part of testing setup platform domains for customer portals have already been created.
+    // However, when creating a new Group as below, if we don't explicitly set the slug, it will
+    // create a new platform domain for the new slug, which will be newer than the platform_domains
+    // created via testing setup.
+    //
+    // Explicitly set the slug so that another platform_domain is not created.
+    $customerGroup = Group::factory()->customer()->create([
+        'slug' => 'portal',
+    ]);
 
     $user = User::factory()->customer()->create([
         'default_group_id' => $customerGroup->id,
     ]);
 
     expect($user->platformDomain()->domain)->toBe('portal.customer.test');
+});
+
+it('returns the latest nodifi platform domain', function () {
+    $group = Group::factory()->nodifi()->create();
+
+    $user = User::factory()->nodifi()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    travelTo('+1 second');
+
+    PlatformDomain::create([
+        'platform_id' => Platform::Nodifi->id(),
+        'domain' => 'new-nodifi-domain.test',
+    ]);
+
+    expect($user->platformDomain()->domain)->toBe('new-nodifi-domain.test');
+});
+
+it('returns the latest afx domain', function () {
+    $group = Group::factory()->afx()->create();
+
+    $user = User::factory()->afx()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    travelTo('+1 second');
+
+    PlatformDomain::create([
+        'platform_id' => Platform::Afx->id(),
+        'domain' => 'new-afx-domain.test',
+    ]);
+
+    expect($user->platformDomain()->domain)->toBe('new-afx-domain.test');
+});
+
+it('returns the latest introducer portal domain', function () {
+    $introducerGroup = Group::factory()->introducer()->create();
+
+    $user = User::factory()->introducer()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    travelTo('+1 second');
+
+    $introducerGroup->destinationGroup->forceFill([
+        'crm' => Crm::NewCRM,
+        'slug' => 'new-domain',
+    ])->save();
+
+    expect($user->platformDomain()->domain)->toBe('new-domain.introducer.test');
+});
+
+it('returns the latest customer portal domain', function () {
+    $group = Group::factory()->customer()->create();
+
+    $user = User::factory()->customer()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    travelTo('+1 second');
+
+    $group->slug = 'new-domain';
+    $group->save();
+
+    expect($user->platformDomain()->domain)->toBe('new-domain.customer.test');
 });
 
 it('will throw if the default group does not exist', function () {

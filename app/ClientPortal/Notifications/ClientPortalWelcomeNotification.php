@@ -61,6 +61,7 @@ class ClientPortalWelcomeNotification extends Notification implements ShouldQueu
     {
         $platformDomain = PlatformDomain::wherePlatformId(Platform::CustomerPortal->id())
             ->whereGroupId($this->broker->defaultGroup?->id)
+            ->latest()
             ->firstOrFail();
 
         return $this->isReturningUser
