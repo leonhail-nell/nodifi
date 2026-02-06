@@ -710,6 +710,22 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
                 Route::get('introducers', Individuals\GetIntroducersController::class)->name('introducers');
+                Route::patch('introducers/{introducerUser}', Individuals\UpdateIndividualIntroducerController::class)
+                    ->name('introducers.update')
+                    ->scopeBindings();
+                Route::post('introducers/{introducerUser}/create-account', Individuals\CreateIndividualIntroducerAccountController::class)
+                    ->name('introducers.create-account')
+                    ->scopeBindings();
+                Route::post('introducers/{introducerUser}/resend-invite', Individuals\ResendIndividualIntroducerInviteController::class)
+                    ->name('introducers.resend-invite')
+                    ->scopeBindings();
+                Route::post('introducers/{introducerUser}/disable-account', Individuals\DisableIndividualIntroducerAccountController::class)
+                    ->name('introducers.disable-account')
+                    ->scopeBindings();
+                Route::post('introducers/{introducerUser}/enable-account', Individuals\EnableIndividualIntroducerAccountController::class)
+                    ->name('introducers.enable-account')
+                    ->scopeBindings();
+
                 Route::get('relationships', Individuals\GetRelationshipsController::class)->name('relationships');
                 Route::get('relationships/applicable-relationships', Individuals\GetApplicableRelationshipsController::class)->name('relationships.applicable-relationships');
                 Route::post('relationships/add-individual', Individuals\AddIndividualRelationshipController::class)->name('relationships.add-individual');

@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 namespace App\ExternalApi\Actions;
 
+use App\Actions\Users\SendPasswordReset;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\User;
-use Illuminate\Auth\Events\PasswordResetLinkSent;
 use Illuminate\Database\Query\Builder;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 final class CreatePartnerUserAction
 {
+    public function __construct(
+        private SendPasswordReset $sendPasswordReset,
+    ) {}
+
     public function __invoke(
         Group $partner,
         string $externalId,
@@ -45,21 +48,9 @@ final class CreatePartnerUserAction
             'b2b' => 1,
         ]);
 
-        $this->sendPasswordResetNotification($user);
+        $this->sendPasswordReset->__invoke($user);
 
         return $user;
-    }
-
-    protected function sendPasswordResetNotification(User $user): void
-    {
-        /** @var \Illuminate\Auth\Passwords\PasswordBroker $broker */
-        $broker = Password::broker(config('fortify.passwords'));
-
-        $user->sendPasswordResetNotification(
-            $broker->createToken($user)
-        );
-
-        event(new PasswordResetLinkSent($user));
     }
 
     protected function ensureValidContext(Group $partner, string $externalId): void

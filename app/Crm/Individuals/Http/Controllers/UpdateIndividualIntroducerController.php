@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Individuals\Http\Controllers;
+
+use App\Crm\Individuals\Http\Requests\UpdateIndividualIntroducerRequest;
+use App\Models\Crm\Individual;
+use App\User;
+use Illuminate\Support\Facades\Gate;
+
+final readonly class UpdateIndividualIntroducerController
+{
+    public function __invoke(
+        Individual $individual,
+        User $introducerUser,
+        UpdateIndividualIntroducerRequest $request,
+    ) {
+        Gate::denyIf(
+            condition: $introducerUser->defaultGroupOrFail()->usesAfx(),
+            message: 'Cannot modify Asset Finance Exchange introducers.'
+        );
+
+        $introducerUser->userSetting()->firstOrFail()->update([
+            'introducer' => $request->boolean('introducer'),
+            'introducer_support' => $request->boolean('introducerSupport'),
+            'introducer_email' => $request->input('email'),
+            'introducer_phone' => $request->input('phone'),
+        ]);
+
+        return response()->noContent();
+    }
+}

@@ -647,3 +647,43 @@ it('can resolve if the individual is the principal agreement holder for an AFX g
             ->introducerUsers->{1}->isPrincipalAgreementHolder->toBeFalse()
         );
 });
+
+it('returns the portal status for an AFX user.', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()
+        ->afx()
+        ->create([
+            'active' => true,
+        ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'is_sole_trader' => false,
+        ]);
+
+    // The organisation must belong to the introducer group for the user to be included.
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'introducer_group_id' => $introducerGroup->id,
+        ]);
+
+    $introducerUser = User::factory()->active()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
+
+    $introducerUser->groups()->attach($introducerGroup);
+
+    actingAs($user)
+        ->getJson(route('api.v2.individuals.introducers', [
+            'individual' => $individual->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->introducerUsers->{0}->portalAccountStatus->toBe(PortalAccountStatus::AFX->value)
+        );
+});

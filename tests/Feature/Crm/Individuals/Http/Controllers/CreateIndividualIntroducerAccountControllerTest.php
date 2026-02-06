@@ -1,0 +1,254 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\Application\Group;
+use App\Models\Crm\Individual;
+use App\Notifications\AccountCreatedNotification;
+use App\Notifications\ResetPasswordNotification;
+use App\User;
+use Illuminate\Auth\Events\PasswordResetLinkSent;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Notification;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\actingAs;
+
+uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Notification::fake();
+    Event::fake();
+});
+
+it('activates an inactive user with no password and sends account creation notification', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNoContent();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(1);
+
+    Notification::assertSentTo($introducerUser, AccountCreatedNotification::class);
+    Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
+});
+
+it('activates an inactive user with password and sends password reset notification', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => 'existing-password',
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNoContent();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(1);
+
+    Notification::assertSentTo($introducerUser, ResetPasswordNotification::class);
+    Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
+});
+
+it('activates a user that is already active', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => 'existing-password',
+        'active' => true,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNoContent();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(1);
+
+    Notification::assertSentTo($introducerUser, ResetPasswordNotification::class);
+    Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
+});
+
+it('does not activate user when user is not associated with the individual', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNotFound();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(0);
+
+    Notification::assertNothingSent();
+    Event::assertNotDispatched(PasswordResetLinkSent::class);
+});
+
+it('activates user when user is associated with multiple individuals', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual1 = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $individual2 = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach([$individual1->id, $individual2->id]);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual1->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNoContent();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(1)
+        ->individuals->toHaveCount(2);
+
+    Notification::assertSentTo($introducerUser, AccountCreatedNotification::class);
+    Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
+});
+
+it('denies creating account for asset finance exchange introducers', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $afxGroup = Group::factory()->afx()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $afxGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertForbidden();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(0);
+
+    Notification::assertNothingSent();
+    Event::assertNotDispatched(PasswordResetLinkSent::class);
+});
