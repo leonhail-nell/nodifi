@@ -261,6 +261,9 @@ class QuoteController extends NodifiApiController
         );
     }
 
+    // Empty method to stop the parent method being called but we still want init() to be called
+    protected function getAuthToken() {}
+
     private function handleSettings($application)
     {
         $result = $this->nodResponse['data']['attributes']['output'];
