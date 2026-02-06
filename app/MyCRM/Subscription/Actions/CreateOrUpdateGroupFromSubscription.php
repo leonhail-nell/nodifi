@@ -56,7 +56,9 @@ final readonly class CreateOrUpdateGroupFromSubscription
         $group->fill([
             'mycrm_id' => $subscription->business->inboundPartnerId,
             'abn' => $subscription->business->abn,
-            'name' => $subscription->business->partnerName,
+            'name' => $subscription->business->registeredName
+                ?: $subscription->business->partnerName
+                ?: $subscription->business->legalBusinessName,
             'phone' => $subscription->business->phone,
             'email' => $subscription->business->email,
             'legal_name' => $subscription->business->legalBusinessName,

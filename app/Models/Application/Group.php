@@ -43,6 +43,7 @@ use Illuminate\Support\Str;
  * @property string|null $external_identifier
  * @property-read string $crm_label
  * @property-read string $can_access_new_crm
+ * @property-read string $legal_name
  */
 #[
     LodataIdentifier('Groups'),
@@ -108,6 +109,7 @@ class Group extends Model implements LodataReadonly
         'credit_license_source',
         'active',
         'aggregator_upfront_split',
+        'legal_name',
     ];
 
     /** @var list<string> */
@@ -569,5 +571,13 @@ class Group extends Model implements LodataReadonly
                 default => null,
             },
         );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function legalName(): Attribute
+    {
+        return Attribute::get(fn (?string $legalName) => $legalName ?: $this->name);
     }
 }

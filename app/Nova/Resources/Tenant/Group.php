@@ -45,7 +45,7 @@ class Group extends Resource
     public static $title = 'name';
 
     public static $search = [
-        'id', 'name', 'mycrm_id', 'abn', 'phone', 'email',
+        'id', 'name', 'legal_name', 'mycrm_id', 'abn', 'phone', 'email',
     ];
 
     /**
@@ -97,6 +97,9 @@ class Group extends Resource
                 ),
 
             Text::make('Name')
+                ->sortable(),
+
+            Text::make('Legal Name')
                 ->sortable(),
 
             Text::make('Slug')

@@ -446,4 +446,24 @@ describe(Group::class, function () {
         'PSP' => [Crm::PSP],
         'MyCRM' => [Crm::MyCRM],
     ]);
+
+    it('can get the legal_name with a fallback to name', function (?string $legalName, ?string $name, ?string $expectedLegalName) {
+        $group = Group::factory()->create([
+            'legal_name' => $legalName,
+            'name' => $name,
+        ]);
+
+        expect($group->legal_name)->toBe($expectedLegalName);
+    })->with([
+        'no legal name' => [
+            null,
+            'Some Name',
+            'Some Name',
+        ],
+        'has legal name' => [
+            'Some Legal Name',
+            'Some Name',
+            'Some Legal Name',
+        ],
+    ]);
 });

@@ -52,7 +52,7 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
             'licenseeLender4' => ($licenseeLenders[3]->name ?? '') ?: null,
             'licenseeLender5' => ($licenseeLenders[4]->name ?? '') ?: null,
             'licenseeLender6' => ($licenseeLenders[5]->name ?? '') ?: null,
-            'creditRepName' => $this->creditRep->name,
+            'creditRepName' => $this->creditRep->legal_name,
             'creditRepAbn' => $this->creditRep->abn,
             'creditRepPhone' => $this->creditRep->phone,
             'creditRepAddressLine1' => $this->creditRep->address,

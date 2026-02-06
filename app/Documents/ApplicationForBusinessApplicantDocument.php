@@ -55,7 +55,7 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
         return [
             'config' => $this->config,
             'logoPath' => $this->groupDocumentLogoUrl($group),
-            'licenseeName' => $group->name ?? 'No Licencee Provided',
+            'licenseeName' => $group->legal_name ?? 'No Licencee Provided',
             'licenseeAbn' => filled($group?->abn)
                 ? Abn::make($group->abn)->formatted
                 : 'No Licensee ABN Provided',

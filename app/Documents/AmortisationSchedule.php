@@ -60,7 +60,7 @@ class AmortisationSchedule implements CanGeneratePdf, Document
             'logoPath' => $this->groupDocumentLogoUrl($group),
             'application' => $this->application,
             'calculator' => AmortisationCalculator::fromInput($input->toInput()),
-            'entityName' => $group->name ?? 'No Entity Provided',
+            'entityName' => $group?->legal_name,
             'entityAbn' => $group->abn ?? 'No Licensee ABN Provided',
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
         ];

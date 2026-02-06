@@ -22,7 +22,7 @@ final readonly class ReferralHubAgreement implements CanGeneratePdf, Document
 
     public function name(): string
     {
-        return sprintf('%s - Referral Agreement between %s and %s', $this->agreement->id, $this->agreement->referralHub->name, $this->agreement->group->name);
+        return sprintf('%s - Referral Agreement between %s and %s', $this->agreement->id, $this->agreement->referralHub->name, $this->agreement->group->legal_name);
     }
 
     public function pdfTemplate(): string
@@ -46,7 +46,7 @@ final readonly class ReferralHubAgreement implements CanGeneratePdf, Document
             'logoPath' => $this->groupDocumentLogoUrl($this->agreement->referralHub->group),
             'referralHubName' => $this->agreement->referralHub->name,
             'referralHubExecutorName' => $this->agreement->referralHub->group->referralAgreementExecutors()->first()->name,
-            'brokerGroupName' => $this->agreement->group->name,
+            'brokerGroupName' => $this->agreement->group->legal_name,
             'brokerGroupExecutorName' => $this->agreement->executedBy->name,
             'executedDate' => $this->agreement->executed_at->format('d/m/Y'),
             'renderedTerms' => new HtmlString($this->agreement->rendered_terms),

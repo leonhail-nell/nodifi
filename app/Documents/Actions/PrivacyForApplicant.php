@@ -25,7 +25,7 @@ class PrivacyForApplicant
         return PrivacyDisclosure::forApplicationApplicant(
             application: $person->application,
             applicant: $person,
-            partnerLegalEntityName: $partner->name,
+            partnerLegalEntityName: $partner->legal_name,
             partnerAbn: $partner->abn ?: 'N/A',
             partnerFullAddress: $partner->address ?: 'N/A',
             partnerPhone: $partner->phone ?: 'N/A'

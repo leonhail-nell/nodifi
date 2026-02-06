@@ -73,7 +73,7 @@ final readonly class BuildBestInterestDutyDocument
             broker: new Broker(
                 account: new Account(
                     name: $owner->name,
-                    partnerName: $application->group->name,
+                    partnerName: $application->group?->legal_name ?: 'N/A',
                     fullAddress: filled($application->group) && $application->group->full_address !== ''
                         ? $application->group->full_address
                         : 'N/A',
@@ -81,7 +81,7 @@ final readonly class BuildBestInterestDutyDocument
                     abn: $application->group->abn ?: 'N/A',
                 ),
                 creditType: '',
-                legalEntityName: $application->group->legal_name ?: $application->group->name,
+                legalEntityName: $application->group?->legal_name ?: 'N/A',
                 brandingColour: $application->group?->settings->theme->primaryColour ?: config('tenants.bid.primary_color'),
                 documentName: config('tenants.bid.document_name') ?? null,
                 logoUrl: $this->groupDocumentLogoUrl($application->group),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -15,6 +16,8 @@ use Illuminate\Support\Str;
 
 class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocument
 {
+    use RendersImages;
+
     public function __construct(
         Person $applicant,
         private Application $application,
@@ -55,6 +58,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
 
         return [
             'currentDate' => Date::now()->format('Y-m-d'),
+            'logoPath' => $this->groupDocumentLogoUrl($partner),
 
             'licenseeName' => $this->creditLicense->name,
             'licenseeAbn' => $this->creditLicense->businessNumber,
@@ -62,7 +66,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'licenseePhone' => $this->creditLicense->phone,
             'licenseeAddress' => $this->creditLicense->address,
 
-            'partnerName' => $partner->name,
+            'partnerName' => $partner->legal_name,
             'partnerAddressLine1' => $partner->address ? strtoupper($partner->address) : null,
             'partnerAddressLine2' => $partner->formatAddressLocality(),
             'partnerAbn' => $partner->abn,

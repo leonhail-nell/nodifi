@@ -80,7 +80,7 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
 
         return [
             'logoPath' => $this->groupDocumentLogoUrl($group),
-            'licenseeName' => $group->name ?? 'No Licencee Provided',
+            'licenseeName' => $group?->legal_name,
             'licenseeAbn' => filled($group?->abn)
                 ? Abn::make($group->abn)->formatted
                 : 'No Licensee ABN Provided',
