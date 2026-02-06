@@ -142,6 +142,29 @@ describe(GetScratchpadController::class, function () {
                 ScratchpadEntityType::Collections->value,
             ],
         ]);
+
+        it('returns scratchpad with todo list html containing data-checked attributes', function () {
+            $individual = Individual::factory()
+                ->ownedByBrokerGroup($this->brokerGroup)
+                ->create();
+
+            $todoListContent = '<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span>Checked item</span></label></li><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span>Unchecked item</span></label></li></ul>';
+
+            $scratchpad = $individual->getOrCreateScratchpad($this->actor);
+            $scratchpad->html_content = $todoListContent;
+            $scratchpad->save();
+
+            getJson(route('api.v2.scratchpad.show', [
+                'scratchpadEntity' => ScratchpadEntityType::Individuals->value,
+                'id' => $individual->getKey(),
+            ]))
+                ->assertOk()
+                ->tap(fn ($response) => expect($response->json())
+                    ->content->toContain('data-type="taskList"')
+                    ->content->toContain('data-checked="true"')
+                    ->content->toContain('data-checked="false"')
+                    ->content->toContain('data-type="taskItem'));
+        });
     });
 
     describe('authorisation', function () {

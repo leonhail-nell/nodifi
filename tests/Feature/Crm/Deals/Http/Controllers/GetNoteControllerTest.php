@@ -188,3 +188,30 @@ it('returns timestamps for note', function () {
             ->updatedAt->toBe('2025-11-11 00:00:00+00:00')
         );
 });
+
+it('returns note with todo list html containing data-checked attributes', function () {
+    $createdBy = User::factory()->newcrm()->create();
+    $todoListContent = '<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span>Checked item</span></label></li><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span>Unchecked item</span></label></li></ul>';
+
+    $note = Note::factory()
+        ->forApplication($this->application)
+        ->create([
+            'subject' => 'Todo List Note',
+            'html_content' => $todoListContent,
+            'created_by_id' => $createdBy->id,
+            'updated_by_id' => $createdBy->id,
+        ]);
+
+    actingAs($this->user)
+        ->getJson(route('api.v2.deals.notes.show', [
+            'application' => $this->application->guid,
+            'brokerNote' => $note->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->content->toContain('data-type="taskList"')
+            ->content->toContain('data-checked="true"')
+            ->content->toContain('data-checked="false"')
+            ->content->toContain('data-type="taskItem')
+        );
+});

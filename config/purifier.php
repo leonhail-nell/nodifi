@@ -26,10 +26,11 @@ return [
     'settings' => [
         'default' => [
             'HTML.Doctype' => 'HTML 4.01 Transitional',
-            'HTML.Allowed' => 'div,b,strong,i,em,u,a[href|title],ul,ol,li,p[style],br,span[style],img[width|height|alt|src],h1[style],h2[style],h3[style],h4[style],h5[style],h6[style]',
+            'HTML.Allowed' => 'div,b,strong,i,em,u,a[href|title],ul[data-type],ol,li[data-checked|data-type],p[style],br,span[style],img[width|height|alt|src],h1[style],h2[style],h3[style],h4[style],h5[style],h6[style],label,input[type|checked]',
             'CSS.AllowedProperties' => 'font,font-size,font-weight,font-style,font-family,text-decoration,padding-left,color,background-color,text-align',
             'AutoFormat.AutoParagraph' => false,
             'AutoFormat.RemoveEmpty' => true,
+            'Attr.EnableID' => true,
         ],
         'test' => [
             'Attr.EnableID' => 'true',
@@ -40,7 +41,7 @@ return [
         ],
         'custom_definition' => [
             'id' => 'html5-definitions',
-            'rev' => 1,
+            'rev' => 2,
             'debug' => false,
             'elements' => [
                 // http://developers.whatwg.org/sections.html
@@ -85,6 +86,19 @@ return [
                 // http://developers.whatwg.org/edits.html
                 ['ins', 'Block', 'Flow', 'Common', ['cite' => 'URI', 'datetime' => 'CDATA']],
                 ['del', 'Block', 'Flow', 'Common', ['cite' => 'URI', 'datetime' => 'CDATA']],
+
+                // Added to allow todo items to work in scratchpad
+                ['label', 'Inline', 'Inline', 'Common'],
+                ['input', 'Inline', 'Empty', 'Common', [
+                    'type' => 'Enum#checkbox',
+                    'checked' => 'Bool',
+                    'value' => 'CDATA',
+                ]],
+                // Override li to allow Flow content (including div) and tiptap todo attributes
+                ['li', 'Block', 'Flow', 'Common', [
+                    'data-checked' => 'Text',
+                    'data-type' => 'Text',
+                ]],
             ],
             'attributes' => [
                 ['iframe', 'allowfullscreen', 'Bool'],
@@ -94,6 +108,9 @@ return [
                 ['tr', 'width', 'Text'],
                 ['tr', 'height', 'Text'],
                 ['tr', 'border', 'Text'],
+
+                // Added to allow todo items to work in scratchpad
+                ['ul', 'data-type', 'Text'],
             ],
         ],
         'custom_attributes' => [

@@ -231,3 +231,22 @@ it('correctly establishes relationship with creating user', function () {
     expect($note->updatedBy)
         ->id->toBe($this->user->id);
 });
+
+it('preserves todo list html with data-checked attributes', function () {
+    $todoListContent = '<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span>Checked item</span></label></li><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span>Unchecked item</span></label></li></ul>';
+
+    actingAs($this->user)
+        ->postJson(route('api.v2.deals.notes.store', [
+            'application' => $this->application->guid,
+        ]), [
+            'subject' => 'Todo List Note',
+            'content' => $todoListContent,
+        ])
+        ->assertNoContent();
+
+    expect(Note::first()->html_content)
+        ->toContain('data-type="taskList"')
+        ->toContain('data-checked="true"')
+        ->toContain('data-checked="false"')
+        ->toContain('data-type="taskItem"');
+});

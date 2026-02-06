@@ -186,6 +186,25 @@ describe(UpdateScratchpadController::class, function () {
                 ->tap(fn () => expect($scratchpad->refresh()->html_content)
                     ->toContain('Update 2'));
         });
+
+        it('preserves todo list html with data-checked attributes', function () {
+            $individual = Individual::factory()
+                ->ownedByBrokerGroup($this->brokerGroup)
+                ->create();
+
+            $todoListContent = '<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span>Checked item</span></label></li><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span>Unchecked item</span></label></li></ul>';
+
+            patchJson(route('api.v2.scratchpad.update', [
+                'scratchpadEntity' => ScratchpadEntityType::Individuals->value,
+                'id' => $individual->getKey(),
+            ]), ['content' => $todoListContent])
+                ->assertOk()
+                ->tap(fn ($response) => expect($response->json())
+                    ->content->toContain('data-type="taskList"')
+                    ->content->toContain('data-checked="true"')
+                    ->content->toContain('data-checked="false"')
+                    ->content->toContain('data-type="taskItem'));
+        });
     });
 
     describe('authorisation', function () {
