@@ -5,10 +5,13 @@ declare(strict_types=1);
 use App\ApplicationForms\Data\Responses\PersonData;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Person;
+use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\User;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -243,4 +246,367 @@ it('does not add a person already on the loan', function () {
     expect($this->application->people)
         ->toHaveCount(1)
         ->first()->parentParts->first()->kind->id->toBe(Part::nonBorrowingSpouse()->value);
+});
+
+describe('NewCRM specific functionality', function () {
+    beforeEach(function () {
+        $group = Group::factory()->newcrm()->create();
+
+        $this->actor = User::factory()
+            ->active()
+            ->for($group, 'defaultGroup')
+            ->hasAttached($group)
+            ->create();
+
+        Passport::actingAs($this->actor);
+
+        $this->application = Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+    });
+
+    it('creates a person and linked individual', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'personalDetails' => [
+                    'firstName' => 'Yeet',
+                    'middleName' => 'Mc',
+                    'lastName' => 'Yeetface',
+                    'phone' => '0411111111',
+                    'email' => 'yeet@example.com',
+                ],
+            ]
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(PersonData::class);
+            });
+
+        expect($this->application->people->count())->toBeOne();
+
+        $person = $this->application->people->first();
+
+        expect($person)
+            ->parentParts->first()->kind->id->toBe(Part::applicant()->value)
+            ->first_name->toBe('Yeet')
+            ->middle_name->toBe('Mc')
+            ->last_name->toBe('Yeetface')
+            ->mobile_phone->toBe('0411111111')
+            ->email->toBe('yeet@example.com')
+            ->individual_id->not->toBeNull();
+
+        $individual = Individual::find($person->individual_id);
+
+        expect($individual)
+            ->first_name->toBe('Yeet')
+            ->middle_name->toBe('Mc')
+            ->last_name->toBe('Yeetface')
+            ->email->toBe('yeet@example.com')
+            ->owning_broker_group_id->toBe($this->actor->default_group_id);
+    });
+
+    it('adds an existing individual', function () {
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create([
+                'first_name' => 'Existing',
+                'last_name' => 'Individual',
+            ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => true,
+                'existingIndividual' => $individual->id,
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->first()->individual_id->toBe($individual->id);
+    });
+
+    it('requires existingContact or existingIndividual when selectExisting is true', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'selectExisting' => true,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('existingContact', 'existingIndividual');
+    });
+
+    it('validates existingIndividual exists', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'selectExisting' => true,
+                'existingIndividual' => '999999999999999999',
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('existingIndividual');
+    });
+
+    it('validates existingIndividual belongs to the users group', function () {
+        $otherGroup = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($otherGroup)
+            ->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'selectExisting' => true,
+                'existingIndividual' => $individual->id,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('existingIndividual');
+    });
+
+    it('does not require existingContact when selectExisting is true', function () {
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => true,
+                'existingIndividual' => $individual->id,
+            ]
+        )
+            ->assertCreated();
+    });
+
+    it('respects the selectExisting flag', function () {
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create([
+                'first_name' => 'Existing',
+                'last_name' => 'Individual',
+            ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => false,
+                'existingIndividual' => $individual->id,
+                'personalDetails' => [
+                    'firstName' => 'New',
+                    'lastName' => 'Person',
+                ],
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->first()->individual_id->not->toBe($individual->id)
+            ->first()->first_name->toBe('New');
+    });
+
+    it('requires existingContact when selectExisting is true for non-NewCRM users', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Passport::actingAs($this->actor);
+
+        $this->application = Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'selectExisting' => true,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('existingContact');
+    });
+
+    it('prohibits existingIndividual for non-NewCRM users', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Passport::actingAs($this->actor);
+
+        $this->application = Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'selectExisting' => true,
+                'existingIndividual' => $individual->id,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('existingIndividual');
+    });
+
+    it('does not require existingIndividual when selectExisting is true', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Passport::actingAs($this->actor);
+
+        $this->application = Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $person = Person::factory()->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => true,
+                'existingContact' => $person->id,
+            ]
+        )
+            ->assertCreated();
+    });
+
+    it('does not create an individual when creating a person', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Passport::actingAs($this->actor);
+
+        $this->application = Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'personalDetails' => [
+                    'firstName' => 'Yeet',
+                    'lastName' => 'Yeetface',
+                ],
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->first()->individual_id->toBeNull();
+    });
+
+    it('rejects providing both existingContact and existingIndividual', function () {
+        $person = Person::factory()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'selectExisting' => true,
+                'existingContact' => $person->id,
+                'existingIndividual' => $individual->id,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('existingContact', 'existingIndividual');
+    });
+
+    it('returns validation error when duplicate individual exists', function () {
+        Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create([
+                'first_name' => 'Duplicate',
+                'last_name' => 'Person',
+            ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'personalDetails' => [
+                    'firstName' => 'Duplicate',
+                    'lastName' => 'Person',
+                ],
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('duplicateChecked');
+    });
+
+    it('allows creating person with duplicate when duplicateChecked is true', function () {
+        Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create([
+                'first_name' => 'Duplicate',
+                'last_name' => 'Person',
+            ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'duplicateChecked' => true,
+                'personalDetails' => [
+                    'firstName' => 'Duplicate',
+                    'lastName' => 'Person',
+                ],
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->first()->first_name->toBe('Duplicate')
+            ->first()->individual_id->not->toBeNull();
+
+        expect(Individual::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
+    });
 });

@@ -42,7 +42,7 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $lendersForPrivacy
  * @property string|null $external_identifier
  * @property-read string $crm_label
- * @property-read string $can_access_new_crm
+ * @property-read bool $can_access_new_crm
  * @property-read string $legal_name
  */
 #[

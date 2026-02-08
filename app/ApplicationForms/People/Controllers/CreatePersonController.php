@@ -9,21 +9,28 @@ use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
+use App\Crm\Individuals\Actions\AssociatePersonWithIndividual;
+use App\Crm\Individuals\Actions\CheckForDuplicates;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Kinds\Part;
 use Illuminate\Validation\ValidationException;
 
-class CreatePersonController
+final readonly class CreatePersonController
 {
     public function __invoke(
         CreatePersonRequest $request,
         Application $application,
+        CheckForDuplicates $checkForDuplicates,
         SavePersonForApplication $savePerson,
+        AssociatePersonWithIndividual $associatePersonWithIndividual,
         ReattachPersonToLoan $attachPerson,
     ) {
+        $brokerGroup = $request->authenticatedUser()->defaultGroupOrFail();
+
         throw_if(
-            $application->loan->childParts->filter->isPeople()->count() > 1,
+            $application->loanOrFail()->childParts->filter->isPeople()->count() > 1,
             ValidationException::withMessages([
                 'person' => 'An application cannot have more than two people.',
             ])
@@ -36,13 +43,42 @@ class CreatePersonController
             ])
         );
 
-        $person = $savePerson(
-            application: $application,
-            personData: UpdatePersonData::fromCreatePersonRequest($request),
-            person: $request->boolean('selectExisting') ? Person::findOrFail($request->input('existingContact')) : null
+        throw_if(
+            $brokerGroup->can_access_new_crm
+                && $request->boolean('selectExisting') === false
+                && $request->boolean('duplicateChecked') === false
+                && $checkForDuplicates->__invoke(
+                    ownedByBrokerGroup: $brokerGroup,
+                    firstName: $request->input('personalDetails.firstName'),
+                    lastName: $request->input('personalDetails.lastName'),
+                    phone: $request->input('personalDetails.phone'),
+                    email: $request->input('personalDetails.email'),
+                )->isNotEmpty(),
+            ValidationException::withMessages([
+                'duplicateChecked' => 'You must acknowledge duplicates before creating this person.',
+            ])
         );
 
-        $attachPerson($person, Part::from($request->input('partKind')));
+        $person = $savePerson->__invoke(
+            application: $application,
+            personData: UpdatePersonData::fromCreatePersonRequest($request),
+            person: $request->boolean('selectExisting') && $request->has('existingContact')
+                ? Person::whereKey($request->input('existingContact'))->firstOrFail()
+                : null,
+        );
+
+        if ($brokerGroup->can_access_new_crm && $request->missing('existingContact')) {
+            $associatePersonWithIndividual->__invoke(
+                ownerGroup: $brokerGroup,
+                person: $person,
+                individual: $request->boolean('selectExisting') && $request->has('existingIndividual')
+                    ? Individual::whereKey($request->input('existingIndividual'))->firstOrFail()
+                    : null,
+                duplicateChecked: $request->boolean('duplicateChecked')
+            );
+        }
+
+        $attachPerson->__invoke($person, Part::from($request->input('partKind')));
 
         return PersonData::fromPerson($person);
     }
