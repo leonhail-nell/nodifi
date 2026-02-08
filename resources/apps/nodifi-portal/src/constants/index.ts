@@ -85,6 +85,11 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
   ];
 
   if (crmDataFromUser(user).isNewCRM) {
+    items[0] = {
+      route: paths.deals.create.href(),
+      label: 'Deal',
+      icon: FolderOutlinedIcon,
+    };
     items.splice(
       1,
       0,

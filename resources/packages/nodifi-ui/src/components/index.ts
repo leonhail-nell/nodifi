@@ -634,6 +634,10 @@ export { IntegrationTable } from './IntegrationSettings/IntegrationTable.compone
 
 // New CRM components
 export { BulkEditApplicationsDialog } from './Applications/BulkEditApplicationsDialog.component';
+export { ApplicantForm } from './Applications/Deals/ApplicantForm.component';
+export { CreateDealForm } from './Applications/Deals/CreateDealForm.component';
+export { DuplicateRecordsFound } from './Applications/Deals/DuplicateRecordsFound.component';
+export { NewContactForm } from './Applications/Deals/NewContactForm.component';
 export { DealsContent } from './Applications/DealsContent.component';
 export { EditEnquirySummaryDrawer } from './Applications/Summary/EditEnquirySummaryDrawer.component';
 export { EnquirySummaryContent } from './Applications/Summary/EnquirySummaryContent.component';
@@ -663,7 +667,6 @@ export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetai
 export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRelatedApplicationsTable.component';
 export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
-export { CreateDealForm } from './NewCRM/CreateDealForm.component';
 export { DealDataContent } from './NewCRM/DealDataContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';

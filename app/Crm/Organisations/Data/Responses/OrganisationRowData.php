@@ -22,6 +22,9 @@ class OrganisationRowData extends Data
         public bool $isArchived,
         public ?CarbonInterface $createdAt,
         public ?CarbonInterface $updatedAt,
+        public string $legalEntityName = '',
+        public string $abn = '',
+        public string $acn = '',
     ) {}
 
     public static function fromOrganisation(Organisation $organisation): self
@@ -35,6 +38,9 @@ class OrganisationRowData extends Data
             isArchived: $organisation->isArchived(),
             createdAt: $organisation->created_at,
             updatedAt: $organisation->updated_at,
+            legalEntityName: $organisation->legal_name ?: '',
+            abn: $organisation->abn ?: '',
+            acn: $organisation->acn ?: '',
         );
     }
 }

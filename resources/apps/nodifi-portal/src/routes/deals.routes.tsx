@@ -11,6 +11,10 @@ export const dealsRoutes = (): RouteObject[] => [
         index: true,
         lazy: async () => await import('@nodifi/pages/Applications/Deals.page').then(convertModule()),
       },
+      {
+        path: paths.deals.create.path,
+        lazy: async () => await import('@nodifi/pages/Applications/Deals/CreateDeal.page').then(convertModule()),
+      },
     ],
   },
 ];

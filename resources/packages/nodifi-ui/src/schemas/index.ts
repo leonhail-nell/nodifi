@@ -36,6 +36,7 @@ export * from './CpddPreference.schema';
 export * from './CreateApplication.schema';
 export * from './CreateCoPilotApplication.schema';
 export * from './CreateCreditPaper.schema';
+export * from './CreateDeal.schema';
 export * from './CreateGroup.schema';
 export * from './CreateIndividual.schema';
 export * from './CreateOrEditNote.schema';

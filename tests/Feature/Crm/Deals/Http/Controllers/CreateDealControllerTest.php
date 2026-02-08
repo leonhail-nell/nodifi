@@ -1,0 +1,468 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Crm\Deals\Http\Controllers\CreateDealController;
+use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ProductType;
+use App\Enums\Leads\Purpose;
+use App\Enums\Leads\Source;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Group;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
+use App\User;
+use Illuminate\Testing\Fluent\AssertableJson;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\postJson;
+
+uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    $this->brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $this->user = User::factory()
+        ->active()
+        ->create();
+
+    $this->user->groups()->attach($this->brokerGroup);
+    $this->user->defaultGroup()->associate($this->brokerGroup);
+    $this->user->save();
+
+    $this->individual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $this->organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    actingAs($this->user);
+});
+
+describe(CreateDealController::class, function () {
+    it('creates a deal for an individual applicant with consumer loan product', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertCreated()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('id')
+                ->has('guid')
+                ->where('applicationType', ApplicationFormType::Individual->value)
+                ->has('status')
+                ->where('ownerName', $this->user->name)
+                ->where('groupName', $this->brokerGroup->name)
+            );
+
+        expect(Application::query()->count())->toBe(1);
+
+        $application = Application::first();
+        expect($application)
+            ->application_form_type->toBe(ApplicationFormType::Individual)
+            ->owner_user_id->toBe($this->user->id);
+
+        $person = $application->people()->first();
+        expect($person)
+            ->not->toBeNull()
+            ->individual_id->toBe($this->individual->id)
+            ->first_name->toBe($this->individual->first_name)
+            ->middle_name->toBe($this->individual->middle_name)
+            ->last_name->toBe($this->individual->last_name)
+            ->email->toBe($this->individual->email)
+            ->mobile_phone->toBe($this->individual->phone?->value())
+            ->date_of_birth->toEqual($this->individual->date_of_birth);
+    });
+
+    it('creates a deal for an organisation applicant with business product', function () {
+        $primaryContact = Individual::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Business->value,
+            'productType' => ProductType::ChattelMortgageSSA->value,
+            'organisationApplicantId' => $this->organisation->id,
+            'primaryContactId' => $primaryContact->id,
+        ])
+            ->assertCreated()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('id')
+                ->has('guid')
+                ->where('applicationType', ApplicationFormType::Business->value)
+                ->has('status')
+                ->etc()
+            );
+
+        expect(Application::query()->count())->toBe(1);
+
+        $application = Application::first();
+
+        $business = $application->businesses()->first();
+        expect($business)
+            ->not->toBeNull()
+            ->organisation_id->toBe($this->organisation->id)
+            ->business_legal_name->toBe($this->organisation->legal_name)
+            ->registered_business_name->toBe($this->organisation->business_name)
+            ->abn_number->toBe($this->organisation->abn)
+            ->acn_number->toBe($this->organisation->acn)
+            ->kind_id->toBe($this->organisation->kind_id)
+            ->trust_type->toBe($this->organisation->trust_type);
+
+        $person = $application->people()->first();
+        expect($person)
+            ->not->toBeNull()
+            ->individual_id->toBe($primaryContact->id)
+            ->first_name->toBe($primaryContact->first_name)
+            ->last_name->toBe($primaryContact->last_name)
+            ->email->toBe($primaryContact->email)
+            ->mobile_phone->toBe($primaryContact->phone?->value());
+    });
+
+    it('creates a commercial deal with an organisation applicant', function () {
+        $primaryContact = Individual::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Commercial->value,
+            'organisationApplicantId' => $this->organisation->id,
+            'primaryContactId' => $primaryContact->id,
+        ])
+            ->assertCreated();
+
+        expect(Application::query()->count())->toBe(1);
+
+        $application = Application::first();
+        expect($application)
+            ->application_form_type->toBe(ApplicationFormType::Commercial);
+
+        $business = $application->businesses()->first();
+        expect($business)
+            ->not->toBeNull()
+            ->organisation_id->toBe($this->organisation->id)
+            ->business_legal_name->toBe($this->organisation->legal_name)
+            ->registered_business_name->toBe($this->organisation->business_name)
+            ->abn_number->toBe($this->organisation->abn)
+            ->acn_number->toBe($this->organisation->acn);
+
+        $person = $application->people()->first();
+        expect($person)
+            ->not->toBeNull()
+            ->individual_id->toBe($primaryContact->id)
+            ->first_name->toBe($primaryContact->first_name)
+            ->last_name->toBe($primaryContact->last_name)
+            ->email->toBe($primaryContact->email)
+            ->mobile_phone->toBe($primaryContact->phone?->value());
+    });
+
+    it('creates a commercial deal with an individual applicant', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Commercial->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertCreated();
+
+        expect(Application::query()->count())->toBe(1);
+
+        $application = Application::first();
+        expect($application)
+            ->application_form_type->toBe(ApplicationFormType::Commercial);
+
+        $person = $application->people()->first();
+        expect($person)
+            ->not->toBeNull()
+            ->individual_id->toBe($this->individual->id)
+            ->first_name->toBe($this->individual->first_name)
+            ->last_name->toBe($this->individual->last_name)
+            ->email->toBe($this->individual->email)
+            ->mobile_phone->toBe($this->individual->phone?->value())
+            ->date_of_birth->toEqual($this->individual->date_of_birth);
+    });
+
+    it('creates a deal with lead information', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::WebformContact->value,
+                'amount' => 50000,
+                'purpose' => Purpose::MotorVehicle->value,
+                'notes' => 'Customer wants a new car loan',
+            ],
+        ])
+            ->assertCreated();
+
+        $application = Application::first();
+        $lead = $application->leads()->first();
+
+        expect($lead)
+            ->source->toBe(Source::WebformContact)
+            ->purchase_1_purchase_price->toEqual(50000)
+            ->purpose->toBe(Purpose::MotorVehicle)
+            ->notes->toBe('Customer wants a new car loan');
+    });
+
+    it('creates a deal with private introducer referral', function () {
+        $introducerGroup = Group::factory()->create();
+
+        $introducerOrganisation = Organisation::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create([
+                'introducer_group_id' => $introducerGroup->id,
+            ]);
+
+        $introducerUser = User::factory()
+            ->active()
+            ->create();
+        $introducerUser->groups()->attach($introducerGroup);
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralPrivateIntroducer->value,
+                'introducerOrganisationId' => $introducerOrganisation->id,
+                'introducerContactId' => $introducerUser->id,
+            ],
+        ])
+            ->assertCreated();
+
+        $application = Application::first()->refresh();
+
+        // Verify the referral user was set
+        expect($application)
+            ->referred_by_id->toBe($introducerUser->id);
+
+        // Verify the lead data was created with introducer information
+        $lead = $application->leads()->first();
+        expect($lead)
+            ->source->toBe(Source::ReferralPrivateIntroducer)
+            ->introducer_business_name->toBe($introducerOrganisation->display_name)
+            ->introducer_first_name->toBe($introducerUser->first_name)
+            ->introducer_last_name->toBe($introducerUser->last_name);
+    });
+
+    it('validates assignTo is required', function () {
+        postJson(route('api.v2.deals.store'), [
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['assignTo']);
+    });
+
+    it('validates applicationType is required', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['applicationType']);
+    });
+
+    it('validates applicationType must be a valid enum value', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => 'invalid-type',
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['applicationType']);
+    });
+
+    it('validates productType is required for individual application type', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['productType']);
+    });
+
+    it('validates productType must be valid for the application type', function () {
+        // ConsumerLoan is not valid for business application type
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Business->value,
+            'productType' => ProductType::ConsumerLoan->value,
+            'organisationApplicantId' => $this->organisation->id,
+            'primaryContactId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['productType']);
+    });
+
+    it('validates isForBusiness is required for individual application type', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['isForBusiness']);
+    });
+
+    it('validates either individualApplicantId or organisationApplicantId is required', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['individualApplicantId']);
+    });
+
+    it('validates individualApplicantId and organisationApplicantId are mutually exclusive', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'organisationApplicantId' => $this->organisation->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['individualApplicantId']);
+    });
+
+    it('validates individualApplicantId must exist in the broker group', function () {
+        $otherGroup = Group::factory()->newcrm()->create();
+        $otherIndividual = Individual::factory()
+            ->ownedByBrokerGroup($otherGroup)
+            ->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $otherIndividual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['individualApplicantId']);
+    });
+
+    it('validates organisationApplicantId must exist in the broker group', function () {
+        $otherGroup = Group::factory()->newcrm()->create();
+        $otherOrganisation = Organisation::factory()
+            ->ownedByBrokerGroup($otherGroup)
+            ->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Business->value,
+            'productType' => ProductType::ChattelMortgageSSA->value,
+            'organisationApplicantId' => $otherOrganisation->id,
+            'primaryContactId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['organisationApplicantId']);
+    });
+
+    it('validates primaryContactId is required for business application type', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Business->value,
+            'productType' => ProductType::ChattelMortgageSSA->value,
+            'organisationApplicantId' => $this->organisation->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['primaryContactId']);
+    });
+
+    it('validates introducerOrganisationId is required when source is private introducer', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralPrivateIntroducer->value,
+            ],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['lead.introducerOrganisationId']);
+    });
+
+    it('validates introducerContactId is required when source is private introducer', function () {
+        $introducerOrganisation = Organisation::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create([
+                'introducer_group_id' => Group::factory()->create()->id,
+            ]);
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralPrivateIntroducer->value,
+                'introducerOrganisationId' => $introducerOrganisation->id,
+            ],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['lead.introducerContactId']);
+    });
+
+    it('validates assignTo user must be accessible', function () {
+        $otherGroup = Group::factory()->newcrm()->create();
+        $otherUser = User::factory()->active()->create();
+        $otherUser->groups()->attach($otherGroup);
+        $otherUser->defaultGroup()->associate($otherGroup);
+        $otherUser->save();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $otherUser->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['assignTo']);
+    });
+
+    it('allows user to create application for themselves', function () {
+        // A user can create an application assigned to themselves
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertCreated();
+    });
+});

@@ -376,10 +376,15 @@ export { useFinancialScorecardForm } from './FinancialScorecard/useFinancialScor
 export { useGetFinancialScorecardCalculator } from './FinancialScorecard/useGetFinancialScorecardCalculator';
 export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedFinancialsForm';
 
-// New CRM
-export { useArchiveOrganisation } from './NewCRM/useArchiveOrganisation';
-export { useGetCrmOrganisations } from './NewCRM/useGetCrmOrganisations';
-export { useOrganisationsInfinite } from './NewCRM/useOrganisationsInfinite';
+// Organisations
+export { useArchiveOrganisation } from './Organisations/useArchiveOrganisation';
+export { useGetCrmOrganisations } from './Organisations/useGetCrmOrganisations';
+export { useOrganisationsInfinite } from './Organisations/useOrganisationsInfinite';
+
+// Deals
+export { useCreateDeal } from './Applications/useCreateDeal';
+export { useIntroducerOrganisations } from './Applications/useIntroducerOrganisations';
+export { useIntroducerUsers } from './Applications/useIntroducerUsers';
 
 // Individual Marketing
 export { useAttachIndividualMarketingTag } from './useAttachIndividualMarketingTag';

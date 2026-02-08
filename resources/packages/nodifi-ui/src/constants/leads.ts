@@ -1,4 +1,30 @@
-import { EnumsLeadsBestTimeToContact, EnumsLeadsPurpose, EnumsProductType } from '@nodifi/types';
+import { EnumsLeadsBestTimeToContact, EnumsLeadsPurpose, EnumsLeadsSource, EnumsProductType } from '@nodifi/types';
+
+export const leadSourceOptions = [
+  { label: EnumsLeadsSource.ClonedDeal, value: EnumsLeadsSource.ClonedDeal },
+  { label: EnumsLeadsSource.ExternalLoan, value: EnumsLeadsSource.ExternalLoan },
+  { label: EnumsLeadsSource.NotRecorded, value: EnumsLeadsSource.NotRecorded },
+  { label: EnumsLeadsSource.Other, value: EnumsLeadsSource.Other },
+  { label: EnumsLeadsSource.PaidEmailCampaign, value: EnumsLeadsSource.PaidEmailCampaign },
+  { label: EnumsLeadsSource.PaidFacebook, value: EnumsLeadsSource.PaidFacebook },
+  { label: EnumsLeadsSource.PaidGoogle, value: EnumsLeadsSource.PaidGoogle },
+  { label: EnumsLeadsSource.PaidNodifiCX, value: EnumsLeadsSource.PaidNodifiCX },
+  { label: EnumsLeadsSource.PaidOther, value: EnumsLeadsSource.PaidOther },
+  { label: EnumsLeadsSource.Purchased, value: EnumsLeadsSource.Purchased },
+  { label: EnumsLeadsSource.ReferralAssetFinanceExchange, value: EnumsLeadsSource.ReferralAssetFinanceExchange },
+  { label: EnumsLeadsSource.ReferralEmployee, value: EnumsLeadsSource.ReferralEmployee },
+  { label: EnumsLeadsSource.ReferralPrivateIntroducer, value: EnumsLeadsSource.ReferralPrivateIntroducer },
+  { label: EnumsLeadsSource.ReferralWordOfMouth, value: EnumsLeadsSource.ReferralWordOfMouth },
+  {
+    label: EnumsLeadsSource.RepeatClientAssetFinanceExchange,
+    value: EnumsLeadsSource.RepeatClientAssetFinanceExchange,
+  },
+  { label: EnumsLeadsSource.RepeatClientEmailCampaign, value: EnumsLeadsSource.RepeatClientEmailCampaign },
+  { label: EnumsLeadsSource.RepeatClientSmsCampaign, value: EnumsLeadsSource.RepeatClientSmsCampaign },
+  { label: EnumsLeadsSource.RepeatClientReactive, value: EnumsLeadsSource.RepeatClientReactive },
+  { label: EnumsLeadsSource.WebformContact, value: EnumsLeadsSource.WebformContact },
+  { label: EnumsLeadsSource.WebformNodifiCX, value: EnumsLeadsSource.WebformNodifiCX },
+] as const;
 
 export const leadPurposeOptions = [
   {
