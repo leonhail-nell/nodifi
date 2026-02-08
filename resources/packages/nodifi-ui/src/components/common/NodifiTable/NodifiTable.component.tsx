@@ -1,4 +1,5 @@
 import {
+  Box,
   CircularProgress,
   styled,
   Table,
@@ -9,14 +10,18 @@ import {
   TableHead,
   TableProps,
   TableRow,
+  TableSortLabel,
 } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
 import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
   getExpandedRowModel,
   getGroupedRowModel,
+  OnChangeFn,
   Row,
+  SortingState,
   useReactTable,
 } from '@tanstack/react-table';
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -28,14 +33,19 @@ import { SELECTION_COLUMN_ID } from './helpers/createSelectionColumn';
 
 const StyledHeaderCell = styled(TableCell, {
   shouldForwardProp: (prop) =>
-    prop !== 'noPadding' && prop !== 'hasTextOverflow' && prop !== 'cellWidth' && prop !== 'cellAlign',
+    prop !== 'noPadding' &&
+    prop !== 'hasTextOverflow' &&
+    prop !== 'cellWidth' &&
+    prop !== 'cellAlign' &&
+    prop !== 'isSortable',
 })<{
   noPadding?: boolean;
   hasTextOverflow?: boolean;
   cellWidth?: number;
   cellAlign?: 'left' | 'right' | 'center';
-}>(({ noPadding, hasTextOverflow, cellWidth, cellAlign }) => ({
-  cursor: 'auto',
+  isSortable?: boolean;
+}>(({ noPadding, hasTextOverflow, cellWidth, cellAlign, isSortable }) => ({
+  cursor: isSortable ? 'pointer' : 'auto',
   width: cellWidth,
   textAlign: cellAlign,
   ...(noPadding && {
@@ -183,6 +193,10 @@ type NodifiTableProps<TData> = {
       ['data-testid']?: string;
     };
   };
+  sortingConfig?: {
+    sorting: SortingState;
+    onSortingChange: OnChangeFn<SortingState>;
+  };
 };
 
 export const NodifiTable = <TData,>({
@@ -199,6 +213,7 @@ export const NodifiTable = <TData,>({
   showFooter = false,
   fillHeight = true,
   onScrollEnd,
+  sortingConfig,
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const [rowSelection, setRowSelection] = useState({});
@@ -209,6 +224,7 @@ export const NodifiTable = <TData,>({
     columns,
     defaultColumn: {
       size: 0,
+      enableSorting: false,
     },
     state: {
       rowSelection,
@@ -216,8 +232,10 @@ export const NodifiTable = <TData,>({
         grouping: groupingConfig.columnIds,
         ...(groupingConfig.expanded && { expanded: groupingConfig.expanded }),
       }),
+      ...(sortingConfig && { sorting: sortingConfig.sorting }),
     },
     onRowSelectionChange: setRowSelection,
+    ...(sortingConfig && { onSortingChange: sortingConfig.onSortingChange }),
     getCoreRowModel: getCoreRowModel(),
     ...(groupingConfig && {
       getGroupedRowModel: getGroupedRowModel(),
@@ -226,6 +244,7 @@ export const NodifiTable = <TData,>({
     manualSorting: true,
     manualPagination: true,
     manualFiltering: true,
+    enableMultiSort: false,
     groupedColumnMode: 'remove',
   });
 
@@ -310,8 +329,22 @@ export const NodifiTable = <TData,>({
                   hasTextOverflow={header.column.columnDef.meta?.textOverflow}
                   cellWidth={header.column.getSize()}
                   cellAlign={header.column.columnDef.meta?.align}
+                  isSortable={header.column.getCanSort()}
                 >
-                  {header.isPlaceholder ? null : (
+                  {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                    <TableSortLabel
+                      active={!!header.column.getIsSorted()}
+                      direction={header.column.getIsSorted() || 'asc'}
+                      onClick={header.column.getToggleSortingHandler()}
+                    >
+                      {flexRender(header.column.columnDef.header, header.getContext())}
+                      {header.column.getIsSorted() ? (
+                        <Box component="span" sx={visuallyHidden}>
+                          {header.column.getIsSorted() === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                        </Box>
+                      ) : null}
+                    </TableSortLabel>
+                  ) : (
                     <div>{flexRender(header.column.columnDef.header, header.getContext())}</div>
                   )}
                 </StyledHeaderCell>

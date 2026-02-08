@@ -1,7 +1,7 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -29,6 +29,8 @@ interface IndividualsListProps {
   showSearchBar?: boolean;
   showCheckboxes?: boolean;
   showTableActions?: boolean;
+  sorting?: SortingState;
+  onSortingChange?: OnChangeFn<SortingState>;
 }
 
 export const IndividualsList = ({
@@ -43,6 +45,8 @@ export const IndividualsList = ({
   showSearchBar = true,
   showCheckboxes = true,
   showTableActions = true,
+  sorting = [],
+  onSortingChange,
 }: IndividualsListProps) => {
   const navigate = useNavigate();
   const [selectAll, setSelectAll] = useState(false);
@@ -80,14 +84,17 @@ export const IndividualsList = ({
       columnHelper.accessor('name', {
         header: 'Name',
         minSize: 250,
+        enableSorting: true,
       }),
       columnHelper.accessor('phone', {
         header: 'Phone',
         size: 200,
+        enableSorting: true,
       }),
       columnHelper.accessor('email', {
         header: 'Email',
         size: 250,
+        enableSorting: true,
       }),
       columnHelper.accessor('roles', {
         header: 'Role',
@@ -97,6 +104,7 @@ export const IndividualsList = ({
       columnHelper.accessor('createdAt', {
         header: 'Created',
         size: 180,
+        enableSorting: true,
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.createdAt
@@ -108,6 +116,7 @@ export const IndividualsList = ({
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
         size: 180,
+        enableSorting: true,
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.updatedAt
@@ -179,6 +188,12 @@ export const IndividualsList = ({
         rowConfig={{
           onClickRow: (row: App.Crm.Individuals.Data.Responses.IndividualRowData) => handleClickIndividual(row),
         }}
+        {...(onSortingChange && {
+          sortingConfig: {
+            sorting,
+            onSortingChange,
+          },
+        })}
       />
 
       {showTableActions && (
