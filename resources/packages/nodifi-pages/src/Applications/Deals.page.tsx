@@ -1,5 +1,6 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
   DealsContent,
   dealsFilterSerializer,
@@ -12,7 +13,6 @@ import {
   useApiValidationErrors,
   useApplicationsInfinite,
   useDebounce,
-  ViewOption,
   type DealsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
@@ -20,7 +20,7 @@ import { useState } from 'react';
 
 const Deals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
-  const [view, setView] = useState<ViewOption>('recently_viewed');
+  const [view, setView] = useState<TypeOfCrmEnumsListViewOption>(CrmEnumsListViewOption.RecentlyViewed);
   const [filters, setFilters] = useQueryStates(dealsQueryState);
 
   const debouncedFilters = useDebounce(filters, 400);

@@ -2,6 +2,7 @@ import EditOutlined from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -16,7 +17,7 @@ import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { NodifiTableSearch, ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
+import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
 import { BulkEditApplicationsDialog } from './BulkEditApplicationsDialog.component';
 
@@ -31,8 +32,8 @@ interface DealsContentProps {
   searchTerm: string;
   onSearchChange: (term: string) => void;
   searchable?: boolean;
-  view?: ViewOption;
-  onViewChange?: (view: ViewOption) => void;
+  view?: TypeOfCrmEnumsListViewOption;
+  onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
 }
 
 export const DealsContent = ({

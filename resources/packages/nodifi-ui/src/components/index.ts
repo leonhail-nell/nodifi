@@ -657,6 +657,7 @@ export { GroupMembersList } from './Groups/GroupMembersList.component';
 export { GroupOverviewContent } from './Groups/GroupOverviewContent.component';
 export { GroupsContent } from './Groups/GroupsContent.component';
 export { ArchiveIndividualDialog } from './Individuals/ArchiveIndividualDialog.component';
+export { BulkEditIndividualsDialog } from './Individuals/BulkEditIndividualsDialog.component';
 export { CreateIndividualForm } from './Individuals/CreateIndividualForm.component';
 export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsForm.component';
 export { HomeContent } from './Individuals/HomeContent.component';
@@ -911,7 +912,7 @@ export { createActionDisplayColumn } from './common/NodifiTable/helpers/createAc
 export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createActionsDisplayColumn';
 export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
 export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
-export { NodifiTableSearch, type ViewOption } from './common/NodifiTable/NodifiTableSearch.component';
+export { NodifiTableSearch } from './common/NodifiTable/NodifiTableSearch.component';
 
 // common > icons components
 

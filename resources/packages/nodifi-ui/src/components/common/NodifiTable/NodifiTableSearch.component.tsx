@@ -1,20 +1,19 @@
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { ReactElement } from 'react';
-
-export type ViewOption = 'recently_viewed' | 'all';
 
 interface NodifiTableSearchProps {
   searchTerm: string;
   onChange: (value: string) => void;
   onSearch: (value: string) => void;
-  view?: ViewOption;
-  onViewChange?: (view: ViewOption) => void;
+  view?: TypeOfCrmEnumsListViewOption;
+  onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
 }
 
-const viewOptions: { label: string; value: ViewOption }[] = [
-  { label: 'Recently Viewed', value: 'recently_viewed' },
-  { label: 'All Deals', value: 'all' },
+const viewOptions: { label: string; value: TypeOfCrmEnumsListViewOption }[] = [
+  { label: 'Recently Viewed', value: CrmEnumsListViewOption.RecentlyViewed },
+  { label: 'All', value: CrmEnumsListViewOption.All },
 ];
 
 export const NodifiTableSearch = ({

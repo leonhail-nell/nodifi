@@ -1,5 +1,6 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
   individualsFilterSerializer,
   IndividualsFilterSidebar,
@@ -21,12 +22,14 @@ import { useState } from 'react';
 const Individuals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
   const [filters, setFilters] = useQueryStates(individualsQueryState);
+  const [view, setView] = useState<TypeOfCrmEnumsListViewOption>(CrmEnumsListViewOption.RecentlyViewed);
 
   const debouncedFilters = useDebounce(filters, 400);
 
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, error } = useIndividualsInfinite({
     filters: individualsFilterSerializer(debouncedFilters),
     rowsPerPage: 50,
+    view,
   });
 
   const filterErrors = useApiValidationErrors<IndividualsFilterErrors>(error);
@@ -77,6 +80,8 @@ const Individuals = () => {
               onSearchChange={(value) => setFilters({ filter: value || null })}
               sorting={sorting}
               onSortingChange={onSortingChange}
+              view={view}
+              onViewChange={setView}
             />
           </PageContent>
         </Stack>

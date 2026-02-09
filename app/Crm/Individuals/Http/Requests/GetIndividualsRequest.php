@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Http\Requests;
 
-use App\Crm\Individuals\Enum\IndividualListView;
+use App\Crm\Enums\ListViewOption;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Http\Requests\Concerns\Sortable;
 use App\Http\Requests\Contracts\HasPagination;
@@ -22,7 +22,7 @@ class GetIndividualsRequest extends FormRequest implements HasPagination, HasSor
         return [
             'view' => [
                 'nullable',
-                Rule::enum(IndividualListView::class),
+                Rule::enum(ListViewOption::class),
             ],
             'filter' => [
                 'nullable',

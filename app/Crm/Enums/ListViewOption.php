@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Individuals\Enum;
+namespace App\Crm\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -10,17 +10,24 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-enum IndividualListView: string
+enum ListViewOption: string
 {
-    case AllIndividuals = 'allIndividuals';
+    case All = 'all';
+
+    case RecentlyViewed = 'recentlyViewed';
 
     case AllIntroducers = 'allIntroducers';
 
     case UpcomingBirthdays = 'upcomingBirthdays';
 
-    public function isAllIndividuals(): bool
+    public function isAll(): bool
     {
-        return $this === self::AllIndividuals;
+        return $this === self::All;
+    }
+
+    public function isRecentlyViewed(): bool
+    {
+        return $this === self::RecentlyViewed;
     }
 
     public function isAllIntroducers(): bool

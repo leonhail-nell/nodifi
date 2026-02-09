@@ -4,22 +4,24 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Http\Controllers;
 
+use App\Crm\Enums\ListViewOption;
 use App\Crm\Individuals\Data\Responses\IndividualRowData;
-use App\Crm\Individuals\Enum\IndividualListView;
 use App\Crm\Individuals\Http\Requests\GetIndividualsRequest;
+use App\Models\Crm\Individual;
 use Illuminate\Database\Eloquent\Builder;
+use Spatie\Activitylog\Models\Activity;
 
 final readonly class GetIndividualsController
 {
     public function __invoke(
         GetIndividualsRequest $request,
     ) {
-        $view = $request->enum('view', IndividualListView::class) ?: IndividualListView::AllIndividuals;
         $hasSortParam = $request->has('sort');
+        $view = $request->enum('view', ListViewOption::class) ?: ListViewOption::All;
+        $user = $request->authenticatedUser();
 
         return IndividualRowData::collection(
-            $request
-                ->authenticatedUser()
+            $user
                 ->defaultGroupOrFail()
                 ->individuals()
                 ->when(
@@ -31,6 +33,28 @@ final readonly class GetIndividualsController
                     $view->isUpcomingBirthdays(),
                     fn (Builder $query) => $query->whereNotNull('date_of_birth')
                 )
+                ->when(
+                    $view->isRecentlyViewed(),
+                    function (Builder $query) use ($user, $hasSortParam) {
+                        $recentlyViewedIds = Activity::query()
+                            ->selectRaw('subject_id, MAX(created_at) as last_viewed_at')
+                            ->causedBy($user)
+                            ->forEvent('viewed')
+                            ->where('subject_type', (new Individual())->getMorphClass())
+                            ->where('created_at', '>=', now()->subDays(90))
+                            ->groupBy('subject_id')
+                            ->orderByDesc('last_viewed_at')
+                            ->limit(200)
+                            ->pluck('subject_id');
+
+                        $query->whereIn('id', $recentlyViewedIds);
+
+                        if (! $hasSortParam && $recentlyViewedIds->isNotEmpty()) {
+                            $query->orderByRaw('FIELD(id, '.$recentlyViewedIds->map(fn ($id) => "'{$id}'")->implode(',').')');
+                        }
+                    }
+                )
+                // Common filters
                 ->when(
                     $hasSortParam,
                     function (Builder $query) use ($request) {
@@ -44,17 +68,17 @@ final readonly class GetIndividualsController
                     }
                 )
                 ->when(
-                    ! $hasSortParam && ($view->isAllIndividuals() || $view->isAllIntroducers()),
+                    ! $hasSortParam && ($view->isAll() || $view->isAllIntroducers()),
                     fn (Builder $query) => $query->orderBy('first_name')->orderBy('last_name')
                 )
                 ->when(
                     ! $hasSortParam && $view->isUpcomingBirthdays(),
                     fn (Builder $query) => $query->orderByRaw('EXTRACT(MONTH FROM date_of_birth) ASC, EXTRACT(DAY FROM date_of_birth) ASC')
                 )
-                // Common filters
+
                 ->when(
                     ! $request->boolean('showArchived'),
-                    fn (Builder $query) => $query->whereNull('archived_at')
+                    fn (Builder $query) => $query->notArchived()
                 )
                 ->when(
                     $request->date('createdFrom'),
@@ -66,12 +90,13 @@ final readonly class GetIndividualsController
                 )
                 ->when(
                     $request->has('filter'),
-                    fn (Builder $query) => $query->where(fn (Builder $query) => $query
-                        ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                        ->orWhereRaw('LOWER(middle_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                        ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                        ->orWhereLike('phone', '%'.$request->input('filter', '').'%')
-                        ->orWhereRaw('LOWER(email) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                    fn (Builder $query) => $query->where(
+                        fn (Builder $query) => $query
+                            ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                            ->orWhereRaw('LOWER(middle_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                            ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
+                            ->orWhereLike('phone', '%'.$request->input('filter', '').'%')
+                            ->orWhereRaw('LOWER(email) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
                     )
                 )
                 ->paginate(

@@ -1,19 +1,23 @@
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
+import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useModal } from '../../hooks';
+import { useBulkArchiveIndividuals, useModal } from '../../hooks';
+import { useNotifications } from '../../providers';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { NodifiTableSearch, ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
+import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { TableActions } from '../common/TableActions.component';
 import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
+import { BulkEditIndividualsDialog } from './BulkEditIndividualsDialog.component';
 
 interface IndividualsListProps {
   individuals: App.Crm.Individuals.Data.Responses.IndividualRowData[];
@@ -24,13 +28,14 @@ interface IndividualsListProps {
   fetchNextPage?: () => void;
   searchTerm?: string;
   onSearchChange?: (term: string) => void;
-  view?: ViewOption;
-  onViewChange?: (view: ViewOption) => void;
+  view?: TypeOfCrmEnumsListViewOption;
+  onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
   showSearchBar?: boolean;
   showCheckboxes?: boolean;
   showTableActions?: boolean;
   sorting?: SortingState;
   onSortingChange?: OnChangeFn<SortingState>;
+  onBulkEditSuccess?: () => void;
 }
 
 export const IndividualsList = ({
@@ -42,20 +47,27 @@ export const IndividualsList = ({
   fetchNextPage,
   searchTerm = '',
   onSearchChange = () => {},
+  view,
+  onViewChange,
   showSearchBar = true,
   showCheckboxes = true,
   showTableActions = true,
   sorting = [],
   onSortingChange,
+  onBulkEditSuccess,
 }: IndividualsListProps) => {
   const navigate = useNavigate();
+  const notifications = useNotifications();
   const [selectAll, setSelectAll] = useState(false);
   const [selectedIndividuals, setSelectedIndividuals] = useState<
     App.Crm.Individuals.Data.Responses.IndividualRowData[]
   >([]);
   const [selectedIndividual, setSelectedIndividual] = useState<App.Crm.Individuals.Data.Responses.IndividualRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveIndividualDialog);
+  const [openBulkEditDialog] = useModal(Modal.BulkEditIndividualsDialog);
   const { ref: inViewRef, inView } = useInView();
+
+  const bulkArchiveMutation = useBulkArchiveIndividuals();
 
   const selectionColumn = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.IndividualRowData, unknown>[]>(
     () => (showCheckboxes ? [createSelectionColumn()] : []),
@@ -74,6 +86,39 @@ export const IndividualsList = ({
     },
     [setSelectedIndividual, openArchiveDialog]
   );
+
+  const handleBulkArchive = useCallback(() => {
+    const individualIds = selectedIndividuals.map((ind) => ind.id);
+    bulkArchiveMutation.mutate(
+      { individuals: individualIds },
+      {
+        onSuccess: (data: { affected: number }) => {
+          notifications.addNotification({
+            title: `${data.affected} individual${data.affected === 1 ? '' : 's'} archived successfully`,
+            severity: 'success',
+          });
+          setSelectedIndividuals([]);
+          setSelectAll(false);
+        },
+        onError: () => {
+          notifications.addNotification({
+            title: 'Failed to archive individuals',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  }, [selectedIndividuals, bulkArchiveMutation, notifications]);
+
+  const handleBulkEdit = useCallback(() => {
+    openBulkEditDialog();
+  }, [openBulkEditDialog]);
+
+  const handleBulkEditSuccess = useCallback(() => {
+    setSelectedIndividuals([]);
+    setSelectAll(false);
+    onBulkEditSuccess?.();
+  }, [onBulkEditSuccess]);
 
   const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.IndividualRowData>();
 
@@ -168,9 +213,19 @@ export const IndividualsList = ({
     }
   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
+  const hasSelection = selectedIndividuals.length > 0;
+
   return (
     <>
-      {showSearchBar && <NodifiTableSearch searchTerm={searchTerm} onChange={onSearchChange} onSearch={handleSearch} />}
+      {showSearchBar && (
+        <NodifiTableSearch
+          searchTerm={searchTerm}
+          onChange={onSearchChange}
+          onSearch={handleSearch}
+          view={view}
+          onViewChange={onViewChange}
+        />
+      )}
 
       <NodifiTable
         slotProps={{
@@ -201,13 +256,24 @@ export const IndividualsList = ({
           <TableActions
             primaryAction={{
               text: 'Edit',
-              onClick: () => true,
-              buttonProps: { variant: 'light', color: 'primary', disabled: true },
+              onClick: handleBulkEdit,
+              buttonProps: {
+                variant: 'light',
+                color: 'primary',
+                disabled: !hasSelection,
+                startIcon: <EditOutlinedIcon />,
+              },
             }}
             secondaryAction={{
               text: 'Archive',
-              onClick: () => true,
-              buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
+              onClick: handleBulkArchive,
+              buttonProps: {
+                variant: 'light',
+                color: 'warning',
+                startIcon: <Inventory2Outlined />,
+                disabled: !hasSelection,
+                loading: bulkArchiveMutation.isPending,
+              },
             }}
             itemsSelected={selectedIndividuals.length}
             selectAllAction={{
@@ -217,8 +283,11 @@ export const IndividualsList = ({
             }}
           />
           <ArchiveIndividualDialog individual={selectedIndividual} />
+          <BulkEditIndividualsDialog individuals={selectedIndividuals} onSuccess={handleBulkEditSuccess} />
         </>
       )}
     </>
   );
 };
+
+export { type IndividualsListProps };

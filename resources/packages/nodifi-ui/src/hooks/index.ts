@@ -33,7 +33,7 @@ export { useApplicationAttribution } from './Applications/useApplicationAttribut
 export { useApplicationDetails } from './Applications/useApplicationDetails';
 export { useApplicationQuote } from './Applications/useApplicationQuote';
 export { useApplicationQuotes } from './Applications/useApplicationQuotes';
-export { useApplicationsInfinite, type ApplicationView } from './Applications/useApplicationsInfinite';
+export { useApplicationsInfinite } from './Applications/useApplicationsInfinite';
 export { useBulkArchiveApplications } from './Applications/useBulkArchiveApplications';
 export { useBulkAssignApplications } from './Applications/useBulkAssignApplications';
 export { useCalculatedLoanFields } from './Applications/useCalculatedLoanFields';
@@ -394,7 +394,9 @@ export { useGetIndividualMarketing } from './useGetIndividualMarketing';
 export { useToggleMarketingConsent } from './useToggleMarketingConsent';
 export { useToggleStayingInTouch } from './useToggleStayingInTouch';
 
-export { useIndividualsInfinite, type IndividualView } from './Individuals/useIndividualsInfinite';
+export { useBulkArchiveIndividuals } from './Individuals/useBulkArchiveIndividuals';
+export { useBulkEditIndividuals } from './Individuals/useBulkEditIndividuals';
+export { useIndividualsInfinite } from './Individuals/useIndividualsInfinite';
 export { useAddGroupMember } from './useAddGroupMember';
 export { useAddIndividualToIndividualRelationship } from './useAddIndividualToIndividualRelationship';
 export { useAddIndividualToOrganisationRelationship } from './useAddIndividualToOrganisationRelationship';

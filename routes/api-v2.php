@@ -701,6 +701,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
             Route::post('/', Individuals\CreateIndividualController::class)->name('store');
 
+            Route::prefix('bulk')->name('bulk.')->group(function () {
+                Route::post('archive', Individuals\BulkArchiveIndividualsController::class)->name('archive');
+                Route::post('edit', Individuals\BulkEditIndividualsController::class)->name('edit');
+            });
+
             Route::prefix('{individual}')->group(function () {
                 Route::get('/', Individuals\GetIndividualController::class)->name('show');
                 Route::patch('/', Individuals\UpdateIndividualController::class)->name('update');

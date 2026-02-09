@@ -1,10 +1,10 @@
 import { clientApi } from '@nodifi/client-api';
-import { TypeOfCrmIndividualsEnumIndividualListView } from '@nodifi/types';
+import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { Paginator } from '../types';
 
 interface UseGetIndividualsProps {
-  view?: TypeOfCrmIndividualsEnumIndividualListView;
+  view?: TypeOfCrmEnumsListViewOption;
   showArchived?: number;
   filter?: string;
 }
