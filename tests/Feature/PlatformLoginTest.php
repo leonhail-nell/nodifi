@@ -278,4 +278,37 @@ describe('Platform authentication', function () {
             'http://portal.customer.test/login',
         ],
     ]);
+
+    it('disallows login for inactive groups', function (callable $factory, string $endpoint) {
+        $user = $factory()->create();
+
+        $user->defaultGroup?->update([
+            'active' => 0,
+        ]);
+
+        call('POST', $endpoint, [
+            Fortify::username() => $user->email,
+            'password' => 'secret',
+        ])->assertSessionHasErrors('email');
+
+        expect(Auth::check())->toBeFalse();
+        expect(Auth::user())->toBeNull();
+    })->with([
+        'Introducer Portal' => [
+            fn () => User::factory()->active()->introducer(),
+            'http://portal.introducer.test/login',
+        ],
+        'Asset Finance Exchange' => [
+            fn () => User::factory()->active()->afx(),
+            'http://asset-finance-exchange.test/login',
+        ],
+        'Nodifi Portal' => [
+            fn () => User::factory()->active()->nodifi(),
+            'http://nodifi-portal.test/login',
+        ],
+        'Customer Portal' => [
+            fn () => User::factory()->active()->customer(),
+            'http://portal.customer.test/login',
+        ],
+    ]);
 });
