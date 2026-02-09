@@ -18,9 +18,11 @@ import { EditOrganisationSchemaType } from '../../schemas';
 import { AbnLookupDrawer, AbnLookupDrawerProps } from '../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { PageAlert } from '../common/Page/PageAlert.component';
 import { AbnField } from '../Forms/AbnField.component';
 import { AddressField } from '../Forms/AddressField/AddressField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedField } from '../Forms/MaskedField.component';
 import { MaskedPhoneField } from '../Forms/MaskedPhoneField.component';
 
 export const EditOrganisationDetailsForm = () => {
@@ -55,7 +57,10 @@ export const EditOrganisationDetailsForm = () => {
   );
 
   const entityTypeOptions = useMemo(
-    () => Object.entries(NodifiEnumKindsBusiness).map(([label, value]) => ({ value, label })),
+    () =>
+      Object.entries(NodifiEnumKindsBusiness)
+        .map(([label, value]) => ({ value, label }))
+        .filter((option) => option.value !== NodifiEnumKindsBusiness.Business),
     []
   );
 
@@ -75,6 +80,11 @@ export const EditOrganisationDetailsForm = () => {
         <FieldWrapper
           fieldId={'entityType'}
           label={'Organisation Type'}
+          labelAdornment={
+            <Typography variant="small" fontStyle={'italic'}>
+              Required
+            </Typography>
+          }
           error={!!errors.entityType}
           errorMessage={errors.entityType?.message}
           renderField={(error) => (
@@ -102,6 +112,11 @@ export const EditOrganisationDetailsForm = () => {
             label={'Trust Type'}
             error={!!errors.trustType}
             errorMessage={errors.trustType?.message}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error) => (
               <Controller
                 control={control}
@@ -129,14 +144,37 @@ export const EditOrganisationDetailsForm = () => {
             error={!!errors.abn}
             errorMessage={errors.abn?.message}
             renderField={(error, id) => (
-              <AbnField id={id} control={control} name={'abn'} error={error} onSearch={openAbnModal} />
+              <AbnField
+                id={id}
+                control={control}
+                name={'abn'}
+                error={error}
+                onSearch={openAbnModal}
+                searchButtonLabel={'Search ABR'}
+              />
             )}
           />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
+          <FieldWrapper
+            fieldId={'acn'}
+            label={'ACN'}
+            error={!!errors.acn}
+            errorMessage={errors.acn?.message}
+            renderField={(error) => (
+              <MaskedField id={'acn'} control={control} name={'acn'} error={error} format={'### ### ###'} />
+            )}
+          ></FieldWrapper>
         </LayoutGridItem>
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
             fieldId={'legalName'}
             label={'Legal Entity Name'}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error, id) => <TextField id={id} error={error} {...register('legalName')} />}
           />
         </LayoutGridItem>
@@ -346,6 +384,11 @@ export const EditOrganisationDetailsForm = () => {
             />
           )}
       </LayoutGrid>
+      <PageAlert
+        severity="info"
+        variant="standard"
+        label={'Note: Private partner splits can be managed from the introducer page.'}
+      />
       {introducerAgreementTypeValue !== CrmEnumsIntroducerAgreementType.None && (
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
           <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>

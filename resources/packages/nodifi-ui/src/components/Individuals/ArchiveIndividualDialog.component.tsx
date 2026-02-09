@@ -64,6 +64,7 @@ export const ArchiveIndividualDialog = ({ individual }: ArchiveIndividualDialogP
         buttonProps: {
           variant: 'text',
           loading: isPending,
+          color: 'warning',
         },
       }}
       secondaryAction={{

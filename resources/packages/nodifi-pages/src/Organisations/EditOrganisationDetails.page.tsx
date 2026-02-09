@@ -4,7 +4,7 @@ import { t } from '@nodifi/i18n';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumsIntroducerAgreementType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import {
-  ArchiveIndividualDialog,
+  ArchiveOrganisationDialog,
   EditOrganisationDetailsForm,
   editOrganisationSchema,
   EditOrganisationSchemaType,
@@ -30,7 +30,7 @@ const EditOrganisationDetails = () => {
   const { organisation } = useValidatedParams('organisation');
   const { data: organisationData, isSuccess: isSuccessGetOrganisation } = useGetOrganisation(organisation);
   const { addNotification } = useNotifications();
-  const [open] = useModal(Modal.ArchiveIndividualDialog);
+  const [open] = useModal(Modal.ArchiveOrganisationDialog);
   const { mutate: updateOrganisation } = useUpdateOrganisation();
   const navigate = useNavigate();
 
@@ -120,10 +120,11 @@ const EditOrganisationDetails = () => {
           onClick: open,
           buttonProps: {
             startIcon: <Inventory2OutlinedIcon />,
+            color: 'warning',
           },
         }}
       />
-      <ArchiveIndividualDialog />
+      <ArchiveOrganisationDialog organisation={organisationData} />
     </PageContainer>
   );
 };

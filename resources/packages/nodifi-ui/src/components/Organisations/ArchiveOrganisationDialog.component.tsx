@@ -7,7 +7,9 @@ import { useNotifications } from '../../providers';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 interface ArchiveOrganisationDialogProps {
-  organisation?: App.Crm.Organisations.Data.Responses.OrganisationRowData;
+  organisation?:
+    | App.Crm.Organisations.Data.Responses.OrganisationRowData
+    | App.Crm.Organisations.Data.Responses.OrganisationData;
 }
 
 export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationDialogProps) => {
@@ -21,8 +23,14 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
     [organisation?.isArchived]
   );
 
+  const organisationName = useMemo(
+    () => (organisation ? ('name' in organisation ? organisation.name : organisation.displayName) : ''),
+    [organisation]
+  );
+
   const handleClickArchive = useCallback(() => {
     if (!organisation) {
+      console.error('No organisation provided');
       return;
     }
 
@@ -34,21 +42,21 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
       {
         onSuccess: () => {
           addNotification({
-            title: `${organisation.name} ${archivedText} successfully.`,
+            title: `${organisationName} ${archivedText} successfully.`,
             severity: 'success',
           });
           close();
         },
         onError: () => {
           addNotification({
-            title: `Failed to ${archivedText} ${organisation.name}.`,
+            title: `Failed to ${archivedText} ${organisationName}.`,
             severity: 'error',
           });
           close();
         },
       }
     );
-  }, [organisation, archiveOrganisation, close, addNotification, archivedText]);
+  }, [organisation, archiveOrganisation, close, addNotification, archivedText, organisationName]);
 
   return (
     <BaseDialog
@@ -60,6 +68,7 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
         onClick: handleClickArchive,
         buttonProps: {
           variant: 'text',
+          color: 'warning',
         },
       }}
       secondaryAction={{
@@ -73,7 +82,7 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
     >
       <Stack spacing={2}>
         <Typography>
-          Are you sure you want to {archivedText} {organisation?.name}?
+          Are you sure you want to {organisation?.isArchived ? 'un-archive' : 'archive'} {organisationName}?
         </Typography>
       </Stack>
     </BaseDialog>

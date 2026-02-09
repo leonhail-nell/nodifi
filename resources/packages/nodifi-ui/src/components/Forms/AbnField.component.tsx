@@ -12,6 +12,7 @@ interface AbnFieldProps<
   control: Control<TFieldValues>;
   onSearch?: () => void;
   showSearchButton?: boolean;
+  searchButtonLabel?: string;
 }
 
 export const AbnField = <
@@ -24,6 +25,7 @@ export const AbnField = <
   error,
   onSearch,
   showSearchButton = true,
+  searchButtonLabel = 'Search',
   ...rest
 }: AbnFieldProps<TFieldValues, TName>) => {
   return (
@@ -34,10 +36,18 @@ export const AbnField = <
         <Button
           startIcon={<SearchOutlined fontSize={'small'} />}
           variant={'light'}
-          sx={{ height: 40, px: 2, py: 1, minWidth: 102 }}
+          sx={{
+            height: 40,
+            px: 2,
+            py: 1,
+            minWidth: 102,
+            maxWidth: 160,
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
+          }}
           onClick={onSearch}
         >
-          Search
+          {searchButtonLabel}
         </Button>
       )}
     </Stack>
