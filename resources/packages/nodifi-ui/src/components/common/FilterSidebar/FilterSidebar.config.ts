@@ -49,3 +49,37 @@ export const parseAsBooleanInteger = createParser({
     return value ? '1' : '0';
   },
 });
+
+/**
+ * Parser for sort order that narrows to 'asc' | 'desc' literal types.
+ * Used in query state (URL-facing).
+ */
+export const parseAsSortOrderLiteral = createParser<'asc' | 'desc'>({
+  parse: (value: string) => {
+    if (value === 'asc' || value === 'desc') return value;
+    return null;
+  },
+  serialize: (value: 'asc' | 'desc') => value,
+});
+
+/**
+ * Custom parser that stores the TanStack column ID in the URL
+ * but serialises to the backend field name for API requests.
+ */
+export const parseAsSortField = (sortFieldMap: Record<string, string>) =>
+  createParser({
+    parse: (value: string) => value,
+    serialize: (value: string) => sortFieldMap[value] ?? value,
+  });
+
+/**
+ * Parser that stores 'asc'/'desc' in URL but serialises to 1/0 for the backend.
+ * Used in filter serializers (API-facing).
+ */
+export const parseAsSortOrder = createParser({
+  parse: (value: string) => {
+    if (value === 'asc' || value === 'desc') return value;
+    return null;
+  },
+  serialize: (value: string) => (value === 'asc' ? '1' : '0'),
+});

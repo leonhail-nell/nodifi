@@ -309,3 +309,293 @@ it('paginates results correctly', function () {
             ->links->not->toBeNull()
         );
 });
+
+it('sorts by name ascending', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Charlie Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Alpha Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Bravo Corp']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'name',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Alpha Corp')
+            ->data->{1}->name->toBe('Bravo Corp')
+            ->data->{2}->name->toBe('Charlie Corp')
+        );
+});
+
+it('sorts by name descending', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Charlie Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Alpha Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Bravo Corp']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'name',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Charlie Corp')
+            ->data->{1}->name->toBe('Bravo Corp')
+            ->data->{2}->name->toBe('Alpha Corp')
+        );
+});
+
+it('sorts by name using COALESCE (null legal_name falls back to business_name)', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Charlie Corp', 'business_name' => 'Zzz']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => null, 'business_name' => 'Alpha Trading']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Bravo Corp', 'business_name' => 'Zzz']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'name',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Alpha Trading')
+            ->data->{1}->name->toBe('Bravo Corp')
+            ->data->{2}->name->toBe('Charlie Corp')
+        );
+});
+
+it('sorts by created_at ascending', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Newest', 'created_at' => '2025-03-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Oldest', 'created_at' => '2025-01-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Middle', 'created_at' => '2025-02-01']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'created_at',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Oldest')
+            ->data->{1}->name->toBe('Middle')
+            ->data->{2}->name->toBe('Newest')
+        );
+});
+
+it('sorts by created_at descending', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Newest', 'created_at' => '2025-03-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Oldest', 'created_at' => '2025-01-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Middle', 'created_at' => '2025-02-01']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'created_at',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Newest')
+            ->data->{1}->name->toBe('Middle')
+            ->data->{2}->name->toBe('Oldest')
+        );
+});
+
+it('sorts by updated_at ascending', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Last Updated', 'updated_at' => '2025-03-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'First Updated', 'updated_at' => '2025-01-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Middle Updated', 'updated_at' => '2025-02-01']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'updated_at',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('First Updated')
+            ->data->{1}->name->toBe('Middle Updated')
+            ->data->{2}->name->toBe('Last Updated')
+        );
+});
+
+it('sorts by updated_at descending', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Last Updated', 'updated_at' => '2025-03-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'First Updated', 'updated_at' => '2025-01-01']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Middle Updated', 'updated_at' => '2025-02-01']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'updated_at',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Last Updated')
+            ->data->{1}->name->toBe('Middle Updated')
+            ->data->{2}->name->toBe('First Updated')
+        );
+});
+
+it('preserves default sort when no sort param is provided', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Charlie Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Alpha Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create(['legal_name' => 'Bravo Corp']);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index'))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+            ->data->{0}->name->toBe('Alpha Corp')
+            ->data->{1}->name->toBe('Bravo Corp')
+            ->data->{2}->name->toBe('Charlie Corp')
+        );
+});
+
+it('rejects invalid sort fields', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'invalid_field',
+        'order' => 1,
+    ]))
+        ->assertUnprocessable();
+});
+
+it('requires order when sort is provided', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'sort' => 'name',
+    ]))
+        ->assertUnprocessable();
+});

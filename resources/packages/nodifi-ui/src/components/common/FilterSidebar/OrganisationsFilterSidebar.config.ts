@@ -11,6 +11,9 @@ import {
   parseAsEnumOption,
   parseAsFilterOption,
   parseAsOptionId,
+  parseAsSortField,
+  parseAsSortOrder,
+  parseAsSortOrderLiteral,
   type FilterOption,
 } from './FilterSidebar.config';
 
@@ -22,6 +25,8 @@ export const organisationsQueryState = {
   createdFrom: parseAsIsoDate,
   createdTo: parseAsIsoDate,
   showArchived: parseAsBoolean,
+  sort: parseAsString,
+  order: parseAsSortOrderLiteral,
 };
 
 export type OrganisationsFilterState = {
@@ -32,6 +37,17 @@ export type OrganisationsFilterState = {
   createdFrom: Date | null;
   createdTo: Date | null;
   showArchived: boolean | null;
+  sort: string | null;
+  order: 'asc' | 'desc' | null;
+};
+
+/**
+ * Maps TanStack Table column IDs (camelCase) to backend sort field names (snake_case).
+ */
+const sortFieldMap: Record<string, string> = {
+  name: 'name',
+  createdAt: 'created_at',
+  updatedAt: 'updated_at',
 };
 
 /**
@@ -47,6 +63,8 @@ export const organisationsFilterSerializer = createSerializer(
     createdFrom: parseAsIsoDate,
     createdTo: parseAsIsoDate,
     showArchived: parseAsBooleanInteger,
+    sort: parseAsSortField(sortFieldMap),
+    order: parseAsSortOrder,
   },
   {
     urlKeys: {

@@ -607,6 +607,7 @@ export { useResetTwoFactor } from './useResetTwoFactor';
 export { useRouteMatch } from './useRouteMatch';
 export { useRouter } from './useRouter';
 export { useServiceabilityCalculator } from './useServiceabilityCalculator';
+export { useSortingState } from './useSortingState';
 export { useStepper } from './useStepper';
 export { useUpdatePassword } from './useUpdatePassword';
 export { useUserConnectors } from './useUserConnectors';

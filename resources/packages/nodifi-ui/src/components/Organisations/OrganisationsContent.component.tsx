@@ -2,7 +2,7 @@ import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
-import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -27,6 +27,8 @@ interface OrganisationsContentProps {
   searchable?: boolean;
   searchTerm: string;
   onSearchChange: (term: string) => void;
+  sorting?: SortingState;
+  onSortingChange?: OnChangeFn<SortingState>;
 }
 
 export const OrganisationsContent = ({
@@ -39,6 +41,8 @@ export const OrganisationsContent = ({
   searchable = false,
   searchTerm,
   onSearchChange,
+  sorting = [],
+  onSortingChange,
 }: OrganisationsContentProps) => {
   const navigate = useNavigate();
   const [selectAll, setSelectAll] = useState(false);
@@ -86,6 +90,7 @@ export const OrganisationsContent = ({
       columnHelper.accessor('name', {
         header: 'Name',
         size: 200,
+        enableSorting: true,
         meta: {
           textOverflow: true,
         },
@@ -108,6 +113,7 @@ export const OrganisationsContent = ({
       columnHelper.accessor('createdAt', {
         header: 'Created',
         size: 150,
+        enableSorting: true,
         cell: ({ row }) => (
           <Typography variant="small" noWrap>
             {row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR_TIME) : '-'}
@@ -117,6 +123,7 @@ export const OrganisationsContent = ({
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
         size: 200,
+        enableSorting: true,
         cell: ({ row }) => (
           <Stack direction={'row'} spacing={2} alignItems={'center'} justifyContent={'space-between'}>
             <Typography variant="small" noWrap>
@@ -164,6 +171,12 @@ export const OrganisationsContent = ({
           onClickRow: (row: App.Crm.Organisations.Data.Responses.OrganisationRowData) =>
             navigate(paths.organisations.organisation.href(row.id)),
         }}
+        {...(onSortingChange && {
+          sortingConfig: {
+            sorting,
+            onSortingChange,
+          },
+        })}
       />
 
       <TableActions

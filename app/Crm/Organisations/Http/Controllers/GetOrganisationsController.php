@@ -8,6 +8,7 @@ use App\Crm\Enums\TaggedRole;
 use App\Crm\Organisations\Data\Responses\OrganisationRowData;
 use App\Crm\Organisations\Http\Requests\GetOrganisationsRequest;
 use App\Nodifi\Enum\Kinds;
+use Illuminate\Database\Eloquent\Builder;
 
 class GetOrganisationsController
 {
@@ -61,7 +62,19 @@ class GetOrganisationsController
             // TODO: Add filtering by "Introducer" once the introducer
             // relationship is in place.
 
-            ->orderByRaw('COALESCE(legal_name, business_name) ASC')
+            ->when(
+                $request->has('sort'),
+                function (Builder $query) use ($request) {
+                    $sortOrder = $request->sortOrder();
+
+                    if ($request->sortField() === 'name') {
+                        $query->orderByRaw('COALESCE(legal_name, business_name) '.$sortOrder);
+                    } else {
+                        $query->orderBy($request->sortField(), $sortOrder);
+                    }
+                },
+                fn (Builder $query) => $query->orderByRaw('COALESCE(legal_name, business_name) ASC')
+            )
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
