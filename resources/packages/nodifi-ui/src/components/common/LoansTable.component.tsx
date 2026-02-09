@@ -7,8 +7,55 @@ import { LenderLogo } from './LenderLogo.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
 import { createActionsDisplayColumn } from './NodifiTable/helpers/createActionsDisplayColumn';
 
-export const LoansTable = ({ loans = [] }: { loans: App.Crm.Individuals.Data.Responses.LoanRowData[] }) => {
+export const LoansTable = ({
+  loans = [],
+  showStartDate = true,
+  showMaturityDate = true,
+}: {
+  loans: App.Crm.Individuals.Data.Responses.LoanRowData[];
+  showStartDate?: boolean;
+  showMaturityDate?: boolean;
+}) => {
   const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.LoanRowData>();
+
+  const startDateColumn = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.LoanRowData, null>[]>(
+    () =>
+      showStartDate
+        ? [
+            columnHelper.accessor('startDate', {
+              header: 'Start Date',
+              size: 150,
+              cell: (context) => (
+                <Typography variant="small" noWrap>
+                  {context.row.original.startDate
+                    ? format(context.row.original.startDate, DateFormat.DAY_MONTH_YEAR_TIME)
+                    : '-'}
+                </Typography>
+              ),
+            }),
+          ]
+        : [],
+    [showStartDate, columnHelper]
+  );
+  const maturityDateColumn = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.LoanRowData, null>[]>(
+    () =>
+      showMaturityDate
+        ? [
+            columnHelper.accessor('maturityDate', {
+              header: 'Maturity Date',
+              size: 150,
+              cell: (context) => (
+                <Typography variant="small" noWrap>
+                  {context.row.original.maturityDate
+                    ? format(context.row.original.maturityDate, DateFormat.DAY_MONTH_YEAR_TIME)
+                    : '-'}
+                </Typography>
+              ),
+            }),
+          ]
+        : [],
+    [showMaturityDate, columnHelper]
+  );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.LoanRowData, any>[]>(
@@ -39,28 +86,8 @@ export const LoansTable = ({ loans = [] }: { loans: App.Crm.Individuals.Data.Res
           </Stack>
         ),
       }),
-      columnHelper.accessor('startDate', {
-        header: 'Start Date',
-        size: 150,
-        cell: (context) => (
-          <Typography variant="small" noWrap>
-            {context.row.original.startDate
-              ? format(context.row.original.startDate, DateFormat.DAY_MONTH_YEAR_TIME)
-              : '-'}
-          </Typography>
-        ),
-      }),
-      columnHelper.accessor('maturityDate', {
-        header: 'Maturity Date',
-        size: 150,
-        cell: (context) => (
-          <Typography variant="small" noWrap>
-            {context.row.original.maturityDate
-              ? format(context.row.original.maturityDate, DateFormat.DAY_MONTH_YEAR_TIME)
-              : '-'}
-          </Typography>
-        ),
-      }),
+      ...startDateColumn,
+      ...maturityDateColumn,
       createActionsDisplayColumn({
         getMenuItems: () => [
           {
@@ -75,7 +102,7 @@ export const LoansTable = ({ loans = [] }: { loans: App.Crm.Individuals.Data.Res
         ],
       }),
     ],
-    [columnHelper]
+    [columnHelper, startDateColumn, maturityDateColumn]
   );
 
   return (

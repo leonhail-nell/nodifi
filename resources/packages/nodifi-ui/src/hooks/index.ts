@@ -440,6 +440,7 @@ export { useGetIndividuals } from './useGetIndividuals';
 export { useGetOrganisation } from './useGetOrganisation';
 export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
 export { useGetOrganisationHome } from './useGetOrganisationHome';
+export { useGetOrganisationIntroducers } from './useGetOrganisationIntroducers';
 export { useGetOrganisationNotes } from './useGetOrganisationNotes';
 export { useGetOrganisationRelationships } from './useGetOrganisationRelationships';
 export { useGetRelatedContacts } from './useGetRelatedContacts';

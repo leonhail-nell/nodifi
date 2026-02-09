@@ -674,7 +674,6 @@ export { DistributionSettingsContent } from './NewCRM/DistributionSettingsConten
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
-export { OrganisationIntroducerContent } from './NewCRM/Organisations/OrganisationIntroducerContent.component';
 export { AddConnectionDrawer } from './Organisations/AddConnectionDrawer/AddConnectionDrawer.component';
 export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';
@@ -685,6 +684,7 @@ export { EntityStructure } from './Organisations/EntityStructure/EntityStructure
 export { EntityStructureList } from './Organisations/EntityStructure/EntityStructureList.component';
 export { EntityStructureListNode } from './Organisations/EntityStructure/EntityStructureListNode.component';
 export { OrganisationDocuments } from './Organisations/OrganisationDocuments.component';
+export { OrganisationIntroducerContent } from './Organisations/OrganisationIntroducerContent.component';
 export { OrganisationsContent } from './Organisations/OrganisationsContent.component';
 export { RelationshipsContent } from './RelationshipsContent.component';
 
