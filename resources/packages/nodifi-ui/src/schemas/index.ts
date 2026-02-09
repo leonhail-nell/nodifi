@@ -1,3 +1,4 @@
+export * from './AddIndividualPersonForm.schema';
 export * from './AddIndividualRelationship.schema';
 export * from './AdditionalInformation.schema';
 export * from './AddOrganisationRelationship.schema';

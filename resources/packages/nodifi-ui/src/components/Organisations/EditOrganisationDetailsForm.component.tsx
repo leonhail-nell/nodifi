@@ -277,7 +277,7 @@ export const EditOrganisationDetailsForm = () => {
             <MaskedPhoneField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={id}
@@ -403,7 +403,7 @@ export const EditOrganisationDetailsForm = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                     inputMode: 'email',
                   },
                 }}
@@ -422,7 +422,7 @@ export const EditOrganisationDetailsForm = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                     inputMode: 'email',
                   },
                 }}

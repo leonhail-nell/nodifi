@@ -649,6 +649,12 @@ export { DetailsPageTitle } from './common/DetailsPageTitle.component';
 export { NotesTable } from './common/NotesTable.component';
 export { RelationshipsListView } from './common/RelationshipsListView.component';
 export { TableActions } from './common/TableActions.component';
+export { AddIndividualPersonDrawer } from './Deals/AddIndividualPersonDrawer/AddIndividualPersonDrawer.component';
+export {
+  AvailableContactListItem,
+  type ContactData,
+} from './Deals/AddIndividualPersonDrawer/AvailableContactListItem.component';
+export { AvailableContactsList } from './Deals/AddIndividualPersonDrawer/AvailableContactsList.component';
 export { AddRelatedContactDrawer } from './Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
 export { EditRelatedContactDrawer } from './Deals/RelatedContactDrawer/EditRelatedContactDrawer.component';
 export { AddMemberDrawer } from './Groups/AddMemberDrawer.component';

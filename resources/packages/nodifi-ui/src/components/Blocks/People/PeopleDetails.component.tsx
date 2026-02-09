@@ -49,7 +49,7 @@ export const PeopleDetails = () => {
             <TextField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={'firstname'}
@@ -68,7 +68,7 @@ export const PeopleDetails = () => {
             <TextField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={'middleName'}
@@ -87,7 +87,7 @@ export const PeopleDetails = () => {
             <TextField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={'lastname'}
@@ -137,7 +137,7 @@ export const PeopleDetails = () => {
             <MaskedPhoneField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={id}
@@ -157,7 +157,7 @@ export const PeopleDetails = () => {
             <MaskedPhoneField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={id}
@@ -178,7 +178,7 @@ export const PeopleDetails = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                     inputMode: 'email',
                   },
                 }}
@@ -278,7 +278,7 @@ export const PeopleDetails = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                   },
                 }}
                 id={'otherFirstName'}
@@ -297,7 +297,7 @@ export const PeopleDetails = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                   },
                 }}
                 id={'otherMiddleName'}
@@ -316,7 +316,7 @@ export const PeopleDetails = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                   },
                 }}
                 id={'otherLastName'}

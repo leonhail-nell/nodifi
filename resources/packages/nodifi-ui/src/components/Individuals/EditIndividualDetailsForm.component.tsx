@@ -106,7 +106,7 @@ export const EditIndividualDetailsForm = () => {
             <MaskedPhoneField
               slotProps={{
                 htmlInput: {
-                  autocomplete: 'off',
+                  autoComplete: 'off',
                 },
               }}
               id={id}
@@ -126,7 +126,7 @@ export const EditIndividualDetailsForm = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                     inputMode: 'email',
                   },
                 }}
@@ -403,7 +403,7 @@ export const EditIndividualDetailsForm = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                     inputMode: 'email',
                   },
                 }}
@@ -422,7 +422,7 @@ export const EditIndividualDetailsForm = () => {
               <TextField
                 slotProps={{
                   htmlInput: {
-                    autocomplete: 'off',
+                    autoComplete: 'off',
                     inputMode: 'email',
                   },
                 }}
