@@ -23,6 +23,7 @@ final class UpdateIndividualIntroducerRequest extends FormRequest
             'email' => [
                 'required',
                 'string',
+                'email',
                 'max:255',
             ],
             'phone' => [

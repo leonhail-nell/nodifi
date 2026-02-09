@@ -43,6 +43,10 @@ it('activates an inactive user with no password and sends account creation notif
     ]);
     $introducerUser->individuals()->attach($individual);
 
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'introducer@example.com',
+    ]);
+
     actingAs($broker)
         ->postJson(
             uri: route('api.v2.individuals.introducers.create-account', [
@@ -53,7 +57,8 @@ it('activates an inactive user with no password and sends account creation notif
         ->assertNoContent();
 
     expect($introducerUser->fresh())
-        ->active->toBe(1);
+        ->active->toBe(1)
+        ->email->toBe('introducer@example.com');
 
     Notification::assertSentTo($introducerUser, AccountCreatedNotification::class);
     Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
@@ -81,6 +86,10 @@ it('activates an inactive user with password and sends password reset notificati
     ]);
     $introducerUser->individuals()->attach($individual);
 
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'introducer@example.com',
+    ]);
+
     actingAs($broker)
         ->postJson(
             uri: route('api.v2.individuals.introducers.create-account', [
@@ -91,7 +100,8 @@ it('activates an inactive user with password and sends password reset notificati
         ->assertNoContent();
 
     expect($introducerUser->fresh())
-        ->active->toBe(1);
+        ->active->toBe(1)
+        ->email->toBe('introducer@example.com');
 
     Notification::assertSentTo($introducerUser, ResetPasswordNotification::class);
     Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
@@ -119,6 +129,10 @@ it('activates a user that is already active', function () {
     ]);
     $introducerUser->individuals()->attach($individual);
 
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'introducer@example.com',
+    ]);
+
     actingAs($broker)
         ->postJson(
             uri: route('api.v2.individuals.introducers.create-account', [
@@ -129,7 +143,8 @@ it('activates a user that is already active', function () {
         ->assertNoContent();
 
     expect($introducerUser->fresh())
-        ->active->toBe(1);
+        ->active->toBe(1)
+        ->email->toBe('introducer@example.com');
 
     Notification::assertSentTo($introducerUser, ResetPasswordNotification::class);
     Event::assertDispatched(PasswordResetLinkSent::class, fn ($event) => $event->user->id === $introducerUser->id);
@@ -198,6 +213,10 @@ it('activates user when user is associated with multiple individuals', function 
     ]);
     $introducerUser->individuals()->attach([$individual1->id, $individual2->id]);
 
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'introducer@example.com',
+    ]);
+
     actingAs($broker)
         ->postJson(
             uri: route('api.v2.individuals.introducers.create-account', [
@@ -209,6 +228,7 @@ it('activates user when user is associated with multiple individuals', function 
 
     expect($introducerUser->fresh())
         ->active->toBe(1)
+        ->email->toBe('introducer@example.com')
         ->individuals->toHaveCount(2);
 
     Notification::assertSentTo($introducerUser, AccountCreatedNotification::class);
@@ -251,4 +271,87 @@ it('denies creating account for asset finance exchange introducers', function ()
 
     Notification::assertNothingSent();
     Event::assertNotDispatched(PasswordResetLinkSent::class);
+});
+
+it('sets the account email address when provisioning', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'introducer@example.com',
+    ]);
+
+    $originalEmail = $introducerUser->email;
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNoContent();
+
+    expect($introducerUser->fresh())
+        ->email->toBe('introducer@example.com')
+        ->email->not->toBe($originalEmail)
+        ->active->toBe(1);
+});
+
+it('fails if there is no email address', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    $introducerUser->userSetting->update([
+        'introducer_email' => null,
+    ]);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['introducerUser']);
+
+    expect($introducerUser->fresh())
+        ->active->toBe(0);
 });

@@ -534,3 +534,40 @@ it('denies updating settings for asset finance exchange introducers', function (
         ->introducer_email->toBe('old@example.com')
         ->introducer_phone->toBe('0400000000');
 });
+
+it('validates an incorrect email', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $user = User::factory()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $user->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->patchJson(
+            uri: route('api.v2.individuals.introducers.update', [
+                'individual' => $individual->id,
+                'introducerUser' => $user->id,
+            ]),
+            data: [
+                'introducer' => true,
+                'introducerSupport' => true,
+                'email' => 'not-a-valid-email',
+                'phone' => '0400000000',
+            ],
+        )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['email']);
+});
