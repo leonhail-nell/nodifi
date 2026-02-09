@@ -95,4 +95,24 @@ describe(Liberty::class, function () {
 
         expect($liberty->getApplicableColumn())->toBe('C');
     });
+
+    it('handles A+ risk grade', function () {
+        $liberty = new Liberty(Input::fromArray([
+            'loan_product' => 'Consumer Asset',
+            'asset_type' => 'Motor Vehicle',
+            'amount_required' => 35000,
+            'vehicle_condition' => 'New',
+            'vehicle_purchase_price' => 35000,
+            'employment_type' => 'Full Time',
+            'residential_status' => 'Renter - Agent',
+            'credit_score_range' => 999,
+            'vehicle_year' => 2026,
+            'term_requested' => '60',
+        ]));
+
+        expect($liberty->getOutput())
+            ->quotable->toBe('Yes');
+
+        expect($liberty->getApplicableColumn())->toBe('A+');
+    });
 });

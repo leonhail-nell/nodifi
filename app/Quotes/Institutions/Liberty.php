@@ -216,6 +216,40 @@ class Liberty extends Institution implements Definitions
         return $this->getConsumerRiskTable()['risk_grade'];
     }
 
+    private function getMaxLoanSize()
+    {
+        if ($this->input['loan_product'] === 'Consumer Asset') {
+            if (empty($this->input['client_age']) || $this->input['client_age'] >= 23) {
+                $applicable_row = 'Consumer >= 23 yrs old';
+            } else {
+                $applicable_row = 'Consumer <23 yrs old';
+            }
+        } else {
+            if ($this->getCommercialProduct() === 'Nova') {
+                $applicable_row = 'Nova';
+            } else {
+                $applicable_row = 'Commercial Star';
+            }
+        }
+
+        // =IF(K15="AAA",3,IF(K15="AA",4,IF(OR(K15="B",K15="C"),6,5)))
+        $max_loan_size = $this->getLibertyLoanSizeTable()
+            ->where('applicable_row', $applicable_row)
+            ->where('risk_grade', $this->getMaxLoanSizeRiskGrade())
+            ->first();
+
+        return ! empty($max_loan_size) ? $max_loan_size->loan_size : 0;
+    }
+
+    private function getMaxLoanSizeRiskGrade(): string
+    {
+        if (! in_array($this->risk_grade, ['AAA', 'AA', 'B', 'C'])) {
+            return 'A';
+        }
+
+        return $this->risk_grade;
+    }
+
     private function calculateVariables()  // calculate and save these variables instead of calling the function everytime on the fly
     {
         $this->residual_amount = $this->getResidualAmount();
@@ -848,31 +882,6 @@ class Liberty extends Institution implements Definitions
         }
 
         return $this->getLtvTrade();
-    }
-
-    private function getMaxLoanSize()
-    {
-        if ($this->input['loan_product'] === 'Consumer Asset') {
-            if (empty($this->input['client_age']) || $this->input['client_age'] >= 23) {
-                $applicable_row = 'Consumer >= 23 yrs old';
-            } else {
-                $applicable_row = 'Consumer <23 yrs old';
-            }
-        } else {
-            if ($this->getCommercialProduct() === 'Nova') {
-                $applicable_row = 'Nova';
-            } else {
-                $applicable_row = 'Commercial Star';
-            }
-        }
-
-        // =IF(K15="AAA",3,IF(K15="AA",4,IF(OR(K15="B",K15="C"),6,5)))
-        $max_loan_size = $this->getLibertyLoanSizeTable()
-            ->where('applicable_row', $applicable_row)
-            ->where('risk_grade', $this->risk_grade)
-            ->first();
-
-        return ! empty($max_loan_size) ? $max_loan_size->loan_size : 0;
     }
 
     private function getCommercialProduct()
