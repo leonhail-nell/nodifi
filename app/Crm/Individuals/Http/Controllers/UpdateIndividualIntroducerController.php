@@ -7,6 +7,7 @@ namespace App\Crm\Individuals\Http\Controllers;
 use App\Crm\Individuals\Http\Requests\UpdateIndividualIntroducerRequest;
 use App\Models\Crm\Individual;
 use App\User;
+use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Facades\Gate;
 
 final readonly class UpdateIndividualIntroducerController
@@ -25,7 +26,7 @@ final readonly class UpdateIndividualIntroducerController
             'introducer' => $request->boolean('introducer'),
             'introducer_support' => $request->boolean('introducerSupport'),
             'introducer_email' => $request->input('email'),
-            'introducer_phone' => $request->input('phone'),
+            'introducer_phone' => new AustralianPhoneNumber($request->input('phone'))->value(),
         ]);
 
         return response()->noContent();

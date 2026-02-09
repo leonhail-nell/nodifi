@@ -709,6 +709,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
                 Route::get('introducers', Individuals\GetIntroducersController::class)->name('introducers');
+                Route::post('introducers', Individuals\AddIntroducerToIndividualController::class)->name('introducers.store');
                 Route::patch('introducers/{introducerUser}', Individuals\UpdateIndividualIntroducerController::class)
                     ->name('introducers.update')
                     ->scopeBindings();
