@@ -13,16 +13,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { BaseDrawerSizes, Modal } from '../../constants';
-import {
-  useAddGroupMember,
-  useDebounce,
-  useGetGroupMembers,
-  useModal,
-  useSearchIndividual,
-  useValidatedParams,
-} from '../../hooks';
+import { useAddGroupMember, useDebounce, useModal, useSearchIndividual, useValidatedParams } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 
@@ -34,7 +27,6 @@ export const AddMemberDrawer = () => {
   const [, close, isOpen] = useModal(Modal.AddMemberDrawer);
   const { mutate: addMember, isPending: isAddingMember } = useAddGroupMember();
   const debouncedFilters = useDebounce(filters, 400);
-  const { data: groupMembers } = useGetGroupMembers({ group });
   const { data: searchIndividualData, isFetching: isFetchingSearchIndividual } = useSearchIndividual({
     group: group,
     filter: debouncedFilters,
@@ -57,16 +49,18 @@ export const AddMemberDrawer = () => {
     );
   }, [selectedMembers, addNotification, group, addMember, close]);
 
-  useLayoutEffect(() => {
-    setSelectedMembers((groupMembers || [])?.map((m) => m.id));
-  }, [groupMembers, setSelectedMembers]);
+  const handleClose = useCallback(() => {
+    setFilters('');
+    setSelectedMembers([]);
+    close();
+  }, [close]);
 
   return (
     <BaseDrawer
       data-testid={'add-member-drawer'}
       open={isOpen}
       title={'Add Member'}
-      onClose={close}
+      onClose={handleClose}
       primaryAction={{
         text: 'Save',
         onClick: handleSave,
@@ -78,7 +72,7 @@ export const AddMemberDrawer = () => {
       }}
       secondaryAction={{
         text: 'Cancel',
-        onClick: close,
+        onClick: handleClose,
         buttonProps: {
           variant: 'light',
         },
