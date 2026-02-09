@@ -685,6 +685,7 @@ export { AddConnectionDrawer } from './Organisations/AddConnectionDrawer/AddConn
 export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';
 export { ArchiveOrganisationDialog } from './Organisations/ArchiveOrganisationDialog.component';
+export { BulkEditOrganisationsDialog } from './Organisations/BulkEditOrganisationsDialog.component';
 export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';
 export { DuplicateOrganisationList } from './Organisations/DuplicateOrganisationList.component';
 export { EditOrganisationDetailsForm } from './Organisations/EditOrganisationDetailsForm.component';

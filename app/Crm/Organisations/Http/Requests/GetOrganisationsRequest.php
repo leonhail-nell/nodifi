@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Requests;
 
+use App\Crm\Enums\ListViewOption;
 use App\Crm\Enums\TaggedRole;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Http\Requests\Concerns\Sortable;
@@ -22,6 +23,10 @@ class GetOrganisationsRequest extends FormRequest implements HasPagination, HasS
     public function rules()
     {
         return [
+            'view' => [
+                'nullable',
+                Rule::enum(ListViewOption::class),
+            ],
             'filter' => [
                 'nullable',
                 'string',

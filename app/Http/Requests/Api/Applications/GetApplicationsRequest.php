@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api\Applications;
 
+use App\Crm\Enums\ListViewOption;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ListStatus;
 use App\Http\Requests\Concerns\Paginatable;
@@ -85,10 +86,7 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
             'view' => [
                 'nullable',
                 'string',
-                Rule::in([
-                    'all',
-                    'recently_viewed',
-                ]),
+                Rule::enum(ListViewOption::class),
             ],
             'archived' => [
                 'nullable',

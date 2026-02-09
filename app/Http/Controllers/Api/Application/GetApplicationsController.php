@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\Application;
 
 use App\Actions\Applications\GetApplications;
+use App\Crm\Enums\ListViewOption;
 use App\Data\Applications\ApplicationRowData;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ListStatus;
@@ -39,7 +40,7 @@ final readonly class GetApplicationsController
             dateTo: $request->date('dateTo'),
             filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value),
-            recentlyViewed: $request->input('view') === 'recently_viewed' && ($user->defaultGroup->can_access_new_crm ?? false),
+            recentlyViewed: $request->input('view') === ListViewOption::RecentlyViewed && ($user->defaultGroup->can_access_new_crm ?? false),
             includeArchived: $request->boolean('archived')
         ));
     }

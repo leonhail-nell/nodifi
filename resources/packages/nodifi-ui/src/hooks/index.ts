@@ -378,6 +378,8 @@ export { useSummarisedFinancialsForm } from './FinancialScorecard/useSummarisedF
 
 // Organisations
 export { useArchiveOrganisation } from './Organisations/useArchiveOrganisation';
+export { useBulkArchiveOrganisations } from './Organisations/useBulkArchiveOrganisations';
+export { useBulkEditOrganisations } from './Organisations/useBulkEditOrganisations';
 export { useGetCrmOrganisations } from './Organisations/useGetCrmOrganisations';
 export { useOrganisationsInfinite } from './Organisations/useOrganisationsInfinite';
 

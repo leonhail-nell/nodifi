@@ -1,5 +1,6 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
   OrganisationsContent,
   organisationsFilterSerializer,
@@ -21,6 +22,7 @@ import { useState } from 'react';
 const Organisations = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
   const [filters, setFilters] = useQueryStates(organisationsQueryState);
+  const [view, setView] = useState<TypeOfCrmEnumsListViewOption>(CrmEnumsListViewOption.RecentlyViewed);
 
   const debouncedFilters = useDebounce(filters, 400);
 
@@ -28,6 +30,7 @@ const Organisations = () => {
     useOrganisationsInfinite({
       filters: organisationsFilterSerializer(debouncedFilters),
       rowsPerPage: 50,
+      view,
     });
 
   const filterErrors = useApiValidationErrors<OrganisationsFilterErrors>(error);
@@ -80,6 +83,8 @@ const Organisations = () => {
               onSearchChange={(value) => setFilters({ filter: value || null })}
               sorting={sorting}
               onSortingChange={onSortingChange}
+              view={view}
+              onViewChange={setView}
             />
           </PageContent>
         </Stack>

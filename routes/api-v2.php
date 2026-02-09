@@ -767,6 +767,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
             Route::post('/', Organisations\CreateOrganisationController::class)->name('store');
 
+            Route::prefix('bulk')->name('bulk.')->group(function () {
+                Route::post('archive', Organisations\BulkArchiveOrganisationsController::class)->name('archive');
+                Route::post('edit', Organisations\BulkEditOrganisationsController::class)->name('edit');
+            });
+
             Route::get('{organisation}', Organisations\GetOrganisationController::class)->name('show');
             Route::patch('{organisation}', Organisations\UpdateOrganisationController::class)->name('update');
             Route::post('{organisation}/archive', Organisations\ArchiveOrganisationController::class)->name('archive');

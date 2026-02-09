@@ -1,20 +1,24 @@
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
-import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
+import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { createColumnHelper, type ColumnDef, type OnChangeFn, type SortingState } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useModal } from '../../hooks';
+import { useBulkArchiveOrganisations, useModal } from '../../hooks';
+import { useNotifications } from '../../providers';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
 import { ArchiveOrganisationDialog } from './ArchiveOrganisationDialog.component';
+import { BulkEditOrganisationsDialog } from './BulkEditOrganisationsDialog.component';
 
 interface OrganisationsContentProps {
   data: App.Crm.Organisations.Data.Responses.OrganisationRowData[];
@@ -29,6 +33,8 @@ interface OrganisationsContentProps {
   onSearchChange: (term: string) => void;
   sorting?: SortingState;
   onSortingChange?: OnChangeFn<SortingState>;
+  view?: TypeOfCrmEnumsListViewOption;
+  onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
 }
 
 export const OrganisationsContent = ({
@@ -43,8 +49,11 @@ export const OrganisationsContent = ({
   onSearchChange,
   sorting = [],
   onSortingChange,
+  view,
+  onViewChange,
 }: OrganisationsContentProps) => {
   const navigate = useNavigate();
+  const notifications = useNotifications();
   const [selectAll, setSelectAll] = useState(false);
   const [selectedOrganisations, setSelectedOrganisations] = useState<
     App.Crm.Organisations.Data.Responses.OrganisationRowData[]
@@ -53,7 +62,10 @@ export const OrganisationsContent = ({
     useState<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveOrganisationDialog);
+  const [openBulkEditDialog] = useModal(Modal.BulkEditOrganisationsDialog);
   const { ref: inViewRef, inView } = useInView();
+
+  const bulkArchiveMutation = useBulkArchiveOrganisations();
 
   const handleSearch = useCallback(
     (term?: string) => {
@@ -76,6 +88,38 @@ export const OrganisationsContent = ({
     },
     [setSelectedOrganisation, openArchiveDialog]
   );
+
+  const handleBulkArchive = useCallback(() => {
+    const organisationIds = selectedOrganisations.map((org) => org.id);
+    bulkArchiveMutation.mutate(
+      { organisations: organisationIds },
+      {
+        onSuccess: (data: { affected: number }) => {
+          notifications.addNotification({
+            title: `${data.affected} organisation${data.affected === 1 ? '' : 's'} archived successfully`,
+            severity: 'success',
+          });
+          setSelectedOrganisations([]);
+          setSelectAll(false);
+        },
+        onError: () => {
+          notifications.addNotification({
+            title: 'Failed to archive organisations',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  }, [selectedOrganisations, bulkArchiveMutation, notifications]);
+
+  const handleBulkEdit = useCallback(() => {
+    openBulkEditDialog();
+  }, [openBulkEditDialog]);
+
+  const handleBulkEditSuccess = useCallback(() => {
+    setSelectedOrganisations([]);
+    setSelectAll(false);
+  }, []);
 
   useEffect(() => {
     if (inView && hasNextPage && !isFetchingNextPage) {
@@ -155,9 +199,19 @@ export const OrganisationsContent = ({
     [columnHelper, handleClickArchive, navigate]
   );
 
+  const hasSelection = selectedOrganisations.length > 0;
+
   return (
     <>
-      {searchable && <NodifiTableSearch searchTerm={searchTerm} onChange={onSearchChange} onSearch={handleSearch} />}
+      {searchable && (
+        <NodifiTableSearch
+          searchTerm={searchTerm}
+          onChange={onSearchChange}
+          onSearch={handleSearch}
+          view={view}
+          onViewChange={onViewChange}
+        />
+      )}
 
       <NodifiTable
         data={data}
@@ -182,13 +236,24 @@ export const OrganisationsContent = ({
       <TableActions
         primaryAction={{
           text: 'Edit',
-          onClick: () => true,
-          buttonProps: { variant: 'light', color: 'primary', disabled: true },
+          onClick: handleBulkEdit,
+          buttonProps: {
+            variant: 'light',
+            color: 'primary',
+            disabled: !hasSelection,
+            startIcon: <EditOutlinedIcon />,
+          },
         }}
         secondaryAction={{
           text: 'Archive',
-          onClick: () => true,
-          buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
+          onClick: handleBulkArchive,
+          buttonProps: {
+            variant: 'light',
+            color: 'warning',
+            startIcon: <Inventory2Outlined />,
+            disabled: !hasSelection,
+            loading: bulkArchiveMutation.isPending,
+          },
         }}
         itemsSelected={selectedOrganisations.length}
         selectAllAction={{
@@ -199,6 +264,7 @@ export const OrganisationsContent = ({
       />
 
       <ArchiveOrganisationDialog organisation={selectedOrganisation} />
+      <BulkEditOrganisationsDialog organisations={selectedOrganisations} onSuccess={handleBulkEditSuccess} />
     </>
   );
 };
