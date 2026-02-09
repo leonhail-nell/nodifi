@@ -168,3 +168,102 @@ it('can search archived collections', function () {
             ->etc()
         );
 });
+
+it('sorts by name descending', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'name',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Some Group')
+            ->where('data.1.name', 'Another Group')
+            ->etc()
+        );
+});
+
+it('sorts by name ascending', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'name',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Another Group')
+            ->where('data.1.name', 'Some Group')
+            ->etc()
+        );
+});
+
+it('sorts by created_at ascending', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'created_at',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Some Group')
+            ->where('data.1.name', 'Another Group')
+            ->etc()
+        );
+});
+
+it('sorts by created_at descending', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'created_at',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Another Group')
+            ->where('data.1.name', 'Some Group')
+            ->etc()
+        );
+});
+
+it('sorts by updated_at ascending', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'updated_at',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Some Group')
+            ->where('data.1.name', 'Another Group')
+            ->etc()
+        );
+});
+
+it('sorts by updated_at descending', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'updated_at',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Another Group')
+            ->where('data.1.name', 'Some Group')
+            ->etc()
+        );
+});
+
+it('rejects invalid sort fields', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'invalid_field',
+        'order' => 1,
+    ]))
+        ->assertUnprocessable();
+});
+
+it('requires order when sort is provided', function () {
+    getJson(uri: route('api.v2.groups.index', [
+        'sort' => 'name',
+    ]))
+        ->assertUnprocessable();
+});

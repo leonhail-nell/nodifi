@@ -1,7 +1,7 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -26,6 +26,8 @@ interface GroupsContentProps {
   searchable?: boolean;
   searchTerm: string;
   onSearchChange: (term: string) => void;
+  sorting?: SortingState;
+  onSortingChange?: OnChangeFn<SortingState>;
 }
 
 export const GroupsContent = ({
@@ -38,6 +40,8 @@ export const GroupsContent = ({
   searchable = false,
   searchTerm,
   onSearchChange,
+  sorting = [],
+  onSortingChange,
 }: GroupsContentProps) => {
   const navigate = useNavigate();
   const [selectAll, setSelectAll] = useState(false);
@@ -84,6 +88,7 @@ export const GroupsContent = ({
       columnHelper.accessor('name', {
         header: 'Name',
         minSize: 250,
+        enableSorting: true,
       }),
       columnHelper.accessor('primaryContact', {
         header: 'Primary Contact',
@@ -96,6 +101,7 @@ export const GroupsContent = ({
       columnHelper.accessor('createdAt', {
         header: 'Created',
         size: 180,
+        enableSorting: true,
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.createdAt
@@ -107,6 +113,7 @@ export const GroupsContent = ({
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
         size: 180,
+        enableSorting: true,
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.updatedAt
@@ -163,6 +170,12 @@ export const GroupsContent = ({
         rowConfig={{
           onClickRow: (row: App.Crm.Collections.Data.Responses.CollectionRowData) => handleClickGroup(row),
         }}
+        {...(onSortingChange && {
+          sortingConfig: {
+            sorting,
+            onSortingChange,
+          },
+        })}
       />
 
       <TableActions

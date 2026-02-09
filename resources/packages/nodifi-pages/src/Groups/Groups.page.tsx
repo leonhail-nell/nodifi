@@ -12,6 +12,7 @@ import {
   useApiValidationErrors,
   useDebounce,
   useGroupsInfinite,
+  useSortingState,
   type GroupsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
@@ -30,6 +31,8 @@ const Groups = () => {
     });
 
   const filterErrors = useApiValidationErrors<GroupsFilterErrors>(error);
+
+  const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
 
   return (
     <PageContainer size={false}>
@@ -75,6 +78,8 @@ const Groups = () => {
               searchable
               searchTerm={filters.filter ?? ''}
               onSearchChange={(value) => setFilters({ filter: value || null })}
+              sorting={sorting}
+              onSortingChange={onSortingChange}
             />
           </PageContent>
         </Stack>

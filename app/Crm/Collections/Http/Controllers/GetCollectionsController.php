@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Crm\Collections\Http\Controllers;
 
 use App\Crm\Collections\Data\Responses\CollectionRowData;
-use App\Crm\Collections\Enum\CollectionListView;
 use App\Crm\Collections\Http\Requests\GetCollectionsRequest;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -14,15 +13,14 @@ final readonly class GetCollectionsController
     public function __invoke(
         GetCollectionsRequest $request,
     ) {
-        $view = $request->enum('view', CollectionListView::class) ?: CollectionListView::AllGroups;
-
         return CollectionRowData::collection(
             $request
                 ->authenticatedUser()
                 ->defaultGroupOrFail()
                 ->collections()
                 ->when(
-                    $view->isAllGroups(),
+                    $request->has('sort'),
+                    fn (Builder $query) => $query->orderBy($request->sortField(), $request->sortOrder()),
                     fn (Builder $query) => $query->orderBy('name')
                 )
                 ->when(
