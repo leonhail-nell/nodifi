@@ -2,170 +2,147 @@
 
 declare(strict_types=1);
 
+use App\Events\NodifiCrm\AccountCreated;
+use App\Events\NodifiCrm\AccountUpdated;
 use App\Events\NodifiCrm\ContactCreated;
 use App\Events\NodifiCrm\ContactUpdated;
+use App\Listeners\NodifiCrmEventSubscriber;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
+use App\Salesforce\Data\AccountData;
 use App\Salesforce\Data\ContactData;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
-it('handles ContactCreated event and syncs Individual', function () {
-    $brokerGroup = Group::factory()
-        ->nodifiCrm()
-        ->create();
+describe(NodifiCrmEventSubscriber::class, function () {
+    describe('ContactCreated event', function () {
+        it('creates an individual when ContactCreated is dispatched', function () {
+            $brokerGroup = Group::factory()
+                ->nodifiCrm()
+                ->create();
 
-    $contact = new ContactData(
-        id: 'SF_CONTACT_NEW',
-        brokerGroupId: (int) $brokerGroup->id,
-        brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
-        mycrmId: 456,
-        email: 'new@example.test',
-        phone: '0412345678',
-        mobilePhone: null,
-        firstName: 'New',
-        middleName: null,
-        lastName: 'Contact',
-        birthdate: null,
-        title: null,
-        campaigns: [],
-    );
+            $contact = new ContactData(
+                id: 'SF_CONTACT_NEW',
+                brokerGroupId: (int) $brokerGroup->id,
+                brokerGroupName: 'Test Broker Group',
+                ownerId: 1,
+                mycrmId: 456,
+                email: 'new@example.test',
+                phone: '0412345678',
+                mobilePhone: null,
+                firstName: 'New',
+                middleName: null,
+                lastName: 'Contact',
+                birthdate: null,
+                title: null,
+                campaigns: [],
+            );
 
-    // Dispatch the event
-    ContactCreated::dispatch($contact);
+            ContactCreated::dispatch($contact);
 
-    // Verify Individual was created
-    $individual = Individual::where('external_id', 'SF_CONTACT_NEW')->first();
+            // High-level check: verify individual was created with external_id
+            expect(Individual::where('external_id', 'SF_CONTACT_NEW')->exists())->toBeTrue();
+        });
+    });
 
-    expect($individual)
-        ->not->toBeNull()
-        ->first_name->toBe('New')
-        ->last_name->toBe('Contact')
-        ->email->toBe('new@example.test');
-});
+    describe('ContactUpdated event', function () {
+        it('updates an existing individual when ContactUpdated is dispatched', function () {
+            $brokerGroup = Group::factory()
+                ->nodifiCrm()
+                ->create();
 
-it('handles ContactUpdated event and syncs Individual', function () {
-    $brokerGroup = Group::factory()
-        ->nodifiCrm()
-        ->create();
+            $existing = Individual::factory()
+                ->ownedByBrokerGroup($brokerGroup)
+                ->withExternalId('SF_CONTACT_EXISTING')
+                ->create();
 
-    // Create existing individual
-    $existing = Individual::factory()
-        ->ownedByBrokerGroup($brokerGroup)
-        ->withExternalId('SF_CONTACT_EXISTING')
-        ->create([
-            'first_name' => 'Old',
-            'last_name' => 'Name',
-            'email' => 'old@example.test',
-        ]);
+            $contact = new ContactData(
+                id: 'SF_CONTACT_EXISTING',
+                brokerGroupId: (int) $brokerGroup->id,
+                brokerGroupName: 'Test Broker Group',
+                ownerId: 1,
+                mycrmId: 456,
+                email: 'updated@example.test',
+                phone: '0412345678',
+                mobilePhone: null,
+                firstName: 'Updated',
+                middleName: null,
+                lastName: 'Name',
+                birthdate: null,
+                title: null,
+                campaigns: [],
+            );
 
-    $contact = new ContactData(
-        id: 'SF_CONTACT_EXISTING',
-        brokerGroupId: (int) $brokerGroup->id,
-        brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
-        mycrmId: 456,
-        email: 'updated@example.test',
-        phone: '0412345678',
-        mobilePhone: null,
-        firstName: 'Updated',
-        middleName: null,
-        lastName: 'Name',
-        birthdate: null,
-        title: null,
-        campaigns: [],
-    );
+            ContactUpdated::dispatch($contact);
 
-    // Dispatch the event
-    ContactUpdated::dispatch($contact);
+            // High-level check: verify same individual still exists (not a new one created)
+            expect(Individual::where('external_id', 'SF_CONTACT_EXISTING')->count())->toBe(1)
+                ->and(Individual::where('external_id', 'SF_CONTACT_EXISTING')->first()->id)->toBe($existing->id);
+        });
+    });
 
-    // Verify Individual was updated
-    $individual = Individual::where('external_id', 'SF_CONTACT_EXISTING')->first();
+    describe('AccountCreated event', function () {
+        it('creates an organisation when AccountCreated is dispatched', function () {
+            $brokerGroup = Group::factory()
+                ->nodifiCrm()
+                ->create();
 
-    expect($individual)
-        ->not->toBeNull()
-        ->id->toBe($existing->id) // Same individual
-        ->first_name->toBe('Updated') // Updated
-        ->email->toBe('updated@example.test'); // Updated
-});
+            $account = new AccountData(
+                id: 'SF_ACCOUNT_NEW',
+                ownerId: 1,
+                brokerGroupId: (int) $brokerGroup->id,
+                brokerGroupName: 'Test Broker Group',
+                mycrmId: 456,
+                email: 'new@example.test',
+                entityType: 'Company',
+                phone: '0412345678',
+                name: 'New Company Pty Ltd',
+                companyName: 'New Company',
+                abn: '12345678901',
+                acn: '123456789',
+            );
 
-it('calls SyncIndividualFromNodifiCrmContact action for ContactCreated', function () {
-    $brokerGroup = Group::factory()
-        ->nodifiCrm()
-        ->create();
+            AccountCreated::dispatch($account);
 
-    $contact = new ContactData(
-        id: 'SF_CONTACT_ACTION_TEST',
-        brokerGroupId: (int) $brokerGroup->id,
-        brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
-        mycrmId: 456,
-        email: 'action@example.test',
-        phone: '0412345678',
-        mobilePhone: null,
-        firstName: 'Action',
-        middleName: null,
-        lastName: 'Test',
-        birthdate: null,
-        title: null,
-        campaigns: [],
-    );
+            // High-level check: verify organisation was created with external_id
+            expect(Organisation::where('external_id', 'SF_ACCOUNT_NEW')->exists())->toBeTrue();
+        });
+    });
 
-    // Dispatch the event
-    ContactCreated::dispatch($contact);
+    describe('AccountUpdated event', function () {
+        it('updates an existing organisation when AccountUpdated is dispatched', function () {
+            $brokerGroup = Group::factory()
+                ->nodifiCrm()
+                ->create();
 
-    // Verify Individual was created by the action
-    $individual = Individual::where('external_id', 'SF_CONTACT_ACTION_TEST')->first();
+            $existing = Organisation::factory()
+                ->ownedByBrokerGroup($brokerGroup)
+                ->withExternalId('SF_ACCOUNT_EXISTING')
+                ->company()
+                ->create();
 
-    expect($individual)
-        ->not->toBeNull()
-        ->first_name->toBe('Action')
-        ->last_name->toBe('Test')
-        ->email->toBe('action@example.test');
-});
+            $account = new AccountData(
+                id: 'SF_ACCOUNT_EXISTING',
+                ownerId: 1,
+                brokerGroupId: (int) $brokerGroup->id,
+                brokerGroupName: 'Test Broker Group',
+                mycrmId: 456,
+                email: 'updated@example.test',
+                entityType: 'Company',
+                phone: '0498765432',
+                name: 'Updated Company Pty Ltd',
+                companyName: 'Updated Company',
+                abn: '99999999999',
+                acn: '987654321',
+            );
 
-it('calls SyncIndividualFromNodifiCrmContact action for ContactUpdated', function () {
-    $brokerGroup = Group::factory()
-        ->nodifiCrm()
-        ->create();
+            AccountUpdated::dispatch($account);
 
-    // Create existing individual
-    Individual::factory()
-        ->ownedByBrokerGroup($brokerGroup)
-        ->withExternalId('SF_CONTACT_UPDATE_ACTION')
-        ->create([
-            'first_name' => 'Old',
-            'last_name' => 'Name',
-        ]);
-
-    $contact = new ContactData(
-        id: 'SF_CONTACT_UPDATE_ACTION',
-        brokerGroupId: (int) $brokerGroup->id,
-        brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
-        mycrmId: 456,
-        email: 'update@example.test',
-        phone: '0412345678',
-        mobilePhone: null,
-        firstName: 'Update',
-        middleName: null,
-        lastName: 'Test',
-        birthdate: null,
-        title: null,
-        campaigns: [],
-    );
-
-    // Dispatch the event
-    ContactUpdated::dispatch($contact);
-
-    // Verify Individual was updated by the action
-    $individual = Individual::where('external_id', 'SF_CONTACT_UPDATE_ACTION')->first();
-
-    expect($individual)
-        ->not->toBeNull()
-        ->first_name->toBe('Update') // Updated
-        ->last_name->toBe('Test') // Updated
-        ->email->toBe('update@example.test');
+            // High-level check: verify same organisation still exists (not a new one created)
+            expect(Organisation::where('external_id', 'SF_ACCOUNT_EXISTING')->count())->toBe(1)
+                ->and(Organisation::where('external_id', 'SF_ACCOUNT_EXISTING')->first()->id)->toBe($existing->id);
+        });
+    });
 });

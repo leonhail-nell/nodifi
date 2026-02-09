@@ -43,6 +43,7 @@ final readonly class UpdateIndividual
         ?string $introducerBankAccountName = null,
         ?string $introducerBankAccountBsb = null,
         ?string $introducerBankAccountNumber = null,
+        bool $marketingConsent = false,
     ): Individual {
         $individual->update([
             'first_name' => $firstName,
@@ -70,6 +71,7 @@ final readonly class UpdateIndividual
             'introducer_bank_account_name' => $introducerBankAccountName,
             'introducer_bank_account_bsb' => $introducerBankAccountBsb,
             'introducer_bank_account_number' => $introducerBankAccountNumber,
+            'marketing_consent' => $marketingConsent,
         ]);
 
         if (filled($residentialAddress)) {

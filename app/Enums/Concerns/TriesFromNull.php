@@ -8,12 +8,17 @@ use Spatie\LaravelData\Optional;
 
 trait TriesFromNull
 {
-    public static function tryFromNull(Optional|string|int|null $value): ?static
+    /**
+     * @template TTriesFromNullDefault
+     *
+     * @param  TTriesFromNullDefault|(\Closure(): TTriesFromNullDefault)  $default
+     */
+    public static function tryFromNull(Optional|string|int|null $value, $default = null): ?static
     {
         if (is_null($value) || $value instanceof Optional) {
-            return null;
+            return value($default);
         }
 
-        return static::tryFrom($value);
+        return static::tryFrom($value) ?: value($default);
     }
 }

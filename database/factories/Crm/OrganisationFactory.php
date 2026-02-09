@@ -103,6 +103,13 @@ class OrganisationFactory extends Factory
         ]);
     }
 
+    public function withExternalId(?string $externalId = null): self
+    {
+        return $this->state([
+            'external_id' => filled($externalId) ? $externalId : $this->faker->uuid(),
+        ]);
+    }
+
     public function wineBrothers(?Group $group = null): self
     {
         // This builds out an organisational structure that mimics an example

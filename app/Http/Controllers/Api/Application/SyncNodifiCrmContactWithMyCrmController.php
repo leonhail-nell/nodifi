@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Application;
 
+use App\Events\NodifiCrm\AccountCreated;
+use App\Events\NodifiCrm\AccountUpdated;
 use App\Events\NodifiCrm\ContactCreated;
 use App\Events\NodifiCrm\ContactUpdated;
 use App\Http\Requests\Api\SyncNodifiCrmContactWithMyCrmRequest;
@@ -74,11 +76,13 @@ class SyncNodifiCrmContactWithMyCrmController
 
     private function createNewEntity(AccountData $account): ResourceCreatedResponse
     {
-        return new ResourceCreatedResponse(
-            $this->mycrm->onBehalfOfUser($this->adviser)->entities()->create(
-                CreateEntityData::fromNodifiCrm($account)->withAdviserId($this->adviser)
-            )
+        $entity = $this->mycrm->onBehalfOfUser($this->adviser)->entities()->create(
+            CreateEntityData::fromNodifiCrm($account)->withAdviserId($this->adviser)
         );
+
+        AccountCreated::dispatch($account);
+
+        return new ResourceCreatedResponse($entity);
     }
 
     private function createNewPerson(ContactData $contact): ResourceCreatedResponse
@@ -122,6 +126,8 @@ class SyncNodifiCrmContactWithMyCrmController
             $account->mycrmId,
             UpdateEntityData::fromNodifiCrm($account)
         );
+
+        AccountUpdated::dispatch($account);
 
         return new NoContentResponse();
     }

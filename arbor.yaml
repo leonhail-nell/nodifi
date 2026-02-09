@@ -45,6 +45,10 @@ scaffold:
 
     # Write database names to .env
     - name: env.write
+      key: APP_KEY
+      value: "{{ .AppKey }}"
+
+    - name: env.write
       key: DB_DATABASE
       value: "{{ .DbDatabase }}"
 
@@ -67,10 +71,6 @@ scaffold:
     - name: env.write
       key: KNOWLEDGE_DB_DATABASE
       value: "knowledge_{{ .DbSuffix }}"
-
-    - name: env.write
-      key: CACHE_STORE
-      value: "array"
 
     - name: env.write
       key: NODIFI_DOMAINS

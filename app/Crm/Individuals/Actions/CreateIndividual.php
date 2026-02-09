@@ -27,6 +27,7 @@ final readonly class CreateIndividual
         ?string $email = null,
         ?string $externalId = null,
         ?CarbonInterface $dateOfBirth = null,
+        bool $marketingConsent = false,
     ): Individual {
         $hasDuplicates = $this->checkForDuplicates->__invoke(
             ownedByBrokerGroup: $ownedByBrokerGroup,
@@ -51,6 +52,7 @@ final readonly class CreateIndividual
             'is_sole_trader' => false,
             'external_id' => $externalId,
             'date_of_birth' => $dateOfBirth,
+            'marketing_consent' => $marketingConsent,
         ]);
     }
 }
