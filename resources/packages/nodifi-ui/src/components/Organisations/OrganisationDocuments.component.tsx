@@ -11,7 +11,7 @@ export const OrganisationDocuments = () => {
     <Stack>
       {isSuccess && data.folderId ? (
         <Stack>
-          <ContentExplorer boxFolderId={data.folderId} boxToken={data.token} />
+          <ContentExplorer boxFolderId={data.folderId} boxToken={data.token} showLogo={true} canUpload={true} />
         </Stack>
       ) : (
         <Stack spacing={1}>

@@ -5,7 +5,6 @@ export const useGetIndividualDocuments = (individual?: string, options?: { throw
   return useQuery<App.Crm.Data.Responses.FolderData>({
     queryKey: ['individuals', individual, 'documents'],
     queryFn: () => clientApi.get(`individuals/${individual}/documents`),
-    refetchInterval: 20000,
     enabled: !!individual,
     ...options,
   });

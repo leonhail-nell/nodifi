@@ -24,10 +24,16 @@ declare let window: BoxWindow;
 interface UseContentExplorerProps {
   boxFolderId: string;
   boxToken: string | null;
-  application?: string;
+  showLogo?: boolean;
+  canUpload?: boolean;
 }
 
-export const useContentExplorer = ({ boxFolderId, boxToken, application }: UseContentExplorerProps) => {
+export const useContentExplorer = ({
+  boxFolderId,
+  boxToken,
+  showLogo = false,
+  canUpload = false,
+}: UseContentExplorerProps) => {
   const contentExplorerRef = useRef<ContentExplorer | null>(null);
 
   const loadResource = useCallback((type: string, url: string) => {
@@ -62,12 +68,12 @@ export const useContentExplorer = ({ boxFolderId, boxToken, application }: UseCo
       if ('Box' in window) {
         contentExplorerRef.current = new window.Box.ContentExplorer();
         contentExplorerRef.current.show(boxFolderId, boxToken, {
-          ...(application && { logoUrl: LenderResultsLogo.nodifi }),
+          ...(showLogo && { logoUrl: LenderResultsLogo.nodifi }),
           container: `#boxContainer-${boxFolderId}`,
           canDownload: true,
           canDelete: true,
           canRename: true,
-          canUpload: !!application,
+          canUpload: canUpload,
           canShare: false,
           canSetShareAccess: false,
         });
@@ -78,7 +84,7 @@ export const useContentExplorer = ({ boxFolderId, boxToken, application }: UseCo
       if (explorerCss.parentNode) document.head.removeChild(explorerCss);
       if (boxCdnExplorer.parentNode) document.head.removeChild(boxCdnExplorer);
     };
-  }, [boxFolderId, boxToken, application, loadResource]);
+  }, [boxFolderId, boxToken, canUpload, loadResource, showLogo]);
 
   return contentExplorerRef;
 };

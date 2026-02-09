@@ -41,7 +41,7 @@ const Documents = () => {
       <PageContent isLoading={isLoading}>
         {isSuccess && data.boxReady ? (
           <Stack>
-            <ContentExplorer boxFolderId={data.boxFolder} boxToken={data.boxToken} application={application} />
+            <ContentExplorer boxFolderId={data.boxFolder} boxToken={data.boxToken} showLogo={true} canUpload={true} />
           </Stack>
         ) : (
           <Stack spacing={1}>

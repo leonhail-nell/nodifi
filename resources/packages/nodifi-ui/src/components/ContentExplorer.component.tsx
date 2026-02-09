@@ -4,7 +4,8 @@ import { useContentExplorer } from '../hooks';
 interface ContentExplorerProps {
   boxFolderId: string;
   boxToken: string | null;
-  application?: string;
+  showLogo?: boolean;
+  canUpload?: boolean;
 }
 
 const StyledContentExplorer = styled(Box)(() => ({
@@ -14,8 +15,8 @@ const StyledContentExplorer = styled(Box)(() => ({
   },
 }));
 
-export const ContentExplorer = ({ boxFolderId, boxToken, application }: ContentExplorerProps) => {
-  useContentExplorer({ boxFolderId, boxToken, application });
+export const ContentExplorer = ({ boxFolderId, boxToken, showLogo, canUpload }: ContentExplorerProps) => {
+  useContentExplorer({ boxFolderId, boxToken, showLogo, canUpload });
 
   return <StyledContentExplorer id={`boxContainer-${boxFolderId}`}></StyledContentExplorer>;
 };
