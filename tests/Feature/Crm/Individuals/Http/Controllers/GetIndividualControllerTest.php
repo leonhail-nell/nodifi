@@ -139,7 +139,7 @@ it('can get an individual', function () {
                 ->where('gstRegistrationDate', '2010-11-04')
                 ->where('businessBackground', 'Some business background')
                 ->where('isIntroducer', false)
-                ->where('introducerAgreementType', IntroducerAgreementType::None->value)
+                ->where('introducerAgreementType', IntroducerAgreementType::AFX->value)
                 ->where('introducerCategory', IntroducerCategory::Other->value)
                 ->where('introducerOtherCategory', 'Other category')
                 ->where('introducerPrimaryEmail', 'primary@introducer.test')

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
+use App\Crm\Actions\ConfigurePartnerPortal;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
@@ -23,6 +24,7 @@ class UpdateOrganisationController
         UpdateOrganisationRequest $request,
         Organisation $organisation,
         CheckForDuplicates $checkForDuplicates,
+        ConfigurePartnerPortal $configurePartnerPortal,
     ) {
         $duplicates = $checkForDuplicates
             ->__invoke(
@@ -82,6 +84,8 @@ class UpdateOrganisationController
         }
 
         $organisation->save();
+
+        $configurePartnerPortal->__invoke($organisation);
 
         return OrganisationData::fromOrganisation($organisation);
     }

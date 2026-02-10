@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Models;
 
+use App\Actions\Group\GenerateAvailableGroupSlug;
 use App\Enums\AuState;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
+use App\Models\Application\PlatformDomain;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Illuminate\Support\Facades\Date;
+use RuntimeException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -466,4 +469,342 @@ describe(Group::class, function () {
             'Some Legal Name',
         ],
     ]);
+});
+
+describe('slug generation', function () {
+    it('appends -1 when a group with the slug exists', function () {
+        $group1 = Group::forceCreate([
+            'name' => 'Existing Group',
+            'slug' => 'existing-group',
+        ]);
+
+        expect($group1->slug)->toBe('existing-group');
+
+        $group = Group::forceCreate([
+            'name' => 'Existing Group',
+        ]);
+
+        expect($group->slug)->toBe('existing-group-1');
+    });
+
+    it('regenerates the same slug when it is set to null', function () {
+        $group = Group::forceCreate([
+            'name' => 'Test Group',
+            'slug' => 'test-group',
+        ]);
+
+        $group->forceFill([
+            'slug' => null,
+        ])->save();
+
+        expect($group->slug)->toBe('test-group');
+    });
+
+    it('allows a group slug that the group already uses as an introducer domain', function () {
+        $group = Group::forceCreate([
+            'name' => 'Test Group',
+            'slug' => 'test-group',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'test-domain.introducer.test',
+            'group_id' => $group->id,
+            'platform_id' => Platform::IntroducerPortal->id(),
+        ]);
+
+        $group->forceFill([
+            'name' => 'Test Domain',
+            'slug' => null,
+        ])->save();
+
+        expect($group->slug)->toBe('test-domain');
+    });
+
+    it('allows a group slug that the group already uses as an customer domain', function () {
+        $group = Group::forceCreate([
+            'name' => 'Test Group',
+            'slug' => 'test-group',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'test-domain.customer.test',
+            'group_id' => $group->id,
+            'platform_id' => Platform::IntroducerPortal->id(),
+        ]);
+
+        $group->forceFill([
+            'name' => 'Test Domain',
+            'slug' => null,
+        ])->save();
+
+        expect($group->slug)->toBe('test-domain');
+    });
+
+    it('increments beyond -1 when multiple conflicts exist', function () {
+        Group::forceCreate([
+            'name' => 'Broker Group',
+            'slug' => 'broker-group',
+        ]);
+
+        Group::forceCreate([
+            'name' => 'Broker Group',
+            'slug' => 'broker-group-1',
+        ]);
+
+        Group::forceCreate([
+            'name' => 'Broker Group',
+            'slug' => 'broker-group-2',
+        ]);
+
+        $newGroup = Group::forceCreate([
+            'name' => 'Broker Group',
+        ]);
+
+        expect($newGroup->slug)->toBe('broker-group-3');
+    });
+
+    it('appends -1 when an introducer domain exists for a different group', function () {
+        $existingGroup = Group::forceCreate([
+            'name' => 'Existing Broker',
+            'slug' => 'existing-broker',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'finance-hub.introducer.test',
+            'group_id' => $existingGroup->id,
+            'platform_id' => Platform::IntroducerPortal->id(),
+        ]);
+
+        $newGroup = Group::forceCreate([
+            'name' => 'Finance Hub',
+        ]);
+
+        expect($newGroup->slug)->toBe('finance-hub-1');
+    });
+
+    it('appends -1 when a customer domain exists for a different group', function () {
+        $existingGroup = Group::forceCreate([
+            'name' => 'Existing Company',
+            'slug' => 'existing-company',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'my-broker.customer.test',
+            'group_id' => $existingGroup->id,
+            'platform_id' => Platform::CustomerPortal->id(),
+        ]);
+
+        $newGroup = Group::forceCreate([
+            'name' => 'My Broker',
+        ]);
+
+        expect($newGroup->slug)->toBe('my-broker-1');
+    });
+
+    it('handles conflicts with both group slug and platform domains', function () {
+        $group1 = Group::forceCreate([
+            'name' => 'Premium Finance',
+            'slug' => 'premium-finance',
+        ]);
+
+        $group2 = Group::forceCreate([
+            'name' => 'Other Company',
+            'slug' => 'other-company',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'premium-finance-1.introducer.test',
+            'group_id' => $group2->id,
+            'platform_id' => Platform::IntroducerPortal->id(),
+        ]);
+
+        $newGroup = Group::forceCreate([
+            'name' => 'Premium Finance',
+        ]);
+
+        expect($newGroup->slug)->toBe('premium-finance-2');
+    });
+
+    it('resolves conflicts across multiple platform domain types', function () {
+        $group1 = Group::forceCreate([
+            'name' => 'First Group',
+            'slug' => 'first-group',
+        ]);
+
+        $group2 = Group::forceCreate([
+            'name' => 'Second Group',
+            'slug' => 'second-group',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'asset-finance.introducer.test',
+            'group_id' => $group1->id,
+            'platform_id' => Platform::IntroducerPortal->id(),
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'asset-finance-1.customer.test',
+            'group_id' => $group2->id,
+            'platform_id' => Platform::CustomerPortal->id(),
+        ]);
+
+        $newGroup = Group::forceCreate([
+            'name' => 'Asset Finance',
+        ]);
+
+        expect($newGroup->slug)->toBe('asset-finance-2');
+    });
+
+    it('maintains existing slug when updating unrelated fields', function () {
+        $group = Group::forceCreate([
+            'name' => 'Original Name',
+            'slug' => 'original-name',
+        ]);
+
+        $group->update([
+            'address' => '123 Test Street',
+        ]);
+
+        expect($group->refresh()->slug)->toBe('original-name');
+    });
+
+    it('generates new slug when name changes and slug is explicitly nullified', function () {
+        $existingGroup = Group::forceCreate([
+            'name' => 'Existing Broker',
+            'slug' => 'existing-broker',
+        ]);
+
+        $group = Group::forceCreate([
+            'name' => 'Test Company',
+            'slug' => 'test-company',
+        ]);
+
+        Group::forceCreate([
+            'name' => 'Another Company',
+            'slug' => 'new-name',
+        ]);
+
+        $group->forceFill([
+            'name' => 'New Name',
+            'slug' => null,
+        ])->save();
+
+        expect($group->slug)->toBe('new-name-1');
+    });
+
+    it('handles special characters and converts them to valid slugs', function (string $name, string $expectedSlug) {
+        $group = Group::forceCreate([
+            'name' => $name,
+        ]);
+
+        expect($group->slug)->toBe($expectedSlug);
+    })->with([
+        ['Test & Co.', 'test-co'],
+        ['Finance (Australia)', 'finance-australia'],
+        ["Smith's Brokers", 'smiths-brokers'],
+        ['A+ Finance Solutions', 'a-finance-solutions'],
+        ['Café Finance', 'cafe-finance'],
+    ]);
+
+    it('generates unique slugs for similar names with different suffixes', function () {
+        $group1 = Group::forceCreate([
+            'name' => 'ABC Finance Pty Ltd',
+        ]);
+
+        $group2 = Group::forceCreate([
+            'name' => 'ABC Finance',
+        ]);
+
+        expect($group1->slug)
+            ->toBe('abc-finance')
+            ->and($group2->slug)
+            ->toBe('abc-finance-1');
+    });
+
+    it('correctly handles multiple groups with pty ltd suffix', function () {
+        $group1 = Group::forceCreate([
+            'name' => 'XYZ Brokers Pty Ltd',
+        ]);
+
+        $group2 = Group::forceCreate([
+            'name' => 'XYZ Brokers Pty Ltd',
+        ]);
+
+        $group3 = Group::forceCreate([
+            'name' => 'XYZ Brokers',
+        ]);
+
+        expect($group1->slug)
+            ->toBe('xyz-brokers')
+            ->and($group2->slug)
+            ->toBe('xyz-brokers-1')
+            ->and($group3->slug)
+            ->toBe('xyz-brokers-2');
+    });
+
+    it('correctly handles atf suffix removal', function () {
+        $group1 = Group::forceCreate([
+            'name' => 'Smith Family Trust ATF Smith Family',
+        ]);
+
+        $group2 = Group::forceCreate([
+            'name' => 'Smith Family Trust ATF Smith Family',
+        ]);
+
+        expect($group1->slug)
+            ->toBe('smith-family-trust')
+            ->and($group2->slug)
+            ->toBe('smith-family-trust-1');
+    });
+
+    it('ensures slug uniqueness across cascading conflicts', function () {
+        $groups = Group::factory()->count(5)->create([
+            'name' => 'Cascade Test',
+            'slug' => null,
+        ]);
+
+        expect($groups)
+            ->toHaveCount(5)
+            ->get(0)->slug->toBe('cascade-test')
+            ->get(1)->slug->toBe('cascade-test-1')
+            ->get(2)->slug->toBe('cascade-test-2')
+            ->get(3)->slug->toBe('cascade-test-3')
+            ->get(4)->slug->toBe('cascade-test-4');
+    });
+
+    it('fails if there are too many conflicts', function () {
+        Group::factory()->count(GenerateAvailableGroupSlug::SLUG_GENERATION_ATTEMPTS + 1)->create([
+            'name' => 'Cascade Test',
+            'slug' => null,
+        ]);
+    })->throws(
+        exception: RuntimeException::class,
+        exceptionMessage: "Can't generate group slug `cascade-test` as too many iterations of this slug already exist.",
+    );
+
+    it('allows reusing slug if the conflicting domain belongs to the same group', function () {
+        $group = Group::forceCreate([
+            'name' => 'Test Group',
+            'slug' => 'test-group',
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'rebranded.customer.test',
+            'group_id' => $group->id,
+            'platform_id' => Platform::CustomerPortal->id(),
+        ]);
+
+        PlatformDomain::factory()->create([
+            'domain' => 'rebranded.introducer.test',
+            'group_id' => $group->id,
+            'platform_id' => Platform::IntroducerPortal->id(),
+        ]);
+
+        $group->forceFill([
+            'name' => 'Rebranded',
+            'slug' => null,
+        ])->save();
+
+        expect($group->slug)->toBe('rebranded');
+    });
 });

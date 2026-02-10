@@ -22,6 +22,7 @@ it('returns the organisation introducer data when there is no introducer', funct
     $organisation = Organisation::factory()
         ->ownedByBrokerGroup($user->defaultGroup)
         ->create([
+            'introducer_agreement_type' => IntroducerAgreementType::None,
             'introducer_category' => IntroducerCategory::Accountant,
         ]);
 

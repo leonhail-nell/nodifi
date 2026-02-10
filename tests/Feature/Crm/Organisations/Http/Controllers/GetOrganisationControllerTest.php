@@ -82,7 +82,7 @@ it('returns the organisation', function () {
             ->introducerBankAccountName->toBe('Bank Acc Name')
             ->introducerBankAccountNumber->toBe('123456789')
             ->introducerBankAccountBsb->toBe('123456')
-            ->introducerAgreementType->toBe(IntroducerAgreementType::None->value)
+            ->introducerAgreementType->toBe(IntroducerAgreementType::PrivatePaid->value)
             ->introducerCategory->toBe(IntroducerCategory::Lawyer->value)
             ->introducerOtherCategory->toBe('Foo description')
         );

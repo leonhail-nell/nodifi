@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Crm\Actions\ConfigurePartnerPortal;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\State;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -193,7 +195,7 @@ it('can update an individual', function () {
                 ->where('gstRegistrationDate', '2020-01-01')
                 ->where('businessBackground', 'New Business Background')
                 ->where('isIntroducer', false)
-                ->where('introducerAgreementType', IntroducerAgreementType::None->value)
+                ->where('introducerAgreementType', IntroducerAgreementType::PrivatePaid->value)
                 ->where('introducerCategory', IntroducerCategory::Accountant->value)
                 ->where('introducerOtherCategory', null)
                 ->where('introducerPrimaryEmail', 'new.primary@introducer.test')
@@ -245,7 +247,7 @@ it('can update an individual', function () {
         ->abn_registration_date->toEqual(Date::parse('2020-01-01'))
         ->gst_registration_date->toEqual(Date::parse('2020-01-01'))
         ->business_background->toBe('New Business Background')
-        ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
+        ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
         ->introducer_category->toBe(IntroducerCategory::Accountant)
         ->introducer_other_category->toBeNull()
         ->introducer_primary_email->toBe('new.primary@introducer.test')
@@ -253,4 +255,36 @@ it('can update an individual', function () {
         ->introducer_bank_account_name->toBe('New Introducer Bank Account Name')
         ->introducer_bank_account_bsb->toBe('654321')
         ->introducer_bank_account_number->toBe('0987654321');
+});
+
+it('configures a partner portal if required', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->newcrm()->create();
+
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup);
+
+    $individual = Individual::factory()->ownedByBrokerGroup($brokerGroup)->create([
+        'is_sole_trader' => true,
+        'introducer_agreement_type' => IntroducerAgreementType::PrivateUnpaid,
+    ]);
+
+    ConfigurePartnerPortal::shouldBeInvoked()
+        ->once()
+        ->withArgs(fn ($individualArg) => $individualArg->is($individual)
+            && $individualArg->introducer_agreement_type === IntroducerAgreementType::PrivatePaid
+        );
+
+    actingAs($broker);
+
+    patchJson(route('api.v2.individuals.update', ['individual' => $individual->id]), [
+        'introducerAgreementType' => IntroducerAgreementType::PrivatePaid->value,
+        'introducerCategory' => IntroducerCategory::Lawyer->value,
+        'isSoleTrader' => true,
+        'firstName' => 'Foo',
+        'lastName' => 'Bar',
+    ])->assertOk();
 });

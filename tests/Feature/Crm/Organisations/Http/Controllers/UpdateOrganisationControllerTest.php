@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Actions\ConfigurePartnerPortal;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
@@ -128,13 +129,13 @@ it('updates an organisation successfully', function () {
                 ->where('gstRegistrationDate', '2023-01-01')
                 ->where('website', 'updated.com')
                 ->where('phoneNumber', '0411111111')
-                ->where('isIntroducer', false)
+                ->where('isIntroducer', true)
                 ->where('introducerPrimaryEmail', 'new.primary@updated.com')
                 ->where('introducerSecondaryEmail', 'new.secondary@updated.com')
                 ->where('introducerBankAccountName', 'Updated Bank Account')
                 ->where('introducerBankAccountBsb', '654321')
                 ->where('introducerBankAccountNumber', '9876543210')
-                ->where('introducerAgreementType', IntroducerAgreementType::None->value)
+                ->where('introducerAgreementType', IntroducerAgreementType::PrivatePaid->value)
                 ->where('introducerCategory', IntroducerCategory::Other->value)
                 ->where('introducerOtherCategory', 'Custom Category')
                 ->etc()
@@ -152,7 +153,7 @@ it('updates an organisation successfully', function () {
         ->abn_registration_date->format('Y-m-d')->toBe('2022-01-01')
         ->gst_registration_date->format('Y-m-d')->toBe('2023-01-01')
         ->business_background->toBe('Updated background')
-        ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
+        ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
         ->introducer_category->toBe(IntroducerCategory::Other)
         ->introducer_other_category->toBe('Custom Category')
         ->introducer_primary_email->toBe('new.primary@updated.com')
@@ -470,4 +471,18 @@ it('updates primary business location when provided', function () {
         ->suburb->toBe('Perth')
         ->state->toBe(State::westernAustralia()->value)
         ->postcode->toBe('6000');
+});
+
+it('configures a partner portal if required', function () {
+    ConfigurePartnerPortal::shouldBeInvoked()
+        ->once()
+        ->withArgs(fn ($organisation) => $organisation->is($this->organisation)
+            && $organisation->introducer_agreement_type === IntroducerAgreementType::PrivatePaid
+        );
+
+    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
+        'entityType' => Kinds\Business::company()->value,
+        'introducerAgreementType' => IntroducerAgreementType::PrivatePaid->value,
+        'introducerCategory' => IntroducerCategory::Lawyer->value,
+    ])->assertOk();
 });

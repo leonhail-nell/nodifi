@@ -352,8 +352,7 @@ class Organisation extends Model
     protected function introducerAgreementType(): Attribute
     {
         return Attribute::get(fn ($value) => match (true) {
-            is_null($this->introducerGroup) => IntroducerAgreementType::None,
-            $this->introducerGroup->usesAfx() => IntroducerAgreementType::AFX,
+            $this->introducerGroup?->usesAfx() => IntroducerAgreementType::AFX,
             default => IntroducerAgreementType::tryFromNull($value),
         });
     }

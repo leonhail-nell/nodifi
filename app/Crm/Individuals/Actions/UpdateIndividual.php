@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Actions;
 
+use App\Crm\Actions\ConfigurePartnerPortal;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Data\FullAddress;
@@ -15,6 +16,10 @@ use Carbon\CarbonInterface;
 
 final readonly class UpdateIndividual
 {
+    public function __construct(
+        private ConfigurePartnerPortal $configurePartnerPortal,
+    ) {}
+
     public function __invoke(
         Individual $individual,
         string $firstName,
@@ -102,6 +107,8 @@ final readonly class UpdateIndividual
         }
 
         $individual->save();
+
+        $this->configurePartnerPortal->__invoke($individual);
 
         return $individual->refresh();
     }

@@ -408,6 +408,11 @@ class Group extends Model implements LodataReadonly
         return $this->crm === null && $this->platform === Platform::Afx;
     }
 
+    public function usesPartnerPortal(): bool
+    {
+        return $this->crm === null && $this->platform === Platform::IntroducerPortal;
+    }
+
     public function usesMyCrm(): bool
     {
         return $this->crm === Crm::MyCRM;

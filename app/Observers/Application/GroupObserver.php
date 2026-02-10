@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Actions\Group\GenerateAvailableGroupSlug;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lenders\Actions\CreateOnPanelLendersForGroup;
@@ -12,10 +13,19 @@ use Illuminate\Support\Str;
 
 class GroupObserver
 {
+    public function __construct(private GenerateAvailableGroupSlug $generateAvailableGroupSlug) {}
+
     public function saving(Group $group): void
     {
         if (blank($group->slug)) {
-            $group->slug = Str::of($group->name)->slug()->before('-pty')->before('-atf')->toString();
+            $group->slug = $this->generateAvailableGroupSlug->__invoke(
+                groupId: $group->id,
+                desiredSlug: Str::of($group->name)
+                    ->slug()
+                    ->before('-pty')
+                    ->before('-atf')
+                    ->toString()
+            );
         }
     }
 

@@ -400,7 +400,6 @@ class Individual extends Model
     protected function introducerAgreementType(): Attribute
     {
         return Attribute::get(fn ($value) => match (true) {
-            blank($this->introducerUsers) || ! $this->is_sole_trader => IntroducerAgreementType::None,
             $this->sole_trader_introducer_group?->usesAfx() => IntroducerAgreementType::AFX,
             default => IntroducerAgreementType::tryFromNull($value),
         });

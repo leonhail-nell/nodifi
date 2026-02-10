@@ -315,48 +315,6 @@ it('is not an introducer when the agreement type is "None".', function () {
         ->isIntroducer()->toBeFalse();
 });
 
-it('is not an introducer when it is not linked to an introducer user.', function () {
-    $individual = Individual::factory()
-        ->ownedByBrokerGroup()
-        ->create([
-            'is_sole_trader' => true,
-            'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
-        ]);
-
-    expect($individual)
-        ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
-        ->sole_trader_introducer_group->toBeNull()
-        ->isIntroducer()->toBeFalse();
-});
-
-it('is not an introducer group when it is not a sole trader.', function () {
-    $group = Group::factory()
-        ->introducer()
-        ->create([
-            'active' => true,
-        ]);
-
-    $individual = Individual::factory()
-        ->ownedByBrokerGroup()
-        ->create([
-            'is_sole_trader' => false,
-            'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
-        ]);
-
-    $user = User::factory()->active()->create([
-        'default_group_id' => $group->id,
-    ]);
-
-    $individual->introducerUsers()->attach($user);
-
-    expect($individual->refresh())
-        ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
-        // Is still an introducer as it may have historical information from
-        // when the individual *was* as sole trader.
-        ->sole_trader_introducer_group->id->toBe($group->id)
-        ->isIntroducer()->toBeTrue();
-});
-
 it('is an AFX referrer when it is a sole trader linked to an AFX referrer group.', function () {
     $group = Group::factory()
         ->afx()
@@ -438,7 +396,7 @@ it('is an introducer user when it is linked to an active introducer group.', fun
     $individual->introducerUsers()->attach($user);
 
     expect($individual->refresh())
-        ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
+        ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
         ->sole_trader_introducer_group->toBeNull()
         ->isIntroducer()->toBeTrue();
 });
