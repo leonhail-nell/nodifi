@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Crm;
 
 use App\Models\Application\Group;
+use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Money\Money;
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Date;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
@@ -22,11 +24,14 @@ use Illuminate\Support\Facades\Date;
  */
 class Collection extends Model
 {
+    use ConfiguresLogsActivity;
+
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\CollectionFactory> */
     use HasFactory;
 
     use HasScratchpad;
     use HasSnowflakes;
+    use LogsActivity;
     use SoftDeletes;
 
     protected $guarded = [

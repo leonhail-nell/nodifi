@@ -16,6 +16,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Kind;
 use App\Models\Application\Note;
 use App\Models\Application\Part;
+use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -32,6 +33,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property-read \App\Models\Application\Group $owningBrokerGroup
@@ -43,11 +45,14 @@ use Illuminate\Support\Str;
  */
 class Organisation extends Model
 {
+    use ConfiguresLogsActivity;
+
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\OrganisationFactory> */
     use HasFactory;
 
     use HasScratchpad;
     use HasSnowflakes;
+    use LogsActivity;
     use SoftDeletes;
 
     protected $guarded = [

@@ -52,6 +52,7 @@ use Illuminate\Support\Str;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Pennant\Concerns\HasFeatures;
 use RuntimeException;
+use Spatie\Activitylog\Traits\CausesActivity;
 
 /**
  * @property string|null $external_identifier
@@ -73,6 +74,7 @@ use RuntimeException;
 #[ObservedBy(UserObserver::class)]
 class User extends Authenticatable implements LodataReadonly
 {
+    use CausesActivity;
     use HasApiTokens;
     use HasFactory;
     use HasFeatures;

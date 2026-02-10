@@ -13,6 +13,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Crm;
 use App\Models\Model;
@@ -33,6 +34,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
@@ -44,11 +46,14 @@ use Illuminate\Support\Str;
  */
 class Individual extends Model
 {
+    use ConfiguresLogsActivity;
+
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\IndividualFactory> */
     use HasFactory;
 
     use HasScratchpad;
     use HasSnowflakes;
+    use LogsActivity;
     use SoftDeletes;
 
     protected $guarded = [

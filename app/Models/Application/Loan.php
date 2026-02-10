@@ -12,6 +12,7 @@ use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Contracts\FamResource;
+use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
@@ -39,6 +40,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property-read \App\Nodifi\Money\Money $total_commissions
@@ -61,8 +63,10 @@ use RuntimeException;
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model implements FamResource
 {
+    use ConfiguresLogsActivity;
     use HasFactory;
     use HasSnowflakes;
+    use LogsActivity;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'loan_id';

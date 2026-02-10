@@ -533,7 +533,7 @@ class CredentialsTest extends TenantedTestCase
         $application->loan()->save(
             Loan::factory()->consumerIndividual()->create([
                 'actual_lender_id' => Lender::where('slug', $slug->value)->value('id'),
-                'selected_lender_quote_algorithm_slug' => $slug,
+                'selected_lender_quote_algorithm_slug' => $slug->value,
                 'loan_type' => $loanType,
             ])
         );
@@ -559,7 +559,7 @@ class CredentialsTest extends TenantedTestCase
         $application->loan()->save(
             Loan::factory()->consumerIndividual()->create([
                 'actual_lender_id' => Lender::where('slug', LenderSlug::NowFinance->value)->value('id'),
-                'selected_lender_quote_algorithm_slug' => LenderSlug::NowFinance,
+                'selected_lender_quote_algorithm_slug' => LenderSlug::NowFinance->value,
                 'loan_type' => 'Unsecured',
             ])
         );
