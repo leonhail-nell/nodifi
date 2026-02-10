@@ -190,6 +190,9 @@ it('adds an existing person', function () {
             'partKind' => Part::nonBorrowingSpouse()->value,
             'selectExisting' => true,
             'existingContact' => $person->id,
+            'personalDetails' => [
+                'firstName' => 'Should be ignored',
+            ],
         ]
     )
         ->assertCreated();
@@ -608,5 +611,93 @@ describe('NewCRM specific functionality', function () {
             ->first()->individual_id->not->toBeNull();
 
         expect(Individual::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
+    });
+
+    it('allows creating new person when select existing is not set and the existing contact is not set with previous request payload', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'existingContact' => '',
+                'selectExisting' => false,
+                'personalDetails' => [
+                    'firstName' => 'New',
+                    'lastName' => 'Person',
+                    'email' => 'test@spouse.com',
+                    'middleName' => '',
+                    'phone' => '0431313131',
+                ],
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->and($this->application->people->first())
+            ->first_name->toBe('New')
+            ->last_name->toBe('Person')
+            ->email->toBe('test@spouse.com')
+            ->mobile_phone->toBe('0431313131')
+            ->individual_id->toBeNull();
+    });
+
+    it('allows creating new person when select existing is not set and the existing contact is not set with full request payload', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'existingContact' => '',
+                'selectExisting' => false,
+                'existingIndividual' => '',
+                'duplicateChecked' => false,
+                'personalDetails' => [
+                    'firstName' => 'New',
+                    'lastName' => 'Person',
+                    'email' => 'test@spouse.com',
+                    'middleName' => '',
+                    'phone' => '0431313131',
+                ],
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->and($this->application->people->first())
+            ->first_name->toBe('New')
+            ->last_name->toBe('Person')
+            ->email->toBe('test@spouse.com')
+            ->mobile_phone->toBe('0431313131')
+            ->individual_id->toBeNull();
+    });
+
+    it('requires a valid existing contact ID or individual id when not in payload', function () {
+        $person = Person::factory()->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => true,
+                'existingContact' => $person->id,
+                'duplicateChecked' => false,
+                'existingIndividual' => '',
+                'personalDetails' => [
+                    'firstName' => 'Should be ignored',
+                    'lastName' => 'Should be ignored',
+                    'email' => 'should-be-ignored@example.com',
+                    'phone' => '0499999999',
+                ],
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)->toHaveCount(1);
     });
 });

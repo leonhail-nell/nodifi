@@ -30,18 +30,27 @@ class CreatePersonRequest extends FormRequest
                 'boolean',
             ],
             'existingContact' => [
-                Rule::prohibitedIf(fn () => $this->has('existingIndividual')),
-                Rule::requiredIf(fn () => $this->boolean('selectExisting') && $this->missing('existingIndividual')),
-                Rule::exists(Person::class, 'id'),
+                Rule::when($this->selectExisting, [
+                    'nullable',
+                    'required_without:existingIndividual',
+                    'prohibits:existingIndividual',
+                    Rule::exists(Person::class, 'id'),
+                ]),
             ],
             'duplicateChecked' => [
                 'boolean',
             ],
             'existingIndividual' => [
-                Rule::prohibitedIf(fn () => $this->has('existingContact') || ! $isNewCrmUser),
-                Rule::requiredIf(fn () => $isNewCrmUser && $this->boolean('selectExisting') && $this->missing('existingContact')),
-                Rule::exists(Individual::class, 'id')
-                    ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
+                Rule::when($this->selectExisting && $isNewCrmUser, [
+                    'nullable',
+                    'required_without:existingContact',
+                    'prohibits:existingContact',
+                    Rule::exists(Individual::class, 'id')
+                        ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
+                ]),
+                Rule::when($this->selectExisting && ! $isNewCrmUser, [
+                    'prohibited',
+                ]),
             ],
         ];
     }
