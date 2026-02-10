@@ -24,30 +24,19 @@ class UpdateOrganisationController
         Organisation $organisation,
         CheckForDuplicates $checkForDuplicates,
     ) {
-        $hasAllowableDuplicates = $checkForDuplicates
-            ->__invoke(
-                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
-                abn: $request->input('abn'),
-                acn: $request->input('acn'),
-                legalName: $request->input('legalName'),
-                businessName: $request->input('businessName'),
-            )
-            ->filter(fn ($item) => $item->id !== $organisation->id)
-            ->isNotEmpty();
-
-        $hasDuplicates = $checkForDuplicates
+        $duplicates = $checkForDuplicates
             ->__invoke(
                 ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 abn: $request->input('abn'),
                 acn: $request->input('acn'),
             )
-            ->filter(fn ($item) => $item->id !== $organisation->id)
-            ->isNotEmpty();
+            ->filter(fn ($item) => $item->id !== $organisation->id);
 
         throw_if(
-            condition: $hasDuplicates || ($hasAllowableDuplicates && ! $request->boolean('duplicatesChecked')),
+            condition: $duplicates->isNotEmpty(),
             exception: ValidationException::withMessages([
-                'duplicatesChecked' => 'The duplicates checked field must be accepted as this organisation has duplicates.',
+                'abn' => $duplicates->contains('abn', $request->input('abn')) ? 'An organisation with this ABN already exists.' : null,
+                'acn' => $duplicates->contains('acn', $request->input('acn')) ? 'An organisation with this ACN already exists.' : null,
             ])
         );
 

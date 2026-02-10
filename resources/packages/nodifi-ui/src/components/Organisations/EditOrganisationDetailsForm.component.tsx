@@ -136,7 +136,7 @@ export const EditOrganisationDetailsForm = () => {
           />
         )}
       </LayoutGrid>
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
+      <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 4 }}>
         <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
           <FieldWrapper
             fieldId={'abn'}
@@ -161,10 +161,10 @@ export const EditOrganisationDetailsForm = () => {
             label={'ACN'}
             error={!!errors.acn}
             errorMessage={errors.acn?.message}
-            renderField={(error) => (
-              <MaskedField id={'acn'} control={control} name={'acn'} error={error} format={'### ### ###'} />
+            renderField={(error, id) => (
+              <MaskedField id={id} control={control} name={'acn'} error={error} format={'### ### ###'} />
             )}
-          ></FieldWrapper>
+          />
         </LayoutGridItem>
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
@@ -186,7 +186,7 @@ export const EditOrganisationDetailsForm = () => {
           />
         </LayoutGridItem>
       </LayoutGrid>
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6 }}>
+      <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6 }}>
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <AddressField
             name={'primaryBusinessLocation'}
@@ -198,6 +198,8 @@ export const EditOrganisationDetailsForm = () => {
           <FieldWrapper
             fieldId={'website'}
             label={'Website'}
+            error={!!errors.website}
+            errorMessage={errors.website?.message}
             renderField={(error, id) => <TextField {...register('website')} id={id} error={error} type="url" />}
           />
         </LayoutGridItem>

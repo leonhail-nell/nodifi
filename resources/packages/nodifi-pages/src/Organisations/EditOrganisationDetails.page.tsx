@@ -20,8 +20,9 @@ import {
   useNotifications,
   useUpdateOrganisation,
   useValidatedParams,
+  ValidationErrorResponse,
 } from '@nodifi/ui';
-import { getServerError } from '@nodifi/utils';
+import { getServerError, isValidationError } from '@nodifi/utils';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -31,7 +32,7 @@ const EditOrganisationDetails = () => {
   const { data: organisationData, isSuccess: isSuccessGetOrganisation } = useGetOrganisation(organisation);
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.ArchiveOrganisationDialog);
-  const { mutate: updateOrganisation } = useUpdateOrganisation();
+  const { mutate: updateOrganisation, isPending: isPendingUpdateOrganisation } = useUpdateOrganisation();
   const navigate = useNavigate();
 
   const methods = useForm<EditOrganisationSchemaType>({
@@ -60,6 +61,7 @@ const EditOrganisationDetails = () => {
 
   const {
     handleSubmit,
+    setError,
     formState: { isDirty },
   } = methods;
 
@@ -84,17 +86,27 @@ const EditOrganisationDetails = () => {
               navigate(organisations.organisations.organisation.home.href(data.id));
             },
             onError: (error) => {
-              addNotification({
-                description: getServerError(error),
-                severity: 'error',
-              });
+              if (isValidationError<ValidationErrorResponse>(error)) {
+                Object.entries(error.response?.data.errors || {}).forEach(([key, value], index) => {
+                  setError(
+                    key as keyof EditOrganisationSchemaType,
+                    {
+                      type: 'custom',
+                      message: value.at(0),
+                    },
+                    { shouldFocus: index === 0 }
+                  );
+                });
+              } else {
+                addNotification({ description: getServerError(error), severity: 'error' });
+              }
             },
           }
         );
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [isDirty, handleSubmit, organisation, updateOrganisation, addNotification, navigate]);
+  }, [isDirty, handleSubmit, organisation, updateOrganisation, addNotification, navigate, setError]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
@@ -110,6 +122,9 @@ const EditOrganisationDetails = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: isPendingUpdateOrganisation,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

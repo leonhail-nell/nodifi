@@ -67,8 +67,8 @@ beforeEach(function () {
 
 it('updates an organisation successfully', function () {
     CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(collect(), collect());
+        ->once()
+        ->andReturn(collect());
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::trust()->value,
@@ -77,7 +77,7 @@ it('updates an organisation successfully', function () {
         'businessName' => 'Updated Business',
         'abn' => '22222222222',
         'acn' => '222222222',
-        'website' => 'https://updated.com',
+        'website' => 'updated.com',
         'phone' => '0411111111',
         'abnRegistrationDate' => '2022-01-01',
         'gstRegistrationDate' => '2023-01-01',
@@ -126,7 +126,7 @@ it('updates an organisation successfully', function () {
                 )
                 ->where('abnRegistrationDate', '2022-01-01')
                 ->where('gstRegistrationDate', '2023-01-01')
-                ->where('website', 'https://updated.com')
+                ->where('website', 'updated.com')
                 ->where('phoneNumber', '0411111111')
                 ->where('isIntroducer', false)
                 ->where('introducerPrimaryEmail', 'new.primary@updated.com')
@@ -147,7 +147,7 @@ it('updates an organisation successfully', function () {
         ->business_name->toBe('Updated Business')
         ->abn->toBe('22222222222')
         ->acn->toBe('222222222')
-        ->website->toBe('https://updated.com')
+        ->website->toBe('updated.com')
         ->phone->value()->toBe('0411111111')
         ->abn_registration_date->format('Y-m-d')->toBe('2022-01-01')
         ->gst_registration_date->format('Y-m-d')->toBe('2023-01-01')
@@ -174,8 +174,8 @@ it('updates an organisation successfully', function () {
 
 it('updates organisation with minimal data', function () {
     CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(collect(), collect());
+        ->once()
+        ->andReturn(collect());
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::partnership()->value,
@@ -294,145 +294,47 @@ it('validates state enum', function () {
         ->assertJsonValidationErrors(['primaryBusinessLocation.state']);
 });
 
-it('requires duplicate check acknowledgment when allowable duplicates exist', function () {
+it('blocks update when ABN duplicate exists', function () {
     CheckForDuplicates::shouldBeInvoked()
         ->once()
-        ->withArgs([$this->broker->defaultGroup, '33333333333', '333333333', 'Duplicate Company', 'Duplicate Business'])
-        ->andReturn(collect([Organisation::factory()->make()]))
-        ->shouldReceive('__invoke')
+        ->andReturn(collect([
+            Organisation::factory()->make(['abn' => '44444444444']),
+        ]));
+
+    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
+        'entityType' => Kinds\Business::company()->value,
+        'abn' => '44444444444',
+    ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['abn' => 'An organisation with this ABN already exists.']);
+});
+
+it('blocks update when ACN duplicate exists', function () {
+    CheckForDuplicates::shouldBeInvoked()
+        ->once()
+        ->andReturn(collect([
+            Organisation::factory()->make(['acn' => '444444444']),
+        ]));
+
+    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
+        'entityType' => Kinds\Business::company()->value,
+        'acn' => '444444444',
+    ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['acn' => 'An organisation with this ACN already exists.']);
+});
+
+it('allows update when no duplicates exist', function () {
+    CheckForDuplicates::shouldBeInvoked()
         ->once()
         ->andReturn(collect());
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'Duplicate Company',
-        'businessName' => 'Duplicate Business',
-        'abn' => '33333333333',
-        'acn' => '333333333',
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
-    ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatesChecked']);
-});
-
-it('allows update when allowable duplicate check is acknowledged', function () {
-    CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(
-            collect([Organisation::factory()->make()]), // First call returns duplicates
-            collect() // Second call returns no duplicates
-        );
-
-    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
-        'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'Duplicate Company',
-        'duplicatesChecked' => true,
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
-    ])
-        ->assertOk();
-    expect($this->organisation->refresh()->legal_name)->toBe('Duplicate Company');
-});
-
-it('blocks update when hard duplicates exist (ABN/ACN only)', function () {
-    CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(
-            collect(), // First call returns no duplicates
-            collect([Organisation::factory()->make()]) // Second call returns duplicates
-        );
-
-    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
-        'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'New Company Name',
-        'businessName' => 'New Business Name',
-        'abn' => '44444444444',
-        'acn' => '444444444',
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
-    ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatesChecked']);
-});
-
-it('blocks update when hard duplicates exist even with duplicatesChecked=true', function () {
-    CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(
-            collect(), // First call returns no duplicates
-            collect([Organisation::factory()->make()]) // Second call returns duplicates
-        );
-
-    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
-        'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'Another Company',
-        'businessName' => 'Another Business',
-        'abn' => '55555555555',
-        'acn' => '555555555',
-        'duplicatesChecked' => true, // Even with this true, should still fail
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
-    ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatesChecked']);
-});
-
-it('allows update when both allowable and hard duplicate checks return no duplicates', function () {
-    CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(
-            collect(), // First call returns no duplicates
-            collect() // Second call returns no duplicates
-        );
-
-    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
-        'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'Clean Company',
-        'businessName' => 'Clean Business',
         'abn' => '66666666666',
         'acn' => '666666666',
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
         ->assertOk();
-    expect($this->organisation->refresh()->legal_name)->toBe('Clean Company');
-});
-
-it('blocks update when both allowable and hard duplicates exist without acknowledgment', function () {
-    CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(
-            collect([Organisation::factory()->make()]), // First call returns duplicates
-            collect([Organisation::factory()->make()]) // Second call also returns duplicates
-        );
-
-    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
-        'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'Double Duplicate',
-        'businessName' => 'Double Business',
-        'abn' => '77777777777',
-        'acn' => '777777777',
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
-    ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatesChecked']);
-});
-
-it('blocks update when both allowable and hard duplicates exist even with acknowledgment', function () {
-    CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(
-            collect([Organisation::factory()->make()]), // First call returns duplicates
-            collect([Organisation::factory()->make()]) // Second call also returns duplicates
-        );
-
-    patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
-        'entityType' => Kinds\Business::company()->value,
-        'legalName' => 'Double Duplicate Ack',
-        'businessName' => 'Double Business Ack',
-        'abn' => '88888888888',
-        'acn' => '888888888',
-        'duplicatesChecked' => true, // Even with acknowledgment, hard duplicates block the update
-        'introducerAgreementType' => IntroducerAgreementType::None->value,
-    ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['duplicatesChecked']);
 });
 
 it('throws runtime exception when user has no default group', function () {
@@ -539,8 +441,8 @@ it('validates date formats', function () {
 
 it('updates primary business location when provided', function () {
     CheckForDuplicates::shouldBeInvoked()
-        ->twice()
-        ->andReturn(collect(), collect());
+        ->once()
+        ->andReturn(collect());
 
     $originalLocationId = $this->organisation->primary_business_location_id;
 

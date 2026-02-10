@@ -19,10 +19,6 @@ class UpdateOrganisationRequest extends FormRequest
     public function rules()
     {
         return [
-            'duplicatesChecked' => [
-                'nullable',
-                'boolean',
-            ],
             'entityType' => [
                 'required',
                 new AcceptedEnum(Kinds\Business::class),
@@ -54,8 +50,7 @@ class UpdateOrganisationRequest extends FormRequest
             ...Ruleset::address('primaryBusinessLocation'),
             'website' => [
                 'nullable',
-                'string',
-                'url:http,https',
+                'regex:/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}/i',
             ],
             'abnRegistrationDate' => [
                 'nullable',
