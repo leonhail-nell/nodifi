@@ -12,6 +12,9 @@ import {
   parseAsEnumOption,
   parseAsFilterOption,
   parseAsOptionId,
+  parseAsSortField,
+  parseAsSortOrder,
+  parseAsSortOrderLiteral,
 } from './FilterSidebar.config';
 
 export type DealsFilterOption = FilterOption;
@@ -25,6 +28,8 @@ export const dealsQueryState = {
   dateFrom: parseAsIsoDate,
   dateTo: parseAsIsoDate,
   archived: parseAsBoolean,
+  sort: parseAsString,
+  order: parseAsSortOrderLiteral,
 };
 
 export type DealsFilterState = {
@@ -36,6 +41,17 @@ export type DealsFilterState = {
   dateFrom: Date | null;
   dateTo: Date | null;
   archived: boolean | null;
+  sort: string | null;
+  order: 'asc' | 'desc' | null;
+};
+
+/**
+ * Maps TanStack Table column IDs (camelCase) to backend sort field names (snake_case).
+ */
+const sortFieldMap: Record<string, string> = {
+  name: 'name',
+  createdAt: 'created_at',
+  updatedAt: 'updated_at',
 };
 
 /**
@@ -52,6 +68,8 @@ export const dealsFilterSerializer = createSerializer(
     dateFrom: parseAsIsoDate,
     dateTo: parseAsIsoDate,
     archived: parseAsBooleanInteger,
+    sort: parseAsSortField(sortFieldMap),
+    order: parseAsSortOrder,
   },
   {
     urlKeys: {

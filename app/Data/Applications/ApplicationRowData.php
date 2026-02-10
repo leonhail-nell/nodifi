@@ -25,6 +25,7 @@ final class ApplicationRowData extends Data
         public string $statusStage,
         public Money $requiredLoanAmount,
         public bool $isCoPilot,
+        public bool $isArchived,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
     ) {}
@@ -41,6 +42,7 @@ final class ApplicationRowData extends Data
             sprintf('%s • %s', $application->status?->label ?: '-', $application->stage?->label ?: '-'),
             Money::make($application->loan?->actual_required_loan_amount),
             $application->isCoPilot(),
+            $application->is_archived,
             $application->created_at,
             $application->updated_at
         );

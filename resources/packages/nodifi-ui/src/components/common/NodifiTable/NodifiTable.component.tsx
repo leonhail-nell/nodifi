@@ -149,6 +149,7 @@ declare module '@tanstack/react-table' {
     textOverflow?: boolean;
     isGrow?: boolean;
     widthPercentage?: number;
+    noPadding?: boolean;
   }
 }
 
@@ -398,7 +399,8 @@ export const NodifiTable = <TData,>({
                       noPadding={
                         cell.column.columnDef.id === SELECTION_COLUMN_ID ||
                         cell.column.columnDef.id === ACTIONS_COLUMN_ID ||
-                        cell.column.columnDef.id === ACTION_COLUMN_ID
+                        cell.column.columnDef.id === ACTION_COLUMN_ID ||
+                        cell.column.columnDef.meta?.noPadding
                       }
                       hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
                       hasClickHandler={!!rowConfig?.onClickRow}

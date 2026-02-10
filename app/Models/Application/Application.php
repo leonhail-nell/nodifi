@@ -64,6 +64,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property-read \App\Enums\ReferralType $referral_type
  * @property-read \App\User|null $loan_writer
  * @property-read string|null $sms_sender
+ * @property-read bool $is_archived
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpd_status
  * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
@@ -1795,6 +1796,14 @@ class Application extends Model
         return filled($this->lead)
             ? $this->lead
             : throw ApplicationException::hasNoLead($this);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     */
+    protected function isArchived(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->archived_at));
     }
 
     protected function name(): Attribute

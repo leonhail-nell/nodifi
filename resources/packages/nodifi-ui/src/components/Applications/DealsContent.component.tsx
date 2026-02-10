@@ -3,7 +3,7 @@ import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
-import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router';
@@ -16,6 +16,7 @@ import { ChangeApplicationOwnerDialog } from '../Applications/ChangeApplicationO
 import { CoPilotIcon } from '../common/Icons/CoPilotIcon.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
+import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
@@ -34,6 +35,8 @@ interface DealsContentProps {
   searchable?: boolean;
   view?: TypeOfCrmEnumsListViewOption;
   onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
+  sorting?: SortingState;
+  onSortingChange?: OnChangeFn<SortingState>;
 }
 
 export const DealsContent = ({
@@ -48,6 +51,8 @@ export const DealsContent = ({
   searchable = false,
   view,
   onViewChange,
+  sorting = [],
+  onSortingChange,
 }: DealsContentProps) => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
@@ -127,9 +132,12 @@ export const DealsContent = ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Data.Applications.ApplicationRowData, any>[]>(
     () => [
+      createSelectionColumn(),
       columnHelper.accessor('name', {
         header: 'Application Name',
-        size: 200,
+        minSize: 200,
+        maxSize: 400,
+        enableSorting: true,
         meta: { textOverflow: true },
         cell: ({ row }) => (
           <Stack direction={'row'} spacing={1} alignItems={'center'}>
@@ -148,15 +156,15 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('product', {
         header: 'Product',
-        size: 200,
+        size: 160,
       }),
       columnHelper.accessor('statusStage', {
         header: 'Status',
-        size: 150,
+        size: 200,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
-        size: 150,
+        size: 100,
         cell: ({ row }) => (
           <Stack direction={'row'} alignItems={'center'}>
             {row.original.lender && (
@@ -176,11 +184,27 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('createdAt', {
         header: 'Created',
-        size: 150,
+        size: 100,
+        enableSorting: true,
       }),
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
-        size: 150,
+        size: 100,
+        enableSorting: true,
+      }),
+      columnHelper.display({
+        id: 'isArchived',
+        size: 40,
+        meta: {
+          align: 'center',
+          noPadding: true,
+        },
+        cell: (context) =>
+          context.row.original.isArchived && (
+            <Tooltip title={'Archived'} placement={'top'}>
+              <Inventory2Outlined color={'warning'} fontSize={'small'} />
+            </Tooltip>
+          ),
       }),
       createActionsDisplayColumn({
         getMenuItems: (deal) => [
@@ -242,6 +266,12 @@ export const DealsContent = ({
             onClickRow: (row: App.Data.Applications.ApplicationRowData) =>
               navigate(paths.applications.application.href(row.guid)),
           }}
+          {...(onSortingChange && {
+            sortingConfig: {
+              sorting,
+              onSortingChange,
+            },
+          })}
         />
 
         <TableActions

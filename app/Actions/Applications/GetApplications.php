@@ -21,8 +21,8 @@ final readonly class GetApplications
         User $user,
         int $page = 1,
         int $perPage = 15,
-        string $sortField = 'created_at',
-        string $sortOrder = 'desc',
+        ?string $sortField = null,
+        ?string $sortOrder = null,
         string $nameFilter = '',
         /** @param \App\Enums\Applications\ProductType[]|null */
         array $productTypes = [],
@@ -56,32 +56,6 @@ final readonly class GetApplications
             ->unique()
             ->values();
 
-        $recentlyViewedIds = collect();
-
-        if ($recentlyViewed) {
-            $recentlyViewedIds = Activity::query()
-                ->selectRaw('subject_id, MAX(created_at) as last_viewed_at')
-                ->where('event', 'viewed')
-                ->where('causer_type', $user->getMorphClass())
-                ->where('causer_id', $user->id)
-                ->where('subject_type', (new Application())->getMorphClass())
-                ->where('created_at', '>=', now()->subDays(90))
-                ->groupBy('subject_id')
-                ->orderByDesc('last_viewed_at')
-                ->limit(200)
-                ->pluck('subject_id');
-
-            if ($recentlyViewedIds->isEmpty()) {
-                // No recently viewed applications, return empty result
-                return new LengthAwarePaginator(
-                    items: collect(),
-                    total: 0,
-                    perPage: $perPage,
-                    currentPage: $page,
-                );
-            }
-        }
-
         return Application::with([
             'owner',
             'loan.actualLender',
@@ -91,10 +65,35 @@ final readonly class GetApplications
         ])
             ->when(filled($nameFilter), fn (Builder $query) => $query->whereNameLike($nameFilter))
             ->when($searchUsers->isNotEmpty(), fn (Builder $query) => $query->whereIntegerInRaw('owner_user_id', $searchUsers))
-            ->when($recentlyViewed,
-                fn (Builder $query) => $query
-                    ->whereIn('id', $recentlyViewedIds)
-                    ->orderByRaw('FIELD(id, '.$recentlyViewedIds->map(fn ($id) => (int) $id)->implode(',').')')
+            ->when(
+                value: $recentlyViewed,
+                callback: function (Builder $query) use ($user, $sortField, $sortOrder) {
+                    $recentlyViewedIds = Activity::query()
+                        ->selectRaw('subject_id, MAX(created_at) as last_viewed_at')
+                        ->causedBy($user)
+                        ->forEvent('viewed')
+                        ->where('subject_type', (new Application())->getMorphClass())
+                        ->where('created_at', '>=', now()->subDays(90))
+                        ->groupBy('subject_id')
+                        ->orderByDesc('last_viewed_at')
+                        ->limit(200)
+                        ->pluck('subject_id');
+
+                    $query->whereIn('id', $recentlyViewedIds);
+
+                    if ($sortField !== null) {
+                        $query->orderBy($sortField, (string) $sortOrder);
+                    } elseif ($recentlyViewedIds->isNotEmpty()) {
+                        $query->orderByRaw('FIELD(id, '.$recentlyViewedIds->implode(',').')');
+                    }
+                },
+                default: function (Builder $query) use ($sortField, $sortOrder) {
+                    if ($sortField !== null) {
+                        $query->orderBy($sortField, (string) $sortOrder);
+                    } else {
+                        $query->orderBy('created_at', 'desc');
+                    }
+                }
             )
             ->when(filled($statuses), fn (Builder $query) => $query->whereIn('status', $statuses))
             ->when(filled($dateTo),
@@ -122,8 +121,6 @@ final readonly class GetApplications
                 ->when($requiredLoanAmountMin > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '>=', $requiredLoanAmountMin))
                 ->when($requiredLoanAmountMax > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '<=', $requiredLoanAmountMax))
             )
-            // Only apply default sorting when not using recently viewed (which has its own FIELD ordering)
-            ->when(! $recentlyViewed, fn (Builder $query) => $query->orderBy($sortField, $sortOrder))
             ->paginate(
                 perPage: $perPage,
                 page: $page

@@ -13,6 +13,7 @@ import {
   useApiValidationErrors,
   useApplicationsInfinite,
   useDebounce,
+  useSortingState,
   type DealsFilterErrors,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
@@ -25,10 +26,12 @@ const Deals = () => {
 
   const debouncedFilters = useDebounce(filters, 400);
 
+  const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
+
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
     useApplicationsInfinite({
       filters: dealsFilterSerializer(debouncedFilters),
-      rowsPerPage: 50,
+      rowsPerPage: 100,
       view,
     });
 
@@ -80,6 +83,8 @@ const Deals = () => {
               onViewChange={setView}
               searchTerm={filters.filter ?? ''}
               onSearchChange={(value) => setFilters({ filter: value || null })}
+              sorting={sorting}
+              onSortingChange={onSortingChange}
             />
           </PageContent>
         </Stack>

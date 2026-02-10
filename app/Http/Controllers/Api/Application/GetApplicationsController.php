@@ -23,8 +23,8 @@ final readonly class GetApplicationsController
             user: $user,
             page: $request->page(),
             perPage: $request->rowsPerPage(),
-            sortField: $request->sortField('created_at'),
-            sortOrder: $request->sortOrder(),
+            sortField: $request->has('sort') ? $request->sortField() : null,
+            sortOrder: $request->has('sort') ? $request->sortOrder() : null,
             nameFilter: $request->input('filter', ''),
             productTypes: $request->collect('product')
                 ->map(fn ($product) => ListProduct::from($product)->toProductType())
@@ -40,7 +40,7 @@ final readonly class GetApplicationsController
             dateTo: $request->date('dateTo'),
             filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value),
-            recentlyViewed: $request->input('view') === ListViewOption::RecentlyViewed && ($user->defaultGroup->can_access_new_crm ?? false),
+            recentlyViewed: $request->input('view') === ListViewOption::RecentlyViewed->value && ($user->defaultGroup->can_access_new_crm ?? false),
             includeArchived: $request->boolean('archived')
         ));
     }

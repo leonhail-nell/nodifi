@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Enums\ListViewOption;
 use App\Enums\Applications\ApplicationList;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ProductType;
@@ -11,7 +12,10 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
+use Spatie\Activitylog\Models\Activity;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -450,6 +454,45 @@ describe(GetApplicationsController::class, function () {
             );
     });
 
+    it('returns isArchived flag for each application', function () {
+        $this->actor = $this->resolveActor('group_app_manager');
+
+        Application::factory()
+            ->withLoan()
+            ->draft()
+            ->create([
+                'archived_at' => now(),
+                'guid' => 'archived-app',
+                'owner_user_id' => $this->actor->id,
+                'created_at' => '2025-01-01 10:00:00',
+            ]);
+
+        Application::factory()
+            ->withLoan()
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+                'guid' => 'active-app',
+                'created_at' => '2025-01-02 10:00:00',
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'archived' => true,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'active-app')
+                ->where('data.0.isArchived', false)
+                ->where('data.1.guid', 'archived-app')
+                ->where('data.1.isArchived', true)
+                ->etc()
+            );
+    });
+
     it('validates archived parameter', function () {
         $this->actor = $this->resolveActor('user');
 
@@ -461,5 +504,396 @@ describe(GetApplicationsController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields('archived');
+    });
+
+    it('sorts by name ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()
+            ->withPrimaryIndividualApplicant([
+                'first_name' => 'Bravo',
+                'last_name' => 'User',
+            ])
+            ->withLoan()
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+                'guid' => 'bravo-app',
+            ]);
+
+        Application::factory()
+            ->withPrimaryIndividualApplicant([
+                'first_name' => 'Alpha',
+                'last_name' => 'User',
+            ])
+            ->withLoan()
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+                'guid' => 'alpha-app',
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'name',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'alpha-app')
+                ->where('data.1.guid', 'bravo-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by name descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()
+            ->withPrimaryIndividualApplicant([
+                'first_name' => 'Alpha',
+                'last_name' => 'User',
+            ])
+            ->withLoan()
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+                'guid' => 'alpha-app',
+            ]);
+
+        Application::factory()
+            ->withPrimaryIndividualApplicant([
+                'first_name' => 'Bravo',
+                'last_name' => 'User',
+            ])
+            ->withLoan()
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+                'guid' => 'bravo-app',
+            ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'name',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'bravo-app')
+                ->where('data.1.guid', 'alpha-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by created_at ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-02 10:00:00',
+            'guid' => 'newer-app',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-01 10:00:00',
+            'guid' => 'older-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'created_at',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'older-app')
+                ->where('data.1.guid', 'newer-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by created_at descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-01 10:00:00',
+            'guid' => 'older-app',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-02 10:00:00',
+            'guid' => 'newer-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'created_at',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'newer-app')
+                ->where('data.1.guid', 'older-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by updated_at ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Date::setTestNow('2025-06-10 10:00:00');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'later-updated',
+        ]);
+
+        Date::setTestNow('2025-06-05 10:00:00');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'earlier-updated',
+        ]);
+
+        Date::setTestNow();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'updated_at',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'earlier-updated')
+                ->where('data.1.guid', 'later-updated')
+                ->etc()
+            );
+    });
+
+    it('sorts by updated_at descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Date::setTestNow('2025-06-05 10:00:00');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'earlier-updated',
+        ]);
+
+        Date::setTestNow('2025-06-10 10:00:00');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'later-updated',
+        ]);
+
+        Date::setTestNow();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'updated_at',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'later-updated')
+                ->where('data.1.guid', 'earlier-updated')
+                ->etc()
+            );
+    });
+
+    it('defaults to created_at descending when no sort param', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-01 10:00:00',
+            'guid' => 'older-app',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-02 10:00:00',
+            'guid' => 'newer-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index'),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'newer-app')
+                ->where('data.1.guid', 'older-app')
+                ->etc()
+            );
+    });
+
+    it('rejects invalid sort fields', function () {
+        $this->actor = $this->resolveActor('user');
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'invalid_field',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertUnprocessable();
+    });
+
+    it('requires order when sort is provided', function () {
+        $this->actor = $this->resolveActor('user');
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'name',
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertUnprocessable();
+    });
+
+    it('sorts recently viewed applications when explicit sort is provided', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $group = \App\Models\Application\Group::factory()->newcrm()->create();
+        $this->actor->groups()->attach($group);
+        $this->actor->defaultGroup()->associate($group);
+        $this->actor->save();
+
+        $olderApp = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-01 10:00:00',
+            'guid' => 'older-app',
+        ]);
+
+        $newerApp = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-02 10:00:00',
+            'guid' => 'newer-app',
+        ]);
+
+        // Record viewing activity: view older app more recently
+        Activity::create([
+            'event' => 'viewed',
+            'causer_type' => $this->actor->getMorphClass(),
+            'causer_id' => $this->actor->id,
+            'subject_type' => (new Application())->getMorphClass(),
+            'subject_id' => $newerApp->id,
+            'created_at' => now()->subHours(2),
+            'log_name' => 'default',
+            'description' => '',
+        ]);
+
+        Activity::create([
+            'event' => 'viewed',
+            'causer_type' => $this->actor->getMorphClass(),
+            'causer_id' => $this->actor->id,
+            'subject_type' => (new Application())->getMorphClass(),
+            'subject_id' => $olderApp->id,
+            'created_at' => now()->subHour(),
+            'log_name' => 'default',
+            'description' => '',
+        ]);
+
+        // With explicit sort, should override FIELD() ordering
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'view' => ListViewOption::RecentlyViewed->value,
+                'sort' => 'created_at',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'older-app')
+                ->where('data.1.guid', 'newer-app')
+                ->etc()
+            );
+    });
+
+    it('preserves FIELD ordering for recently viewed when no sort param', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $group = \App\Models\Application\Group::factory()->newcrm()->create();
+        $this->actor->groups()->attach($group);
+        $this->actor->defaultGroup()->associate($group);
+        $this->actor->save();
+
+        $olderApp = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-01 10:00:00',
+            'guid' => 'older-app',
+        ]);
+
+        $newerApp = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'created_at' => '2025-06-02 10:00:00',
+            'guid' => 'newer-app',
+        ]);
+
+        // Record viewing activity: view older app most recently
+        Activity::create([
+            'event' => 'viewed',
+            'causer_type' => $this->actor->getMorphClass(),
+            'causer_id' => $this->actor->id,
+            'subject_type' => (new Application())->getMorphClass(),
+            'subject_id' => $newerApp->id,
+            'created_at' => now()->subHours(2),
+            'log_name' => 'default',
+            'description' => '',
+        ]);
+
+        Activity::create([
+            'event' => 'viewed',
+            'causer_type' => $this->actor->getMorphClass(),
+            'causer_id' => $this->actor->id,
+            'subject_type' => (new Application())->getMorphClass(),
+            'subject_id' => $olderApp->id,
+            'created_at' => now()->subHour(),
+            'log_name' => 'default',
+            'description' => '',
+        ]);
+
+        // Without sort param, should use FIELD() ordering (most recently viewed first)
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'view' => ListViewOption::RecentlyViewed->value,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'older-app')
+                ->where('data.1.guid', 'newer-app')
+                ->etc()
+            );
     });
 });
