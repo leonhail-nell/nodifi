@@ -244,6 +244,14 @@ export const applications = {
             `/v2/applications/${application}/direct-integrations/lender-submission` as const,
         },
       },
+      notes: {
+        path: 'notes',
+        href: (application: string) => `/v2/applications/${application}/notes` as const,
+      },
+      data: {
+        path: 'data',
+        href: (application: string) => `/v2/applications/${application}/data` as const,
+      },
     },
   },
 } as const;

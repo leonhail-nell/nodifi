@@ -21,6 +21,7 @@ import { EntityStructureNodeControl } from './EntityStructureNodeControl.compone
 interface EntityStructureListNodeProps {
   node: App.Crm.Data.Responses.TreeData;
   depth: number;
+  index: number;
   hasSiblings: boolean;
   isReadOnly: boolean;
   disableRemove?: boolean;
@@ -74,6 +75,7 @@ const EntityIcon = memo(({ isPersonEntity, isRootNode }: { isPersonEntity: boole
 export const EntityStructureListNode = ({
   node,
   depth,
+  index,
   hasSiblings,
   isReadOnly,
   disableRemove = false,
@@ -129,6 +131,22 @@ export const EntityStructureListNode = ({
     setAddEntityData(null);
   }, [setOpenAddEntityDrawer, setAddEntityData]);
 
+  const marginTop = useMemo(() => {
+    if (index === 0 && depth === 0) {
+      return 0;
+    }
+
+    return isStructure ? 2 : 1;
+  }, [index, depth, isStructure]);
+
+  const marginBottom = useMemo(() => {
+    if (hasSiblings) {
+      return isStructure ? 2 : 1;
+    }
+
+    return 0;
+  }, [hasSiblings, isStructure]);
+
   return (
     <>
       {isStructure && (
@@ -170,7 +188,8 @@ export const EntityStructureListNode = ({
         sx={{
           position: 'relative',
           display: 'block',
-          marginY: { xs: 1, md: 2 },
+          marginTop: marginTop,
+          marginBottom: marginBottom,
           ...(depth > 0 && {
             ':before': {
               content: '""',

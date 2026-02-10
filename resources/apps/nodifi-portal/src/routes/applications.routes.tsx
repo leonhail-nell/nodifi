@@ -263,7 +263,11 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
               ),
           },
           {
-            path: 'data',
+            path: paths.applications.application.notes.path,
+            lazy: async () => await import('@nodifi/pages/Applications/Application/Notes.page').then(convertModule()),
+          },
+          {
+            path: paths.applications.application.data.path,
             lazy: async () => await import('@nodifi/pages/Applications/Application/Data.page').then(convertModule()),
           },
         ],

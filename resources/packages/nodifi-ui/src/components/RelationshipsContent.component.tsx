@@ -1,52 +1,61 @@
-import Add from '@mui/icons-material/Add';
-import { Button, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { RelationshipsListView } from './common/RelationshipsListView.component';
 
 export const RelationshipsContent = ({
   relationships,
   onRemoveRelationship,
-  onClickAddRelationship,
   isLoading,
 }: {
   relationships?: App.Crm.Data.Responses.RelationshipsData;
   onRemoveRelationship?: (node: App.Crm.Data.Responses.TreeData, parent?: App.Crm.Data.Responses.TreeData) => void;
-  onClickAddRelationship?: () => void;
   isLoading?: boolean;
 }) => {
   return (
-    <Stack spacing={2}>
-      <Stack spacing={1}>
-        <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+    <Stack spacing={4}>
+      <Stack spacing={1.5}>
+        <Stack spacing={0.5}>
           <Typography variant={'h4'}>Connected Organisations</Typography>
 
-          <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={onClickAddRelationship}>
-            Relationship
-          </Button>
+          <Typography variant={'small'} color={'text.secondary'}>
+            Parent organisations who hold an interest in this organisation.
+          </Typography>
         </Stack>
 
         <RelationshipsListView
           data={relationships?.connectedOrganisations || []}
-          noDataLabel={'No connected organisations available.'}
+          noDataLabel={'No connected organisations.'}
           isLoading={isLoading}
           handleNodeDelete={onRemoveRelationship}
         />
       </Stack>
-      <Stack spacing={1}>
-        <Typography variant={'h4'}>Related Entities</Typography>
+      <Stack spacing={1.5}>
+        <Stack spacing={0.5}>
+          <Typography variant={'h4'}>Related Entities</Typography>
+
+          <Typography variant={'small'} color={'text.secondary'}>
+            Organisations and individuals this organisation provides professional services or is guarantor for.
+          </Typography>
+        </Stack>
 
         <RelationshipsListView
           data={relationships?.relatedEntities || []}
-          noDataLabel={'No related entities available.'}
+          noDataLabel={'No related entities.'}
           isLoading={isLoading}
           handleNodeDelete={onRemoveRelationship}
         />
       </Stack>
-      <Stack spacing={1}>
-        <Typography variant={'h4'}>Professional Contacts</Typography>
+      <Stack spacing={1.5}>
+        <Stack spacing={0.5}>
+          <Typography variant={'h4'}>Professional Contacts</Typography>
+
+          <Typography variant={'small'} color={'text.secondary'}>
+            Organisations and individuals who provide professional services to this organisation.
+          </Typography>
+        </Stack>
 
         <RelationshipsListView
           data={relationships?.professionalContacts || []}
-          noDataLabel={'No professional contacts available.'}
+          noDataLabel={'No professional contacts.'}
           isLoading={isLoading}
           handleNodeDelete={onRemoveRelationship}
         />

@@ -27,7 +27,7 @@ export const ScratchContent = ({ entityId, entityType }: ScratchContentProps) =>
     entityId,
   });
 
-  const { control, watch, reset } = useForm<ScratchContentFormData>({
+  const { control, watch, setValue } = useForm<ScratchContentFormData>({
     values: {
       content: scratchPadData?.content || '',
     },
@@ -46,7 +46,7 @@ export const ScratchContent = ({ entityId, entityType }: ScratchContentProps) =>
           lastSavedContent.current = scratchPadData?.content || '';
         }
 
-        if (data.content === lastSavedContent.current) {
+        if (data.content === lastSavedContent.current || isConverting) {
           return;
         }
 
@@ -68,7 +68,7 @@ export const ScratchContent = ({ entityId, entityType }: ScratchContentProps) =>
           }
         );
       }, 500),
-    [updateScratchpad, entityType, entityId, scratchPadData?.content, addNotification]
+    [isConverting, updateScratchpad, entityType, entityId, scratchPadData?.content, addNotification]
   );
 
   const showSaveButton = useMemo(() => entityType !== CrmEnumsScratchpadEntityType.Collections, [entityType]);
@@ -78,13 +78,13 @@ export const ScratchContent = ({ entityId, entityType }: ScratchContentProps) =>
       { entityType, entityId },
       {
         onSuccess: () => {
-          reset({ content: '' });
           lastSavedContent.current = '';
+          setValue('content', '');
           addNotification({ title: 'Scratchpad saved to notes successfully', severity: 'success' });
         },
       }
     );
-  }, [convertToNote, entityType, entityId, reset, addNotification]);
+  }, [convertToNote, entityType, entityId, setValue, addNotification]);
 
   useEffect(() => {
     const subscription = watch((data) => {
@@ -124,10 +124,10 @@ export const ScratchContent = ({ entityId, entityType }: ScratchContentProps) =>
             onBlur={onBlur}
             sx={{
               flex: 1,
-              maxHeight: '80%',
               display: 'flex',
               flexDirection: 'column',
               overflowX: 'hidden',
+              minWidth: 0,
               mb: showSaveButton ? 1.25 : 0,
             }}
           />

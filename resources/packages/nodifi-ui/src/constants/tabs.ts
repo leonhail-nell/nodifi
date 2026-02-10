@@ -39,6 +39,11 @@ export const IndividualTabs: DetailsTab[] = [
     icon: DescriptionOutlined,
   },
   {
+    label: 'Notes',
+    route: 'notes',
+    icon: StickyNote2Outlined,
+  },
+  {
     label: 'Documents',
     route: 'documents',
     icon: FolderOpenOutlined,
@@ -67,6 +72,11 @@ export const BusinessTabs: DetailsTab[] = [
     icon: Wallet,
   },
   {
+    label: 'Notes',
+    route: 'notes',
+    icon: StickyNote2Outlined,
+  },
+  {
     label: 'Documents',
     route: 'documents',
     icon: FolderOpenOutlined,
@@ -93,6 +103,11 @@ export const CommercialTabs: DetailsTab[] = [
     label: 'Credit Papers',
     route: 'credit-papers',
     icon: DescriptionOutlined,
+  },
+  {
+    label: 'Notes',
+    route: 'notes',
+    icon: StickyNote2Outlined,
   },
   {
     label: 'Documents',

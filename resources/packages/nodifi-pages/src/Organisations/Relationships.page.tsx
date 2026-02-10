@@ -1,10 +1,13 @@
+import Add from '@mui/icons-material/Add';
 import {
+  ActionButtons,
   AddConnectionDrawer,
   Modal,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleActionButtons,
   RelationshipsContent,
   useGetOrganisationRelationships,
   useModal,
@@ -12,7 +15,7 @@ import {
   useRemoveOrganisationRelationship,
   useValidatedParams,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 
 const Relationships = () => {
   const { organisation } = useValidatedParams(['organisation']);
@@ -44,17 +47,22 @@ const Relationships = () => {
     [removeRelationship, organisation, addNotification]
   );
 
+  const pageActions = useMemo(
+    (): ActionButtons[] => [{ label: 'Relationship', startIcon: Add, onClick: open }],
+    [open]
+  );
+
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <PageTitle variant={'flexible'} title={'Relationships'} />
+        <PageTitle
+          variant={'flexible'}
+          title={'Relationships'}
+          endAdornment={<PageTitleActionButtons actions={pageActions} />}
+        />
       </PageHeader>
       <PageContent>
-        <RelationshipsContent
-          relationships={data}
-          onRemoveRelationship={handleRemoveRelationship}
-          onClickAddRelationship={open}
-        />
+        <RelationshipsContent relationships={data} onRemoveRelationship={handleRemoveRelationship} />
         <AddConnectionDrawer />
       </PageContent>
     </PageContainer>

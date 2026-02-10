@@ -29,6 +29,7 @@ export const RelationshipsListView = ({
         <EntityStructureListNode
           key={node.edgeId || node.nodeId}
           node={node}
+          index={index}
           depth={depth}
           variant={EntityStructureListViewVariant.Relationship}
           hasSiblings={nodes.length > 1 && index < nodes.length - 1}
@@ -83,7 +84,7 @@ export const RelationshipsListView = ({
   }
 
   if (data.length === 0) {
-    return <Typography color={'text.secondary'}>{noDataLabel}</Typography>;
+    return <Typography>{noDataLabel}</Typography>;
   }
 
   return <List disablePadding>{renderTreeNodes(data)}</List>;

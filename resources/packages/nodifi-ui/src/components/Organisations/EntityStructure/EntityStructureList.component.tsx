@@ -27,6 +27,7 @@ export const EntityStructureList = ({
           key={node.nodeId}
           node={node}
           depth={depth}
+          index={index}
           hasSiblings={nodes.length > 1 && index < nodes.length - 1}
           handleNodeClick={() => handleNodeClick?.(node)}
           handleOnDeleteNode={() => handleNodeDelete?.(node)}

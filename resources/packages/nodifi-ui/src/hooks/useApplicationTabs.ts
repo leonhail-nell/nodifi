@@ -1,8 +1,9 @@
 import DataObjectOutlined from '@mui/icons-material/DataObjectOutlined';
 import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { EnumsApplicationsProductType, EnumsCrm, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router';
 import {
   AmortisationTabs,
@@ -53,6 +54,17 @@ export const useApplicationTabs = (): DetailsTab[] => {
     ];
   }, [isNewCRM, isCommercial, applicationData?.status]);
 
+  const filterCrmTabs = useCallback(
+    (tabs: DetailsTab[]) => {
+      if (!isNewCRM) {
+        return tabs.filter((tab) => tab.route !== paths.applications.application.notes.path);
+      }
+
+      return tabs;
+    },
+    [isNewCRM]
+  );
+
   const dataTab = useMemo(
     () =>
       isNewCRM
@@ -81,7 +93,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
   if (isCommercial) {
     return [
       ...(isSuccessPrimaryScenario ? PrimaryScenarioDetailsTabs : []),
-      ...CommercialTabs,
+      ...filterCrmTabs(CommercialTabs),
       ...(includeSubmissions ? ApiSubmissionsTabs : []),
       ...dataTab,
     ];
@@ -90,7 +102,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
   if (isBusiness) {
     return [
       ...summaryTab,
-      ...BusinessTabs,
+      ...filterCrmTabs(BusinessTabs),
       ...(includesAmortisation ? AmortisationTabs : []),
       ...(includeSubmissions ? ApiSubmissionsTabs : []),
       ...dataTab,
@@ -100,7 +112,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
   if (isIndividualNotForBusiness || isIndividualForBusiness) {
     return [
       ...summaryTab,
-      ...IndividualTabs,
+      ...filterCrmTabs(IndividualTabs),
       ...(includesAmortisation ? AmortisationTabs : []),
       ...(includeSubmissions ? ApiSubmissionsTabs : []),
       ...dataTab,

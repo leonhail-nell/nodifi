@@ -120,7 +120,7 @@ export const CreateOrEditNoteDrawer = ({
       })}
       size={{ xs: '100%', md: BaseDrawerSizes.lg }}
     >
-      <Stack spacing={1} height={'100%'}>
+      <Stack spacing={1} height={'100%'} overflow={'hidden'}>
         <FieldWrapper
           fieldId={'subject'}
           label={'Subject / Title'}
@@ -133,7 +133,8 @@ export const CreateOrEditNoteDrawer = ({
           error={!!errors.content}
           errorMessage={errors.content?.message}
           sx={{
-            height: '100%',
+            flex: 1,
+            overflow: 'hidden',
           }}
           renderField={(error) => (
             <Controller

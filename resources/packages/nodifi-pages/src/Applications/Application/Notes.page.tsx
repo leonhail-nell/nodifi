@@ -134,7 +134,7 @@ const Notes = () => {
   }, [addNotification, deleteDealNote, handleCloseDrawer, application, selectedNote]);
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer disableGutters={false}>
       <PageHeader>
         <PageTitle
           variant={'flexible'}

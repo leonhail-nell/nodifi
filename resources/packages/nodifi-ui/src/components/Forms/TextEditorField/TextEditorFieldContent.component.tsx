@@ -38,6 +38,8 @@ const TextEditorContainer = styled(Box, {
     outline: 'none',
     zIndex: 2,
     overflow: 'hidden',
+    overflowWrap: 'break-word',
+    wordBreak: 'break-word',
     '& a': {
       color: theme.palette.primary.main,
       '&:hover': {
@@ -46,8 +48,14 @@ const TextEditorContainer = styled(Box, {
     },
   },
   '.tiptap': {
+    marginTop: theme.spacing(2),
+    'h1, h2, h3, h4, h5, h6': {
+      marginTop: 0,
+      marginBottom: '0.75rem',
+      lineHeight: 1.2,
+    },
     p: {
-      margin: '14px 0',
+      margin: '0 0 1rem 0',
     },
     ul: {
       paddingInlineStart: '20px',
@@ -57,13 +65,16 @@ const TextEditorContainer = styled(Box, {
       paddingInlineStart: '20px',
       listStyle: 'revert',
     },
+    'li > *': {
+      margin: 0,
+    },
     'ul[data-type="taskList"]': {
       listStyle: 'none',
       padding: 0,
       '& li': {
         display: 'flex',
         alignItems: 'flex-start',
-        paddingBlock: theme.spacing(1),
+        paddingBlock: theme.spacing(0.5),
         '& > label': {
           marginRight: theme.spacing(1),
           userSelect: 'none',
@@ -76,13 +87,13 @@ const TextEditorContainer = styled(Box, {
         },
       },
     },
-    h1: typography.h1,
-    h2: typography.h2,
-    h3: typography.h3,
-    h4: typography.h4,
-    h5: typography.h5,
-    h6: typography.h6,
   },
+  h1: typography.h1,
+  h2: typography.h2,
+  h3: typography.h3,
+  h4: typography.h4,
+  h5: typography.h5,
+  h6: typography.h6,
 }));
 
 interface TextEditorFieldContentProps {
