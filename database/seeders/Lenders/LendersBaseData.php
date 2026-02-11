@@ -639,7 +639,15 @@ class LendersBaseData
             'logo' => 'lender-logo-cba',
             'business_name' => 'Commonwealth Bank of Australia',
             'website_url' => 'https://www.commbank.com.au',
-            'address' => [],
+            'address' => [
+                'street_number' => '11',
+                'street_name' => 'Harbour',
+                'street_type' => 'Street',
+                'suburb' => 'Sydney',
+                'state' => 'New South Wales',
+                'postcode' => '2000',
+                'country' => 'Australia',
+            ],
             'features' => [
                 Enums\LenderFeature::CommercialLending,
             ],
