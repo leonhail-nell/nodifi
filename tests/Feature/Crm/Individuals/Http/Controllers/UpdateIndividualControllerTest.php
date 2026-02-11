@@ -204,7 +204,6 @@ it('can update an individual', function () {
                 ->where('introducerBankAccountBsb', '654321')
                 ->where('introducerBankAccountNumber', '0987654321')
                 ->where('fullname', 'First (Preferred) Middle Last')
-                ->where('roles', [])
         );
 
     expect($individual->refresh())

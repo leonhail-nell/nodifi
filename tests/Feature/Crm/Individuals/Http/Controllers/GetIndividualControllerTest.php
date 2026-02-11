@@ -148,6 +148,5 @@ it('can get an individual', function () {
                 ->where('introducerBankAccountBsb', '123456')
                 ->where('introducerBankAccountNumber', '1234567890')
                 ->where('fullname', 'John (Jonny) King Smith')
-                ->where('roles', [])
         );
 });

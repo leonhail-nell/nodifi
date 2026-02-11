@@ -17,8 +17,6 @@ final class DuplicateData extends Data
         public readonly string $name,
         public readonly ?string $email,
         public readonly ?string $phone,
-        /** @var string[] $roles */
-        public readonly array $roles,
         public readonly ?CarbonInterface $createdAt,
         public readonly ?CarbonInterface $updatedAt,
         public readonly bool $isArchived,
@@ -31,7 +29,6 @@ final class DuplicateData extends Data
             name: $individual->display_name,
             email: $individual->email,
             phone: $individual->phone?->formatted(),
-            roles: [],
             createdAt: $individual->created_at,
             updatedAt: $individual->updated_at,
             isArchived: $individual->is_archived,

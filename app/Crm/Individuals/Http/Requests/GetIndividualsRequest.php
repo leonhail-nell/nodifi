@@ -28,11 +28,6 @@ class GetIndividualsRequest extends FormRequest implements HasPagination, HasSor
                 'nullable',
                 'string',
             ],
-            // TODO: add role filter
-            //            'role' => [
-            //                'nullable',
-            //                'array',
-            //            ],
             'createdFrom' => [
                 'nullable',
                 'date',

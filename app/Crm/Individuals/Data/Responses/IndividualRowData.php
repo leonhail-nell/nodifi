@@ -17,8 +17,6 @@ final class IndividualRowData extends Data
         public readonly string $name,
         public readonly ?string $phone,
         public readonly ?string $email,
-        /** @var string[] $roles */
-        public readonly array $roles,
         public readonly ?CarbonInterface $createdAt,
         public readonly ?CarbonInterface $updatedAt,
         public readonly int $totalApplications,
@@ -33,8 +31,6 @@ final class IndividualRowData extends Data
             name: $individual->display_name,
             phone: $individual->phone?->formatted(),
             email: $individual->email,
-            // TODO: needs clarity
-            roles: [],
             createdAt: $individual->created_at,
             updatedAt: $individual->updated_at,
             totalApplications: $individual->applicationsAsApplicant()->count(),

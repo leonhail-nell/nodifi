@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Crm\Deals\Enum\DealRole;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Enums\Leads\Source;
 use App\Enums\LenderSlug;
@@ -14,7 +13,6 @@ use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
-use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -432,28 +430,4 @@ it('is an introducer user when it is linked to an active introducer group.', fun
         ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
         ->sole_trader_introducer_group->toBeNull()
         ->isIntroducer()->toBeTrue();
-});
-
-it('is a supplier when it has a related contact with the supplier role', function () {
-    RelatedContact::create([
-        'application_id' => $this->app1->id,
-        'individual_id' => $this->individual->id,
-        'roles' => collect([DealRole::Supplier]),
-    ]);
-
-    expect($this->individual->fresh()->isSupplier())->toBeTrue();
-});
-
-it('is not a supplier when it has no related contacts', function () {
-    expect($this->individual->isSupplier())->toBeFalse();
-});
-
-it('is not a supplier when its related contacts have non-supplier roles', function () {
-    RelatedContact::create([
-        'application_id' => $this->app1->id,
-        'individual_id' => $this->individual->id,
-        'roles' => collect([DealRole::Accountant]),
-    ]);
-
-    expect($this->individual->refresh()->isSupplier())->toBeFalse();
 });

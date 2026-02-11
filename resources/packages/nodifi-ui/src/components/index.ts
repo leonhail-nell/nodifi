@@ -12,7 +12,6 @@ export type { FilterType } from './AbnLookup/AbnLookupFilters.component';
 export { AbnLookupTable } from './AbnLookup/AbnLookupTable.component';
 export { ContactHeader } from './Applications/ContactHeader.component';
 export { UserDetails } from './Applications/UserDetails.component';
-export { UserRolesList } from './Applications/UserRolesList.component';
 export { PageTitleActionButtons } from './common/Page/PageTitleActionButtons.component';
 export type { ActionButtons } from './common/Page/PageTitleActionButtons.component';
 export { PageTitleMeta } from './common/Page/PageTitleMeta.component';

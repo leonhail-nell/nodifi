@@ -141,11 +141,6 @@ export const IndividualsList = ({
         size: 250,
         enableSorting: true,
       }),
-      columnHelper.accessor('roles', {
-        header: 'Role',
-        size: 200,
-        cell: (context) => <Typography>{context.row.original.roles.join(',')}</Typography>,
-      }),
       columnHelper.accessor('createdAt', {
         header: 'Created',
         size: 180,

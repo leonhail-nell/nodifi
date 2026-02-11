@@ -46,8 +46,6 @@ final class IndividualData extends Data
         public readonly ?string $introducerBankAccountBsb,
         public readonly ?string $introducerBankAccountNumber,
         public readonly ?string $fullname,
-        /** @var string[] $roles */
-        public readonly ?array $roles,
     ) {}
 
     public static function fromIndividual(Individual $individual): self
@@ -89,7 +87,6 @@ final class IndividualData extends Data
             introducerBankAccountBsb: $individual->introducer_bank_account_bsb,
             introducerBankAccountNumber: $individual->introducer_bank_account_number,
             fullname: $individual->display_name,
-            roles: $individual->roles->toArray(),
         );
     }
 }

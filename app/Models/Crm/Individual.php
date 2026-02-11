@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
-use App\Crm\Deals\Enum\DealRole;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Enablement\Support\LoanDetails;
@@ -370,39 +369,12 @@ class Individual extends Model
         return filled($this->introducerUsers);
     }
 
-    public function isClient(): bool
-    {
-        return $this->applicationsAsApplicant()->isNotEmpty();
-    }
-
-    public function isSupplier(): bool
-    {
-        return $this
-            ->relatedContacts
-            ->contains(fn (RelatedContact $relatedContact) => $relatedContact->roles->contains(fn (DealRole $role) => $role === DealRole::Supplier));
-    }
-
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {
         return Attribute::get(fn () => filled($this->archived_at));
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, string>, never>
-     */
-    protected function roles(): Attribute
-    {
-        return Attribute::get(fn () => collect([
-            $this->isClient() ? 'Client' : null,
-            $this->isSupplier() ? 'Supplier' : null,
-            $this->isIntroducer() ? 'Introducer' : null,
-        ])
-            ->filter(fn (?string $role) => filled($role))
-            ->values()
-        );
     }
 
     /**

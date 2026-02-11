@@ -75,7 +75,6 @@ export const DetailsPageTitle = () => {
         ]
           .filter(Boolean)
           .join(' • '),
-        roles: individualData?.roles || [],
       },
       [organisations.organisations.path]: {
         title: organisationData?.displayName || '',
