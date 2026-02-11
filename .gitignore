@@ -12,7 +12,7 @@ api.json
 box_private_key.pem
 # Claude Code - share rules, keep personal files private
 .claude/*
-!.claude/rules/
+.claude/rules/
 .claude/settings.local.json
 CLAUDE.local.md
 bin/
