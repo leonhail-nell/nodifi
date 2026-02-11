@@ -178,24 +178,26 @@ export const GroupsContent = ({
         })}
       />
 
-      <TableActions
-        primaryAction={{
-          text: 'Edit',
-          onClick: () => true,
-          buttonProps: { variant: 'light', color: 'primary', disabled: true },
-        }}
-        secondaryAction={{
-          text: 'Archive',
-          onClick: () => true,
-          buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
-        }}
-        itemsSelected={selectedGroups.length}
-        selectAllAction={{
-          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-          onClick: () => setSelectAll(!selectAll),
-        }}
-      />
+      {selectedGroups.length > 0 && (
+        <TableActions
+          primaryAction={{
+            text: 'Edit',
+            onClick: () => true,
+            buttonProps: { variant: 'light', color: 'primary', disabled: true },
+          }}
+          secondaryAction={{
+            text: 'Archive',
+            onClick: () => true,
+            buttonProps: { variant: 'light', color: 'warning', startIcon: <Inventory2Outlined />, disabled: true },
+          }}
+          itemsSelected={selectedGroups.length}
+          selectAllAction={{
+            text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
+            buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
+            onClick: () => setSelectAll(!selectAll),
+          }}
+        />
+      )}
 
       <ArchiveGroupDialog group={selectedGroup} />
     </>

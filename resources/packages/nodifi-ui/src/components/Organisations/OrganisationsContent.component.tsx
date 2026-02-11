@@ -233,35 +233,37 @@ export const OrganisationsContent = ({
         })}
       />
 
-      <TableActions
-        primaryAction={{
-          text: 'Edit',
-          onClick: handleBulkEdit,
-          buttonProps: {
-            variant: 'light',
-            color: 'primary',
-            disabled: !hasSelection,
-            startIcon: <EditOutlinedIcon />,
-          },
-        }}
-        secondaryAction={{
-          text: 'Archive',
-          onClick: handleBulkArchive,
-          buttonProps: {
-            variant: 'light',
-            color: 'warning',
-            startIcon: <Inventory2Outlined />,
-            disabled: !hasSelection,
-            loading: bulkArchiveMutation.isPending,
-          },
-        }}
-        itemsSelected={selectedOrganisations.length}
-        selectAllAction={{
-          text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
-          buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-          onClick: () => setSelectAll(!selectAll),
-        }}
-      />
+      {selectedOrganisations.length > 0 && (
+        <TableActions
+          primaryAction={{
+            text: 'Edit',
+            onClick: handleBulkEdit,
+            buttonProps: {
+              variant: 'light',
+              color: 'primary',
+              disabled: !hasSelection,
+              startIcon: <EditOutlinedIcon />,
+            },
+          }}
+          secondaryAction={{
+            text: 'Archive',
+            onClick: handleBulkArchive,
+            buttonProps: {
+              variant: 'light',
+              color: 'warning',
+              startIcon: <Inventory2Outlined />,
+              disabled: !hasSelection,
+              loading: bulkArchiveMutation.isPending,
+            },
+          }}
+          itemsSelected={selectedOrganisations.length}
+          selectAllAction={{
+            text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
+            buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
+            onClick: () => setSelectAll(!selectAll),
+          }}
+        />
+      )}
 
       <ArchiveOrganisationDialog organisation={selectedOrganisation} />
       <BulkEditOrganisationsDialog organisations={selectedOrganisations} onSuccess={handleBulkEditSuccess} />

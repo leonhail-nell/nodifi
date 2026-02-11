@@ -3,10 +3,11 @@ import { Stack, Tooltip } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
+import { format } from 'date-fns/format';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router';
-import { Modal } from '../../constants';
+import { DateFormat, Modal } from '../../constants';
 import { useDuplicateApplication } from '../../hooks/Applications/useDuplicateApplication';
 import { useModal } from '../../hooks/useModal';
 import { useNotifications } from '../../providers';
@@ -163,11 +164,13 @@ export const DealsContent = ({
         header: 'Created',
         size: 100,
         enableSorting: true,
+        cell: ({ row }) => (row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR) : ''),
       }),
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
         size: 100,
         enableSorting: true,
+        cell: ({ row }) => (row.original.updatedAt ? format(row.original.updatedAt, DateFormat.DAY_MONTH_YEAR) : ''),
       }),
       createActionsDisplayColumn({
         getMenuItems: (deal) => [
@@ -237,24 +240,26 @@ export const DealsContent = ({
           })}
         />
 
-        <TableActions
-          primaryAction={{
-            text: 'Edit',
-            onClick: openBulkEditApplicationsDialog,
-            buttonProps: {
-              variant: 'light',
-              color: 'primary',
-              startIcon: <EditOutlined />,
-              disabled: selectedApplications.length === 0,
-            },
-          }}
-          itemsSelected={selectedApplications.length}
-          selectAllAction={{
-            text: `${total === selectedApplications.length ? 'Unselect' : 'Select'} all ${total} items`,
-            buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-            onClick: () => setSelectAll(!selectAll),
-          }}
-        />
+        {selectedApplications.length > 0 && (
+          <TableActions
+            primaryAction={{
+              text: 'Edit',
+              onClick: openBulkEditApplicationsDialog,
+              buttonProps: {
+                variant: 'light',
+                color: 'primary',
+                startIcon: <EditOutlined />,
+                disabled: selectedApplications.length === 0,
+              },
+            }}
+            itemsSelected={selectedApplications.length}
+            selectAllAction={{
+              text: `${total === selectedApplications.length ? 'Unselect' : 'Select'} all ${total} items`,
+              buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
+              onClick: () => setSelectAll(!selectAll),
+            }}
+          />
+        )}
 
         <ChangeApplicationOwnerDialog
           application={selectedApplication?.guid || ''}

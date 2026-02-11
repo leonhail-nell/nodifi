@@ -251,7 +251,7 @@ export const IndividualsList = ({
         })}
       />
 
-      {showTableActions && (
+      {showTableActions && selectedIndividuals.length > 0 && (
         <>
           <TableActions
             primaryAction={{
