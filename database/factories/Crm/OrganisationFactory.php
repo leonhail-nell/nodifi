@@ -13,6 +13,7 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Nodifi\Support\AddCrmPart\AddCrmPart;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Faker\Generator;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -52,6 +53,13 @@ class OrganisationFactory extends Factory
             'introducer_category' => $this->faker->randomElement(IntroducerCategory::class),
             'introducer_other_category' => $this->faker->sentence(),
         ];
+    }
+
+    public function ownedBy(?User $owner = null): self
+    {
+        return $this->state([
+            'owning_user_id' => $owner?->id ?: User::factory()->create(),
+        ]);
     }
 
     public function ownedByBrokerGroup(?Group $group = null): self

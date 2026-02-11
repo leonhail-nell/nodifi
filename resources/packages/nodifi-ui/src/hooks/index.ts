@@ -95,6 +95,7 @@ export { useUpdatePayoutDetails } from './Applications/useUpdatePayoutDetails';
 export { useUpdatePolicy } from './Applications/useUpdatePolicy';
 export { useUpdateSecurity } from './Applications/useUpdateSecurity';
 export { useValidatePrivacyAndCreditGuide } from './Applications/useValidatePrivacyAndCreditGuide';
+export { useGetAvailableOwnersForCrmEntities } from './useGetAvailableOwnersForCrmEntities';
 
 // Asset Finance Exchange
 export { useCreateCoPilotApplication } from './AssetFinanceExchange/useCreateCoPilotApplication';
@@ -407,6 +408,9 @@ export { useAddOrganisationToOrganisationRelationship } from './useAddOrganisati
 export { useAddRelationship } from './useAddRelationship';
 export { useArchiveGroup } from './useArchiveGroup';
 export { useArchiveIndividual } from './useArchiveIndividual';
+export { useChangeGroupOwner } from './useChangeGroupOwner';
+export { useChangeIndividualOwner } from './useChangeIndividualOwner';
+export { useChangeOrganisationOwner } from './useChangeOrganisationOwner';
 export { useConvertScratchpadToNote } from './useConvertScratchpadToNote';
 export { useCreateDealNote } from './useCreateDealNote';
 export { useCreateGroup } from './useCreateGroup';

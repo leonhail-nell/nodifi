@@ -9,6 +9,7 @@ use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Money\Money;
+use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,6 +21,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
+ * @property \App\User|null $owner
  * @property-read bool $is_archived
  */
 class Collection extends Model
@@ -44,6 +46,7 @@ class Collection extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'owning_user_id' => 'string',
         'archived_at' => 'datetime',
     ];
 
@@ -53,6 +56,14 @@ class Collection extends Model
     public function owningBrokerGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owning_user_id');
     }
 
     /**

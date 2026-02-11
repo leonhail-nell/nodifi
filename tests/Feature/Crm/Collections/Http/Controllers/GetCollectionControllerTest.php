@@ -158,6 +158,7 @@ beforeEach(function () {
         });
 
     $this->collection = Models\Collection::factory()
+        ->ownedBy($broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->hasIndividual($individual1)
         ->hasIndividual($individual2)
@@ -174,6 +175,12 @@ it('gets information about the collection', function () {
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->where('id', $this->collection->id)
+            ->has('owner', fn (AssertableJson $json) => $json
+                ->where('id', $this->collection->owner->id)
+                ->where('name', 'testing.user')
+                ->where('firstName', null)
+                ->where('lastName', null)
+            )
             ->where('name', 'Some Group')
             ->where('overview', 'Some summary')
             ->where('numberOfEnquiries', 4)

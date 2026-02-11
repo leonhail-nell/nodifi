@@ -710,6 +710,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('home', Individuals\GetHomeController::class)->name('home');
                 Route::post('archive', Individuals\ArchiveIndividualController::class)->name('archive');
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
+                Route::post('change-owner', Individuals\ChangeOwnerController::class)->name('change-owner');
                 Route::get('documents', Individuals\GetDocumentsController::class)->name('documents');
                 Route::get('introducers', Individuals\GetIntroducersController::class)->name('introducers');
                 Route::post('introducers', Individuals\AddIntroducerToIndividualController::class)->name('introducers.store');
@@ -774,6 +775,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::patch('{organisation}', Organisations\UpdateOrganisationController::class)->name('update');
             Route::post('{organisation}/archive', Organisations\ArchiveOrganisationController::class)->name('archive');
             Route::post('{organisation}/unarchive', Organisations\UnarchiveOrganisationController::class)->name('unarchive');
+            Route::post('{organisation}/change-owner', Organisations\ChangeOwnerController::class)->name('change-owner');
 
             Route::get('{organisation}/home', Organisations\GetHomeController::class)->name('home');
             Route::get('{organisation}/home/applicable-key-contacts', Organisations\GetApplicableKeyContactsController::class)->name('home.applicable-key-contacts');
@@ -811,6 +813,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('/', Collections\GetCollectionController::class)->name('show');
                 Route::post('archive', Collections\ArchiveCollectionController::class)->name('archive');
                 Route::post('unarchive', Collections\UnarchiveCollectionController::class)->name('unarchive');
+                Route::post('change-owner', Collections\ChangeOwnerController::class)->name('change-owner');
 
                 Route::prefix('members')->name('members.')->group(function () {
                     Route::get('/', Collections\GetCollectionMembersController::class)->name('index');
@@ -1058,6 +1061,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('/two-factor')->name('two-factor.')->group(function () {
             Route::post('/reset', ResetTwoFactorAuthenticationController::class)->middleware(['password.require'])->name('reset');
         });
+
+        Route::get('available-owners', Crm\GetAvailableOwnersController::class)
+            ->name('available-owners')
+            ->middleware(RequireCrmAccess::class);
     });
 
     Route::prefix('account-settings')->name('account-settings.')->group(function () {

@@ -20,9 +20,13 @@ use function Pest\Laravel\getJson;
 uses(TenantedTestCase::class);
 
 it('returns the organisation', function () {
-    $user = User::factory()->newcrm()->create();
+    $user = User::factory()->newcrm()->create([
+        'first_name' => 'testing',
+        'last_name' => 'user',
+    ]);
 
     $organisation = Organisation::factory()
+        ->ownedBy($user)
         ->ownedByBrokerGroup($user->defaultGroup)
         ->for(Address::factory()->fakeStreet(), 'primaryBusinessLocation')
         ->create([
@@ -55,6 +59,11 @@ it('returns the organisation', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->id->toBe($organisation->id)
+            ->and($response->json('owner'))
+            ->name->toBe('testing user')
+            ->firstName->toBe('testing')
+            ->lastName->toBe('user')
+            ->and($response->json())
             ->displayName->toBe('Legal Name Pty Ltd')
             ->displayType->toBe('Discretionary Trust')
             ->roles->toBe([])

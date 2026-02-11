@@ -27,6 +27,7 @@ it('can get an individual', function () {
     $broker->defaultGroup()->associate($brokerGroup);
 
     $individual = Individual::factory()
+        ->ownedBy($broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->create([
             'first_name' => 'John',
@@ -89,6 +90,12 @@ it('can get an individual', function () {
         ->assertJson(
             fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('owner', fn (AssertableJson $json) => $json
+                    ->where('id', $broker->id)
+                    ->where('name', 'testing.user')
+                    ->where('firstName', null)
+                    ->where('lastName', null)
+                )
                 ->where('isArchived', false)
                 ->where('firstName', 'John')
                 ->where('lastName', 'Smith')

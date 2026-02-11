@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Collections\Data\Responses;
 
+use App\Crm\Data\Responses\OwnerData;
 use App\Data\Data;
 use App\Models\Crm\Collection;
 use App\Nodifi\Money\Money;
@@ -14,6 +15,7 @@ final class CollectionData extends Data
 {
     public function __construct(
         public readonly string $id,
+        public readonly ?OwnerData $owner,
         public readonly string $name,
         public readonly ?string $overview,
         public readonly int $numberOfEnquiries,
@@ -30,6 +32,7 @@ final class CollectionData extends Data
     {
         return new self(
             id: $collection->id,
+            owner: OwnerData::tryFromUser($collection->owner),
             name: $collection->name,
             overview: $collection->summary,
             numberOfEnquiries: $collection->numberOfEnquiries(),

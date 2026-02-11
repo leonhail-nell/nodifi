@@ -89,6 +89,7 @@ export { referenceKindFrom } from './referenceKindFrom';
 export { removeNonNumeric } from './removeNonNumeric';
 export { addExistingBusiness, addExistingPerson, addNewBusiness, addNewPerson } from './roleTree';
 export { handleChangeSearchTerm } from './security';
+export { simpleFuzzyMatch } from './simpleFuzzyMatch';
 export { addExistingSpv, addSpv } from './spv';
 export { toIsoDate } from './toIsoDate';
 export { toPascalCase } from './toPascalCase';

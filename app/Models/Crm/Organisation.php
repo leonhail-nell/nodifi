@@ -21,6 +21,7 @@ use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -37,6 +38,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property-read \App\Models\Application\Group $owningBrokerGroup
+ * @property \App\User|null $owner
  * @property-read \App\Nodifi\Enum\Kinds\Business $organisation_type
  * @property-read string $display_name
  * @property-read string $display_type
@@ -65,6 +67,7 @@ class Organisation extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'owning_user_id' => 'string',
         'introducer_group_id' => 'string',
         'kind_id' => 'string',
         'primary_business_location_id' => 'string',
@@ -97,6 +100,14 @@ class Organisation extends Model
     public function owningBrokerGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owning_user_id');
     }
 
     /**

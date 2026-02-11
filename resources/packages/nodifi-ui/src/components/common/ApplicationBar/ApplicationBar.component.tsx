@@ -17,12 +17,12 @@ import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { EasingValue } from '../../../constants';
 import { useApplication, useCurrentUser, useRouteHandle } from '../../../hooks';
-import { useLayoutProvider } from '../../../providers';
+import { useLayoutProvider, usePlatformContext } from '../../../providers';
 import { Motion } from '../Motion';
 import { ActionsContent } from './ActionsContent.component';
-import { ApplicationAssignedTo } from './ApplicationAssignedTo.component';
 import { ApplicationBarTab } from './ApplicationBarTab.component';
 import { ApplicationStageAndStatus } from './ApplicationStageAndStatus.component';
+import { AssignedToEntity } from './AssignedToEntity.component';
 import { ContactsContent } from './ContactsContent.component';
 import { IntroducerContent } from './IntroducerContent.component';
 import { MarketingContent } from './MarketingContent.component';
@@ -70,6 +70,7 @@ const applicationBarTabs = {
 
 export const ApplicationBar = () => {
   const { application, individual, organisation, group } = useParams();
+  const { isAfx } = usePlatformContext();
   const {
     applicationBarControl: { isApplicationBarOpen, handleOpenApplicationBar },
   } = useLayoutProvider();
@@ -266,7 +267,12 @@ export const ApplicationBar = () => {
             >
               <Stack flexGrow={1} height={'100%'}>
                 <Stack p={2} alignContent={'center'} justifyContent={'center'} gap={1}>
-                  <ApplicationAssignedTo />
+                  {!isAfx && (
+                    <AssignedToEntity
+                      entityType={entityType}
+                      entityId={application || organisation || group || individual || ''}
+                    />
+                  )}
 
                   {context === applications.applications.path && <ApplicationStageAndStatus />}
 

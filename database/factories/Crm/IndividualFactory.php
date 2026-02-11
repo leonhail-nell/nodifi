@@ -8,6 +8,7 @@ use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Faker\Generator;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -31,6 +32,13 @@ class IndividualFactory extends Factory
             'marketing_consent' => false,
             'staying_in_touch' => false,
         ];
+    }
+
+    public function ownedBy(?User $owner = null): self
+    {
+        return $this->state([
+            'owning_user_id' => $owner?->id ?: User::factory()->create(),
+        ]);
     }
 
     public function ownedByBrokerGroup(?Group $group = null): self

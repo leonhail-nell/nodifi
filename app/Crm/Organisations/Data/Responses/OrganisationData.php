@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Data\Responses;
 
+use App\Crm\Data\Responses\OwnerData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Data\Data;
@@ -19,6 +20,7 @@ class OrganisationData extends Data
 {
     public function __construct(
         public string $id,
+        public ?OwnerData $owner,
         public readonly bool $isArchived,
         public string $displayName,
         public string $displayType,
@@ -51,6 +53,7 @@ class OrganisationData extends Data
     {
         return new self(
             id: $organisation->id,
+            owner: OwnerData::tryFromUser($organisation->owner),
             isArchived: $organisation->isArchived(),
             displayName: $organisation->display_name,
             displayType: $organisation->display_type,

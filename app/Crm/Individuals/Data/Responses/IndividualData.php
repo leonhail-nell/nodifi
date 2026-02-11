@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Data\Responses;
 
+use App\Crm\Data\Responses\OwnerData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Data\Data;
@@ -17,6 +18,7 @@ final class IndividualData extends Data
 {
     public function __construct(
         public readonly string $id,
+        public readonly ?OwnerData $owner,
         public readonly bool $isArchived,
         public readonly string $firstName,
         public readonly ?string $lastName,
@@ -52,6 +54,7 @@ final class IndividualData extends Data
     {
         return new self(
             id: $individual->id,
+            owner: OwnerData::tryFromUser($individual->owner),
             isArchived: $individual->is_archived,
             firstName: $individual->first_name,
             lastName: $individual->last_name,

@@ -39,6 +39,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property \App\Models\Application\Group $owningBrokerGroup
+ * @property \App\User|null $owner
  * @property-read string $display_name
  * @property-read bool $is_archived
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Group> $introducer_groups
@@ -67,6 +68,7 @@ class Individual extends Model
     protected $casts = [
         'id' => 'string',
         'owning_broker_group_id' => 'string',
+        'owning_user_id' => 'string',
         'external_id' => 'string',
         'is_sole_trader' => 'boolean',
         'phone' => AustralianPhoneNumber::class,
@@ -89,6 +91,14 @@ class Individual extends Model
     public function owningBrokerGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'owning_broker_group_id');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owning_user_id');
     }
 
     /**
