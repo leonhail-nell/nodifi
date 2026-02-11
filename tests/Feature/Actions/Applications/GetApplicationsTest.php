@@ -367,7 +367,7 @@ it('handles filtering for an owner when the request user can access to all users
     ))->toHaveCount(17);
 });
 
-it('excludes archived applications by default', function () {
+it('excludes archived applications', function () {
     Application::factory()
         ->for($this->gam, 'owner')
         ->withLoan()
@@ -376,52 +376,9 @@ it('excludes archived applications by default', function () {
         ->createMany(3)
         ->each(fn (Application $application) => $application->update(['archived_at' => now()]));
 
-    // By default, only non-archived applications are returned
     expect($this->action->__invoke(
         user: $this->gam,
     )->total())->toBe(15);
-
-    // When includeArchived is true, all applications (archived + non-archived) are returned
-    expect($this->action->__invoke(
-        user: $this->gam,
-        includeArchived: true,
-    )->total())->toBe(18);
-});
-
-it('can combine includeArchived with other filters', function () {
-    Application::factory()
-        ->for($this->gam, 'owner')
-        ->withLoan()
-        ->consumerIndividual()
-        ->draft()
-        ->createMany(5)
-        ->each(fn (Application $application) => $application->update(['archived_at' => now()]));
-
-    Application::factory()
-        ->for($this->user, 'owner')
-        ->withLoan()
-        ->consumerIndividual()
-        ->draft()
-        ->createMany(2)
-        ->each(fn (Application $application) => $application->update(['archived_at' => now()]));
-
-    expect($this->action->__invoke(
-        user: $this->gam,
-        includeArchived: true,
-        statuses: [ApplicationStatus::new()->value],
-    )->total())->toBe(5);
-
-    expect($this->action->__invoke(
-        user: $this->gam,
-        includeArchived: true,
-        ownerUsers: [$this->gam->id],
-    )->total())->toBe(12);
-
-    expect($this->action->__invoke(
-        user: $this->gam,
-        includeArchived: true,
-        ownerUsers: [$this->user->id],
-    )->total())->toBe(10);
 });
 
 describe('recently viewed filter', function () {

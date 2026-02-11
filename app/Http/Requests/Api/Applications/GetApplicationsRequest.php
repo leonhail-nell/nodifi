@@ -88,10 +88,6 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
                 'string',
                 Rule::enum(ListViewOption::class),
             ],
-            'archived' => [
-                'nullable',
-                'boolean',
-            ],
             ...$this->paginationRules(),
             ...$this->sortingRules(),
         ];

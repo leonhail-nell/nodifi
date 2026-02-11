@@ -1,4 +1,4 @@
-import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { t } from '@nodifi/i18n';
 import { EnumsApplicationsListProduct, EnumsApplicationsListStatus } from '@nodifi/types';
@@ -21,7 +21,6 @@ export interface DealsFilterErrors extends Record<string, string | undefined> {
   statuses?: string;
   dateFrom?: string;
   dateTo?: string;
-  archived?: string;
 }
 
 interface DealsFilterSidebarProps {
@@ -90,7 +89,6 @@ export const DealsFilterSidebar = ({ isOpen, onOpenChange, errors }: DealsFilter
       statuses: null,
       dateFrom: null,
       dateTo: null,
-      archived: null,
     });
   }, [setFilters]);
 
@@ -271,16 +269,6 @@ export const DealsFilterSidebar = ({ isOpen, onOpenChange, errors }: DealsFilter
             />
           </Stack>
         )}
-      />
-
-      <FormControlLabel
-        label="Show Archived"
-        control={
-          <Checkbox
-            checked={filters.archived ?? false}
-            onChange={(_, checked) => setFilters({ archived: checked || null })}
-          />
-        }
       />
     </FilterSidebar>
   );

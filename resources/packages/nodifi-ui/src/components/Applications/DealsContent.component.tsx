@@ -1,5 +1,4 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
-import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
@@ -8,7 +7,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router';
 import { Modal } from '../../constants';
-import { useBulkArchiveApplications } from '../../hooks/Applications/useBulkArchiveApplications';
 import { useDuplicateApplication } from '../../hooks/Applications/useDuplicateApplication';
 import { useModal } from '../../hooks/useModal';
 import { useNotifications } from '../../providers';
@@ -63,7 +61,6 @@ export const DealsContent = ({
   const [openChangeApplicationOwnerDialog] = useModal(Modal.ChangeApplicationOwnerDialog);
   const [openBulkEditApplicationsDialog] = useModal(Modal.BulkEditApplicationsDialog);
   const { mutate: duplicateApplication } = useDuplicateApplication();
-  const { mutate: bulkArchive } = useBulkArchiveApplications();
   const { ref: inViewRef, inView } = useInView();
 
   const columnHelper = createColumnHelper<App.Data.Applications.ApplicationRowData>();
@@ -103,26 +100,6 @@ export const DealsContent = ({
     },
     [addNotification, duplicateApplication]
   );
-
-  const handleBulkArchive = useCallback(() => {
-    const guids = selectedApplications.map((app) => app.guid);
-    bulkArchive(
-      { applications: guids },
-      {
-        onSuccess: (data) => {
-          addNotification({
-            title: `${data.archived} application(s) archived`,
-            severity: 'success',
-          });
-          setSelectedApplications([]);
-          setSelectAll(false);
-        },
-        onError: () => {
-          addNotification({ title: 'Failed to archive applications', severity: 'error' });
-        },
-      }
-    );
-  }, [selectedApplications, bulkArchive, addNotification]);
 
   const handleBulkEditSuccess = useCallback(() => {
     setSelectedApplications([]);
@@ -191,20 +168,6 @@ export const DealsContent = ({
         header: 'Updated',
         size: 100,
         enableSorting: true,
-      }),
-      columnHelper.display({
-        id: 'isArchived',
-        size: 40,
-        meta: {
-          align: 'center',
-          noPadding: true,
-        },
-        cell: (context) =>
-          context.row.original.isArchived && (
-            <Tooltip title={'Archived'} placement={'top'}>
-              <Inventory2Outlined color={'warning'} fontSize={'small'} />
-            </Tooltip>
-          ),
       }),
       createActionsDisplayColumn({
         getMenuItems: (deal) => [
@@ -282,16 +245,6 @@ export const DealsContent = ({
               variant: 'light',
               color: 'primary',
               startIcon: <EditOutlined />,
-              disabled: selectedApplications.length === 0,
-            },
-          }}
-          secondaryAction={{
-            text: 'Archive',
-            onClick: handleBulkArchive,
-            buttonProps: {
-              variant: 'light',
-              color: 'warning',
-              startIcon: <Inventory2Outlined />,
               disabled: selectedApplications.length === 0,
             },
           }}

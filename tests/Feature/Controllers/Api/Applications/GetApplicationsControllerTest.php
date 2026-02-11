@@ -365,7 +365,7 @@ describe(GetApplicationsController::class, function () {
         config(['app.timezone' => $originalTz]);
     });
 
-    it('can filter archived applications', function () {
+    it('excludes archived applications', function () {
         $this->actor = $this->resolveActor('group_app_manager');
 
         Application::factory()
@@ -393,117 +393,6 @@ describe(GetApplicationsController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response->json('meta.total'))
                 ->toBe(2)
             );
-
-        getJson(
-            uri: route('api.v2.applications.index', [
-                'archived' => true,
-            ]),
-            headers: $this->authenticateAsActor(),
-        )
-            ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json('meta.total'))
-                ->toBe(5)
-            );
-    });
-
-    it('can combine archived filter with other filters', function () {
-        $this->actor = $this->resolveActor('group_app_manager');
-
-        Application::factory()
-            ->count(2)
-            ->withLoan([
-                'product_type' => ProductType::ConsumerLoan,
-            ])
-            ->draft()
-            ->create([
-                'archived_at' => now(),
-                'owner_user_id' => $this->actor->id,
-            ]);
-
-        Application::factory()
-            ->count(3)
-            ->withLoan([
-                'product_type' => ProductType::ChattelMortgageSSA,
-            ])
-            ->draft()
-            ->create([
-                'archived_at' => now(),
-                'owner_user_id' => $this->actor->id,
-            ]);
-
-        Application::factory()
-            ->count(2)
-            ->withLoan([
-                'product_type' => ProductType::ConsumerLoan,
-            ])
-            ->draft()
-            ->create([
-                'owner_user_id' => $this->actor->id,
-            ]);
-
-        getJson(
-            uri: route('api.v2.applications.index', [
-                'archived' => true,
-                'product' => [ListProduct::ConsumerLoan->value],
-            ]),
-            headers: $this->authenticateAsActor(),
-        )
-            ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json('meta.total'))
-                ->toBe(4)
-            );
-    });
-
-    it('returns isArchived flag for each application', function () {
-        $this->actor = $this->resolveActor('group_app_manager');
-
-        Application::factory()
-            ->withLoan()
-            ->draft()
-            ->create([
-                'archived_at' => now(),
-                'guid' => 'archived-app',
-                'owner_user_id' => $this->actor->id,
-                'created_at' => '2025-01-01 10:00:00',
-            ]);
-
-        Application::factory()
-            ->withLoan()
-            ->draft()
-            ->create([
-                'owner_user_id' => $this->actor->id,
-                'guid' => 'active-app',
-                'created_at' => '2025-01-02 10:00:00',
-            ]);
-
-        getJson(
-            uri: route('api.v2.applications.index', [
-                'archived' => true,
-            ]),
-            headers: $this->authenticateAsActor(),
-        )
-            ->assertOk()
-            ->assertJson(fn (AssertableJson $json) => $json
-                ->has('data', 2)
-                ->where('data.0.guid', 'active-app')
-                ->where('data.0.isArchived', false)
-                ->where('data.1.guid', 'archived-app')
-                ->where('data.1.isArchived', true)
-                ->etc()
-            );
-    });
-
-    it('validates archived parameter', function () {
-        $this->actor = $this->resolveActor('user');
-
-        getJson(
-            uri: route('api.v2.applications.index', [
-                'archived' => 'invalid-boolean',
-            ]),
-            headers: $this->authenticateAsActor(),
-        )
-            ->assertUnprocessable()
-            ->assertValidationFields('archived');
     });
 
     it('sorts by name ascending', function () {
