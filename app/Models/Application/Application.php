@@ -1781,6 +1781,16 @@ class Application extends Model
     /**
      * @throws \App\Exceptions\ApplicationException
      */
+    public function groupOrFail(): Group
+    {
+        return filled($this->group)
+            ? $this->group
+            : throw ApplicationException::hasNoGroup($this);
+    }
+
+    /**
+     * @throws \App\Exceptions\ApplicationException
+     */
     public function loanOrFail(): Loan
     {
         return filled($this->loan)

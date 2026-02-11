@@ -62,16 +62,16 @@ final readonly class CreatePersonController
         $person = $savePerson->__invoke(
             application: $application,
             personData: UpdatePersonData::fromCreatePersonRequest($request),
-            person: $request->boolean('selectExisting') && $request->has('existingContact')
+            person: $request->boolean('selectExisting') && $request->filled('existingContact')
                 ? Person::whereKey($request->input('existingContact'))->firstOrFail()
                 : null,
         );
 
-        if ($brokerGroup->can_access_new_crm && $request->missing('existingContact')) {
+        if ($brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
             $associatePersonWithIndividual->__invoke(
                 ownerGroup: $brokerGroup,
                 person: $person,
-                individual: $request->boolean('selectExisting') && $request->has('existingIndividual')
+                individual: $request->boolean('selectExisting') && $request->filled('existingIndividual')
                     ? Individual::whereKey($request->input('existingIndividual'))->firstOrFail()
                     : null,
                 duplicateChecked: $request->boolean('duplicateChecked')

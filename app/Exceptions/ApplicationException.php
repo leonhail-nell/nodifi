@@ -88,4 +88,12 @@ final class ApplicationException extends Exception
             (string) $application->getKey(),
         ), 13);
     }
+
+    public static function hasNoGroup(Application $application): self
+    {
+        return new self(sprintf(
+            'Application `%s` does not have an attached group.',
+            (string) $application->getKey(),
+        ), 14);
+    }
 }

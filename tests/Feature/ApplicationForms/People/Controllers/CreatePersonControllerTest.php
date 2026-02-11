@@ -613,7 +613,7 @@ describe('NewCRM specific functionality', function () {
         expect(Individual::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
     });
 
-    it('allows creating new person when select existing is not set and the existing contact is not set with previous request payload', function () {
+    it('allows creating new person & individual when select existing is not set and both existing contacts are not set with previous request payload', function () {
         postJson(
             uri: route('api.v2.applications.forms.people.store', [
                 'application' => $this->application->guid,
@@ -640,7 +640,7 @@ describe('NewCRM specific functionality', function () {
             ->last_name->toBe('Person')
             ->email->toBe('test@spouse.com')
             ->mobile_phone->toBe('0431313131')
-            ->individual_id->toBeNull();
+            ->individual_id->not->toBeNull();
     });
 
     it('allows creating new person when select existing is not set and the existing contact is not set with full request payload', function () {
@@ -672,10 +672,10 @@ describe('NewCRM specific functionality', function () {
             ->last_name->toBe('Person')
             ->email->toBe('test@spouse.com')
             ->mobile_phone->toBe('0431313131')
-            ->individual_id->toBeNull();
+            ->individual_id->not->toBeNull();
     });
 
-    it('requires a valid existing contact ID or individual id when not in payload', function () {
+    it('requires a valid existing contact ID or individual id when not in payload and does not make a new individual contact', function () {
         $person = Person::factory()->create();
 
         postJson(
@@ -698,6 +698,10 @@ describe('NewCRM specific functionality', function () {
         )
             ->assertCreated();
 
-        expect($this->application->people)->toHaveCount(1);
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->and($this->application->people->first())
+            ->id->toBe($person->id)
+            ->individual_id->toBeNull();
     });
 });
