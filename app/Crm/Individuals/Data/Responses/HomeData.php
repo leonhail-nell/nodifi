@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\Leads;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
@@ -29,6 +30,7 @@ final class HomeData extends Data
         public readonly ?string $address,
         public readonly ?string $abn,
         public readonly ?string $tradingName,
+        public readonly Leads\Source $originalLeadSource,
         public readonly ?CarbonInterface $dateOfBirth,
         public readonly ?CarbonInterface $abnStartDate,
         public readonly ?CarbonInterface $gstRegisteredDate,
@@ -62,6 +64,7 @@ final class HomeData extends Data
             address: $individual->residentialAddress?->fullAddress(),
             abn: $individual->abn,
             tradingName: $individual->business_name,
+            originalLeadSource: $individual->original_lead_source,
             dateOfBirth: $individual->date_of_birth,
             abnStartDate: $individual->abn_registration_date,
             gstRegisteredDate: $individual->gst_registration_date,

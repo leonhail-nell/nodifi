@@ -2,15 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Crm\Enums\IntroducerAgreementType;
+use App\Enums\Leads\Source;
 use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lead;
 use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -367,6 +371,35 @@ it('is an introducer sole treader when it is linked to an active introducer grou
         ->isIntroducer()->toBeTrue();
 });
 
+it('returns the lead source from the oldest application where the individual is an applicant', function () {
+    // app1 is the oldest (created first in beforeEach), give it a specific source
+    Lead::factory()->create([
+        'application_id' => $this->app1->id,
+        'source' => Source::WebformContact,
+    ]);
+
+    // app3 is newer, give it a different source
+    Lead::factory()->create([
+        'application_id' => $this->app3->id,
+        'source' => Source::PaidGoogle,
+    ]);
+
+    expect($this->individual->original_lead_source)->toBe(Source::WebformContact);
+});
+
+it('returns not recorded for original lead source when the individual has no applications as applicant', function () {
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup()
+        ->create();
+
+    expect($individual->original_lead_source)->toBe(Source::NotRecorded);
+});
+
+it('returns not recorded for original lead source when the oldest application has no lead', function () {
+    // No leads created for any applications
+    expect($this->individual->original_lead_source)->toBe(Source::NotRecorded);
+});
+
 it('is an introducer user when it is linked to an active introducer group.', function () {
     $group = Group::factory()
         ->introducer()
@@ -399,4 +432,28 @@ it('is an introducer user when it is linked to an active introducer group.', fun
         ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
         ->sole_trader_introducer_group->toBeNull()
         ->isIntroducer()->toBeTrue();
+});
+
+it('is a supplier when it has a related contact with the supplier role', function () {
+    RelatedContact::create([
+        'application_id' => $this->app1->id,
+        'individual_id' => $this->individual->id,
+        'roles' => collect([DealRole::Supplier]),
+    ]);
+
+    expect($this->individual->fresh()->isSupplier())->toBeTrue();
+});
+
+it('is not a supplier when it has no related contacts', function () {
+    expect($this->individual->isSupplier())->toBeFalse();
+});
+
+it('is not a supplier when its related contacts have non-supplier roles', function () {
+    RelatedContact::create([
+        'application_id' => $this->app1->id,
+        'individual_id' => $this->individual->id,
+        'roles' => collect([DealRole::Accountant]),
+    ]);
+
+    expect($this->individual->refresh()->isSupplier())->toBeFalse();
 });

@@ -1,17 +1,20 @@
 import { Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { applications as applicationPaths } from '@nodifi/paths/shared/applications.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import { DateFormat } from '../../constants';
 import { LenderLogo } from './LenderLogo.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
-import { createActionsDisplayColumn } from './NodifiTable/helpers/createActionsDisplayColumn';
 
 export const ApplicationsTable = ({
   applications = [],
 }: {
   applications: App.Crm.Individuals.Data.Responses.ApplicationRowData[];
 }) => {
+  const navigate = useNavigate();
   const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.ApplicationRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,6 +31,7 @@ export const ApplicationsTable = ({
       columnHelper.accessor('productType', {
         header: 'Product',
         size: 200,
+        cell: ({ cell }) => t(cell.getValue(), { ns: 'applicationProductTypes' }),
       }),
       columnHelper.accessor('status', {
         header: 'Status',
@@ -58,19 +62,6 @@ export const ApplicationsTable = ({
           </Typography>
         ),
       }),
-      createActionsDisplayColumn({
-        getMenuItems: () => [
-          {
-            title: 'Edit',
-            onClick: () => {},
-          },
-          {
-            title: 'Delete',
-            color: 'error',
-            onClick: () => {},
-          },
-        ],
-      }),
     ],
     [columnHelper]
   );
@@ -88,7 +79,7 @@ export const ApplicationsTable = ({
         }}
         data={applications}
         columns={columns}
-        rowConfig={{ onClickRow: () => {} }}
+        rowConfig={{ onClickRow: (row) => navigate(applicationPaths.applications.application.summary.href(row.guid)) }}
       />
     </Stack>
   );

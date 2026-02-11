@@ -12,6 +12,7 @@ export const OrganisationLoansTable = () => {
   const data = [
     {
       id: '1',
+      applicationGuid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       productType: EnumsApplicationsProductType.ChattelMortgageSSA,
@@ -21,6 +22,7 @@ export const OrganisationLoansTable = () => {
     },
     {
       id: '1',
+      applicationGuid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       productType: EnumsApplicationsProductType.ChattelMortgageSSA,
@@ -30,6 +32,7 @@ export const OrganisationLoansTable = () => {
     },
     {
       id: '1',
+      applicationGuid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       productType: EnumsApplicationsProductType.ChattelMortgageSSA,

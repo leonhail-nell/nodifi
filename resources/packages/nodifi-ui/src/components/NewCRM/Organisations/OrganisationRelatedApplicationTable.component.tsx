@@ -13,6 +13,7 @@ export const OrganisationRelatedApplicationTable = () => {
   const applications = [
     {
       id: '1',
+      applicationGuid: '',
       roles: [NodifiEnumKindsPart.Applicant, NodifiEnumKindsPart.Guarantor],
       applicant: 'John Doe',
       description: 'Business Loan for Equipment',
@@ -22,6 +23,7 @@ export const OrganisationRelatedApplicationTable = () => {
     },
     {
       id: '2',
+      applicationGuid: '',
       roles: [NodifiEnumKindsPart.NonBorrowingSpouse],
       applicant: 'Jane Smith',
       description: 'Commercial Property Loan',
@@ -31,6 +33,7 @@ export const OrganisationRelatedApplicationTable = () => {
     },
     {
       id: '3',
+      applicationGuid: '',
       roles: [NodifiEnumKindsPart.Applicant],
       applicant: 'Mike Johnson',
       description: 'Working Capital Loan',

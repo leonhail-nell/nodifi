@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Enablement\Support\LoanDetails;
+use App\Enums\Leads\Source;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -206,6 +208,14 @@ class Individual extends Model
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
+     */
+    public function relatedContacts(): HasMany
+    {
+        return $this->hasMany(RelatedContact::class);
+    }
+
     public function notWonApplicationsAsApplicant(): Collection
     {
         return $this
@@ -360,12 +370,39 @@ class Individual extends Model
         return filled($this->introducerUsers);
     }
 
+    public function isClient(): bool
+    {
+        return $this->applicationsAsApplicant()->isNotEmpty();
+    }
+
+    public function isSupplier(): bool
+    {
+        return $this
+            ->relatedContacts
+            ->contains(fn (RelatedContact $relatedContact) => $relatedContact->roles->contains(fn (DealRole $role) => $role === DealRole::Supplier));
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {
         return Attribute::get(fn () => filled($this->archived_at));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, string>, never>
+     */
+    protected function roles(): Attribute
+    {
+        return Attribute::get(fn () => collect([
+            $this->isClient() ? 'Client' : null,
+            $this->isSupplier() ? 'Supplier' : null,
+            $this->isIntroducer() ? 'Introducer' : null,
+        ])
+            ->filter(fn (?string $role) => filled($role))
+            ->values()
+        );
     }
 
     /**
@@ -403,5 +440,20 @@ class Individual extends Model
             $this->sole_trader_introducer_group?->usesAfx() => IntroducerAgreementType::AFX,
             default => IntroducerAgreementType::tryFromNull($value),
         });
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Enums\Leads\Source, never>
+     */
+    protected function originalLeadSource(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->applicationsAsApplicant()
+            ->sortBy(fn ($application) => $application->created_at)
+            ->first()
+            ?->lead
+            ?->source
+            ?: Source::NotRecorded
+        );
     }
 }

@@ -12,6 +12,7 @@ export const IndividualIntroducerApplicationsTable = () => {
   const applications = [
     {
       id: '1',
+      guid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       status: NodifiEnumValuesApplicationStatus.New,
@@ -21,6 +22,7 @@ export const IndividualIntroducerApplicationsTable = () => {
     },
     {
       id: '2',
+      guid: '',
       description: 'Commercial Property Loan',
       assignedTo: 'Jane Smith',
       status: NodifiEnumValuesApplicationStatus.New,
@@ -30,6 +32,7 @@ export const IndividualIntroducerApplicationsTable = () => {
     },
     {
       id: '3',
+      guid: '',
       description: 'Working Capital Loan',
       assignedTo: 'Mike Johnson',
       status: NodifiEnumValuesApplicationStatus.New,

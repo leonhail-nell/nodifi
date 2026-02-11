@@ -1,19 +1,21 @@
 import { Chip, Stack, Typography } from '@mui/material';
+import { applications as applicationPaths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import { DateFormat } from '../../constants';
 import { LenderLogo } from './LenderLogo.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
-import { createActionsDisplayColumn } from './NodifiTable/helpers/createActionsDisplayColumn';
 
 export const RelatedApplicationsTable = ({
   applications = [],
 }: {
   applications: App.Crm.Individuals.Data.Responses.RelatedRowApplicationData[];
 }) => {
+  const navigate = useNavigate();
   const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.RelatedRowApplicationData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -67,19 +69,6 @@ export const RelatedApplicationsTable = ({
           </Typography>
         ),
       }),
-      createActionsDisplayColumn({
-        getMenuItems: () => [
-          {
-            title: 'Edit',
-            onClick: () => {},
-          },
-          {
-            title: 'Delete',
-            color: 'error',
-            onClick: () => {},
-          },
-        ],
-      }),
     ],
     [columnHelper]
   );
@@ -99,7 +88,9 @@ export const RelatedApplicationsTable = ({
         }}
         data={applications}
         columns={columns}
-        rowConfig={{ onClickRow: () => {} }}
+        rowConfig={{
+          onClickRow: (row) => navigate(applicationPaths.applications.application.summary.href(row.applicationGuid)),
+        }}
       />
     </Stack>
   );

@@ -32,6 +32,7 @@ const Introducer = () => {
   const applications: App.Crm.Individuals.Data.Responses.ApplicationRowData[] = [
     {
       id: '123',
+      guid: '',
       description: '$10,000 Business Funding',
       assignedTo: 'Judy Thompson',
       status: 'Submitted',
@@ -44,6 +45,7 @@ const Introducer = () => {
   const loans: App.Crm.Individuals.Data.Responses.LoanRowData[] = [
     {
       id: '123',
+      applicationGuid: '',
       description: '$10,000 Business Funding',
       assignedTo: 'Judy Thompson',
       productType: 'chattel-mortgage-ssa',

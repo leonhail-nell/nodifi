@@ -15,6 +15,7 @@ final class RelatedApplicationRowData extends Data
 {
     public function __construct(
         public readonly string $id,
+        public readonly string $applicationGuid,
         /** @var \App\Nodifi\Enum\Kinds\Part[] $roles */
         public readonly array $roles,
         public readonly ?string $applicant,
@@ -28,6 +29,7 @@ final class RelatedApplicationRowData extends Data
     {
         return new self(
             id: $business->application?->id ?: '',
+            applicationGuid: $business->application?->guid ?: '',
             roles: $business->parentParts->pluck('kind_id')->unique()->toArray(),
             applicant: $business->application?->name,
             description: $business->application?->loan?->description,

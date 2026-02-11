@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\Applications\ProductType;
+use App\Enums\Leads\Source;
 use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -227,6 +228,7 @@ it('can get individual data', function () {
             ->where('address', '123 Test Street, Adelaide, South Australia, 5000')
             ->where('abn', '11111111111')
             ->where('tradingName', 'Test Business')
+            ->where('originalLeadSource', Source::NotRecorded->value)
             ->where('abnStartDate', '2000-07-23')
             ->where('gstRegisteredDate', '2010-11-04')
             ->where('businessAddress', '456 Test Street, Adelaide, South Australia, 5000')
@@ -242,7 +244,8 @@ it('can get individual data', function () {
             ->where('activeLoans', 1)
             ->has('applications.0', fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('description', '2023 Nissan Leaf 2')
+                ->has('guid')
+                ->where('description', '$38,000 2023 Nissan Leaf 2')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::submitted()->value)
                 ->where('lender', 'Westpac')
@@ -251,7 +254,8 @@ it('can get individual data', function () {
             )
             ->has('applications.1', fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('description', '2025 Ford Ranger Raptor')
+                ->has('guid')
+                ->where('description', '$68,538.77 2025 Ford Ranger Raptor')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::draft()->value)
                 ->where('lender', 'Pepper')
@@ -260,7 +264,8 @@ it('can get individual data', function () {
             )
             ->has('loans.0', fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('description', '2022 John Deere Tractor Green')
+                ->has('applicationGuid')
+                ->where('description', '$33,070.45 2022 John Deere Tractor Green')
                 ->where('assignedTo', 'testing.user')
                 ->where('productType', ProductType::ConsumerLoan->value)
                 ->where('lender', 'Money3')
@@ -269,9 +274,10 @@ it('can get individual data', function () {
             )
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('applicationGuid')
                 ->where('roles', [Kinds\Part::director()->value])
                 ->where('applicant', 'Some Business')
-                ->where('description', '2024 Tesla Model 3 X')
+                ->where('description', '$448,977.48 2024 Tesla Model 3 X')
                 ->where('status', ApplicationStatus::closedWon()->value)
                 ->where('lender', 'Capital')
                 ->has('lastUpdated')

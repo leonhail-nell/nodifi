@@ -13,6 +13,7 @@ use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\Person\Title;
 use App\Enums\TermSlug;
 use App\Enums\YesNo;
+use App\Exceptions\ApplicationException;
 use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Concerns\HasInsights;
@@ -868,6 +869,16 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     public function routeNotificationForSms(): string
     {
         return $this->mobile_phone ?: '';
+    }
+
+    /**
+     * @throws \App\Exceptions\ApplicationException
+     */
+    public function applicationOrFail(): Application
+    {
+        return filled($this->application)
+            ? $this->application
+            : throw ApplicationException::noApplication($this);
     }
 
     /**

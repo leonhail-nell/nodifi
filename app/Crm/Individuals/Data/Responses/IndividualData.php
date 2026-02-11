@@ -89,7 +89,7 @@ final class IndividualData extends Data
             introducerBankAccountBsb: $individual->introducer_bank_account_bsb,
             introducerBankAccountNumber: $individual->introducer_bank_account_number,
             fullname: $individual->display_name,
-            roles: [],
+            roles: $individual->roles->toArray(),
         );
     }
 }

@@ -10,6 +10,7 @@ export const IndividualIntroducerLoansTable = () => {
   const data = [
     {
       id: '1',
+      applicationGuid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       productType: EnumsApplicationsProductType.ChattelMortgageSSA,
@@ -19,6 +20,7 @@ export const IndividualIntroducerLoansTable = () => {
     },
     {
       id: '1',
+      applicationGuid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       productType: EnumsApplicationsProductType.ChattelMortgageSSA,
@@ -28,6 +30,7 @@ export const IndividualIntroducerLoansTable = () => {
     },
     {
       id: '1',
+      applicationGuid: '',
       description: 'Business Loan for Equipment',
       assignedTo: 'John Doe',
       productType: EnumsApplicationsProductType.ChattelMortgageSSA,

@@ -98,7 +98,11 @@ export const HomeContent = () => {
 
       <InsightsSection insights={getInsightsData} />
 
-      <IndividualPersonalDetails address={individualData?.address} dateOfBirth={individualData?.dateOfBirth} />
+      <IndividualPersonalDetails
+        address={individualData?.address}
+        dateOfBirth={individualData?.dateOfBirth}
+        originalLeadSource={individualData?.originalLeadSource}
+      />
 
       {individualData?.isSoleTrader && (
         <SoleTraderBusinessDetails

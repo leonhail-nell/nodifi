@@ -15,6 +15,7 @@ final class LoanRowData extends Data
 {
     public function __construct(
         public readonly string $id,
+        public readonly string $applicationGuid,
         public readonly ?string $description,
         public readonly ?string $assignedTo,
         public readonly ?ProductType $productType,
@@ -29,6 +30,7 @@ final class LoanRowData extends Data
 
         return new self(
             id: $loan->id,
+            applicationGuid: $application->guid,
             description: $loan->description,
             assignedTo: $application->owner?->name,
             productType: ProductType::tryFromLoanOrDefault($loan),

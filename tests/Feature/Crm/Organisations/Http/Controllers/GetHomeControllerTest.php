@@ -272,6 +272,7 @@ it('can get organisation data', function () {
             )
             ->has('applications.0', fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('guid')
                 ->where('description', '2023 Nissan Leaf 2')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::submitted()->value)
@@ -281,6 +282,7 @@ it('can get organisation data', function () {
             )
             ->has('applications.1', fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('guid')
                 ->where('description', '2025 Ford Ranger Raptor')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::draft()->value)
@@ -290,6 +292,7 @@ it('can get organisation data', function () {
             )
             ->has('loans.0', fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('applicationGuid')
                 ->where('description', '2022 John Deere Tractor Green')
                 ->where('assignedTo', 'testing.user')
                 ->where('productType', ProductType::ChattelMortgageSSA->value)
@@ -299,6 +302,7 @@ it('can get organisation data', function () {
             )
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
+                ->has('applicationGuid')
                 ->where('roles', [Kinds\Part::beneficialOwner()->value])
                 ->where('applicant', 'Some Other Business')
                 ->where('description', '2024 Tesla Model 3 X')

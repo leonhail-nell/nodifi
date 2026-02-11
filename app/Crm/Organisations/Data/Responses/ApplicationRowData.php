@@ -16,6 +16,7 @@ final class ApplicationRowData extends Data
 {
     public function __construct(
         public readonly string $id,
+        public readonly string $guid,
         public readonly ?string $description,
         public readonly ?string $assignedTo,
         public readonly ?ApplicationStatus $status,
@@ -28,6 +29,7 @@ final class ApplicationRowData extends Data
     {
         return new self(
             id: $application->id,
+            guid: $application->guid,
             description: $application->loan?->description,
             assignedTo: $application->owner?->name,
             status: $application->status,
