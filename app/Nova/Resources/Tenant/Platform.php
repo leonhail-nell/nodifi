@@ -34,6 +34,11 @@ class Platform extends Resource
         'id',
     ];
 
+    public static function authorizedToCreate($request)
+    {
+        return false;
+    }
+
     /**
      * Get the fields displayed by the resource.
      *
@@ -86,5 +91,20 @@ class Platform extends Resource
     public function actions(NovaRequest $request): array
     {
         return [];
+    }
+
+    public function authorizedToDelete($request)
+    {
+        return false;
+    }
+
+    public function authorizedToUpdate($request)
+    {
+        return false;
+    }
+
+    public function authorizedToReplicate($request)
+    {
+        return false;
     }
 }

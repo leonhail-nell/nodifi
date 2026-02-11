@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\AccountSettings\Group\Http\Requests\UpdateGroupThemeRequest;
+use App\Actions\Group\GenerateAvailableGroupSlug;
 use App\Actions\Group\UpdateGroupImages;
 use App\Enums\AuState;
 use App\Enums\BrandLogoPreference;
@@ -14,6 +15,7 @@ use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application as Models;
 use App\Models\Application\Lender;
+use App\Models\Application\PlatformDomain;
 use App\Nova\Actions\Tenants\CreateDefaultAgreements;
 use App\Nova\Resource;
 use App\Rules\Abn;
@@ -106,6 +108,21 @@ class Group extends Resource
                 ->fillUsing(function ($request, $model, $attribute) {
                     $model->{$attribute} = Str::slug($request->input($attribute));
                 })
+                ->rules([
+                    function ($_, $value, $fail) {
+                        $slug = Str::slug($value);
+
+                        $isNotAvailable = app(GenerateAvailableGroupSlug::class)->__invoke($this->id, $slug) !== $slug;
+
+                        if ($isNotAvailable && filled($group = Group::where('slug', $slug)->first())) {
+                            $fail("Slug already in use as group slug for `{$group->name}`.");
+                        }
+
+                        if ($isNotAvailable && filled($platformDomain = PlatformDomain::whereLike('domain', $slug.'.%')->first())) {
+                            $fail("Slug is already in use as a platform domain for group `{$platformDomain->group?->name}`.");
+                        }
+                    },
+                ])
                 ->hideFromIndex()
                 ->sortable(),
 

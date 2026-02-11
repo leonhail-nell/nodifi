@@ -4,14 +4,22 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Enums\Platform;
 use App\Models\Application as Models;
+use App\Models\Application\Group;
 use App\Nova\Resource;
+use Closure;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Laravel\Nova\Fields\BelongsTo;
+use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
+/**
+ * @mixin \App\Models\Application\PlatformDomain
+ */
 class PlatformDomain extends Resource
 {
     /**
@@ -35,7 +43,35 @@ class PlatformDomain extends Resource
      */
     public static $search = [
         'id',
+        'domain',
     ];
+
+    /**
+     * @param  \App\Models\Application\PlatformDomain  $model
+     */
+    public static function beforeCreate(NovaRequest $request, $model): void
+    {
+        $root = $model->platform->domain_root;
+
+        $model->domain = is_null($root)
+            ? $request->string('sub-domain')->toString()
+            : $request->string('sub-domain').'.'.$root;
+    }
+
+    public function authorizedToDelete($request)
+    {
+        return $this->platform->isIntroducer() || $this->platform->isCustomerPortal();
+    }
+
+    public function authorizedToUpdate($request)
+    {
+        return false;
+    }
+
+    public function authorizedToReplicate($request)
+    {
+        return false;
+    }
 
     /**
      * Get the fields displayed by the resource.
@@ -45,13 +81,64 @@ class PlatformDomain extends Resource
     public function fields(NovaRequest $request): array
     {
         return [
-            ID::make()->sortable(),
+            ID::make()
+                ->sortable(),
 
-            BelongsTo::make('Platform'),
+            BelongsTo::make('Platform')
+                ->readonly($request->isUpdateOrUpdateAttachedRequest() || $request->input('viaResource') === 'platforms')
+                ->required()
+                ->rules([
+                    function ($_, $value, Closure $fail) {
+                        if (filled($value) && ! in_array($value, [
+                            Platform::IntroducerPortal->id(),
+                            Platform::CustomerPortal->id(),
+                        ])) {
+                            $fail('Only introducer and customer portal domains can be created from Nova.');
+                        }
+                    },
+                ])
+                ->sortable(),
 
-            BelongsTo::make('Group')->nullable(),
+            BelongsTo::make('Group')
+                ->required()
+                ->readonly($request->isUpdateOrUpdateAttachedRequest() || $request->input('viaResource') === 'groups')
+                ->sortable(),
 
-            Text::make('Domain')->readonly(),
+            Text::make('Domain')
+                ->readonly()
+                ->sortable(),
+
+            Text::make('Sub-domain', resolveCallback: fn () => Str::before($this->domain, '.'))
+                ->readonly($request->isUpdateOrUpdateAttachedRequest())
+                ->help('The sub-domain must remain unique and should not conflict with any other platform domains or group slugs.')
+                ->onlyOnForms()
+                ->rules([
+                    'required',
+                    'string',
+                    'max:255',
+                    'min:3',
+                    function ($_, $value, Closure $fail) {
+                        $slug = Str::slug($value);
+
+                        $domain = $slug.'.'.Models\Platform::findOrFail(request()->string('platform'))->domain_root;
+
+                        $group = Group::findOrFail(request()->string('group'));
+
+                        if (filled($otherGroup = Group::where('slug', $slug)->whereNot('id', $group->id)->first())) {
+                            $fail("Platform sub-domain already in use as group slug for `{$otherGroup->name}`.");
+                        }
+
+                        if (filled($platformDomain = Models\PlatformDomain::where('domain', $domain)->first())) {
+                            $fail("Platform domain already in use for group `{$platformDomain->group?->name}`.");
+                        }
+                    },
+                ])
+                ->fillUsing(fn () => [])
+                ->sortable(),
+
+            Date::make('Created At')
+                ->readonly()
+                ->sortable(),
         ];
     }
 

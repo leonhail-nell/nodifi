@@ -10,9 +10,11 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Arr;
 
 /**
  * @property-read \App\Enums\Platform $type
+ * @property-read string|null $domain_root
  */
 class Platform extends Model
 {
@@ -51,6 +53,18 @@ class Platform extends Model
     public function isNodifi(): bool
     {
         return $this->id === Enums\Platform::Nodifi->id();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     */
+    protected function domainRoot(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            $this->isIntroducer() => trim(Arr::first(config('app.introducer_portal_domains'))),
+            $this->isCustomerPortal() => trim(Arr::first(config('app.customer_portal_domains'))),
+            default => null,
+        });
     }
 
     protected function type(): Attribute

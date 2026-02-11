@@ -6,7 +6,6 @@ namespace App\Observers\Application;
 
 use App\Models\Application\PlatformDomain;
 use Illuminate\Container\Attributes\Config;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 class PlatformDomainObserver
@@ -18,7 +17,7 @@ class PlatformDomainObserver
 
     public function creating(PlatformDomain $model)
     {
-        if (is_null($root = $this->identifyDomainRoot($model))) {
+        if (is_null($root = $model->platform->domain_root)) {
             return;
         }
 
@@ -40,14 +39,5 @@ class PlatformDomainObserver
         }
 
         $model->domain = $domain;
-    }
-
-    private function identifyDomainRoot(PlatformDomain $model): ?string
-    {
-        return match (true) {
-            $model->platform->isIntroducer() => trim(Arr::first($this->partnerPortalDomains)),
-            $model->platform->isCustomerPortal() => trim(Arr::first($this->customerPortalDomains)),
-            default => null,
-        };
     }
 }
