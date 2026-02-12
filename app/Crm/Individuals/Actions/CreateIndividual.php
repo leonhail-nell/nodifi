@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Actions;
 
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
+use App\Data\FullAddress;
+use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Values\AustralianPhoneNumber;
@@ -28,6 +30,13 @@ final readonly class CreateIndividual
         ?string $externalId = null,
         ?CarbonInterface $dateOfBirth = null,
         bool $marketingConsent = false,
+        bool $isSoleTrader = false,
+        ?FullAddress $residentialAddress = null,
+        ?FullAddress $postalAddress = null,
+        ?string $businessName = null,
+        ?string $website = null,
+        ?CarbonInterface $abnRegistrationDate = null,
+        ?CarbonInterface $gstRegistrationDate = null,
     ): Individual {
         $hasDuplicates = $this->checkForDuplicates->__invoke(
             ownedByBrokerGroup: $ownedByBrokerGroup,
@@ -41,7 +50,7 @@ final readonly class CreateIndividual
             throw new UnacknowledgedDuplicateIndividualException();
         }
 
-        return Individual::create([
+        $individual = Individual::create([
             'owning_broker_group_id' => $ownedByBrokerGroup->id,
             'first_name' => $firstName,
             'middle_name' => $middleName,
@@ -49,10 +58,28 @@ final readonly class CreateIndividual
             'last_name' => $lastName,
             'phone' => filled($phone) ? AustralianPhoneNumber::make($phone) : null,
             'email' => $email,
-            'is_sole_trader' => false,
+            'is_sole_trader' => $isSoleTrader,
             'external_id' => $externalId,
             'date_of_birth' => $dateOfBirth,
             'marketing_consent' => $marketingConsent,
+            'business_name' => $businessName,
+            'website' => $website,
+            'abn_registration_date' => $abnRegistrationDate,
+            'gst_registration_date' => $gstRegistrationDate,
         ]);
+
+        if (filled($residentialAddress)) {
+            $individual->residentialAddress()->associate(
+                Address::create($residentialAddress->toArray())
+            )->save();
+        }
+
+        if (filled($postalAddress)) {
+            $individual->postalAddress()->associate(
+                Address::create($postalAddress->toArray())
+            )->save();
+        }
+
+        return $individual;
     }
 }

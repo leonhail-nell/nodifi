@@ -554,3 +554,186 @@ it('creates marketing tags scoped to correct broker group', function () {
     // Should have created a new tag for group1
     expect(MarketingTag::where('name', 'VIP Customer')->count())->toBe(2);
 });
+
+it('creates individual with sole trader flag when provided', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_SOLE_TRADER',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: 1,
+        mycrmId: 456,
+        email: 'soletrader@example.test',
+        phone: '0412345678',
+        mobilePhone: null,
+        firstName: 'John',
+        middleName: null,
+        lastName: 'Smith',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+        optedOutOfEmail: false,
+        isSoleTrader: true,
+        businessName: 'Smith Enterprises',
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual)
+        ->is_sole_trader->toBeTrue()
+        ->business_name->toBe('Smith Enterprises');
+});
+
+it('updates individual with sole trader information', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $existing = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->withExternalId('SF_CONTACT_UPDATE_SOLE_TRADER')
+        ->create([
+            'is_sole_trader' => false,
+            'business_name' => null,
+        ]);
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_UPDATE_SOLE_TRADER',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: 1,
+        mycrmId: 456,
+        email: 'update@example.test',
+        phone: '0412345678',
+        mobilePhone: null,
+        firstName: 'John',
+        middleName: null,
+        lastName: 'Smith',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+        optedOutOfEmail: false,
+        isSoleTrader: true,
+        businessName: 'Smith Enterprises',
+        website: 'https://smithenterprises.com.au',
+    );
+
+    $updated = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($updated)
+        ->id->toBe($existing->id)
+        ->is_sole_trader->toBeTrue()
+        ->business_name->toBe('Smith Enterprises')
+        ->website->toBe('https://smithenterprises.com.au');
+});
+
+it('creates individual with ABN and GST registration dates', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_DATES',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: 1,
+        mycrmId: 456,
+        email: 'dates@example.test',
+        phone: '0412345678',
+        mobilePhone: null,
+        firstName: 'Business',
+        middleName: null,
+        lastName: 'Owner',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+        optedOutOfEmail: false,
+        isSoleTrader: true,
+        businessName: 'Test Business',
+        abnRegistrationDate: Date::parse('2015-06-01'),
+        gstRegistrationDate: Date::parse('2015-07-01'),
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual)
+        ->abn_registration_date->toDateString()->toBe('2015-06-01')
+        ->gst_registration_date->toDateString()->toBe('2015-07-01');
+});
+
+it('creates individual with preferred name', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_PREFERRED_NAME',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: 1,
+        mycrmId: 456,
+        email: 'preferred@example.test',
+        phone: '0412345678',
+        mobilePhone: null,
+        firstName: 'Jonathan',
+        middleName: null,
+        lastName: 'Smith',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+        optedOutOfEmail: false,
+        isSoleTrader: false,
+        businessName: null,
+        preferredName: 'Johnny',
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual)
+        ->first_name->toBe('Jonathan')
+        ->preferred_name->toBe('Johnny');
+});
+
+it('creates complete sole trader individual with all new fields', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_COMPLETE',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: 1,
+        mycrmId: 456,
+        email: 'complete@example.test',
+        phone: '0212345678',
+        mobilePhone: '0412345678',
+        firstName: 'Sarah',
+        middleName: 'Jane',
+        lastName: 'Johnson',
+        birthdate: Date::parse('1985-03-20'),
+        title: 'Ms',
+        campaigns: [
+            new CampaignData('VIP'),
+        ],
+        optedOutOfEmail: false,
+        isSoleTrader: true,
+        businessName: 'Johnson Consulting',
+        abnRegistrationDate: Date::parse('2010-01-15'),
+        gstRegistrationDate: Date::parse('2010-02-01'),
+        preferredName: 'Sally',
+        website: 'https://johnsonconsulting.com.au',
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual)
+        ->external_id->toBe('SF_CONTACT_COMPLETE')
+        ->first_name->toBe('Sarah')
+        ->middle_name->toBe('Jane')
+        ->last_name->toBe('Johnson')
+        ->preferred_name->toBe('Sally')
+        ->email->toBe('complete@example.test')
+        ->phone->value()->toBe('0412345678')
+        ->date_of_birth->toDateString()->toBe('1985-03-20')
+        ->marketing_consent->toBeTrue()
+        ->is_sole_trader->toBeTrue()
+        ->business_name->toBe('Johnson Consulting')
+        ->website->toBe('https://johnsonconsulting.com.au')
+        ->abn_registration_date->toDateString()->toBe('2010-01-15')
+        ->gst_registration_date->toDateString()->toBe('2010-02-01')
+        ->marketingTags->toHaveCount(1);
+});

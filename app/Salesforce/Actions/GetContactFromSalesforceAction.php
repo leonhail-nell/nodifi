@@ -42,6 +42,8 @@ final class GetContactFromSalesforceAction extends SalesforceAction
             'Owner.NodifiUserId__c',
             'Owner.BrokerGroupId__c',
             'OwnerBrokerGroup__c',
+            'Account.ABN_Registered_Date__c',
+            'Account.GST_Registered_Date__c',
             'MyCRMID__c',
             'Email',
             'MobilePhone',
@@ -52,6 +54,16 @@ final class GetContactFromSalesforceAction extends SalesforceAction
             'Birthdate',
             'Title',
             'HasOptedOutOfEmail',
+            'SoleTrader__c',
+            'TradingName__c',
+            'PreferredName__c',
+            'Website',
+            'MailingStreet',
+            'MailingCity',
+            'MailingState',
+            'MailingPostalCode',
+            'MailingCountry',
+            'ResidentialAddress__c',
         ];
     }
 }

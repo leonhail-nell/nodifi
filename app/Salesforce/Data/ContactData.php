@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Salesforce\Data;
 
+use App\Data\FullAddress;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
@@ -29,6 +30,14 @@ final readonly class ContactData
         public ?string $title,
         public array $campaigns,
         public bool $optedOutOfEmail = false,
+        public bool $isSoleTrader = false,
+        public ?string $businessName = null,
+        public ?FullAddress $postalAddress = null,
+        public ?FullAddress $residentialAddress = null,
+        public ?CarbonInterface $abnRegistrationDate = null,
+        public ?CarbonInterface $gstRegistrationDate = null,
+        public ?string $preferredName = null,
+        public ?string $website = null,
     ) {}
 
     public static function fromArray(array $parameters): static
@@ -49,6 +58,12 @@ final readonly class ContactData
             title: $parameters['Title'] ?? null,
             campaigns: array_map(CampaignData::fromArray(...), $parameters['CampaignMembers']['records'] ?? []),
             optedOutOfEmail: (bool) ($parameters['HasOptedOutOfEmail'] ?? false),
+            isSoleTrader: (bool) ($parameters['SoleTrader__c'] ?? false),
+            businessName: $parameters['TradingName__c'] ?? null,
+            abnRegistrationDate: ($date = $parameters['Account']['ABN_Registered_Date__c'] ?? null) ? Date::parse($date) : null,
+            gstRegistrationDate: ($date = $parameters['Account']['GST_Registered_Date__c'] ?? null) ? Date::parse($date) : null,
+            preferredName: $parameters['PreferredName__c'] ?? null,
+            website: $parameters['Website'] ?? null,
         );
     }
 

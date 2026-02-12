@@ -56,8 +56,13 @@ final readonly class SyncIndividualFromNodifiCrmContact
             phone: $contact->mobilePhone ?? $contact->phone,
             email: $contact->email,
             dateOfBirth: $contact->birthdate,
-            isSoleTrader: $existing->is_sole_trader,
+            isSoleTrader: $contact->isSoleTrader,
             marketingConsent: ! $contact->optedOutOfEmail,
+            preferredName: $contact->preferredName,
+            businessName: $contact->businessName,
+            website: $contact->website,
+            abnRegistrationDate: $contact->abnRegistrationDate,
+            gstRegistrationDate: $contact->gstRegistrationDate,
         );
     }
 
@@ -74,6 +79,12 @@ final readonly class SyncIndividualFromNodifiCrmContact
             externalId: $contact->id,
             dateOfBirth: $contact->birthdate,
             marketingConsent: ! $contact->optedOutOfEmail,
+            isSoleTrader: $contact->isSoleTrader,
+            preferredName: $contact->preferredName,
+            businessName: $contact->businessName,
+            website: $contact->website,
+            abnRegistrationDate: $contact->abnRegistrationDate,
+            gstRegistrationDate: $contact->gstRegistrationDate,
         );
     }
 }

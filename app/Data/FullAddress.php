@@ -53,6 +53,23 @@ class FullAddress extends Data implements Stringable
         );
     }
 
+    /**
+     * @return array{unit_number: ?string, street_number: ?string, street_name: ?string, street_type: ?string, suburb: ?string, state: ?string, postcode: ?string, country: ?string}
+     */
+    public function toArray(): array
+    {
+        return [
+            'unit_number' => $this->unitNumber,
+            'street_number' => $this->streetNumber,
+            'street_name' => $this->streetName,
+            'street_type' => $this->streetType,
+            'suburb' => $this->suburb,
+            'state' => $this->state,
+            'postcode' => $this->postcode,
+            'country' => $this->country,
+        ];
+    }
+
     public function __toString(): string
     {
         return Str::of(collect([
