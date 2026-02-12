@@ -443,7 +443,7 @@ export const ActionsContent = () => {
         />
 
         <ActionButton
-          label={'Submit via API'}
+          label={'Submit to Lender'}
           icon={ApiOutlined}
           onClick={handleDirectSubmit}
           disabled={applicationData?.closed}
