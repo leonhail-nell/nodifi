@@ -41,7 +41,7 @@ export const AssigneeAvatar = memo(
             {getUserInitials(firstName || '', lastName || '', true)}
           </Typography>
         </Avatar>
-        <Typography variant={'body1'}>{fullName}</Typography>
+        <Typography variant={'body1'}>{fullName !== '' && fullName !== undefined ? fullName : 'Unassigned'}</Typography>
       </Stack>
     );
   }
