@@ -18,12 +18,7 @@ import { t } from '@nodifi/i18n';
 import { applications, applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
-import {
-  EnablementEnumsComplianceDocumentType,
-  EnumsApplicationsApplicationFormType,
-  EnumsCrm,
-  NodifiEnumApplicantType,
-} from '@nodifi/types';
+import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
 import { memo, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Modal } from '../../../constants';
@@ -192,17 +187,18 @@ export const ActionsContent = () => {
   const showSubmitCoPilotApplication = useMemo(
     () =>
       (isAfx &&
-        applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
         applicationData?.applicationUserContext?.isCoPilotReferredBy &&
-        !isCommercial) ||
+        !isCommercial &&
+        applicationData?.loan?.financeForBusiness) ||
       (!isAfx &&
         !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
         !!currentUser?.user.defaultGroup?.canSubmitCoPilot &&
-        !isCommercial),
+        !isCommercial &&
+        applicationData?.loan?.financeForBusiness),
     [
       isCommercial,
       isAfx,
-      applicationData?.applicationFormType,
+      applicationData?.loan?.financeForBusiness,
       applicationData?.applicationUserContext?.isCoPilotReferredBy,
       currentUser?.user.defaultGroup?.canSubmitCoPilot,
     ]
@@ -213,11 +209,8 @@ export const ActionsContent = () => {
       (isAfx &&
         (!currentUser?.user?.defaultGroup?.canSubmitCoPilot ||
           applicationData?.applicationUserContext?.isEditApplicationDisabled)) ||
-      (!isAfx &&
-        (!applicationData?.loan?.financeForBusiness ||
-          applicationData?.applicationUserContext?.isEditApplicationDisabled)),
+      (!isAfx && applicationData?.applicationUserContext?.isEditApplicationDisabled),
     [
-      applicationData?.loan?.financeForBusiness,
       applicationData?.applicationUserContext?.isEditApplicationDisabled,
       isAfx,
       currentUser?.user.defaultGroup?.canSubmitCoPilot,
