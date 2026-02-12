@@ -230,7 +230,7 @@ export const DealsContent = ({
           onScrollEnd={inViewRef}
           rowConfig={{
             onClickRow: (row: App.Data.Applications.ApplicationRowData) =>
-              navigate(paths.applications.application.href(row.guid)),
+              navigate(paths.applications.application.summary.href(row.guid)),
           }}
           {...(onSortingChange && {
             sortingConfig: {

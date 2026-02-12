@@ -120,6 +120,15 @@ const StyledGroupRow = styled(TableRow)({
   },
 });
 
+const StyledFooterCell = styled(TableCell)(({ theme }) => ({
+  '&.MuiTableCell-footer': {
+    borderTop: `solid 1px ${theme.palette.grey[200]}`,
+    borderBottom: 'none',
+    backgroundColor: 'white',
+    cursor: 'auto',
+  },
+}));
+
 const StyledGroupCell = styled(TableCell)({
   fontWeight: 600,
   padding: '12px 16px',
@@ -478,26 +487,15 @@ export const NodifiTable = <TData,>({
           )}
         </TableBody>
         {showFooter && (
-          <TableFooter
-            sx={(theme) => ({
-              '.MuiTableCell-footer': {
-                borderTop: `solid 1px ${theme.palette.grey[200]}`,
-                borderBottom: 'none',
-                backgroundColor: 'white',
-              },
-              '&:hover': {
-                background: '#f5f5f5',
-              },
-            })}
-          >
+          <TableFooter>
             {table.getFooterGroups().map((row) => (
-              <StyledBodyRow key={row.id}>
+              <TableRow key={row.id}>
                 {row.headers.map((header) => (
-                  <StyledBodyCell key={header.id}>
+                  <StyledFooterCell key={header.id}>
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.footer, header.getContext())}
-                  </StyledBodyCell>
+                  </StyledFooterCell>
                 ))}
-              </StyledBodyRow>
+              </TableRow>
             ))}
           </TableFooter>
         )}
