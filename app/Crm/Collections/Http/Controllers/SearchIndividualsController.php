@@ -18,6 +18,7 @@ final readonly class SearchIndividualsController
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->individuals()
+            ->whereNotIn('id', $collection->individualMembers->pluck('id'))
             ->defaultFilter($request->input('filter'))
             ->paginate(
                 perPage: $request->rowsPerPage(defaultRowsPerPage: 50),

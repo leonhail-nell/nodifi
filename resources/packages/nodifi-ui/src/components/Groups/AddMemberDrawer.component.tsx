@@ -2,6 +2,7 @@ import LaunchOutlined from '@mui/icons-material/LaunchOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import {
+  Avatar,
   Checkbox,
   CircularProgress,
   Divider,
@@ -13,6 +14,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { useCallback, useState } from 'react';
 import { BaseDrawerSizes, Modal } from '../../constants';
 import { useAddGroupMember, useDebounce, useModal, useSearchIndividual, useValidatedParams } from '../../hooks';
@@ -32,6 +34,12 @@ export const AddMemberDrawer = () => {
     filter: debouncedFilters,
   });
 
+  const handleClose = useCallback(() => {
+    setFilters('');
+    close();
+    setSelectedMembers([]);
+  }, [setSelectedMembers, close]);
+
   const handleSave = useCallback(() => {
     if (!group) return;
 
@@ -39,21 +47,15 @@ export const AddMemberDrawer = () => {
       { group, data: { individualIds: selectedMembers } },
       {
         onSuccess: () => {
-          close();
-          addNotification({ title: 'Successfully Member Added', severity: 'success' });
+          handleClose();
+          addNotification({ title: 'Member added successfully', severity: 'success' });
         },
         onError: () => {
           addNotification({ title: 'Failed to add member', severity: 'error' });
         },
       }
     );
-  }, [selectedMembers, addNotification, group, addMember, close]);
-
-  const handleClose = useCallback(() => {
-    setFilters('');
-    setSelectedMembers([]);
-    close();
-  }, [close]);
+  }, [selectedMembers, addNotification, group, addMember, handleClose]);
 
   return (
     <BaseDrawer
@@ -98,12 +100,12 @@ export const AddMemberDrawer = () => {
           {searchIndividualData?.data.map((member) => (
             <ListItem key={member.id} disablePadding divider>
               <ListItemButton
+                sx={{ px: 3 }}
                 onClick={() =>
                   setSelectedMembers((previousSelectedMembers) => {
                     if (previousSelectedMembers.includes(member.id)) {
                       return previousSelectedMembers.filter((prev) => prev !== member.id);
                     }
-
                     return [...previousSelectedMembers, member.id];
                   })
                 }
@@ -117,20 +119,31 @@ export const AddMemberDrawer = () => {
                   disableRipple
                 />
                 <ListItemText>
-                  <Stack direction={'row'} spacing={2} alignItems={'start'} justifyContent={'start'}>
-                    <IconButton color={'grey'}>
-                      <PersonOutlineOutlined />
-                    </IconButton>
+                  <Stack direction={'row'} spacing={1} alignItems={'start'} justifyContent={'start'}>
+                    <Avatar
+                      variant="rounded"
+                      sx={(theme) => ({
+                        backgroundColor: theme.palette.green[50],
+                        borderRadius: 4,
+                      })}
+                    >
+                      <PersonOutlineOutlined color="success" />
+                    </Avatar>
                     <Stack>
                       <Typography>{member.name}</Typography>
                       <Typography variant={'small'} color={'textSecondary'}>
-                        {`${member.phone ?? ''} - ${member.email ?? ''}`}
+                        {`${member.phone || ''}${member.phone && member.email ? ' • ' : ''}${member.email || ''}`}
                       </Typography>
                     </Stack>
                   </Stack>
                 </ListItemText>
-                <IconButton color={'info'}>
-                  <LaunchOutlined fontSize={'small'} />
+                <IconButton
+                  size="small"
+                  target="_blank"
+                  href={individualsPaths.individuals.individual.home.href(member.id)}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <LaunchOutlined color="info" fontSize="inherit" />
                 </IconButton>
               </ListItemButton>
             </ListItem>

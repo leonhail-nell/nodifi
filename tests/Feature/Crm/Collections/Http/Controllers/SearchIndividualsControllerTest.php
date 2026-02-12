@@ -204,3 +204,21 @@ it('can search by introducer email addresses', function () {
             ->etc()
         );
 });
+
+it('excludes individuals who are already members of the collection', function () {
+    $newMember = Individual::where('first_name', 'Thomas')->first();
+    $this->collection->individualMembers()->attach($newMember);
+
+    getJson(
+        uri: route('api.v2.groups.members.search', [
+            'collection' => $this->collection->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 2)
+            ->where('data.0.name', 'Geraldine Tracy Willow')
+            ->where('data.1.name', 'John King Smith')
+            ->etc()
+        );
+});
