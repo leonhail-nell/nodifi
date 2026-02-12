@@ -184,7 +184,10 @@ export const ActionsContent = () => {
     [isCommercial, applicationData?.complianceDocumentType]
   );
 
-  const showDirectIntegrations = useMemo(() => isNodifi, [isNodifi]);
+  const showDirectIntegrations = useMemo(
+    () => isNodifi && !applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    [isNodifi, applicationData?.applicationUserContext?.isCoPilotReferredBy]
+  );
 
   const showSubmitCoPilotApplication = useMemo(
     () =>
@@ -420,6 +423,7 @@ export const ActionsContent = () => {
         <ActionButton
           label={'Client Portal Access'}
           icon={QuizOutlined}
+          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
           onClick={handleClientPortalAccess}
           show={contextNeedsAction('client-portal-access') && !isCommercial}
         />
