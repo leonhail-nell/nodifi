@@ -1,6 +1,6 @@
-import AddIcon from '@mui/icons-material/Add';
+import AddTaskIcon from '@mui/icons-material/AddTask';
 import { Button, Stack, TextField } from '@mui/material';
-import { KeyboardEvent, memo } from 'react';
+import { KeyboardEvent } from 'react';
 
 interface AddTaskSectionProps {
   value: string;
@@ -8,7 +8,7 @@ interface AddTaskSectionProps {
   onAdd: () => void;
 }
 
-export const AddTaskSection = memo(({ value, onChange, onAdd }: AddTaskSectionProps) => {
+export const AddTaskSection = ({ value, onChange, onAdd }: AddTaskSectionProps) => {
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && value.trim()) {
       e.preventDefault();
@@ -20,27 +20,24 @@ export const AddTaskSection = memo(({ value, onChange, onAdd }: AddTaskSectionPr
     <Stack spacing={1}>
       <TextField
         multiline
-        minRows={2}
-        maxRows={4}
-        placeholder="Add task.."
+        minRows={4}
+        placeholder={'Add task...'}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
-        size="small"
+        size={'small'}
         fullWidth
+        sx={{ '& textarea': { resize: 'vertical' } }}
       />
       <Button
         onClick={onAdd}
         disabled={!value.trim()}
-        variant="contained"
-        size="small"
-        sx={{ alignSelf: 'flex-end', minWidth: 'auto', p: 0.5 }}
-        aria-label="Add task"
+        variant={'light'}
+        sx={{ alignSelf: 'flex-end', minWidth: 'auto', p: 1 }}
+        aria-label={'Add task'}
       >
-        <AddIcon fontSize="small" />
+        <AddTaskIcon fontSize={'small'} color={'primary'} />
       </Button>
     </Stack>
   );
-});
-
-AddTaskSection.displayName = 'AddTaskSection';
+};

@@ -1,4 +1,4 @@
-import { Box, CircularProgress, Divider, Stack, Typography } from '@mui/material';
+import { CircularProgress, Divider, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { useCreateTodo, useDeleteTodo, useGetTodos, useToggleTodo, useValidatedParams } from '../../../hooks';
 import { useNotifications } from '../../../providers';
@@ -51,8 +51,8 @@ export const ToDoContent = () => {
   const items = useMemo(() => todos ?? [], [todos]);
 
   return (
-    <Stack spacing={2} sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Typography variant="h6">Tasks</Typography>
+    <Stack spacing={1} sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <Typography variant={'h6'}>Tasks</Typography>
 
       <Stack
         spacing={0}
@@ -61,14 +61,15 @@ export const ToDoContent = () => {
           flex: 1,
           overflow: 'auto',
           minHeight: 0,
+          mx: -2,
         }}
       >
         {isLoading ? (
-          <Stack alignItems="center" py={4}>
+          <Stack alignItems={'center'} py={4}>
             <CircularProgress size={24} />
           </Stack>
         ) : items.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: 'center' }}>
+          <Typography variant={'body2'} color={'text.secondary'} sx={{ py: 2, textAlign: 'center' }}>
             No tasks yet. Add one below!
           </Typography>
         ) : (
@@ -76,9 +77,7 @@ export const ToDoContent = () => {
         )}
       </Stack>
 
-      <Box sx={{ mt: 'auto', pt: 2 }}>
-        <AddTaskSection value={newTaskText} onChange={setNewTaskText} onAdd={handleAdd} />
-      </Box>
+      <AddTaskSection value={newTaskText} onChange={setNewTaskText} onAdd={handleAdd} />
     </Stack>
   );
 };

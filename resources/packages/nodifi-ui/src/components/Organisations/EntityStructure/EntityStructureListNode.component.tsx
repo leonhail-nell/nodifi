@@ -230,7 +230,7 @@ export const EntityStructureListNode = ({
             <Box
               onClick={isReadOnly ? undefined : handleNodeClick}
               sx={{
-                border: '1px solid',
+                border: '2px solid',
                 borderColor: 'divider',
                 borderRadius: 1,
                 padding: 1,
@@ -253,7 +253,7 @@ export const EntityStructureListNode = ({
                 <EntityIcon isPersonEntity={isPersonEntity} isRootNode={isRootNode} />
 
                 <Box flex={1} maxWidth={{ xs: 'calc(100% - 100px)' }}>
-                  <Stack spacing={0.5} flex={1}>
+                  <Stack flex={1}>
                     <Stack direction={'row'} alignItems={'center'} flexWrap={'wrap'} columnGap={2}>
                       {node.titlePrefix && (
                         <Typography variant={'small'} color={'textSecondary'} fontWeight={600}>

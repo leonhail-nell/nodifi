@@ -88,6 +88,9 @@ export const ApplicationBar = () => {
       [paths.applications.path]: [
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
+        ...(isNewCrm
+          ? [applicationBarTabs.introducer, applicationBarTabs.todo, applicationBarTabs.scratch, applicationBarTabs.sms]
+          : []),
       ],
       [paths.individuals.path]: [
         applicationBarTabs.actions,
