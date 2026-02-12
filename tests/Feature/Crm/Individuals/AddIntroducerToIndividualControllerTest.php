@@ -55,7 +55,9 @@ it('creates an introducer user', function () {
         ->get(0)->platform->toBe(Platform::IntroducerPortal->value)
         ->get(0)->active->toBe(0)
         ->get(0)->password->toBeNull()
-        ->get(0)->default_group_id->toBe($introducerGroup->id);
+        ->get(0)->default_group_id->toBe($introducerGroup->id)
+        ->get(0)->groups->toHaveCount(1)
+        ->get(0)->groups->get(0)->id->toBe($introducerGroup->id);
 });
 
 it('creates user settings with b2b enabled', function () {

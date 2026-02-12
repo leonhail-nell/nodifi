@@ -29,7 +29,7 @@ final class CreatePartnerUserAction
     ): User {
         $this->ensureValidContext($partner, $externalId);
 
-        $user = $partner->users()->forceCreate([
+        $user = User::forceCreate([
             'default_group_id' => $partner->id,
             'platform' => Platform::IntroducerPortal,
             'active' => true,
@@ -43,6 +43,8 @@ final class CreatePartnerUserAction
                 default => [],
             }),
         ])->refresh()->load('defaultGroup.destinationGroup');
+
+        $user->groups()->attach($partner);
 
         $user->userSetting()->create([
             'b2b' => 1,

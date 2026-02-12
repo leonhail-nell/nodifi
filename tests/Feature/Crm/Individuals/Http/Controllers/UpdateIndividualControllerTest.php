@@ -201,7 +201,7 @@ it('can update an individual', function () {
                 ->where('abnRegistrationDate', '2020-01-01')
                 ->where('gstRegistrationDate', '2020-01-01')
                 ->where('businessBackground', 'New Business Background')
-                ->where('isIntroducer', false)
+                ->where('isIntroducer', true)
                 ->where('introducerAgreementType', IntroducerAgreementType::PrivatePaid->value)
                 ->where('introducerCategory', IntroducerCategory::Accountant->value)
                 ->where('introducerOtherCategory', null)
@@ -292,5 +292,6 @@ it('configures a partner portal if required', function () {
         'isSoleTrader' => true,
         'firstName' => 'Foo',
         'lastName' => 'Bar',
+        'email' => 'foo@bar.test',
     ])->assertOk();
 });

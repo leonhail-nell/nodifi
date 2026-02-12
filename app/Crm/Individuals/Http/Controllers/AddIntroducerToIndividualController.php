@@ -8,6 +8,7 @@ use App\Crm\Http\Requests\AddIntroducerToIndividualRequest;
 use App\Enums\Platform;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\User;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
@@ -37,7 +38,7 @@ class AddIntroducerToIndividualController
             ]),
         );
 
-        $user = $introducerGroup->users()->forceCreate([
+        $user = User::forceCreate([
             'default_group_id' => $introducerGroup->id,
             'platform' => Platform::IntroducerPortal,
             // We set the user to inactive with no password, as this
@@ -46,14 +47,18 @@ class AddIntroducerToIndividualController
             'password' => null,
             'first_name' => $individual->first_name,
             'last_name' => $individual->last_name,
-            'email' => $individual->email,
+            'email' => $individual->email ?: '',
             'phone' => $individual->phone?->value(),
         ])->refresh();
+
+        $user->groups()->attach($introducerGroup);
 
         $individual->introducerUsers()->attach($user);
 
         $user->userSetting()->create([
             'b2b' => 1,
+            'introducer_email' => $individual->email,
+            'introducer_phone' => $individual->phone?->value(),
         ]);
 
         return response()->noContent();

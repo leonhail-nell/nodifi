@@ -11,6 +11,7 @@ use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\User;
 use Illuminate\Support\Str;
 
 class ConfigurePartnerPortal
@@ -97,6 +98,31 @@ class ConfigurePartnerPortal
 
         if ($entity instanceof Organisation) {
             $entity->introducerGroup()->associate($group)->save();
+        }
+
+        if ($entity instanceof Individual) {
+            $user = User::forceCreate([
+                'default_group_id' => $group->id,
+                'platform' => Platform::IntroducerPortal,
+                // We set the user to inactive with no password, as this
+                // user will not yet be provisioned.
+                'active' => false,
+                'password' => null,
+                'first_name' => $entity->first_name,
+                'last_name' => $entity->last_name,
+                'email' => $entity->email ?: '',
+                'phone' => $entity->phone?->value(),
+            ]);
+
+            $user->groups()->attach($group);
+
+            $entity->introducerUsers()->attach($user);
+
+            $user->userSetting()->create([
+                'b2b' => 1,
+                'introducer_email' => $entity->email,
+                'introducer_phone' => $entity->phone?->value(),
+            ]);
         }
     }
 }

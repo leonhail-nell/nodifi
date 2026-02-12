@@ -54,7 +54,16 @@ it('creates a partner portal for an individual sole trader with no introducer gr
         ->name->toBe($individual->display_name)
         ->slug->toBe('introducer-'.Str::slug($individual->display_name).'-for-'.Str::slug($owningBrokerGroup->name))
         ->active->toBeTrue()
-        ->crm->toBeNull();
+        ->crm->toBeNull()
+        ->users->toHaveCount(1)
+        ->users->get(0)->email->toBe($individual->email)
+        ->users->get(0)->defaultGroup->id->toBe($partnerPortal->id)
+        ->users->get(0)->platform->toBe(Platform::IntroducerPortal->value)
+        ->users->get(0)->password->toBeNull()
+        ->users->get(0)->active->toBe(0)
+        ->users->get(0)->userSetting->introducer_email->toBe($individual->email)
+        ->users->get(0)->userSetting->introducer_phone->toBe($individual->phone->value())
+        ->users->get(0)->individuals->get(0)->id->toBe($individual->id);
 });
 
 it('creates a partner portal for an individual sole trader with no introducer group and agreement type PrivateUnpaid', function () {
@@ -65,6 +74,7 @@ it('creates a partner portal for an individual sole trader with no introducer gr
         ->asSoleTrader()
         ->create([
             'introducer_agreement_type' => IntroducerAgreementType::PrivateUnpaid,
+            'email' => 'foo@bar.test',
         ]);
 
     app(ConfigurePartnerPortal::class)->__invoke($individual);
@@ -79,7 +89,53 @@ it('creates a partner portal for an individual sole trader with no introducer gr
         ->platform->toBe(Platform::IntroducerPortal)
         ->name->toBe($individual->display_name)
         ->active->toBeTrue()
-        ->crm->toBeNull();
+        ->crm->toBeNull()
+        ->users->toHaveCount(1)
+        ->users->get(0)->email->toBe('foo@bar.test')
+        ->users->get(0)->defaultGroup->id->toBe($partnerPortal->id)
+        ->users->get(0)->individuals->toHaveCount(1)
+        ->users->get(0)->platform->toBe(Platform::IntroducerPortal->value)
+        ->users->get(0)->password->toBeNull()
+        ->users->get(0)->active->toBe(0)
+        ->users->get(0)->userSetting->introducer_email->toBe($individual->email)
+        ->users->get(0)->userSetting->introducer_phone->toBe($individual->phone->value())
+        ->users->get(0)->individuals->get(0)->id->toBe($individual->id);
+});
+
+it('creates a partner portal for an individual sole trader with no email address', function () {
+    $owningBrokerGroup = Group::factory()->nodifi()->create();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($owningBrokerGroup)
+        ->asSoleTrader()
+        ->create([
+            'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
+            'email' => null,
+        ]);
+
+    app(ConfigurePartnerPortal::class)->__invoke($individual);
+
+    $individual->refresh();
+
+    expect($owningBrokerGroup->partners()->count())->toBe(1);
+
+    $partnerPortal = $owningBrokerGroup->partners()->first();
+
+    expect($partnerPortal)
+        ->platform->toBe(Platform::IntroducerPortal)
+        ->name->toBe($individual->display_name)
+        ->slug->toBe('introducer-'.Str::slug($individual->display_name).'-for-'.Str::slug($owningBrokerGroup->name))
+        ->active->toBeTrue()
+        ->crm->toBeNull()
+        ->users->toHaveCount(1)
+        ->users->get(0)->email->toBe('')
+        ->users->get(0)->defaultGroup->id->toBe($partnerPortal->id)
+        ->users->get(0)->platform->toBe(Platform::IntroducerPortal->value)
+        ->users->get(0)->password->toBeNull()
+        ->users->get(0)->active->toBe(0)
+        ->users->get(0)->userSetting->introducer_email->toBe($individual->email)
+        ->users->get(0)->userSetting->introducer_phone->toBe($individual->phone->value())
+        ->users->get(0)->individuals->get(0)->id->toBe($individual->id);
 });
 
 it('does nothing for an individual sole trader with no introducer group and agreement type AFX', function () {

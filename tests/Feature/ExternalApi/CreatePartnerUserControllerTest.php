@@ -105,7 +105,7 @@ describe(CreatePartnerUserController::class, function () {
             'crm' => $destinationGroup->crm,
         ]);
 
-        postJson(route('external-api:partners.users.store', ['partner' => $partner->id]), [
+        $response = postJson(route('external-api:partners.users.store', ['partner' => $partner->id]), [
             'externalId' => 'test-external-id',
             'firstName' => 'John',
             'lastName' => 'Doe',
@@ -129,6 +129,10 @@ describe(CreatePartnerUserController::class, function () {
                     ->has('id')
                 )
             );
+
+        expect(User::find($response->json('data.id')))
+            ->groups->toHaveCount(1)
+            ->groups->get(0)->id->toBe($partner->id);
 
         assertDatabaseHas('users', [
             'default_group_id' => $partner->id,
