@@ -14,7 +14,13 @@ interface TodoItemRowProps {
 }
 
 export const TodoItemRow = ({ item, onToggle, onDelete }: TodoItemRowProps) => (
-  <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} spacing={2} sx={{ py: 1 }}>
+  <Stack
+    direction={'row'}
+    alignItems={'center'}
+    justifyContent={'space-between'}
+    spacing={0.5}
+    sx={{ py: 1, mr: 0.25 }}
+  >
     <Stack direction={'row'} alignItems={'center'} sx={{ flex: 1, minWidth: 0 }}>
       <Checkbox checked={item.completed} onChange={() => onToggle(item.id)} />
 

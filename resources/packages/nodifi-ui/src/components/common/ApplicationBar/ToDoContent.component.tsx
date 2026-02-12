@@ -69,8 +69,8 @@ export const ToDoContent = () => {
             <CircularProgress size={24} />
           </Stack>
         ) : items.length === 0 ? (
-          <Typography variant={'body2'} color={'text.secondary'} sx={{ py: 2, textAlign: 'center' }}>
-            No tasks yet. Add one below!
+          <Typography color={'text.secondary'} sx={{ px: 2 }}>
+            No tasks yet, add one below.
           </Typography>
         ) : (
           items.map((todo) => <TodoItemRow key={todo.id} item={todo} onToggle={handleToggle} onDelete={handleDelete} />)
