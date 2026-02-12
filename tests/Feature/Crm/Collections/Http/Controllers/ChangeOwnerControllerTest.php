@@ -29,6 +29,7 @@ beforeEach(function () {
     $this->newOwner->save();
 
     $this->collection = Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->brokerGroup)
         ->create();
 
@@ -36,8 +37,6 @@ beforeEach(function () {
 });
 
 it('can change the owner of a collection', function () {
-    expect($this->collection->owner)->toBeNull();
-
     postJson(
         uri: route('api.v2.groups.change-owner', [
             'collection' => $this->collection->id,

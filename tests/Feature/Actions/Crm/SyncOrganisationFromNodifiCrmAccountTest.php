@@ -9,6 +9,7 @@ use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Salesforce\Data\AccountData;
+use App\User;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseEmpty;
@@ -19,9 +20,15 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
     it('creates a new organisation when none exists with external id', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
         $account = new AccountData(
             id: 'SF_ACCOUNT_123',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,
@@ -37,6 +44,7 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
         expect(app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account))
             ->toBeInstanceOf(Organisation::class)
             ->external_id->toBe('SF_ACCOUNT_123')
+            ->owning_user_id->toBe($owner->id)
             ->owning_broker_group_id->toBe($brokerGroup->id)
             ->legal_name->toBe('Test Company Pty Ltd')
             ->business_name->toBe('Test Company')
@@ -49,6 +57,12 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
 
     it('updates existing organisation when one exists with external id', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
 
         // Create an existing organisation with external_id
         $existing = Organisation::factory()
@@ -63,7 +77,7 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
 
         $account = new AccountData(
             id: 'SF_ACCOUNT_123',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,
@@ -94,9 +108,15 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
             ->nodifiCrm()
             ->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
         $account = new AccountData(
             id: 'SF_ACCOUNT_MINIMAL',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: null,
@@ -123,6 +143,12 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
         $brokerGroup1 = Group::factory()->nodifiCrm()->create();
         $brokerGroup2 = Group::factory()->nodifiCrm()->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup2, 'defaultGroup')
+            ->hasAttached($brokerGroup2)
+            ->create();
+
         // Create organisation in broker group 1 with external_id using factory
         $organisation1 = Organisation::factory()
             ->ownedByBrokerGroup($brokerGroup1)
@@ -138,7 +164,7 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
         // Create organisation in broker group 2 with SAME external_id via sync
         $account = new AccountData(
             id: 'SF_ACCOUNT_SHARED',
-            ownerId: 2,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup2->id,
             brokerGroupName: 'Broker Group 2',
             mycrmId: 789,
@@ -197,12 +223,41 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
         'PSP' => [Crm::PSP],
     ]);
 
-    it('maps Salesforce entity type to Business enum', function (string $entityType, Business $expectedBusinessType) {
+    it('does not create organisation when owner user cannot be found in broker group', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
 
         $account = new AccountData(
+            id: 'SF_ACCOUNT_NO_OWNER',
+            ownerId: 999999,
+            brokerGroupId: (int) $brokerGroup->id,
+            brokerGroupName: 'Test Broker Group',
+            mycrmId: 456,
+            email: 'noowner@example.test',
+            entityType: 'Company',
+            phone: '0412345678',
+            name: 'No Owner Company',
+            companyName: 'No Owner Co',
+            abn: '12345678901',
+            acn: '123456789',
+        );
+
+        expect(app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account))->toBeNull();
+
+        assertDatabaseEmpty('organisations');
+    });
+
+    it('maps Salesforce entity type to Business enum', function (string $entityType, Business $expectedBusinessType) {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
+        $account = new AccountData(
             id: 'SF_ACCOUNT_TYPE_TEST',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,
@@ -228,9 +283,15 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
     it('defaults to company when entity type is null', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
         $account = new AccountData(
             id: 'SF_ACCOUNT_NULL_TYPE',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,
@@ -272,9 +333,15 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
     it('syncs phone number when provided', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
         $account = new AccountData(
             id: 'SF_ACCOUNT_PHONE',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,
@@ -295,6 +362,12 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
     it('updates phone number when syncing existing organisation', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
         // Create existing organisation without phone
         $existing = Organisation::factory()
             ->ownedByBrokerGroup($brokerGroup)
@@ -307,7 +380,7 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
 
         $account = new AccountData(
             id: 'SF_ACCOUNT_UPDATE_PHONE',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,
@@ -330,6 +403,12 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
     it('preserves existing trust type when updating organisation', function () {
         $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
         $existing = Organisation::factory()
             ->ownedByBrokerGroup($brokerGroup)
             ->withExternalId('SF_ACCOUNT_TRUST_UPDATE')
@@ -341,7 +420,7 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
 
         $account = new AccountData(
             id: 'SF_ACCOUNT_TRUST_UPDATE',
-            ownerId: 1,
+            ownerId: (int) $owner->id,
             brokerGroupId: (int) $brokerGroup->id,
             brokerGroupName: 'Test Broker Group',
             mycrmId: 456,

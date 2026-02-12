@@ -11,6 +11,7 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Salesforce\Data\AccountData;
+use App\User;
 
 final readonly class SyncOrganisationFromNodifiCrmAccount
 {
@@ -29,6 +30,10 @@ final readonly class SyncOrganisationFromNodifiCrmAccount
             return null;
         }
 
+        if (is_null($owner = $brokerGroup->users->find($account->ownerId))) {
+            return null;
+        }
+
         /** @var \App\Nodifi\Enum\Kinds\Business */
         $entityType = Kinds\Business::tryFromNull($account->entityType, Kinds\Business::company());
 
@@ -36,7 +41,7 @@ final readonly class SyncOrganisationFromNodifiCrmAccount
 
         $organisation = $existing
             ? $this->updateExisting($existing, $entityType, $account)
-            : $this->createNew($brokerGroup, $entityType, $account);
+            : $this->createNew($owner, $brokerGroup, $entityType, $account);
 
         return $organisation->refresh();
     }
@@ -55,9 +60,10 @@ final readonly class SyncOrganisationFromNodifiCrmAccount
         );
     }
 
-    private function createNew(Group $brokerGroup, Business $entityType, AccountData $account): Organisation
+    private function createNew(User $owner, Group $brokerGroup, Business $entityType, AccountData $account): Organisation
     {
         return $this->createOrganisation->__invoke(
+            ownedByUser: $owner,
             ownedByBrokerGroup: $brokerGroup,
             entityType: $entityType,
             duplicatesChecked: true, // NodifiCRM is the source of truth

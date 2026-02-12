@@ -59,6 +59,7 @@ beforeEach(function () {
         ->create();
 
     $this->collection = Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroup)
         ->hasIndividual($individual1)
         ->hasIndividual($individual2)

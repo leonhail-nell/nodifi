@@ -9,6 +9,7 @@ use App\Data\FullAddress;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
 
@@ -19,6 +20,7 @@ final readonly class CreateIndividual
     ) {}
 
     public function __invoke(
+        User $ownedByUser,
         Group $ownedByBrokerGroup,
         string $firstName,
         string $lastName,
@@ -51,6 +53,7 @@ final readonly class CreateIndividual
         }
 
         $individual = Individual::create([
+            'owning_user_id' => $ownedByUser->id,
             'owning_broker_group_id' => $ownedByBrokerGroup->id,
             'first_name' => $firstName,
             'middle_name' => $middleName,

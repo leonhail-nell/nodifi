@@ -40,6 +40,7 @@ it('creates an organisation successfully', function () {
     expect(Organisation::query()->count())->toBe(1);
 
     expect(Organisation::first())
+        ->owning_user_id->toBe($user->id)
         ->kind_id->toBe(Kinds\Business::company()->value)
         ->abn->toBe('12345678901')
         ->acn->toBe('123456789')

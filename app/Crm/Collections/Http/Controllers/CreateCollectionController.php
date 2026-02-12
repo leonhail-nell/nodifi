@@ -16,6 +16,7 @@ final readonly class CreateCollectionController
             ->defaultGroupOrFail()
             ->collections()
             ->create([
+                'owning_user_id' => $request->authenticatedUser()->id,
                 'name' => $request->input('name'),
                 'summary' => $request->input('groupSummary'),
             ]);

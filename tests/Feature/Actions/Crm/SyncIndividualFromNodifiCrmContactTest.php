@@ -9,6 +9,7 @@ use App\Models\Crm\Individual;
 use App\Models\Crm\MarketingTag;
 use App\Salesforce\Data\CampaignData;
 use App\Salesforce\Data\ContactData;
+use App\User;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -21,11 +22,17 @@ it('creates a new individual when none exists with external id', function () {
         ->nodifiCrm()
         ->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_123',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'john.smith@example.test',
         phone: '0412345678',
@@ -41,6 +48,7 @@ it('creates a new individual when none exists with external id', function () {
     expect(app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact))
         ->toBeInstanceOf(Individual::class)
         ->external_id->toBe('SF_CONTACT_123')
+        ->owning_user_id->toBe($owner->id)
         ->owning_broker_group_id->toBe($brokerGroup->id)
         ->first_name->toBe('John')
         ->middle_name->toBe('King')
@@ -58,6 +66,12 @@ it('updates existing individual when one exists with external id', function () {
         ->nodifiCrm()
         ->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     // Create an existing individual with external_id
     $existing = Individual::factory()
         ->ownedByBrokerGroup($brokerGroup)
@@ -72,7 +86,7 @@ it('updates existing individual when one exists with external id', function () {
         id: 'SF_CONTACT_123',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'john.smith@example.test',
         phone: '0412345678',
@@ -104,11 +118,17 @@ it('handles ContactData with null/missing fields gracefully', function () {
         ->nodifiCrm()
         ->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_MINIMAL',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: null,
         email: null,
         phone: null,
@@ -136,12 +156,24 @@ it('enforces broker group scoping for external id uniqueness', function () {
     $brokerGroup1 = Group::factory()->nodifiCrm()->create();
     $brokerGroup2 = Group::factory()->nodifiCrm()->create();
 
+    $owner1 = User::factory()
+        ->active()
+        ->for($brokerGroup1, 'defaultGroup')
+        ->hasAttached($brokerGroup1)
+        ->create();
+
+    $owner2 = User::factory()
+        ->active()
+        ->for($brokerGroup2, 'defaultGroup')
+        ->hasAttached($brokerGroup2)
+        ->create();
+
     // Create individual in broker group 1 with external_id
     $contact1 = new ContactData(
         id: 'SF_CONTACT_SHARED',
         brokerGroupId: (int) $brokerGroup1->id,
         brokerGroupName: 'Broker Group 1',
-        ownerId: 1,
+        ownerId: (int) $owner1->id,
         mycrmId: 456,
         email: 'john@group1.test',
         phone: '0412345678',
@@ -161,7 +193,7 @@ it('enforces broker group scoping for external id uniqueness', function () {
         id: 'SF_CONTACT_SHARED',
         brokerGroupId: (int) $brokerGroup2->id,
         brokerGroupName: 'Broker Group 2',
-        ownerId: 2,
+        ownerId: (int) $owner2->id,
         mycrmId: 789,
         email: 'jane@group2.test',
         phone: '0498765432',
@@ -194,11 +226,17 @@ it('enforces broker group scoping for external id uniqueness', function () {
 it('prefers mobile phone over phone when both are provided', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_MOBILE',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'john@example.test',
         phone: '0212345678',
@@ -219,11 +257,17 @@ it('prefers mobile phone over phone when both are provided', function () {
 it('uses phone when mobile phone is not provided', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_PHONE',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'john@example.test',
         phone: '0212345678',
@@ -244,11 +288,17 @@ it('uses phone when mobile phone is not provided', function () {
 it('only syncs individuals for nodificrm groups', function () {
     $nodifiCrmGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($nodifiCrmGroup, 'defaultGroup')
+        ->hasAttached($nodifiCrmGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_NODIFICRM',
         brokerGroupId: (int) $nodifiCrmGroup->id,
         brokerGroupName: 'NodifiCRM Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'nodificrm@example.test',
         phone: '0412345678',
@@ -303,14 +353,45 @@ it('does not sync individuals for groups not using nodificrm', function (Crm $cr
     'PSP' => [Crm::PSP],
 ]);
 
+it('does not create individual when owner user cannot be found in broker group', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_NO_OWNER',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: 999999,
+        mycrmId: 456,
+        email: 'noowner@example.test',
+        phone: '0412345678',
+        mobilePhone: null,
+        firstName: 'No',
+        middleName: null,
+        lastName: 'Owner',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+    );
+
+    expect(app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact))->toBeNull();
+
+    assertDatabaseEmpty('individuals');
+});
+
 it('syncs marketing tags from campaigns when creating individual', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
 
     $contact = new ContactData(
         id: 'SF_CONTACT_CAMPAIGNS',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'campaigns@example.test',
         phone: '0412345678',
@@ -339,6 +420,12 @@ it('syncs marketing tags from campaigns when creating individual', function () {
 it('syncs marketing tags from campaigns when updating individual', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     // Create individual with existing tags
     $individual = Individual::factory()
         ->ownedByBrokerGroup($brokerGroup)
@@ -357,7 +444,7 @@ it('syncs marketing tags from campaigns when updating individual', function () {
         id: 'SF_CONTACT_UPDATE_CAMPAIGNS',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'update@example.test',
         phone: '0412345678',
@@ -386,6 +473,12 @@ it('syncs marketing tags from campaigns when updating individual', function () {
 it('removes all marketing tags when campaigns array is empty', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $individual = Individual::factory()
         ->ownedByBrokerGroup($brokerGroup)
         ->withExternalId('SF_CONTACT_NO_CAMPAIGNS')
@@ -403,7 +496,7 @@ it('removes all marketing tags when campaigns array is empty', function () {
         id: 'SF_CONTACT_NO_CAMPAIGNS',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'nocampaigns@example.test',
         phone: '0412345678',
@@ -424,11 +517,17 @@ it('removes all marketing tags when campaigns array is empty', function () {
 it('deduplicates campaign tags with same name', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_DUPLICATE_CAMPAIGNS',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'duplicate@example.test',
         phone: '0412345678',
@@ -457,12 +556,18 @@ it('deduplicates campaign tags with same name', function () {
 it('syncs marketing consent as inverse of optedOutOfEmail when creating', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     // Test optedOutOfEmail = false → marketing_consent = true
     $contact = new ContactData(
         id: 'SF_CONTACT_CONSENT_TRUE',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'consent@example.test',
         phone: '0412345678',
@@ -484,6 +589,12 @@ it('syncs marketing consent as inverse of optedOutOfEmail when creating', functi
 it('syncs marketing consent as inverse of optedOutOfEmail when updating', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $individual = Individual::factory()
         ->ownedByBrokerGroup($brokerGroup)
         ->withExternalId('SF_CONTACT_CONSENT_UPDATE')
@@ -496,7 +607,7 @@ it('syncs marketing consent as inverse of optedOutOfEmail when updating', functi
         id: 'SF_CONTACT_CONSENT_UPDATE',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'optout@example.test',
         phone: '0412345678',
@@ -519,6 +630,12 @@ it('creates marketing tags scoped to correct broker group', function () {
     $brokerGroup1 = Group::factory()->nodifiCrm()->create();
     $brokerGroup2 = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup1, 'defaultGroup')
+        ->hasAttached($brokerGroup1)
+        ->create();
+
     // Create tag with same name in different group
     MarketingTag::factory()->create([
         'owning_broker_group_id' => $brokerGroup2->id,
@@ -529,7 +646,7 @@ it('creates marketing tags scoped to correct broker group', function () {
         id: 'SF_CONTACT_SCOPED_TAGS',
         brokerGroupId: (int) $brokerGroup1->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'scoped@example.test',
         phone: '0412345678',
@@ -558,11 +675,17 @@ it('creates marketing tags scoped to correct broker group', function () {
 it('creates individual with sole trader flag when provided', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_SOLE_TRADER',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'soletrader@example.test',
         phone: '0412345678',
@@ -588,6 +711,12 @@ it('creates individual with sole trader flag when provided', function () {
 it('updates individual with sole trader information', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $existing = Individual::factory()
         ->ownedByBrokerGroup($brokerGroup)
         ->withExternalId('SF_CONTACT_UPDATE_SOLE_TRADER')
@@ -600,7 +729,7 @@ it('updates individual with sole trader information', function () {
         id: 'SF_CONTACT_UPDATE_SOLE_TRADER',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'update@example.test',
         phone: '0412345678',
@@ -629,11 +758,17 @@ it('updates individual with sole trader information', function () {
 it('creates individual with ABN and GST registration dates', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_DATES',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'dates@example.test',
         phone: '0412345678',
@@ -661,11 +796,17 @@ it('creates individual with ABN and GST registration dates', function () {
 it('creates individual with preferred name', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_PREFERRED_NAME',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'preferred@example.test',
         phone: '0412345678',
@@ -692,11 +833,17 @@ it('creates individual with preferred name', function () {
 it('creates complete sole trader individual with all new fields', function () {
     $brokerGroup = Group::factory()->nodifiCrm()->create();
 
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
     $contact = new ContactData(
         id: 'SF_CONTACT_COMPLETE',
         brokerGroupId: (int) $brokerGroup->id,
         brokerGroupName: 'Test Broker Group',
-        ownerId: 1,
+        ownerId: (int) $owner->id,
         mycrmId: 456,
         email: 'complete@example.test',
         phone: '0212345678',

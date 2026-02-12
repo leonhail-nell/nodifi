@@ -50,5 +50,6 @@ it('creates a new collection', function () {
         ->toHaveCount(1)
         ->and($this->broker->defaultGroup->collections->first())
         ->name->toBe('Test Collection')
-        ->summary->toBe('Some summary');
+        ->summary->toBe('Some summary')
+        ->owning_user_id->toBe($this->broker->id);
 });

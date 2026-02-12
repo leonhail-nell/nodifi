@@ -58,6 +58,7 @@ describe(ConvertScratchpadToNoteController::class, function () {
 
         it('returns 422 for Collection entity', function () {
             $collection = Collection::factory()
+                ->ownedBy($this->actor)
                 ->ownedByBrokerGroup($this->brokerGroup)
                 ->create();
 

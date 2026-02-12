@@ -69,6 +69,7 @@ final readonly class CreatePersonController
 
         if ($brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
             $associatePersonWithIndividual->__invoke(
+                owner: $request->authenticatedUser(),
                 ownerGroup: $brokerGroup,
                 person: $person,
                 individual: $request->boolean('selectExisting') && $request->filled('existingIndividual')

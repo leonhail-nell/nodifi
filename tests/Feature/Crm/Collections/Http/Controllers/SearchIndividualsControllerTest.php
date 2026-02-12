@@ -77,6 +77,7 @@ beforeEach(function () {
         ]);
 
     $this->collection = Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->create();
 

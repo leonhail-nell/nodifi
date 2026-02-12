@@ -14,7 +14,8 @@ uses(TenantedTestCase::class);
 
 it('associates an existing individual with a person', function () {
     $group = Group::factory()->newcrm()->create();
-    User::factory()
+
+    $user = User::factory()
         ->active()
         ->for($group, 'defaultGroup')
         ->hasAttached($group)
@@ -29,6 +30,7 @@ it('associates an existing individual with a person', function () {
         ->create();
 
     expect(app(AssociatePersonWithIndividual::class)->__invoke(
+        owner: $user,
         ownerGroup: $group,
         person: $person,
         individual: $individual,
@@ -37,7 +39,8 @@ it('associates an existing individual with a person', function () {
 
 it('creates a new individual when none is provided', function () {
     $group = Group::factory()->newcrm()->create();
-    User::factory()
+
+    $user = User::factory()
         ->active()
         ->for($group, 'defaultGroup')
         ->hasAttached($group)
@@ -52,6 +55,7 @@ it('creates a new individual when none is provided', function () {
     ]);
 
     expect(app(AssociatePersonWithIndividual::class)->__invoke(
+        owner: $user,
         ownerGroup: $group,
         person: $person,
     ))->individual_id->not->toBeNull();
@@ -61,12 +65,14 @@ it('creates a new individual when none is provided', function () {
         ->middle_name->toBe('Middle')
         ->last_name->toBe('Person')
         ->email->toBe('test@example.com')
+        ->owning_user_id->toBe($user->id)
         ->owning_broker_group_id->toBe($group->id);
 });
 
 it('creates an individual with empty names when person has null values', function () {
     $group = Group::factory()->newcrm()->create();
-    User::factory()
+
+    $user = User::factory()
         ->active()
         ->for($group, 'defaultGroup')
         ->hasAttached($group)
@@ -80,6 +86,7 @@ it('creates an individual with empty names when person has null values', functio
     ]);
 
     expect(app(AssociatePersonWithIndividual::class)->__invoke(
+        owner: $user,
         ownerGroup: $group,
         person: $person,
     ))->individual_id->not->toBeNull();
@@ -91,7 +98,8 @@ it('creates an individual with empty names when person has null values', functio
 
 it('throws an exception when a duplicate individual exists', function () {
     $group = Group::factory()->newcrm()->create();
-    User::factory()
+
+    $user = User::factory()
         ->active()
         ->for($group, 'defaultGroup')
         ->hasAttached($group)
@@ -111,6 +119,7 @@ it('throws an exception when a duplicate individual exists', function () {
     ]);
 
     app(AssociatePersonWithIndividual::class)->__invoke(
+        owner: $user,
         ownerGroup: $group,
         person: $person,
     );
@@ -118,7 +127,8 @@ it('throws an exception when a duplicate individual exists', function () {
 
 it('skips duplicate check when duplicateChecked flag is true', function () {
     $group = Group::factory()->newcrm()->create();
-    User::factory()
+
+    $user = User::factory()
         ->active()
         ->for($group, 'defaultGroup')
         ->hasAttached($group)
@@ -138,6 +148,7 @@ it('skips duplicate check when duplicateChecked flag is true', function () {
     ]);
 
     $result = app(AssociatePersonWithIndividual::class)->__invoke(
+        owner: $user,
         ownerGroup: $group,
         person: $person,
         duplicateChecked: true,

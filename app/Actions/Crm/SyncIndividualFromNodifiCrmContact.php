@@ -10,6 +10,7 @@ use App\Crm\Individuals\Actions\UpdateIndividual;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Salesforce\Data\ContactData;
+use App\User;
 use Illuminate\Support\Arr;
 
 final readonly class SyncIndividualFromNodifiCrmContact
@@ -30,11 +31,15 @@ final readonly class SyncIndividualFromNodifiCrmContact
             return null;
         }
 
+        if (is_null($owner = $brokerGroup->users->find($contact->ownerId))) {
+            return null;
+        }
+
         $existing = $brokerGroup->individuals()->firstWhere('external_id', $contact->id);
 
         $individual = $existing
             ? $this->updateExisting($existing, $contact)
-            : $this->createNew($brokerGroup, $contact);
+            : $this->createNew($owner, $brokerGroup, $contact);
 
         $this->attachMarketingTags->__invoke(
             individual: $individual,
@@ -66,9 +71,10 @@ final readonly class SyncIndividualFromNodifiCrmContact
         );
     }
 
-    private function createNew($brokerGroup, ContactData $contact): Individual
+    private function createNew(User $owner, $brokerGroup, ContactData $contact): Individual
     {
         return $this->createIndividual->__invoke(
+            ownedByUser: $owner,
             ownedByBrokerGroup: $brokerGroup,
             firstName: $contact->firstName ?? '',
             lastName: $contact->lastName ?? '',

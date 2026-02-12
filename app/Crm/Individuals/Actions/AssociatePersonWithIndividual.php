@@ -7,6 +7,7 @@ namespace App\Crm\Individuals\Actions;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
+use App\User;
 
 final readonly class AssociatePersonWithIndividual
 {
@@ -15,12 +16,14 @@ final readonly class AssociatePersonWithIndividual
     ) {}
 
     public function __invoke(
+        User $owner,
         Group $ownerGroup,
         Person $person,
         bool $duplicateChecked = false,
         ?Individual $individual = null,
     ): Person {
         $individual ??= $this->createIndividual->__invoke(
+            ownedByUser: $owner,
             ownedByBrokerGroup: $ownerGroup,
             firstName: $person->first_name ?? '',
             lastName: $person->last_name ?? '',

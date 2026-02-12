@@ -66,6 +66,11 @@ class OrganisationResource extends JsonResource
             'id' => $this->id,
 
             /**
+             * The user that owns this organisation.
+             */
+            'owner' => OwnerResource::make($this->whenLoaded('owner')),
+
+            /**
              * The broker group that owns this organisation.
              */
             'brokerGroup' => BrokerGroupResource::make($this->whenLoaded('owningBrokerGroup')),

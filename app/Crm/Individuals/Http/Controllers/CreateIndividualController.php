@@ -19,6 +19,7 @@ final readonly class CreateIndividualController
     ) {
         try {
             $individual = $createIndividual->__invoke(
+                ownedByUser: $request->authenticatedUser(),
                 ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 firstName: $request->input('firstName'),
                 lastName: $request->input('lastName'),

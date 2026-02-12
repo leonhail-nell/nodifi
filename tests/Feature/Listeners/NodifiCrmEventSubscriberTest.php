@@ -12,6 +12,7 @@ use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Salesforce\Data\AccountData;
 use App\Salesforce\Data\ContactData;
+use App\User;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -23,11 +24,17 @@ describe(NodifiCrmEventSubscriber::class, function () {
                 ->nodifiCrm()
                 ->create();
 
+            $broker = User::factory()
+                ->active()
+                ->for($brokerGroup, 'defaultGroup')
+                ->hasAttached($brokerGroup)
+                ->create();
+
             $contact = new ContactData(
                 id: 'SF_CONTACT_NEW',
                 brokerGroupId: (int) $brokerGroup->id,
                 brokerGroupName: 'Test Broker Group',
-                ownerId: 1,
+                ownerId: (int) $broker->id,
                 mycrmId: 456,
                 email: 'new@example.test',
                 phone: '0412345678',
@@ -89,9 +96,15 @@ describe(NodifiCrmEventSubscriber::class, function () {
                 ->nodifiCrm()
                 ->create();
 
+            $broker = User::factory()
+                ->active()
+                ->for($brokerGroup, 'defaultGroup')
+                ->hasAttached($brokerGroup)
+                ->create();
+
             $account = new AccountData(
                 id: 'SF_ACCOUNT_NEW',
-                ownerId: 1,
+                ownerId: (int) $broker->id,
                 brokerGroupId: (int) $brokerGroup->id,
                 brokerGroupName: 'Test Broker Group',
                 mycrmId: 456,

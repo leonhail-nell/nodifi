@@ -309,6 +309,7 @@ describe('NewCRM specific functionality', function () {
             ->middle_name->toBe('Mc')
             ->last_name->toBe('Yeetface')
             ->email->toBe('yeet@example.com')
+            ->owning_user_id->toBe($this->actor->id)
             ->owning_broker_group_id->toBe($this->actor->default_group_id);
     });
 

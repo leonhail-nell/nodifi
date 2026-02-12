@@ -71,6 +71,7 @@ class CreateOrganisationController extends Controller
         try {
             return OrganisationResource::make(
                 $action->__invoke(
+                    ownedByUser: $request->authenticatedUser(),
                     ownedByBrokerGroup: $request->group(),
                     entityType: Kinds\Business::from($request->validated('entityType')),
                     duplicatesChecked: $request->validated('duplicatesAcknowledged', false),
@@ -79,7 +80,7 @@ class CreateOrganisationController extends Controller
                     acn: $request->validated('acn'),
                     legalName: $request->validated('legalName'),
                     businessName: $request->validated('businessName'),
-                )->load('owningBrokerGroup')
+                )->load(['owner', 'owningBrokerGroup'])
             )->response()->setStatusCode(201);
         } catch (UnacknowledgedDuplicateOrganisationException) {
             throw ValidationException::withMessages([

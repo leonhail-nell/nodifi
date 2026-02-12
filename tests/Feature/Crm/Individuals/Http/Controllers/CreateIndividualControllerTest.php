@@ -130,3 +130,20 @@ it('dispatches the job to create the box folder', function () {
 
     Queue::assertPushed(CreateBoxFolderForCrmEntity::class);
 });
+
+it('is owned by the authenticated user', function () {
+    postJson(
+        uri: route('api.v2.individuals.store'),
+        data: [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+            'phone' => '0445786315',
+            'email' => 'individual@example.test',
+        ]
+    )
+        ->assertCreated()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->where('owner.id', $this->broker->id)
+            ->etc()
+        );
+});

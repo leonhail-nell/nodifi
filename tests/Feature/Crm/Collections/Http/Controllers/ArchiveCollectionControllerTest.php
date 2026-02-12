@@ -22,6 +22,7 @@ beforeEach(function () {
     $this->broker->defaultGroup()->associate($brokerGroup);
 
     $this->collection = Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->create();
 

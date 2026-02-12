@@ -67,16 +67,19 @@ class CreateIndividualController extends Controller
         CreateIndividual $action,
     ) {
         try {
-            return IndividualResource::make($action->__invoke(
-                ownedByBrokerGroup: $request->group(),
-                firstName: $request->validated('firstName'),
-                lastName: $request->validated('lastName'),
-                duplicatesChecked: $request->validated('duplicatesAcknowledged', false),
-                middleName: $request->validated('middleName'),
-                preferredName: $request->validated('preferredName'),
-                phone: $request->validated('phone'),
-                email: $request->validated('email'),
-            )->load('owningBrokerGroup'))->response()->setStatusCode(201);
+            return IndividualResource::make(
+                $action->__invoke(
+                    ownedByUser: $request->authenticatedUser(),
+                    ownedByBrokerGroup: $request->group(),
+                    firstName: $request->validated('firstName'),
+                    lastName: $request->validated('lastName'),
+                    duplicatesChecked: $request->validated('duplicatesAcknowledged', false),
+                    middleName: $request->validated('middleName'),
+                    preferredName: $request->validated('preferredName'),
+                    phone: $request->validated('phone'),
+                    email: $request->validated('email'),
+                )->load(['owner', 'owningBrokerGroup'])
+            )->response()->setStatusCode(201);
         } catch (UnacknowledgedDuplicateIndividualException) {
             throw ValidationException::withMessages([
                 'individual' => 'Duplicates exist for the provided details and have not been acknowledged.',

@@ -26,6 +26,7 @@ beforeEach(function () {
 
 it('cannot add an individual not owned by the broker group', function () {
     $collection = Models\Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
         ->create([
             'name' => 'Some Group',
@@ -51,6 +52,7 @@ it('cannot add an individual not owned by the broker group', function () {
 
 it('can add an individual to a collection', function () {
     $collection = Models\Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
         ->create([
             'name' => 'Some Group',
@@ -87,6 +89,7 @@ it('does not add an individual multiple times', function () {
         ]);
 
     $collection = Models\Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
         ->hasIndividual($individual)
         ->create([
@@ -111,6 +114,7 @@ it('does not add an individual multiple times', function () {
 
 it('accepts an empty array and makes no changes', function () {
     $collection = Models\Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
         ->hasIndividual(Models\Individual::factory()
             ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
@@ -146,6 +150,7 @@ it('does not create duplicate member associations when requests contains duplica
         ]);
 
     $collection = Models\Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
         ->create();
 
@@ -166,6 +171,7 @@ it('does not create duplicate member associations when requests contains duplica
 
 it('adds multiple individuals in one request', function () {
     $collection = Models\Collection::factory()
+        ->ownedBy($this->broker)
         ->ownedByBrokerGroup($this->broker->defaultGroupOrFail())
         ->create();
 

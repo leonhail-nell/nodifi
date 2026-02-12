@@ -94,6 +94,7 @@ describe(GetScratchpadController::class, function () {
             ],
             'Handles Collection entity' => [
                 fn () => Collection::factory()
+                    ->ownedBy($this->actor)
                     ->ownedByBrokerGroup($this->brokerGroup)
                     ->create()
                     ->getKey(),
@@ -137,6 +138,7 @@ describe(GetScratchpadController::class, function () {
             ],
             'Handles Collection entity' => [
                 fn () => Collection::factory()
+                    ->ownedBy($this->actor)
                     ->ownedByBrokerGroup($this->brokerGroup)
                     ->create(),
                 ScratchpadEntityType::Collections->value,
@@ -196,6 +198,7 @@ describe(GetScratchpadController::class, function () {
             ],
             'Handles Collection entity' => [
                 fn () => Collection::factory()
+                    ->ownedBy($this->otherUser)
                     ->ownedByBrokerGroup($this->otherGroup)
                     ->create(),
                 ScratchpadEntityType::Collections->value,

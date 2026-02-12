@@ -27,6 +27,7 @@ beforeEach(function () {
     Date::setTestNow('2022-02-01');
 
     Models\Collection::factory()
+        ->ownedBy($broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->hasIndividual()
         ->hasIndividual()
@@ -37,6 +38,7 @@ beforeEach(function () {
     Date::setTestNow('2023-02-01');
 
     Models\Collection::factory()
+        ->ownedBy($broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->archived()
         ->hasIndividual()
@@ -48,6 +50,7 @@ beforeEach(function () {
     Date::setTestNow('2024-02-01');
 
     Models\Collection::factory()
+        ->ownedBy($broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->hasIndividual()
         ->hasIndividual()

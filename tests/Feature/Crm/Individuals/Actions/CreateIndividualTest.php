@@ -6,11 +6,14 @@ use App\Crm\Individuals\Actions\CreateIndividual;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\User;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 it('throws if attempting to create an individual without acknowledging duplicates', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -23,6 +26,7 @@ it('throws if attempting to create an individual without acknowledging duplicate
         ]);
 
     expect(fn () => app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -30,11 +34,14 @@ it('throws if attempting to create an individual without acknowledging duplicate
 });
 
 it('creates an individual', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
 
     expect(app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -54,6 +61,8 @@ it('creates an individual', function () {
 });
 
 it('creates a duplicate individual if acknowledged', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -67,6 +76,7 @@ it('creates a duplicate individual if acknowledged', function () {
         ]);
 
     expect(app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -81,11 +91,14 @@ it('creates a duplicate individual if acknowledged', function () {
 });
 
 it('creates an individual with external id', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
 
     expect(app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -98,11 +111,14 @@ it('creates an individual with external id', function () {
 });
 
 it('creates an individual with date of birth', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
 
     expect(app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -115,11 +131,14 @@ it('creates an individual with date of birth', function () {
 });
 
 it('creates an individual with both external id and date of birth', function () {
+    $user = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
 
     expect(app(CreateIndividual::class)->__invoke(
+        ownedByUser: $user,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -134,11 +153,14 @@ it('creates an individual with both external id and date of birth', function () 
 });
 
 it('creates an individual as a sole trader with business details', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
 
     expect(app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -159,6 +181,8 @@ it('creates an individual as a sole trader with business details', function () {
 });
 
 it('creates an individual with residential address', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -172,6 +196,7 @@ it('creates an individual with residential address', function () {
     );
 
     $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'John',
         lastName: 'Smith',
@@ -191,6 +216,8 @@ it('creates an individual with residential address', function () {
 });
 
 it('creates an individual with postal address', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -204,6 +231,7 @@ it('creates an individual with postal address', function () {
     );
 
     $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'Jane',
         lastName: 'Doe',
@@ -223,6 +251,8 @@ it('creates an individual with postal address', function () {
 });
 
 it('creates an individual with both residential and postal addresses', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -244,6 +274,7 @@ it('creates an individual with both residential and postal addresses', function 
     );
 
     $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'Jane',
         lastName: 'Doe',
@@ -266,6 +297,8 @@ it('creates an individual with both residential and postal addresses', function 
 });
 
 it('creates a complete sole trader individual with all fields', function () {
+    $broker = User::factory()->create();
+
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -287,6 +320,7 @@ it('creates a complete sole trader individual with all fields', function () {
     );
 
     $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
         ownedByBrokerGroup: $brokerGroup,
         firstName: 'Sarah',
         lastName: 'Johnson',

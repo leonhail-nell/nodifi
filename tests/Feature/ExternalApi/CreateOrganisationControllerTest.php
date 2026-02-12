@@ -71,6 +71,11 @@ describe(CreateOrganisationController::class, function () {
                     ->where('abn', '12345678901')
                     ->where('legalName', 'Test Business Pty Ltd')
                     ->where('businessName', 'Test Business')
+                    ->has('owner', fn (AssertableJson $json) => $json
+                        ->where('id', $user->id)
+                        ->where('name', $user->name)
+                        ->where('email', $user->email)
+                    )
                     ->has('brokerGroup', fn (AssertableJson $json) => $json
                         ->where('id', $group->id)
                         ->where('name', $group->name)
@@ -79,7 +84,8 @@ describe(CreateOrganisationController::class, function () {
                 )
             );
 
-        expect(Organisation::where('legal_name', 'Test Business Pty Ltd')->exists())->toBeTrue();
+        expect(Organisation::where('legal_name', 'Test Business Pty Ltd')->value('owning_user_id'))
+            ->toBe($user->id);
     });
 
     it('returns conflict when duplicates exist and not acknowledged', function () {

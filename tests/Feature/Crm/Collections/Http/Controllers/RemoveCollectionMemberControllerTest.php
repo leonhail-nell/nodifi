@@ -24,6 +24,7 @@ it('displays a list of collection members', function () {
     actingAs($broker);
 
     $collection = Models\Collection::factory()
+        ->ownedBy($broker)
         ->ownedByBrokerGroup($brokerGroup)
         ->hasIndividual($individual1 = Models\Individual::factory()
             ->ownedByBrokerGroup($brokerGroup)

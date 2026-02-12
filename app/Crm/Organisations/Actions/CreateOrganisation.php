@@ -9,6 +9,7 @@ use App\Enums\TrustType;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 
 final readonly class CreateOrganisation
@@ -18,6 +19,7 @@ final readonly class CreateOrganisation
     ) {}
 
     public function __invoke(
+        User $ownedByUser,
         Group $ownedByBrokerGroup,
         Kinds\Business $entityType,
         bool $duplicatesChecked = false,
@@ -52,6 +54,7 @@ final readonly class CreateOrganisation
         }
 
         return Organisation::create([
+            'owning_user_id' => $ownedByUser->id,
             'owning_broker_group_id' => $ownedByBrokerGroup->id,
             'kind_id' => $entityType,
             'trust_type' => $entityType->isTrust() ? $trustType : null,

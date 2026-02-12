@@ -24,6 +24,7 @@ class IndividualResource extends JsonResource
     {
         $individual = Individual::unguarded(fn () => Individual::make([
             'id' => $data->id,
+            'owning_user_id' => (string) $data->ownerId,
             'owning_broker_group_id' => (string) $data->brokerGroupId,
             'first_name' => $data->firstName,
             'middle_name' => $data->middleName,
@@ -62,6 +63,11 @@ class IndividualResource extends JsonResource
              * @example 12345
              */
             'id' => $this->id,
+
+            /**
+             * The user that owns this individual.
+             */
+            'owner' => OwnerResource::make($this->whenLoaded('owner')),
 
             /**
              * The broker group that owns this individual.

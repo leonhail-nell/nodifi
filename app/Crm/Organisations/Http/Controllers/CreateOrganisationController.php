@@ -21,6 +21,7 @@ class CreateOrganisationController
     ) {
         try {
             $organisation = $action->__invoke(
+                ownedByUser: $request->authenticatedUser(),
                 ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 entityType: Kinds\Business::from($request->input('entityType')),
                 duplicatesChecked: $request->boolean('duplicatesChecked'),

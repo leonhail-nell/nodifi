@@ -135,6 +135,7 @@ describe(UpdateScratchpadController::class, function () {
             ],
             'Collection entity' => [
                 fn () => Collection::factory()
+                    ->ownedBy($this->actor)
                     ->ownedByBrokerGroup($this->brokerGroup)
                     ->create()
                     ->getKey(),
@@ -236,6 +237,7 @@ describe(UpdateScratchpadController::class, function () {
             ],
             'Handles Collection entity' => [
                 fn () => Collection::factory()
+                    ->ownedBy($this->otherUser)
                     ->ownedByBrokerGroup($this->otherGroup)
                     ->create(),
                 ScratchpadEntityType::Collections->value,

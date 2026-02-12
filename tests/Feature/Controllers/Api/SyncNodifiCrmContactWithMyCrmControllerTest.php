@@ -1137,10 +1137,14 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
-            'id' => 1033915807815364608,
-            'mycrm_id' => 12093487,
-        ]);
+        User::factory()
+            ->active()
+            ->for($nodifiCrmGroup, 'defaultGroup')
+            ->hasAttached($nodifiCrmGroup)
+            ->create([
+                'id' => 1033915807815364608,
+                'mycrm_id' => 12093487,
+            ]);
 
         // MyCRM sync should succeed
         postJson(route('api.v2.salesforce.contacts.store'), [

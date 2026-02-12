@@ -80,6 +80,48 @@ describe(CreateIndividualController::class, function () {
         expect(Individual::where('first_name', 'John')->where('last_name', 'Doe')->exists())->toBeTrue();
     });
 
+    it('sets the owner of the individual to the client', function () {
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            ExternalApiScopes::IndividualsCreate->value,
+        ]);
+
+        /** @var \App\Models\Application\Group */
+        $group = Group::factory()->hasAttached($client)->newcrm()->create();
+
+        /** @var \App\User */
+        $user = User::factory()
+            ->active()
+            ->for($group, 'defaultGroup')
+            ->hasAttached($group)
+            ->create([
+                'first_name' => 'Test',
+                'last_name' => 'User',
+                'email' => 'test.user@example.test',
+            ]);
+
+        postJson(route('external-api:individuals.store'), [
+            'firstName' => 'John',
+            'lastName' => 'Doe',
+            'email' => 'john.doe@example.com',
+        ], [
+            RequestHeader::NodifiGroupId->value => $group->id,
+            RequestHeader::NodifiUserId->value => $user->id,
+        ])
+            ->assertCreated()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', fn (AssertableJson $json) => $json
+                    ->has('owner', fn (AssertableJson $json) => $json
+                        ->where('id', $user->id)
+                        ->where('name', 'Test User')
+                        ->where('email', 'test.user@example.test')
+                    )
+                    ->etc()
+                )
+            );
+
+        expect(Individual::where('first_name', 'John')->where('last_name', 'Doe')->exists())->toBeTrue();
+    });
+
     it('returns conflict when duplicates exist and not acknowledged', function () {
         Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
             ExternalApiScopes::IndividualsCreate->value,
