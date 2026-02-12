@@ -7,7 +7,6 @@ import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
-import WorkspacesOutlined from '@mui/icons-material/WorkspacesOutlined';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { NavigationItem } from '@nodifi/types';
 import { crmDataFromUser } from '@nodifi/utils';
@@ -57,8 +56,7 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
     items.unshift(
       { route: paths.deals.path, label: 'Deals', icon: FolderOutlinedIcon },
       { route: paths.individuals.path, label: 'Individuals', icon: PersonOutlined },
-      { route: paths.organisations.path, label: 'Organisations', icon: BusinessOutlined },
-      { route: paths.groups.path, label: 'Groups', icon: WorkspacesOutlined }
+      { route: paths.organisations.path, label: 'Organisations', icon: BusinessOutlined }
     );
   }
 
@@ -94,8 +92,7 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
       1,
       0,
       { route: paths.individuals.create.href(), label: 'Individual', icon: PersonOutlined },
-      { route: paths.organisations.create.href(), label: 'Organisation', icon: BusinessOutlined },
-      { route: paths.groups.create.href(), label: 'Groups', icon: WorkspacesOutlined }
+      { route: paths.organisations.create.href(), label: 'Organisation', icon: BusinessOutlined }
     );
   }
 
