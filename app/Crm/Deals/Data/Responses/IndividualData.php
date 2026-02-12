@@ -16,10 +16,8 @@ final class IndividualData extends Data
         public readonly string $name,
         public readonly ?string $phone,
         public readonly ?string $email,
-        /** @var \App\Crm\Enums\TaggedRole[] */
-        public readonly array $roles = [],
-        /** @var \App\Crm\Deals\Data\Responses\RelatedOrganisationData[] */
-        public readonly array $relatedOrganisations = [],
+        /** @var \App\Crm\Deals\Data\Responses\KeyContactOfOrganisationData[] */
+        public readonly array $keyContactOf = [],
     ) {}
 
     public static function fromIndividual(Individual $individual): self
@@ -29,10 +27,11 @@ final class IndividualData extends Data
             name: $individual->display_name,
             phone: $individual->phone?->value(),
             email: $individual->email,
-            // TODO: Need to figure out Individual Roles
-            roles: [],
-            // TODO: Need to attach related organisations
-            relatedOrganisations: collect()->map(RelatedOrganisationData::fromOrganisation(...))->toArray(),
+            keyContactOf: $individual
+                ->keyContactOf()
+                ->map(KeyContactOfOrganisationData::fromOrganisation(...))
+                ->values()
+                ->all()
         );
     }
 }

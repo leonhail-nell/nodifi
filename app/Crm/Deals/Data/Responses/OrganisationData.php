@@ -18,10 +18,6 @@ final class OrganisationData extends Data
         public readonly Kinds\Business $type,
         public readonly ?string $abn,
         public readonly ?string $acn,
-        /** @var \App\Crm\Enums\TaggedRole[] */
-        public readonly array $roles = [],
-        /** @var \App\Crm\Deals\Data\Responses\RelatedOrganisationData[] */
-        public readonly array $relatedOrganisations = [],
     ) {}
 
     public static function fromOrganisation(Organisation $organisation): self
@@ -32,9 +28,6 @@ final class OrganisationData extends Data
             type: $organisation->organisation_type,
             abn: $organisation->abn,
             acn: $organisation->acn,
-            roles: $organisation->roles->toArray(),
-            // TODO: Need to attach related organisations
-            relatedOrganisations: collect()->map(RelatedOrganisationData::fromOrganisation(...))->toArray(),
         );
     }
 }

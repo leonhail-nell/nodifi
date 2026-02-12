@@ -10,11 +10,10 @@ use App\Nodifi\Enum\Kinds;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class RelatedOrganisationData extends Data
+final class KeyContactOfOrganisationData extends Data
 {
     public function __construct(
         public readonly string $id,
-        public readonly string $role,
         public readonly string $name,
         public readonly Kinds\Business $type,
         public readonly ?string $abn,
@@ -25,8 +24,6 @@ final class RelatedOrganisationData extends Data
     {
         return new self(
             id: $organisation->id,
-            // TODO: Need to put the actual role here
-            role: 'Accountant',
             name: $organisation->display_name,
             type: $organisation->organisation_type,
             abn: $organisation->abn,

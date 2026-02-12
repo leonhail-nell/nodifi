@@ -16,6 +16,7 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Tests\TenantedTestCase;
@@ -396,6 +397,92 @@ it('returns not recorded for original lead source when the individual has no app
 it('returns not recorded for original lead source when the oldest application has no lead', function () {
     // No leads created for any applications
     expect($this->individual->original_lead_source)->toBe(Source::NotRecorded);
+});
+
+it('returns organisations where the individual is a key contact', function () {
+    $brokerGroup = $this->individual->owningBrokerGroup;
+
+    $orgA = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->company()
+        ->create([
+            'legal_name' => 'Acme Corp Pty Ltd',
+            'abn' => '99999999999',
+            'acn' => '999999999',
+        ]);
+
+    $orgB = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->trust()
+        ->create([
+            'legal_name' => 'Smith Family Trust',
+            'abn' => '88888888888',
+        ]);
+
+    AddCrmPart::make($brokerGroup)
+        ->add($this->individual)
+        ->to($orgA)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    AddCrmPart::make($brokerGroup)
+        ->add($this->individual)
+        ->to($orgB)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    expect($this->individual->keyContactOf())
+        ->toHaveCount(2)
+        ->pluck('id')->toContain($orgA->id, $orgB->id);
+});
+
+it('returns an empty collection when the individual is not a key contact of any organisation', function () {
+    expect($this->individual->keyContactOf())
+        ->toBeEmpty();
+});
+
+it('does not include organisations where the individual has a non-key-contact role', function () {
+    $brokerGroup = $this->individual->owningBrokerGroup;
+
+    $org = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->company()
+        ->create();
+
+    AddCrmPart::make($brokerGroup)
+        ->add($this->individual)
+        ->to($org)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    expect($this->individual->keyContactOf())
+        ->toBeEmpty();
+});
+
+it('returns unique organisations even when the individual has multiple key contact parts for the same organisation', function () {
+    $brokerGroup = $this->individual->owningBrokerGroup;
+
+    $org = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->company()
+        ->create();
+
+    AddCrmPart::make($brokerGroup)
+        ->add($this->individual)
+        ->to($org)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    AddCrmPart::make($brokerGroup)
+        ->add($this->individual)
+        ->to($org)
+        ->as(Kinds\Part::keyContact())
+        ->withPriority(1)
+        ->save();
+
+    expect($this->individual->keyContactOf())
+        ->toHaveCount(1)
+        ->first()->id->toBe($org->id);
 });
 
 it('is an introducer user when it is linked to an active introducer group.', function () {

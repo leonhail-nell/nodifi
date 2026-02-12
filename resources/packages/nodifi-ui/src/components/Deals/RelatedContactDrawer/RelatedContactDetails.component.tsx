@@ -7,7 +7,7 @@ import { Avatar, Box, Checkbox, Divider, IconButton, Stack, styled, Typography }
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import { CrmDealsEnumDealRole, TypeOfCrmDealsEnumDealRole } from '@nodifi/types';
-import { useNavigate } from 'react-router-dom';
+import { formatAbn, formatAcn } from '@nodifi/utils';
 import { BusinessTypes } from '../../../constants';
 
 interface ContactDetailsProps {
@@ -31,8 +31,6 @@ export const RelatedContactDetails = ({
   onToggleDealRoles,
   isOrganisation,
 }: ContactDetailsProps) => {
-  const navigate = useNavigate();
-
   return (
     <Stack spacing={2} sx={{ px: 3, py: 2 }}>
       <Stack spacing={0.5}>
@@ -124,13 +122,13 @@ export const RelatedContactDetails = ({
           ))}
         </Stack>
       </Stack>
-      {contact.relatedOrganisations && contact.relatedOrganisations.length > 0 && (
+      {'keyContactOf' in contact && contact.keyContactOf.length > 0 && (
         <>
           <Divider />
           <Stack spacing={2}>
-            <Typography variant="body2">Related Organisations</Typography>
+            <Typography variant="body2">Key Contact Of</Typography>
             <Stack spacing={2}>
-              {contact.relatedOrganisations.map((org) => (
+              {contact.keyContactOf.map((org) => (
                 <Stack
                   key={org.id}
                   direction="row"
@@ -154,22 +152,21 @@ export const RelatedContactDetails = ({
                   </Avatar>
                   <Stack sx={{ flex: 1 }}>
                     <Stack direction="row" spacing={1} alignItems="center">
-                      <Typography variant="small" fontWeight={'bold'} color="text.secondary">
-                        {org.role} for
-                      </Typography>
                       <Typography variant="body2">
                         <strong>{org.name}</strong>
                       </Typography>
                     </Stack>
                     <Typography variant="small" color="text.secondary">
                       {BusinessTypes[org.type]}
-                      {org.abn && ` • ABN ${org.abn}`}
-                      {org.acn && ` • ACN ${org.acn}`}
+                      {org.abn && ` • ABN ${formatAbn(org.abn)}`}
+                      {org.acn && ` • ACN ${formatAcn(org.acn)}`}
                     </Typography>
                   </Stack>
                   <IconButton
                     size="small"
-                    onClick={() => navigate(organisationsPaths.organisations.organisation.home.href(contact.id))}
+                    target="_blank"
+                    href={organisationsPaths.organisations.organisation.home.href(org.id)}
+                    onClick={(e) => e.stopPropagation()}
                   >
                     <OpenInNew color="primary" />
                   </IconButton>

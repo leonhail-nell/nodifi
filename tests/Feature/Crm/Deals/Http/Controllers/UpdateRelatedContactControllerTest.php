@@ -155,8 +155,7 @@ it('updates a related contacts deal roles', function () {
                 ->where('name', 'John King Smith')
                 ->where('phone', '0400789101')
                 ->where('email', 'john.smith@individual.test')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
+                ->where('keyContactOf', [])
             )
             ->where('dealRoles', [DealRole::Solicitor->value])
         );

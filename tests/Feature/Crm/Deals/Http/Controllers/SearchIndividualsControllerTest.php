@@ -5,7 +5,10 @@ declare(strict_types=1);
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Models\Crm\RelatedContact;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
@@ -92,24 +95,21 @@ it('gets a list of individuals', function () {
                 ->where('name', 'Geraldine Tracy Willow')
                 ->where('phone', '0400112131')
                 ->where('email', 'geraldine.willow@individual.test')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
+                ->where('keyContactOf', [])
             )
             ->has('data.1', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->where('name', 'John King Smith')
                 ->where('phone', '0400789101')
                 ->where('email', 'john.smith@individual.test')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
+                ->where('keyContactOf', [])
             )
             ->has('data.2', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->where('name', 'Thomas James Miller')
                 ->where('phone', '0400123456')
                 ->where('email', 'thomas.miller@individual.test')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
+                ->where('keyContactOf', [])
             )
             ->etc()
         );
@@ -235,6 +235,60 @@ it('does not show a result for individuals that have already been added as a rel
             ->where('data.0.name', 'Geraldine Tracy Willow')
             ->where('data.1.name', 'John King Smith')
             ->where('data.2.name', 'Thomas James Miller')
+            ->etc()
+        );
+});
+
+it('includes the organisations that an individual is a key contact of', function () {
+    $brokerGroup = $this->broker->defaultGroupOrFail();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'KeyContact',
+            'middle_name' => null,
+            'preferred_name' => null,
+            'last_name' => 'Person',
+            'phone' => AustralianPhoneNumber::make('0400 999 888'),
+            'email' => 'keycontact.person@individual.test',
+        ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->company()
+        ->create([
+            'legal_name' => 'Acme Corp Pty Ltd',
+            'abn' => '99999999999',
+            'acn' => '999999999',
+        ]);
+
+    AddCrmPart::make($brokerGroup)
+        ->add($individual)
+        ->to($organisation)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    getJson(
+        uri: route('api.v2.deals.related-contacts.search.individuals', [
+            'application' => $this->application->guid,
+            'search' => 'KeyContact',
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->has('data.0', fn (AssertableJson $json) => $json
+                ->where('name', 'KeyContact Person')
+                ->has('keyContactOf', 1)
+                ->has('keyContactOf.0', fn (AssertableJson $json) => $json
+                    ->where('id', $organisation->id)
+                    ->where('name', 'Acme Corp Pty Ltd')
+                    ->has('type')
+                    ->where('abn', '99999999999')
+                    ->where('acn', '999999999')
+                )
+                ->etc()
+            )
             ->etc()
         );
 });

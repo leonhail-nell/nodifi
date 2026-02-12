@@ -83,8 +83,6 @@ it('gets a list of organisations', function () {
                 ->where('type', Kinds\Business::company()->value)
                 ->where('abn', '11111111111')
                 ->where('acn', '111111111')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
             )
             ->has('data.1', fn (AssertableJson $json) => $json
                 ->has('id')
@@ -92,8 +90,6 @@ it('gets a list of organisations', function () {
                 ->where('type', Kinds\Business::partnership()->value)
                 ->where('abn', '33333333333')
                 ->where('acn', '333333333')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
             )
             ->has('data.2', fn (AssertableJson $json) => $json
                 ->has('id')
@@ -101,8 +97,6 @@ it('gets a list of organisations', function () {
                 ->where('type', Kinds\Business::trust()->value)
                 ->where('abn', '22222222222')
                 ->where('acn', '222222222')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
             )
             ->etc()
         );

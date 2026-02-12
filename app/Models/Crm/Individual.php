@@ -335,6 +335,22 @@ class Individual extends Model
             ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false);
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Crm\Organisation>
+     */
+    public function keyContactOf(): Collection
+    {
+        /** @var \Illuminate\Support\Collection<\App\Models\Crm\Organisation> $organisations */
+        $organisations = $this
+            ->load('parentParts.parent')
+            ->parentParts
+            ->filter(fn (Part $part) => $part->isKeyContact())
+            ->map(fn (Part $part) => $part->parent)
+            ->unique();
+
+        return $organisations;
+    }
+
     public function scopeNotArchived(Builder $query): Builder
     {
         return $query->whereNull('archived_at');

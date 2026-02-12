@@ -1,7 +1,7 @@
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
-import { Avatar, Chip, ListItem, ListItemButton, Stack, Typography, styled } from '@mui/material';
+import { Avatar, ListItem, ListItemButton, Stack, Typography } from '@mui/material';
 import { BusinessTypes } from '../../../constants';
 
 interface ContactListProps {
@@ -11,10 +11,6 @@ interface ContactListProps {
   ) => void;
   isBusiness?: boolean;
 }
-
-const StyledChip = styled(Chip)(() => ({
-  borderRadius: 4,
-}));
 
 export const RelatedContactListItem = ({ contact, onClick, isBusiness = false }: ContactListProps) => {
   return (
@@ -38,13 +34,6 @@ export const RelatedContactListItem = ({ contact, onClick, isBusiness = false }:
                 : `${contact.phone || ''}${contact.phone && contact.email ? ' • ' : ''}${contact.email || ''}`}
             </Typography>
           </Stack>
-          {contact.roles.length > 0 && (
-            <Stack direction="row" spacing={1} sx={{ mt: 0.5 }}>
-              {contact.roles.map((role) => (
-                <StyledChip label={role} variant="info" size="small" key={role} />
-              ))}
-            </Stack>
-          )}
           <Typography color="text.secondary" display={'flex'} alignItems={'center'} justifyContent={'center'}>
             <ChevronRight />
           </Typography>

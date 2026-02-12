@@ -150,8 +150,7 @@ it('creates a related contact between an application and an individual', functio
                 ->where('name', 'Thomas James Miller')
                 ->where('phone', '0400123456')
                 ->where('email', 'thomas.miller@individual.test')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
+                ->where('keyContactOf', [])
             )
             ->where('dealRoles', [
                 DealRole::Solicitor->value,
@@ -197,8 +196,6 @@ it('creates a related contact between an application and an organisation', funct
                 ->where('type', Kinds\Business::company()->value)
                 ->where('abn', '11111111111')
                 ->where('acn', '111111111')
-                ->where('roles', [])
-                ->where('relatedOrganisations', [])
             )
             ->where('dealRoles', [
                 DealRole::Solicitor->value,
