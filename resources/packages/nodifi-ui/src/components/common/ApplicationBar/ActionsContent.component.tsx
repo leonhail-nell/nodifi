@@ -387,7 +387,7 @@ export const ActionsContent = () => {
         />
 
         <ActionButton
-          label={isCommercial || isBusiness ? 'Send Privacy' : 'Send Privacy and CG&Q'}
+          label={isCommercial || isBusiness ? 'Privacy' : 'Privacy and CG&Q'}
           icon={PrivacyTipOutlined}
           disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
           onClick={handleSendPrivacyAndCreditGuide}
@@ -422,7 +422,7 @@ export const ActionsContent = () => {
         />
 
         <ActionButton
-          label={'Send Broker Acknowledgement'}
+          label={'Broker Acknowledgement'}
           icon={DescriptionOutlined}
           onClick={handleGenerateBrokerAcknowledgement}
           show={contextNeedsAction('send-broker-acknowledgement') && showBrokerAcknowledgement}
@@ -436,7 +436,7 @@ export const ActionsContent = () => {
         />
 
         <ActionButton
-          label={'Send BID Document'}
+          label={'BID Document'}
           icon={DescriptionOutlined}
           onClick={handleSendBid}
           show={contextNeedsAction('send-bid-document') && showSendBIDDocument}
