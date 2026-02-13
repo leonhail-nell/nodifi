@@ -110,15 +110,11 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
       columnHelper.accessor('roles', {
         id: 'Roles',
         header: 'Roles',
-        size: 400,
+        size: 250,
         meta: {
           textOverflow: true,
         },
-        cell: ({ row }) => (
-          <Stack direction={'row'} alignItems={'center'} spacing={1}>
-            {formatRole(row.original)}
-          </Stack>
-        ),
+        cell: ({ row }) => <Typography noWrap>{formatRole(row.original)}</Typography>,
       }),
       columnHelper.accessor('phone', {
         header: 'Phone',
@@ -128,21 +124,29 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
         },
         cell: ({ row }) =>
           row.original.phone ? (
-            <Link to={`tel:${row.original.phone}`} onClick={(e) => e.stopPropagation()}>
-              <Typography>{formatPhoneWithPattern(row.original.phone)}</Typography>
+            <Link
+              to={`tel:${row.original.phone}`}
+              onClick={(e) => e.stopPropagation()}
+              style={{ display: 'block', overflow: 'hidden' }}
+            >
+              <Typography noWrap>{formatPhoneWithPattern(row.original.phone)}</Typography>
             </Link>
           ) : null,
       }),
       columnHelper.accessor('email', {
         header: 'Email',
-        size: 200,
+        size: 300,
         meta: {
           textOverflow: true,
         },
         cell: ({ row }) =>
           row.original.email ? (
-            <Link to={`mailto:${row.original.email}`} onClick={(e) => e.stopPropagation()}>
-              <Typography>{row.original.email}</Typography>
+            <Link
+              to={`mailto:${row.original.email}`}
+              onClick={(e) => e.stopPropagation()}
+              style={{ display: 'block', overflow: 'hidden' }}
+            >
+              <Typography noWrap>{row.original.email}</Typography>
             </Link>
           ) : null,
       }),
