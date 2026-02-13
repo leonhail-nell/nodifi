@@ -1,5 +1,5 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
-import { Stack, Tooltip } from '@mui/material';
+import { Stack, Tooltip, Typography } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
@@ -164,13 +164,21 @@ export const DealsContent = ({
         header: 'Created',
         size: 100,
         enableSorting: true,
-        cell: ({ row }) => (row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR) : ''),
+        cell: ({ row }) => (
+          <Typography variant="small" noWrap>
+            {row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR) : '-'}
+          </Typography>
+        ),
       }),
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
         size: 100,
         enableSorting: true,
-        cell: ({ row }) => (row.original.updatedAt ? format(row.original.updatedAt, DateFormat.DAY_MONTH_YEAR) : ''),
+        cell: ({ row }) => (
+          <Typography variant="small" noWrap>
+            {row.original.updatedAt ? format(row.original.updatedAt, DateFormat.DAY_MONTH_YEAR) : '-'}
+          </Typography>
+        ),
       }),
       createActionsDisplayColumn({
         getMenuItems: (deal) => [
