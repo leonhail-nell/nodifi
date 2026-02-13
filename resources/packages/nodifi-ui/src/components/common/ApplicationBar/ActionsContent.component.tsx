@@ -302,7 +302,7 @@ export const ActionsContent = () => {
   );
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={0.5}>
       <Typography variant={'h6'}>Actions</Typography>
 
       {(showFactFindToggle || showCoPilot) && (
