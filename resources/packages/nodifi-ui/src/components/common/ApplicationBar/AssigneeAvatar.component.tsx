@@ -1,6 +1,6 @@
 import { Avatar, Stack, Typography } from '@mui/material';
 import { getUserInitials } from '@nodifi/utils';
-import { memo, MouseEvent } from 'react';
+import { memo, MouseEvent, useMemo } from 'react';
 
 export const AssigneeAvatar = memo(
   ({
@@ -16,6 +16,8 @@ export const AssigneeAvatar = memo(
     hover?: boolean;
     onClick?: (e: MouseEvent<HTMLElement>) => void;
   }) => {
+    const name = useMemo(() => (fullName === undefined || fullName === '' ? null : fullName), [fullName]);
+
     return (
       <Stack
         direction={'row'}
@@ -29,7 +31,7 @@ export const AssigneeAvatar = memo(
         <Avatar
           variant={'circular'}
           sx={(theme) => ({
-            bgcolor: theme.palette.primary.main,
+            bgcolor: name ? theme.palette.primary.main : theme.palette.grey['100'],
             borderColor: theme.palette.secondary.main,
             color: theme.palette.tertiary.main,
             p: 0.5,
@@ -38,10 +40,10 @@ export const AssigneeAvatar = memo(
           })}
         >
           <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.tertiary.main })}>
-            {getUserInitials(firstName || '', lastName || '', true)}
+            {getUserInitials(firstName || '', lastName || '')}
           </Typography>
         </Avatar>
-        <Typography variant={'body1'}>{fullName !== '' && fullName !== undefined ? fullName : 'Unassigned'}</Typography>
+        <Typography color={'textSecondary'}>{name ?? 'Unassigned'}</Typography>
       </Stack>
     );
   }
