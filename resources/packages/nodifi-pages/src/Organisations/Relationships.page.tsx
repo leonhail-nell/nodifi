@@ -1,4 +1,5 @@
 import Add from '@mui/icons-material/Add';
+import { CrmEnumsEntityType } from '@nodifi/types';
 import {
   ActionButtons,
   AddConnectionDrawer,
@@ -62,7 +63,11 @@ const Relationships = () => {
         />
       </PageHeader>
       <PageContent>
-        <RelationshipsContent relationships={data} onRemoveRelationship={handleRemoveRelationship} />
+        <RelationshipsContent
+          relationships={data}
+          onRemoveRelationship={handleRemoveRelationship}
+          entityType={CrmEnumsEntityType.Organisation}
+        />
         <AddConnectionDrawer />
       </PageContent>
     </PageContainer>
