@@ -275,7 +275,9 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
                   <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} spacing={1}>
                     <Typography>{item.title}</Typography>
                   </Stack>
-                  <Typography variant={'small'}>{item.subtitles.join(' • ')}</Typography>
+                  <Typography variant={'small'} fontWeight={400}>
+                    {item.subtitles.join(' • ')}
+                  </Typography>
                 </ListItemText>
                 <IconButton
                   disabled={isLoadingEntities}
