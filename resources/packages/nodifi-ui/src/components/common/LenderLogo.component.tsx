@@ -6,14 +6,16 @@ export const LenderLogo = ({
   slug,
   maxWidth = 256,
   maxHeight = 32,
+  fallbackToOther = true,
 }: {
   name?: string;
   slug?: string;
   maxWidth?: number;
   maxHeight?: number;
+  fallbackToOther?: boolean;
 }) => {
   if (!slug && !name) {
-    return <Typography variant={'body2'}>Other</Typography>;
+    return fallbackToOther ? <Typography variant={'body2'}>Other</Typography> : null;
   }
 
   return slug && slug !== 'other' && LenderLogosFromSlug[slug] ? (

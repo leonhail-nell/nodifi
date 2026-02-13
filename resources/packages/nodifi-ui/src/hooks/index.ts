@@ -598,6 +598,7 @@ export {
 } from './useGlassesGuide';
 export { useIncludesApplicationPath } from './useIncludesApplicationPath';
 export { useIndividualDetails } from './useIndividualDetails';
+export { useIndividualTabs } from './useIndividualTabs';
 export { useIntersectionObserver } from './useIntersectionObserver';
 export { useIsFirstRender } from './useIsFirstRender';
 export { useIsRoute } from './useIsRoute';

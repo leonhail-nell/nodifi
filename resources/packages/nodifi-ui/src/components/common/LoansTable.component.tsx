@@ -86,6 +86,7 @@ export const LoansTable = ({
               name={context.getValue()}
               maxWidth={100}
               maxHeight={20}
+              fallbackToOther={false}
             />
           </Stack>
         ),

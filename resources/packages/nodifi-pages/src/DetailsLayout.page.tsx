@@ -10,7 +10,6 @@ import {
   DetailsTab,
   DetailsTabs,
   groupsTabs,
-  individualsTabs,
   organisationsTabs,
   PageContainer,
   PageHeader,
@@ -18,6 +17,7 @@ import {
   useApplication,
   useApplicationTabs,
   useBusinessOrCommercialLayoutRoute,
+  useIndividualTabs,
   usePlatformContext,
   useRoleTree,
   useRouteHandle,
@@ -34,17 +34,18 @@ const DetailsLayout = (): ReactElement => {
   const { context, showTabs } = useRouteHandle();
   const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
   const applicationTabs = useApplicationTabs();
+  const individualTabs = useIndividualTabs();
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
 
   const tabs: { [key: string]: DetailsTab[] } = useMemo(
     () => ({
       [applications.applications.path]: applicationTabs,
-      [individuals.individuals.path]: individualsTabs,
+      [individuals.individuals.path]: individualTabs,
       [organisations.organisations.path]: organisationsTabs,
       [groups.groups.path]: groupsTabs,
       [deals.deals.path]: applicationTabs,
     }),
-    [applicationTabs]
+    [applicationTabs, individualTabs]
   );
 
   const isCommercialApplication = useMemo(
