@@ -62,14 +62,14 @@ const CreateOrganisation = () => {
         createOrganisation(data, {
           onSuccess: (data) => {
             addNotification({
-              title: 'Entity created successfully.',
+              title: 'Organisation created successfully.',
               severity: 'success',
             });
             navigate(paths.organisations.organisation.home.href(data.id));
           },
           onError: () =>
             addNotification({
-              title: 'Failed to create entity.',
+              title: 'Failed to create organisation.',
               severity: 'error',
             }),
         });
@@ -81,7 +81,7 @@ const CreateOrganisation = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Create Entity'} />
+        <PageTitle title={'Create Organisation'} />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
