@@ -59,8 +59,22 @@ const Deals = () => {
                       <ViewColumnOutlined />
                     </IconButton>
                   </Tooltip> */}
-                  <Tooltip title={'Show Filters'} placement={'top'}>
-                    <IconButton color={'success'} onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}>
+                  <Tooltip title={isFilterSidebarOpen ? 'Hide Filters' : 'Show Filters'} placement={'top'}>
+                    <IconButton
+                      color={'success'}
+                      onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}
+                      sx={
+                        isFilterSidebarOpen
+                          ? {
+                              backgroundColor: 'success.main',
+                              color: 'success.contrastText',
+                              '&:hover': {
+                                backgroundColor: 'success.dark',
+                              },
+                            }
+                          : undefined
+                      }
+                    >
                       <FilterListOutlined />
                     </IconButton>
                   </Tooltip>

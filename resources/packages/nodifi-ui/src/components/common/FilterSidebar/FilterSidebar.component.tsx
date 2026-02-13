@@ -1,6 +1,5 @@
 import FilterListOffIcon from '@mui/icons-material/FilterListOff';
-import { IconButton, Stack, Tooltip, Typography, useMediaQuery } from '@mui/material';
-import { useLayoutEffect } from 'react';
+import { Button, Stack, Typography, useMediaQuery } from '@mui/material';
 import { useBlocker } from 'react-router';
 import { EasingValue } from '../../../constants';
 import { Motion } from '../Motion';
@@ -25,12 +24,6 @@ export const FilterSidebar = ({ isOpen, onOpenChange, title, onClearFilters, chi
 
     return false;
   });
-
-  useLayoutEffect(() => {
-    if (isLargeOrLarger) {
-      onOpenChange(true);
-    }
-  }, [isLargeOrLarger, onOpenChange]);
 
   return (
     <>
@@ -112,11 +105,9 @@ export const FilterSidebar = ({ isOpen, onOpenChange, title, onClearFilters, chi
               >
                 <Typography variant={'h2'}>{title}</Typography>
 
-                <Tooltip title="Clear Filters" placement="top">
-                  <IconButton onClick={onClearFilters}>
-                    <FilterListOffIcon />
-                  </IconButton>
-                </Tooltip>
+                <Button variant="text" size="small" onClick={onClearFilters} startIcon={<FilterListOffIcon />}>
+                  Reset
+                </Button>
               </Stack>
 
               <Stack p={2} spacing={1} flexGrow={1} overflow={'auto'}>
