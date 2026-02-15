@@ -17,7 +17,7 @@ export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Dat
 
   return (
     <Stack spacing={2}>
-      <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+      <LayoutGrid container breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <AddShoppingCartOutlined />
@@ -43,7 +43,7 @@ export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Dat
           <Typography variant={'body2'} color={'textSecondary'}>
             Other Lead Information
           </Typography>
-          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
             <KeyValue keyText={'Original Lead Source'} valueText={summary?.originalLeadSource} />
             <KeyValue keyText={'Best Time to Contact'} valueText={summary?.bestTimeToContact} />
             <KeyValue keyText={'Number of Attempts'} valueText={summary?.numberOfAttempts} />
@@ -53,7 +53,7 @@ export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Dat
           <Typography variant={'body2'} color={'textSecondary'}>
             Key Dates
           </Typography>
-          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
             <KeyValue keyText={'Created Date'} valueText={summary?.createdDate} />
             <KeyValue keyText={'Closed Date'} valueText={summary?.closedDate} />
             <KeyValue keyText={'Last Updated Date'} valueText={summary?.lastUpdatedDate} />
