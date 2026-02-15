@@ -64,6 +64,8 @@ export const useUpdateSecurity = () => {
       clientApi.patch(`applications/${application}/enablement/securities/${security}`, transformRequest(data)),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'deal-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'opportunity-summary'] });
     },
   });
 };

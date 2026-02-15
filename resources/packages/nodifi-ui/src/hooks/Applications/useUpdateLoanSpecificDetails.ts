@@ -28,6 +28,8 @@ export const useUpdateLoanSpecificDetails = () => {
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application] });
       queryClient.invalidateQueries({ queryKey: ['calculators', application] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'deal-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'opportunity-summary'] });
     },
   });
 };
