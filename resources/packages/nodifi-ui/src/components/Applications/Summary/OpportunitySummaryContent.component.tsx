@@ -179,25 +179,29 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
         </Button>
       </Stack>
 
-      {summary.approvalConditions && summary.approvalConditions !== '' && (
-        <Stack>
-          <Typography variant={'h6'}>Approval Conditions</Typography>
+      <Stack>
+        <Typography variant={'h6'}>Approval Conditions</Typography>
+        {summary.approvalConditions ? (
           <Box
             dangerouslySetInnerHTML={{ __html: marked.parse(summary.approvalConditions ?? '', { async: false }) }}
             sx={{ whiteSpace: 'break-spaces' }}
           />
-        </Stack>
-      )}
+        ) : (
+          <Typography color={'textSecondary'}>No approval conditions added.</Typography>
+        )}
+      </Stack>
 
-      {summary.settlementConditions && summary.settlementConditions !== '' && (
-        <Stack>
-          <Typography variant={'h6'}>Settlement Conditions</Typography>
+      <Stack>
+        <Typography variant={'h6'}>Settlement Conditions</Typography>
+        {summary.settlementConditions ? (
           <Box
             dangerouslySetInnerHTML={{ __html: marked.parse(summary.settlementConditions ?? '', { async: false }) }}
             sx={{ whiteSpace: 'break-spaces' }}
           />
-        </Stack>
-      )}
+        ) : (
+          <Typography color={'textSecondary'}>No settlement conditions added.</Typography>
+        )}
+      </Stack>
 
       <Stack spacing={2}>
         <Typography variant={'h4'}>Key Dates</Typography>
