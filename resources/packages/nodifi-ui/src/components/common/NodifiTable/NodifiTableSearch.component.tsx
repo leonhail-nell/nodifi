@@ -9,11 +9,19 @@ interface NodifiTableSearchProps {
   onSearch: (value: string) => void;
   view?: TypeOfCrmEnumsListViewOption;
   onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
+  viewOptions?: TypeOfCrmEnumsListViewOption[];
 }
 
-const viewOptions: { label: string; value: TypeOfCrmEnumsListViewOption }[] = [
-  { label: 'Recently Viewed', value: CrmEnumsListViewOption.RecentlyViewed },
-  { label: 'All', value: CrmEnumsListViewOption.All },
+const viewOptionLabels: Record<TypeOfCrmEnumsListViewOption, string> = {
+  [CrmEnumsListViewOption.RecentlyViewed]: 'Recently Viewed',
+  [CrmEnumsListViewOption.All]: 'All',
+  [CrmEnumsListViewOption.AllIntroducers]: 'All Introducers',
+  [CrmEnumsListViewOption.UpcomingBirthdays]: 'Upcoming Birthdays',
+};
+
+const defaultViewOptions: TypeOfCrmEnumsListViewOption[] = [
+  CrmEnumsListViewOption.RecentlyViewed,
+  CrmEnumsListViewOption.All,
 ];
 
 export const NodifiTableSearch = ({
@@ -22,20 +30,19 @@ export const NodifiTableSearch = ({
   onSearch,
   view,
   onViewChange,
+  viewOptions = defaultViewOptions,
 }: NodifiTableSearchProps): ReactElement => {
-  const selectedOption = viewOptions.find((opt) => opt.value === view);
-
   return (
     <Stack direction={'row'} spacing={2} mb={2} paddingX={2}>
       <Box width={300}>
         <Autocomplete
-          value={selectedOption}
-          isOptionEqualToValue={(option, value) => option?.value === value?.value}
-          getOptionLabel={(option) => option?.label ?? ''}
+          value={view}
+          isOptionEqualToValue={(option, value) => option === value}
+          getOptionLabel={(option) => viewOptionLabels[option] ?? ''}
           options={viewOptions}
           onChange={(_, newValue) => {
             if (newValue && onViewChange) {
-              onViewChange(newValue.value);
+              onViewChange(newValue);
             }
           }}
           renderInput={(params) => <TextField {...params} placeholder="Select" />}

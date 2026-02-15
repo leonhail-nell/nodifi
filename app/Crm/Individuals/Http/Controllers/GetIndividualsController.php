@@ -26,8 +26,12 @@ final readonly class GetIndividualsController
                 ->individuals()
                 ->when(
                     $view->isAllIntroducers(),
-                    // TODO: View logic is being applied on a different PR
-                    fn (Builder $query) => $query
+                    fn (Builder $query) => $query->whereHas('introducerUsers', fn (Builder $query) => $query
+                        ->where('users.active', true)
+                        ->whereHas('defaultGroup', fn (Builder $query) => $query
+                            ->where('groups.active', true)
+                        )
+                    )
                 )
                 ->when(
                     $view->isUpcomingBirthdays(),

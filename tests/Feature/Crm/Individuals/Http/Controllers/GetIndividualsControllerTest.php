@@ -6,6 +6,7 @@ use App\Crm\Enums\ListViewOption;
 use App\Crm\Individuals\Http\Controllers\GetIndividualsController;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
@@ -29,7 +30,7 @@ beforeEach(function () {
 
     Date::setTestNow('2025-01-01');
 
-    Individual::factory()
+    $this->individual1 = Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
         ->create([
             'first_name' => 'Thomas',
@@ -43,7 +44,7 @@ beforeEach(function () {
 
     Date::setTestNow('2025-02-01');
 
-    Individual::factory()
+    $this->individual2 = Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
         ->create([
             'first_name' => 'John',
@@ -57,7 +58,7 @@ beforeEach(function () {
 
     Date::setTestNow('2025-03-01');
 
-    Individual::factory()
+    $this->individual3 = Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
         ->create([
             'first_name' => 'Geraldine',
@@ -71,7 +72,7 @@ beforeEach(function () {
 
     Date::setTestNow('2025-04-01');
 
-    Individual::factory()
+    $this->individual4 = Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
         ->archived()
         ->create([
@@ -339,6 +340,155 @@ describe(GetIndividualsController::class, function () {
                 ->has('data', 2)
                 ->where('meta.current_page', 1)
                 ->where('meta.per_page', 2)
+                ->etc()
+            );
+    });
+
+    it('returns only individuals with active introducer users when using all introducers view', function () {
+        $introducerGroup = Group::factory()
+            ->introducer()
+            ->create();
+
+        $introducerUser = User::factory()
+            ->introducer()
+            ->active()
+            ->create();
+
+        $introducerUser
+            ->defaultGroup()
+            ->associate($introducerGroup)
+            ->save();
+
+        $this->individual1->introducerUsers()->attach($introducerUser);
+
+        getJson(uri: route('api.v2.individuals.index', [
+            'view' => ListViewOption::AllIntroducers->value,
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 1)
+                ->where('data.0.name', 'Thomas James Miller')
+                ->etc()
+            );
+    });
+
+    it('excludes individuals whose introducer user is inactive', function () {
+        $introducerGroup = Group::factory()
+            ->introducer()
+            ->create();
+
+        $activeIntroducerUser = User::factory()
+            ->introducer()
+            ->active()
+            ->create();
+
+        $activeIntroducerUser
+            ->defaultGroup()
+            ->associate($introducerGroup)
+            ->save();
+
+        $inactiveIntroducerUser = User::factory()
+            ->introducer()
+            ->inactive()
+            ->create();
+
+        $inactiveIntroducerUser->defaultGroup()->associate($introducerGroup)->save();
+
+        $this->individual1->introducerUsers()->attach($activeIntroducerUser);
+        $this->individual2->introducerUsers()->attach($inactiveIntroducerUser);
+
+        getJson(uri: route('api.v2.individuals.index', [
+            'view' => ListViewOption::AllIntroducers->value,
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 1)
+                ->where('data.0.name', 'Thomas James Miller')
+                ->etc()
+            );
+    });
+
+    it('excludes individuals whose introducer user has an inactive default group', function () {
+        $activeGroup = Group::factory()
+            ->introducer()
+            ->create();
+
+        $inactiveGroup = Group::factory()
+            ->introducer()
+            ->create();
+
+        $inactiveGroup->update(['active' => false]);
+
+        $introducerWithActiveGroup = User::factory()
+            ->introducer()
+            ->active()
+            ->create();
+
+        $introducerWithActiveGroup
+            ->defaultGroup()
+            ->associate($activeGroup)
+            ->save();
+
+        $introducerWithInactiveGroup = User::factory()
+            ->introducer()
+            ->active()
+            ->create();
+
+        $introducerWithInactiveGroup->defaultGroup()->associate($inactiveGroup)->save();
+
+        $this->individual1->introducerUsers()->attach($introducerWithActiveGroup);
+        $this->individual2->introducerUsers()->attach($introducerWithInactiveGroup);
+
+        getJson(uri: route('api.v2.individuals.index', [
+            'view' => ListViewOption::AllIntroducers->value,
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 1)
+                ->where('data.0.name', 'Thomas James Miller')
+                ->etc()
+            );
+    });
+
+    it('returns an empty result for all introducers when no individuals have introducer users', function () {
+        getJson(uri: route('api.v2.individuals.index', [
+            'view' => ListViewOption::AllIntroducers->value,
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 0)
+                ->etc()
+            );
+    });
+
+    it('sorts the all introducers view by ascending name order', function () {
+        $introducerGroup = Group::factory()
+            ->introducer()
+            ->create();
+
+        $introducerUser = User::factory()
+            ->introducer()
+            ->active()
+            ->create();
+
+        $introducerUser
+            ->defaultGroup()
+            ->associate($introducerGroup)
+            ->save();
+
+        $this->individual1->introducerUsers()->attach($introducerUser);
+        $this->individual2->introducerUsers()->attach($introducerUser);
+        $this->individual3->introducerUsers()->attach($introducerUser);
+
+        getJson(uri: route('api.v2.individuals.index', [
+            'view' => ListViewOption::AllIntroducers->value,
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 3)
+                ->where('data.0.name', 'Geraldine Tracy Willow')
+                ->where('data.1.name', 'John King Smith')
+                ->where('data.2.name', 'Thomas James Miller')
                 ->etc()
             );
     });

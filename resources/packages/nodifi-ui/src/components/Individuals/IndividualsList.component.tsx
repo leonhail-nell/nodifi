@@ -2,7 +2,7 @@ import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -219,6 +219,11 @@ export const IndividualsList = ({
           onSearch={handleSearch}
           view={view}
           onViewChange={onViewChange}
+          viewOptions={[
+            CrmEnumsListViewOption.RecentlyViewed,
+            CrmEnumsListViewOption.All,
+            CrmEnumsListViewOption.AllIntroducers,
+          ]}
         />
       )}
 
