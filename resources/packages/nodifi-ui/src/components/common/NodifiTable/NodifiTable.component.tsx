@@ -207,6 +207,7 @@ type NodifiTableProps<TData> = {
     sorting: SortingState;
     onSortingChange: OnChangeFn<SortingState>;
   };
+  scrollResetKey?: string | number;
 };
 
 export const NodifiTable = <TData,>({
@@ -224,8 +225,10 @@ export const NodifiTable = <TData,>({
   fillHeight = true,
   onScrollEnd,
   sortingConfig,
+  scrollResetKey,
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
+  const isInitialScrollReset = useRef(true);
   const [rowSelection, setRowSelection] = useState({});
   const windowDimensions = useWindowSize();
 
@@ -282,6 +285,14 @@ export const NodifiTable = <TData,>({
 
     return groupingConfig.groupConfigs.filter((label) => !renderedGroupValues.has(label.id));
   }, [groupingConfig, table]);
+
+  useEffect(() => {
+    if (isInitialScrollReset.current) {
+      isInitialScrollReset.current = false;
+      return;
+    }
+    tableContainerRef.current?.scrollTo({ top: 0 });
+  }, [scrollResetKey]);
 
   useEffect(() => {
     if (rowSelection) {

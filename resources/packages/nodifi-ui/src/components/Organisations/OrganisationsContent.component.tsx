@@ -4,6 +4,7 @@ import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { formatAcn } from '@nodifi/utils';
 import { createColumnHelper, type ColumnDef, type OnChangeFn, type SortingState } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -148,6 +149,15 @@ export const OrganisationsContent = ({
         header: 'Type',
         size: 150,
       }),
+      columnHelper.accessor('acn', {
+        header: 'ACN',
+        size: 130,
+        cell: ({ row }) => (
+          <Typography variant="small" noWrap>
+            {row.original.acn ? formatAcn(row.original.acn) : '-'}
+          </Typography>
+        ),
+      }),
       columnHelper.accessor('roles', {
         id: 'Role',
         header: 'Role',
@@ -221,6 +231,7 @@ export const OrganisationsContent = ({
         isSelectAll={selectAll}
         onChangeSelectedRows={setSelectedOrganisations}
         onScrollEnd={inViewRef}
+        scrollResetKey={view}
         rowConfig={{
           onClickRow: (row: App.Crm.Organisations.Data.Responses.OrganisationRowData) =>
             navigate(paths.organisations.organisation.href(row.id)),

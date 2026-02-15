@@ -235,6 +235,7 @@ export const IndividualsList = ({
         isLoading={isPending}
         isFetchingNextPage={isFetchingNextPage}
         onScrollEnd={fetchNextPage ? inViewRef : undefined}
+        scrollResetKey={view}
         rowConfig={{
           onClickRow: (row: App.Crm.Individuals.Data.Responses.IndividualRowData) => handleClickIndividual(row),
         }}

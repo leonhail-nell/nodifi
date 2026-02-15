@@ -236,6 +236,7 @@ export const DealsContent = ({
           isSelectAll={selectAll}
           onChangeSelectedRows={setSelectedApplications}
           onScrollEnd={inViewRef}
+          scrollResetKey={view}
           rowConfig={{
             onClickRow: (row: App.Data.Applications.ApplicationRowData) =>
               navigate(paths.applications.application.summary.href(row.guid)),
