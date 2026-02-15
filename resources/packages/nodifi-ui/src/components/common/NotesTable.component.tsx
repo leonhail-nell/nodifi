@@ -1,9 +1,10 @@
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
 import { useOnInView } from 'react-intersection-observer';
+import { IconTile } from './IconTile.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
 
 interface NotesTableProps {
@@ -46,16 +47,7 @@ export const NotesTable = ({
         header: 'Item',
         cell: ({ row }) => (
           <Stack direction={'row'} spacing={1.5} alignContent={'center'}>
-            <Box
-              sx={(theme) => ({
-                backgroundColor: theme.palette.blueGrey[50],
-                padding: 1,
-                borderRadius: 4,
-                maxHeight: 40,
-              })}
-            >
-              <StickyNote2Outlined />
-            </Box>
+            <IconTile icon={StickyNote2Outlined} bgColour="blueGrey.50" padding={1} borderRadius={4} maxHeight={40} />
             <Stack sx={{ minWidth: 0, flex: 1 }}>
               <Typography variant={'body2'}>{row.original.subject}</Typography>
               <Typography

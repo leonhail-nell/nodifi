@@ -6,6 +6,7 @@ import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType } from '@nodifi/types';
 import { marked } from 'marked';
 import { useState } from 'react';
+import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { ContentSection } from '../ContentSection.component';
@@ -63,16 +64,22 @@ export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Dat
       {summary?.latestNote && (
         <>
           <Typography variant={'h4'}>Latest Note</Typography>
-          <Stack direction={'row'} spacing={2}>
-            <IconButton color={'grey'}>
-              <StickyNote2Outlined />
-            </IconButton>
+          <Stack direction={'row'} spacing={1} alignItems={'flex-start'}>
+            <IconTile
+              icon={StickyNote2Outlined}
+              bgColour="grey.100"
+              iconColour="text.primary"
+              width={40}
+              height={40}
+              minWidth={40}
+              padding={0}
+            />
 
             <Stack sx={{ width: '70%' }}>
               <Typography variant={'body2'}>{summary?.latestNote?.heading}</Typography>
               <Box
                 dangerouslySetInnerHTML={{ __html: marked.parse(summary?.latestNote?.body ?? '', { async: false }) }}
-                sx={{ whiteSpace: 'break-spaces' }}
+                sx={{ whiteSpace: 'break-spaces', '& *': { m: 0, p: 0 } }}
               />
             </Stack>
             <Stack sx={{ width: '30%' }}>

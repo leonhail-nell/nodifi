@@ -18,6 +18,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { DateFormat, Modal } from '../../../constants';
 import { useModal, useUpdateOpportunitySummary } from '../../../hooks';
 import { EditConditionsSchemaType } from '../../../schemas';
+import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
@@ -127,16 +128,22 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
       {summary.latestNote && (
         <>
           <Typography variant={'h4'}>Latest Note</Typography>
-          <Stack direction={'row'} spacing={2}>
-            <IconButton color={'grey'}>
-              <StickyNote2Outlined />
-            </IconButton>
+          <Stack direction={'row'} spacing={1} alignItems={'flex-start'}>
+            <IconTile
+              icon={StickyNote2Outlined}
+              bgColour="grey.100"
+              iconColour="action.active"
+              width={40}
+              height={40}
+              minWidth={40}
+              padding={0}
+            />
 
             <Stack sx={{ width: '70%' }}>
               <Typography variant={'body2'}>{summary.latestNote.heading}</Typography>
               <Box
                 dangerouslySetInnerHTML={{ __html: marked.parse(summary.latestNote.body ?? '', { async: false }) }}
-                sx={{ whiteSpace: 'break-spaces' }}
+                sx={{ whiteSpace: 'break-spaces', '& *': { m: 0, p: 0 } }}
               />
             </Stack>
             <Stack sx={{ width: '30%' }}>
