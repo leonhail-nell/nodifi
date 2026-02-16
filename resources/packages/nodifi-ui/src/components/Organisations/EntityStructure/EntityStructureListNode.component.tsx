@@ -136,12 +136,12 @@ export const EntityStructureListNode = ({
       return 0;
     }
 
-    return isStructure ? 0 : 1;
+    return isStructure ? 2 : 1;
   }, [index, depth, isStructure]);
 
   const marginBottom = useMemo(() => {
     if (hasSiblings) {
-      return isStructure ? 0 : 1;
+      return isStructure ? 2 : 1;
     }
 
     return 0;
@@ -194,13 +194,13 @@ export const EntityStructureListNode = ({
             ':before': {
               content: '""',
               position: 'absolute',
-              top: '-57px',
+              top: '-73px',
               left: '-12px',
               borderLeft: isStructure ? '1px dashed' : 'none',
               borderBottom: isStructure ? '1px dashed' : 'none',
               borderColor: 'grey.300',
               width: '20px',
-              height: '89px',
+              height: '105px',
               zIndex: 1,
             },
           }),

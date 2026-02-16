@@ -143,7 +143,7 @@ export const AddEntityDrawer = ({
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
         <Stack px={3} pt={3} pb={2}>
           {type === CrmEnumsEntityType.Individual ? (
-            <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+            <LayoutGrid container rowSpacing={1} columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
               <FieldWrapper
                 fieldId={'firstName'}
                 label={'First Name'}
@@ -225,8 +225,18 @@ export const AddEntityDrawer = ({
                   />
                 )}
               />
-              <FieldWrapper fieldId={'abn'} label={'ABN'} renderField={() => <TextField {...register('abn')} />} />
-              <FieldWrapper fieldId={'acn'} label={'ACN'} renderField={() => <TextField {...register('acn')} />} />
+              <FieldWrapper
+                fieldId={'abn'}
+                label={'ABN'}
+                disableHelperText
+                renderField={() => <TextField {...register('abn')} />}
+              />
+              <FieldWrapper
+                fieldId={'acn'}
+                label={'ACN'}
+                disableHelperText
+                renderField={() => <TextField {...register('acn')} />}
+              />
             </LayoutGrid>
           )}
         </Stack>
