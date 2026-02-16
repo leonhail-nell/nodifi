@@ -8,14 +8,14 @@ type AccountSecurityProps = {
 };
 
 export const AccountSecurity = ({ onResetTwoFactorPath }: AccountSecurityProps) => {
-  const { isCustomerPortal } = usePlatformContext();
+  const { isCustomerPortal, isIntroducerPortal } = usePlatformContext();
 
   return (
     <AccountSettingsLayout title={'Security'}>
       <Stack spacing={2} divider={<Divider />}>
         <ChangePasswordForm />
 
-        {!isCustomerPortal && <ResetTwoFactorForm onResetTwoFactorPath={onResetTwoFactorPath} />}
+        {!isCustomerPortal && !isIntroducerPortal && <ResetTwoFactorForm onResetTwoFactorPath={onResetTwoFactorPath} />}
       </Stack>
     </AccountSettingsLayout>
   );

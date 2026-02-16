@@ -16,7 +16,7 @@ class ResolveTwoFactorHandlerForUser
     public function __invoke(User $user): TwoFactorHandler
     {
         return match (true) {
-            $user->isCustomerPortalUser() => $this->notificationTwoFactorHandler,
+            $user->isCustomerPortalUser(), $user->isIntroducerUser() => $this->notificationTwoFactorHandler,
             default => $this->appTwoFactorHandler,
         };
     }
