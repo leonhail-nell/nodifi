@@ -609,6 +609,7 @@ export { useLenders } from './useLenders';
 export { useMenu } from './useMenu';
 export { useModal } from './useModal';
 export { useNode } from './useNode';
+export { useOrganisationTabs } from './useOrganisationTabs';
 export { usePaginated } from './usePaginated';
 export { usePaginatedApplicationNotes } from './usePaginatedApplicationNotes';
 export { usePaginatedInfiniteScroll } from './usePaginatedInfiniteScroll';
