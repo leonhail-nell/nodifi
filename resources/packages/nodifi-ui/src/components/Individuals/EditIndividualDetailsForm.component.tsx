@@ -98,6 +98,13 @@ export const EditIndividualDetailsForm = () => {
           renderField={(error, id) => <TextField {...register('lastName')} id={id} error={error} />}
         />
         <FieldWrapper
+          fieldId={'preferredName'}
+          label={'Preferred Name'}
+          error={!!errors.preferredName}
+          errorMessage={errors.preferredName?.message}
+          renderField={(error, id) => <TextField {...register('preferredName')} id={id} error={error} />}
+        />
+        <FieldWrapper
           fieldId={'phone'}
           label={'Phone'}
           error={!!errors?.phone}
@@ -116,7 +123,36 @@ export const EditIndividualDetailsForm = () => {
             />
           )}
         />
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 8 }}>
+        <FieldWrapper
+          fieldId={'dateOfBirth'}
+          label={'Date of Birth'}
+          error={!!errors.dateOfBirth}
+          errorMessage={errors.dateOfBirth?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'dateOfBirth'}
+              render={({ field: { value, onChange, ...field } }) => (
+                <DesktopDatePicker
+                  format={DateFormat.DAY_MONTH_YEAR}
+                  value={value ?? null}
+                  onChange={(value) => {
+                    onChange(value);
+                  }}
+                  maxDate={new Date()}
+                  {...field}
+                  slotProps={{
+                    textField: {
+                      error,
+                      id: 'dateOfBirth',
+                    },
+                  }}
+                />
+              )}
+            />
+          )}
+        />
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
             fieldId={'email'}
             label={'Email'}
@@ -137,41 +173,11 @@ export const EditIndividualDetailsForm = () => {
             )}
           />
         </LayoutGridItem>
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
-          <FieldWrapper
-            fieldId={'dateOfBirth'}
-            label={'Date of Birth'}
-            error={!!errors.dateOfBirth}
-            errorMessage={errors.dateOfBirth?.message}
-            renderField={(error) => (
-              <Controller
-                control={control}
-                name={'dateOfBirth'}
-                render={({ field: { value, onChange, ...field } }) => (
-                  <DesktopDatePicker
-                    format={DateFormat.DAY_MONTH_YEAR}
-                    value={value ?? null}
-                    onChange={(value) => {
-                      onChange(value);
-                    }}
-                    maxDate={new Date()}
-                    {...field}
-                    slotProps={{
-                      textField: {
-                        error,
-                        id: 'dateOfBirth',
-                      },
-                    }}
-                  />
-                )}
-              />
-            )}
-          />
-        </LayoutGridItem>
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FormControlLabel
             sx={{
-              pt: 2.5,
+              pt: 1,
+              pb: 2,
             }}
             label={'Sole Trader'}
             control={<CheckboxField control={control} name={`isSoleTrader`} />}

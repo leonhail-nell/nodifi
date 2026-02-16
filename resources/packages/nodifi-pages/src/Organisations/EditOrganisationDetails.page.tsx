@@ -124,6 +124,7 @@ const EditOrganisationDetails = () => {
           onClick: handleSave,
           buttonProps: {
             loading: isPendingUpdateOrganisation,
+            disabled: !isDirty,
           },
         }}
         secondaryAction={{

@@ -131,6 +131,7 @@ const EditIndividualDetails = () => {
           onClick: handleSave,
           buttonProps: {
             loading: isPending,
+            disabled: !isDirty,
           },
         }}
         secondaryAction={{
