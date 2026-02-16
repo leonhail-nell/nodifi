@@ -34,12 +34,12 @@ const CreateOrganisation = () => {
   });
   const { handleSubmit, control } = methods;
 
-  const [abn, legalName, businessName, duplicatesChecked] = useWatch({
+  const [abn, acn, legalName, businessName, duplicatesChecked] = useWatch({
     control,
-    name: ['abn', 'legalName', 'businessName', 'duplicatesChecked'],
+    name: ['abn', 'acn', 'legalName', 'businessName', 'duplicatesChecked'],
   });
 
-  const debouncedValues = useDebounce({ abn, legalName, businessName }, 800);
+  const debouncedValues = useDebounce({ abn, acn, legalName, businessName }, 800);
   const { data: duplicateData, isFetching: isFetchingDuplicates } = useGetDuplicateOrganisations(debouncedValues);
 
   const isDuplicateAbnOrAcn = useMemo(

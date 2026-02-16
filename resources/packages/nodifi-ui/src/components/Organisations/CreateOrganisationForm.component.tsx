@@ -14,8 +14,7 @@ import { organisations as paths } from '@nodifi/paths/shared/organisations.paths
 import { EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
-import { StyledTableRow } from '..';
+import { MaskedField, StyledTableRow } from '..';
 import { Modal } from '../../constants';
 import { useModal } from '../../hooks';
 import { CreateOrganizationSchemaType } from '../../schemas';
@@ -36,7 +35,6 @@ export const CreateOrganisationForm = ({
   isDuplicateAbnOrAcn = false,
 }: CreateOrganisationFormProps) => {
   const methods = useFormContext<CreateOrganizationSchemaType>();
-  const navigate = useNavigate();
   const [openAbnModal, closeAbnModal] = useModal(Modal.SearchAbnDrawer);
 
   const {
@@ -128,7 +126,25 @@ export const CreateOrganisationForm = ({
             error={!!errors.abn}
             errorMessage={errors.abn?.message}
             renderField={(error, id) => (
-              <AbnField id={id} control={control} name={'abn'} error={error} onSearch={openAbnModal} />
+              <AbnField
+                id={id}
+                control={control}
+                name={'abn'}
+                error={error}
+                onSearch={openAbnModal}
+                searchButtonLabel={'Search ABR'}
+              />
+            )}
+          />
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
+          <FieldWrapper
+            fieldId={'acn'}
+            label={'ACN'}
+            error={!!errors.acn}
+            errorMessage={errors.acn?.message}
+            renderField={(error, id) => (
+              <MaskedField id={id} control={control} name={'acn'} error={error} format={'### ### ###'} />
             )}
           />
         </LayoutGridItem>
@@ -162,7 +178,7 @@ export const CreateOrganisationForm = ({
               <TableBody>
                 {duplicates.map((organisation, index) => (
                   <StyledTableRow
-                    onClick={() => navigate(paths.organisations.organisation.home.href(organisation.id))}
+                    onClick={() => window.open(paths.organisations.organisation.home.href(organisation.id))}
                     noHover
                     key={organisation.id}
                     noBorderBottom={duplicates.length === index + 1}
