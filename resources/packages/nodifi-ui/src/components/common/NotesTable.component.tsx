@@ -47,7 +47,15 @@ export const NotesTable = ({
         header: 'Item',
         cell: ({ row }) => (
           <Stack direction={'row'} spacing={1.5} alignContent={'center'}>
-            <IconTile icon={StickyNote2Outlined} bgColour="blueGrey.50" padding={1} borderRadius={4} maxHeight={40} />
+            <IconTile
+              icon={StickyNote2Outlined}
+              bgColour="blueGrey.50"
+              iconColour={'text.primary'}
+              padding={1}
+              borderRadius={4}
+              maxHeight={40}
+            />
+
             <Stack sx={{ minWidth: 0, flex: 1 }}>
               <Typography variant={'body2'}>{row.original.subject}</Typography>
               <Typography

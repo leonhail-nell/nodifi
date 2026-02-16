@@ -132,7 +132,7 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
             <IconTile
               icon={StickyNote2Outlined}
               bgColour="grey.100"
-              iconColour="action.active"
+              iconColour="text.primary"
               width={40}
               height={40}
               minWidth={40}
