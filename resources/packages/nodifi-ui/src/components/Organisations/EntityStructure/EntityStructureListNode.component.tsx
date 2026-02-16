@@ -15,7 +15,7 @@ import { EntityStructureListViewVariant } from '../../../constants';
 import { EntityStructureNodeMenuData, TypeOfEntityStructureListViewVariant } from '../../../types';
 import { ActionsMenu } from '../../common/ActionsMenu.component';
 import { DeleteDialog } from '../../common/DeleteDialog.component';
-import { AddEntityDrawer } from '../AddEntityDrawer.component';
+import { CrmAddEntityDrawerContainer } from '../CrmAddEntityDrawerContainer.component';
 import { EntityStructureNodeControl } from './EntityStructureNodeControl.component';
 
 interface EntityStructureListNodeProps {
@@ -172,7 +172,7 @@ export const EntityStructureListNode = ({
       )}
 
       {isStructure && (
-        <AddEntityDrawer
+        <CrmAddEntityDrawerContainer
           open={openAddEntityDrawer}
           onClose={handleClose}
           title={addEntityData?.label}

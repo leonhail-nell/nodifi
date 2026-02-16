@@ -15,7 +15,7 @@ import { useEntityStructureRemoveRelationship, useValidatedParams } from '../../
 import { useNotifications } from '../../../providers/NotificationsProvider';
 import { EntityStructureNodeData, EntityStructureNodeMenuData } from '../../../types';
 import { DeleteDialog } from '../../common/DeleteDialog.component';
-import { AddEntityDrawer } from '../AddEntityDrawer.component';
+import { CrmAddEntityDrawerContainer } from '../CrmAddEntityDrawerContainer.component';
 import { EntityStructureNode } from './EntityStructureNode.component';
 import { EntityStructureNodeControl } from './EntityStructureNodeControl.component';
 
@@ -111,7 +111,7 @@ export const EntityStructureTreeNode = (props: NodeProps<EntityStructureNodeData
         </Stack>
       </DeleteDialog>
 
-      <AddEntityDrawer
+      <CrmAddEntityDrawerContainer
         open={openAddEntityDrawer}
         onClose={() => setOpenAddEntityDrawer(false)}
         title={addEntityData?.label}

@@ -15,46 +15,56 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
-import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
-import {
-  CrmEnumsEntityType,
-  NodifiEnumKindsBusiness,
-  TypeOfCrmEnumsEntityType,
-  TypeOfNodifiEnumKindsPart,
-} from '@nodifi/types';
+import { CrmEnumsEntityType, NodifiEnumKindsBusiness, TypeOfCrmEnumsEntityType } from '@nodifi/types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
 import { BaseDrawerSizes } from '../../constants';
-import {
-  useAddRelationship,
-  useGetApplicableIndividualsInfinite,
-  useGetApplicableOrganisationsInfinite,
-  useValidatedParams,
-} from '../../hooks';
-import { useNotifications } from '../../providers';
 import { getApplicableEntitySchema, GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
-import { EntityStructureNodeData } from '../../types';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../Forms/MaskedPhoneField.component';
 
-type AddEntityDrawerProps = {
-  open: boolean;
-  nodeData: EntityStructureNodeData;
-  title?: string;
-  type?: TypeOfCrmEnumsEntityType;
-  kind?: TypeOfNodifiEnumKindsPart;
-  onClose: () => void;
+export type AddEntityDrawerContact = {
+  id: string;
+  title: string;
+  subtitles: string[];
 };
 
-export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: AddEntityDrawerProps) => {
-  const { organisation } = useValidatedParams('organisation');
+type AddEntityDrawerProps = {
+  open: boolean;
+  title?: string;
+  type?: TypeOfCrmEnumsEntityType;
+  onClose: () => void;
+  onSearchChange: (filters: GetApplicableEntitySchemaType) => void;
+  onLinkExisting: (contact: AddEntityDrawerContact) => void;
+  contacts: AddEntityDrawerContact[];
+  isLoading: boolean;
+  fetchNextPage?: () => void;
+  hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
+  isMutating?: boolean;
+  getEntityHref?: (contact: AddEntityDrawerContact) => string;
+};
+
+export const AddEntityDrawer = ({
+  open,
+  title,
+  type,
+  onClose,
+  onSearchChange,
+  onLinkExisting,
+  contacts,
+  isLoading,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  isMutating,
+  getEntityHref,
+}: AddEntityDrawerProps) => {
   const [selectedEntity, setSelectedEntity] = useState('');
-  const notifications = useNotifications();
 
   const {
     register,
@@ -73,55 +83,17 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
 
   const { firstName, lastName, phone, email, abn, acn, entityName, entityType } = watch();
 
-  const {
-    items: applicableOrganisations,
-    isPending: isLoadingOrganisations,
-    fetchNextPage: fetchNextPageOrganisations,
-    hasNextPage: hasNextPageOrganisations,
-    isFetchingNextPage: isFetchingNextPageOrganisations,
-  } = useGetApplicableOrganisationsInfinite(
-    organisation,
-    { abn, acn, entityName, entityType },
-    open && type === CrmEnumsEntityType.Organisation,
-    50
-  );
-
-  const {
-    items: applicableIndividuals,
-    isPending: isLoadingIndividuals,
-    fetchNextPage: fetchNextPageIndividuals,
-    hasNextPage: hasNextPageIndividuals,
-    isFetchingNextPage: isFetchingNextPageIndividuals,
-  } = useGetApplicableIndividualsInfinite(
-    organisation,
-    { firstName, lastName, phone, email },
-    open && type === CrmEnumsEntityType.Individual,
-    50
-  );
+  useEffect(() => {
+    onSearchChange({ firstName, lastName, phone, email, abn, acn, entityName, entityType });
+  }, [firstName, lastName, phone, email, abn, acn, entityName, entityType, onSearchChange]);
 
   const fetchNextPageCallback = useCallback(() => {
-    if (type === CrmEnumsEntityType.Organisation) {
-      if (hasNextPageOrganisations && !isFetchingNextPageOrganisations && fetchNextPageOrganisations) {
-        fetchNextPageOrganisations();
-      }
-    } else {
-      if (hasNextPageIndividuals && !isFetchingNextPageIndividuals && fetchNextPageIndividuals) {
-        fetchNextPageIndividuals();
-      }
+    if (hasNextPage && !isFetchingNextPage && fetchNextPage) {
+      fetchNextPage();
     }
-  }, [
-    fetchNextPageIndividuals,
-    fetchNextPageOrganisations,
-    hasNextPageIndividuals,
-    hasNextPageOrganisations,
-    isFetchingNextPageIndividuals,
-    isFetchingNextPageOrganisations,
-    type,
-  ]);
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   const inViewRef = useOnInView((inView) => inView && fetchNextPageCallback());
-
-  const addRelationship = useAddRelationship();
 
   const handleClose = useCallback(() => {
     onClose();
@@ -129,33 +101,11 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
   }, [onClose, setSelectedEntity]);
 
   const handleSave = useCallback(() => {
-    if (!nodeData?.nodeId || !kind) {
-      notifications.addNotification({ title: 'Missing part or kind id', severity: 'error' });
-      return;
+    const selected = contacts.find((c) => c.id === selectedEntity);
+    if (selected) {
+      onLinkExisting(selected);
     }
-    addRelationship.mutate(
-      {
-        organisation,
-        data: {
-          organisationId: type === CrmEnumsEntityType.Organisation ? selectedEntity : undefined,
-          individualId: type === CrmEnumsEntityType.Individual ? selectedEntity : undefined,
-          parentId: nodeData.nodeId,
-          kind,
-        },
-      },
-      {
-        onSuccess: () => {
-          handleClose();
-        },
-        onError: () => notifications.addNotification({ title: 'Error adding relationship', severity: 'error' }),
-      }
-    );
-  }, [selectedEntity, nodeData?.nodeId, kind, addRelationship, organisation, type, handleClose, notifications]);
-
-  const getEntityData = useMemo(
-    () => (type === CrmEnumsEntityType.Organisation ? applicableOrganisations : applicableIndividuals),
-    [type, applicableOrganisations, applicableIndividuals]
-  );
+  }, [selectedEntity, contacts, onLinkExisting]);
 
   const entityTypeOptions = useMemo(
     () =>
@@ -163,21 +113,6 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
         .map(([label, value]) => ({ value, label }))
         .filter((option) => option.value !== NodifiEnumKindsBusiness.Business),
     []
-  );
-
-  const isLoadingEntities = useMemo(
-    () => (type === CrmEnumsEntityType.Organisation ? isLoadingOrganisations : isLoadingIndividuals),
-    [isLoadingOrganisations, isLoadingIndividuals, type]
-  );
-
-  const isFetchingNextPage = useMemo(
-    () => (type === CrmEnumsEntityType.Organisation ? isFetchingNextPageOrganisations : isFetchingNextPageIndividuals),
-    [isFetchingNextPageOrganisations, isFetchingNextPageIndividuals, type]
-  );
-
-  const hasNextPage = useMemo(
-    () => (type === CrmEnumsEntityType.Organisation ? hasNextPageOrganisations : hasNextPageIndividuals),
-    [hasNextPageOrganisations, hasNextPageIndividuals, type]
   );
 
   return (
@@ -191,8 +126,8 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
         buttonProps: {
           startIcon: <LinkIcon />,
           variant: 'contained',
-          disabled: !selectedEntity || addRelationship.isPending,
-          loading: addRelationship.isPending,
+          disabled: !selectedEntity || isMutating,
+          loading: isMutating,
         },
       }}
       secondaryAction={{
@@ -297,14 +232,14 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
         </Stack>
         <Divider />
         <Stack flexGrow={1} overflow={'auto'}>
-          {isLoadingEntities && (
+          {isLoading && (
             <Stack sx={{ px: 3, py: 4 }} alignItems={'center'} justifyContent={'center'}>
               <CircularProgress />
             </Stack>
           )}
-          {!isLoadingEntities &&
-            getEntityData?.map((item, index) => (
-              <ListItem key={item.id} dense divider={index !== getEntityData?.length - 1} sx={{ pl: 0 }}>
+          {!isLoading &&
+            contacts?.map((item, index) => (
+              <ListItem key={item.id} dense divider={index !== contacts?.length - 1} sx={{ pl: 0 }}>
                 <ListItemButton onClick={() => setSelectedEntity(item.id)} disableRipple>
                   <ListItemIcon sx={{ minWidth: 60, alignSelf: 'center', justifyContent: 'center' }}>
                     <Radio edge="start" checked={selectedEntity === item.id} tabIndex={-1} />
@@ -317,23 +252,21 @@ export const AddEntityDrawer = ({ open, title, type, onClose, nodeData, kind }: 
                       {item.subtitles.join(' • ')}
                     </Typography>
                   </ListItemText>
-                  <IconButton
-                    disabled={isLoadingEntities}
-                    size="small"
-                    target="_blank"
-                    onClick={(e) => e.stopPropagation()}
-                    href={
-                      type === CrmEnumsEntityType.Organisation
-                        ? organisationsPaths.organisations.organisation.home.href(item.id)
-                        : individualsPaths.individuals.individual.home.href(item.id)
-                    }
-                  >
-                    <OpenInNew color="info" fontSize="inherit" />
-                  </IconButton>
+                  {getEntityHref && (
+                    <IconButton
+                      disabled={isLoading}
+                      size="small"
+                      target="_blank"
+                      onClick={(e) => e.stopPropagation()}
+                      href={getEntityHref(item)}
+                    >
+                      <OpenInNew color="info" fontSize="inherit" />
+                    </IconButton>
+                  )}
                 </ListItemButton>
               </ListItem>
             ))}
-          {!isLoadingEntities && !getEntityData?.length && (
+          {!isLoading && !contacts?.length && (
             <Stack sx={{ px: 3, py: 4 }} alignItems={'center'}>
               <Typography color={'text.secondary'}>No results returned.</Typography>
             </Stack>

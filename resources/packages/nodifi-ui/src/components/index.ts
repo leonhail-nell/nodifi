@@ -681,11 +681,12 @@ export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerConten
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { AddConnectionDrawer } from './Organisations/AddConnectionDrawer/AddConnectionDrawer.component';
-export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
+export { AddEntityDrawer, type AddEntityDrawerContact } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';
 export { ArchiveOrganisationDialog } from './Organisations/ArchiveOrganisationDialog.component';
 export { BulkEditOrganisationsDialog } from './Organisations/BulkEditOrganisationsDialog.component';
 export { CreateOrganisationForm } from './Organisations/CreateOrganisationForm.component';
+export { CrmAddEntityDrawerContainer } from './Organisations/CrmAddEntityDrawerContainer.component';
 export { DuplicateOrganisationList } from './Organisations/DuplicateOrganisationList.component';
 export { EditOrganisationDetailsForm } from './Organisations/EditOrganisationDetailsForm.component';
 export { EntityStructure } from './Organisations/EntityStructure/EntityStructure.component';
