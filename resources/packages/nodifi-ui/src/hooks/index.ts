@@ -10,6 +10,7 @@ export { useUpdateTopSixLenders } from './AccountSettings/useUpdateTopSixLenders
 export { useUploadLogo } from './AccountSettings/useUploadLogo';
 export { useApiValidationErrors } from './useApiValidationErrors';
 export { useLoaderData } from './useLoaderData';
+export { useLocalStorage } from './useLocalStorage';
 export { usePortalTheme } from './usePortalTheme';
 export { useRouteHandle } from './useRouteHandle';
 export { useRouteLoaderData } from './useRouteLoaderData';

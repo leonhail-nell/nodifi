@@ -4,8 +4,9 @@ import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType } from '@nodifi/types';
+import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { marked } from 'marked';
-import { useState } from 'react';
+import { useLocalStorage } from '../../../hooks';
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
@@ -13,8 +14,14 @@ import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
 
-export const EnquirySummaryContent = ({ summary }: { summary?: App.Crm.Deals.Data.Responses.EnquirySummaryData }) => {
-  const [expanded, setExpanded] = useState(true);
+export const EnquirySummaryContent = ({
+  summary,
+  application,
+}: {
+  summary?: App.Crm.Deals.Data.Responses.EnquirySummaryData;
+  application: string;
+}) => {
+  const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
 
   return (
     <Stack spacing={2}>

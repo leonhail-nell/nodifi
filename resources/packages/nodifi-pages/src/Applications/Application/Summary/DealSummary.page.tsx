@@ -24,7 +24,7 @@ const DealSummary = () => {
       </PageHeader>
 
       <PageContent>
-        <SummaryContent summary={summary} />
+        <SummaryContent summary={summary} application={application} />
       </PageContent>
     </PageContainer>
   );

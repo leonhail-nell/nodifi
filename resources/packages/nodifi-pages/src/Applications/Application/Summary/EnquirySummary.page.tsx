@@ -9,11 +9,11 @@ import {
   PageHeader,
   useEnquirySummary,
   useModal,
+  useValidatedParams,
 } from '@nodifi/ui';
-import { useParams } from 'react-router-dom';
 
 const EnquirySummary = () => {
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { data } = useEnquirySummary({ application });
 
   const [openEnquiryDrawer] = useModal(Modal.EditEnquirySummaryDrawer);
@@ -37,7 +37,7 @@ const EnquirySummary = () => {
       </PageHeader>
 
       <PageContent spacing={2}>
-        <EnquirySummaryContent summary={data} />
+        <EnquirySummaryContent summary={data} application={application} />
       </PageContent>
 
       <EditEnquirySummaryDrawer />

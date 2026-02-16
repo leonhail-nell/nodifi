@@ -91,6 +91,7 @@ export { addExistingBusiness, addExistingPerson, addNewBusiness, addNewPerson } 
 export { handleChangeSearchTerm } from './security';
 export { simpleFuzzyMatch } from './simpleFuzzyMatch';
 export { addExistingSpv, addSpv } from './spv';
+export { CrmSummaryPageUnlinkedApplicantExpansion } from './storageKeys';
 export { toIsoDate } from './toIsoDate';
 export { toPascalCase } from './toPascalCase';
 export { totalExpenses } from './totalExpenses';

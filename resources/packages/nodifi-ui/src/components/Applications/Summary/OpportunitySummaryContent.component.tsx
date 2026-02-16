@@ -12,11 +12,13 @@ import {
   NodifiEnumValuesFrequency,
 } from '@nodifi/types';
 import { fromIsoDate } from '@nodifi/utils';
+import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { format } from 'date-fns';
 import { marked } from 'marked';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { DateFormat, Modal } from '../../../constants';
 import { useModal, useUpdateOpportunitySummary } from '../../../hooks';
+import { useLocalStorage } from '../../../hooks/useLocalStorage';
 import { EditConditionsSchemaType } from '../../../schemas';
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
@@ -35,7 +37,7 @@ interface OpportunitySummaryContentProps {
 
 export const OpportunitySummaryContent = ({ application, summary }: OpportunitySummaryContentProps) => {
   const [openEditConditionsDrawer, closeEditConditionsDrawer] = useModal(Modal.EditConditionsDrawer);
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
   const { mutate: updateConditions, isPending: isSavingConditions } = useUpdateOpportunitySummary();
 
   const handleSaveConditions = (data: EditConditionsSchemaType) => {

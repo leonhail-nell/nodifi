@@ -5,10 +5,12 @@ import { IconButton, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumApplicantType, NodifiEnumValuesFrequency } from '@nodifi/types';
 import { fromIsoDate } from '@nodifi/utils';
+import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { DateFormat } from '../../../constants';
+import { useLocalStorage } from '../../../hooks/useLocalStorage';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
@@ -20,10 +22,11 @@ import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
 
 interface SummaryContentProps {
   summary?: App.Crm.Deals.Data.Responses.DealSummaryData;
+  application: string;
 }
 
-export const SummaryContent = ({ summary }: SummaryContentProps) => {
-  const [expanded, setExpanded] = useState(true);
+export const SummaryContent = ({ summary, application }: SummaryContentProps) => {
+  const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
 
   const formatDate = useCallback((date: string | null | undefined) => {
     const parsed = fromIsoDate(date ?? null);
