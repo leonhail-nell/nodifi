@@ -5,7 +5,8 @@ import { deals } from '@nodifi/paths/shared/deals.paths';
 import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
-import { formatAbnAcn, formatPhoneWithPattern } from '@nodifi/utils';
+import { NodifiEnumKindsBusiness } from '@nodifi/types';
+import { formatAbnAcn, formatPhoneWithPattern, getKindById } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
@@ -79,7 +80,7 @@ export const DetailsPageTitle = () => {
       [organisations.organisations.path]: {
         title: organisationData?.displayName || '',
         subtitle: [
-          organisationData?.legalEntityName,
+          getKindById(NodifiEnumKindsBusiness, organisationData?.organisationType).name,
           formatAbnAcn(organisationData?.abn),
           formatAbnAcn(organisationData?.acn),
         ]
