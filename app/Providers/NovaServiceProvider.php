@@ -206,6 +206,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             MenuItem::resource(Rates\LibertyCommercialBaseRate::class)->name('Liberty Commercial'),
             MenuItem::resource(Rates\MetroBaseRate::class)->name('Metro'),
             MenuItem::resource(Rates\MetroConsumerBaseRate::class)->name('Metro Consumer'),
+            MenuItem::resource(Rates\MoneyTechCommercialBaseRate::class)->name('Money Tech'),
             MenuItem::resource(Rates\MorrisBaseRate::class)->name('Morris'),
             MenuItem::resource(Rates\NowFinanceBaseRate::class)->name('Now Finance'),
             MenuItem::resource(Rates\PepperBaseRate::class)->name('Pepper'),

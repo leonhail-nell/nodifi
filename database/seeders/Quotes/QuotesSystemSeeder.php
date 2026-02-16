@@ -51,6 +51,7 @@ class QuotesSystemSeeder extends Seeder
         $this->call(MetroBaseRatesTableSeeder::class);
         $this->call(MetroBrokerageLoadingTableSeeder::class);
         $this->call(MetroConsumerRatesTableSeeder::class);
+        $this->call(MoneyTechCommercialBaseRateTableSeeder::class);
         $this->call(MorrisBaseRatesTableSeeder::class);
         $this->call(NowFinanceBaseRatesTableSeeder::class);
         $this->call(PepperAllowableResidualsTableSeeder::class);

@@ -542,6 +542,14 @@ class QuoteLendersTableSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'id' => 71,
+                'name' => 'Money Tech Commercial',
+                'logo_class' => 'lender-logo-money-tech',
+                'sf_lender_name' => 'Money Tech',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ]);
     }
 }
