@@ -1,10 +1,11 @@
 import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import {
   AddKeyContactDrawer,
   ApplicationsTable,
+  DateFormat,
   DeleteDialog,
   ExpandableContent,
   IconTile,
@@ -28,8 +29,7 @@ import {
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
-import { marked } from 'marked';
-
+import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 
 const Home = () => {
@@ -159,17 +159,17 @@ const Home = () => {
               Other Business Information
             </Typography>
             <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 2 }}>
-              <KeyValue keyText={'ABN Registered Date'} valueText={organisationData?.abnRegistrationDate} />
-              <KeyValue keyText={'GST Registered Date'} valueText={organisationData?.gstRegistrationDate} />
+              <KeyValue
+                keyText={'ABN Registered Date'}
+                valueText={format(organisationData?.abnRegistrationDate ?? '', DateFormat.DAY_MONTH_YEAR)}
+              />
+              <KeyValue
+                keyText={'GST Registered Date'}
+                valueText={format(organisationData?.gstRegistrationDate ?? '', DateFormat.DAY_MONTH_YEAR)}
+              />
             </LayoutGrid>
           </Stack>
-          <ExpandableContent label="Business Background">
-            <Box
-              dangerouslySetInnerHTML={{
-                __html: marked.parse(organisationData?.businessBackground ?? ''),
-              }}
-            />
-          </ExpandableContent>
+          <ExpandableContent label="Business Background" content={organisationData?.businessBackground} />
           {organisationData && (
             <KeyContactsTable
               contacts={organisationData.keyContacts}

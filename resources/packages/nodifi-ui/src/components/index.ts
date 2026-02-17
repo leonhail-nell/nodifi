@@ -679,7 +679,6 @@ export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
-export { OrganisationEntityDetailsContent } from './NewCRM/Organisations/OrganisationEntityDetailsContent.component';
 export { AddConnectionDrawer } from './Organisations/AddConnectionDrawer/AddConnectionDrawer.component';
 export { AddEntityDrawer, type AddEntityDrawerContact } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';

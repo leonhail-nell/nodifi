@@ -1,21 +1,32 @@
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Box, Button, Collapse, Stack, Typography } from '@mui/material';
-import { ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { marked } from 'marked';
+import { ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useWindowSize } from '../../hooks';
 
 interface ExpandableContentProps {
   label?: string;
-  children?: ReactNode;
+  content: ReactNode | string;
   maxLines?: number;
 }
 
-export const ExpandableContent = ({ label, children, maxLines = 5 }: ExpandableContentProps) => {
+export const ExpandableContent = ({ label, content, maxLines = 5 }: ExpandableContentProps) => {
   const [expanded, setExpanded] = useState(false);
   const [showButton, setShowButton] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const { width: windowWidth } = useWindowSize();
 
   const lineHeight = 1.4;
+
+  const hasVisibleContent = useMemo(() => {
+    if (typeof content === 'string') {
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = content;
+      return tempDiv.textContent.trim().length > 0;
+    }
+
+    return true;
+  }, [content]);
 
   useLayoutEffect(() => {
     if (contentRef.current) {
@@ -26,9 +37,9 @@ export const ExpandableContent = ({ label, children, maxLines = 5 }: ExpandableC
       // Add a small buffer (e.g., 2px) to account for rounding issues
       setShowButton(element.scrollHeight > threshold + 2);
     }
-  }, [children, maxLines, windowWidth]);
+  }, [maxLines, windowWidth]);
 
-  if (!children) return null;
+  if (!content || !hasVisibleContent) return null;
 
   return (
     <Stack spacing={1}>
@@ -44,14 +55,22 @@ export const ExpandableContent = ({ label, children, maxLines = 5 }: ExpandableC
         }}
       >
         <Collapse in={expanded} collapsedSize={`${maxLines * lineHeight}em`} timeout="auto" sx={{ overflow: 'hidden' }}>
-          <Box
+          <Stack
             ref={contentRef}
             sx={{
               'p, div': { margin: 0, wordBreak: 'break-word' },
             }}
           >
-            {children}
-          </Box>
+            {typeof content === 'string' ? (
+              <Box
+                dangerouslySetInnerHTML={{
+                  __html: marked.parse(content),
+                }}
+              />
+            ) : (
+              content
+            )}
+          </Stack>
         </Collapse>
       </Box>
       {showButton && (
