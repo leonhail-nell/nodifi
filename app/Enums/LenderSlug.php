@@ -55,6 +55,8 @@ enum LenderSlug: string
 
     case BankOfQueenslandEquipmentFinance = 'boq-ef';
 
+    case BankOfQueenslandSpecialist = 'boq-specialist';
+
     case BankSa = 'bank-sa';
 
     case BankWest = 'bank-west';
