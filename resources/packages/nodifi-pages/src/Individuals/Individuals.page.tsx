@@ -64,13 +64,12 @@ const Individuals = () => {
                       onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}
                       sx={
                         isFilterSidebarOpen
-                          ? {
-                              backgroundColor: 'success.main',
-                              color: 'success.contrastText',
-                              '&:hover': {
-                                backgroundColor: 'success.dark',
+                          ? (theme) => ({
+                              backgroundColor: theme.palette.success.lighter,
+                              '.MuiSvgIcon-root': {
+                                fill: theme.palette.success.main,
                               },
-                            }
+                            })
                           : undefined
                       }
                     >
