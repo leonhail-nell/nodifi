@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Data\Responses;
 
 use App\Data\Data;
+use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -15,10 +16,9 @@ class OrganisationRowData extends Data
     public function __construct(
         public string $id,
         public string $name,
-        public string $primaryContact,
+        /** @var string[] $primaryContacts */
+        public array $primaryContacts,
         public string $type,
-        /** @var \App\Crm\Enums\TaggedRole[] $roles */
-        public array $roles,
         public bool $isArchived,
         public ?CarbonInterface $createdAt,
         public ?CarbonInterface $updatedAt,
@@ -32,9 +32,12 @@ class OrganisationRowData extends Data
         return new self(
             id: $organisation->id,
             name: $organisation->display_name,
-            primaryContact: '',
+            primaryContacts: $organisation
+                ->primary_contacts
+                ->map(fn (Individual $individual) => $individual->display_name)
+                ->values()
+                ->all(),
             type: $organisation->display_type,
-            roles: $organisation->roles->all(),
             isArchived: $organisation->isArchived(),
             createdAt: $organisation->created_at,
             updatedAt: $organisation->updated_at,

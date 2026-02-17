@@ -21,6 +21,8 @@ use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
+use App\Nodifi\Support\PartTree\PartGroup;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -54,6 +56,7 @@ class Organisation extends Model
 
     use HasScratchpad;
     use HasSnowflakes;
+    use InteractsWithPartTree;
     use LogsActivity;
     use SoftDeletes;
 
@@ -366,5 +369,24 @@ class Organisation extends Model
             $this->introducerGroup?->usesAfx() => IntroducerAgreementType::AFX,
             default => IntroducerAgreementType::tryFromNull($value),
         });
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Models\Crm\Individual>, never>
+     */
+    protected function primaryContacts(): Attribute
+    {
+        return Attribute::get(fn () => self::childPartsForModel($this)
+            ->filter(fn (Part $part) => $part->hasKind(...PartGroup::primaryContacts()))
+            ->filter(fn (Part $part) => $part->child instanceof Individual)
+            ->filter(fn (Part $child) => $child->priority === 1)
+            ->map(function (Part $part) {
+                /** @var \App\Models\Crm\Individual $child */
+                $child = $part->child;
+
+                return $child;
+            })
+            ->values()
+        );
     }
 }

@@ -1,7 +1,7 @@
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { t } from '@nodifi/i18n';
-import { CrmEnumsTaggedRole, NodifiEnumKindsBusiness } from '@nodifi/types';
+import { NodifiEnumKindsBusiness } from '@nodifi/types';
 import { useQueryStates } from 'nuqs';
 import { useCallback, useMemo, useState } from 'react';
 import { DateFormat } from '../../../constants';
@@ -34,11 +34,6 @@ const entityTypeOptions = [
   { id: NodifiEnumKindsBusiness.Trust, label: t(NodifiEnumKindsBusiness.Trust, { ns: 'kinds' }) },
 ];
 
-const roleOptions = Object.values(CrmEnumsTaggedRole).map((v) => ({
-  id: v,
-  label: v,
-}));
-
 export const OrganisationsFilterSidebar = ({ isOpen, onOpenChange, errors }: OrganisationsFilterSidebarProps) => {
   const [inputValue, setInputValue] = useState('');
   const debounced = useDebounce(inputValue, 200);
@@ -59,20 +54,10 @@ export const OrganisationsFilterSidebar = ({ isOpen, onOpenChange, errors }: Org
     });
   }, [filters.entityType]);
 
-  const roleValue = useMemo(() => {
-    if (!filters.role) return [];
-
-    return filters.role.map((opt) => {
-      const match = roleOptions.find((ro) => ro.id === opt.id);
-      return match || opt;
-    });
-  }, [filters.role]);
-
   const handleClearFilters = useCallback(() => {
     setFilters({
       primaryContact: null,
       entityType: null,
-      role: null,
       createdFrom: null,
       createdTo: null,
       showArchived: null,
@@ -116,6 +101,7 @@ export const OrganisationsFilterSidebar = ({ isOpen, onOpenChange, errors }: Org
             filterOptions={(x) => x}
             isOptionEqualToValue={(option, value) => option.id === value.id}
             getOptionLabel={(option) => option.label}
+            getOptionKey={(option) => option.id}
             renderInput={(params) => <TextField {...params} error={!!fieldError} />}
             slotProps={{ chip: { size: 'small' } }}
             selectOnFocus
@@ -140,32 +126,6 @@ export const OrganisationsFilterSidebar = ({ isOpen, onOpenChange, errors }: Org
             }}
             disableCloseOnSelect
             options={entityTypeOptions}
-            isOptionEqualToValue={(option, value) => option.id === value.id}
-            getOptionLabel={(option) => option.label}
-            renderInput={(params) => <TextField {...params} error={!!fieldError} />}
-            slotProps={{ chip: { size: 'small' } }}
-            selectOnFocus
-            filterSelectedOptions
-            limitTags={2}
-          />
-        )}
-      />
-
-      <FieldWrapper
-        fieldId={'role-filter'}
-        label={'Role'}
-        error={!!errors?.role}
-        errorMessage={errors?.role}
-        renderField={(fieldError, id) => (
-          <Autocomplete
-            id={id}
-            multiple={true}
-            value={roleValue}
-            onChange={(_, v) => {
-              setFilters({ role: v.length > 0 ? v : null });
-            }}
-            disableCloseOnSelect
-            options={roleOptions}
             isOptionEqualToValue={(option, value) => option.id === value.id}
             getOptionLabel={(option) => option.label}
             renderInput={(params) => <TextField {...params} error={!!fieldError} />}

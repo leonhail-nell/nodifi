@@ -93,7 +93,7 @@ final readonly class GetIndividualsController
                     fn (Builder $query) => $query->where('created_at', '<=', $request->date('createdTo'))
                 )
                 ->when(
-                    $request->has('filter'),
+                    $request->has('filter') && filled($request->input('filter')),
                     fn (Builder $query) => $query->where(
                         fn (Builder $query) => $query
                             ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')

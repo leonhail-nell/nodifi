@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Enums\TrustType;
+use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -596,6 +598,197 @@ it('requires order when sort is provided', function () {
 
     getJson(route('api.v2.organisations.index', [
         'sort' => 'name',
+    ]))
+        ->assertUnprocessable();
+});
+
+it('filters organisations by primary contact', function () {
+    $broker = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $broker->defaultGroupOrFail();
+
+    $individual = Individual::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $orgWithContact = Organisation::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['legal_name' => 'With Contact']);
+
+    // Org without contact
+    Organisation::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['legal_name' => 'Without Contact']);
+
+    AddCrmPart::make($brokerGroup)
+        ->add($individual)
+        ->to($orgWithContact)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    actingAs($broker);
+
+    getJson(route('api.v2.organisations.index', [
+        'primaryContact' => [$individual->id],
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($orgWithContact->id)
+            ->data->{0}->name->toBe('With Contact')
+        );
+});
+
+it('filters organisations by multiple primary contacts', function () {
+    $broker = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $broker->defaultGroupOrFail();
+
+    $individualA = Individual::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $individualB = Individual::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $orgA = Organisation::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['legal_name' => 'Org A']);
+
+    $orgB = Organisation::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['legal_name' => 'Org B']);
+
+    // Org without any contact
+    Organisation::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['legal_name' => 'Org C']);
+
+    AddCrmPart::make($brokerGroup)
+        ->add($individualA)
+        ->to($orgA)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    AddCrmPart::make($brokerGroup)
+        ->add($individualB)
+        ->to($orgA)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    AddCrmPart::make($brokerGroup)
+        ->add($individualA)
+        ->to($orgB)
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    actingAs($broker);
+
+    getJson(route('api.v2.organisations.index', [
+        'primaryContact' => [$individualA->id, $individualB->id],
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(2)
+            ->data->{0}->id->toBe($orgA->id)
+            ->data->{0}->name->toBe('Org A')
+            ->data->{1}->id->toBe($orgB->id)
+            ->data->{1}->name->toBe('Org B')
+        );
+});
+
+it('does not filter by primary contact when the parameter is empty', function () {
+    $broker = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($broker->defaultGroup)
+        ->count(3)
+        ->create();
+
+    actingAs($broker);
+
+    getJson(route('api.v2.organisations.index', [
+        'primaryContact' => [],
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(3)
+        );
+});
+
+it('does not match organisations where the individual is linked with a non-primary-contact kind', function () {
+    $broker = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $broker->defaultGroup;
+
+    $individual = Individual::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $org = Organisation::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['legal_name' => 'Org With Director']);
+
+    AddCrmPart::make($brokerGroup)
+        ->add($individual)
+        ->to($org)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    actingAs($broker);
+
+    getJson(route('api.v2.organisations.index', [
+        'primaryContact' => [$individual->id],
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(0)
+        );
+});
+
+it('validates that primary contact IDs belong to the user\'s broker group', function () {
+    $broker = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $otherBroker = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $otherIndividual = Individual::factory()
+        ->ownedBy($otherBroker)
+        ->ownedByBrokerGroup($otherBroker->defaultGroup)
+        ->create();
+
+    actingAs($broker);
+
+    getJson(route('api.v2.organisations.index', [
+        'primaryContact' => [$otherIndividual->id],
     ]))
         ->assertUnprocessable();
 });

@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Http\Controllers;
 
 use App\Crm\Enums\ListViewOption;
-use App\Crm\Enums\TaggedRole;
 use App\Crm\Organisations\Data\Responses\OrganisationRowData;
 use App\Crm\Organisations\Http\Requests\GetOrganisationsRequest;
+use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
-use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\PartTree\PartGroup;
 use Illuminate\Database\Eloquent\Builder;
 use Spatie\Activitylog\Models\Activity;
 
@@ -41,18 +41,6 @@ class GetOrganisationsController
                     fn ($query) => $query->whereIn('kind_id', $request->array('entityType'))
                 )
                 ->when(
-                    $request->collect('role')->has(TaggedRole::Client->value),
-                    fn ($query) => $query->whereHas(
-                        'businesses',
-                        fn ($query) => $query
-                            ->whereHas(
-                                'parentParts',
-                                fn ($query) => $query
-                                    ->where('kind_id', Kinds\Part::applicant())
-                            )
-                    )
-                )
-                ->when(
                     $view->isRecentlyViewed(),
                     function (Builder $query) use ($user) {
                         $recentlyViewedIds = Activity::query()
@@ -74,6 +62,12 @@ class GetOrganisationsController
                     }
                 )
                 ->when(
+                    $view->isAllIntroducers(),
+                    fn (Builder $query) => $query->whereHas('introducerGroup', fn (Builder $query) => $query
+                        ->where('active', true)
+                    )
+                )
+                ->when(
                     $request->has('filter'),
                     fn ($query) => $query->where(
                         fn ($query) => $query
@@ -85,16 +79,16 @@ class GetOrganisationsController
                             )
                     )
                 )
-
-                // TODO: Add filtering by "Primary Contact" once the part tree
-                // is in place.
-
-                // TODO: Add filtering by "Supplier" once the contacts
-                // relationship is in place.
-
-                // TODO: Add filtering by "Introducer" once the introducer
-                // relationship is in place.
-
+                ->when(
+                    $request->has('primaryContact') && $request->collect('primaryContact')->isNotEmpty(),
+                    fn ($query) => $query->whereHas(
+                        'childParts',
+                        fn (Builder $query) => $query
+                            ->where('child_partable_type', new Individual()->getMorphClass())
+                            ->whereIn('child_partable_id', $request->collect('primaryContact'))
+                            ->whereIn('kind_id', collect(PartGroup::primaryContacts())->map(fn ($group) => $group->value))
+                    )
+                )
                 ->when(
                     $request->has('sort'),
                     function (Builder $query) use ($request) {

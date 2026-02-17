@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Http\Requests;
 
 use App\Crm\Enums\ListViewOption;
-use App\Crm\Enums\TaggedRole;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Http\Requests\Concerns\Sortable;
 use App\Http\Requests\Contracts\HasPagination;
 use App\Http\Requests\Contracts\HasSorting;
+use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Kinds;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
@@ -52,15 +52,13 @@ class GetOrganisationsRequest extends FormRequest implements HasPagination, HasS
             ],
             'primaryContact' => [
                 'nullable',
-                'string',
-            ],
-            'role' => [
-                'nullable',
                 'array',
+                Rule::exists(Individual::class, 'id')
+                    ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
             ],
-            'role.*' => [
+            'primaryContact.*' => [
                 'nullable',
-                Rule::enum(TaggedRole::class),
+                'numeric',
             ],
             ...$this->paginationRules(),
             ...$this->sortingRules(),

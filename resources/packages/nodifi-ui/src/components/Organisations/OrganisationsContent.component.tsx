@@ -1,10 +1,8 @@
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
-import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
-import { formatAcn } from '@nodifi/utils';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { createColumnHelper, type ColumnDef, type OnChangeFn, type SortingState } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -63,7 +61,6 @@ export const OrganisationsContent = ({
     useState<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.OrganisationRowData>();
   const [openArchiveDialog] = useModal(Modal.ArchiveOrganisationDialog);
-  const [openBulkEditDialog] = useModal(Modal.BulkEditOrganisationsDialog);
   const { ref: inViewRef, inView } = useInView();
 
   const bulkArchiveMutation = useBulkArchiveOrganisations();
@@ -113,14 +110,12 @@ export const OrganisationsContent = ({
     );
   }, [selectedOrganisations, bulkArchiveMutation, notifications]);
 
-  const handleBulkEdit = useCallback(() => {
-    openBulkEditDialog();
-  }, [openBulkEditDialog]);
-
   const handleBulkEditSuccess = useCallback(() => {
     setSelectedOrganisations([]);
     setSelectAll(false);
   }, []);
+
+  const formatPrimaryContacts = (contacts: string[]) => contacts.join(', ');
 
   useEffect(() => {
     if (inView && hasNextPage && !isFetchingNextPage) {
@@ -140,29 +135,15 @@ export const OrganisationsContent = ({
           textOverflow: true,
         },
       }),
-      columnHelper.accessor('primaryContact', {
+      columnHelper.accessor('primaryContacts', {
         header: 'Primary Contacts',
         size: 200,
+        cell: ({ row }) => <Typography noWrap>{formatPrimaryContacts(row.original.primaryContacts)}</Typography>,
       }),
       columnHelper.accessor('type', {
         id: 'type',
         header: 'Type',
         size: 150,
-      }),
-      columnHelper.accessor('acn', {
-        header: 'ACN',
-        size: 130,
-        cell: ({ row }) => (
-          <Typography variant="small" noWrap>
-            {row.original.acn ? formatAcn(row.original.acn) : '-'}
-          </Typography>
-        ),
-      }),
-      columnHelper.accessor('roles', {
-        id: 'Role',
-        header: 'Role',
-        size: 200,
-        cell: ({ row }) => <Typography>{row.original.roles.join(',')}</Typography>,
       }),
       columnHelper.accessor('createdAt', {
         header: 'Created',
@@ -220,6 +201,11 @@ export const OrganisationsContent = ({
           onSearch={handleSearch}
           view={view}
           onViewChange={onViewChange}
+          viewOptions={[
+            CrmEnumsListViewOption.RecentlyViewed,
+            CrmEnumsListViewOption.All,
+            CrmEnumsListViewOption.AllIntroducers,
+          ]}
         />
       )}
 
@@ -246,16 +232,6 @@ export const OrganisationsContent = ({
 
       {selectedOrganisations.length > 0 && (
         <TableActions
-          primaryAction={{
-            text: 'Edit',
-            onClick: handleBulkEdit,
-            buttonProps: {
-              variant: 'light',
-              color: 'primary',
-              disabled: !hasSelection,
-              startIcon: <EditOutlinedIcon />,
-            },
-          }}
           secondaryAction={{
             text: 'Archive',
             onClick: handleBulkArchive,
