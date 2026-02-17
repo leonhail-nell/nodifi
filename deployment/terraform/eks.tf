@@ -44,10 +44,19 @@ data "aws_security_group" "rds_security_group" {
   name = format("%s-rds-primary", var.environment)
 }
 
+locals {
+  environment = {
+    stg  = "staging"
+    prod = "production"
+  }
+}
+
 data "aws_security_group" "eks_security_group" {
   count = contains(["stg", "prod"], var.environment) ? 1 : 0
 
-  id = var.eks_node_security_group_id
+  tags = {
+    Name = format("nodifi-%s-eks-node", lookup(local.environment, var.environment, var.environment))
+  }
 }
 
 data "aws_security_group" "redis_security_group" {
