@@ -72,10 +72,6 @@ export const parseAsSortField = (sortFieldMap: Record<string, string>) =>
     serialize: (value: string) => sortFieldMap[value] ?? value,
   });
 
-/**
- * Parser that stores 'asc'/'desc' in URL but serialises to 1/0 for the backend.
- * Used in filter serializers (API-facing).
- */
 export const parseAsSortOrder = createParser({
   parse: (value: string) => {
     if (value === 'asc' || value === 'desc') return value;

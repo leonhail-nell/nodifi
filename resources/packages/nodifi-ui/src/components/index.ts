@@ -919,6 +919,7 @@ export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createA
 export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
 export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
 export { NodifiTableSearch } from './common/NodifiTable/NodifiTableSearch.component';
+export { parseAsViewOption } from './common/NodifiTable/NodifiTableSearch.config';
 
 // common > icons components
 
