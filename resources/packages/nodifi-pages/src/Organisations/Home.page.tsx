@@ -161,11 +161,19 @@ const Home = () => {
             <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 2 }}>
               <KeyValue
                 keyText={'ABN Registered Date'}
-                valueText={format(organisationData?.abnRegistrationDate ?? '', DateFormat.DAY_MONTH_YEAR)}
+                valueText={
+                  organisationData?.abnRegistrationDate
+                    ? format(organisationData?.abnRegistrationDate, DateFormat.DAY_MONTH_YEAR)
+                    : '-'
+                }
               />
               <KeyValue
                 keyText={'GST Registered Date'}
-                valueText={format(organisationData?.gstRegistrationDate ?? '', DateFormat.DAY_MONTH_YEAR)}
+                valueText={
+                  organisationData?.gstRegistrationDate
+                    ? format(organisationData?.gstRegistrationDate, DateFormat.DAY_MONTH_YEAR)
+                    : '-'
+                }
               />
             </LayoutGrid>
           </Stack>
