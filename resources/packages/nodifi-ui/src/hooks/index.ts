@@ -589,6 +589,7 @@ export { useEmbed } from './useEmbed';
 export { useEquifaxProducts } from './useEquifaxProducts';
 export { useFeatureAccess } from './useFeatureAccess';
 export { useFormulas } from './useFormulas';
+export { useGetPrivateIntroducerGroups } from './useGetPrivateIntroducerGroups';
 export { useGetTheme } from './useGetTheme';
 export {
   useGlassesGuideAutoDetails,

@@ -1,4 +1,4 @@
-import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, AutocompleteRenderOptionState, Stack, TextField, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 import { CreateReferringPartnerFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -8,12 +8,18 @@ interface CreateReferringPartnerFormProps {
   groupListData: App.Data.Groups.GroupListData[];
   groupsFetching: boolean;
   referrersList: App.ReferralHubs.Data.Responses.ReferrerData[];
+  renderGroupOption?: (
+    props: React.HTMLAttributes<HTMLLIElement> & { key: string },
+    option: App.Data.Groups.GroupListData,
+    state: AutocompleteRenderOptionState
+  ) => React.ReactNode;
 }
 
 export const CreateReferringPartnerForm = ({
   groupListData,
   groupsFetching = false,
   referrersList,
+  renderGroupOption,
 }: CreateReferringPartnerFormProps) => {
   const {
     control,
@@ -48,6 +54,7 @@ export const CreateReferringPartnerForm = ({
                   }}
                   {...field}
                   renderInput={(params) => <TextField {...params} inputRef={ref} error={error} />}
+                  {...(renderGroupOption ? { renderOption: renderGroupOption } : {})}
                 />
               )}
             />

@@ -69,6 +69,11 @@ export const nodifiPortalPaths = createPaths({
       path: 'wizard',
       href: () => '/new-referral/wizard' as const,
     },
+
+    privateIntroducer: {
+      path: 'private-introducer',
+      href: () => '/new-referral/private-introducer' as const,
+    },
   },
   reportIncident: {
     path: 'report-incident',
