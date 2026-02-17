@@ -1,0 +1,740 @@
+<?php
+
+declare(strict_types=1);
+
+use App\ApplicationForms\Actions\GetAvailableEntityStructureOrganisations;
+use App\ApplicationForms\Enums\OrganisationType;
+use App\Enums\Crm;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Group;
+use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Illuminate\Support\Collection;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $this->actor->default_group_id,
+    ]);
+
+    $this->action = app(GetAvailableEntityStructureOrganisations::class);
+});
+
+it('returns a collection of businesses for non-newcrm groups', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Acme Corp',
+            'abn_number' => '12345678901',
+            'acn_number' => '123456789',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+    );
+
+    expect($result)
+        ->toBeInstanceOf(Collection::class)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->toBeInstanceOf(Business::class)
+        ->business_legal_name->toBe('Acme Corp')
+        ->abn_number->toBe('12345678901')
+        ->acn_number->toBe('123456789');
+});
+
+it('excludes businesses without a kind_id', function () {
+    Business::factory()
+        ->for($this->application)
+        ->create(['kind_id' => null]);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Valid Corp']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Valid Corp');
+});
+
+it('returns a collection of stdClass rows for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create([
+            'legal_name' => 'CRM Organisation Pty Ltd',
+            'abn' => '98765432101',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application,
+        brokerGroup: $group->refresh(),
+    );
+
+    expect($result)
+        ->toBeInstanceOf(Collection::class)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->toBeInstanceOf(stdClass::class)
+        ->entity_type->toBe(OrganisationType::Organisation->value)
+        ->name->toBe('CRM Organisation Pty Ltd');
+});
+
+it('does not return organisations for non-newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::MyCRM])->save();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    expect($this->action->__invoke(
+        application: $this->application,
+        brokerGroup: $group->refresh(),
+    ))->toHaveCount(0);
+});
+
+it('combines organisations and businesses for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'App Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'CRM Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->entity_type->toBe(OrganisationType::Business->value),
+            fn ($item) => $item->entity_type->toBe(OrganisationType::Organisation->value),
+        );
+});
+
+it('excludes archived organisations', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'legal_name' => 'Active Org',
+            'archived_at' => null,
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->archived()
+        ->create(['legal_name' => 'Archived Org']);
+
+    $result = $this->action->__invoke(
+        application: $this->application,
+        brokerGroup: $group->refresh(),
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->name->toBe('Active Org');
+});
+
+it('only returns organisations owned by the application group', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $otherGroup = Group::factory()->newcrm()->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['legal_name' => 'Owned']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($otherGroup)
+        ->create(['legal_name' => 'Not Owned']);
+
+    $result = $this->action->__invoke(
+        application: $this->application,
+        brokerGroup: $group->refresh(),
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->name->toBe('Owned');
+});
+
+it('does not duplicate when an organisation is linked to an application business', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create([
+            'legal_name' => 'Linked Org',
+        ]);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Linked Business',
+            'organisation_id' => $organisation->id,
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->entity_type->toBe(OrganisationType::Organisation->value)
+        ->name->toBe('Linked Org');
+});
+
+it('filters businesses by name', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Acme Corp']);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Beta Industries']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        name: 'acme',
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Acme Corp');
+});
+
+it('filters businesses by name case-insensitively', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'ACME Corp']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        name: 'acme',
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('ACME Corp');
+});
+
+it('filters businesses by name using contains matching', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Acme Corp']);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Beta Industries']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        name: 'corp',
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Acme Corp');
+});
+
+it('filters businesses by registered_business_name when business_legal_name is null', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => null,
+            'registered_business_name' => 'Fallback Corp',
+        ]);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Other Business']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        name: 'fallback',
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->registered_business_name->toBe('Fallback Corp');
+});
+
+it('filters businesses by abn', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Match',
+            'abn_number' => '12345678901',
+        ]);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'No Match',
+            'abn_number' => '99999999999',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        abn: '123',
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Match');
+});
+
+it('filters businesses by acn', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Match',
+            'acn_number' => '123456789',
+        ]);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'No Match',
+            'acn_number' => '999999999',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        acn: '123',
+    );
+
+    expect($result)->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Match');
+});
+
+it('filters businesses by kindId', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Company']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->create(['business_legal_name' => 'Trust']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        kindId: (string) BusinessKind::company(),
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Company');
+});
+
+it('filters organisations and businesses by name for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Acme Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['legal_name' => 'Acme Organisation']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['legal_name' => 'Beta Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        name: 'acme',
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toStartWith('Acme'),
+            fn ($item) => $item->name->toStartWith('Acme'),
+        );
+});
+
+it('filters organisations and businesses by abn for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Match Business',
+            'abn_number' => '12345678901',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'legal_name' => 'Match Organisation',
+            'abn' => '12399999999',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'legal_name' => 'No Match Organisation',
+            'abn' => '99999999999',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        abn: '123',
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Match Business'),
+            fn ($item) => $item->name->toBe('Match Organisation'),
+        );
+});
+
+it('filters organisations and businesses by acn for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Match Business',
+            'acn_number' => '123456789',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'legal_name' => 'Match Organisation',
+            'acn' => '123999999',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'legal_name' => 'No Match Organisation',
+            'acn' => '999999999',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        acn: '123',
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Match Business'),
+            fn ($item) => $item->name->toBe('Match Organisation'),
+        );
+});
+
+it('filters organisations and businesses by kindId for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Company Business']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->create(['business_legal_name' => 'Trust Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Company Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        kindId: (string) BusinessKind::company(),
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Company Business'),
+            fn ($item) => $item->name->toBe('Company Organisation'),
+        );
+});
+
+it('excludes root businesses when excludeRootBusinesses is true', function () {
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Root Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Orphan Business']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        excludeRootBusinesses: true,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Orphan Business');
+});
+
+it('excludes root businesses for newcrm groups when excludeRootBusinesses is true', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Root Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Orphan Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Some Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        excludeRootBusinesses: true,
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Orphan Business'),
+            fn ($item) => $item->name->toBe('Some Organisation'),
+        );
+});
+
+it('excludes businesses that would create a cyclic dependency', function () {
+    $parentBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Parent Business']);
+
+    $childBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Child Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($parentBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    $parentPart = AddApplicationPart::make($this->application)
+        ->add($childBusiness)
+        ->to($parentBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Unrelated Business']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        parentPart: $parentPart,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Unrelated Business');
+});
+
+it('excludes cyclic businesses for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $parentBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Parent Business']);
+
+    $childBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Child Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($parentBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    $parentPart = AddApplicationPart::make($this->application)
+        ->add($childBusiness)
+        ->to($parentBusiness)
+        ->as(Part::director())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Unrelated Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Some Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        parentPart: $parentPart,
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Some Organisation'),
+            fn ($item) => $item->name->toBe('Unrelated Business'),
+        );
+});
+
+it('returns all businesses when no parentPart is provided', function () {
+    $parentBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Parent Business']);
+
+    $childBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Child Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($parentBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($childBusiness)
+        ->to($parentBusiness)
+        ->as(Part::director())
+        ->save();
+
+    expect($this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+    ))->toHaveCount(2);
+});
+
+it('limits returned results to 100', function () {
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->count(120)
+        ->create();
+
+    expect($this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+    ))->toHaveCount(100);
+});

@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\Http\Controllers;
+
+use App\ApplicationForms\Actions\GetAvailableEntityStructureOrganisations;
+use App\ApplicationForms\Data\Responses\AvailableOrganisationData;
+use App\ApplicationForms\Http\Requests\GetAvailableEntityStructureOrganisationsRequest;
+use App\Models\Application\Application;
+use App\Models\Application\Part;
+
+final readonly class GetAvailableEntityStructureOrganisationsController
+{
+    public function __invoke(
+        GetAvailableEntityStructureOrganisationsRequest $request,
+        Application $application,
+        GetAvailableEntityStructureOrganisations $getAvailableOrganisations,
+    ) {
+        return $getAvailableOrganisations->__invoke(
+            application: $application,
+            brokerGroup: $application->groupOrFail(),
+            parentPart: $request->filled('parentPartId')
+                ? Part::findOrFail($request->string('parentPartId'))
+                : null,
+            excludeRootBusinesses: $request->boolean('excludeRootBusinesses'),
+            name: $request->input('name'),
+            abn: $request->input('abn'),
+            acn: $request->input('acn'),
+            kindId: $request->input('kindId'),
+        )
+            ->map(AvailableOrganisationData::fromBusinessOrRow(...))
+            ->all();
+    }
+}

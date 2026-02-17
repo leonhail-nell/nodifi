@@ -22,6 +22,7 @@ use App\ApplicationForms\Feasibility\Controllers\GetBusinessCalculatorController
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
 use App\ApplicationForms\Feasibility\Controllers\GetPeopleCalculatorController;
 use App\ApplicationForms\Http\Controllers\GetAvailableContactsController;
+use App\ApplicationForms\Http\Controllers\GetAvailableEntityStructureOrganisationsController;
 use App\ApplicationForms\Incomes\Controllers as Incomes;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
@@ -262,6 +263,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
             Route::get('{application:guid}/available-owners', GetAvailableOwnersController::class)->name('available-owners');
             Route::get('{application:guid}/available-contacts', GetAvailableContactsController::class)->name('available-contacts');
+            Route::get('{application:guid}/available-organisations', GetAvailableEntityStructureOrganisationsController::class)->name('available-organisations');
             Route::post('{application:guid}/duplicate', DuplicateApplicationController::class)->name('duplicate');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
             Route::get('{application:guid}/attribution', GetApplicationAttributionController::class)->name('attribution');
