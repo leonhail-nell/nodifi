@@ -94,10 +94,12 @@ describe(CreatePartnerUserAction::class, function () {
             'nodificrm_id' => 'new-external-id',
         ]);
 
-        // Verify userSetting was created with b2b enabled
+        // Verify userSetting was created with b2b and introducer contact details
         expect($user->userSetting)
             ->not->toBeNull()
-            ->b2b->toBe(1);
+            ->b2b->toBe(1)
+            ->introducer_email->toBe('john.doe@example.com')
+            ->introducer_phone->toBe('0498765432');
 
         // Verify password reset token was created
         assertDatabaseHas('password_resets', [

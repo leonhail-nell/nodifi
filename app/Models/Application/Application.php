@@ -189,6 +189,7 @@ class Application extends Model
         'updated_at' => 'datetime',
         'archived_at' => 'datetime',
         'referred_by_id' => 'string',
+        'referred_by_support_id' => 'string',
         'referred_to_id' => 'string',
         'actual_early_payout_date' => 'date:Y-m-d',
         'engagement_external_reference' => 'string',
@@ -1700,6 +1701,14 @@ class Application extends Model
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
      */
     public function referredBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     */
+    public function referredBySupport(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

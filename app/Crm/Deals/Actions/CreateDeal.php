@@ -210,6 +210,7 @@ final readonly class CreateDeal
             'purchase_1_purchase_price' => $amount?->toInteger(),
             'purpose' => $purpose,
             'notes' => filled($notes) ? Str::squish(Purifier::clean($notes)) : null,
+            'expanded' => true,
         ];
 
         // If source is ReferralPrivateIntroducer, add introducer information

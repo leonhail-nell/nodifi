@@ -77,6 +77,7 @@ class ApplicationData extends Data
         public ApplicationFormType $applicationFormType,
         public bool $isDirectSubmissionSupported,
         public bool $hasLenderSubmissions,
+        public ?IntroducerDetailsData $introducerDetails = null,
         public ?ApplicationUserContext $applicationUserContext = null,
     ) {}
 
@@ -137,6 +138,7 @@ class ApplicationData extends Data
             collect((new ResolveSupportedDirectIntegrations())->__invoke())
                 ->contains->isSupportedBy($application),
             $application->lenderSubmissions()->exists(),
+            IntroducerDetailsData::tryFromApplication($application),
         );
     }
 
@@ -195,6 +197,7 @@ class ApplicationData extends Data
             applicationFormType: $this->applicationFormType,
             isDirectSubmissionSupported: $this->isDirectSubmissionSupported,
             hasLenderSubmissions: $this->hasLenderSubmissions,
+            introducerDetails: $this->introducerDetails,
             applicationUserContext: ApplicationUserContext::fromApplicationAndUser($application, $user),
         );
     }

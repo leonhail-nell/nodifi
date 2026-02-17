@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ProductType;
+use App\Enums\AuState;
+use App\Enums\Crm;
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -322,6 +326,271 @@ it('allows standalone CRM users to update the application owner', function () {
         ->tap(
             fn (TestResponse $response) => expect($response->json())
                 ->applicationUserContext->canUpdateApplicationOwner->toBeTrue()
+        );
+});
+
+it('returns null introducer details when application has no referrer', function () {
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'introducerDetails' => null,
+        ]);
+});
+
+it('returns null introducer details when the group does not have new CRM access', function () {
+    $referrer = User::factory()->withDefaultGroup()->active()->create();
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'introducerDetails' => null,
+        ]);
+});
+
+it('returns introducer details when application has a referrer', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrer = User::factory()->withDefaultGroup()->active()->create([
+        'first_name' => 'Jane',
+        'last_name' => 'Doe',
+        'phone' => '0400000000',
+        'email' => 'jane@example.com',
+    ]);
+
+    $referrerGroup = $referrer->defaultGroup;
+    $referrerGroup->update([
+        'phone' => '0732001234',
+        'email' => 'group@example.com',
+        'address' => '100 Queen Street',
+        'suburb' => 'Brisbane',
+        'state' => AuState::QLD,
+        'postcode' => '4000',
+    ]);
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($actor->defaultGroup)
+        ->create();
+    $referrer->individuals()->attach($individual);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'introducerDetails' => [
+                'introducer' => [
+                    'name' => 'Jane Doe',
+                    'phone' => '0400000000',
+                    'email' => 'jane@example.com',
+                    'crmId' => $individual->id,
+                ],
+                'organisation' => [
+                    'phone' => '0732001234',
+                    'email' => 'group@example.com',
+                    'address' => '100 Queen Street, Brisbane, Queensland 4000',
+                ],
+            ],
+        ]);
+});
+
+it('returns organisation crmId when organisation exists for the referring group', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrer = User::factory()->withDefaultGroup()->active()->create();
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    $organisation = Organisation::factory()
+        ->introducesAsGroup($referrer->defaultGroup)
+        ->ownedByBrokerGroup($actor->defaultGroup)
+        ->create();
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(
+            fn (TestResponse $response) => expect($response->json('introducerDetails.organisation.crmId'))
+                ->toBe($organisation->id)
+        );
+});
+
+it('returns introducer support when application has a referred by support user', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrer = User::factory()->withDefaultGroup()->active()->create();
+    $referrerGroup = $referrer->defaultGroup;
+
+    $supportUser = User::factory()->active()->create([
+        'first_name' => 'Support',
+        'last_name' => 'Person',
+        'phone' => '0411111111',
+        'email' => 'support@example.com',
+    ]);
+    $referrerGroup->users()->attach($supportUser);
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+        'referred_by_support_id' => $supportUser->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(
+            fn (TestResponse $response) => expect($response->json('introducerDetails.introducerSupport'))
+                ->name->toBe('Support Person')
+                ->phone->toBe('0411111111')
+                ->email->toBe('support@example.com')
+        );
+});
+
+it('returns null introducer support when no support user is set', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrer = User::factory()->withDefaultGroup()->active()->create();
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'introducerDetails' => [
+                'introducerSupport' => null,
+            ],
+        ]);
+});
+
+it('returns partner split for AFX group', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrerGroup = Group::factory()->afx()->create();
+    $referrer = User::factory()->active()->create([
+        'default_group_id' => $referrerGroup->id,
+    ]);
+    $referrerGroup->users()->attach($referrer);
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    $application->loan->update(['actual_partner_split' => 1500.50]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(
+            fn (TestResponse $response) => expect($response->json('introducerDetails.organisation.partnerSplit'))
+                ->toBe(1500.5)
+        );
+});
+
+it('returns null partner split for non-AFX group', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrer = User::factory()->withDefaultGroup()->active()->create();
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'introducerDetails' => [
+                'organisation' => [
+                    'partnerSplit' => null,
+                ],
+            ],
+        ]);
+});
+
+it('falls back to introducer phone from user settings when user phone is empty', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $referrer = User::factory()->withDefaultGroup()->active()->create([
+        'phone' => '',
+    ]);
+    $referrer->userSetting()->update(['introducer_phone' => '0499999999']);
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'referred_by_id' => $referrer->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(
+            fn (TestResponse $response) => expect($response->json('introducerDetails.introducer.phone'))
+                ->toBe('0499999999')
         );
 });
 

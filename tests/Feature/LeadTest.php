@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Kinds\Part;
 use Tests\TenantedTestCase;
@@ -49,6 +51,26 @@ it('calculates after lead expansion', function () {
     ]);
 
     expect($lead->refresh()->application->calculation->exists())->toBeTrue();
+});
+
+it('expands a received lead if owning group uses new CRM', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->canOwnApplications()
+        ->create();
+
+    $lead = Lead::factory()
+        ->for(Application::factory()->for($brokerGroup))
+        ->create([
+            'expanded' => 0,
+        ]);
+
+    expect($lead->refresh()->should_expand)->toBeTrue();
+
+    $this->assertDatabaseHas('leads', [
+        'id' => $lead->id,
+        'should_expand' => 1,
+    ]);
 });
 
 dataset('defaultPartKindProvider', [

@@ -3,6 +3,7 @@ import {
   DocumentCollectionEnumsDocumentType,
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
+  EnumsApplicationsIntroducerType,
   EnumsApplicationsListStatus,
   EnumsApplicationsProductType,
   EnumsCommercialLendingDebtServicingMethod,
@@ -472,6 +473,11 @@ export default {
     [NodifiEnumValuesPaymentTerm.InArrears]: "Arrears",
   },
   applications: {
+    introducerType: {
+      [EnumsApplicationsIntroducerType.Introducer]: "Introducer",
+      [EnumsApplicationsIntroducerType.IntroducerSupport]: "Introducer Support",
+      [EnumsApplicationsIntroducerType.Organisation]: "Organisation",
+    },
     status: {
       [EnumsApplicationsListStatus.Draft]: "Draft",
       [EnumsApplicationsListStatus.New]: "New",

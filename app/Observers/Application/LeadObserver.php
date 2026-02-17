@@ -17,8 +17,10 @@ class LeadObserver
     {
         $this->routeLeadToCrm($lead);
 
-        if ($lead->application?->group?->usesOriginationPlatform()) {
-            $lead->update(['should_expand' => true]);
+        if (($group = $lead->application?->groupOrFail())?->usesOriginationPlatform() || $group?->can_access_new_crm) {
+            $lead->update([
+                'should_expand' => true,
+            ]);
         }
     }
 

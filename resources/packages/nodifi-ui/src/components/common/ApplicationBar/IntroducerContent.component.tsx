@@ -4,45 +4,12 @@ import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import PhoneOutlined from '@mui/icons-material/PhoneOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import { Box, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
+import { EnumsApplicationsIntroducerType, TypeOfEnumsApplicationsIntroducerType } from '@nodifi/types';
 import { formatCurrency, formatPhoneWithPattern } from '@nodifi/utils';
 import { memo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { usePlatformContext } from '../../../providers';
-
-interface IntroducerItemData {
-  type: 'individual' | 'organisation';
-  id: string;
-  label: string;
-  name: string;
-  phone: string | null;
-  email: string | null;
-  address?: string | null;
-  partnerSplit?: number | null;
-}
-
-// TODO: Mock data for development - to be replaced with API hook in NDPT-27441
-const mockIntroducerData: IntroducerItemData[] = [
-  {
-    type: 'individual',
-    id: '123',
-    label: 'Introducer',
-    name: 'Lorenzo Ultimo',
-    phone: '0400123456',
-    email: 'lorenzo@ultimo.accounting',
-  },
-  {
-    type: 'organisation',
-    id: '456',
-    label: 'Organisation',
-    name: 'Ultimo Accounting',
-    phone: '0880008000',
-    email: 'contact@ultimo.accounting',
-    address: '151 Pirie Street Adelaide, South Australia 5000',
-    partnerSplit: 99999999.99,
-  },
-];
 
 const DetailRow = memo(
   ({
@@ -59,18 +26,17 @@ const DetailRow = memo(
     if (!value) return null;
 
     const content = (
-      <Stack direction="column" sx={{ flex: 1 }}>
-        <Typography variant="small" color="text.secondary">
+      <Stack direction={'column'} sx={{ flex: 1 }}>
+        <Typography variant={'small'} color={'text.secondary'} lineHeight={1.2}>
           {label}
         </Typography>
         <Typography
-          variant="body2"
           component={href ? 'a' : 'span'}
           href={href}
+          color={'text.primary'}
+          lineHeight={1.2}
           sx={{
             textDecoration: 'none',
-            color: 'text.primary',
-            '&:hover': href ? { textDecoration: 'underline' } : undefined,
           }}
         >
           {value}
@@ -79,16 +45,17 @@ const DetailRow = memo(
     );
 
     return (
-      <Stack direction="row" spacing={1} alignItems="flex-start">
+      <Stack direction={'row'} spacing={1} display={'flex'} alignItems={'flex-start'} alignSelf={'stretch'}>
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             justifyContent: 'center',
             width: 32,
             height: 32,
-            bgcolor: 'grey.200',
-            borderRadius: 1,
+            bgcolor: 'blueGrey.50',
+            padding: 1,
+            borderRadius: 2,
             flexShrink: 0,
           }}
         >
@@ -100,85 +67,91 @@ const DetailRow = memo(
   }
 );
 
-const NameRow = memo(({ label, name, onClick }: { label: string; name: string; onClick: () => void }) => {
-  return (
-    <Stack direction="row" alignItems="center" justifyContent="space-between">
-      <Stack direction="column" sx={{ flex: 1 }}>
-        <Typography variant="small" color="text.secondary">
-          {label}
-        </Typography>
-        <Typography variant="body2" fontWeight={600}>
-          {name}
-        </Typography>
+const NameRow = memo(
+  ({
+    type,
+    name,
+    onClick,
+    showCrmLink,
+  }: {
+    type: TypeOfEnumsApplicationsIntroducerType;
+    name: string;
+    onClick: () => void;
+    showCrmLink: boolean;
+  }) => {
+    return (
+      <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+        <Stack direction={'column'} sx={{ flex: 1 }}>
+          <Typography variant={'small'} color={'text.secondary'}>
+            {t(`introducerType.${type}`, { ns: 'applications' })}
+          </Typography>
+          <Typography variant={'body2'}>{name}</Typography>
+        </Stack>
+        {showCrmLink && (
+          <IconButton onClick={onClick} aria-label={`Open ${name} in new tab`}>
+            <OpenInNewOutlined sx={{ fontSize: 20 }} color={'info'} />
+          </IconButton>
+        )}
       </Stack>
-      <IconButton size="small" onClick={onClick} aria-label={`Open ${name} in new tab`} sx={{ color: 'info.main' }}>
-        <OpenInNewOutlined sx={{ fontSize: 20 }} />
-      </IconButton>
-    </Stack>
-  );
-});
+    );
+  }
+);
 
 interface IntroducerItemProps {
-  data: IntroducerItemData;
-  showPartnerSplit?: boolean | null;
+  introducer: App.Data.Applications.IntroducerData;
 }
 
-const IntroducerItem = memo(({ data, showPartnerSplit = false }: IntroducerItemProps) => {
-  const navigate = useNavigate();
-
+const IntroducerItem = memo(({ introducer }: IntroducerItemProps) => {
   const handleClick = useCallback(() => {
-    switch (data.type) {
-      case 'individual':
-        navigate(individuals.individuals.individual.href(data.id));
-        break;
-      case 'organisation':
-        navigate(organisations.organisations.organisation.href(data.id));
-        break;
-      default:
-        break;
+    if (!introducer.crmId) {
+      return null;
     }
-  }, [data, navigate]);
+
+    window.open(
+      introducer.type === EnumsApplicationsIntroducerType.Organisation
+        ? organisations.organisations.organisation.href(introducer.crmId)
+        : individuals.individuals.individual.href(introducer.crmId),
+      '_blank'
+    );
+  }, [introducer]);
 
   return (
     <Stack spacing={1}>
-      <NameRow label={data.type} name={data.name} onClick={handleClick} />
+      <NameRow type={introducer.type} name={introducer.name} onClick={handleClick} showCrmLink={!!introducer.crmId} />
       <DetailRow
         icon={PhoneOutlined}
-        label="Phone"
-        value={data.phone ? formatPhoneWithPattern(data.phone) : null}
-        href={data.phone ? `tel:${data.phone}` : undefined}
+        label={'Phone'}
+        value={introducer.phone ? formatPhoneWithPattern(introducer.phone) : null}
+        href={introducer.phone ? `tel:${introducer.phone}` : undefined}
       />
       <DetailRow
         icon={EmailOutlined}
-        label="Email"
-        value={data.email}
-        href={data.email ? `mailto:${data.email}` : undefined}
+        label={'Email'}
+        value={introducer.email}
+        href={introducer.email ? `mailto:${introducer.email}` : undefined}
       />
-      <DetailRow icon={PlaceOutlined} label="Address" value={data.address || ''} />
-      {showPartnerSplit && data.partnerSplit !== null && data.partnerSplit !== undefined && (
-        <DetailRow icon={CallSplitOutlined} label="Partner Split" value={formatCurrency(data.partnerSplit)} />
+      {introducer.address && <DetailRow icon={PlaceOutlined} label={'Address'} value={introducer.address} />}
+      {!!introducer.partnerSplit && (
+        <DetailRow icon={CallSplitOutlined} label={'Partner Split'} value={formatCurrency(introducer.partnerSplit)} />
       )}
     </Stack>
   );
 });
 
-export const IntroducerContent = () => {
-  const { isAfx } = usePlatformContext();
-
-  // TODO: Replace with useIntroducerDetails hook in NDPT-27441
-  const data = mockIntroducerData;
-
-  if (!data || data.length === 0) {
-    return null;
-  }
-
+export const IntroducerContent = ({
+  introducerData,
+}: {
+  introducerData?: App.Data.Applications.IntroducerDetailsData | null;
+}) => {
   return (
-    <Stack spacing={2} sx={{ py: 0, pb: 2 }}>
-      <Typography variant="h6">Introducer Details</Typography>
+    <Stack spacing={1} sx={{ pb: 2 }}>
+      <Typography variant={'h6'}>Introducer Details</Typography>
 
-      {data.map((introducer) => (
-        <IntroducerItem key={introducer.id} data={introducer} showPartnerSplit={isAfx} />
-      ))}
+      <Stack spacing={2}>
+        {introducerData?.introducer && <IntroducerItem introducer={introducerData.introducer} />}
+        {introducerData?.introducerSupport && <IntroducerItem introducer={introducerData.introducerSupport} />}
+        {introducerData?.organisation && <IntroducerItem introducer={introducerData.organisation} />}
+      </Stack>
     </Stack>
   );
 };

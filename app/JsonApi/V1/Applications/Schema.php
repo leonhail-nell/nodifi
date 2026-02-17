@@ -14,6 +14,7 @@ class Schema extends BaseSchema
         return Arr::except(parent::getAttributes($resource), [
             'type',
             'referred-to-id',
+            'referred-by-support-id',
             'actual-early-payout-date',
             'fact-find-locked',
         ]);

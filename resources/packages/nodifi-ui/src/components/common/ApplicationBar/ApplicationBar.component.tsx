@@ -89,7 +89,12 @@ export const ApplicationBar = () => {
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
         ...(isNewCrm
-          ? [applicationBarTabs.introducer, applicationBarTabs.todo, applicationBarTabs.scratch, applicationBarTabs.sms]
+          ? [
+              ...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []),
+              applicationBarTabs.todo,
+              applicationBarTabs.scratch,
+              applicationBarTabs.sms,
+            ]
           : []),
       ],
       [paths.individuals.path]: [
@@ -103,13 +108,14 @@ export const ApplicationBar = () => {
       [paths.deals.path]: [
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
-        applicationBarTabs.introducer,
-        ...(isNewCrm ? [applicationBarTabs.todo] : []),
+        ...(isNewCrm
+          ? [...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []), applicationBarTabs.todo]
+          : []),
         applicationBarTabs.marketing,
         applicationBarTabs.sms,
       ],
     }),
-    [applicationData?.applicationFormType, isNewCrm]
+    [applicationData?.applicationFormType, applicationData?.introducerDetails, isNewCrm]
   );
 
   const entityType = useMemo(() => {
@@ -132,7 +138,7 @@ export const ApplicationBar = () => {
       case applicationBarTabs.actions.id:
         return <ActionsContent />;
       case applicationBarTabs.introducer.id:
-        return <IntroducerContent />;
+        return <IntroducerContent introducerData={applicationData?.introducerDetails} />;
       case applicationBarTabs.marketing.id:
         return <MarketingContent />;
       case applicationBarTabs.todo.id:
@@ -146,7 +152,7 @@ export const ApplicationBar = () => {
       default:
         return null;
     }
-  }, [application, currentTab, entityType, group, individual, organisation]);
+  }, [application, applicationData?.introducerDetails, currentTab, entityType, group, individual, organisation]);
 
   const applicationContext: TypeOfEnumsApplicationsApplicationFormType = useMemo(
     () => applicationData?.applicationFormType || 'individual',
