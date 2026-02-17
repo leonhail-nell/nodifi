@@ -11,12 +11,14 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('calculates brokerage amount by method', function (
+    float $amountRequired,
     string $brokerageAmount,
     BrokerageMethod $brokerageMethod,
     float $expectedBrokerageAmount,
 ) {
     $quoteSetting = QuoteSetting::factory()->forJetski()->make([
         'vehicle_purchase_price' => '54000',
+        'amount_required' => $amountRequired,
         'brokerage_amount' => $brokerageAmount,
         'brokerage_method' => $brokerageMethod?->value,
     ]);
@@ -24,19 +26,28 @@ it('calculates brokerage amount by method', function (
     expect($quoteSetting)->resolveBrokerageAmount()->toBe($expectedBrokerageAmount);
 })->with([
     'Percentage' => [
+        4000.0,
         '5',
         BrokerageMethod::Percentage,
-        2700.0,
+        200.0,
     ],
     'Dollar' => [
+        4000.0,
         '1500',
         BrokerageMethod::Dollar,
         1500.0,
     ],
     'PreferredRate' => [
+        4000.0,
         '0',
         BrokerageMethod::PreferredRate,
         0,
+    ],
+    'Reported percentage Liberty bug' => [
+        59985,
+        '3',
+        BrokerageMethod::Percentage,
+        1799.55,
     ],
 ]);
 

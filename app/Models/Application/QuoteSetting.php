@@ -344,6 +344,9 @@ class QuoteSetting extends Model implements DetailsQuote
 
     protected function calculateBrokeragePercentage(): float
     {
-        return (float) (bcmul(bcdiv((string) $this->vehicle_purchase_price, '100'), (string) $this->brokerage_amount));
+        return FixedPayment::percentage(
+            percentage: BigDecimal::of($this->brokerage_amount ?: 0),
+            ofAmount: Money::make($this->amount_required),
+        )->amount->toFloat();
     }
 }

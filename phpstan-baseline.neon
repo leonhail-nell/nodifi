@@ -12097,12 +12097,6 @@ parameters:
 			path: app/Models/Application/QuoteSetting.php
 
 		-
-			message: '#^Parameter \#2 \$num2 of function bcmul expects numeric\-string, ''''\|numeric\-string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Models/Application/QuoteSetting.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
