@@ -31,6 +31,7 @@ export const EditOrganisationDetailsForm = () => {
     control,
     register,
     setValue,
+    resetField,
   } = useFormContext<EditOrganisationSchemaType>();
   const [openAbnModal, closeAbnModal] = useModal(Modal.SearchAbnDrawer);
 
@@ -93,7 +94,10 @@ export const EditOrganisationDetailsForm = () => {
               name={'entityType'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
-                  onChange={(_, value) => onChange(value?.value)}
+                  onChange={(_, value) => {
+                    onChange(value?.value);
+                    resetField('acn', { defaultValue: '' });
+                  }}
                   value={entityTypeOptions?.find((i) => i.value === value) ?? null}
                   getOptionKey={(option) => option.value}
                   getOptionLabel={(option) => option.label}
@@ -155,17 +159,19 @@ export const EditOrganisationDetailsForm = () => {
             )}
           />
         </LayoutGridItem>
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
-          <FieldWrapper
-            fieldId={'acn'}
-            label={'ACN'}
-            error={!!errors.acn}
-            errorMessage={errors.acn?.message}
-            renderField={(error, id) => (
-              <MaskedField id={id} control={control} name={'acn'} error={error} format={'### ### ###'} />
-            )}
-          />
-        </LayoutGridItem>
+        {entityTypeValue === NodifiEnumKindsBusiness.Company && (
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
+            <FieldWrapper
+              fieldId={'acn'}
+              label={'ACN'}
+              error={!!errors.acn}
+              errorMessage={errors.acn?.message}
+              renderField={(error, id) => (
+                <MaskedField id={id} control={control} name={'acn'} error={error} format={'### ### ###'} />
+              )}
+            />
+          </LayoutGridItem>
+        )}
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
             fieldId={'legalName'}
