@@ -32,7 +32,6 @@ export interface RouteHandle {
    */
   context?:
     | typeof paths.applications.path
-    | typeof paths.deals.path
     | typeof paths.individuals.path
     | typeof paths.organisations.path
     | typeof paths.groups.path;

@@ -3,7 +3,7 @@ import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
 import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
-import { crmLoader, CrmLoaderData } from '@nodifi/loaders';
+import { crmLoader, CrmLoaderData, redirectsLegacyV2Routes } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ApplicationErrorBoundary, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
@@ -13,7 +13,6 @@ import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';
 import { brokerHubRoutes } from './brokerHub.routes';
-import { dealsRoutes } from './deals.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
 import { groupsRoutes } from './groups.routes';
 import { individualsRoutes } from './individuals.routes';
@@ -29,7 +28,12 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
   {
     errorElement: <ErrorLayout />,
     element: <HandleViteModuleError />,
+    middleware: [redirectsLegacyV2Routes],
     children: [
+      {
+        // Catch-all for legacy /v2/* URLs — parent middleware redirects before this renders
+        path: 'v2/*',
+      },
       {
         path: paths.home.path,
         loader: () => redirect(paths.applications.href()),
@@ -95,12 +99,12 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                 children: [
                   {
                     index: true,
-                    lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
+                    lazy: async () => await import('@nodifi/pages/Applications/Deals.page').then(convertModule()),
                   },
                   {
                     path: paths.applications.create.path,
                     lazy: async () =>
-                      await import('@nodifi/pages/Applications/Application/Create.page').then(convertModule()),
+                      await import('@nodifi/pages/Applications/Application/CreateDeal.page').then(convertModule()),
                   },
                 ],
               },
@@ -148,7 +152,6 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
               ...groupsRoutes(),
               ...individualsRoutes(),
               ...organisationsRoutes(),
-              ...dealsRoutes(),
             ],
           },
           ...nodifiCRMRedirectRoutes(),

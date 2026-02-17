@@ -13,7 +13,7 @@ import { entitiesLoader } from './loaders/entitiesLoader';
 export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     handle: { context: paths.applications.path, showApplicationBar: true, showTabs: true },
-    path: `v2/applications/:application`,
+    path: `applications/:application`,
     children: [
       {
         index: true,

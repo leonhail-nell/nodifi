@@ -30,13 +30,13 @@ import { useLocation, useMatch, useNavigate, useParams } from 'react-router';
 const AddIncome = () => {
   const { application, structure, node, person } = useParams();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
-  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
-  const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
+  const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
+  const isIndividualIncomeHistory = useMatch('/applications/:application/individual/income/:income/employment/*');
   const isBusinessIncomeHistory = useMatch(
-    '/v2/applications/:application/business/entity-structure/role-tree/:structure/:node/income/:income/employment/*'
+    '/applications/:application/business/entity-structure/role-tree/:structure/:node/income/:income/employment/*'
   );
   const isCommercialIncomeHistory = useMatch(
-    '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/income/:income/employment/*'
+    '/applications/:application/commercial/discovery/role-tree/:structure/:node/income/:income/employment/*'
   );
 
   const isEmploymentHistory = useMemo(

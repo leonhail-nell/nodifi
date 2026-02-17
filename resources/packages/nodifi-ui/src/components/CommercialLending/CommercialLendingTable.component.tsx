@@ -68,7 +68,7 @@ export const CommercialLendingTable = () => {
   };
 
   const handleClickCreditPaper = useCallback((application: string) => {
-    window.location.href = `/v2/applications/${application}`;
+    window.location.href = `/applications/${application}`;
   }, []);
 
   return (

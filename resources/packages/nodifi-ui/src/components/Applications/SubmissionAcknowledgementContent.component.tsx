@@ -76,7 +76,7 @@ export const SubmissionAcknowledgementContent = ({
         },
         {
           onSuccess: () => {
-            navigate(`/v2/applications/${application}/submit-via-api`);
+            navigate(`/applications/${application}/submit-via-api`);
           },
           onError: () => {
             addNotification({

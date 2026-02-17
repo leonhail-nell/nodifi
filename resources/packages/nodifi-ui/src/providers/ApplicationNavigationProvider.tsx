@@ -1,4 +1,5 @@
 import { Stack } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { createContext, useContext } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router';
@@ -30,11 +31,11 @@ export const ApplicationNavigationProvider = () => {
   }
 
   if (application?.applicationUserContext?.isEditApplicationDisabled) {
-    return <Navigate to={`/v2/applications/${applicationGuid}`} replace />;
+    return <Navigate to={paths.applications.application.href(applicationGuid || '')} replace />;
   }
 
   if (applicationIsSuccess && !pathname.includes(application.applicationFormType)) {
-    return <Navigate to={`/v2/applications/${applicationGuid}/${application.applicationFormType}`} replace />;
+    return <Navigate to={`/applications/${applicationGuid}/${application.applicationFormType}`} replace />;
   }
 
   return (

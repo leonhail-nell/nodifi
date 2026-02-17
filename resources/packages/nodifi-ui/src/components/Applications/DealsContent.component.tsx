@@ -67,7 +67,7 @@ export const DealsContent = ({
   const columnHelper = createColumnHelper<App.Data.Applications.ApplicationRowData>();
 
   const handleClickApplication = useCallback(
-    (application: App.Data.Applications.ApplicationRowData) => navigate(`/v2/applications/${application.guid}`),
+    (application: App.Data.Applications.ApplicationRowData) => navigate(`/applications/${application.guid}`),
     [navigate]
   );
 

@@ -1,6 +1,5 @@
 import { Stack, useMediaQuery } from '@mui/material';
 import { applications, applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { deals } from '@nodifi/paths/shared/deals.paths';
 import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
@@ -44,7 +43,6 @@ const DetailsLayout = (): ReactElement => {
       [individuals.individuals.path]: individualTabs,
       [organisations.organisations.path]: organisationTabs,
       [groups.groups.path]: groupsTabs,
-      [deals.deals.path]: applicationTabs,
     }),
     [applicationTabs, individualTabs, organisationTabs]
   );

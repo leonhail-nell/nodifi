@@ -196,22 +196,22 @@ export const NavigationSidebar = () => {
 
   const exitApplicationTo = useMemo(() => {
     if (isCommercial) {
-      return `/v2/applications/${application?.guid}`;
+      return `/applications/${application?.guid}`;
     }
 
-    return `/v2/applications/${application?.guid}/loan-details`;
+    return `/applications/${application?.guid}/loan-details`;
   }, [isCommercial, application?.guid]);
 
   const backPathName = useMemo(() => {
     if (isIndividualForBusiness) {
-      return `/v2/applications/${application?.guid}/individual/guarantor`;
+      return `/applications/${application?.guid}/individual/guarantor`;
     }
 
     if (isConsolidatedGroup) {
-      return `/v2/applications/${application?.guid}/commercial/discovery/role-tree/consolidated-group`;
+      return `/applications/${application?.guid}/commercial/discovery/role-tree/consolidated-group`;
     }
 
-    return `/v2/applications/${application?.guid}/${isCommercial ? 'commercial/discovery' : 'business/entity-structure'}`;
+    return `/applications/${application?.guid}/${isCommercial ? 'commercial/discovery' : 'business/entity-structure'}`;
   }, [application?.guid, isCommercial, isConsolidatedGroup, isIndividualForBusiness]);
 
   const handleNodeClickBack = useCallback(() => navigate(backPathName), [navigate, backPathName]);

@@ -20,7 +20,7 @@ const EditAssetsAndLiabilities = () => {
   const { application, kind, structure, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants, isSuccess } = useApplicants(application);
-  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
+  const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
   const { isIndividualNotForBusiness, isCommercial, isIndividualForBusiness } = useApplicationType();
   const navigate = useNavigate();
   const isAssetFetching = Boolean(

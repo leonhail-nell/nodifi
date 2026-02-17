@@ -276,7 +276,9 @@ export const ActionsContent = () => {
 
   const handleDirectSubmit = useCallback(async () => {
     if (applicationData?.isDirectSubmissionSupported) {
-      navigate(`/v2/applications/${applicationData?.guid}/direct-integrations/validation`);
+      navigate(
+        applicationsPaths.applications.application.directIntegrations.validation.href(applicationData?.guid || '')
+      );
     } else {
       openDirectIntegrationDrawer();
     }

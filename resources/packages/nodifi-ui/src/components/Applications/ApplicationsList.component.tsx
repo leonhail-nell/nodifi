@@ -142,7 +142,7 @@ export const ApplicationsList = ({
   const [orderKey, setOrderKey] = useState<SortableFields>('created_at');
 
   const handleClickApplication = useCallback(
-    (application: App.Data.Applications.ApplicationRowData) => navigate(`/v2/applications/${application.guid}`),
+    (application: App.Data.Applications.ApplicationRowData) => navigate(`/applications/${application.guid}`),
     [navigate]
   );
 

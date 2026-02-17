@@ -1,7 +1,6 @@
 import { Chip, Stack, styled, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications } from '@nodifi/paths/shared/applications.paths';
-import { deals } from '@nodifi/paths/shared/deals.paths';
 import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
@@ -50,23 +49,6 @@ export const DetailsPageTitle = () => {
     };
   } = useMemo(() => {
     return {
-      [applications.applications.path]: {
-        title:
-          (roleTreeData?.consolidatedGroupName ? roleTreeData?.consolidatedGroupName : applicationData?.name) || '',
-        subtitle: applicationData?.applicationType
-          ? t(`${applicationData?.applicationType}.type`, { ns: 'enablementApplicationType' })
-          : null,
-        description: applicationData?.isCoPilot
-          ? t('headerDescription', { ns: 'enablementCoPilot' })
-          : applicationData?.applicationType
-            ? t(`${applicationData?.applicationType}.description`, { ns: 'enablementApplicationType' })
-            : null,
-        showCoPilot: applicationData?.isCoPilot && !applicationData?.applicationUserContext?.isCoPilotReferredBy,
-        showLocked:
-          applicationData?.isCoPilot &&
-          applicationData?.applicationUserContext?.isCoPilotReferredBy &&
-          applicationData.applicationUserContext.isEditApplicationDisabled,
-      },
       [individuals.individuals.path]: {
         title: individualData?.fullname || '',
         subtitle: [
@@ -91,7 +73,7 @@ export const DetailsPageTitle = () => {
         title: groupData?.name || '',
         subtitle: 'Group',
       },
-      [deals.deals.path]: {
+      [applications.applications.path]: {
         title:
           (roleTreeData?.consolidatedGroupName ? roleTreeData?.consolidatedGroupName : applicationData?.name) || '',
         subtitle: applicationData?.applicationType

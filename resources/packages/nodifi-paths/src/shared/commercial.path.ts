@@ -7,7 +7,7 @@ import { scenarios } from './scenarios.path';
 export const commercial = {
   commercial: {
     path: 'commercial',
-    href: (application: string) => `/v2/applications/${application}/commercial` as const,
+    href: (application: string) => `/applications/${application}/commercial` as const,
     ...enquiry,
     ...discovery,
     ...feasibility,

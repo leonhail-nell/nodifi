@@ -18,7 +18,7 @@ import { Link, useMatch, useNavigate, useParams } from 'react-router';
 const IncomeIndex = () => {
   const navigate = useNavigate();
   const { person, application, structure, node } = useParams();
-  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
+  const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
   const { data: applicants, isLoading } = useApplicants(application, { throwOnError: true });
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);

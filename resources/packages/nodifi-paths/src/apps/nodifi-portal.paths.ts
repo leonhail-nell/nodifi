@@ -2,7 +2,6 @@ import { accountPaths } from '../shared/account.paths';
 import { applications } from '../shared/applications.paths';
 import { authPaths } from '../shared/auth.paths';
 import { brokerHub } from '../shared/brokerHub.paths';
-import { deals } from '../shared/deals.paths';
 import { groups } from '../shared/groups.paths';
 import { individuals } from '../shared/individuals.paths';
 import { marketplace } from '../shared/marketplace.paths';
@@ -23,11 +22,11 @@ export const nodifiPortalPaths = createPaths({
   },
   creditPaper: {
     path: 'credit-paper',
-    href: (application: string) => `/v2/applications/${application}/credit-paper` as const,
+    href: (application: string) => `/applications/${application}/credit-paper` as const,
 
     create: {
       path: 'create',
-      href: (application: string) => `/v2/applications/${application}/credit-paper/create` as const,
+      href: (application: string) => `/applications/${application}/credit-paper/create` as const,
     },
   },
   commercialLendingCreditPaper: {
@@ -112,7 +111,6 @@ export const nodifiPortalPaths = createPaths({
   ...brokerHub,
   ...systemManagement,
   ...tools,
-  ...deals,
 } as const);
 
 export type NodifiPortalPaths = typeof nodifiPortalPaths;

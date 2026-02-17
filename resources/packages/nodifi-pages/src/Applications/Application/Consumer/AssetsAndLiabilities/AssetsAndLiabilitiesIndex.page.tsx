@@ -38,7 +38,7 @@ const AssetsAndLiabilitiesIndex = () => {
   const { data: applicants, isSuccess: isSuccessApplicants } = useApplicants(application, { throwOnError: true });
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
 
-  const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
+  const isHouseholdRoutes = useMatch('/applications/:application/individual/assets-and-liabilities/household/*');
 
   const pageActions = useMemo((): ActionButtons[] => {
     return [

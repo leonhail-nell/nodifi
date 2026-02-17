@@ -53,7 +53,7 @@ export const CreateApplicationForm = () => {
   const handleSubmitForm = useCallback(async () => {
     handleSubmit((data) => {
       createApplication(data, {
-        onSuccess: (application) => navigate(`/v2/applications/${application.guid}`),
+        onSuccess: (application) => navigate(`/applications/${application.guid}`),
         onError: () =>
           addNotification({
             title: 'Failed to create application',

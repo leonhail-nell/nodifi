@@ -48,7 +48,7 @@ const CreateCreditPaper = () => {
   const { handleSubmit, setValue } = methods;
 
   const handleSuccess = useCallback((data: App.Data.Applications.ApplicationData) => {
-    window.location.href = `/v2/applications/${data.guid}`;
+    window.location.href = `/applications/${data.guid}`;
   }, []);
 
   const onCreate = useCallback(

@@ -33,7 +33,7 @@ import { useMatch, useNavigate, useParams } from 'react-router';
 const EditIncome = () => {
   const { application, structure, node, person, income: incomeId } = useParams();
   const { isCommercial, isBusiness, isIndividualForBusiness } = useApplicationType();
-  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
+  const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
   const { data } = useApplicant(application, person, { throwOnError: true });
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { throwOnError: true });

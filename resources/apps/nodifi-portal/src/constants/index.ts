@@ -18,7 +18,7 @@ export const defaults = {
 
 export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
   const items: NavigationItem[] = [
-    { route: paths.applications.path, label: 'Applications', icon: FolderOutlinedIcon },
+    { route: paths.applications.path, label: 'Deals', icon: FolderOutlinedIcon },
     { route: paths.afxReferrals.path, label: 'Outbound Referrals', icon: ForwardToInboxOutlinedIcon },
     {
       route: paths.quotes.path,
@@ -51,10 +51,9 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
   }
 
   if (crmDataFromUser(user).isNewCRM) {
-    items.shift();
-
-    items.unshift(
-      { route: paths.deals.path, label: 'Deals', icon: FolderOutlinedIcon },
+    items.splice(
+      1,
+      0,
       { route: paths.individuals.path, label: 'Individuals', icon: PersonOutlined },
       { route: paths.organisations.path, label: 'Organisations', icon: BusinessOutlined }
     );
@@ -67,7 +66,7 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
   const items: NavigationItem[] = [
     {
       route: paths.applications.create.href(),
-      label: 'Application',
+      label: 'Deal',
       icon: FolderOutlinedIcon,
     },
     {
@@ -83,11 +82,6 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
   ];
 
   if (crmDataFromUser(user).isNewCRM) {
-    items[0] = {
-      route: paths.deals.create.href(),
-      label: 'Deal',
-      icon: FolderOutlinedIcon,
-    };
     items.splice(
       1,
       0,

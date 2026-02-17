@@ -24,8 +24,8 @@ const AddAssetsAndLiabilities = () => {
   const { application, structure, node: nodeId, person } = useParams();
   const location = useLocation();
   const { isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
-  const isHouseholdRoutes = useMatch('/v2/applications/:application/individual/assets-and-liabilities/household/*');
-  const isGuarantorRoutes = useMatch('/v2/applications/:application/individual/guarantor/*');
+  const isHouseholdRoutes = useMatch('/applications/:application/individual/assets-and-liabilities/household/*');
+  const isGuarantorRoutes = useMatch('/applications/:application/individual/guarantor/*');
   const navigate = useNavigate();
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants } = usePeopleApplicants(application);

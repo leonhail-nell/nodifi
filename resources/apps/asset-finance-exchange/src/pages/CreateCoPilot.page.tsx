@@ -53,7 +53,7 @@ const CreateCoPilotPage = () => {
         createCoPilot(data, {
           onSuccess: (data) => {
             dispatchEvent(new Event(ApplicationLayoutEvent.HideNavigation));
-            navigate(`/v2/applications/${data.applicationGuid}`);
+            navigate(`/applications/${data.applicationGuid}`);
           },
           onError: () =>
             addNotification({

@@ -64,10 +64,10 @@ const SubmitViaApi = (): ReactElement => {
         },
         {
           onSuccess: (data) => {
-            navigate(`/v2/applications/${application}/submit-via-api/${data?.id}`);
+            navigate(`/applications/${application}/submit-via-api/${data?.id}`);
           },
           onError: () => {
-            navigate(`/v2/applications/${application}/api-submissions`);
+            navigate(`/applications/${application}/api-submissions`);
           },
         }
       );

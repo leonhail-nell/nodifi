@@ -93,6 +93,7 @@ export const ApplicationBar = () => {
               ...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []),
               applicationBarTabs.todo,
               applicationBarTabs.scratch,
+              applicationBarTabs.marketing,
               applicationBarTabs.sms,
             ]
           : []),
@@ -105,15 +106,6 @@ export const ApplicationBar = () => {
       ],
       [paths.organisations.path]: [applicationBarTabs.actions, applicationBarTabs.scratch],
       [paths.groups.path]: [applicationBarTabs.scratch],
-      [paths.deals.path]: [
-        ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
-        applicationBarTabs.actions,
-        ...(isNewCrm
-          ? [...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []), applicationBarTabs.todo]
-          : []),
-        applicationBarTabs.marketing,
-        applicationBarTabs.sms,
-      ],
     }),
     [applicationData?.applicationFormType, applicationData?.introducerDetails, isNewCrm]
   );
