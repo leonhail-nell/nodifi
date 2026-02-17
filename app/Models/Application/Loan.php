@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Casts;
+use App\Casts\Wysiwyg;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
@@ -220,7 +221,7 @@ class Loan extends Model implements FamResource
         'quoted_account_fee' => 'double',
         'quoted_ppsr_fee' => 'double',
         'quoted_risk_fee' => 'double',
-        'submission_comments' => 'string',
+        'submission_comments' => Wysiwyg::class,
         'sale_type' => 'string',
         'sum_purchase_price' => 'double',
         'bank_bsb_number' => 'string',
