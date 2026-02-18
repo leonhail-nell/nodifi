@@ -175,7 +175,7 @@ export const EntityStructureListNode = ({
         <CrmAddEntityDrawerContainer
           open={openAddEntityDrawer}
           onClose={handleClose}
-          title={addEntityData?.label}
+          title={`Add ${addEntityData?.label}`}
           kind={addEntityData?.kind}
           type={addEntityData?.type}
           nodeData={node}

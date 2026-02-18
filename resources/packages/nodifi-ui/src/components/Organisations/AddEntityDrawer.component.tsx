@@ -4,6 +4,7 @@ import OpenInNew from '@mui/icons-material/OpenInNew';
 import {
   Autocomplete,
   CircularProgress,
+  Collapse,
   Divider,
   IconButton,
   ListItem,
@@ -16,15 +17,19 @@ import {
   Typography,
 } from '@mui/material';
 import { CrmEnumsEntityType, NodifiEnumKindsBusiness, TypeOfCrmEnumsEntityType } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
 import { BaseDrawerSizes } from '../../constants';
 import { getApplicableEntitySchema, GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { AbnField } from '../Forms/AbnField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedField } from '../Forms/MaskedField.component';
 import { MaskedPhoneField } from '../Forms/MaskedPhoneField.component';
 
 export type AddEntityDrawerContact = {
@@ -47,11 +52,17 @@ type AddEntityDrawerProps = {
   isFetchingNextPage?: boolean;
   isMutating?: boolean;
   getEntityHref?: (contact: AddEntityDrawerContact) => string;
+  defaultValues?: Partial<GetApplicableEntitySchemaType>;
+  onCreateNew?: (data: GetApplicableEntitySchemaType) => void;
+  isCreating?: boolean;
+  hasHardDuplicates?: boolean;
+  hasSoftDuplicates?: boolean;
+  duplicateErrorText?: string;
 };
 
 export const AddEntityDrawer = ({
   open,
-  title,
+  title = 'Add Entity',
   type,
   onClose,
   onSearchChange,
@@ -63,23 +74,32 @@ export const AddEntityDrawer = ({
   isFetchingNextPage,
   isMutating,
   getEntityHref,
+  defaultValues,
+  onCreateNew,
+  isCreating,
+  hasHardDuplicates,
+  hasSoftDuplicates,
+  duplicateErrorText,
 }: AddEntityDrawerProps) => {
   const [selectedEntity, setSelectedEntity] = useState('');
+  const [isCreatingNew, setIsCreatingNew] = useState(false);
 
   const {
     register,
     control,
     watch,
     reset,
+    handleSubmit,
     formState: { errors },
   } = useForm<GetApplicableEntitySchemaType>({
     resolver: zodResolver(getApplicableEntitySchema),
   });
 
   useEffect(() => {
-    reset();
+    reset(defaultValues);
     setSelectedEntity('');
-  }, [open, reset]);
+    setIsCreatingNew(false);
+  }, [open, reset, defaultValues]);
 
   const { firstName, lastName, phone, email, abn, acn, entityName, entityType } = watch();
 
@@ -98,14 +118,24 @@ export const AddEntityDrawer = ({
   const handleClose = useCallback(() => {
     onClose();
     setSelectedEntity('');
+    setIsCreatingNew(false);
   }, [onClose, setSelectedEntity]);
 
-  const handleSave = useCallback(() => {
-    const selected = contacts.find((c) => c.id === selectedEntity);
-    if (selected) {
-      onLinkExisting(selected);
-    }
-  }, [selectedEntity, contacts, onLinkExisting]);
+  const onSubmit = useCallback(
+    (data: GetApplicableEntitySchemaType) => {
+      if (isCreatingNew && onCreateNew) {
+        onCreateNew({
+          ...data,
+        });
+        return;
+      }
+      const selected = contacts.find((c) => c.id === selectedEntity);
+      if (selected) {
+        onLinkExisting(selected);
+      }
+    },
+    [isCreatingNew, onCreateNew, selectedEntity, contacts, onLinkExisting]
+  );
 
   const entityTypeOptions = useMemo(
     () =>
@@ -115,19 +145,45 @@ export const AddEntityDrawer = ({
     []
   );
 
+  const entityTypeLabel = useMemo(
+    () => entityTypeOptions.find((o) => o.value === entityType)?.label ?? '',
+    [entityTypeOptions, entityType]
+  );
+
+  const handleAddContactClick = useCallback(() => {
+    setIsCreatingNew(true);
+    setSelectedEntity('');
+  }, []);
+
+  const handleContactSelect = useCallback((id: string) => {
+    setSelectedEntity(id);
+    setIsCreatingNew(false);
+  }, []);
+
+  const isCreateDisabled = useMemo(() => {
+    if (type === CrmEnumsEntityType.Individual) {
+      return !firstName || !lastName;
+    }
+    return !entityName;
+  }, [type, firstName, lastName, entityName]);
+
+  const isButtonDisabled = isCreatingNew
+    ? isCreateDisabled || isMutating || isCreating || hasHardDuplicates
+    : !selectedEntity || isMutating;
+
   return (
     <BaseDrawer
       open={open}
-      title={`Add ${title}`}
+      title={title}
       onClose={handleClose}
       primaryAction={{
         text: 'Link Contact',
-        onClick: handleSave,
+        onClick: handleSubmit(onSubmit),
         buttonProps: {
           startIcon: <LinkIcon />,
           variant: 'contained',
-          disabled: !selectedEntity || isMutating,
-          loading: isMutating,
+          disabled: isButtonDisabled,
+          loading: isMutating || isCreating,
         },
       }}
       secondaryAction={{
@@ -229,19 +285,61 @@ export const AddEntityDrawer = ({
                 fieldId={'abn'}
                 label={'ABN'}
                 disableHelperText
-                renderField={() => <TextField {...register('abn')} />}
+                renderField={() => <AbnField name={'abn'} control={control} showSearchButton={false} />}
               />
               <FieldWrapper
                 fieldId={'acn'}
                 label={'ACN'}
                 disableHelperText
-                renderField={() => <TextField {...register('acn')} />}
+                renderField={() => <MaskedField id={'acn'} control={control} name={'acn'} format={'### ### ###'} />}
               />
             </LayoutGrid>
           )}
         </Stack>
         <Divider />
         <Stack flexGrow={1} overflow={'auto'}>
+          {onCreateNew && (
+            <ListItem divider disablePadding>
+              <ListItemButton onClick={handleAddContactClick} sx={{ px: 3 }}>
+                <Stack direction={'row'} spacing={2} alignItems={'center'} width={'100%'}>
+                  <Radio checked={isCreatingNew} tabIndex={-1} disableRipple sx={{ p: 0 }} />
+                  <Stack direction={'column'} spacing={2} justifyItems={'center'} width={'100%'}>
+                    <Stack>
+                      <Typography color={'info'} fontWeight={500}>
+                        Add Contact
+                      </Typography>
+                      <Typography variant={'small'} color={'info.main'}>
+                        {type === CrmEnumsEntityType.Individual
+                          ? 'Create a new person contact record.'
+                          : 'Create a new business contact record.'}
+                      </Typography>
+                    </Stack>
+                    <Collapse in={isCreatingNew} timeout={'auto'} unmountOnExit>
+                      {type === CrmEnumsEntityType.Individual ? (
+                        <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 6 }}>
+                          <KeyValue keyText={'First Name'} valueText={firstName || ''} />
+                          <KeyValue keyText={'Last Name'} valueText={lastName || ''} />
+                          <KeyValue keyText={'Phone'} valueText={formatPhoneWithPattern(phone || '')} />
+                          <KeyValue keyText={'Email'} valueText={email || ''} />
+                        </LayoutGrid>
+                      ) : (
+                        <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 6 }}>
+                          <KeyValue keyText={'Entity Name'} valueText={entityName || ''} />
+                          <KeyValue keyText={'Entity Type'} valueText={entityTypeLabel || ''} />
+                          <KeyValue keyText={'ABN'} valueText={abn || ''} />
+                        </LayoutGrid>
+                      )}
+                      {(hasHardDuplicates || hasSoftDuplicates) && (
+                        <Stack spacing={1}>
+                          <Typography color={'error.main'}>{duplicateErrorText}</Typography>
+                        </Stack>
+                      )}
+                    </Collapse>
+                  </Stack>
+                </Stack>
+              </ListItemButton>
+            </ListItem>
+          )}
           {isLoading && (
             <Stack sx={{ px: 3, py: 4 }} alignItems={'center'} justifyContent={'center'}>
               <CircularProgress />
@@ -250,7 +348,7 @@ export const AddEntityDrawer = ({
           {!isLoading &&
             contacts?.map((item, index) => (
               <ListItem key={item.id} dense divider={index !== contacts?.length - 1} sx={{ pl: 0 }}>
-                <ListItemButton onClick={() => setSelectedEntity(item.id)} disableRipple>
+                <ListItemButton onClick={() => handleContactSelect(item.id)} disableRipple>
                   <ListItemIcon sx={{ minWidth: 60, alignSelf: 'center', justifyContent: 'center' }}>
                     <Radio edge="start" checked={selectedEntity === item.id} tabIndex={-1} />
                   </ListItemIcon>

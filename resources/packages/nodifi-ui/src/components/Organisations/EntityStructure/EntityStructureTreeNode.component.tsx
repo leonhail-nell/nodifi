@@ -114,7 +114,7 @@ export const EntityStructureTreeNode = (props: NodeProps<EntityStructureNodeData
       <CrmAddEntityDrawerContainer
         open={openAddEntityDrawer}
         onClose={() => setOpenAddEntityDrawer(false)}
-        title={addEntityData?.label}
+        title={`Add ${addEntityData?.label}`}
         kind={addEntityData?.kind}
         type={addEntityData?.type}
         nodeData={props.data}

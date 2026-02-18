@@ -1,10 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Stack, Typography } from '@mui/material';
+import OpenInNew from '@mui/icons-material/OpenInNew';
+import { IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   ActionButtons,
+  ApplicationIndividualLinkDrawerContainer,
   DeleteDialog,
   EditPersonDetails,
   EditPersonDetailsSchemaType,
@@ -13,6 +15,8 @@ import {
   EquifaxPersonReportDrawer,
   EquifaxThemeProvider,
   IdInformationDefaultValues,
+  LinkStatusChip,
+  LinkedContactPreviewDrawer,
   Modal,
   PageActions,
   PageContainer,
@@ -25,6 +29,7 @@ import {
   UnsavedChangesDialog,
   editPersonDetailsSchema,
   useApplicationType,
+  useCurrentUser,
   useDeleteAddress,
   useDeleteNode,
   useEquifaxIntegration,
@@ -43,9 +48,10 @@ import { useNavigate } from 'react-router';
 
 const RoleTreeEditPersonDetails = () => {
   const navigate = useNavigate();
+  const { isNewCrm } = useCurrentUser();
   const { isCommercial, isIndividualForBusiness } = useApplicationType();
   const { addNotification } = useNotifications();
-  const { mutate: updatePerson } = useUpdatePerson({
+  const { mutate: updatePerson, isPending: updatePersonIsPending } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save person details' }),
   });
@@ -60,6 +66,14 @@ const RoleTreeEditPersonDetails = () => {
   );
   const addresses = useMemo(() => personOccupancyHistory?.addresses, [personOccupancyHistory]);
   const [setOpen, setClose, isOpen] = useModal(Modal.GuarantorDeleteDialog);
+  const [openLinkDrawer, closeLinkDrawer, isLinkDrawerOpen] = useModal(Modal.ApplicationPersonLinkDrawer);
+  const [openPreviewDrawer, closePreviewDrawer, isPreviewDrawerOpen] = useModal(
+    Modal.ApplicationPersonLinkedPreviewDrawer
+  );
+
+  // TODO: replace when backend adds fields to PersonEntityData/NodeData
+  const isLinkedToContact = false; // TODO: !!node?.entity.individualId
+  const individualId = undefined; // TODO: Add when it exists
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: RoleTreeEditPersonFormDefaults,
@@ -266,11 +280,81 @@ const RoleTreeEditPersonDetails = () => {
     );
   }, [deleteNode, addNotification, application, node, setClose, navigate]);
 
+  const handleLinkStatusClick = useCallback(() => {
+    if (isLinkedToContact) {
+      openPreviewDrawer();
+    } else {
+      openLinkDrawer();
+    }
+  }, [isLinkedToContact, openPreviewDrawer, openLinkDrawer]);
+
+  const handleUnlink = useCallback(() => {
+    if (!node?.entity.id) return;
+
+    updatePerson(
+      {
+        application,
+        person: node.entity.id,
+        // TODO: Add when backend done
+        // data: { individual_id: null },
+      },
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Contact unlinked successfully', severity: 'success' });
+          closePreviewDrawer();
+        },
+        onError: () => addNotification({ title: 'Failed to unlink contact', severity: 'error' }),
+      }
+    );
+  }, [addNotification, application, closePreviewDrawer, node?.entity.id, updatePerson]);
+
+  const defaultSearchValues = useMemo(
+    () => ({
+      firstName: person?.personalDetails.firstName ?? '',
+      lastName: person?.personalDetails.lastName ?? '',
+      phone: person?.personalDetails.phone ?? '',
+      email: person?.personalDetails.email ?? '',
+    }),
+    [
+      person?.personalDetails.firstName,
+      person?.personalDetails.lastName,
+      person?.personalDetails.phone,
+      person?.personalDetails.email,
+    ]
+  );
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <EquifaxThemeProvider>
-          <PageTitle title={'Details'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
+          <PageTitle
+            title={'Details'}
+            endAdornment={
+              <Stack direction="row" spacing={1} alignItems="center">
+                {isNewCrm && (
+                  <>
+                    <LinkStatusChip
+                      isLinked={isLinkedToContact}
+                      linkedContactName={node?.entity.name}
+                      onClick={handleLinkStatusClick}
+                    />
+
+                    <Tooltip title="View Contact" placement={'top'}>
+                      <IconButton
+                        href={`/individuals/${individualId}`}
+                        component={'a'}
+                        target={'_blank'}
+                        rel={'noopener noreferrer'}
+                      >
+                        <OpenInNew />
+                      </IconButton>
+                    </Tooltip>
+                  </>
+                )}
+                <PageTitleActionButtons actions={pageActions} />
+              </Stack>
+            }
+          />
         </EquifaxThemeProvider>
       </PageHeader>
 
@@ -292,6 +376,29 @@ const RoleTreeEditPersonDetails = () => {
         />
       )}
       <EquifaxEnableIntegrationDrawer />
+
+      {isNewCrm && (
+        <>
+          <ApplicationIndividualLinkDrawerContainer
+            open={!!isNewCrm && isLinkDrawerOpen}
+            onClose={closeLinkDrawer}
+            application={application!}
+            personId={node?.entity.id ?? ''}
+            defaultSearchValues={defaultSearchValues}
+          />
+          <LinkedContactPreviewDrawer
+            type={'organisation'}
+            open={!!isNewCrm && isPreviewDrawerOpen}
+            onClose={closePreviewDrawer}
+            onUnlink={handleUnlink}
+            isUnlinking={updatePersonIsPending}
+            firstName={''}
+            lastName={''}
+            phone={''}
+            email={''}
+          />
+        </>
+      )}
 
       <PageActions
         primaryAction={{

@@ -184,6 +184,8 @@ export { useDiscoveryLayoutRoute } from './CommercialLending/Discovery/useDiscov
 export { useExistingBusinesses } from './CommercialLending/Discovery/useExistingBusinesses';
 export { useExistingPeople } from './CommercialLending/Discovery/useExistingPerson';
 export { useFinancialAnalysis } from './CommercialLending/Discovery/useFinancialAnalysis';
+export { useGetApplicableApplicationFormIndividualsInfinite } from './CommercialLending/Discovery/useGetApplicableApplicationFormIndividualsInfinite';
+export { useGetApplicableApplicationFormOrganisationsInfinite } from './CommercialLending/Discovery/useGetApplicableApplicationFormOrganisationsInfinite';
 export { useIndicativeValuation } from './CommercialLending/Discovery/useIndicativeValuation';
 export { usePerson } from './CommercialLending/Discovery/usePerson';
 export { usePersonAddresses } from './CommercialLending/Discovery/usePersonAddresses';

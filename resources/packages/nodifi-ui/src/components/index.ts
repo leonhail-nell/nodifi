@@ -44,9 +44,11 @@ export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/Am
 
 // Applications components
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
+export { ApplicationBusinessLinkDrawerContainer } from './Applications/ApplicationBusinessLinkDrawerContainer.component';
 export { ApplicationDetails } from './Applications/ApplicationDetails.component';
 export { ApplicationDetailsContent } from './Applications/ApplicationDetailsContent.component';
 export { ApplicationFilters } from './Applications/ApplicationFilters.component';
+export { ApplicationIndividualLinkDrawerContainer } from './Applications/ApplicationIndividualLinkDrawerContainer.component';
 export { ApplicationQuotesTable } from './Applications/ApplicationQuotesTable.component';
 export { ApplicationsList } from './Applications/ApplicationsList.component';
 export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.component';
@@ -83,6 +85,8 @@ export { GenerateBrokerAcknowledgementDialog } from './Applications/GenerateBrok
 export { IllionInsightsDrawer } from './Applications/IllionInsightsDrawer/IllionInsightsDrawer.component';
 export { IndividualDetails } from './Applications/IndividualDetails.component';
 export { LenderLoanDetails } from './Applications/LenderLoanDetails.component';
+export { LinkedContactPreviewDrawer } from './Applications/LinkedContactPreviewDrawer.component';
+export { LinkStatusChip } from './Applications/LinkStatusChip.component';
 export { LoanDetailsContent } from './Applications/LoanDetailsContent.component';
 export { LoanPayoutDetails } from './Applications/LoanPayoutDetails.component';
 export { LoanSummaryPanel } from './Applications/LoanSummaryPanel.component';

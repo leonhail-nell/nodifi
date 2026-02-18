@@ -1,16 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Stack, Typography } from '@mui/material';
+import OpenInNew from '@mui/icons-material/OpenInNew';
+import { IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   ActionButtons,
+  ApplicationBusinessLinkDrawerContainer,
   CommercialEntityForm,
   CommercialEntitySchemaType,
   DeleteDialog,
   EquifaxBusinessReportDrawer,
   EquifaxEnableIntegrationDrawer,
   EquifaxThemeProvider,
+  LinkStatusChip,
+  LinkedContactPreviewDrawer,
   Modal,
   PageActions,
   PageContainer,
@@ -24,25 +28,28 @@ import {
   commercialEntityFormSchema,
   useApplicationType,
   useBusiness,
+  useCurrentUser,
   useDeleteNode,
   useEquifaxIntegration,
   useModal,
   useNode,
   useNotifications,
   useUpdateBusiness,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const RoleTreeEditBusinessDetails = () => {
   const navigate = useNavigate();
+  const { isNewCrm } = useCurrentUser();
   const { isCommercial, isIndividualForBusiness } = useApplicationType();
-  const { application, structure, node: nodeId } = useParams();
+  const { application, structure, node: nodeId } = useValidatedParams(['application', 'structure', 'node']);
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
   const { mutate: deleteNode, isPending: deleteNodeIsPending } = useDeleteNode();
-  const { mutate: updateBusiness } = useUpdateBusiness({
+  const { mutate: updateBusiness, isPending: updateBusinessIsPending } = useUpdateBusiness({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved business details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save business details' }),
   });
@@ -52,6 +59,14 @@ const RoleTreeEditBusinessDetails = () => {
     Modal.EquifaxBusinessReportDrawer
   );
   const [setOpen, setClose, isOpen] = useModal(Modal.GuarantorDeleteDialog);
+  const [openLinkDrawer, closeLinkDrawer, isLinkDrawerOpen] = useModal(Modal.ApplicationBusinessLinkDrawer);
+  const [openPreviewDrawer, closePreviewDrawer, isPreviewDrawerOpen] = useModal(
+    Modal.ApplicationBusinessLinkedPreviewDrawer
+  );
+
+  // TODO: replace when backend adds fields to BusinessEntityData/NodeData
+  const isLinkedToContact = false; // TODO: !!node?.entity.organisationId
+  const organisationId = undefined; // TODO: Add when it exists
 
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
@@ -145,11 +160,76 @@ const RoleTreeEditBusinessDetails = () => {
     );
   }, [deleteNode, addNotification, application, node, setClose, navigate]);
 
+  const handleLinkStatusClick = useCallback(() => {
+    if (isLinkedToContact) {
+      openPreviewDrawer();
+    } else {
+      openLinkDrawer();
+    }
+  }, [isLinkedToContact, openPreviewDrawer, openLinkDrawer]);
+
+  const handleUnlink = useCallback(() => {
+    if (!node?.entity.id) return;
+
+    updateBusiness(
+      {
+        application,
+        business: node.entity.id,
+        // TODO: Add when backend done
+        // data: { organisation_id: null },
+      },
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Contact unlinked successfully', severity: 'success' });
+          closePreviewDrawer();
+        },
+        onError: () => addNotification({ title: 'Failed to unlink contact', severity: 'error' }),
+      }
+    );
+  }, [addNotification, application, closePreviewDrawer, node?.entity.id, updateBusiness]);
+
+  const defaultSearchValues = useMemo(
+    () => ({
+      entityName: business?.legalEntityName ?? '',
+      abn: business?.abn ?? '',
+      acn: business?.acn ?? '',
+      entityType: business?.entityType ?? undefined,
+    }),
+    [business?.legalEntityName, business?.abn, business?.acn, business?.entityType]
+  );
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <EquifaxThemeProvider>
-          <PageTitle title={'Edit Business Details'} endAdornment={<PageTitleActionButtons actions={pageActions} />} />
+          <PageTitle
+            title={'Edit Business Details'}
+            endAdornment={
+              <Stack direction="row" spacing={1} alignItems="center">
+                {isNewCrm && (
+                  <>
+                    <LinkStatusChip
+                      isLinked={isLinkedToContact}
+                      linkedContactName={node?.entity.name}
+                      onClick={handleLinkStatusClick}
+                    />
+
+                    <Tooltip title="View Contact" placement={'top'}>
+                      <IconButton
+                        href={`/organisations/${organisationId}`}
+                        component={'a'}
+                        target={'_blank'}
+                        rel={'noopener noreferrer'}
+                      >
+                        <OpenInNew />
+                      </IconButton>
+                    </Tooltip>
+                  </>
+                )}
+                <PageTitleActionButtons actions={pageActions} />
+              </Stack>
+            }
+          />
         </EquifaxThemeProvider>
       </PageHeader>
 
@@ -171,6 +251,29 @@ const RoleTreeEditBusinessDetails = () => {
         />
       )}
       <EquifaxEnableIntegrationDrawer />
+
+      {isNewCrm && (
+        <>
+          <ApplicationBusinessLinkDrawerContainer
+            open={!!isNewCrm && isLinkDrawerOpen}
+            onClose={closeLinkDrawer}
+            application={application!}
+            businessId={node?.entity.id ?? ''}
+            defaultSearchValues={defaultSearchValues}
+          />
+          <LinkedContactPreviewDrawer
+            type={'organisation'}
+            open={!!isNewCrm && isPreviewDrawerOpen}
+            onClose={closePreviewDrawer}
+            onUnlink={handleUnlink}
+            isUnlinking={updateBusinessIsPending}
+            entityName={''}
+            entityType={''}
+            abn={''}
+            acn={''}
+          />
+        </>
+      )}
 
       <PageActions
         primaryAction={{
