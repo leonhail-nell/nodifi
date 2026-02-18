@@ -550,6 +550,14 @@ class QuoteLendersTableSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'id' => 72,
+                'name' => 'Azora Consumer',
+                'logo_class' => 'lender-logo-azora',
+                'sf_lender_name' => 'Azora',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ]);
     }
 }

@@ -67,6 +67,7 @@ class Quote
             'Branded Commercial',
             'Branded Consumer',
             'MoneyTech Commercial',
+            'Azora Consumer',
         ];
     }
 

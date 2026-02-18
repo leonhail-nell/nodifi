@@ -28,6 +28,7 @@ class QuotesSystemSeeder extends Seeder
         $this->call(AutopayBaseRatesTableSeeder::class);
         $this->call(AutopayAllowableResidualsTableSeeder::class);
         $this->call(AzoraBaseRatesTableSeeder::class);
+        $this->call(AzoraConsumerBaseRatesTableSeeder::class);
         $this->call(BrandedCommercialBaseRateTableSeeder::class);
         $this->call(BrandedConsumerBaseRateTableSeeder::class);
         $this->call(BrandedCommercialAllowableResidualsTableSeeder::class);
