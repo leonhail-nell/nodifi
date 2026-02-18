@@ -72,6 +72,7 @@ class OrganisationIntroducerData extends Data
             introducerContacts: $introducerGroup
                 ?->users
                 ->sortByDesc->name
+                ->values()
                 ->map(OrganisationIntroducerContactRowData::fromUser(...))
                 ->all() ?: [],
             applications: $applications
@@ -122,6 +123,7 @@ class OrganisationIntroducerData extends Data
             introducerContacts: $introducerGroup
                 ?->users
                 ->sortByDesc->name
+                ->values()
                 ->map(OrganisationIntroducerContactRowData::fromUser(...))
                 ->all() ?: [],
             applications: $applications

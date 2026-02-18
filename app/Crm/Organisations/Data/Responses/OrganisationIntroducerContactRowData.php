@@ -30,7 +30,7 @@ class OrganisationIntroducerContactRowData extends Data
             roles: collect([
                 $user->userSetting?->introducer ? 'Introducer' : '',
                 $user->userSetting?->introducer_support ? 'Support' : '',
-            ])->filter()->all(),
+            ])->filter()->values()->all(),
             phone: $user->userSetting?->introducer_phone ?: '',
             email: $user->userSetting?->introducer_email ?: '',
             numberOfReferrals: $user

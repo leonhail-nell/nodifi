@@ -16,7 +16,7 @@ import { IntroducerContactsTable } from './IntroducerContactsTable.component';
 
 export const OrganisationIntroducerContent = () => {
   const { organisation } = useValidatedParams('organisation');
-  const { data: introducerData, isFetching } = useGetOrganisationIntroducers(organisation, { throwOnError: true });
+  const { data: introducerData, isSuccess } = useGetOrganisationIntroducers(organisation, { throwOnError: true });
 
   const insightsData: NewCrmInsightItem[] = useMemo(
     () =>
@@ -30,7 +30,7 @@ export const OrganisationIntroducerContent = () => {
     [introducerData]
   );
 
-  if (isFetching) {
+  if (!isSuccess) {
     return <PageLoader isLoading />;
   }
 
@@ -93,11 +93,9 @@ export const OrganisationIntroducerContent = () => {
           <KeyValue keyText={'Secondary Accounts Email'} valueText={introducerData?.introducerSecondaryEmail || '-'} />
         </LayoutGrid>
       </Stack>
-      {introducerData && (
-        <IntroducerContactsTable contacts={introducerData.introducerContacts} isLoading={isFetching} />
-      )}
-      {introducerData && <ApplicationsTable applications={introducerData.applications} />}
-      {introducerData && <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />}
+      <IntroducerContactsTable contacts={introducerData.introducerContacts} />
+      <ApplicationsTable applications={introducerData.applications} />
+      <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
     </Stack>
   );
 };

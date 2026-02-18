@@ -8,7 +8,7 @@ import { DateFormat, Modal } from '../../constants';
 import { useModal } from '../../hooks';
 import { IconTile } from '../common/IconTile.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { AddIntroducerDrawer } from '../NewCRM/Organisations/AddIntroducerDrawer.component';
+import { AddIntroducerDrawer } from '../Organisations/AddIntroducerDrawer.component';
 
 interface IntroducerContactsTableProps {
   contacts?: App.Crm.Organisations.Data.Responses.OrganisationIntroducerContactRowData[];
@@ -39,11 +39,11 @@ export const IntroducerContactsTable = ({ contacts = [], isLoading, onViewContac
           </Stack>
         ),
         header: 'Name',
-        minSize: 150,
+        minSize: 260,
       }),
       columnHelper.accessor('roles', {
         header: 'Role Type',
-        minSize: 200,
+        minSize: 180,
         cell: (context) => (
           <Stack direction={'row'} alignItems={'center'} spacing={1}>
             {context.getValue().map((value: string) => (
@@ -58,7 +58,7 @@ export const IntroducerContactsTable = ({ contacts = [], isLoading, onViewContac
       }),
       columnHelper.accessor('email', {
         header: 'Email',
-        size: 150,
+        size: 260,
       }),
       columnHelper.accessor('numberOfReferrals', {
         header: 'Referrals',
@@ -83,7 +83,7 @@ export const IntroducerContactsTable = ({ contacts = [], isLoading, onViewContac
     <Stack spacing={1}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Introducer Contacts</Typography>
-        <Button variant={'text'} color={'info'} startIcon={<Add />} disabled onClick={openAddIntroducerDrawer}>
+        <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={openAddIntroducerDrawer}>
           Introducer Contact
         </Button>
       </Stack>
