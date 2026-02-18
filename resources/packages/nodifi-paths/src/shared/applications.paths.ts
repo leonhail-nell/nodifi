@@ -11,6 +11,10 @@ export const applications = {
       path: 'create',
       href: () => '/applications/create' as const,
     },
+    createDeal: {
+      path: 'create-deal',
+      href: () => '/applications/create-deal' as const,
+    },
     application: {
       path: 'applications/:application',
       href: (application: string) => `/applications/${application}` as const,

@@ -63,12 +63,12 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
 };
 
 export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
+  const { isNewCRM } = crmDataFromUser(user);
+
   const items: NavigationItem[] = [
-    {
-      route: paths.applications.create.href(),
-      label: 'Deal',
-      icon: FolderOutlinedIcon,
-    },
+    isNewCRM
+      ? { route: paths.applications.createDeal.href(), label: 'Deal', icon: FolderOutlinedIcon }
+      : { route: paths.applications.create.href(), label: 'Application', icon: FolderOutlinedIcon },
     {
       route: paths.quotes.addQuote.href(),
       label: 'Quote',
@@ -81,7 +81,7 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
     },
   ];
 
-  if (crmDataFromUser(user).isNewCRM) {
+  if (isNewCRM) {
     items.splice(
       1,
       0,

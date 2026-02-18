@@ -104,6 +104,11 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   {
                     path: paths.applications.create.path,
                     lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/Create.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.applications.createDeal.path,
+                    lazy: async () =>
                       await import('@nodifi/pages/Applications/Application/CreateDeal.page').then(convertModule()),
                   },
                 ],
