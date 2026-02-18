@@ -35,7 +35,7 @@ import { useCallback, useMemo, useState } from 'react';
 const Home = () => {
   const { organisation } = useValidatedParams('organisation');
   const { addNotification } = useNotifications();
-  const { data: organisationData, isLoading } = useGetOrganisationHome(organisation);
+  const { data: organisationData, isSuccess } = useGetOrganisationHome(organisation, { throwOnError: true });
   const { mutate: deleteKeyContact, isPending: isDeleteKeyContactPending } = useDeleteOrganisationKeyContact();
   const { mutate: makePrimaryKeyContact, isPending: isMakePrimaryKeyContactPending } = useMakePrimaryKeyContact();
   const [openAddKeyCContact] = useModal(Modal.AddKeyContactDrawer);
@@ -104,7 +104,7 @@ const Home = () => {
     [addNotification, makePrimaryKeyContact, organisation]
   );
 
-  if (isLoading) {
+  if (!isSuccess) {
     return <PageLoader isLoading />;
   }
 
@@ -191,9 +191,11 @@ const Home = () => {
               onSetPrimaryContact={handleSetPrimaryContact}
             />
           )}
-          {organisationData && <ApplicationsTable applications={organisationData.applications} />}
-          {organisationData && <LoansTable loans={organisationData.loans} />}
-          {organisationData && <RelatedApplicationsTable applications={organisationData.relatedApplications} />}
+          {!!organisationData.applications.length && <ApplicationsTable applications={organisationData.applications} />}
+          {!!organisationData.loans.length && <LoansTable loans={organisationData.loans} />}
+          {!!organisationData.relatedApplications.length && (
+            <RelatedApplicationsTable applications={organisationData.relatedApplications} />
+          )}
           <DeleteDialog
             onDelete={handleRemoveContact}
             onClose={closeDeleteDialog}
