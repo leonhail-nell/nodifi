@@ -77,6 +77,29 @@ class GetOrganisationsController
                                     ->whereNull('legal_name')
                                     ->whereRaw('LOWER(business_name) LIKE ?', ['%'.strtolower($request->input('filter') ?: '').'%'])
                             )
+                            ->orWhereHas(
+                                'childParts',
+                                fn (Builder $query) => $query
+                                    ->where('child_partable_type', new Individual()->getMorphClass())
+                                    ->whereIn('kind_id', collect(PartGroup::primaryContacts())->map(fn ($group) => $group->value))
+                                    ->where('priority', '1')
+                                    ->whereIn(
+                                        'child_partable_id',
+                                        Individual::query()
+                                            ->select('id')
+                                            ->where(
+                                                fn (Builder $query) => $query
+                                                    ->whereRaw('LOWER(first_name) LIKE ?', ['%'.strtolower($request->input('filter') ?: '').'%'])
+                                                    ->orWhereRaw('LOWER(last_name) LIKE ?', ['%'.strtolower($request->input('filter') ?: '').'%'])
+                                                    ->orWhereRaw('LOWER(middle_name) LIKE ?', ['%'.strtolower($request->input('filter') ?: '').'%'])
+                                                    ->orWhereRaw('LOWER(preferred_name) LIKE ?', ['%'.strtolower($request->input('filter') ?: '').'%'])
+                                                    ->orWhereRaw(
+                                                        "LOWER(CONCAT(COALESCE(first_name, ''), ' ', COALESCE(last_name, ''))) LIKE ?",
+                                                        ['%'.strtolower($request->input('filter') ?: '').'%']
+                                                    )
+                                            )
+                                    )
+                            )
                     )
                 )
                 ->when(
@@ -87,6 +110,7 @@ class GetOrganisationsController
                             ->where('child_partable_type', new Individual()->getMorphClass())
                             ->whereIn('child_partable_id', $request->collect('primaryContact'))
                             ->whereIn('kind_id', collect(PartGroup::primaryContacts())->map(fn ($group) => $group->value))
+                            ->where('priority', '1')
                     )
                 )
                 ->when(

@@ -136,7 +136,7 @@ export const OrganisationsContent = ({
         },
       }),
       columnHelper.accessor('primaryContacts', {
-        header: 'Primary Contacts',
+        header: 'Primary Contact',
         size: 200,
         cell: ({ row }) => <Typography noWrap>{formatPrimaryContacts(row.original.primaryContacts)}</Typography>,
       }),
@@ -202,9 +202,9 @@ export const OrganisationsContent = ({
           view={view}
           onViewChange={onViewChange}
           viewOptions={[
-            CrmEnumsListViewOption.RecentlyViewed,
-            CrmEnumsListViewOption.All,
-            CrmEnumsListViewOption.AllIntroducers,
+            { value: CrmEnumsListViewOption.RecentlyViewed },
+            { value: CrmEnumsListViewOption.All, label: 'All Organisations' },
+            { value: CrmEnumsListViewOption.AllIntroducers },
           ]}
         />
       )}

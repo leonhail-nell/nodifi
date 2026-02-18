@@ -3,25 +3,33 @@ import { Autocomplete, Box, Stack, TextField } from '@mui/material';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { ReactElement } from 'react';
 
+export interface ViewOption {
+  value: TypeOfCrmEnumsListViewOption;
+  label?: string;
+}
+
 interface NodifiTableSearchProps {
   searchTerm: string;
   onChange: (value: string) => void;
   onSearch: (value: string) => void;
   view?: TypeOfCrmEnumsListViewOption;
   onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
-  viewOptions?: TypeOfCrmEnumsListViewOption[];
+  viewOptions?: ViewOption[];
 }
 
-const viewOptionLabels: Record<TypeOfCrmEnumsListViewOption, string> = {
+const defaultViewOptionLabels: Record<TypeOfCrmEnumsListViewOption, string> = {
   [CrmEnumsListViewOption.RecentlyViewed]: 'Recently Viewed',
   [CrmEnumsListViewOption.All]: 'All',
   [CrmEnumsListViewOption.AllIntroducers]: 'All Introducers',
   [CrmEnumsListViewOption.UpcomingBirthdays]: 'Upcoming Birthdays',
 };
 
-const defaultViewOptions: TypeOfCrmEnumsListViewOption[] = [
-  CrmEnumsListViewOption.RecentlyViewed,
-  CrmEnumsListViewOption.All,
+const defaultViewOptions: ViewOption[] = [
+  {
+    value: CrmEnumsListViewOption.RecentlyViewed,
+    label: defaultViewOptionLabels[CrmEnumsListViewOption.RecentlyViewed],
+  },
+  { value: CrmEnumsListViewOption.All, label: defaultViewOptionLabels[CrmEnumsListViewOption.All] },
 ];
 
 export const NodifiTableSearch = ({
@@ -36,13 +44,13 @@ export const NodifiTableSearch = ({
     <Stack direction={'row'} spacing={2} mb={2} paddingX={2}>
       <Box width={300}>
         <Autocomplete
-          value={view}
-          isOptionEqualToValue={(option, value) => option === value}
-          getOptionLabel={(option) => viewOptionLabels[option] ?? ''}
+          value={viewOptions.find((opt) => opt.value === view)}
+          isOptionEqualToValue={(option, value) => option.value === value.value}
+          getOptionLabel={(option) => option.label ?? defaultViewOptionLabels[option.value] ?? ''}
           options={viewOptions}
           onChange={(_, newValue) => {
             if (newValue && onViewChange) {
-              onViewChange(newValue);
+              onViewChange(newValue.value);
             }
           }}
           renderInput={(params) => <TextField {...params} placeholder="Select" />}

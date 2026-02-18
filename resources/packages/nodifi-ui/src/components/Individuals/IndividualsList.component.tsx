@@ -220,9 +220,9 @@ export const IndividualsList = ({
           view={view}
           onViewChange={onViewChange}
           viewOptions={[
-            CrmEnumsListViewOption.RecentlyViewed,
-            CrmEnumsListViewOption.All,
-            CrmEnumsListViewOption.AllIntroducers,
+            { value: CrmEnumsListViewOption.RecentlyViewed },
+            { value: CrmEnumsListViewOption.All, label: 'All Individuals' },
+            { value: CrmEnumsListViewOption.AllIntroducers },
           ]}
         />
       )}
