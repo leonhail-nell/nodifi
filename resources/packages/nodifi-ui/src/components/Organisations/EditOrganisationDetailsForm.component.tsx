@@ -31,7 +31,6 @@ export const EditOrganisationDetailsForm = () => {
     control,
     register,
     setValue,
-    resetField,
   } = useFormContext<EditOrganisationSchemaType>();
   const [openAbnModal, closeAbnModal] = useModal(Modal.SearchAbnDrawer);
 
@@ -96,7 +95,9 @@ export const EditOrganisationDetailsForm = () => {
                 <Autocomplete
                   onChange={(_, value) => {
                     onChange(value?.value);
-                    resetField('acn', { defaultValue: '' });
+                    if (value?.value !== NodifiEnumKindsBusiness.Company) {
+                      setValue('acn', '');
+                    }
                   }}
                   value={entityTypeOptions?.find((i) => i.value === value) ?? null}
                   getOptionKey={(option) => option.value}
@@ -114,13 +115,6 @@ export const EditOrganisationDetailsForm = () => {
           <FieldWrapper
             fieldId={'trustType'}
             label={'Trust Type'}
-            error={!!errors.trustType}
-            errorMessage={errors.trustType?.message}
-            labelAdornment={
-              <Typography variant="small" fontStyle={'italic'}>
-                Required
-              </Typography>
-            }
             renderField={(error) => (
               <Controller
                 control={control}

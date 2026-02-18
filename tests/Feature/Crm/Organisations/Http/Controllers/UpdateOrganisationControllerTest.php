@@ -199,12 +199,19 @@ it('validates required fields', function () {
         ->assertJsonValidationErrors(['entityType']);
 });
 
-it('validates trust type is required for trust entity type', function () {
+it('allows updating to trust entity type without a trust type', function () {
+    CheckForDuplicates::shouldBeInvoked()
+        ->once()
+        ->andReturn(collect());
+
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::trust()->value,
     ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['trustType']);
+        ->assertOk();
+
+    expect($this->organisation->refresh())
+        ->kind_id->toBe(Kinds\Business::trust()->value)
+        ->trust_type->toBeNull();
 });
 
 it('validates ABN format', function () {

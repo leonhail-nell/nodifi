@@ -24,7 +24,7 @@ class UpdateOrganisationRequest extends FormRequest
                 new AcceptedEnum(Kinds\Business::class),
             ],
             'trustType' => [
-                'required_if:entityType,'.Kinds\Business::trust()->value,
+                'nullable',
                 Rule::enum(TrustType::class),
             ],
             'abn' => [
