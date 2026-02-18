@@ -38,6 +38,7 @@ final readonly class CreateDeal
         ?Purpose $leadPurpose,
         ?Group $introducerGroup,
         ?User $introducerUser,
+        ?User $introducerSupportUser,
         ?string $leadNotes,
     ): Application {
         // Create the application using the existing action
@@ -48,10 +49,10 @@ final readonly class CreateDeal
             productType: $productType,
         );
 
-        // Set the referral user if an introducer contact was provided
-        if (filled($introducerUser)) {
-            $application->forceFill(['referred_by_id' => $introducerUser->id])->save();
-        }
+        $application->forceFill([
+            'referred_by_id' => $introducerUser?->id,
+            'referred_by_support_id' => $introducerSupportUser?->id,
+        ])->save();
 
         // Associate the CRM entity with the application
         $this->associateCrmEntity(

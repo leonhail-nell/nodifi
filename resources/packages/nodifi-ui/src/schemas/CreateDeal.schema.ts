@@ -53,6 +53,7 @@ export const createDealSchema = z
         purpose: z.nativeEnum(EnumsLeadsPurpose).nullable().optional(),
         introducerGroupId: z.string().nullable().optional(),
         introducerUserId: z.string().nullable().optional(),
+        introducerSupportUserId: z.string().nullable().optional(),
         notes: z.string().nullable().optional(),
       })
       .optional(),
@@ -149,5 +150,3 @@ export const createDealSchema = z
   });
 
 export type CreateDealSchemaType = z.infer<typeof createDealSchema>;
-export type NewContactSchemaType = z.infer<typeof newIndividualSchema>;
-export type NewOrganisationSchemaType = z.infer<typeof newOrganisationSchema>;

@@ -122,6 +122,7 @@ class ConfigurePartnerPortal
                 'b2b' => 1,
                 'introducer_email' => $entity->email,
                 'introducer_phone' => $entity->phone?->value(),
+                'introducer' => 1,
             ]);
         }
     }

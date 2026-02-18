@@ -47,6 +47,7 @@ final readonly class CreateDealController
                 leadPurpose: $request->enum('lead.purpose', Purpose::class),
                 introducerGroup: Group::find($request->string('lead.introducerGroupId')),
                 introducerUser: User::find($request->string('lead.introducerUserId')),
+                introducerSupportUser: User::find($request->string('lead.introducerSupportUserId')),
                 leadNotes: $request->input('lead.notes'),
             )
         );

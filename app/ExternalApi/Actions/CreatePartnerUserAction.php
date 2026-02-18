@@ -50,6 +50,7 @@ final class CreatePartnerUserAction
             'b2b' => 1,
             'introducer_email' => $email,
             'introducer_phone' => $mobile,
+            'introducer' => 1,
         ]);
 
         $this->sendPasswordReset->__invoke($user);

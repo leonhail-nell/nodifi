@@ -96,7 +96,8 @@ it('creates user settings with b2b enabled', function () {
 
     expect($introducerUser->userSetting)
         ->not->toBeNull()
-        ->b2b->toBe(1);
+        ->b2b->toBe(1)
+        ->introducer->toBeOne();
 });
 
 it('allows multiple introducers to be added to the same individual', function () {

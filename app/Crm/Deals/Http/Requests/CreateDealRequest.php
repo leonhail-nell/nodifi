@@ -93,6 +93,11 @@ final class CreateDealRequest extends FormRequest
                 'string',
                 Rule::exists(User::class, 'id'),
             ],
+            'lead.introducerSupportUserId' => [
+                'nullable',
+                'string',
+                Rule::exists(User::class, 'id'),
+            ],
             'lead.notes' => [
                 'nullable',
                 'string',

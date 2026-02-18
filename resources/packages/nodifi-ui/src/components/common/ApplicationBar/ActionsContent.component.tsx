@@ -296,10 +296,21 @@ export const ActionsContent = () => {
       navigate(paths.applications.createDeal.href(), {
         state: {
           introducerGroupId: organisationData?.introducerGroupId ?? individualData?.introducerGroupId ?? null,
-          introducerUserId: individualData?.introducerUserId ?? null,
+          introducerUserId: individualData?.isIntroducerReferrer ? individualData.introducerUserId : null,
+          introducerSupportUserId:
+            individualData?.isIntroducerSupport && !individualData.isIntroducerReferrer
+              ? individualData.introducerUserId
+              : null,
         },
       }),
-    [navigate, organisationData?.introducerGroupId, individualData?.introducerGroupId, individualData?.introducerUserId]
+    [
+      navigate,
+      organisationData?.introducerGroupId,
+      individualData?.introducerGroupId,
+      individualData?.introducerUserId,
+      individualData?.isIntroducerReferrer,
+      individualData?.isIntroducerSupport,
+    ]
   );
 
   const handleLinkToIntroducer = useCallback(() => {

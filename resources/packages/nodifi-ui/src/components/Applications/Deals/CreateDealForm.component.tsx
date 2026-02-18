@@ -24,11 +24,6 @@ export interface CreateDealFormProps {
   onSubmit?: (data: CreateDealSchemaType) => void;
 }
 
-export interface CreateDealFormRef {
-  submit: () => void;
-  isValid: boolean;
-}
-
 export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
   const { state } = useLocation();
   const { data: currentUserData } = useCurrentUser();
@@ -62,6 +57,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         purpose: null,
         introducerGroupId: state?.introducerGroupId ? state.introducerGroupId : null,
         introducerUserId: state?.introducerUserId ? state.introducerUserId : null,
+        introducerSupportUserId: state?.introducerSupportUserId ? state.introducerSupportUserId : null,
         notes: null,
       },
     },
@@ -84,6 +80,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         purpose: null,
         introducerGroupId: state?.introducerGroupId ? state.introducerGroupId : null,
         introducerUserId: state?.introducerUserId ? state.introducerUserId : null,
+        introducerSupportUserId: state?.introducerSupportUserId ? state.introducerSupportUserId : null,
         notes: null,
       },
     },
@@ -97,9 +94,12 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
   const { data: introducerGroups } = useIntroducerGroups({
     enabled: leadSource === EnumsLeadsSource.ReferralPrivateIntroducer,
   });
-  const { data: introducerUsers } = useIntroducerUsers({
+  const { data: introducers } = useIntroducerUsers({
     groupId: introducerGroupId,
   });
+
+  const introducerUsers = useMemo(() => introducers?.filter((i) => i.isIntroducer) ?? [], [introducers]);
+  const introducerSupportUsers = useMemo(() => introducers?.filter((i) => i.isIntroducerSupport) ?? [], [introducers]);
 
   // Show introducer fields when source is "Referral - Private Introducer"
   const showIntroducerFields = leadSource === EnumsLeadsSource.ReferralPrivateIntroducer;
@@ -128,6 +128,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       if (name === 'lead.source') {
         setValue('lead.introducerGroupId', null);
         setValue('lead.introducerUserId', null);
+        setValue('lead.introducerSupportUserId', null);
       }
 
       if (name === 'applicant.type') {
@@ -460,6 +461,36 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
                         }
                         isOptionEqualToValue={(option, val) => option.userId === val?.userId}
                         options={introducerUsers ?? []}
+                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                      />
+                    )}
+                  />
+                )}
+              />
+            </LayoutGridItem>
+            <LayoutGridItem breakPoints={{ xs: 12 }}>
+              <FieldWrapper
+                fieldId="lead.introducerSupportUserId"
+                label="Introducer Support"
+                error={!!errors.lead?.introducerSupportUserId}
+                errorMessage={errors.lead?.introducerSupportUserId?.message}
+                renderField={(error, id) => (
+                  <Controller
+                    control={control}
+                    name="lead.introducerSupportUserId"
+                    render={({ field: { ref, onChange, value, ...field } }) => (
+                      <Autocomplete
+                        id={id}
+                        disabled={!introducerGroupId}
+                        getOptionLabel={(option) => option.name ?? ''}
+                        onChange={(_, data) => onChange(data?.userId ?? null)}
+                        value={
+                          introducerSupportUsers?.find(
+                            (c: App.Crm.Deals.Data.Responses.IntroducerUserData) => c.userId === value
+                          ) ?? null
+                        }
+                        isOptionEqualToValue={(option, val) => option.userId === val?.userId}
+                        options={introducerSupportUsers ?? []}
                         renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                       />
                     )}

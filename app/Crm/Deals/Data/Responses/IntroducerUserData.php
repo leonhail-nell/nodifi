@@ -17,6 +17,8 @@ final class IntroducerUserData extends Data
         public string $individualId,
         public string $name,
         public string $email,
+        public bool $isIntroducer,
+        public bool $isIntroducerSupport,
     ) {}
 
     public static function fromUser(User $user, Group $brokerGroup): self
@@ -34,6 +36,8 @@ final class IntroducerUserData extends Data
             email: $user->userSetting?->introducer_email
                 ?: $individual?->email
                 ?: $user->email,
+            isIntroducer: (bool) $user->userSetting?->introducer,
+            isIntroducerSupport: (bool) $user->userSetting?->introducer_support,
         );
     }
 }

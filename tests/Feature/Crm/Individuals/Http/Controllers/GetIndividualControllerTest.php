@@ -147,6 +147,8 @@ it('can get an individual', function () {
                 ->where('businessBackground', 'Some business background')
                 ->where('isIntroducer', false)
                 ->where('isActiveIntroducer', false)
+                ->where('isIntroducerReferrer', false)
+                ->where('isIntroducerSupport', false)
                 ->where('isActiveIntroducerContact', false)
                 ->where('introducerUserId', '')
                 ->where('introducerGroupId', '')

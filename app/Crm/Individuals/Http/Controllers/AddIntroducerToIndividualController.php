@@ -59,6 +59,7 @@ class AddIntroducerToIndividualController
             'b2b' => 1,
             'introducer_email' => $individual->email,
             'introducer_phone' => $individual->phone?->value(),
+            'introducer' => 1,
         ]);
 
         return response()->noContent();

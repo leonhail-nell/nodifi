@@ -43,6 +43,8 @@ final class IndividualData extends Data
         public bool $isActiveIntroducerContact,
         public string $introducerUserId,
         public string $introducerGroupId,
+        public bool $isIntroducerReferrer,
+        public bool $isIntroducerSupport,
         public readonly ?IntroducerAgreementType $introducerAgreementType,
         public readonly ?IntroducerCategory $introducerCategory,
         public readonly ?string $introducerOtherCategory,
@@ -104,6 +106,18 @@ final class IndividualData extends Data
                 ->first()
                 ?->defaultGroupOrFail()
                 ->id ?: '',
+            isIntroducerReferrer: (bool) $individual
+                ->introducerUsers
+                ->reject->isAfxUser()
+                ->first()
+                ?->userSetting
+                ?->introducer,
+            isIntroducerSupport: (bool) $individual
+                ->introducerUsers
+                ->reject->isAfxUser()
+                ->first()
+                ?->userSetting
+                ?->introducer_support,
             introducerAgreementType: $individual->introducer_agreement_type,
             introducerCategory: $individual->introducer_category,
             introducerOtherCategory: $individual->introducer_other_category,

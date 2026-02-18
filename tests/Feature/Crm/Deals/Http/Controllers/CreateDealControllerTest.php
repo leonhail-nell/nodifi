@@ -204,10 +204,20 @@ describe(CreateDealController::class, function () {
             ->create();
         $introducerUser->groups()->attach($introducerGroup);
 
+        $introducerSupportUser = User::factory()
+            ->active()
+            ->create();
+        $introducerSupportUser->groups()->attach($introducerGroup);
+
         $introducerIndividual = Individual::factory()
             ->ownedByBrokerGroup($this->brokerGroup)
             ->create();
         $introducerIndividual->introducerUsers()->attach($introducerUser);
+
+        $introducerSupportIndividual = Individual::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create();
+        $introducerSupportIndividual->introducerUsers()->attach($introducerSupportUser);
 
         postJson(route('api.v2.deals.store'), [
             'assignTo' => $this->user->id,
@@ -219,6 +229,7 @@ describe(CreateDealController::class, function () {
                 'source' => Source::ReferralPrivateIntroducer->value,
                 'introducerGroupId' => $introducerGroup->id,
                 'introducerUserId' => $introducerUser->id,
+                'introducerSupportUserId' => $introducerSupportUser->id,
             ],
         ])
             ->assertCreated();
@@ -226,7 +237,8 @@ describe(CreateDealController::class, function () {
         $application = Application::first()->refresh();
 
         expect($application)
-            ->referred_by_id->toBe($introducerUser->id);
+            ->referred_by_id->toBe($introducerUser->id)
+            ->referred_by_support_id->toBe($introducerSupportUser->id);
 
         $lead = $application->leads()->first();
         expect($lead)
