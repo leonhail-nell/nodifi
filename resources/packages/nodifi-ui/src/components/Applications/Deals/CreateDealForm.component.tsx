@@ -138,6 +138,10 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         setValue('applicant.newIndividual', undefined);
       }
 
+      if (name === 'isForBusiness') {
+        setValue('productType', null);
+      }
+
       // Set defaults for each application type.
       if (name === 'applicationType') {
         if (value.applicationType === EnumsApplicationsApplicationFormType.Individual) {
