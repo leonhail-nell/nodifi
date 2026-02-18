@@ -1,58 +1,54 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Autocomplete, Chip, Stack, TextField, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { CrmEnumsTaggedRole, TypeOfCrmEnumsTaggedRole } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { Modal } from '../../constants';
-import { useBulkEditIndividuals } from '../../hooks';
-import { useModal } from '../../hooks/useModal';
+import { useBulkEditIndividuals, useDebounce, useModal } from '../../hooks';
+import { useGetAvailableMarketingTags } from '../../hooks/useGetAvailableMarketingTags';
 import { useNotifications } from '../../providers';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import MarketingTagData = App.Crm.Data.Responses.MarketingTagData;
 
 interface BulkEditIndividualsDialogProps {
   individuals: App.Crm.Individuals.Data.Responses.IndividualRowData[];
   onSuccess?: () => void;
 }
 
-const roleOptions: TypeOfCrmEnumsTaggedRole[] = Object.values(CrmEnumsTaggedRole);
-
 export const BulkEditIndividualsDialog = ({ individuals, onSuccess }: BulkEditIndividualsDialogProps) => {
   const [, close, isOpen] = useModal(Modal.BulkEditIndividualsDialog);
   const { addNotification } = useNotifications();
   const { mutate: bulkEdit, isPending } = useBulkEditIndividuals();
 
-  const [addRoles, setAddRoles] = useState<TypeOfCrmEnumsTaggedRole[]>([]);
-  const [removeRoles, setRemoveRoles] = useState<TypeOfCrmEnumsTaggedRole[]>([]);
+  const [filterInput, setFilterInput] = useState('');
+  const debouncedFilter = useDebounce(filterInput, 300);
+  const { data: marketingTags } = useGetAvailableMarketingTags({ filter: debouncedFilter });
+
+  const [addMarketingTags, setAddMarketingTags] = useState<MarketingTagData[]>([]);
+  const [removeMarketingTags, setRemoveMarketingTags] = useState<MarketingTagData[]>([]);
 
   const isDisabled = useMemo(() => {
-    return isPending || (addRoles.length === 0 && removeRoles.length === 0) || individuals.length === 0;
-  }, [isPending, addRoles.length, removeRoles.length, individuals.length]);
+    return isPending || (addMarketingTags.length === 0 && removeMarketingTags.length === 0) || individuals.length === 0;
+  }, [isPending, addMarketingTags.length, removeMarketingTags.length, individuals.length]);
 
   const handleSubmit = useCallback(() => {
     const ids = individuals.map((ind) => ind.id);
     bulkEdit(
       {
         individuals: ids,
-        addRoles,
-        removeRoles,
+        addMarketingTags: addMarketingTags.map((tag) => tag.id),
+        removeMarketingTags: removeMarketingTags.map((tag) => tag.id),
       },
       {
         onSuccess: (response) => {
           close();
-          if (response.affected === 0) {
-            addNotification({
-              title: 'Role changes could not be applied. Individual roles are currently computed from relationships.',
-              severity: 'info',
-            });
-          } else {
-            addNotification({
-              title: `${response.affected} individual(s) updated successfully.`,
-              severity: 'success',
-            });
-          }
-          setAddRoles([]);
-          setRemoveRoles([]);
+          addNotification({
+            title: `${response.affected} individual(s) updated successfully.`,
+            severity: 'success',
+          });
+          setAddMarketingTags([]);
+          setRemoveMarketingTags([]);
+          setFilterInput('');
           onSuccess?.();
         },
         onError: () => {
@@ -63,11 +59,12 @@ export const BulkEditIndividualsDialog = ({ individuals, onSuccess }: BulkEditIn
         },
       }
     );
-  }, [bulkEdit, individuals, addRoles, removeRoles, close, addNotification, onSuccess]);
+  }, [individuals, bulkEdit, addMarketingTags, removeMarketingTags, close, onSuccess, addNotification]);
 
   const handleClose = useCallback(() => {
-    setAddRoles([]);
-    setRemoveRoles([]);
+    setAddMarketingTags([]);
+    setRemoveMarketingTags([]);
+    setFilterInput('');
     close();
   }, [close]);
 
@@ -108,59 +105,65 @@ export const BulkEditIndividualsDialog = ({ individuals, onSuccess }: BulkEditIn
           selected
         </Typography>
 
-        <Typography variant="caption" color="text.secondary">
-          Note: Individual roles are currently computed from relationships. Role changes may have limited effect.
-        </Typography>
-
         <FieldWrapper
-          fieldId="addRoles"
-          label="Add Role"
+          fieldId="addMarketingTags"
+          label="Add Marketing Tag"
           renderField={(_, id) => (
             <Autocomplete
               id={id}
               multiple
-              value={addRoles}
+              value={addMarketingTags}
               onChange={(_, newValue) => {
-                setAddRoles(newValue);
-                // Remove from removeRoles if selected in addRoles
-                setRemoveRoles((prev) => prev.filter((r) => !newValue.includes(r)));
+                setAddMarketingTags(newValue);
+                const newIds = newValue.map((tag) => tag.id);
+                setRemoveMarketingTags((prev) => prev.filter((r) => !newIds.includes(r.id)));
               }}
-              options={roleOptions}
-              getOptionLabel={(option) => option}
+              onInputChange={(_, value, reason) => {
+                if (reason !== 'reset') setFilterInput(value);
+              }}
+              filterOptions={(x) => x}
+              isOptionEqualToValue={(option, value) => option.id === value.id}
+              options={marketingTags ?? []}
+              getOptionLabel={(option: MarketingTagData) => option.name}
               renderTags={(value, getTagProps) =>
-                value.map((option, index) => {
+                value.map((option: MarketingTagData, index) => {
                   const { key, ...tagProps } = getTagProps({ index });
-                  return <Chip key={key} label={option} size="small" {...tagProps} />;
+                  return <Chip key={key} label={option.name} size="small" {...tagProps} />;
                 })
               }
-              renderInput={(params) => <TextField {...params} placeholder="Select roles to add" />}
+              renderInput={(params) => <TextField {...params} placeholder="Select marketing tags to add" />}
               fullWidth
             />
           )}
         />
 
         <FieldWrapper
-          fieldId="removeRoles"
-          label="Remove Role"
+          fieldId="removeMarketingTags"
+          label="Remove Marketing Tag"
           renderField={(_, id) => (
             <Autocomplete
               id={id}
               multiple
-              value={removeRoles}
+              value={removeMarketingTags}
               onChange={(_, newValue) => {
-                setRemoveRoles(newValue);
-                // Remove from addRoles if selected in removeRoles
-                setAddRoles((prev) => prev.filter((r) => !newValue.includes(r)));
+                setRemoveMarketingTags(newValue);
+                const newIds = newValue.map((tag) => tag.id);
+                setAddMarketingTags((prev) => prev.filter((r) => !newIds.includes(r.id)));
               }}
-              options={roleOptions}
-              getOptionLabel={(option) => option}
+              onInputChange={(_, value, reason) => {
+                if (reason !== 'reset') setFilterInput(value);
+              }}
+              filterOptions={(x) => x}
+              isOptionEqualToValue={(option, value) => option.id === value.id}
+              options={marketingTags ?? []}
+              getOptionLabel={(option: MarketingTagData) => option.name}
               renderTags={(value, getTagProps) =>
-                value.map((option, index) => {
+                value.map((option: MarketingTagData, index) => {
                   const { key, ...tagProps } = getTagProps({ index });
-                  return <Chip key={key} label={option} size="small" color="warning" {...tagProps} />;
+                  return <Chip key={key} label={option.name} size="small" color="warning" {...tagProps} />;
                 })
               }
-              renderInput={(params) => <TextField {...params} placeholder="Select roles to remove" />}
+              renderInput={(params) => <TextField {...params} placeholder="Select marketing tags to remove" />}
               fullWidth
             />
           )}

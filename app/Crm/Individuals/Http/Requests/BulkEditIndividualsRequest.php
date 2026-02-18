@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Http\Requests;
 
-use App\Crm\Enums\TaggedRole;
 use App\Models\Crm\Individual;
+use App\Models\Crm\MarketingTag;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 
 final class BulkEditIndividualsRequest extends FormRequest
@@ -23,24 +24,42 @@ final class BulkEditIndividualsRequest extends FormRequest
             'individuals.*' => [
                 'required',
                 'string',
-                Rule::exists(Individual::class, 'id'),
+                Rule::exists(Individual::class, 'id')
+                    ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
             ],
-            'addRoles' => [
+            'addMarketingTags' => [
                 'nullable',
                 'array',
             ],
-            'addRoles.*' => [
+            'addMarketingTags.*' => [
                 'required',
-                Rule::enum(TaggedRole::class),
+                Rule::exists(MarketingTag::class, 'id')
+                    ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
             ],
-            'removeRoles' => [
+            'removeMarketingTags' => [
                 'nullable',
                 'array',
             ],
-            'removeRoles.*' => [
+            'removeMarketingTags.*' => [
                 'required',
-                Rule::enum(TaggedRole::class),
+                Rule::exists(MarketingTag::class, 'id')
+                    ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
             ],
         ];
+    }
+
+    public function individuals(): Collection
+    {
+        return Individual::whereIn('id', $this->collect('individuals'))->get();
+    }
+
+    public function marketingTagsToAdd(): Collection
+    {
+        return MarketingTag::whereIn('id', $this->collect('addMarketingTags'))->pluck('name');
+    }
+
+    public function marketingTagsToRemove(): Collection
+    {
+        return MarketingTag::whereIn('id', $this->collect('removeMarketingTags'))->get();
     }
 }

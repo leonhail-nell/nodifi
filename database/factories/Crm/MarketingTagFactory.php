@@ -19,4 +19,11 @@ final class MarketingTagFactory extends Factory
             'name' => fake()->words(3, true),
         ];
     }
+
+    public function ownedByBrokerGroup(?Group $group = null): self
+    {
+        return $this->state([
+            'owning_broker_group_id' => $group?->id ?: Group::factory()->create(),
+        ]);
+    }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Http\Controllers;
 
+use App\Crm\Individuals\Actions\AttachMarketingTags;
+use App\Crm\Individuals\Actions\DetachMarketingTags;
 use App\Crm\Individuals\Http\Requests\BulkEditIndividualsRequest;
 use App\Data\Applications\BulkResultData;
 use App\Models\Crm\Individual;
@@ -11,18 +13,33 @@ use Illuminate\Support\Facades\Gate;
 
 final readonly class BulkEditIndividualsController
 {
-    /**
-     * Roles are computed from relationships, not stored directly.
-     * Returns 0 affected until role editing is implemented.
-     */
-    public function __invoke(BulkEditIndividualsRequest $request): BulkResultData
-    {
-        $individuals = Individual::whereIn('id', $request->input('individuals'))->get();
+    public function __invoke(
+        BulkEditIndividualsRequest $request,
+        AttachMarketingTags $attachMarketingTags,
+        DetachMarketingTags $detachMarketingTags,
+    ): BulkResultData {
+        // Make sure we can update all the individuals before doing so
+        $request
+            ->individuals()
+            ->each(fn (Individual $individual) => Gate::forUser($request->authenticatedUser())->authorize('update', $individual));
 
-        foreach ($individuals as $individual) {
-            Gate::forUser($request->authenticatedUser())->authorize('update', $individual);
-        }
+        // Attach marketing tags to each individual
+        $request
+            ->individuals()
+            ->each(fn (Individual $individual) => $attachMarketingTags->__invoke(
+                individual: $individual,
+                group: $individual->owningBrokerGroup,
+                tagNames: $request->marketingTagsToAdd()->all(),
+            ));
 
-        return BulkResultData::fromAffected(0);
+        // Remove marketing tags from each individual
+        $request
+            ->individuals()
+            ->each(fn (Individual $individual) => $detachMarketingTags->__invoke(
+                individual: $individual,
+                tags: $request->marketingTagsToRemove(),
+            ));
+
+        return BulkResultData::fromAffected($request->individuals()->count());
     }
 }

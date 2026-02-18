@@ -394,7 +394,7 @@ export { useIntroducerUsers } from './Applications/useIntroducerUsers';
 // Individual Marketing
 export { useAttachIndividualMarketingTag } from './useAttachIndividualMarketingTag';
 export { useDetachIndividualMarketingTag } from './useDetachIndividualMarketingTag';
-export { useGetAvailableMarketingTags } from './useGetAvailableMarketingTags';
+export { useGetAvailableMarketingTagsForIndividual } from './useGetAvailableMarketingTagsForIndividual';
 export { useGetIndividualMarketing } from './useGetIndividualMarketing';
 export { useToggleMarketingConsent } from './useToggleMarketingConsent';
 export { useToggleStayingInTouch } from './useToggleStayingInTouch';

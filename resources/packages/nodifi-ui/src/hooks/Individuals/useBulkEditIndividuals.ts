@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface BulkEditRequest {
   individuals: string[];
-  addRoles: string[];
-  removeRoles: string[];
+  addMarketingTags: string[];
+  removeMarketingTags: string[];
 }
 
 interface BulkEditResponse {
@@ -15,11 +15,11 @@ export const useBulkEditIndividuals = () => {
   const queryClient = useQueryClient();
 
   return useMutation<BulkEditResponse, Error, BulkEditRequest>({
-    mutationFn: ({ individuals, addRoles, removeRoles }: BulkEditRequest) =>
+    mutationFn: ({ individuals, addMarketingTags, removeMarketingTags }: BulkEditRequest) =>
       clientApi.post('individuals/bulk/edit', {
         individuals,
-        addRoles,
-        removeRoles,
+        addMarketingTags,
+        removeMarketingTags,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['individuals'] });

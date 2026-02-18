@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Crm\Individuals\Http\Controllers\GetAvailableMarketingTagsController;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\MarketingTag;
@@ -21,7 +20,7 @@ beforeEach(function () {
     Passport::actingAs($this->actor);
 });
 
-describe(GetAvailableMarketingTagsController::class, function () {
+describe('for individual', function () {
     it('authorises the endpoint', function () {
         $group = Group::factory()->mycrm()->create();
 
@@ -242,6 +241,120 @@ describe(GetAvailableMarketingTagsController::class, function () {
             ->tap(fn ($response) => expect($response->json())
                 ->toHaveCount(1)
                 ->{0}->name->toBe('Very Important Person')
+            );
+    });
+});
+
+describe('for broker group', function () {
+    it('authorises the endpoint', function () {
+        $group = Group::factory()->mycrm()->create();
+
+        $userWithoutCrmAccess = tap(User::factory()->create(), function (User $user) use ($group) {
+            $user->defaultGroup()->associate($group);
+            $user->groups()->attach($group);
+            $user->save();
+        });
+
+        Passport::actingAs($userWithoutCrmAccess);
+
+        getJson(route('api.v2.individuals.marketing.tags'))
+            ->assertForbidden();
+    });
+
+    it('returns empty array when no tags exist', function () {
+        getJson(route('api.v2.individuals.marketing.tags'))
+            ->assertOk()
+            ->assertJson([]);
+    });
+
+    it('returns all tags for the user group ordered alphabetically', function () {
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Zulu Tag',
+        ]);
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Alpha Tag',
+        ]);
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Bravo Tag',
+        ]);
+
+        getJson(route('api.v2.individuals.marketing.tags'))
+            ->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->toHaveCount(3)
+                ->{0}->name->toBe('Alpha Tag')
+                ->{1}->name->toBe('Bravo Tag')
+                ->{2}->name->toBe('Zulu Tag')
+            );
+    });
+
+    it('does not exclude tags attached to an individual', function () {
+        Individual::factory()
+            ->has(MarketingTag::factory()->state([
+                'owning_broker_group_id' => $this->group->id,
+                'name' => 'Attached Tag',
+            ]), 'marketingTags')
+            ->create([
+                'owning_broker_group_id' => $this->group->id,
+            ]);
+
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Unattached Tag',
+        ]);
+
+        getJson(route('api.v2.individuals.marketing.tags'))
+            ->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->toHaveCount(2)
+                ->{0}->name->toBe('Attached Tag')
+                ->{1}->name->toBe('Unattached Tag')
+            );
+    });
+
+    it('only returns tags for the user group', function () {
+        $otherGroup = Group::factory()->create();
+
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'My Group Tag',
+        ]);
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $otherGroup->id,
+            'name' => 'Other Group Tag',
+        ]);
+
+        getJson(route('api.v2.individuals.marketing.tags'))
+            ->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->toHaveCount(1)
+                ->{0}->name->toBe('My Group Tag')
+            );
+    });
+
+    it('filters tags by search parameter', function () {
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'VIP Customer',
+        ]);
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'Newsletter',
+        ]);
+        MarketingTag::factory()->create([
+            'owning_broker_group_id' => $this->group->id,
+            'name' => 'VIP Partner',
+        ]);
+
+        getJson(route('api.v2.individuals.marketing.tags', ['search' => 'VIP']))
+            ->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->toHaveCount(2)
+                ->{0}->name->toBe('VIP Customer')
+                ->{1}->name->toBe('VIP Partner')
             );
     });
 });

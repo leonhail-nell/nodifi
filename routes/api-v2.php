@@ -701,6 +701,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::middleware(AuthorizeCrmEntity::class.':'.Individual::class)->group(function () {
             Route::get('/', Individuals\GetIndividualsController::class)->name('index');
             Route::get('duplicates', Individuals\GetDuplicatesController::class)->name('duplicates');
+            Route::get('marketing/tags', Individuals\GetAvailableMarketingTagsController::class)->name('marketing.tags');
 
             Route::post('/', Individuals\CreateIndividualController::class)->name('store');
 

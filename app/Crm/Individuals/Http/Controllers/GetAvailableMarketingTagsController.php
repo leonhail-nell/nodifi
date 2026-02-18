@@ -11,14 +11,17 @@ use App\Models\Crm\MarketingTag;
 
 final readonly class GetAvailableMarketingTagsController
 {
-    public function __invoke(GetAvailableMarketingTagsRequest $request, Individual $individual)
-    {
+    public function __invoke(
+        GetAvailableMarketingTagsRequest $request,
+        ?Individual $individual = null,
+    ) {
         return MarketingTag::query()
             ->where('owning_broker_group_id', $request->authenticatedUser()->defaultGroupOrFail()->id)
-            ->whereIntegerNotInRaw('id', $individual->marketingTags()->pluck('id'))
-            ->when(
-                $request->filled('search'),
-                fn ($query) => $query->where('name', 'LIKE', '%'.$request->string('search').'%')
+            ->when(filled($individual),
+                fn ($query) => $query->whereIntegerNotInRaw('id', $individual?->marketingTags()->select('id')->get() ?: [])
+            )
+            ->when(filled($request->input('search')),
+                fn ($query) => $query->where('name', 'LIKE', '%'.$request->input('search').'%')
             )
             ->orderBy('name')
             ->limit(15)

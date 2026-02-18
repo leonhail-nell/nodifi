@@ -4,7 +4,7 @@ import {
   useAttachIndividualMarketingTag,
   useDebounce,
   useDetachIndividualMarketingTag,
-  useGetAvailableMarketingTags,
+  useGetAvailableMarketingTagsForIndividual,
   useGetIndividualMarketing,
   useToggleMarketingConsent,
   useToggleStayingInTouch,
@@ -22,7 +22,7 @@ export const MarketingContent = () => {
   const debouncedFilter = useDebounce(inputValue, 300);
 
   const { data: marketingData } = useGetIndividualMarketing(individual);
-  const { data: availableTags, isLoading: isLoadingTags } = useGetAvailableMarketingTags({
+  const { data: availableTags, isLoading: isLoadingTags } = useGetAvailableMarketingTagsForIndividual({
     individual,
     filter: debouncedFilter,
   });
