@@ -2,7 +2,8 @@ import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import { FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { individuals as individualPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationPaths } from '@nodifi/paths/shared/organisations.paths';
-import { Control } from 'react-hook-form';
+import { FieldWrapper } from '@nodifi/ui/src/components';
+import { Control, FieldErrors } from 'react-hook-form';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
@@ -25,9 +26,10 @@ interface DuplicateRecordsFoundProps {
   duplicates: DuplicateIndividual[] | DuplicateOrganisation[];
   type: 'individual' | 'organisation';
   control: Control<CreateDealSchemaType>;
+  errors: FieldErrors<CreateDealSchemaType>;
 }
 
-export const DuplicateRecordsFound = ({ duplicates, type, control }: DuplicateRecordsFoundProps) => {
+export const DuplicateRecordsFound = ({ duplicates, type, control, errors }: DuplicateRecordsFoundProps) => {
   if (duplicates.length === 0) {
     return null;
   }
@@ -83,9 +85,16 @@ export const DuplicateRecordsFound = ({ duplicates, type, control }: DuplicateRe
           </TableBody>
         </Table>
       </TableContainer>
-      <FormControlLabel
-        label="Duplicates checked"
-        control={<CheckboxField control={control} name="applicant.duplicatesChecked" />}
+      <FieldWrapper
+        fieldId={'applicant.duplicatesChecked'}
+        error={!!errors.applicant?.duplicatesChecked}
+        errorMessage={errors.applicant?.duplicatesChecked?.message}
+        renderField={() => (
+          <FormControlLabel
+            label="Duplicates checked"
+            control={<CheckboxField control={control} name="applicant.duplicatesChecked" />}
+          />
+        )}
       />
     </Stack>
   );

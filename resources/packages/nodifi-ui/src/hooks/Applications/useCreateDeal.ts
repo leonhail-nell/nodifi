@@ -36,7 +36,7 @@ export const useCreateDeal = () => {
             abn: applicant.newOrganisation.abn ?? null,
             legalName: applicant.newOrganisation.legalName ?? null,
             businessName: applicant.newOrganisation.businessName ?? null,
-            duplicatesChecked: applicant.newOrganisation.duplicatesChecked ?? false,
+            duplicatesChecked: applicant.duplicatesChecked ?? false,
           }
         );
         organisationApplicantId = newOrganisation.id;

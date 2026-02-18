@@ -19,15 +19,14 @@ const newIndividualSchema = z.object({
 
 const newOrganisationSchema = z.object({
   entityType: z
-    .nativeEnum(NodifiEnumKindsBusiness, {
+    .enum(NodifiEnumKindsBusiness, {
       message: 'Entity type is required',
     })
     .nullable(),
-  trustType: z.nativeEnum(EnumsTrustType).nullable().optional(),
+  trustType: z.enum(EnumsTrustType).nullable().optional(),
   abn: z.string().optional(),
   legalName: z.string().optional(),
   businessName: z.string().optional(),
-  duplicatesChecked: z.boolean().optional(),
 });
 
 const applicantSchema = z.object({
@@ -36,21 +35,22 @@ const applicantSchema = z.object({
   isCreatingNew: z.boolean().optional(),
   newIndividual: newIndividualSchema.optional(),
   newOrganisation: newOrganisationSchema.optional(),
+  hasDuplicates: z.boolean().optional(),
   duplicatesChecked: z.boolean().optional(),
 });
 
 export const createDealSchema = z
   .object({
     assignTo: z.string().min(1, 'Assign To is required'),
-    applicationType: z.nativeEnum(EnumsApplicationsApplicationFormType),
+    applicationType: z.enum(EnumsApplicationsApplicationFormType),
     isForBusiness: z.boolean().optional(),
-    productType: z.nativeEnum(EnumsApplicationsProductType).nullable().optional(),
+    productType: z.enum(EnumsApplicationsProductType).nullable().optional(),
     applicant: applicantSchema,
     lead: z
       .object({
-        source: z.nativeEnum(EnumsLeadsSource).nullable().optional(),
+        source: z.enum(EnumsLeadsSource).nullable().optional(),
         amount: z.string().nullable().optional(),
-        purpose: z.nativeEnum(EnumsLeadsPurpose).nullable().optional(),
+        purpose: z.enum(EnumsLeadsPurpose).nullable().optional(),
         introducerGroupId: z.string().nullable().optional(),
         introducerUserId: z.string().nullable().optional(),
         introducerSupportUserId: z.string().nullable().optional(),
@@ -62,7 +62,7 @@ export const createDealSchema = z
     // isForBusiness is required when applicationType is Individual
     if (data.applicationType === EnumsApplicationsApplicationFormType.Individual && data.isForBusiness === undefined) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Business use selection is required for Individual applications',
         path: ['isForBusiness'],
       });
@@ -75,7 +75,7 @@ export const createDealSchema = z
       !data.productType
     ) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Product type is required',
         path: ['productType'],
       });
@@ -85,14 +85,14 @@ export const createDealSchema = z
     if (data.lead?.source === EnumsLeadsSource.ReferralPrivateIntroducer) {
       if (!data.lead.introducerGroupId) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'Introducer organisation is required',
           path: ['lead', 'introducerGroupId'],
         });
       }
       if (!data.lead.introducerUserId) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'Introducer contact is required',
           path: ['lead', 'introducerUserId'],
         });
@@ -105,14 +105,14 @@ export const createDealSchema = z
         // When creating new individual, validate new contact fields
         if (!data.applicant.newIndividual?.firstName) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'First name is required',
             path: ['applicant', 'newIndividual', 'firstName'],
           });
         }
         if (!data.applicant.newIndividual?.lastName) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Last name is required',
             path: ['applicant', 'newIndividual', 'lastName'],
           });
@@ -121,7 +121,7 @@ export const createDealSchema = z
         // When creating new organisation, validate organisation fields
         if (!data.applicant.newOrganisation?.entityType) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Entity type is required',
             path: ['applicant', 'newOrganisation', 'entityType'],
           });
@@ -131,17 +131,25 @@ export const createDealSchema = z
           !data.applicant.newOrganisation?.trustType
         ) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Trust type is required',
             path: ['applicant', 'newOrganisation', 'trustType'],
           });
         }
       }
+
+      if (data.applicant.hasDuplicates && !data.applicant.duplicatesChecked) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Potential duplicates must be acknowledged.',
+          path: ['applicant.duplicatesChecked'],
+        });
+      }
     } else {
       // When selecting existing, validate ID
       if (!data.applicant.id || data.applicant.id.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'Applicant is required',
           path: ['applicant', 'id'],
         });

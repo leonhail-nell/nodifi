@@ -2,7 +2,7 @@ import { Stack, TextField, Typography } from '@mui/material';
 import { CrmEnumsEntityType } from '@nodifi/types';
 import { SelectIndividualField } from '@nodifi/ui/src/components/Forms/SelectIndividualField.component';
 import { SelectOrganisationField } from '@nodifi/ui/src/components/Forms/SelectOrganisationField.coponent';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Control, Controller, FieldErrors, UseFormRegister, UseFormSetValue, useWatch } from 'react-hook-form';
 import { useDebounce, useGetDuplicateIndividuals, useGetIndividual, useGetOrganisation } from '../../../hooks';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
@@ -67,6 +67,10 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
     !!(applicantId && applicantType === CrmEnumsEntityType.Organisation)
   );
 
+  useEffect(() => {
+    setValue('applicant.hasDuplicates', !!(shouldCheckDuplicates && duplicateIndividuals?.length));
+  }, [shouldCheckDuplicates, duplicateIndividuals, setValue]);
+
   return (
     <Stack spacing={2}>
       <Stack spacing={0.5}>
@@ -125,12 +129,17 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
           />
 
           {isCreatingNew ? (
-            <>
+            <Stack spacing={2}>
               <NewIndividualForm control={control} register={register} errors={errors} isSubmitting={isSubmitting} />
               {duplicateIndividuals && duplicateIndividuals.length > 0 && (
-                <DuplicateRecordsFound duplicates={duplicateIndividuals} type="individual" control={control} />
+                <DuplicateRecordsFound
+                  duplicates={duplicateIndividuals}
+                  type="individual"
+                  control={control}
+                  errors={errors}
+                />
               )}
-            </>
+            </Stack>
           ) : (
             applicantId && (
               <IndividualContactDetails
@@ -174,7 +183,6 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                             abn: '',
                             legalName: '',
                             businessName: '',
-                            duplicatesChecked: false,
                           });
                         }}
                         onClear={() => {
