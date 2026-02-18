@@ -149,6 +149,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         }
         setValue('applicant.id', '');
         setValue('applicant.isCreatingNew', false);
+        setValue('productType', null);
       }
     });
 
